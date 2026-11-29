@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Question {
+  id            String   @id // "{sessionKey}-Q{n}"
+  session       String   // "January 2025"
+  sessionKey    String   // "2025-jan"
+  year          Int
+  series        String
+  paperCode     String
+  number        Int
+  type          String   // "mcq" | "written"
+  totalMarks    Int
+  topic         String
+  topicTags     String   // JSON array
+  specArea      String
+  difficulty    String   // easy | medium | hard
+  correctOption String?  // MCQ correct letter
+  payload       String   // full JSON record (stem, parts, options, figures, ms)
+  createdAt     DateTime @default(now())
+
+  @@index([sessionKey])
+  @@index([topic])
+  @@index([difficulty])
+  @@index([type])
+}

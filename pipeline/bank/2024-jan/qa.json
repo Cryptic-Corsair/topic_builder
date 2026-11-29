@@ -1,0 +1,611 @@
+{
+ "session": "2024-jan",
+ "checks": [
+  {
+   "check": "question_count",
+   "ok": true,
+   "detail": "got 18"
+  },
+  {
+   "check": "numbering_continuous",
+   "ok": true,
+   "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]"
+  },
+  {
+   "check": "paper_total_80",
+   "ok": true,
+   "detail": "sum=80"
+  },
+  {
+   "check": "mcq_section_10x1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q1_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q1_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q1_ms_answer",
+   "ok": true,
+   "detail": "correct=D"
+  },
+  {
+   "check": "Q1_ms_present",
+   "ok": true,
+   "detail": "1 rows"
+  },
+  {
+   "check": "Q2_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q2_options.png"
+  },
+  {
+   "check": "Q2_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q2_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q2_ms_answer",
+   "ok": true,
+   "detail": "correct=A"
+  },
+  {
+   "check": "Q2_ms_present",
+   "ok": true,
+   "detail": "1 rows"
+  },
+  {
+   "check": "Q3_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q3_options.png"
+  },
+  {
+   "check": "Q3_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q3_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q3_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q3_ms_answer",
+   "ok": true,
+   "detail": "correct=A"
+  },
+  {
+   "check": "Q3_ms_present",
+   "ok": true,
+   "detail": "1 rows"
+  },
+  {
+   "check": "Q4_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q4_f3.png"
+  },
+  {
+   "check": "Q4_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q4_options.png"
+  },
+  {
+   "check": "Q4_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q4_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q4_ms_answer",
+   "ok": true,
+   "detail": "correct=D"
+  },
+  {
+   "check": "Q4_ms_present",
+   "ok": true,
+   "detail": "1 rows"
+  },
+  {
+   "check": "Q5_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q5_options.png"
+  },
+  {
+   "check": "Q5_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q5_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q5_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q5_ms_present",
+   "ok": true,
+   "detail": "1 rows"
+  },
+  {
+   "check": "Q6_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q6_f6.png"
+  },
+  {
+   "check": "Q6_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q6_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q6_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q6_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q6_ms_present",
+   "ok": true,
+   "detail": "1 rows"
+  },
+  {
+   "check": "Q7_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q7_f7.png"
+  },
+  {
+   "check": "Q7_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q7_options.png"
+  },
+  {
+   "check": "Q7_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q7_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q7_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q7_ms_present",
+   "ok": true,
+   "detail": "1 rows"
+  },
+  {
+   "check": "Q8_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q8_options.png"
+  },
+  {
+   "check": "Q8_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q8_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q8_ms_answer",
+   "ok": true,
+   "detail": "correct=D"
+  },
+  {
+   "check": "Q8_ms_present",
+   "ok": true,
+   "detail": "1 rows"
+  },
+  {
+   "check": "Q9_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q9_f10.png"
+  },
+  {
+   "check": "Q9_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q9_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q9_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q9_ms_present",
+   "ok": true,
+   "detail": "1 rows"
+  },
+  {
+   "check": "Q10_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q10_f11.png"
+  },
+  {
+   "check": "Q10_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q10_options.png"
+  },
+  {
+   "check": "Q10_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q10_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q10_ms_answer",
+   "ok": true,
+   "detail": "correct=D"
+  },
+  {
+   "check": "Q10_ms_present",
+   "ok": true,
+   "detail": "1 rows"
+  },
+  {
+   "check": "Q11_marks_sum",
+   "ok": true,
+   "detail": "parts=4+0 vs total=4"
+  },
+  {
+   "check": "Q11_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q11_f13.png"
+  },
+  {
+   "check": "Q11_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q11_ms_present",
+   "ok": true,
+   "detail": "2 rows"
+  },
+  {
+   "check": "Q11_ms_total_match",
+   "ok": true,
+   "detail": "ms=4 qp=4"
+  },
+  {
+   "check": "Q12_marks_sum",
+   "ok": true,
+   "detail": "parts=5+0 vs total=5"
+  },
+  {
+   "check": "Q12_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q12_f14.png"
+  },
+  {
+   "check": "Q12_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q12_f15.png"
+  },
+  {
+   "check": "Q12_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q12_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q12_ms_present",
+   "ok": true,
+   "detail": "2 rows"
+  },
+  {
+   "check": "Q12_ms_total_match",
+   "ok": true,
+   "detail": "ms=5 qp=5"
+  },
+  {
+   "check": "Q13_marks_sum",
+   "ok": true,
+   "detail": "parts=3+0 vs total=3"
+  },
+  {
+   "check": "Q13_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q13_f16.png"
+  },
+  {
+   "check": "Q13_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q13_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q13_ms_present",
+   "ok": true,
+   "detail": "1 rows"
+  },
+  {
+   "check": "Q13_ms_total_match",
+   "ok": true,
+   "detail": "ms=3 qp=3"
+  },
+  {
+   "check": "Q14_marks_sum",
+   "ok": true,
+   "detail": "parts=3+6 vs total=9"
+  },
+  {
+   "check": "Q14_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q14_f17.png"
+  },
+  {
+   "check": "Q14_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q14_f18.png"
+  },
+  {
+   "check": "Q14_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q14_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q14_ms_present",
+   "ok": true,
+   "detail": "3 rows"
+  },
+  {
+   "check": "Q14_ms_total_match",
+   "ok": true,
+   "detail": "ms=9 qp=9"
+  },
+  {
+   "check": "Q15_marks_sum",
+   "ok": true,
+   "detail": "parts=4+6 vs total=10"
+  },
+  {
+   "check": "Q15_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q15_ms_present",
+   "ok": true,
+   "detail": "3 rows"
+  },
+  {
+   "check": "Q15_ms_total_match",
+   "ok": true,
+   "detail": "ms=10 qp=10"
+  },
+  {
+   "check": "Q16_marks_sum",
+   "ok": true,
+   "detail": "parts=12+0 vs total=12"
+  },
+  {
+   "check": "Q16_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f19.png"
+  },
+  {
+   "check": "Q16_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f20.png"
+  },
+  {
+   "check": "Q16_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f21.png"
+  },
+  {
+   "check": "Q16_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f22.png"
+  },
+  {
+   "check": "Q16_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q16_ms_present",
+   "ok": true,
+   "detail": "2 rows"
+  },
+  {
+   "check": "Q16_ms_total_match",
+   "ok": true,
+   "detail": "ms=12 qp=12"
+  },
+  {
+   "check": "Q17_marks_sum",
+   "ok": true,
+   "detail": "parts=7+4 vs total=11"
+  },
+  {
+   "check": "Q17_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q17_f23.png"
+  },
+  {
+   "check": "Q17_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q17_f24.png"
+  },
+  {
+   "check": "Q17_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q17_ms_present",
+   "ok": true,
+   "detail": "4 rows"
+  },
+  {
+   "check": "Q17_ms_total_match",
+   "ok": true,
+   "detail": "ms=11 qp=11"
+  },
+  {
+   "check": "Q18_marks_sum",
+   "ok": true,
+   "detail": "parts=3+13 vs total=16"
+  },
+  {
+   "check": "Q18_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f25.png"
+  },
+  {
+   "check": "Q18_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f26.png"
+  },
+  {
+   "check": "Q18_figure_exists",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f27.png"
+  },
+  {
+   "check": "Q18_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q18_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q18_ms_present",
+   "ok": true,
+   "detail": "5 rows"
+  },
+  {
+   "check": "Q18_ms_total_match",
+   "ok": true,
+   "detail": "ms=16 qp=16"
+  }
+ ],
+ "failCount": 0
+}

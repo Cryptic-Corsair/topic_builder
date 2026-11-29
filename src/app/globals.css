@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --q-bg: #090c11;
+  --q-bg-2: #0c1017;
+  --q-panel: #10151d;
+  --q-panel-2: #141a24;
+  --q-line: rgba(255, 255, 255, 0.065);
+  --q-line-strong: rgba(255, 255, 255, 0.11);
+  --q-ink: #e9edf4;
+  --q-muted: #8c95a8;
+  --q-faint: #5b6478;
+  --q-teal: #2be3c1;
+  --q-teal-deep: #12b39a;
+  --q-amber: #f2a83b;
+  --q-rose: #f25d6b;
+  --q-green: #3ddc97;
+}
+
+@theme inline {
+  --color-q-bg: var(--q-bg);
+  --color-q-bg2: var(--q-bg-2);
+  --color-q-panel: var(--q-panel);
+  --color-q-panel2: var(--q-panel-2);
+  --color-q-line: var(--q-line);
+  --color-q-linestrong: var(--q-line-strong);
+  --color-q-ink: var(--q-ink);
+  --color-q-muted: var(--q-muted);
+  --color-q-faint: var(--q-faint);
+  --color-q-teal: var(--q-teal);
+  --color-q-tealdeep: var(--q-teal-deep);
+  --color-q-amber: var(--q-amber);
+  --color-q-rose: var(--q-rose);
+  --color-q-green: var(--q-green);
+  --font-display: var(--font-sora);
+  --font-body: var(--font-plex);
+  --font-monoq: var(--font-jbmono);
+  --font-serifq: var(--font-source-serif);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--q-bg);
+  color: var(--q-ink);
+  font-family: var(--font-plex), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* faint engineering grid over the backdrop */
+.q-grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* glassy panels */
+.q-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.008));
+  border: 1px solid var(--q-line);
+  backdrop-filter: blur(10px);
+}
+
+.q-hairline {
+  border-color: var(--q-line);
+}
+
+/* tiny caps section label */
+.q-label {
+  font-family: var(--font-jbmono), monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--q-faint);
+}
+
+.q-tag {
+  font-family: var(--font-jbmono), monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+}
+
+/* the paper sheet */
+.q-paper {
+  background: #fbfaf6;
+  color: #1b1e26;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 24px 70px -18px rgba(0, 0, 0, 0.65),
+    0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+.q-paper .q-fig {
+  border: 1px solid rgba(20, 22, 30, 0.1);
+  border-radius: 4px;
+}
+
+/* custom scrollbar */
+.q-scroll::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+.q-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.q-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* difficulty dots */
+.q-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+@keyframes q-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.q-pulse {
+  animation: q-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes q-swap {
+  from { opacity: 0.25; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.q-swap-in {
+  animation: q-swap 0.28s ease;
+}
