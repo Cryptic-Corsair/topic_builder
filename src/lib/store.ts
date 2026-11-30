@@ -6,11 +6,11 @@ import type { Filters, Question, Slot, Difficulty, QType } from "@/lib/types";
 export const ALL_TOPICS = [
   "Kinematics",
   "Forces & Newton's laws",
+  "Moments & equilibrium",
   "Momentum",
   "Work, energy & power",
   "Materials — solids",
   "Materials — fluids",
-  "Mechanics (general)",
 ];
 
 const DEFAULT_COUNT = 12;

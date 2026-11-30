@@ -1,42 +1,75 @@
 /**
- * Quanta seed — loads verified bank records into SQLite.
- * Figures are remapped from pipeline paths to /figures/{sessionKey}/{file} static paths.
+ * Quanta seed v2 — loads verified bank records into SQLite.
+ * Figures are copied from pipeline paths to public/figures/{sessionKey}/
+ * so they are served statically and embedded in exports.
  */
 import { PrismaClient } from "@prisma/client";
-import { readFileSync, readdirSync, statSync } from "fs";
-import { basename } from "path";
+import { readFileSync, readdirSync, statSync, mkdirSync, copyFileSync, rmSync } from "fs";
+import { basename, join } from "path";
 
 const db = new PrismaClient();
 const BANK = "/home/z/my-project/pipeline/bank";
+const PUBLIC_FIGURES = "/home/z/my-project/public/figures";
 
 function sessions() {
   return readdirSync(BANK).filter((f) => {
     const p = `${BANK}/${f}`;
-    return statSync(p).isDirectory() && !f.startsWith(".");
+    return statSync(p).isDirectory() && !f.startsWith(".") && f !== "manifest.json";
   });
 }
 
 async function main() {
   const dirs = sessions();
   let count = 0;
+  let skipped = 0;
+  rmSync(PUBLIC_FIGURES, { recursive: true, force: true });
   for (const key of dirs) {
     const recs = JSON.parse(readFileSync(`${BANK}/${key}/bank.json`, "utf-8"));
     const qa = JSON.parse(readFileSync(`${BANK}/${key}/qa.json`, "utf-8"));
     if (qa.failCount > 0) {
       console.log(`SKIP ${key}: ${qa.failCount} QA failures`);
+      skipped += recs.length;
       continue;
     }
+    // copy figures into public
+    const figSrc = `${BANK}/${key}/figures`;
+    const figDst = join(PUBLIC_FIGURES, key);
+    mkdirSync(figDst, { recursive: true });
+    const fixPath = (p: string) => `/figures/${key}/${basename(p)}`;
+    for (const f of readdirSync(figSrc)) {
+      copyFileSync(join(figSrc, f), join(figDst, f));
+    }
     for (const r of recs) {
-      // remap figure paths to public static paths
-      const fixPath = (p: string) => `/figures/${key}/${basename(p)}`;
       const payload = {
         ...r,
-        stem: r.stem,
-        parts: r.parts,
-        figures: (r.figures || []).map((f: any) => ({ ...f, path: fixPath(f.path) })),
-        optionsFigure: r.optionsFigure ? { ...r.optionsFigure, path: fixPath(r.optionsFigure.path) } : null,
-        ms: r.ms,
+        figures: undefined,
+        stem: {
+          ...r.stem,
+          figures: (r.stem?.figures ?? []).map((f: any) => ({ ...f, path: fixPath(f.path) })),
+        },
+        parts: (r.parts ?? []).map((p: any) => ({
+          ...p,
+          figures: (p.figures ?? []).map((f: any) => ({ ...f, path: fixPath(f.path) })),
+          subparts: (p.subparts ?? []).map((sp: any) => ({
+            ...sp,
+            figures: (sp.figures ?? []).map((f: any) => ({ ...f, path: fixPath(f.path) })),
+          })),
+        })),
+        optionsFigure: r.optionsFigure
+          ? { ...r.optionsFigure, path: fixPath(r.optionsFigure.path) }
+          : null,
+        ms: {
+          ...r.ms,
+          rows: (r.ms?.rows ?? []).map((row: any) => ({
+            ...row,
+            markingPoints: (row.markingPoints ?? []).map((mp: any) => ({
+              ...mp,
+              image: mp.image ? fixPath(mp.image) : null,
+            })),
+          })),
+        },
       };
+      delete (payload as any).figures;
       await db.question.upsert({
         where: { id: r.questionId },
         create: {
@@ -50,20 +83,30 @@ async function main() {
           type: r.type,
           totalMarks: r.totalMarks,
           topic: r.topic,
-          topicTags: JSON.stringify(r.topicTags || []),
+          topicTags: JSON.stringify([]),
           specArea: r.specArea,
           difficulty: r.difficulty,
           correctOption: r.ms?.correctOption ?? null,
           payload: JSON.stringify(payload),
         },
-        update: { payload: JSON.stringify(payload), difficulty: r.difficulty, topic: r.topic, correctOption: r.ms?.correctOption ?? null },
+        update: {
+          payload: JSON.stringify(payload),
+          difficulty: r.difficulty,
+          topic: r.topic,
+          specArea: r.specArea,
+          correctOption: r.ms?.correctOption ?? null,
+        },
       });
       count++;
     }
-    console.log(`seeded ${key}: ${recs.length} questions`);
+    console.log(`${key}: seeded ${recs.length} questions (QA ${qa.failCount} fails)`);
   }
-  console.log(`TOTAL SEEDED: ${count}`);
-  await db.$disconnect();
+  console.log(`\nSeeded ${count} questions${skipped ? `, skipped ${skipped} (QA failures)` : ""}.`);
 }
 
-main();
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(() => db.$disconnect());

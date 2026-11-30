@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Question, Slot } from "@/lib/types";
+import type { Question, Figure, Slot, MsRow } from "@/lib/types";
 import { Pin, PinOff, RefreshCw, X, Eye, EyeOff, GripVertical, Plus } from "lucide-react";
 
 const DIFF_DOT: Record<string, string> = {
@@ -27,6 +27,17 @@ export function RichText({ text, className }: { text: string; className?: string
   return <span className={className}>{parts}</span>;
 }
 
+export function FigureBlock({ figs, alt }: { figs: Figure[]; alt: string }) {
+  if (!figs?.length) return null;
+  return (
+    <>
+      {figs.map((f, i) => (
+        <img key={i} src={f.path} alt={`${alt} (figure ${i + 1})`} className="q-fig my-3 max-h-64 w-auto max-w-full" loading="lazy" />
+      ))}
+    </>
+  );
+}
+
 interface SlotCardProps {
   displayNum: number;
   q: Question | null;
@@ -37,6 +48,53 @@ interface SlotCardProps {
   onRemove: () => void;
   onFill: () => void;
   dragHandle?: React.ReactNode;
+}
+
+function MsReveal({ q }: { q: Question }) {
+  const rows: MsRow[] = q.ms.rows ?? [];
+  return (
+    <div className="mx-4 mb-4 rounded-lg border border-q-amber/20 bg-q-amber/[0.045] px-4 py-3">
+      <div className="q-label text-q-amber/80 mb-2">
+        Mark scheme{q.ms.total != null ? ` · ${q.ms.total} marks` : ""}
+      </div>
+      {q.ms.correctOption && (
+        <div className="text-[12.5px] text-q-ink/90 mb-1.5">
+          Correct answer: <span className="text-q-green font-semibold">{q.ms.correctOption}</span>
+        </div>
+      )}
+      {rows.map((row, i) => (
+        <div key={i} className="py-1.5 border-t border-q-amber/10 first:border-0">
+          {row.label !== String(q.number) && (
+            <div className="q-tag text-q-amber/70 mb-1">{row.label}{row.marks != null ? ` · ${row.marks} marks` : ""}</div>
+          )}
+          {row.markingPoints.map((mp, j) => (
+            <div key={j} className="flex gap-2.5 py-0.5">
+              <span className="q-tag text-q-faint/80 shrink-0 pt-0.5 w-7 text-right">
+                {mp.marks != null ? `(${mp.marks})` : ""}
+              </span>
+              <div className="flex-1 min-w-0">
+                {mp.image ? (
+                  <img src={mp.image} alt="worked example" className="q-fig my-1 max-h-44 w-auto max-w-full rounded border border-q-amber/15" loading="lazy" />
+                ) : (
+                  <span
+                    className={`text-[12px] leading-relaxed ${mp.example ? "text-q-ink/50 italic" : "text-q-ink/80"}`}
+                  >
+                    <RichText text={mp.text} />
+                  </span>
+                )}
+                {!mp.image && mp.guidance?.map((g, gi) => (
+                  <div key={gi} className="text-[11px] text-q-amber/60 italic mt-0.5">
+                    <RichText text={g} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
+      {rows.length === 0 && <div className="q-tag text-q-faint">no mark scheme linked</div>}
+    </div>
+  );
 }
 
 export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRemove, onFill, dragHandle }: SlotCardProps) {
@@ -59,13 +117,14 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
   }
 
   const marks = q.totalMarks;
+  const alt = `Question ${q.number}, ${q.session}`;
 
   return (
     <div className="q-swap-in group relative rounded-xl bg-q-panel/80 border border-q-line hover:border-q-linestrong transition-colors">
       {/* header row */}
       <div className="flex items-center gap-2 px-4 pt-3 pb-2.5 border-b border-q-line/70">
         {dragHandle && (
-          <div className="text-q-faint/70 hover:text-q-muted cursor-grab active:cursor-grabbing touch-none" {...(dragHandle.props ?? {})}>
+          <div className="text-q-faint/70 hover:text-q-muted cursor-grab active:cursor-grabbing touch-none" {...((dragHandle as any).props ?? {})}>
             <GripVertical size={15} />
           </div>
         )}
@@ -78,7 +137,7 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
         <span className="q-tag text-q-faint">{q.session}</span>
         <span className="q-tag text-q-faint">·</span>
         <span className="q-tag text-q-faint">Q{q.number}</span>
-        <span className={`q-dot ${DIFF_DOT[q.difficulty]} ml-1`} title={q.difficulty} />
+        <span className={`q-dot ${DIFF_DOT[q.difficulty]} ml-1`} title={`${q.difficulty}${q.difficultyNote ? ` — ${q.difficultyNote}` : ""}`} />
         <span className="q-tag text-q-muted/80 hidden md:inline">{q.topic}</span>
         <div className="flex-1" />
         <span
@@ -113,39 +172,49 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
 
       {/* question body */}
       <div className="px-5 py-4">
-        {q.stem.map((line, i) => (
+        {/* stem lines, figures interleaved at their anchored positions */}
+        {q.stem.lines.map((line, i) => (
           <p key={i} className="text-[13.5px] leading-relaxed text-q-ink/90 mb-1" style={{ fontFamily: "var(--font-source-serif)" }}>
             <RichText text={line} />
           </p>
         ))}
-
-        {q.figures.map((f, i) => (
-           
-          <img key={i} src={f.path} alt={`Figure for question ${q.number}, ${q.session}`} className="q-fig my-3 max-h-64 w-auto max-w-full" />
-        ))}
+        <FigureBlock figs={q.stem.figures} alt={alt} />
 
         {/* parts */}
         {q.parts.map((p, i) => (
-          <div key={i} className={p.label ? "mt-2.5" : ""}>
+          <div key={i} className={p.label ? "mt-3" : ""}>
             {p.label && (
               <div className="flex items-baseline gap-2">
                 <span className="text-[13.5px] font-semibold text-q-ink/90" style={{ fontFamily: "var(--font-source-serif)" }}>
                   ({p.label}){p.qwc && "*"}
+                  {p.marks != null && (
+                    <span className="text-q-faint font-normal text-[11px] ml-1.5">{p.marks}</span>
+                  )}
                 </span>
               </div>
             )}
+            {p.figures?.filter((f) => f.position === "before").length ? (
+              <FigureBlock figs={p.figures.filter((f) => f.position === "before")} alt={alt} />
+            ) : null}
             {p.lines.map((line, j) => (
               <p key={j} className="text-[13.5px] leading-relaxed text-q-ink/90 mb-1 ml-5" style={{ fontFamily: "var(--font-source-serif)" }}>
                 <RichText text={line} />
               </p>
             ))}
+            {p.figures?.filter((f) => f.position !== "before").length ? (
+              <FigureBlock figs={p.figures.filter((f) => f.position !== "before")} alt={alt} />
+            ) : null}
             {p.subparts.map((sp, j) => (
               <div key={j} className="ml-5">
                 <div className="flex items-baseline gap-2 mt-1.5">
                   <span className="text-[13px] text-q-ink/80" style={{ fontFamily: "var(--font-source-serif)" }}>
                     ({sp.label})
+                    {sp.marks != null && (
+                      <span className="text-q-faint text-[11px] ml-1.5">{sp.marks}</span>
+                    )}
                   </span>
                 </div>
+                <FigureBlock figs={sp.figures} alt={alt} />
                 {sp.lines.map((line, k2) => (
                   <p key={k2} className="text-[13.5px] leading-relaxed text-q-ink/90 mb-1 ml-5" style={{ fontFamily: "var(--font-source-serif)" }}>
                     <RichText text={line} />
@@ -165,7 +234,7 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
                 <span className="text-[13.5px] text-q-ink/90" style={{ fontFamily: "var(--font-source-serif)" }}>
                   <RichText text={o.text} />
                 </span>
-                {q.correctOption === o.letter && (
+                {q.ms.correctOption === o.letter && (
                   <span className="q-tag text-q-green/90 ml-auto" title="Mark-scheme answer">✓</span>
                 )}
               </div>
@@ -173,33 +242,12 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
           </div>
         )}
         {q.type === "mcq" && q.optionsFigure && (
-           
-          <img src={q.optionsFigure.path} alt={`Options for question ${q.number}, ${q.session}`} className="q-fig mt-3 max-h-56 w-auto max-w-full" />
+          <img src={q.optionsFigure.path} alt={`Options for question ${q.number}, ${q.session}`} className="q-fig mt-3 max-h-56 w-auto max-w-full" loading="lazy" />
         )}
       </div>
 
       {/* mark scheme reveal */}
-      {showMs && (
-        <div className="mx-4 mb-4 rounded-lg border border-q-amber/20 bg-q-amber/[0.045] px-4 py-3">
-          <div className="q-label text-q-amber/80 mb-2">Mark scheme{q.ms.total != null ? ` · ${q.ms.total} marks` : ""}</div>
-          {q.ms.correctOption && (
-            <div className="text-[12.5px] text-q-ink/90 mb-1.5">
-              Correct answer: <span className="text-q-green font-semibold">{q.ms.correctOption}</span>
-            </div>
-          )}
-          {q.ms.lines.map((l, i) => (
-            <div key={i} className="flex gap-2.5 py-1 border-t border-q-amber/10 first:border-0">
-              {l.part && l.part !== String(q.number) && (
-                <span className="q-tag text-q-amber/70 shrink-0 pt-0.5">{l.part}</span>
-              )}
-              <span className="text-[12px] leading-relaxed text-q-ink/75 flex-1">
-                <RichText text={l.answer} />
-              </span>
-              {l.mark != null && <span className="q-tag text-q-faint shrink-0 pt-0.5">({l.mark})</span>}
-            </div>
-          ))}
-        </div>
-      )}
+      {showMs && <MsReveal q={q} />}
     </div>
   );
 }

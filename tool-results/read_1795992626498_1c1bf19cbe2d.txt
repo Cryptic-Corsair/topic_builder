@@ -1,0 +1,781 @@
+     1→"""
+     2→Quanta ingestion engine — WPH11 (Edexcel IAL Physics Unit 1)
+     3→Parses official Pearson question papers + mark schemes into verified question records.
+     4→
+     5→Accuracy strategy:
+     6→  - coordinate-aware line reconstruction (superscript/subscript via span flags + geometry)
+     7→  - deterministic question segmentation anchored on "(Total for Question N = M marks)"
+     8→  - figure/table regions detected from vector drawings + images, absorbed into crops
+     9→  - artifact stripping (headers, margins, dotted answer lines, watermark text, glyph junk)
+    10→  - invariant checks (marks sums, numbering continuity, figure presence, MS linkage)
+    11→"""
+    12→import fitz
+    13→import json
+    14→import re
+    15→import os
+    16→import sys
+    17→from dataclasses import dataclass
+    18→
+    19→SRC = "/home/z/my-project/pipeline/sources"
+    20→OUT = "/home/z/my-project/pipeline/bank"
+    21→
+    22→TOTAL_RE = re.compile(r"\(Total for Question (\d+) = (\d+) marks?\)")
+    23→PART_RE = re.compile(r"^\(?\*?\s*([a-h])\)[\t ]*(.*)$")
+    24→SUBPART_RE = re.compile(r"^\(([ivx]{1,4})\)[\t ]*(.*)$")
+    25→LETTER_RE = re.compile(r"^[\t ]*([A-D])[\t ]+(.*)$")
+    26→LETTER_ONLY_RE = re.compile(r"^[\t ]*([A-D])[\t ]*$")
+    27→LETTER_LOOSE_RE = re.compile(r"^([A-D])([\t\s^_(].*)?$")
+    28→MARK_TOK_RE = re.compile(r"^\((\d+)\)$")
+    29→DOTS_RE = re.compile(r"\.{6,}")
+    30→SUPSUB_LEAD_RE = re.compile(r"^[\t ]*[\^\_]?\{")
+    31→
+    32→ARTIFACTS = [
+    33→    "DO NOT WRITE IN THIS AREA",
+    34→    "Turn over",
+    35→    "BLANK PAGE",
+    36→    "Pearson Edexcel Level",
+    37→    "Paper Reference",
+    38→    "You must have:",
+    39→    "Total Marks",
+    40→    "Instructions",
+    41→    "Information",
+    42→    "Advice",
+    43→    "Answer ALL questions",
+    44→    "SECTION A",
+    45→    "SECTION B",
+    46→    "For questions 1–10",
+    47→    "Answer ALL questions in the spaces provided",
+    48→]
+    49→
+    50→
+    51→@dataclass
+    52→class Line:
+    53→    page: int
+    54→    x0: float
+    55→    y0: float
+    56→    x1: float
+    57→    y1: float
+    58→    text: str
+    59→    size: float = 10.0
+    60→
+    61→    def rect(self):
+    62→        return fitz.Rect(self.x0, self.y0, self.x1, self.y1)
+    63→
+    64→
+    65→def span_marker(spans):
+    66→    """Rebuild line text from spans, marking super/subscripts with ^{} _{}."""
+    67→    if not spans:
+    68→        return ""
+    69→    max_size = max(s["size"] for s in spans)
+    70→    parts = []
+    71→    for s in sorted(spans, key=lambda s: s["bbox"][0]):
+    72→        text = s["text"]
+    73→        if not text.strip():
+    74→            parts.append(" " if parts else "")
+    75→            continue
+    76→        flags = s.get("flags", 0)
+    77→        small = s["size"] < 0.78 * max_size
+    78→        if small and (flags & 1):
+    79→            parts.append("^{" + text.strip() + "}")
+    80→        elif small:
+    81→            parts.append("_{" + text.strip() + "}")
+    82→        else:
+    83→            parts.append(text)
+    84→    return "".join(parts)
+    85→
+    86→
+    87→def clean_raw(raw):
+    88→    """Strip glyph junk (private-use area, zero-width chars)."""
+    89→    out = []
+    90→    for ch in raw:
+    91→        o = ord(ch)
+    92→        if 0xE000 <= o <= 0xF8FF:  # private use area (wingdings boxes/bullets)
+    93→            continue
+    94→        if ch in "\u200b\u200c\u200d\ufeff":
+    95→            continue
+    96→        out.append(ch)
+    97→    return "".join(out)
+    98→
+    99→
+   100→def extract_lines(page, pno):
+   101→    """Return artifact-free Lines for a page."""
+   102→    d = page.get_text("dict")
+   103→    lines = []
+   104→    for block in d["blocks"]:
+   105→        if block.get("type", 0) != 0:
+   106→            continue
+   107→        for ln in block.get("lines", []):
+   108→            spans = [s for s in ln.get("spans", []) if s["text"] is not None]
+   109→            if not spans:
+   110→                continue
+   111→            raw = clean_raw("".join(s["text"] for s in spans))
+   112→            text = span_marker(spans)
+   113→            text = clean_raw(text)
+   114→            bbox = fitz.Rect(ln["bbox"])
+   115→            max_size = max(s["size"] for s in spans)
+   116→            if bbox.x0 > 558 or bbox.x1 < 33:      # vertical margin strips
+   117→                continue
+   118→            if bbox.y1 > 800:                       # footer zone
+   119→                t = raw.strip()
+   120→                if (re.search(r"^\*?P\d+A\d*\*?$", t) or "Turn over" in t or "©20" in t
+   121→                        or re.match(r"^\d{1,2}$", t) or "Pearson Education" in t or "H:1/1/1" in t):
+   122→                    continue
+   123→            if bbox.y1 < 50:                        # header zone
+   124→                continue
+   125→            if DOTS_RE.search(raw):                 # dotted answer lines
+   126→                t2 = DOTS_RE.sub("", raw).replace("\t", " ").strip(" |")
+   127→                if t2 and re.search(r"[A-Za-z]", t2):
+   128→                    lines.append(Line(pno, bbox.x0, bbox.y0, bbox.x1, bbox.y1, t2.strip(), max_size))
+   129→                continue
+   130→            if not text.strip():
+   131→                continue
+   132→            lines.append(Line(pno, bbox.x0, bbox.y0, bbox.x1, bbox.y1, text, max_size))
+   133→    lines.sort(key=lambda l: (l.page, round(l.y0), l.x0))
+   134→    # merge super/subscript fragments into their base line. Fragments may sort
+   135→    # BEFORE the base line (raised bbox), so pair them with the following line
+   136→    # when their row overlaps it.
+   137→    merged = []
+   138→    i = 0
+   139→    n = len(lines)
+   140→    while i < n:
+   141→        l = lines[i]
+   142→        if merged and l.page == merged[-1].page and l.y0 < merged[-1].y1 + 2 and SUPSUB_LEAD_RE.match(l.text):
+   143→            prev = merged[-1]
+   144→            merged[-1] = Line(prev.page, min(prev.x0, l.x0), prev.y0, max(prev.x1, l.x1), max(prev.y1, l.y1),
+   145→                              prev.text.rstrip() + " " + l.text.strip(), prev.size)
+   146→            i += 1
+   147→            continue
+   148→        # sup/sub fragment preceding its base line (fragment bbox is raised, so it
+   149→        # sorts first): pair it with the following line when their rows overlap
+   150→        if i + 1 < n and lines[i + 1].page == l.page and lines[i + 1].y0 <= l.y1 and l.x0 > lines[i + 1].x1 - 30:
+   151→            is_marker = bool(SUPSUB_LEAD_RE.match(l.text))
+   152→            small = l.size < lines[i + 1].size * 0.82 and len(l.text.strip()) <= 12
+   153→            if is_marker or small:
+   154→                nxt = lines[i + 1]
+   155→                if is_marker:
+   156→                    text = nxt.text.rstrip() + " " + l.text.strip()
+   157→                else:
+   158→                    row_h = max(nxt.y1 - nxt.y0, 1)
+   159→                    kind = "^" if (l.y0 - nxt.y0) <= row_h * 0.45 else "_"
+   160→                    text = nxt.text.rstrip() + kind + "{" + l.text.strip() + "}"
+   161→                merged.append(Line(nxt.page, nxt.x0, nxt.y0, max(nxt.x1, l.x1), max(nxt.y1, l.y1),
+   162→                                   text, nxt.size))
+   163→                i += 2
+   164→                continue
+   165→        merged.append(l)
+   166→        i += 1
+   167→    # second pass: base line followed by same-row fragment
+   168→    out = []
+   169→    for l in merged:
+   170→        if out and l.page == out[-1].page and l.y0 < out[-1].y1 + 2:
+   171→            prev = out[-1]
+   172→            if SUPSUB_LEAD_RE.match(l.text):
+   173→                out[-1] = Line(prev.page, min(prev.x0, l.x0), prev.y0, max(prev.x1, l.x1), max(prev.y1, l.y1),
+   174→                               prev.text.rstrip() + " " + l.text.strip(), prev.size)
+   175→                continue
+   176→            if l.size < prev.size * 0.82 and len(l.text.strip()) <= 12 and l.x0 > prev.x1 - 30:
+   177→                row_h = max(prev.y1 - prev.y0, 1)
+   178→                kind = "^" if (l.y0 - prev.y0) <= row_h * 0.45 else "_"
+   179→                out[-1] = Line(prev.page, min(prev.x0, l.x0), prev.y0, max(prev.x1, l.x1), max(prev.y1, l.y1),
+   180→                               prev.text.rstrip() + kind + "{" + l.text.strip() + "}", prev.size)
+   181→                continue
+   182→        out.append(l)
+   183→    return out
+   184→
+   185→
+   186→def is_artifact(line):
+   187→    t = line.text.strip()
+   188→    if not t:
+   189→        return True
+   190→    for a in ARTIFACTS:
+   191→        if a in t and len(t) < len(a) + 30:
+   192→            return True
+   193→    if re.match(r"^\*?P\d+A\d*\*", t):
+   194→        return True
+   195→    if TOTAL_RE.search(t):
+   196→        return True
+   197→    if not re.search(r"[A-Za-z0-9]", t):
+   198→        return True
+   199→    return False
+   200→
+   201→
+   202→def _cluster_has_strokes(page, rect, min_items):
+   203→    """True if the rect contains substantial vector strokes (a real diagram)."""
+   204→    n = 0
+   205→    for d in page.get_drawings():
+   206→        r = d["rect"]
+   207→        if rect.contains(r) or rect.intersects(r):
+   208→            n += len(d["items"])
+   209→    return n >= min_items
+   210→
+   211→
+   212→def clusters_from_drawings(page, y0, y1, y_limit=None):
+   213→    """Union clusters of vector drawings + raster images within a y-span of a page."""
+   214→    rects = []
+   215→    for d in page.get_drawings():
+   216→        r = d["rect"]
+   217→        if r.width <= 0.5 and r.height <= 0.5:
+   218→            continue
+   219→        if r.x0 > 555 or r.x1 < 34:
+   220→            continue
+   221→        if r.width * r.height > 0.55 * 560 * 760:
+   222→            continue
+   223→        if r.y1 < y0 or r.y0 > y1:
+   224→            continue
+   225→        rects.append(fitz.Rect(r))
+   226→    for im in page.get_image_info():
+   227→        bb = fitz.Rect(im["bbox"])
+   228→        if bb.x0 > 555 or bb.x1 < 34 or bb.width < 4 or bb.height < 4:
+   229→            continue
+   230→        if bb.y1 < y0 or bb.y0 > y1:
+   231→            continue
+   232→        rects.append(bb)
+   233→    if not rects:
+   234→        return []
+   235→    gap = 9.0
+   236→    changed = True
+   237→    while changed:
+   238→        changed = False
+   239→        out = []
+   240→        for r in rects:
+   241→            merged = False
+   242→            for i, o in enumerate(out):
+   243→                ex = fitz.Rect(o.x0 - gap, o.y0 - gap, o.x1 + gap, o.y1 + gap)
+   244→                if ex.intersects(r):
+   245→                    out[i] = fitz.Rect(o) | fitz.Rect(r)
+   246→                    merged = True
+   247→                    changed = True
+   248→                    break
+   249→            if not merged:
+   250→                out.append(fitz.Rect(r))
+   251→        rects = out
+   252→    result = []
+   253→    for r in rects:
+   254→        if r.width < 24 or r.height < 14:
+   255→            continue
+   256→        # junk: bottom-right "Turn over" box, top/bottom margin decorations
+   257→        if r.y0 > 742 and r.x0 > 430:
+   258→            continue
+   259→        if r.width * r.height > 0.42 * 520 * 750:
+   260→            continue
+   261→        if y_limit is not None and r.y1 > y_limit:
+   262→            r = fitz.Rect(r.x0, r.y0, r.x1, min(r.y1, y_limit))
+   263→            if r.height < 14:
+   264→                continue
+   265→        result.append(r)
+   266→    return result
+   267→
+   268→
+   269→def absorb_lines(lines, bbox, pno=None):
+   270→    """Lines belonging to a figure: same page, intersecting the bbox (2-pass expansion),
+   271→    excluding wide prose, structural part lines and margin mark tokens."""
+   272→    keep, absorbed = [], []
+   273→    content_w = 500
+   274→    lines = [l for l in lines if pno is None or l.page == pno]
+   275→    bb = fitz.Rect(bbox)
+   276→    taken = []
+   277→    for _pass in range(2):
+   278→        ex = fitz.Rect(bb.x0 - 9, bb.y0 - 9, bb.x1 + 9, bb.y1 + 9)
+   279→        taken = []
+   280→        for l in lines:
+   281→            r = l.rect()
+   282→            if not ex.intersects(r):
+   283→                continue
+   284→            if DOTS_RE.search(l.text) or is_artifact(l):
+   285→                continue
+   286→            t2 = l.text.strip().lstrip("*\t ")
+   287→            if PART_RE.match(t2) or SUBPART_RE.match(t2):
+   288→                continue
+   289→            if MARK_TOK_RE.match(l.text.strip()) and l.x0 > 440:
+   290→                continue
+   291→            prose = (r.x1 - r.x0) > 0.72 * content_w
+   292→            short = (r.x1 - r.x0) <= 0.72 * content_w
+   293→            fully = ex.contains(r)
+   294→            # narrow lines are paragraph continuations: only take if fully inside
+   295→            if l.x0 < 90 and not fully:
+   296→                continue
+   297→            if prose and not fully:
+   298→                continue
+   299→            taken.append(l)
+   300→        if not taken:
+   301→            break
+   302→        for l in taken:
+   303→            bb |= l.rect()
+   304→    keep = [l for l in lines if l not in taken]
+   305→    absorbed = taken
+   306→    return keep, absorbed, fitz.Rect(bb)
+   307→
+   308→
+   309→def _clip_vs_prose(seg, absorbed, bb, pno=None):
+   310→    """Shrink the crop rect away from unabsorbed prose rows poking into its
+   311→    top/bottom bands (wide paragraphs or indented continuation lines)."""
+   312→    absorbed_ids = set(id(l) for l in absorbed)
+   313→    bb = fitz.Rect(bb)
+   314→    h = max(bb.y1 - bb.y0, 1)
+   315→    for l in seg:
+   316→        if pno is not None and l.page != pno:
+   317→            continue
+   318→        if id(l) in absorbed_ids:
+   319→            continue
+   320→        r = l.rect()
+   321→        if not bb.intersects(r):
+   322→            continue
+   323→        wide = (r.x1 - r.x0) > 0.72 * 500
+   324→        continuation = 55 <= r.x0 <= 86
+   325→        if not (wide or continuation):
+   326→            continue
+   327→        cand = fitz.Rect(bb)
+   328→        # line sits in the top band of the crop
+   329→        if r.y1 <= bb.y0 + 0.32 * h:
+   330→            cand.y0 = max(cand.y0, r.y1 + 1)
+   331→        # line sits in the bottom band of the crop
+   332→        elif r.y0 >= bb.y1 - 0.32 * h:
+   333→            cand.y1 = min(cand.y1, r.y0 - 1)
+   334→        # only accept the clip if the rect stays a sane figure size
+   335→        if cand.y1 - cand.y0 >= 14 and cand.x1 - cand.x0 >= 24:
+   336→            bb = cand
+   337→            h = max(bb.y1 - bb.y0, 1)
+   338→    return bb
+   339→
+   340→
+   341→def crop_figure(doc, page_rects, path, zoom=2.6):
+   342→    crops = []
+   343→    total_w = total_h = 0
+   344→    for pno, r in page_rects:
+   345→        pix = doc[pno].get_pixmap(matrix=fitz.Matrix(zoom, zoom), clip=r)
+   346→        crops.append(pix)
+   347→        total_w = max(total_w, pix.width)
+   348→        total_h += pix.height + (6 if len(crops) > 1 else 0)
+   349→    if len(crops) == 1:
+   350→        crops[0].save(path)
+   351→    else:
+   352→        img = fitz.Pixmap(fitz.csRGB, fitz.IRect(0, 0, total_w, total_h))
+   353→        y = 0
+   354→        for p in crops:
+   355→            img.copy(p, fitz.IRect(0, y, p.width, y + p.height))
+   356→            y += p.height + 6
+   357→        img.save(path)
+   358→
+   359→
+   360→def line_with(l, text):
+   361→    return Line(l.page, l.x0, l.y0, l.x1, l.y1, text, l.size)
+   362→
+   363→
+   364→def parse_qp(path, session_key):
+   365→    doc = fitz.open(path)
+   366→    all_lines = []
+   367→    for pno in range(len(doc)):
+   368→        all_lines.extend(extract_lines(doc[pno], pno))
+   369→
+   370→    anchors = [(i, int(m.group(1)), int(m.group(2)))
+   371→               for i, l in enumerate(all_lines) if (m := TOTAL_RE.search(l.text))]
+   372→    if not anchors:
+   373→        raise RuntimeError("no anchors found")
+   374→
+   375→    # front-matter cutoff: drop everything before Question 1 starts
+   376→    q1_idx = next((i for i, l in enumerate(all_lines[:anchors[0][0]])
+   377→                   if re.match(r"^1[\t ]+\s*\S", l.text)), None)
+   378→    if q1_idx is None:
+   379→        q1_idx = next((i for i, l in enumerate(all_lines[:anchors[0][0]])
+   380→                       if "SECTION A" in l.text), 0)
+   381→    all_lines = all_lines[q1_idx:]
+   382→    anchors = [(i - q1_idx, qn, mk) for i, qn, mk in anchors]
+   383→
+   384→    results = []
+   385→    prev_end = 0
+   386→    os.makedirs(f"{OUT}/{session_key}/figures", exist_ok=True)
+   387→    fig_counter = 0
+   388→
+   389→    for ai, qnum, marks in anchors:
+   390→        seg = [l for l in all_lines[prev_end:ai] if not is_artifact(l)]
+   391→        prev_end = ai + 1
+   392→        if not seg:
+   393→            continue
+   394→        mcq = qnum <= 10
+   395→
+   396→        # ---- MCQ: anchor stem/option split on the first option-letter line ----
+   397→        opt_y = None
+   398→        if mcq:
+   399→            for l in seg:
+   400→                if 66 <= l.x0 <= 115 and LETTER_LOOSE_RE.match(l.text):
+   401→                    opt_y = l.y0
+   402→                    break
+   403→        stem_lines = [l for l in seg if (opt_y is None or l.y0 < opt_y)]
+   404→        zone_lines = [l for l in seg if (opt_y is not None and l.y0 >= opt_y)]
+   405→
+   406→        # ---- figures ----
+   407→        qfigs = []
+   408→        if mcq:
+   409→            pages = sorted(set(l.page for l in seg))
+   410→            for pno in pages:
+   411→                ys = [l.y0 for l in seg if l.page == pno]
+   412→                ye = [l.y1 for l in seg if l.page == pno]
+   413→                limit = (opt_y - 3) if (opt_y is not None and any(l.page == pno and l.y0 >= opt_y for l in seg)) else None
+   414→                for c in clusters_from_drawings(doc[pno], min(ys) - 2, max(ye) + 2, y_limit=limit):
+   415→                    keep, absorbed, fbb = absorb_lines(seg, c, pno=pno)
+   416→                    # skip standalone "Not to scale" boxes: keep the text instead
+   417→                    if absorbed and all(re.match(r"^Not to scale\.?$", clean_text(l.text)) for l in absorbed) \
+   418→                            and c.width < 130 and c.height < 45 and not _cluster_has_strokes(doc[pno], c, 12):
+   419→                        continue
+   420→                    if not absorbed and not (c.width >= 40 and c.height >= 24):
+   421→                        continue
+   422→                    fbb = _clip_vs_prose(seg, absorbed, fbb, pno=pno)
+   423→                    fig_counter += 1
+   424→                    fpath = f"{OUT}/{session_key}/figures/Q{qnum}_f{fig_counter}.png"
+   425→                    bb = fitz.Rect(fbb)
+   426→                    crop_figure(doc, [(pno, bb)], fpath)
+   427→                    absorbed_ids = set(id(l) for l in absorbed)
+   428→                    stem_lines = [l for l in stem_lines if id(l) not in absorbed_ids]
+   429→                    zone_lines = [l for l in zone_lines if id(l) not in absorbed_ids]
+   430→                    seg = [l for l in seg if id(l) not in absorbed_ids]
+   431→                    qfigs.append({"path": fpath, "page": pno, "rect": [round(v, 1) for v in bb]})
+   432→        else:
+   433→            pages = sorted(set(l.page for l in seg))
+   434→            for pno in pages:
+   435→                ys = [l.y0 for l in seg if l.page == pno]
+   436→                ye = [l.y1 for l in seg if l.page == pno]
+   437→                for c in clusters_from_drawings(doc[pno], min(ys) - 2, max(ye) + 2):
+   438→                    keep, absorbed, fbb = absorb_lines(seg, c, pno=pno)
+   439→                    if absorbed and all(re.match(r"^Not to scale\.?$", clean_text(l.text)) for l in absorbed) \
+   440→                            and c.width < 130 and c.height < 45 and not _cluster_has_strokes(doc[pno], c, 12):
+   441→                        continue
+   442→                    if not absorbed and not (c.width >= 40 and c.height >= 24):
+   443→                        continue
+   444→                    fbb = _clip_vs_prose(seg, absorbed, fbb, pno=pno)
+   445→                    fig_counter += 1
+   446→                    fpath = f"{OUT}/{session_key}/figures/Q{qnum}_f{fig_counter}.png"
+   447→                    bb = fitz.Rect(fbb)
+   448→                    crop_figure(doc, [(pno, bb)], fpath)
+   449→                    absorbed_ids = set(id(l) for l in absorbed)
+   450→                    stem_lines = [l for l in stem_lines if id(l) not in absorbed_ids]
+   451→                    zone_lines = [l for l in zone_lines if id(l) not in absorbed_ids]
+   452→                    seg = [l for l in seg if id(l) not in absorbed_ids]
+   453→                    qfigs.append({"path": fpath, "page": pno, "rect": [round(v, 1) for v in bb]})
+   454→
+   455→        # ---- MCQ options ----
+   456→        options = []
+   457→        options_fig = None
+   458→        if mcq:
+   459→            # letter-window lines: letters + any fraction/formula fragments stacked near them
+   460→            window_lines = [l for l in zone_lines if 66 <= l.x0 <= 115]
+   461→            letters = []
+   462→            strays = []
+   463→            for l in zone_lines:
+   464→                lm = LETTER_RE.match(l.text) if 66 <= l.x0 <= 115 else None
+   465→                lo = LETTER_ONLY_RE.match(l.text) if 66 <= l.x0 <= 115 else None
+   466→                if lm:
+   467→                    letters.append({"letter": lm.group(1), "text": lm.group(2).strip(), "line": l})
+   468→                elif lo:
+   469→                    letters.append({"letter": lo.group(1), "text": "", "line": l})
+   470→                else:
+   471→                    strays.append(l)
+   472→            clean = (len(letters) == 4 and len(window_lines) == 4
+   473→                     and all(o["text"] for o in letters)
+   474→                     and [o["letter"] for o in letters] == ["A", "B", "C", "D"])
+   475→            if clean:
+   476→                # attach wrapped continuation lines to their option
+   477→                options = []
+   478→                for oi, o in enumerate(letters):
+   479→                    nxt_y = letters[oi + 1]["line"].y0 if oi + 1 < len(letters) else 10**9
+   480→                    cont = [s for s in strays
+   481→                            if s is not o["line"]
+   482→                            and s.y1 > o["line"].y1 - 4 and s.y0 < nxt_y + 2
+   483→                            and s.x0 > 115]
+   484→                    txt = o["text"] + (" " + " ".join(clean_text(s.text) for s in cont) if cont else "")
+   485→                    options.append({"letter": o["letter"], "text": txt.strip()})
+   486→            elif True:
+   487→                # crop the whole options zone as image (tables, fractions, stacked symbols)
+   488→                fig_counter += 1
+   489→                fpath = f"{OUT}/{session_key}/figures/Q{qnum}_options.png"
+   490→                bb = fitz.Rect()
+   491→                for l in zone_lines:
+   492→                    bb |= l.rect()
+   493→                for pno in sorted(set(l.page for l in zone_lines)):
+   494→                    for c in clusters_from_drawings(doc[pno], min(l.y0 for l in zone_lines if l.page == pno) - 2,
+   495→                                                    max(l.y1 for l in zone_lines if l.page == pno) + 2):
+   496→                        bb |= c
+   497→                bb.x0 = min(bb.x0, 60)
+   498→                bb.x1 = max(bb.x1, 545)
+   499→                crop_figure(doc, [(seg[0].page, bb)], fpath)
+   500→                options_fig = {"path": fpath, "page": seg[0].page, "rect": [round(v, 1) for v in bb]}
+   501→
+   502→        # ---- written parts ----
+   503→        parts = []
+   504→        cur_part = None
+   505→        cur_sub = None
+   506→        first_part_idx = None
+   507→        if not mcq:
+   508→            for si, l in enumerate(seg):
+   509→                t = l.text.strip()
+   510→                if MARK_TOK_RE.match(t) and l.x0 > 455:
+   511→                    tgt = cur_sub or cur_part
+   512→                    if tgt is not None:
+   513→                        tgt["marks"] = int(MARK_TOK_RE.match(t).group(1))
+   514→                    continue
+   515→                t2 = t.lstrip("*\t ")
+   516→                pm = PART_RE.match(t2) if l.x0 < 130 else None
+   517→                sm = SUBPART_RE.match(t2) if l.x0 < 130 else None
+   518→                if pm:
+   519→                    if first_part_idx is None:
+   520→                        first_part_idx = si
+   521→                    cur_part = {"label": pm.group(1), "marks": None, "qwc": "*" in t,
+   522→                                "lines": [], "subparts": []}
+   523→                    cur_sub = None
+   524→                    parts.append(cur_part)
+   525→                    if pm.group(2):
+   526→                        cur_part["lines"].append(line_with(l, pm.group(2)))
+   527→                    continue
+   528→                if sm and cur_part is not None:
+   529→                    cur_sub = {"label": sm.group(1), "marks": None, "lines": []}
+   530→                    cur_part["subparts"].append(cur_sub)
+   531→                    if sm.group(2):
+   532→                        cur_sub["lines"].append(line_with(l, sm.group(2)))
+   533→                    continue
+   534→                if cur_sub is not None:
+   535→                    cur_sub["lines"].append(line_with(l, t))
+   536→                elif cur_part is not None:
+   537→                    cur_part["lines"].append(line_with(l, t))
+   538→                else:
+   539→                    parts.append({"label": None, "marks": None, "qwc": False,
+   540→                                  "lines": [line_with(l, t)], "subparts": []})
+   541→                    cur_part = parts[-1]
+   542→                    cur_sub = None
+   543→            # single-part question (no lettered parts): the body lives in the part,
+   544→            # stem is emptied to avoid double-rendering
+   545→            if len(parts) == 1 and parts[0]["label"] is None:
+   546→                parts[0]["marks"] = marks
+   547→                stem_lines = []
+   548→            if first_part_idx is not None:
+   549→                stem_lines = [l for l in seg[:first_part_idx]]
+   550→        else:
+   551→            parts.append({"label": None, "marks": 1, "qwc": False,
+   552→                          "lines": [], "subparts": []})
+   553→
+   554→        results.append({
+   555→            "number": qnum,
+   556→            "totalMarks": marks,
+   557→            "type": "mcq" if mcq else "written",
+   558→            "stem": stem_lines,
+   559→            "options": options,
+   560→            "optionsFigure": options_fig,
+   561→            "parts": parts,
+   562→            "figures": qfigs,
+   563→            "pageSpan": [seg[0].page + 1, seg[-1].page + 1],
+   564→        })
+   565→    return doc, results
+   566→
+   567→
+   568→def clean_text(t):
+   569→    t = t.replace("\t", " ")
+   570→    t = re.sub(r"\s+", " ", t)
+   571→    return t.strip()
+   572→
+   573→
+   574→def finalize(q):
+   575→    rec = {
+   576→        "number": q["number"],
+   577→        "totalMarks": q["totalMarks"],
+   578→        "type": q["type"],
+   579→        "options": q["options"],
+   580→        "optionsFigure": q["optionsFigure"],
+   581→        "figures": q["figures"],
+   582→        "pageSpan": q["pageSpan"],
+   583→        "stem": [clean_text(l.text) for l in q["stem"] if clean_text(l.text)],
+   584→        "parts": [],
+   585→    }
+   586→    # strip the leading source question number from the first rendered line
+   587→    if rec["stem"]:
+   588→        rec["stem"][0] = re.sub(r"^\d{1,2}[\t ]+", "", rec["stem"][0])
+   589→    elif rec["parts"] and rec["parts"][0]["label"] is None and rec["parts"][0]["lines"]:
+   590→        rec["parts"][0]["lines"][0] = re.sub(r"^\d{1,2}[\t ]+", "", rec["parts"][0]["lines"][0])
+   591→    parts = q["parts"]
+   592→    # drop a leading unlabeled part when lettered parts exist (its lines are already in stem)
+   593→    if len(parts) > 1 and parts[0]["label"] is None:
+   594→        parts = parts[1:]
+   595→    for p in parts:
+   596→        pp = {
+   597→            "label": p["label"], "marks": p["marks"], "qwc": p["qwc"],
+   598→            "lines": [clean_text(l.text) for l in p["lines"] if clean_text(l.text)],
+   599→            "subparts": [],
+   600→        }
+   601→        for sp in p["subparts"]:
+   602→            pp["subparts"].append({
+   603→                "label": sp["label"], "marks": sp["marks"],
+   604→                "lines": [clean_text(l.text) for l in sp["lines"] if clean_text(l.text)],
+   605→            })
+   606→        rec["parts"].append(pp)
+   607→    return rec
+   608→
+   609→
+   610→def parse_ms(path):
+   611→    """Anchor-based MS parser: rows anchored on question-number cell entries.
+   612→    Works for both bordered (2025) and borderless (2024) table styles."""
+   613→    doc = fitz.open(path)
+   614→    QCELL_RE = re.compile(r"^(\d{1,2})(\([a-h]\))?(\([ivx]{1,4}\))?(\([ivx]{1,4}\))?\s*$")
+   615→    TOT_RE = re.compile(r"Total for question (\d+)", re.I)
+   616→    MRKTOK_RE = re.compile(r"^\((\d+)\)$")
+   617→
+   618→    # collect line-level entries per page
+   619→    pages = []
+   620→    for pno in range(len(doc)):
+   621→        d = doc[pno].get_text("dict")
+   622→        entries = []  # (page, y0, y1, x0, x1, text)
+   623→        for block in d["blocks"]:
+   624→            if block.get("type", 0) != 0:
+   625→                continue
+   626→            for ln in block.get("lines", []):
+   627→                spans = [s for s in ln.get("spans", []) if s["text"] and s["text"].strip()]
+   628→                if not spans:
+   629→                    continue
+   630→                text = "".join(s["text"] for s in spans).strip()
+   631→                bbox = ln["bbox"]
+   632→                if bbox[1] < 40 or bbox[3] > 800:
+   633→                    continue
+   634→                entries.append({"p": pno, "y0": bbox[1], "y1": bbox[3], "x0": bbox[0], "x1": bbox[2], "t": text})
+   635→        pages.append(entries)
+   636→
+   637→    questions = {}
+   638→    cur_q = None
+   639→    open_row = None  # {q, part, answer_lines, marks}
+   640→
+   641→    def flush():
+   642→        nonlocal open_row
+   643→        if open_row and open_row["answer"]:
+   644→            questions.setdefault(open_row["q"], {"lines": [], "total": None})
+   645→            questions[open_row["q"]]["lines"].append({
+   646→                "part": open_row["part"],
+   647→                "answer": " ".join(open_row["answer"]),
+   648→                "marks": open_row["marks"],
+   649→            })
+   650→        open_row = None
+   651→
+   652→    used_ids = set()
+   653→    for pno, entries in enumerate(pages):
+   654→        # anchors on this page
+   655→        anchors = []
+   656→        tot_ys = []
+   657→        for e in entries:
+   658→            m = QCELL_RE.match(e["t"]) if e["x0"] < 116 else None
+   659→            if m:
+   660→                anchors.append((e["y0"], int(m.group(1)), e["t"]))
+   661→            mt = TOT_RE.search(e["t"])
+   662→            if mt and e["x0"] < 300:
+   663→                tot_ys.append((e["y0"], int(mt.group(1)), e))
+   664→        anchors.sort()
+   665→        events = sorted([(a[0], "anchor", a) for a in anchors] + [(t[0], "total", t) for t in tot_ys])
+   666→
+   667→        # continuation of an open row from the previous page (entries before first event)
+   668→        first_ev_y = events[0][0] if events else 0
+   669→        if open_row is not None:
+   670→            for e in entries:
+   671→                if id(e) in used_ids or e["y0"] >= first_ev_y:
+   672→                    continue
+   673→                if e["x0"] >= 117 and e["x0"] < 500:
+   674→                    open_row["answer"].append(e["t"])
+   675→                    used_ids.add(id(e))
+   676→
+   677→        # pre-assign each entry to its owning event (anchor/total with largest y <= e.y0 + 4)
+   678→        owner = {}  # id(entry) -> event index
+   679→        for e in entries:
+   680→            if e["x0"] < 116 and QCELL_RE.match(e["t"]):
+   681→                continue  # the anchor cells themselves
+   682→            best = None
+   683→            for ei, (y, kind, payload) in enumerate(events):
+   684→                if y <= e["y0"] + 4:
+   685→                    best = ei
+   686→                else:
+   687→                    break
+   688→            if best is not None:
+   689→                owner[id(e)] = best
+   690→
+   691→        grouped = {ei: [] for ei in range(len(events))}
+   692→        for e in entries:
+   693→            ei = owner.get(id(e))
+   694→            if ei is not None:
+   695→                grouped[ei].append(e)
+   696→                used_ids.add(id(e))
+   697→
+   698→        for ei, (y, kind, payload) in enumerate(events):
+   699→            mine = grouped[ei]
+   700→            if kind == "total":
+   701→                flush()
+   702→                qn = payload[1]
+   703→                questions.setdefault(qn, {"lines": [], "total": None})
+   704→                cands = [e2 for e2 in mine
+   705→                         if e2["x0"] > 460 and re.match(r"^\d{1,2}$", e2["t"].strip())]
+   706→                if cands:
+   707→                    best = min(cands, key=lambda e2: (abs(e2["y0"] - y), -e2["x0"]))
+   708→                    questions[qn]["total"] = int(best["t"].strip())
+   709→                cur_q = qn
+   710→                continue
+   711→            flush()
+   712→            y0, qn, label = payload
+   713→            part = label.strip()
+   714→            open_row = {"q": qn, "part": part, "answer": [], "marks": None}
+   715→            cur_q = qn
+   716→            for e in mine:
+   717→                if e["x0"] >= 117 and e["x0"] < 500:
+   718→                    open_row["answer"].append(e["t"])
+   719→                elif e["x0"] >= 460 and MRKTOK_RE.match(e["t"].strip()):
+   720→                    open_row["marks"] = int(MRKTOK_RE.match(e["t"].strip()).group(1))
+   721→    # final flush
+   722→    flush()
+   723→    return questions
+   724→
+   725→
+   726→def collapse_math(t):
+   727→    """Collapse doubled math glyphs (Pearson extraction artifact)."""
+   728→    def is_math(ch):
+   729→        o = ord(ch)
+   730→        return 0x1D400 <= o <= 0x1D7FF
+   731→    out = []
+   732→    i = 0
+   733→    while i < len(t):
+   734→        c = t[i]
+   735→        if i + 1 < len(t) and t[i + 1] == c and is_math(c):
+   736→            out.append(c)
+   737→            i += 2
+   738→            continue
+   739→        out.append(c)
+   740→        i += 1
+   741→    return "".join(out)
+   742→
+   743→
+   744→def main():
+   745→    sessions = {
+   746→        "2024-jan": "January 2024",
+   747→        "2024-jun": "June 2024",
+   748→        "2024-oct": "October 2024",
+   749→        "2025-jan": "January 2025",
+   750→        "2025-jun": "June 2025",
+   751→    }
+   752→    sel = sys.argv[1] if len(sys.argv) > 1 else None
+   753→    os.makedirs(OUT, exist_ok=True)
+   754→    for key, label in sessions.items():
+   755→        if sel and key != sel:
+   756→            continue
+   757→        print(f"\n=== {label} ===")
+   758→        doc, qs = parse_qp(f"{SRC}/qp-{key}.pdf", key)
+   759→        records = [finalize(q) for q in qs]
+   760→        ms = parse_ms(f"{SRC}/ms-{key}.pdf") if os.path.exists(f"{SRC}/ms-{key}.pdf") else {}
+   761→        os.makedirs(f"{OUT}/{key}", exist_ok=True)
+   762→        with open(f"{OUT}/{key}/questions.json", "w") as f:
+   763→            json.dump(records, f, indent=1, ensure_ascii=False)
+   764→        with open(f"{OUT}/{key}/ms_raw.json", "w") as f:
+   765→            json.dump({str(k): v for k, v in ms.items()}, f, indent=1, ensure_ascii=False)
+   766→        total = sum(r["totalMarks"] for r in records)
+   767→        nfig = sum(len(r["figures"]) + (1 if r["optionsFigure"] else 0) for r in records)
+   768→        opt_issues = [r["number"] for r in records if r["type"] == "mcq" and not r["options"] and not r["optionsFigure"]]
+   769→        print(f"questions: {len(records)}  totalMarks: {total}  figures+optcrops: {nfig}  optIssues: {opt_issues}")
+   770→        for r in records:
+   771→            parts = r["parts"]
+   772→            psum = sum((p["marks"] or 0) for p in parts)
+   773→            ssum = sum((s["marks"] or 0) for p in parts for s in p["subparts"])
+   774→            ok = "" if r["type"] == "mcq" or psum == 0 or psum + ssum == r["totalMarks"] else "  <-- MARK MISMATCH"
+   775→            nopts = "txt" if r["options"] else ("img" if r["optionsFigure"] else "NONE")
+   776→            print(f"  Q{r['number']:>2} [{r['type'][:3]}] {r['totalMarks']:>2}m parts={len(parts)} sum={psum}+{ssum} opts={nopts} figs={len(r['figures'])}{ok}")
+   777→
+   778→
+   779→if __name__ == "__main__":
+   780→    main()
+   781→

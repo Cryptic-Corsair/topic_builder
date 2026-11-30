@@ -1,88 +1,119 @@
 [
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q1",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 1,
-  "questionId": "2024-jun-Q1",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "An engine is used to remove water from a mine. The engine transfers energy to the",
-   "water at a rate of 180 kW and wastes energy at a rate of 60 kW.",
-   "Which of the following expressions gives the efficiency of the engine?"
-  ],
+  "topic": "Work, energy & power",
+  "topicMachine": "Work, energy & power",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "medium",
+  "difficultyNote": "pumping rate: useful/wasted power",
+  "stem": {
+   "lines": [
+    "An engine is used to remove water from a mine. The engine transfers energy to the",
+    "water at a rate of 180 kW and wastes energy at a rate of 60 kW.",
+    "Which of the following expressions gives the efficiency of the engine?"
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": {
    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q1_options.png",
-   "page": 1,
+   "page": 2,
    "rect": [
     60,
-    207.6,
-    545,
+    214.9,
+    137.3,
     344.5
    ]
   },
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "An engine is used to remove water from a mine. The engine transfers energy to the water at a rate of 180 kW and wastes energy at a rate of 60 kW. Which of the following expressions gives the efficiency of the engine?",
-  "text": "An engine is used to remove water from a mine. The engine transfers energy to the water at a rate of 180 kW and wastes energy at a rate of 60 kW. Which of the following expressions gives the efficiency of the engine? ",
-  "topic": "Work, energy & power",
-  "topicTags": [
-   "Work, energy & power",
-   "Materials — fluids"
-  ],
-  "specArea": "Mechanics — Work, Energy & Power",
-  "pageSpan": [
-   2,
-   2
-  ],
-  "difficulty": "easy",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "A",
+   "rows": [
     {
-     "part": "1",
-     "answer": "The correct answer is A ( 𝟏𝟖𝟎 𝟐𝟒𝟎) B is incorrect because 60 kW is the wasted energy C is incorrect because 60 kW is the wasted energy and 180 kW is the useful energy D is incorrect because 300 kW is the sum of the wasted and input energy",
-     "mark": null,
-     "page": null
+     "label": "1",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The correct answer is A (^{180/240}) B is incorrect because 60 kW is the wasted energy C is incorrect because 60 kW is the wasted energy and 180 kW is the useful energy D is incorrect because 300 kW is the sum of the wasted and input energy",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      4
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    2,
+    2
    ],
-   "total": null,
-   "correctOption": "A"
+   "msPages": [
+    4
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q2",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 2,
-  "questionId": "2024-jun-Q2",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "The graph shows how the velocity of an object varies with time.",
-   "Which of the following describes the motion of the object?"
-  ],
+  "topic": "Kinematics",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Motion",
+  "difficulty": "medium",
+  "difficultyNote": "v-t graph: decreasing acceleration",
+  "stem": {
+   "lines": [
+    "The graph shows how the velocity of an object varies with time.",
+    "Which of the following describes the motion of the object?"
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q2_f2.png",
+     "page": 2,
+     "rect": [
+      196.3,
+      451.6,
+      378.3,
+      565.3
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [
    {
     "letter": "A",
@@ -102,145 +133,158 @@
    }
   ],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q2_f2.png",
-    "page": 1,
-    "rect": [
-     196.3,
-     451.6,
-     378.3,
-     565.3
-    ]
-   }
-  ],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "The graph shows how the velocity of an object varies with time. Which of the following describes the motion of the object?",
-  "text": "The graph shows how the velocity of an object varies with time. Which of the following describes the motion of the object? ",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   2,
-   2
-  ],
-  "difficulty": "easy",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
     {
-     "part": "2",
-     "answer": "The correct answer is C (decreasing acceleration) A is incorrect because constant acceleration has a straight line B is incorrect because displacement is increasing D is incorrect becausedisplacement is increasing",
-     "mark": null,
-     "page": null
+     "label": "2",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The correct answer is C (decreasing acceleration) A is incorrect because constant acceleration has a straight line B is incorrect because displacement is increasing D is incorrect becausedisplacement is increasing",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      4
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    2,
+    2
    ],
-   "total": null,
-   "correctOption": "C"
+   "msPages": [
+    4
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q3",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 3,
-  "questionId": "2024-jun-Q3",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "An object is moving through a fluid.",
-   "Which row of the table states the conditions which must be met for Stokes’ law",
-   "to apply?",
-   "Size of object",
-   "Shape of object",
-   "Type of flow"
+  "topic": "Materials — fluids",
+  "topicMachine": "Materials — fluids",
+  "topicSource": "verified",
+  "specArea": "Materials — Fluids",
+  "difficulty": "easy",
+  "difficultyNote": "recall of Stokes law conditions",
+  "stem": {
+   "lines": [
+    "An object is moving through a fluid.",
+    "Which row of the table states the conditions which must be met for Stokes’ law",
+    "to apply?",
+    "Size of object Shape of object Type of flow"
+   ],
+   "figures": []
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "| any | any | turbulent"
+   },
+   {
+    "letter": "B",
+    "text": "| any | spherical | turbulent"
+   },
+   {
+    "letter": "C",
+    "text": "| small | spherical | laminar"
+   },
+   {
+    "letter": "D",
+    "text": "| small | any | laminar"
+   }
   ],
-  "options": [],
-  "optionsFigure": {
-   "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q3_options.png",
-   "page": 2,
-   "rect": [
-    60,
-    154.9,
-    545,
-    243.5
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
+    {
+     "label": "3",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The correct answer is C (small, spherical, laminar) A is incorrect because the object must be small and spherical, and there should be laminar flow B is incorrect because the object must be small and there should be laminar flow D is incorrect because the object must be spherical",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      4
+     ]
+    }
    ]
   },
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "An object is moving through a fluid. Which row of the table states the conditions which must be met for Stokes’ law to apply? Size of object Shape of object Type of flow",
-  "text": "An object is moving through a fluid. Which row of the table states the conditions which must be met for Stokes’ law to apply? Size of object Shape of object Type of flow ",
-  "topic": "Materials — fluids",
-  "topicTags": [
-   "Materials — fluids"
-  ],
-  "specArea": "Materials — Fluids",
-  "pageSpan": [
-   3,
-   3
-  ],
-  "difficulty": "easy",
-  "ms": {
-   "lines": [
-    {
-     "part": "3",
-     "answer": "The correct answer is C (small, spherical, laminar) A is incorrect because the object must be small and spherical, and there should be laminar flow B is incorrect because the object must be small and there should be laminar flow D is incorrect because the object must be spherical",
-     "mark": null,
-     "page": null
-    }
+  "provenance": {
+   "qpPages": [
+    3,
+    3
    ],
-   "total": null,
-   "correctOption": "C"
+   "msPages": [
+    4
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q4",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 4,
-  "questionId": "2024-jun-Q4",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "Which of the following expressions gives a vector quantity?"
-  ],
+  "topic": "Forces & Newton's laws",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "easy",
+  "difficultyNote": "vector expression identification",
+  "stem": {
+   "lines": [
+    "Which of the following expressions gives a vector quantity?"
+   ],
+   "figures": []
+  },
   "options": [
    {
     "letter": "A",
@@ -260,373 +304,444 @@
    }
   ],
   "optionsFigure": null,
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "Which of the following expressions gives a vector quantity?",
-  "text": "Which of the following expressions gives a vector quantity? ",
-  "topic": "Forces & Newton's laws",
-  "topicTags": [
-   "Forces & Newton's laws"
-  ],
-  "specArea": "Mechanics — Forces",
-  "pageSpan": [
-   3,
-   3
-  ],
-  "difficulty": "easy",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
     {
-     "part": "4",
-     "answer": "The correct answer is C (mass × velocity) A is incorrect because mass is a scalar B is incorrect because work is a scalar D is incorrect becauseextension is a scalar",
-     "mark": null,
-     "page": null
+     "label": "4",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The correct answer is C (mass × velocity) A is incorrect because mass is a scalar B is incorrect because work is a scalar D is incorrect becauseextension is a scalar",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      4
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    3,
+    3
    ],
-   "total": null,
-   "correctOption": "C"
+   "msPages": [
+    4
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q5",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 5,
-  "questionId": "2024-jun-Q5",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "Questions 5 and 6 refer to the information below.",
-   "A student stretches a spring of original length p to a length q by applying an increasing force. The graph",
-   "shows how the length of the spring changes as the student increases the force from zero to a magnitude R.",
-   "5 Which of the following expressions gives the stiffness of the spring?"
-  ],
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "verified",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "medium",
+  "difficultyNote": "spring stiffness from graph",
+  "stem": {
+   "lines": [
+    "Questions 5 and 6 refer to the information below.",
+    "A student stretches a spring of original length p to a length q by applying an increasing force. The graph",
+    "shows how the length of the spring changes as the student increases the force from zero to a magnitude R.",
+    "5 Which of the following expressions gives the stiffness of the spring?"
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q5_f3.png",
+     "page": 4,
+     "rect": [
+      159.7,
+      125.9,
+      435.6,
+      334.5
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [],
   "optionsFigure": {
    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q5_options.png",
-   "page": 3,
+   "page": 4,
    "rect": [
     60,
-    375.6,
-    545,
-    511.9
+    375.3,
+    144.6,
+    514.4
    ]
   },
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q5_f4.png",
-    "page": 3,
-    "rect": [
-     159.7,
-     125.9,
-     435.6,
-     334.5
-    ]
-   }
-  ],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "Questions 5 and 6 refer to the information below. A student stretches a spring of original length p to a length q by applying an increasing force. The graph shows how the length of the spring changes as the student increases the force from zero to a magnitude R. 5 Which of the following expressions gives the stiffness of the spring?",
-  "text": "Questions 5 and 6 refer to the information below. A student stretches a spring of original length p to a length q by applying an increasing force. The graph shows how the length of the spring changes as the student increases the force from zero to a magnitude R. 5 Which of the following expressions gives the stiffness of the spring? ",
-  "topic": "Materials — solids",
-  "topicTags": [
-   "Materials — solids"
-  ],
-  "specArea": "Materials — Solid Materials",
-  "pageSpan": [
-   4,
-   4
-  ],
-  "difficulty": "easy",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
     {
-     "part": "5",
-     "answer": "The correct answer is D ( 𝑹 𝒒−𝒑) A is incorrect because stiffness is not extension / force B is incorrect because stiffness is not length / force C is incorrect because stiffness is not force / length",
-     "mark": null,
-     "page": null
+     "label": "5",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The correct answer is D ( ^{R} ) q−p A is incorrect because stiffness is not extension / force B is incorrect because stiffness is not length / force C is incorrect because stiffness is not force / length",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      4
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    4,
+    4
    ],
-   "total": null,
-   "correctOption": "D"
+   "msPages": [
+    4
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q6",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 6,
-  "questionId": "2024-jun-Q6",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "Which of the following expressions gives the work done stretching the spring from its",
-   "original length p to length q?",
-   "p",
-   "R"
-  ],
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "verified",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "medium",
+  "difficultyNote": "work done stretching = strain energy",
+  "stem": {
+   "lines": [
+    "Questions 5 and 6 refer to the information below.",
+    "A student stretches a spring of original length p to a length q by applying an increasing force. The graph",
+    "shows how the length of the spring changes as the student increases the force from zero to a magnitude R.",
+    "6 Which of the following expressions gives the work done stretching the spring from its",
+    "original length p to length q?"
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q5_f3.png",
+     "page": 4,
+     "rect": [
+      159.7,
+      125.9,
+      435.6,
+      334.5
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [],
   "optionsFigure": {
    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q6_options.png",
-   "page": 3,
+   "page": 4,
    "rect": [
     60,
-    610.9,
-    545,
+    603.3,
+    174.1,
     735.5
    ]
   },
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "Which of the following expressions gives the work done stretching the spring from its original length p to length q? p R",
-  "text": "Which of the following expressions gives the work done stretching the spring from its original length p to length q? p R ",
-  "topic": "Work, energy & power",
-  "topicTags": [
-   "Work, energy & power",
-   "Materials — solids"
-  ],
-  "specArea": "Mechanics — Work, Energy & Power",
-  "pageSpan": [
-   4,
-   4
-  ],
-  "difficulty": "medium",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "B",
+   "rows": [
     {
-     "part": "6",
-     "answer": "The correct answer is B ( (𝒒−𝒑)×𝑹 𝟐 ) A is incorrect because work done ≠ ½ force × length C is incorrect because work done ≠ ½ force × (final + original length) D is incorrect because the factor of  ½ is missing",
-     "mark": null,
-     "page": null
+     "label": "6",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The correct answer is B (^{(q−p)×R}) 2 A is incorrect because work done ≠ ½ force × length C is incorrect because work done ≠ ½ force × (final + original length) D is incorrect because the factor of ½ is missing",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      4
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    4,
+    4
    ],
-   "total": null,
-   "correctOption": "B"
+   "msPages": [
+    4
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q7",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 7,
-  "questionId": "2024-jun-Q7",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "Which of the following describes the centre of gravity of an object?"
-  ],
+  "topic": "Moments & equilibrium",
+  "topicMachine": "Forces & Newton's laws",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Moments",
+  "difficulty": "easy",
+  "difficultyNote": "recall: centre of gravity definition",
+  "stem": {
+   "lines": [
+    "Which of the following describes the centre of gravity of an object?"
+   ],
+   "figures": []
+  },
   "options": [
    {
     "letter": "A",
-    "text": "the point where the mass of the object is located"
+    "text": "the point where the mass of the object is located"
    },
    {
     "letter": "B",
-    "text": "the point where the mass of the object is concentrated"
+    "text": "the point where the mass of the object is concentrated"
    },
    {
     "letter": "C",
-    "text": "the point where the weight of the object is located"
+    "text": "the point where the weight of the object is located"
    },
    {
     "letter": "D",
-    "text": "the point where the weight of the object may be considered to act"
+    "text": "the point where the weight of the object may be considered to act"
    }
   ],
   "optionsFigure": null,
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "Which of the following describes the centre of gravity of an object?",
-  "text": "Which of the following describes the centre of gravity of an object? ",
-  "topic": "Mechanics (general)",
-  "topicTags": [],
-  "specArea": "Mechanics (general)",
-  "pageSpan": [
-   5,
-   5
-  ],
-  "difficulty": "medium",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
     {
-     "part": "7",
-     "answer": "The correct answer is D (the point where the weight of the object may be considered to act) A is incorrect because mass is not a force B is incorrect because mass is not a force C is incorrect because the weight acts everywhere, centre of gravity gives an average point of action",
-     "mark": null,
-     "page": null
+     "label": "7",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The correct answer is D (the point where the weight of the object may be considered to act) A is incorrect because mass is not a force B is incorrect because mass is not a force C is incorrect because the weight acts everywhere, centre of gravity gives an average point of action",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      4
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    5,
+    5
    ],
-   "total": null,
-   "correctOption": "D"
+   "msPages": [
+    4
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q8",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 8,
-  "questionId": "2024-jun-Q8",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "A student is determining the acceleration of free-fall, g.",
-   "The student uses a stopwatch to measure the time taken for a ball bearing to fall a",
-   "measured distance.",
-   "The student calculates a value of g that is greater than 9.81 m s _{–2}.",
-   "Which of the following could be an explanation for the student’s result?"
-  ],
+  "topic": "Kinematics",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Motion",
+  "difficulty": "medium",
+  "difficultyNote": "g from stopwatch timing, error analysis",
+  "stem": {
+   "lines": [
+    "A student is determining the acceleration of free-fall, g.",
+    "The student uses a stopwatch to measure the time taken for a ball bearing to fall a",
+    "measured distance.",
+    "The student calculates a value of g that is greater than 9.81 m s^{–2}.",
+    "Which of the following could be an explanation for the student’s result?"
+   ],
+   "figures": []
+  },
   "options": [
    {
     "letter": "A",
-    "text": "The ball bearing is moving downwards when the student starts the stopwatch."
+    "text": "The ball bearing is moving downwards when the student starts the stopwatch."
    },
    {
     "letter": "B",
-    "text": "The ball bearing is moving upwards when the student starts the stopwatch."
+    "text": "The ball bearing is moving upwards when the student starts the stopwatch."
    },
    {
     "letter": "C",
-    "text": "The student starts the stopwatch before the ball bearing is dropped."
+    "text": "The student starts the stopwatch before the ball bearing is dropped."
    },
    {
     "letter": "D",
-    "text": "The student stops the stopwatch after the ball bearing lands."
+    "text": "The student stops the stopwatch after the ball bearing lands."
    }
   ],
   "optionsFigure": null,
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "A student is determining the acceleration of free-fall, g. The student uses a stopwatch to measure the time taken for a ball bearing to fall a measured distance. The student calculates a value of g that is greater than 9.81 m s _{–2}. Which of the following could be an explanation for the student’s result?",
-  "text": "A student is determining the acceleration of free-fall, g. The student uses a stopwatch to measure the time taken for a ball bearing to fall a measured distance. The student calculates a value of g that is greater than 9.81 m s _{–2}. Which of the following could be an explanation for the student’s result? ",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics",
-   "Materials — fluids"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   5,
-   5
-  ],
-  "difficulty": "medium",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "A",
+   "rows": [
     {
-     "part": "8",
-     "answer": "The correct answer is A (The ball bearing is moving downwards when the student starts the stopwatch) B is incorrect because time would be greater giving a lower value C is incorrect because time would be greater giving a lower value D is incorrect because time would be greater giving a lower value",
-     "mark": null,
-     "page": null
+     "label": "8",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The correct answer is A (The ball bearing is moving downwards when the student starts the stopwatch) B is incorrect because time would be greater giving a lower value C is incorrect because time would be greater giving a lower value D is incorrect because time would be greater giving a lower value",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      5
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    5,
+    5
    ],
-   "total": null,
-   "correctOption": "A"
+   "msPages": [
+    5
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q9",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 9,
-  "questionId": "2024-jun-Q9",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "A student attached one end of a wire to a support. The student added masses to the other",
-   "end of the wire, as shown. The student measured the corresponding extension for each",
-   "added mass.",
-   "The wire broke when the extension was small.",
-   "The student replaced the wire with a second wire made of the same material.",
-   "The second wire had a larger extension before breaking.",
-   "Which of the following produced this result?"
-  ],
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "verified",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "medium",
+  "difficultyNote": "wire stiffness vs dimensions",
+  "stem": {
+   "lines": [
+    "A student attached one end of a wire to a support. The student added masses to the other",
+    "end of the wire, as shown. The student measured the corresponding extension for each",
+    "added mass.",
+    "The wire broke when the extension was small.",
+    "The student replaced the wire with a second wire made of the same material.",
+    "The second wire had a larger extension before breaking.",
+    "Which of the following produced this result?"
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q9_f6.png",
+     "page": 6,
+     "rect": [
+      225.2,
+      110.5,
+      370.5,
+      319.8
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [
    {
     "letter": "A",
@@ -646,156 +761,163 @@
    }
   ],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q9_f7.png",
-    "page": 5,
-    "rect": [
-     225.2,
-     110.5,
-     370.5,
-     319.8
-    ]
-   }
-  ],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "A student attached one end of a wire to a support. The student added masses to the other end of the wire, as shown. The student measured the corresponding extension for each added mass. The wire broke when the extension was small. The student replaced the wire with a second wire made of the same material. The second wire had a larger extension before breaking. Which of the following produced this result?",
-  "text": "A student attached one end of a wire to a support. The student added masses to the other end of the wire, as shown. The student measured the corresponding extension for each added mass. The wire broke when the extension was small. The student replaced the wire with a second wire made of the same material. The second wire had a larger extension before breaking. Which of the following produced this result? ",
-  "topic": "Materials — solids",
-  "topicTags": [
-   "Materials — solids"
-  ],
-  "specArea": "Materials — Solid Materials",
-  "pageSpan": [
-   6,
-   6
-  ],
-  "difficulty": "hard",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "B",
+   "rows": [
     {
-     "part": "9",
-     "answer": "The correct answer is B (The second wire had a longer length) A is incorrect because the wire would break at the same extension C is incorrect because the wire would break at the same extension D is incorrect because the wire would break at a smaller extension",
-     "mark": null,
-     "page": null
+     "label": "9",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The correct answer is B (The second wire had a longer length) A is incorrect because the wire would break at the same extension C is incorrect because the wire would break at the same extension D is incorrect because the wire would break at a smaller extension",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      5
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    6,
+    6
    ],
-   "total": null,
-   "correctOption": "B"
+   "msPages": [
+    5
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q10",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 10,
-  "questionId": "2024-jun-Q10",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "A ship has a mass of 1.2 × 10 _{7} kg and has an acceleration of 0.03 m s _{–2}.",
-   "The force produced by the ship’s engine is 8.0 × 10 _{5} N.",
-   "Which of the following expressions gives the magnitude of the drag force, in N, on",
-   "the ship?"
-  ],
+  "topic": "Forces & Newton's laws",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "medium",
+  "difficultyNote": "F = ma with drag: resultant force",
+  "stem": {
+   "lines": [
+    "A ship has a mass of 1.2 × 10^{7} kg and has an acceleration of 0.03 m s^{–2}.",
+    "The force produced by the ship’s engine is 8.0 × 10^{5} N.",
+    "Which of the following expressions gives the magnitude of the drag force, in N, on",
+    "the ship?"
+   ],
+   "figures": []
+  },
   "options": [
    {
     "letter": "A",
-    "text": "8.0 × 10 _{5} – (0.03 × 1.2 × 10 _{7} )"
+    "text": "8.0 × 10^{5} – (0.03 × 1.2 × 10^{7} )"
    },
    {
     "letter": "B",
-    "text": "8.0 × 10 _{5} + (0.03 × 1.2 × 10 _{7} )"
+    "text": "8.0 × 10^{5} + (0.03 × 1.2 × 10^{7} )"
    },
    {
     "letter": "C",
-    "text": "8.0 × 10 _{5} ÷ (0.03 × 1.2 × 10 _{7} )"
+    "text": "8.0 × 10^{5} ÷ (0.03 × 1.2 × 10^{7} )"
    },
    {
     "letter": "D",
-    "text": "8.0 × 10 _{5} × (0.03 × 1.2 × 10 _{7} )"
+    "text": "8.0 × 10^{5}× (0.03 × 1.2 × 10^{7} )"
    }
   ],
   "optionsFigure": null,
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "A ship has a mass of 1.2 × 10 _{7} kg and has an acceleration of 0.03 m s _{–2}. The force produced by the ship’s engine is 8.0 × 10 _{5} N. Which of the following expressions gives the magnitude of the drag force, in N, on the ship?",
-  "text": "A ship has a mass of 1.2 × 10 _{7} kg and has an acceleration of 0.03 m s _{–2}. The force produced by the ship’s engine is 8.0 × 10 _{5} N. Which of the following expressions gives the magnitude of the drag force, in N, on the ship? ",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics",
-   "Forces & Newton's laws"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   6,
-   6
-  ],
-  "difficulty": "hard",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "A",
+   "rows": [
     {
-     "part": "10",
-     "answer": "The correct answer is A (𝟖. 𝟎× 𝟏𝟎𝟓−(𝟎. 𝟎𝟑× 𝟏. 𝟐× 𝟏𝟎𝟕)) B is incorrect because the force from the ship’s engine has been added to resultant force C is incorrect because the force from the ship’s engine has been divided by resultant force D is incorrect because the force from the ship’s engine has been multiplied by resultant force Answer",
-     "mark": null,
-     "page": null
+     "label": "10",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The correct answer is A (8. 0× 10^{5}−(0. 03× 1. 2× 10^{7})) B is incorrect because the force from the ship’s engine has been added to resultant force C is incorrect because the force from the ship’s engine has been divided by resultant force D is incorrect because the force from the ship’s engine has been multiplied by resultant force Answer | Mark",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      5,
+      6
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    6,
+    6
    ],
-   "total": null,
-   "correctOption": "A"
+   "msPages": [
+    5,
+    6
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q11",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 11,
-  "questionId": "2024-jun-Q11",
   "type": "written",
   "totalMarks": 5,
-  "stem": [
-   "A train moves up an inclined track at constant velocity. The train moves through a",
-   "vertical height of 25 m."
-  ],
+  "topic": "Work, energy & power",
+  "topicMachine": "Work, energy & power",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "medium",
+  "difficultyNote": "train on incline: GPE and power",
+  "stem": {
+   "lines": [
+    "A train moves up an inclined track at constant velocity. The train moves through a",
+    "vertical height of 25 m."
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [],
   "parts": [
    {
     "label": "a",
@@ -803,9 +925,13 @@
     "qwc": false,
     "lines": [
      "Show that the gravitational potential energy gained by the train is about 400 MJ.",
-     "mass of train = 1.7 × 10 _{6} kg"
+     "mass of train = 1.7 × 10^{6} kg"
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "11(a)"
+    ]
    },
    {
     "label": "b",
@@ -817,96 +943,144 @@
      "Calculate the work done by the engine against resistive forces.",
      "Work done ="
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "11(b)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "Show that the gravitational potential energy gained by the train is about 400 MJ. mass of train = 1.7 × 10 _{6} kg",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "The train’s engine has an output power of 20 MW. The train takes a time of 35 s to move through the vertical height of 25 m. Calculate the work done by the engine against resistive forces. Work done =",
-    "marks": 3,
-    "qwc": false
-   }
-  ],
-  "stemText": "A train moves up an inclined track at constant velocity. The train moves through a vertical height of 25 m.",
-  "text": "A train moves up an inclined track at constant velocity. The train moves through a vertical height of 25 m. Show that the gravitational potential energy gained by the train is about 400 MJ. mass of train = 1.7 × 10 _{6} kg The train’s engine has an output power of 20 MW. The train takes a time of 35 s to move through the vertical height of 25 m. Calculate the work done by the engine against resistive forces. Work done =",
-  "topic": "Work, energy & power",
-  "topicTags": [
-   "Work, energy & power"
-  ],
-  "specArea": "Mechanics — Work, Energy & Power",
-  "pageSpan": [
-   7,
-   7
-  ],
-  "difficulty": "medium",
   "ms": {
-   "lines": [
+   "total": 5,
+   "correctOption": null,
+   "rows": [
     {
-     "part": "11(a)",
-     "answer": "Use of ΔEgrav = mgΔh ΔEgrav = 420 × 106 (J) Example of calculation ΔEgrav = 1.7 × 106 kg × 9.81 N kg−1 × 25 m = 4.17 × 108 J (1) (1)",
-     "mark": null,
-     "page": null
+     "label": "11(a)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Use of ΔE_{grav} = mgΔh",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "ΔE_{grav} = 420 × 10^{6} (J) Example of calculation ΔE_{grav} = 1.7 × 10^{6} kg × 9.81 N kg^{−1} × 25 m = 4.17 × 10^{8} J",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
     },
     {
-     "part": "11(b)",
-     "answer": "Use P = W / t Use of energy conservation 2.8 × 108 J (ecf from (a)) Example of calculation W = 20 × 106 W × 35 s = 7.00 × 108 J 7.00 × 108 J −4.17 × 108 J = 2.83 × 108 J (1) (1) (1)",
-     "mark": null,
-     "page": null
+     "label": "11(b)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use P = W / t",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of energy conservation",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "2.8 × 10^{8} J (ecf from (a)) Example of calculation W = 20 × 10^{6} W × 35 s = 7.00 × 10^{8} J 7.00 × 10^{8} J −4.17 × 10^{8} J = 2.83 × 10^{8} J",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    7,
+    7
    ],
-   "total": 5,
-   "correctOption": null
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q12",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 12,
-  "questionId": "2024-jun-Q12",
   "type": "written",
   "totalMarks": 5,
-  "stem": [
-   "An iceberg is a large mass of ice that floats in seawater with most of its volume below",
-   "the surface of the seawater. The photograph shows a typical iceberg.",
-   "An iceberg can be modelled as a rectangular block of ice.",
-   "A particular iceberg has 6.7 m of its total height below the surface of the water,",
-   "as shown.",
-   "The block of ice has a horizontal cross-sectional area of 3500 m _{2}."
-  ],
+  "topic": "Materials — fluids",
+  "topicMachine": "Materials — fluids",
+  "topicSource": "verified",
+  "specArea": "Materials — Fluids",
+  "difficulty": "medium",
+  "difficultyNote": "iceberg: density and upthrust",
+  "stem": {
+   "lines": [
+    "An iceberg is a large mass of ice that floats in seawater with most of its volume below",
+    "the surface of the seawater. The photograph shows a typical iceberg.",
+    "An iceberg can be modelled as a rectangular block of ice.",
+    "A particular iceberg has 6.7 m of its total height below the surface of the water,",
+    "as shown.",
+    "The block of ice has a horizontal cross-sectional area of 3500 m^{2}."
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q12_f7.png",
+     "page": 8,
+     "rect": [
+      134.9,
+      101.3,
+      460.4,
+      322.4
+     ],
+     "position": "before"
+    },
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q12_f8.png",
+     "page": 8,
+     "rect": [
+      103.5,
+      417.5,
+      491.7,
+      703.4
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q12_f8.png",
-    "page": 7,
-    "rect": [
-     103.5,
-     423.4,
-     491.7,
-     703.4
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q12_f9.png",
-    "page": 7,
-    "rect": [
-     134.9,
-     101.3,
-     490.4,
-     341.7
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
@@ -914,10 +1088,14 @@
     "qwc": false,
     "lines": [
      "Calculate the weight of the block of ice.",
-     "density of seawater = 1.03 × 10 _{3} kg m^{–3}",
+     "density of seawater = 1.03 × 10^{3} kg m^{–3}",
      "Weight of block ="
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "12(a)"
+    ]
    },
    {
     "label": "b",
@@ -928,86 +1106,132 @@
      "A larger volume of this block is below the surface of the water.",
      "Explain why."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "12(b)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "Calculate the weight of the block of ice. density of seawater = 1.03 × 10 _{3} kg m^{–3} Weight of block =",
-    "marks": 3,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "An identical block of ice floats in water of a lower density than the seawater in (a). A larger volume of this block is below the surface of the water. Explain why.",
-    "marks": 2,
-    "qwc": false
-   }
-  ],
-  "stemText": "An iceberg is a large mass of ice that floats in seawater with most of its volume below the surface of the seawater. The photograph shows a typical iceberg. An iceberg can be modelled as a rectangular block of ice. A particular iceberg has 6.7 m of its total height below the surface of the water, as shown. The block of ice has a horizontal cross-sectional area of 3500 m _{2}.",
-  "text": "An iceberg is a large mass of ice that floats in seawater with most of its volume below the surface of the seawater. The photograph shows a typical iceberg. An iceberg can be modelled as a rectangular block of ice. A particular iceberg has 6.7 m of its total height below the surface of the water, as shown. The block of ice has a horizontal cross-sectional area of 3500 m _{2}. Calculate the weight of the block of ice. density of seawater = 1.03 × 10 _{3} kg m^{–3} Weight of block = An identical block of ice floats in water of a lower density than the seawater in (a). A larger volume of this block is below the surface of the water. Explain why.",
-  "topic": "Materials — fluids",
-  "topicTags": [
-   "Materials — fluids"
-  ],
-  "specArea": "Materials — Fluids",
-  "pageSpan": [
-   8,
-   9
-  ],
-  "difficulty": "medium",
   "ms": {
-   "lines": [
+   "total": 5,
+   "correctOption": null,
+   "rows": [
     {
-     "part": "12(a)",
-     "answer": "Calculates volume of seawater displaced Use of ρ = m / V and Use of W = mg Weight of block = 2.4 × 108 N Example of calculation Volume displaced = 3 500 m2 × 6.7 m = 2.35 × 104 m3 Mass displaced = 2.35 × 104 m3 × 1.03 × 103 kg m−3 = 2.42 × 107 kg Weight of block = weight displaced = 2.42 × 107 kg × 9.81 N kg−1 = 2.37 × 108 N (1) (1) (1)",
-     "mark": null,
-     "page": null
+     "label": "12(a)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Calculates volume of seawater displaced",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of ρ = m / V and Use of W = mg",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Weight of block = 2.4 × 10^{8} N Example of calculation Volume displaced = 3 500 m^{2} × 6.7 m = 2.35 × 10^{4} m^{3} Mass displaced = 2.35 × 10^{4} m^{3} × 1.03 × 10^{3} kg m^{−3} = 2.42 × 10^{7} kg Weight of block = weight displaced = 2.42 × 10^{7} kg × 9.81 N kg^{−1} = 2.37 × 10^{8} N",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
     },
     {
-     "part": "12(b)",
-     "answer": "(at equilibrium) The weight of the block/iceberg equals the weight of water displaced Or (at equilibrium) The upthrust is equal (in magnitude) to the weight of the block/iceberg Or Upthrust is equal (in magnitude) to the weight of water displaced (So, in lower density seawater,) a greater volume of water must be displaced (for iceberg to float) Or (at equilibrium) density of seawater is inversely proportional to volume of water displaced (1) (1)",
-     "mark": null,
-     "page": null
+     "label": "12(b)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "(at equilibrium) The weight of the block/iceberg equals the weight of water displaced Or (at equilibrium) The upthrust is equal (in magnitude) to the weight of the block/iceberg Or Upthrust is equal (in magnitude) to the weight of water displaced",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(So, in lower density seawater,) a greater volume of water must be displaced (for iceberg to float) Or (at equilibrium) density of seawater is inversely proportional to volume of water displaced",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    8,
+    9
    ],
-   "total": 5,
-   "correctOption": null
+   "msPages": [
+    7
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q13",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 13,
-  "questionId": "2024-jun-Q13",
   "type": "written",
   "totalMarks": 6,
-  "stem": [
-   "Two cars, A and B, are racing along a track.",
-   "Car A has a constant velocity of 93 m s _{–1}. At a particular instant, car A is 9 m ahead of",
-   "car B, as shown.",
-   "Not to scale",
-   "At this instant, car B has a velocity of 93 m s _{–1}. Car B is accelerating with a constant",
-   "acceleration of 14 m s _{–2}."
-  ],
+  "topic": "Kinematics",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Motion",
+  "difficulty": "medium",
+  "difficultyNote": "two cars racing: suvat with show-that",
+  "stem": {
+   "lines": [
+    "Two cars, A and B, are racing along a track.",
+    "Car A has a constant velocity of 93 m s^{–1}. At a particular instant, car A is 9 m ahead of",
+    "car B, as shown.",
+    "At this instant, car B has a velocity of 93 m s^{–1}. Car B is accelerating with a constant",
+    "acceleration of 14 m s^{–2}."
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q13_f9.png",
+     "page": 10,
+     "rect": [
+      43.1,
+      125.6,
+      551.8,
+      350.7
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q13_f10.png",
-    "page": 9,
-    "rect": [
-     43.1,
-     157.8,
-     492.3,
-     350.7
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
@@ -1016,7 +1240,11 @@
     "lines": [
      "Show that car A and car B are side by side after a time of about 1.1 s."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "13(a)"
+    ]
    },
    {
     "label": "b",
@@ -1026,70 +1254,123 @@
      "At the instant shown, car A is 100 m from the finish line.",
      "Deduce whether car A reaches the finish line before car B."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "13(b)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "Show that car A and car B are side by side after a time of about 1.1 s.",
-    "marks": 3,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "At the instant shown, car A is 100 m from the finish line. Deduce whether car A reaches the finish line before car B.",
-    "marks": 3,
-    "qwc": false
-   }
-  ],
-  "stemText": "Two cars, A and B, are racing along a track. Car A has a constant velocity of 93 m s _{–1}. At a particular instant, car A is 9 m ahead of car B, as shown. Not to scale At this instant, car B has a velocity of 93 m s _{–1}. Car B is accelerating with a constant acceleration of 14 m s _{–2}.",
-  "text": "Two cars, A and B, are racing along a track. Car A has a constant velocity of 93 m s _{–1}. At a particular instant, car A is 9 m ahead of car B, as shown. Not to scale At this instant, car B has a velocity of 93 m s _{–1}. Car B is accelerating with a constant acceleration of 14 m s _{–2}. Show that car A and car B are side by side after a time of about 1.1 s. At the instant shown, car A is 100 m from the finish line. Deduce whether car A reaches the finish line before car B.",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   10,
-   11
-  ],
-  "difficulty": "medium",
   "ms": {
-   "lines": [
+   "total": 6,
+   "correctOption": null,
+   "rows": [
     {
-     "part": "13(a)",
-     "answer": "Use of s = ut + ½ at2 Allow any valid suvat method. Uses difference in distances travelled by A and B of 9m t = 1.13 (s) Example calculation (93 ms−1× 𝑡) + 9 m = (93 ms−1× 𝑡) + (1 2 × 14 ms−2 × 𝑡2) 9 m = (1 2 × 14 ms−2 × 𝑡2) 𝑡= √ 9 m 1 2 × 14 ms−1 = √1.29 s = 1.13 s (1) (1) (1)",
-     "mark": null,
-     "page": null
+     "label": "13(a)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of s = ut + ½ at^{2} Allow any valid suvat method.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Uses difference in distances travelled by A and B of 9m",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "t = 1.13 (s) Example calculation (93 ms^{−1}× t) + 9 m = (93 ms^{−1}× t) + (1/2× 14 ms^{−2} × t^{2}) 9 m = (1/2× 14 ms^{−2} × t^{2}) 9 m t= √1/2× 14 ms_{−1} = √1.29 s = 1.13 s",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      8
+     ]
     },
     {
-     "part": "13(b)",
-     "answer": "Use of 𝑠= 𝑢𝑡+ 1 2𝑎𝑡2 Allow any valid suvat method. Time for A to finish = 1.075 s Or Time for B to finish = 1.084 s (allow correctly calculated value for another quantity given in the question) Comparison of time for A to finish with time for B to finish and valid conclusion Or comparison of time for A to finish with 1.13 s and valid conclusion (ecf from 13(b)) (allow valid conclusion based on comparison of calculated values for other quantities given in the question) Example calculation 𝑡A = 100 m 93 = 1.075 s 109 = 93𝑡B + 1 2 × 14 × 𝑡B 2 𝑡B = −93 + √932−4 × (14 2 ) × (−109) 2 × 14 2 = 1.084 s 1.075 s < 1.084 s so car A will finish first. (1) (1) (1)",
-     "mark": null,
-     "page": null
+     "label": "13(b)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of s= ut+½at^{2} Allow any valid suvat method.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Time for A to finish = 1.075 s Or Time for B to finish = 1.084 s (allow correctly calculated value for another quantity given in the question)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Comparison of time for A to finish with time for B to finish and valid conclusion Or comparison of time for A to finish with 1.13 s and valid conclusion (ecf from 13(b)) (allow valid conclusion based on comparison of calculated values for other quantities given in the question) Example calculation tA = 100 m / 93 = 1.075 s 109 = 93t_{B} + 1/2× 14 × t_{B}^{2} −93 + √93^{2}−4 × (142 ) × (−109) t^{B} = | 2 × 14 / 2 = 1.084 s 1.075 s < 1.084 s so car A will finish first.",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      8
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    10,
+    11
    ],
-   "total": 6,
-   "correctOption": null
+   "msPages": [
+    8
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q14",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 14,
-  "questionId": "2024-jun-Q14",
   "type": "written",
   "totalMarks": 6,
-  "stem": [
-   "A grain of sand quickly reaches terminal velocity when it falls into water."
-  ],
+  "topic": "Materials — fluids",
+  "topicMachine": "Materials — fluids",
+  "topicSource": "verified",
+  "specArea": "Materials — Fluids",
+  "difficulty": "medium",
+  "difficultyNote": "sand grain terminal velocity in water",
+  "stem": {
+   "lines": [
+    "A grain of sand quickly reaches terminal velocity when it falls into water."
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [],
   "parts": [
    {
     "label": "a",
@@ -1098,23 +1379,31 @@
     "lines": [
      "State why the grain of sand reaches terminal velocity."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "14(a)"
+    ]
    },
    {
     "label": "b",
     "marks": 3,
     "qwc": false,
     "lines": [
-     "A spherical grain of sand has a weight of 4.3 × 10 _{–5} N. The grain of sand displaces _{–5} N.",
-     "water with a weight of 1.5 × 10",
-     "The terminal velocity of the grain of sand as it falls through the water is _{–1}.",
-     "about 0.050 m s",
+     "A spherical grain of sand has a weight of 4.3 × 10^{–5} N. The grain of sand displaces",
+     "water with a weight of 1.5 × 10^{–5} N.",
+     "The terminal velocity of the grain of sand as it falls through the water is",
+     "about 0.050 m s^{–1}.",
      "Deduce whether Stokes’ law applies to the grain of sand as it falls at",
      "terminal velocity.",
-     "viscosity of water = 1.2 × 10 _{–3} Pa s _{–3} m",
-     "diameter of grain of sand = 1.5 × 10"
+     "viscosity of water = 1.2 × 10^{–3} Pa s",
+     "diameter of grain of sand = 1.5 × 10^{–3} m"
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "14(b)"
+    ]
    },
    {
     "label": "c",
@@ -1124,132 +1413,191 @@
      "Explain how the temperature of the water affects the terminal velocity of a grain of",
      "sand if Stokes’ law does apply."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "14(c)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "State why the grain of sand reaches terminal velocity.",
-    "marks": 1,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "A spherical grain of sand has a weight of 4.3 × 10 _{–5} N. The grain of sand displaces _{–5} N. water with a weight of 1.5 × 10 The terminal velocity of the grain of sand as it falls through the water is _{–1}. about 0.050 m s Deduce whether Stokes’ law applies to the grain of sand as it falls at terminal velocity. viscosity of water = 1.2 × 10 _{–3} Pa s _{–3} m diameter of grain of sand = 1.5 × 10",
-    "marks": 3,
-    "qwc": false
-   },
-   {
-    "label": "c",
-    "text": "Explain how the temperature of the water affects the terminal velocity of a grain of sand if Stokes’ law does apply.",
-    "marks": 2,
-    "qwc": false
-   }
-  ],
-  "stemText": "A grain of sand quickly reaches terminal velocity when it falls into water.",
-  "text": "A grain of sand quickly reaches terminal velocity when it falls into water. State why the grain of sand reaches terminal velocity. A spherical grain of sand has a weight of 4.3 × 10 _{–5} N. The grain of sand displaces _{–5} N. water with a weight of 1.5 × 10 The terminal velocity of the grain of sand as it falls through the water is _{–1}. about 0.050 m s Deduce whether Stokes’ law applies to the grain of sand as it falls at terminal velocity. viscosity of water = 1.2 × 10 _{–3} Pa s _{–3} m diameter of grain of sand = 1.5 × 10 Explain how the temperature of the water affects the terminal velocity of a grain of sand if Stokes’ law does apply.",
-  "topic": "Materials — fluids",
-  "topicTags": [
-   "Materials — fluids"
-  ],
-  "specArea": "Materials — Fluids",
-  "pageSpan": [
-   12,
-   12
-  ],
-  "difficulty": "medium",
   "ms": {
-   "lines": [
-    {
-     "part": "14(a)",
-     "answer": "The weight of the grain is equal to the sum of the drag and upthrust acting on it Or Resultant force = 0 Or The sum of the upward forces is equal to the sum of the downward forces Or The (vector) sum of the forces is zero (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "14(b)",
-     "answer": "Use of weight = upthrust + drag Use of viscous drag = 6πηrv v = 1.7 m s−1and comparison with 0.050 m s−1and consistent conclusion. (allow correctly calculated values for other quantities given in the question, with consistent conclusion) Example of calculation Drag = 4.3 × 10−5N −1.5 × 10−5N = 2.8 × 10−5N 𝑣= 2.8 × 10−5 N 6 × π × 1.2 × 10−3 Pa s × (1.5 × 10−3 m 2 ) = 1.65 m s−1 1.65 ≠ 0.05 so Stokes’ law does not apply (1) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "14(c)",
-     "answer": "As temperature increases, viscosity decreases So (value of) terminal velocity increases (to make drag equal to weight) (dependent on MP1) Allow converse argument (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 6,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "14(a)",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The weight of the grain is equal to the sum of the drag and upthrust acting on it Or Resultant force = 0 Or The sum of the upward forces is equal to the sum of the downward forces Or The (vector) sum of the forces is zero",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      9
+     ]
+    },
+    {
+     "label": "14(b)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of weight = upthrust + drag",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of viscous drag = 6πηrv",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "v = 1.7 m s^{−1}and comparison with 0.050 m s^{−1}and consistent conclusion. (allow correctly calculated values for other quantities given in the question, with consistent conclusion) Example of calculation Drag = 4.3 × 10^{−5}N −1.5 × 10^{−5}N = 2.8 × 10^{−5}N v= 6 × π × 1.2 × 102.8 × 10^{−3} Pa s × (^{−5} N1.5 × 10^{−3} m / 2 ) = 1.65 m s^{−1} 1.65 ≠ 0.05 so Stokes’ law does not apply",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      9
+     ]
+    },
+    {
+     "label": "14(c)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "As temperature increases, viscosity decreases",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "So (value of) terminal velocity increases (to make drag equal to weight) (dependent on MP1) Allow converse argument",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      9
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    12,
+    12
+   ],
+   "msPages": [
+    9
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q15",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 15,
-  "questionId": "2024-jun-Q15",
   "type": "written",
   "totalMarks": 7,
-  "stem": [
-   "Two identical balls, A and B, collide. Ball B is initially at rest. After the collision, ball B",
-   "moves off in the same direction as ball A.",
-   "The mass of each ball is 0.165 kg.",
-   "The initial velocity of ball A is 0.739 m s _{–1}. After the collision, the velocity of ball B is",
-   "0.691 m s _{–1}, as shown.",
-   "Before collision",
-   "After collision",
-   "v",
-   "A"
-  ],
+  "topic": "Momentum",
+  "topicMachine": "Forces & Newton's laws",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Momentum",
+  "difficulty": "medium",
+  "difficultyNote": "identical balls collision analysis",
+  "stem": {
+   "lines": [
+    "Two identical balls, A and B, collide. Ball B is initially at rest. After the collision, ball B",
+    "moves off in the same direction as ball A.",
+    "The mass of each ball is 0.165 kg.",
+    "The initial velocity of ball A is 0.739 m s^{–1}. After the collision, the velocity of ball B is",
+    "0.691 m s^{–1}, as shown.",
+    "Before collision",
+    "After collision"
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q15_f10.png",
+     "page": 14,
+     "rect": [
+      167.0,
+      195.6,
+      333.5,
+      247.4
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q15_f11.png",
-    "page": 13,
-    "rect": [
-     167.0,
-     195.6,
-     333.5,
-     247.4
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q15_f12.png",
-    "page": 13,
-    "rect": [
-     373.9,
-     327.2,
-     425.3,
-     379.0
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
     "marks": 3,
     "qwc": false,
     "lines": [
-     "Show that the velocity of ball A immediately after the collision is about 0.05 m s _{–1}."
+     "Show that the velocity of ball A immediately after the collision is about 0.05 m s^{–1}."
     ],
-    "subparts": []
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q15_f11.png",
+      "page": 14,
+      "rect": [
+       337.5,
+       324.1,
+       425.3,
+       379.0
+      ],
+      "position": "before"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "15(a)"
+    ]
    },
    {
     "label": "b",
     "marks": 2,
     "qwc": false,
     "lines": [
-     "Before the collision, the kinetic energy of ball A is 4.5 × 10 _{–2} J, and the kinetic",
+     "Before the collision, the kinetic energy of ball A is 4.5 × 10^{–2} J, and the kinetic",
      "energy of ball B is zero.",
      "Determine the decrease in total kinetic energy during the collision.",
-     "Decrease in total kinetic energy = J"
+     "Decrease in total kinetic energy =  J"
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "15(b)"
+    ]
    },
    {
     "label": "c",
@@ -1259,99 +1607,144 @@
      "During the collision there is a resultant force on ball B from ball A.",
      "Explain, in terms of Newton’s laws, why ball A decelerates during the collision."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "15(c)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "Show that the velocity of ball A immediately after the collision is about 0.05 m s _{–1}.",
-    "marks": 3,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "Before the collision, the kinetic energy of ball A is 4.5 × 10 _{–2} J, and the kinetic energy of ball B is zero. Determine the decrease in total kinetic energy during the collision. Decrease in total kinetic energy = J",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "c",
-    "text": "During the collision there is a resultant force on ball B from ball A. Explain, in terms of Newton’s laws, why ball A decelerates during the collision.",
-    "marks": 2,
-    "qwc": false
-   }
-  ],
-  "stemText": "Two identical balls, A and B, collide. Ball B is initially at rest. After the collision, ball B moves off in the same direction as ball A. The mass of each ball is 0.165 kg. The initial velocity of ball A is 0.739 m s _{–1}. After the collision, the velocity of ball B is 0.691 m s _{–1}, as shown. Before collision After collision v A",
-  "text": "Two identical balls, A and B, collide. Ball B is initially at rest. After the collision, ball B moves off in the same direction as ball A. The mass of each ball is 0.165 kg. The initial velocity of ball A is 0.739 m s _{–1}. After the collision, the velocity of ball B is 0.691 m s _{–1}, as shown. Before collision After collision v A Show that the velocity of ball A immediately after the collision is about 0.05 m s _{–1}. Before the collision, the kinetic energy of ball A is 4.5 × 10 _{–2} J, and the kinetic energy of ball B is zero. Determine the decrease in total kinetic energy during the collision. Decrease in total kinetic energy = J During the collision there is a resultant force on ball B from ball A. Explain, in terms of Newton’s laws, why ball A decelerates during the collision.",
-  "topic": "Work, energy & power",
-  "topicTags": [
-   "Kinematics",
-   "Forces & Newton's laws"
-  ],
-  "specArea": "Mechanics — Work, Energy & Power",
-  "pageSpan": [
-   14,
-   15
-  ],
-  "difficulty": "medium",
   "ms": {
-   "lines": [
-    {
-     "part": "15(a)",
-     "answer": "Use of p = mv Use of momentum conservation v = 0.048 (m s−1) Example of calculation Initial momentum = 0.165 kg × 0.739 m s−1 = 0.122 N s 0.165 kg × 0.691 m s−1 + 0.165 kg × v = 0.122 N s 𝑣= 0.122 N s −0.114 Ns 0.165 kg = 0.048 m s−1 (1) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "15(b)",
-     "answer": "Use of Ek = ½ m v2 Decrease in Ek = 5.4 × 10−3 (J) (ecf from 15(a)) Example of calculation A: final 𝐸k = 0.5 × 0.165 kg × (0.048 m s−1)2= 1.90 × 10−4 J B: final 𝐸k = 0.5 × 0.165 kg × (0.691 m s−1)2= 3.94 × 10−2 J Total final 𝐸k = 3.94 × 10−2 J + 1.90 × 10−4 J =  3.96 × 10−2 J Decrease in 𝐸k = 4.5 × 10−2−3.96 × 10−2= 5.40 × 10−3 J (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "15(c)",
-     "answer": "(By Newton’s third law) ball B exerts a force equal (in magnitude) and opposite (in direction) on ball A (By Newton’s first / second law), resultant force on A causes A to decelerate To score 2 marks, there must be a reference to Newton’s second law or Newton’s third law. (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 7,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "15(a)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of p = mv",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of momentum conservation",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "v = 0.048 (m s^{−1}) Example of calculation Initial momentum = 0.165 kg × 0.739 m s^{−1} = 0.122 N s 0.165 kg × 0.691 m s^{−1} + 0.165 kg × v = 0.122 N s v= 0.122 N s −0.114 Ns = 0.048 m s_{−1} 0.165 kg",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      10
+     ]
+    },
+    {
+     "label": "15(b)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Use of E_{k} = ½ m v^{2}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Decrease in E_{k} = 5.4 × 10^{−3} (J) (ecf from 15(a)) Example of calculation A: final Ek = 0.5 × 0.165 kg × (0.048 m s^{−1})^{2} = 1.90 × 10^{−4} J B: final Ek = 0.5 × 0.165 kg × (0.691 m s^{−1})^{2} = 3.94 × 10^{−2} J Total final E_{k} = 3.94 × 10^{−2} J + 1.90 × 10^{−4} J = 3.96 × 10^{−2}J Decrease in E_{k} = 4.5 × 10^{−2}−3.96 × 10^{−2} = 5.40 × 10^{−3} J",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      10
+     ]
+    },
+    {
+     "label": "15(c)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "(By Newton’s third law) ball B exerts a force equal (in magnitude) and opposite (in direction) on ball A",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(By Newton’s first / second law), resultant force on A causes A to decelerate To score 2 marks, there must be a reference to Newton’s second law or Newton’s third law.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      10
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    14,
+    15
+   ],
+   "msPages": [
+    10
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q16",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 16,
-  "questionId": "2024-jun-Q16",
   "type": "written",
   "totalMarks": 10,
-  "stem": [
-   "A student carried out an experiment to determine the Young modulus of copper."
-  ],
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "verified",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "hard",
+  "difficultyNote": "Young modulus of copper QWC, 10 marks",
+  "stem": {
+   "lines": [
+    "A student carried out an experiment to determine the Young modulus of copper."
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q16_f13.png",
-    "page": 15,
-    "rect": [
-     104.0,
-     150.0,
-     518.0,
-     301.5
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
     "marks": 6,
-    "qwc": true,
+    "qwc": false,
     "lines": [
      "The student clamped one end of a copper wire to the bench. The wire passed over a",
      "pulley and masses were added to the other end of the wire.",
@@ -1362,7 +1755,23 @@
      "they will be used to determine the Young modulus of copper.",
      "You should define the meanings of any symbols you use."
     ],
-    "subparts": []
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q16_f12.png",
+      "page": 16,
+      "rect": [
+       104.0,
+       150.0,
+       518.0,
+       301.5
+      ],
+      "position": "before"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "16(a)"
+    ]
    },
    {
     "label": "b",
@@ -1372,102 +1781,143 @@
      "Another student attaches a weight of 5.0 N to a copper wire of diameter 0.56 mm.",
      "Calculate the extension of the wire.",
      "length of wire = 2.5 m",
-     "Young modulus of copper = 1.1 × 10 _{11} Pa",
+     "Young modulus of copper = 1.1 × 10^{11} Pa",
      "Extension ="
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "16(b)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "The student clamped one end of a copper wire to the bench. The wire passed over a pulley and masses were added to the other end of the wire. A metre rule was fixed to the bench and a marker fixed to the wire, as shown. masses The student measured the diameter of the copper wire. Describe the other measurements that need to be made using this apparatus and how they will be used to determine the Young modulus of copper. You should define the meanings of any symbols you use.",
-    "marks": 6,
-    "qwc": true
-   },
-   {
-    "label": "b",
-    "text": "Another student attaches a weight of 5.0 N to a copper wire of diameter 0.56 mm. Calculate the extension of the wire. length of wire = 2.5 m Young modulus of copper = 1.1 × 10 _{11} Pa Extension =",
-    "marks": 4,
-    "qwc": false
-   }
-  ],
-  "stemText": "A student carried out an experiment to determine the Young modulus of copper.",
-  "text": "A student carried out an experiment to determine the Young modulus of copper. The student clamped one end of a copper wire to the bench. The wire passed over a pulley and masses were added to the other end of the wire. A metre rule was fixed to the bench and a marker fixed to the wire, as shown. masses The student measured the diameter of the copper wire. Describe the other measurements that need to be made using this apparatus and how they will be used to determine the Young modulus of copper. You should define the meanings of any symbols you use. Another student attaches a weight of 5.0 N to a copper wire of diameter 0.56 mm. Calculate the extension of the wire. length of wire = 2.5 m Young modulus of copper = 1.1 × 10 _{11} Pa Extension =",
-  "topic": "Materials — solids",
-  "topicTags": [
-   "Materials — solids"
-  ],
-  "specArea": "Materials — Solid Materials",
-  "pageSpan": [
-   16,
-   17
-  ],
-  "difficulty": "hard",
   "ms": {
-   "lines": [
-    {
-     "part": "16(b)",
-     "answer": "Calculates cross-sectional area Use of 𝜎= 𝐹 𝐴 Use of 𝐸= 𝜎 𝜀and use of 𝜀= ∆𝑥 𝑥 Δx = 4.6 × 10−4 m Example calculation A = 𝜋× ( 0.56×10−3 m 2 ) 2 = 2.46 × 10−7m2 σ = 5.0 N 2.46×10−7m2 = 2.03 × 107 Pa 𝜀= 2.03×107Pa 1.1×1011Pa= 1.85 × 10−4 Δx = 1.85 × 10−4 × 2.5 = 4.61 × 10−4 m (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 10,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "16(a)",
+     "marks": 6,
+     "markingPoints": [
+      {
+       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content. / IC points IC mark Max linkage mark Max final mark 6/5 4 / 3 2/2 | 6/5 4/3 3 / 2 1/1 | 4/3 2/1 2 / 1 0/0 | 2/1 0 | 0 | 0 | 0 The following table shows how the marks should be awarded for structure and lines of reasoning. Number of marks awarded for structure of answer and sustained line of reasoning Answer shows a coherent and logical structure with linkages and fully sustained | 2 lines of reasoning demonstrated throughout Answer is partially structured with some | 1 linkages and lines of reasoning Answer has no linkages between points and | 0 is unstructured Indicative content IC1 Measure the original length (from clamp to marker) IC2 Measure distance moved by marker from original position to determine extension. Or Measure new length and subtract original length to determine extension IC3 Calculate weight of masses using W = mg Or Use a newtonmeter to measure weight of masses IC4 Use diameter to calculate cross-sectional area IC5 Calculate stress using ^{force}and calculate strain using area ^{extension} (allow symbol equations if terms defined) original length Or plot a graph of stress against strain Or plot a graph of force against extension IC6 Calculate Young Modulus using ^{stress} (allow symbol equations strain if terms defined) Or Correctly relate gradient of (straight section of) graph to Young Modulus.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      11
+     ]
+    },
+    {
+     "label": "16(b)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "Calculates cross-sectional area",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of σ= ^{F/A} Use of E= ^{σ} and use of ε= ^{∆x}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "ε | x Δx = 4.6 × 10^{−4} m Example calculation A = π× (^{0.56×10}^{−3}^{m})^{2} = 2.46 × 10^{−7}m^{2} 2 σ = 5.0 N / 2.46×10^{−7}m^{2} = 2.03 × 10^{7} Pa ε= 2.03×10^{7}Pa / 1.1×10^{11}Pa = 1.85 × 10^{−4} Δx = 1.85 × 10^{−4} × 2.5 = 4.61 × 10^{−4} m",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": "/home/z/my-project/pipeline/bank/2024-jun/figures/MS_16b_mp3.png"
+      }
+     ],
+     "pages": [
+      12
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    16,
+    17
+   ],
+   "msPages": [
+    11,
+    12
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q17",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 17,
-  "questionId": "2024-jun-Q17",
   "type": "written",
   "totalMarks": 9,
-  "stem": [
-   "A child is playing a game. The child is trying to get stones to land inside an old tyre",
-   "floating on the water.",
-   "The child throws a stone at a speed of 6.3 m s _{–1} and at an angle of 55° to the horizontal.",
-   "The stone leaves the child’s hand at a height of 1.25 m above the surface of the water,",
-   "as shown."
-  ],
+  "topic": "Kinematics",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Motion",
+  "difficulty": "hard",
+  "difficultyNote": "stones into tyre: projectile synthesis, 9 marks",
+  "stem": {
+   "lines": [
+    "A child is playing a game. The child is trying to get stones to land inside an old tyre",
+    "floating on the water.",
+    "The child throws a stone at a speed of 6.3 m s^{–1} and at an angle of 55° to the horizontal.",
+    "The stone leaves the child’s hand at a height of 1.25 m above the surface of the water,",
+    "as shown."
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q17_f14.png",
-    "page": 17,
-    "rect": [
-     107.2,
-     163.6,
-     488.2,
-     311.4
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q17_f15.png",
-    "page": 18,
-    "rect": [
-     107.2,
-     101.6,
-     488.2,
-     276.4
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
     "marks": 2,
     "qwc": false,
     "lines": [
-     "Show that the vertical component of the stone’s initial velocity is about 5 m s _{–1} and _{–1}.",
-     "that the horizontal component is about 4 m s"
+     "Show that the vertical component of the stone’s initial velocity is about 5 m s^{–1} and",
+     "that the horizontal component is about 4 m s^{–1}."
     ],
-    "subparts": []
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q17_f13.png",
+      "page": 18,
+      "rect": [
+       107.2,
+       163.6,
+       488.2,
+       311.4
+      ],
+      "position": "before"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "17(a)"
+    ]
    },
    {
     "label": "b",
@@ -1477,7 +1927,11 @@
      "Show that the greatest height above the surface of the water reached by the stone is",
      "about 3 m."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "17(b)"
+    ]
    },
    {
     "label": "c",
@@ -1488,108 +1942,221 @@
      "as shown.",
      "Deduce whether the stone thrown by the child lands inside the tyre."
     ],
-    "subparts": []
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q17_f14.png",
+      "page": 19,
+      "rect": [
+       107.2,
+       101.6,
+       488.2,
+       276.4
+      ],
+      "position": "before"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "17(c)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "Show that the vertical component of the stone’s initial velocity is about 5 m s _{–1} and _{–1}. that the horizontal component is about 4 m s",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "Show that the greatest height above the surface of the water reached by the stone is about 3 m.",
-    "marks": 3,
-    "qwc": false
-   },
-   {
-    "label": "c",
-    "text": "The inside of the tyre is 0.8 m in diameter and is 3.9 m from the side of the water, as shown. Deduce whether the stone thrown by the child lands inside the tyre.",
-    "marks": 4,
-    "qwc": false
-   }
-  ],
-  "stemText": "A child is playing a game. The child is trying to get stones to land inside an old tyre floating on the water. The child throws a stone at a speed of 6.3 m s _{–1} and at an angle of 55° to the horizontal. The stone leaves the child’s hand at a height of 1.25 m above the surface of the water, as shown.",
-  "text": "A child is playing a game. The child is trying to get stones to land inside an old tyre floating on the water. The child throws a stone at a speed of 6.3 m s _{–1} and at an angle of 55° to the horizontal. The stone leaves the child’s hand at a height of 1.25 m above the surface of the water, as shown. Show that the vertical component of the stone’s initial velocity is about 5 m s _{–1} and _{–1}. that the horizontal component is about 4 m s Show that the greatest height above the surface of the water reached by the stone is about 3 m. The inside of the tyre is 0.8 m in diameter and is 3.9 m from the side of the water, as shown. Deduce whether the stone thrown by the child lands inside the tyre.",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics",
-   "Materials — fluids"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   18,
-   19
-  ],
-  "difficulty": "hard",
   "ms": {
-   "lines": [
-    {
-     "part": "17(a)",
-     "answer": "Use of trigonometry to show uv = 5.2 (m s−1) Use of trigonometry to show uh = 3.6 (m s−1) Example of calculation uv = 6.3 m s−1 × sin 55° = 5.16 m s−1 uh = 6.3 m s−1 × cos 55° = 3.61 m s−1 (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "17(b)",
-     "answer": "Use of v2 = u2+ 2as with a = −g and u = uv Adds 1.25 m to height gained Greatest height = 2.6 (m) (allow ecf from 17(a)) Example of calculation 0 = (5.16 m s−1)2 – 2 × 9.81 m s−2 × s 𝑠= 26.6 m2 s−2 19.6 m s−2 = 1.36 m 1.36 + 1.25 = 2.61 m (1) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "17(c)",
-     "answer": "EITHER Uses valid suvat equation(s) to determine time taken for stone to land in water Uses valid suvat equation(s) to determine horizontal distance travelled by stone Horizontal distance travelled before landing = 4.5m (ecf from 17(a) and/or 17(b)) Comparison of horizontal distance travelled with 3.9 (m) and 4.7 (m) and consistent conclusion OR Uses valid suvat equation(s) to determine time taken for stone to reach front or back of ring Uses valid suvat equation(s) to determine height of stone above front or back of ring Height at front of ring = 1.10m and height at back of ring = -0.33 m (ecf from 17(a) and/or 17(b)) Comparison of height at front of ring and height at back of ring with 0 and consistent conclusion Example of calculation Vertically 𝑣2= (5.16 m s−1)2+ 2 × (−9.81 m s−2) × (−1.25 m) 𝑣= −7.15 m s−1 −7.15 m s−1= 5.16 −9.81 m s−2× 𝑡 𝑡= 1.25 𝑠 Horizontally 𝑠= 3.61 m s−1× 1.25 s = 4.51 m 3.9 m < 4.5 m < 4.7 m, so the stone will land in the tyre (1) (1) (1) (1) (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 9,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "17(a)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Use of trigonometry to show u_{v} = 5.2 (m s^{−1})",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of trigonometry to show u_{h} = 3.6 (m s^{−1}) Example of calculation u_{v} = 6.3 m s^{−1} × sin 55° = 5.16 m s^{−1} u_{h} = 6.3 m s^{−1} × cos 55° = 3.61 m s^{−1}",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      13
+     ]
+    },
+    {
+     "label": "17(b)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of v^{2} = u^{2}+ 2as with a = −g and u = u_{v}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Adds 1.25 m to height gained",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Greatest height = 2.6 (m) (allow ecf from 17(a)) Example of calculation 0 = (5.16 m s^{−1})^{2} – 2 × 9.81 m s^{−2} × s s= 26.6 m^{2} s^{−2} / 19.6 m s^{−2} 1.36 + 1.25 = 2.61 m",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      13
+     ]
+    },
+    {
+     "label": "17(c)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "EITHER Uses valid suvat equation(s) to determine time taken for stone to land in water",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Uses valid suvat equation(s) to determine horizontal distance travelled by stone",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Horizontal distance travelled before landing = 4.5m (ecf from 17(a) and/or 17(b))",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Comparison of horizontal distance travelled with 3.9 (m) and 4.7 (m) and consistent conclusion",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "OR Uses valid suvat equation(s) to determine time taken for stone to reach front or back of ring",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Uses valid suvat equation(s) to determine height of stone above front or back of ring",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Height at front of ring = 1.10m and height at back of ring = -0.33 m (ecf from 17(a) and/or 17(b))",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Comparison of height at front of ring and height at back of ring with 0 and consistent conclusion Example of calculation Vertically v^{2} = (5.16 m s^{−1})^{2}+ 2 × (−9.81 m s^{−2}) × (−1.25 m) v= −7.15 m s^{−1} −7.15 m s^{−1} = 5.16 −9.81 m s^{−2}× t t= 1.25 s Horizontally s= 3.61 m s^{−1}× 1.25 s = 4.51 m 3.9 m < 4.5 m < 4.7 m, so the stone will land in the tyre",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      14
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    18,
+    19
+   ],
+   "msPages": [
+    13,
+    14
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q18",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 18,
-  "questionId": "2024-jun-Q18",
   "type": "written",
   "totalMarks": 10,
-  "stem": [
-   "A lorry is crossing a bridge. The bridge is supported by two columns, as shown.",
-   "Forces P and Q act on the bridge from the columns. The centre of gravity of the bridge",
-   "is at its centre. At a particular time the lorry is 35 m from point X.",
-   "A simplified diagram showing the positions of the forces on the bridge is shown below.",
-   "force from lorry"
-  ],
+  "topic": "Moments & equilibrium",
+  "topicMachine": "Moments & equilibrium",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Moments",
+  "difficulty": "hard",
+  "difficultyNote": "lorry on bridge: P and Q via moments, 10 marks",
+  "stem": {
+   "lines": [
+    "A lorry is crossing a bridge. The bridge is supported by two columns, as shown.",
+    "Forces P and Q act on the bridge from the columns. The centre of gravity of the bridge",
+    "is at its centre. At a particular time the lorry is 35 m from point X.",
+    "A simplified diagram showing the positions of the forces on the bridge is shown below.",
+    "force from lorry"
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q18_f15.png",
+     "page": 20,
+     "rect": [
+      74.8,
+      88.1,
+      520.5,
+      225.1
+     ],
+     "position": "before"
+    },
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q18_f16.png",
+     "page": 20,
+     "rect": [
+      91.0,
+      305.9,
+      504.3,
+      427.7
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q18_f16.png",
-    "page": 19,
-    "rect": [
-     74.8,
-     88.1,
-     520.5,
-     225.1
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q18_f17.png",
-    "page": 19,
-    "rect": [
-     91.0,
-     305.9,
-     504.3,
-     427.7
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
@@ -1598,12 +2165,16 @@
     "lines": [
      "Calculate the magnitudes of the forces P and Q.",
      "You should take moments about point X.",
-     "force from lorry = 4.2 × 10 _{5} N",
-     "weight of bridge = 9.8 × 10 _{5} N",
+     "force from lorry = 4.2 × 10^{5} N",
+     "weight of bridge = 9.8 × 10^{5} N",
      "P =",
      "Q ="
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "18(a)"
+    ]
    },
    {
     "label": "b",
@@ -1612,94 +2183,188 @@
     "lines": [
      "Explain why force Q increases as the lorry moves across the bridge."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "18(b)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "Calculate the magnitudes of the forces P and Q. You should take moments about point X. force from lorry = 4.2 × 10 _{5} N weight of bridge = 9.8 × 10 _{5} N P = Q =",
-    "marks": 5,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "Explain why force Q increases as the lorry moves across the bridge.",
-    "marks": 5,
-    "qwc": false
-   }
-  ],
-  "stemText": "A lorry is crossing a bridge. The bridge is supported by two columns, as shown. Forces P and Q act on the bridge from the columns. The centre of gravity of the bridge is at its centre. At a particular time the lorry is 35 m from point X. A simplified diagram showing the positions of the forces on the bridge is shown below. force from lorry",
-  "text": "A lorry is crossing a bridge. The bridge is supported by two columns, as shown. Forces P and Q act on the bridge from the columns. The centre of gravity of the bridge is at its centre. At a particular time the lorry is 35 m from point X. A simplified diagram showing the positions of the forces on the bridge is shown below. force from lorry Calculate the magnitudes of the forces P and Q. You should take moments about point X. force from lorry = 4.2 × 10 _{5} N weight of bridge = 9.8 × 10 _{5} N P = Q = Explain why force Q increases as the lorry moves across the bridge.",
-  "topic": "Forces & Newton's laws",
-  "topicTags": [
-   "Forces & Newton's laws",
-   "Work, energy & power"
-  ],
-  "specArea": "Mechanics — Forces",
-  "pageSpan": [
-   20,
-   22
-  ],
-  "difficulty": "hard",
   "ms": {
-   "lines": [
+   "total": 10,
+   "correctOption": null,
+   "rows": [
     {
-     "part": "18(a)",
-     "answer": "Use of moment of a force = Fx Use of principle of moments Use of Newton’s first law Or Second use of principle of moments P = 7.9 × 105 N Q = 6.1 × 105 N Maximum 4 marks if incorrect / no unit with answers. Example of calculation Total clockwise moment = 4.2 × 105 N × 35 m + 9.8 × 105 N × 60 m = 7.35 × 107 N m Total anticlockwise moment = Q × 120 m Q × 120 m = 7.35 × 107 N m 𝑄= 7.35 × 107 N m 120 m = 6.12 × 105 N P = 4.2 × 105 N + 9.8 × 105 N – 6.12 × 105 N = 7.88 × 105 N (1) (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
+     "label": "18(a)",
+     "marks": 5,
+     "markingPoints": [
+      {
+       "text": "Use of moment of a force = Fx",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of principle of moments",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of Newton’s first law Or Second use of principle of moments",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "P = 7.9 × 10^{5} N",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Q = 6.1 × 10^{5} N Maximum 4 marks if incorrect / no unit with answers. Example of calculation Total clockwise moment = 4.2 × 10^{5} N × 35 m + 9.8 × 10^{5} N × 60 m = 7.35 × 10^{7} N m Total anticlockwise moment = Q × 120 m Q × 120 m = 7.35 × 10^{7} N m Q= 7.35 × 10^{7} N m = 6.12 × 10^{5} N 120 m P = 4.2 × 10^{5} N + 9.8 × 10^{5} N – 6.12 × 10^{5} N = 7.88 × 10^{5} N",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      15
+     ]
     },
     {
-     "part": "18(b)",
-     "answer": "Allow P for X throughout Allow Q for Y throughout EITHER Distance from X to (centre of gravity of) lorry increases (So) moment (about X) due to (force from) lorry increases Sum of moments remains zero (for equilibrium) So moment (about X) due to Q increases Distance from X to Q remains the same therefore Q increases OR Distance from other end of bridge (Y) to (centre of gravity of) lorry decreases (So) moment about Y due to (force from) lorry decreases Sum of moments remains zero (for equilibrium) So moment about Y due to P decreases, and P must decrease And (at equilibrium) the sum of P and Q remains the same therefore Q increases (1) (1) (1) (1) (1) (1) (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
+     "label": "18(b)",
+     "marks": 5,
+     "markingPoints": [
+      {
+       "text": "Allow P for X throughout Allow Q for Y throughout EITHER Distance from X to (centre of gravity of) lorry increases",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(So) moment (about X) due to (force from) lorry increases",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Sum of moments remains zero (for equilibrium)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "So moment (about X) due to Q increases",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Distance from X to Q remains the same therefore Q increases",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "OR Distance from other end of bridge (Y) to (centre of gravity of) lorry",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "decreases (So) moment about Y due to (force from) lorry decreases",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Sum of moments remains zero (for equilibrium)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "So moment about Y due to P decreases, and P must decrease",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "And (at equilibrium) the sum of P and Q remains the same therefore Q increases",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      15
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    20,
+    22
    ],
-   "total": 10,
-   "correctOption": null
+   "msPages": [
+    15
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jun-Q19",
   "session": "June 2024",
   "sessionKey": "2024-jun",
   "year": 2024,
   "series": "June",
   "paperCode": "WPH11/01",
   "number": 19,
-  "questionId": "2024-jun-Q19",
   "type": "written",
   "totalMarks": 12,
-  "stem": [
-   "A ‘zip-line’ consists of a cable fixed at two points, one higher than the other.",
-   "A person hangs from a wire attached to a wheel, as shown. The wheel can move along",
-   "the cable. The wheel moves the person along the cable."
-  ],
+  "topic": "Forces & Newton's laws",
+  "topicMachine": "Forces & Newton's laws",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "hard",
+  "difficultyNote": "zip-line: free-body, vector addition, 12 marks",
+  "stem": {
+   "lines": [
+    "A ‘zip-line’ consists of a cable fixed at two points, one higher than the other.",
+    "A person hangs from a wire attached to a wheel, as shown. The wheel can move along",
+    "the cable. The wheel moves the person along the cable."
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f18.png",
-    "page": 22,
-    "rect": [
-     105.1,
-     126.1,
-     490.1,
-     283.0
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f19.png",
-    "page": 23,
-    "rect": [
-     206.3,
-     120.1,
-     377.2,
-     247.7
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
@@ -1710,7 +2375,23 @@
      "Complete the free-body force diagram below to show the three forces acting on the",
      "person in this position."
     ],
-    "subparts": []
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f17.png",
+      "page": 23,
+      "rect": [
+       105.1,
+       126.1,
+       490.1,
+       283.0
+      ],
+      "position": "before"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "19(a)"
+    ]
    },
    {
     "label": "b",
@@ -1718,15 +2399,39 @@
     "qwc": false,
     "lines": [
      "At a particular instant, the tension in the cable is 1200 N and the angle formed by the",
-     "cable at the wheel is 144°, as shown.",
-     "Not to scale"
+     "cable at the wheel is 144°, as shown."
     ],
+    "figures": [],
     "subparts": [
      {
       "label": "i",
       "marks": 2,
       "lines": [
        "Show, by calculation, that the force on the wheel from the cable is about 740 N."
+      ],
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f18.png",
+        "page": 24,
+        "rect": [
+         432.1,
+         101.6,
+         505.6,
+         121.8
+        ],
+        "position": "before"
+       },
+       {
+        "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f19.png",
+        "page": 24,
+        "rect": [
+         206.3,
+         120.1,
+         377.2,
+         247.7
+        ],
+        "position": "before"
+       }
       ]
      },
      {
@@ -1740,8 +2445,13 @@
        "vector diagram.",
        "You should ignore the weight of the wheel.",
        "Resultant force on the wheel ="
-      ]
+      ],
+      "figures": []
      }
+    ],
+    "msLabels": [
+     "19(b)(i)",
+     "19(b)(ii)"
     ]
    },
    {
@@ -1754,82 +2464,156 @@
      "Explain why the speeds of people with different masses are always about the same",
      "when they reach the low point."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "19(c)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "In the position shown, the person is accelerating. Complete the free-body force diagram below to show the three forces acting on the person in this position.",
-    "marks": 3,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "At a particular instant, the tension in the cable is 1200 N and the angle formed by the cable at the wheel is 144°, as shown. Not to scale",
-    "marks": null,
-    "qwc": false
-   },
-   {
-    "label": "bi",
-    "text": "Show, by calculation, that the force on the wheel from the cable is about 740 N.",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "bii",
-    "text": "There is a force on the wheel from the wire of 800 N. The angle between the force from the cable and the 800 N force from the wire is 150°. Determine the magnitude of the resultant force on the wheel using a scaled vector diagram. You should ignore the weight of the wheel. Resultant force on the wheel =",
-    "marks": 4,
-    "qwc": false
-   },
-   {
-    "label": "c",
-    "text": "People take turns at moving along the zip-line from the high point to the low point. The people are initially at rest at the high point. Explain why the speeds of people with different masses are always about the same when they reach the low point.",
-    "marks": 3,
-    "qwc": false
-   }
-  ],
-  "stemText": "A ‘zip-line’ consists of a cable fixed at two points, one higher than the other. A person hangs from a wire attached to a wheel, as shown. The wheel can move along the cable. The wheel moves the person along the cable.",
-  "text": "A ‘zip-line’ consists of a cable fixed at two points, one higher than the other. A person hangs from a wire attached to a wheel, as shown. The wheel can move along the cable. The wheel moves the person along the cable. In the position shown, the person is accelerating. Complete the free-body force diagram below to show the three forces acting on the person in this position. At a particular instant, the tension in the cable is 1200 N and the angle formed by the cable at the wheel is 144°, as shown. Not to scale Show, by calculation, that the force on the wheel from the cable is about 740 N. There is a force on the wheel from the wire of 800 N. The angle between the force from the cable and the 800 N force from the wire is 150°. Determine the magnitude of the resultant force on the wheel using a scaled vector diagram. You should ignore the weight of the wheel. Resultant force on the wheel = People take turns at moving along the zip-line from the high point to the low point. The people are initially at rest at the high point. Explain why the speeds of people with different masses are always about the same when they reach the low point.",
-  "topic": "Forces & Newton's laws",
-  "topicTags": [
-   "Forces & Newton's laws"
-  ],
-  "specArea": "Mechanics — Forces",
-  "pageSpan": [
-   23,
-   26
-  ],
-  "difficulty": "hard",
   "ms": {
-   "lines": [
-    {
-     "part": "19(a)",
-     "answer": "Arrow to the left and upwards labelled force from wire / harness Arrow vertically downwards labelled weight / W / mg Arrow to right (and slightly upward) labelled (viscous) drag / D  or labelled air resistance Example diagram (1) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "19(b)(i)",
-     "answer": "Appropriate trigonometry used 742 (N) Example of calculation R = 2 × 1200 N × cos (72°) = 741.6 N (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "19(b)(ii)",
-     "answer": "Straight line at least 8 cm long representing force from wire (800 N), with label Vector triangle drawn with at least two sides labelled, and resultant force on shortest side All 3 arrows in correct relative directions (dependent on MP2) Resultant force = 400 N (Range from 390 to 410 ) Example diagram (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "19(c)",
-     "answer": "(most) Egrav transferred to 𝐸k and mass is in both equations (So final) speed does not depend on mass of person Or (So final) speed only depends on change in height Or (So final) speed = √2𝑔∆ℎ (and g is constant) (assuming) work done against resistive forces is negligible (1) (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 12,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "19(a)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Arrow to the left and upwards labelled force from wire / harness",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Arrow vertically downwards labelled weight / W / mg",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Arrow to right (and slightly upward) labelled (viscous) drag / D or labelled air resistance Example diagram",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      16
+     ]
+    },
+    {
+     "label": "19(b)(i)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Appropriate trigonometry used",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "742 (N) Example of calculation R = 2 × 1200 N × cos (72°) = 741.6 N",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      16
+     ]
+    },
+    {
+     "label": "19(b)(ii)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "Straight line at least 8 cm long representing force from wire (800 N), with label",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Vector triangle drawn with at least two sides labelled, and resultant force on shortest side",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "All 3 arrows in correct relative directions (dependent on MP2)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Resultant force = 400 N (Range from 390 to 410 ) Example diagram",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      17
+     ]
+    },
+    {
+     "label": "19(c)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "(most) E_{grav} transferred to E_{k} and mass is in both equations",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(So final) speed does not depend on mass of person Or (So final) speed only depends on change in height Or (So final) speed = √2g∆h (and g is constant)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(assuming) work done against resistive forces is negligible",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      17
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    23,
+    26
+   ],
+   "msPages": [
+    16,
+    17
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jun.pdf",
+    "ms": "ms-2024-jun.pdf"
+   },
+   "sourceSha256": {
+    "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
+    "ms": "3026dd97502f887f9e4b86d6ace595b2e357d017dcc31b2c2e2e9aca22afd19e"
+   }
   }
  }
 ]
