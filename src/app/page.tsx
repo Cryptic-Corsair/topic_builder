@@ -20,7 +20,8 @@ import { useQuanta, matches } from "@/lib/store";
 import { QuantaMark, QuantaWordmark } from "@/components/quanta/logo";
 import { FilterRail } from "@/components/quanta/rail";
 import { SlotCard } from "@/components/quanta/slot-card";
-import { PaperPreview } from "@/components/quanta/paper-preview";
+import { PdfPreview, type PreviewMode } from "@/components/quanta/pdf-preview";
+import { STRATEGIES, paperNumbering } from "@/lib/assemble";
 import type { Question } from "@/lib/types";
 import { Shuffle, FileDown, FileText, CircleHelp, SlidersHorizontal, X, PencilRuler, Eye } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -76,10 +77,13 @@ export default function Page() {
     toggleLock,
     clearSlot,
     moveSlot,
+    strategy,
+    ramp,
   } = useQuanta();
   const { toast } = useToast();
   const [exporting, setExporting] = useState<"qp" | "ms" | null>(null);
   const [view, setView] = useState<View>("build");
+  const [previewMode, setPreviewMode] = useState<PreviewMode>("qp");
   const [showHelp, setShowHelp] = useState(false);
   const [railOpen, setRailOpen] = useState(false);
 
@@ -98,6 +102,14 @@ export default function Page() {
     [slots, byId],
   );
 
+  const draftIds = useMemo(
+    () => slots.map((s) => s.qid).filter(Boolean) as string[],
+    [slots],
+  );
+
+  /** Paper numbering exactly as buildPaper computes it — Section A (MCQ) first. */
+  const numbering = useMemo(() => paperNumbering(draftQuestions), [draftQuestions]);
+
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(KeyboardSensor),
@@ -112,6 +124,11 @@ export default function Page() {
   }, [draftQuestions, slots]);
 
   const pool = useMemo(() => questions.filter((q) => matches(q, filters)).length, [questions, filters]);
+
+  const strategyLabel = useMemo(
+    () => STRATEGIES.find((s) => s.key === strategy)?.label ?? "",
+    [strategy],
+  );
 
   const onDragEnd = useCallback(
     (e: DragEndEvent) => {
@@ -214,9 +231,11 @@ export default function Page() {
       {showHelp && (
         <div className="px-5 py-3 border-b border-q-line bg-q-accentsoft text-[12.5px] text-q-muted leading-relaxed">
           <span className="text-q-ink font-medium">How it works — </span>
-          set filters on the left; the draft re-assembles automatically with a topic-balanced mix. Hover any question to
-          <span className="text-q-accent"> swap</span>, <span className="text-q-accent">pin</span> it, peek its mark scheme, or drag to reorder.
-          Switch to <span className="text-q-accent">Preview</span> to see the paper exactly as it prints, then export.
+          pick a <span className="text-q-accent">build strategy</span> and set your target by questions, marks or
+          minutes; the draft re-assembles automatically as filters change. Hover any question to
+          <span className="text-q-accent"> swap</span> or <span className="text-q-accent">pin</span> it, drag to
+          reorder, and use the <span className="text-q-accent">Preview</span> tab to see the actual exported PDF —
+          what you see is what prints.
         </div>
       )}
 
@@ -256,7 +275,8 @@ export default function Page() {
               <div className="min-w-0">
                 <h1 className="text-[16px] font-semibold text-q-ink tracking-tight leading-tight">Draft paper</h1>
                 <p className="q-tag text-q-faint mt-0.5 truncate">
-                  {pool} in pool · {slots.length} slots · topic-balanced assembly
+                  {pool} in pool · {slots.length} slots · {strategyLabel}
+                  {strategy === "progressive" ? ` · ${ramp}` : ""}
                 </p>
               </div>
               <div className="flex-1" />
@@ -315,7 +335,7 @@ export default function Page() {
                             <div className="relative">
                               <div className="absolute -left-1 top-3 z-10">{handle}</div>
                               <SlotCard
-                                displayNum={i + 1}
+                                displayNum={q ? numbering.get(q.questionId) ?? i + 1 : i + 1}
                                 q={q}
                                 slot={slot}
                                 swappable={pool > stats.filled}
@@ -335,21 +355,7 @@ export default function Page() {
             )}
 
             {loaded && !loading && view === "preview" && (
-              <div>
-                {draftQuestions.length === 0 ? (
-                  <div className="q-panel rounded-lg px-6 py-10 text-center mt-4">
-                    <div className="text-q-ink font-medium">Nothing to preview yet</div>
-                    <div className="q-tag text-q-faint mt-2">Fill the draft on the Build tab, then come back</div>
-                  </div>
-                ) : (
-                  <>
-                    <p className="q-tag text-q-faint mb-4">
-                      Print preview — paginated exactly like the exported PDF ({stats.filled} questions · {stats.marks} marks)
-                    </p>
-                    <PaperPreview questions={draftQuestions} />
-                  </>
-                )}
-              </div>
+              <PdfPreview ids={draftIds} mode={previewMode} onModeChange={setPreviewMode} />
             )}
           </div>
         </main>
@@ -357,7 +363,7 @@ export default function Page() {
 
       {/* status bar */}
       <footer className="border-t border-q-line bg-q-panel z-30">
-        <div className="h-[64px] px-5 flex items-center gap-5">
+        <div className="min-h-[64px] px-4 sm:px-5 py-2.5 flex flex-wrap items-center gap-x-5 gap-y-2">
           <div className="flex items-center gap-5">
             <div>
               <div className="q-label">Draft</div>
@@ -403,23 +409,25 @@ export default function Page() {
 
           <div className="flex-1" />
 
-          <Button
-            onClick={() => doExport("ms")}
-            disabled={exporting !== null || stats.filled === 0}
-            variant="outline"
-            className="border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong gap-2"
-          >
-            <FileText size={14} />
-            <span className="hidden sm:inline">{exporting === "ms" ? "Building…" : "Mark scheme"}</span>
-          </Button>
-          <Button
-            onClick={() => doExport("qp")}
-            disabled={exporting !== null || stats.filled === 0}
-            className="bg-q-accent hover:bg-q-accentstrong text-white font-medium gap-2"
-          >
-            <FileDown size={14} />
-            {exporting === "qp" ? "Building…" : "Export paper"}
-          </Button>
+          <div className="flex items-center gap-2 w-full sm:w-auto sm:gap-2">
+            <Button
+              onClick={() => doExport("ms")}
+              disabled={exporting !== null || stats.filled === 0}
+              variant="outline"
+              className="border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong gap-2 flex-1 sm:flex-none"
+            >
+              <FileText size={14} />
+              <span className="hidden sm:inline">{exporting === "ms" ? "Building…" : "Mark scheme"}</span>
+            </Button>
+            <Button
+              onClick={() => doExport("qp")}
+              disabled={exporting !== null || stats.filled === 0}
+              className="bg-q-accent hover:bg-q-accentstrong text-white font-medium gap-2 flex-1 sm:flex-none"
+            >
+              <FileDown size={14} />
+              <span className="hidden sm:inline">{exporting === "qp" ? "Building…" : "Export paper"}</span>
+            </Button>
+          </div>
         </div>
       </footer>
     </div>

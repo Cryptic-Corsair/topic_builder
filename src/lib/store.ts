@@ -2,6 +2,16 @@
 
 import { create } from "zustand";
 import type { Filters, Question, Slot, Difficulty, QType } from "@/lib/types";
+import {
+  assembleDraft,
+  estimateDraft,
+  sectionOrder,
+  type BuildSpec,
+  type Strategy,
+  type TargetMode,
+  type RampShape,
+  type Spread,
+} from "@/lib/assemble";
 
 export const ALL_TOPICS = [
   "Kinematics",
@@ -15,6 +25,14 @@ export const ALL_TOPICS = [
 
 const DEFAULT_COUNT = 12;
 
+export function matches(q: Question, f: Filters): boolean {
+  if (f.topics.length && !f.topics.includes(q.topic)) return false;
+  if (f.difficulty.length && !f.difficulty.includes(q.difficulty)) return false;
+  if (f.types.length && !f.types.includes(q.type)) return false;
+  if (f.sessions.length && !f.sessions.includes(q.sessionKey)) return false;
+  return true;
+}
+
 interface QuantaState {
   questions: Question[];
   loading: boolean;
@@ -22,8 +40,18 @@ interface QuantaState {
   filters: Filters;
   slots: Slot[];
   drafting: boolean;
+  /** S3 builder state */
+  strategy: Strategy;
+  targetMode: TargetMode;
+  targetValue: number; // count | marks | minutes per targetMode
+  ramp: RampShape;
+  spread: Spread;
   load: () => Promise<void>;
-  setCount: (n: number) => void;
+  setStrategy: (s: Strategy) => void;
+  setTargetMode: (m: TargetMode) => void;
+  setTargetValue: (v: number) => void;
+  setRamp: (r: RampShape) => void;
+  setSpread: (s: Spread) => void;
   toggleTopic: (t: string) => void;
   toggleDifficulty: (d: Difficulty) => void;
   toggleType: (t: QType) => void;
@@ -37,57 +65,38 @@ interface QuantaState {
   moveSlot: (from: number, to: number) => void;
 }
 
-function matches(q: Question, f: Filters): boolean {
-  if (f.topics.length && !f.topics.includes(q.topic)) return false;
-  if (f.difficulty.length && !f.difficulty.includes(q.difficulty)) return false;
-  if (f.types.length && !f.types.includes(q.type)) return false;
-  if (f.sessions.length && !f.sessions.includes(q.sessionKey)) return false;
-  return true;
+/** The spec the assembly engine consumes (kept in sync with the state). */
+function specOf(s: QuantaState): BuildSpec {
+  return {
+    strategy: s.strategy,
+    targetMode: s.targetMode,
+    targetValue: s.targetValue,
+    ramp: s.ramp,
+    spread: s.spread,
+  };
 }
 
-/** Topic-balanced assembly: round-robin across topics by scarcity, shuffled within. */
-function assemble(pool: Question[], count: number, reserved: (string | null)[]): string[] {
-  const used = new Set(reserved.filter((x): x is string => x !== null));
-  const avail = pool.filter((q) => !used.has(q.questionId));
-  // shuffle
-  const bag = [...avail];
-  for (let i = bag.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [bag[i], bag[j]] = [bag[j], bag[i]];
-  }
-  // group by topic, then round-robin (scarcest topics first for even spread)
-  const byTopic = new Map<string, Question[]>();
-  for (const q of bag) {
-    const arr = byTopic.get(q.topic) ?? [];
-    arr.push(q);
-    byTopic.set(q.topic, arr);
-  }
-  const groups = [...byTopic.entries()]
-    .sort((a, b) => a[1].length - b[1].length)
-    .map(([k, v]) => ({ topic: k, items: v, idx: 0 }));
+/** Live estimate for the current pool + spec (marks/time target display). */
+function estimateOf(state: QuantaState): { count: number; marks: number; minutes: number } {
+  const pool = state.questions.filter((q) => matches(q, state.filters));
+  return estimateDraft(pool, specOf(state));
+}
 
-  const picks: string[] = [];
-  let remaining = count;
-  let guard = 0;
-  while (remaining > 0 && guard < 500) {
-    guard++;
-    let progressed = false;
-    for (const g of groups) {
-      if (remaining === 0) break;
-      while (g.idx < g.items.length) {
-        const q = g.items[g.idx++];
-        if (!used.has(q.questionId)) {
-          picks.push(q.questionId);
-          used.add(q.questionId);
-          remaining--;
-          progressed = true;
-          break;
-        }
-      }
+/** Place the assembled picks around locked slots; slot count follows the target. */
+function placeAroundLocked(picks: string[], slots: Slot[], lockedQids: string[]): Slot[] {
+  const targetLen = Math.max(lockedQids.length, picks.length + lockedQids.length);
+  const newSlots: Slot[] = [];
+  let pi = 0;
+  for (let i = 0; i < targetLen; i++) {
+    const cur = slots[i];
+    if (cur?.locked && cur.qid) {
+      newSlots.push({ qid: cur.qid, locked: true });
+    } else {
+      const qid = pi < picks.length ? picks[pi++] : null;
+      newSlots.push({ qid, locked: false });
     }
-    if (!progressed) break;
   }
-  return picks;
+  return newSlots;
 }
 
 export const useQuanta = create<QuantaState>((set, get) => ({
@@ -98,6 +107,12 @@ export const useQuanta = create<QuantaState>((set, get) => ({
   slots: [],
   drafting: false,
 
+  strategy: "coverage",
+  targetMode: "count",
+  targetValue: DEFAULT_COUNT,
+  ramp: "steady",
+  spread: "balanced",
+
   load: async () => {
     if (get().loading || get().loaded) return;
     set({ loading: true });
@@ -107,15 +122,37 @@ export const useQuanta = create<QuantaState>((set, get) => ({
     get().shuffle();
   },
 
-  setCount: (n) => {
-    const { slots, redraftUnlocked } = get();
-    if (n > slots.length) {
-      const added = Array.from({ length: n - slots.length }, () => ({ qid: null, locked: false }));
-      set({ slots: [...slots, ...added], filters: { ...get().filters, count: n } });
-      redraftUnlocked();
-    } else {
-      set({ slots: slots.slice(0, n), filters: { ...get().filters, count: n } });
-    }
+  setStrategy: (s) => {
+    set({ strategy: s });
+    get().shuffle();
+  },
+  setTargetMode: (m) => {
+    const { targetMode, targetValue, filters } = get();
+    if (m === targetMode) return;
+    // carry the current estimate across so the target stays in the same ballpark
+    const est = estimateOf(get());
+    let value = targetValue;
+    if (m === "count") value = Math.max(3, Math.min(30, est.count || targetValue));
+    if (m === "marks") value = Math.max(10, Math.min(200, est.marks || targetValue));
+    if (m === "time") value = Math.max(10, Math.min(240, Math.round(est.minutes) || targetValue));
+    set({ targetMode: m, targetValue: value, filters: { ...filters, count: m === "count" ? value : filters.count } });
+    get().shuffle();
+  },
+  setTargetValue: (v) => {
+    const { targetMode, filters } = get();
+    set({
+      targetValue: v,
+      filters: targetMode === "count" ? { ...filters, count: v } : filters,
+    });
+    get().redraftUnlocked();
+  },
+  setRamp: (r) => {
+    set({ ramp: r });
+    get().shuffle();
+  },
+  setSpread: (s) => {
+    set({ spread: s });
+    get().redraftUnlocked();
   },
 
   toggleTopic: (t) => {
@@ -148,32 +185,21 @@ export const useQuanta = create<QuantaState>((set, get) => ({
   },
 
   shuffle: () => {
-    const { filters, questions } = get();
+    const { filters, questions, strategy, targetMode, targetValue, ramp, spread } = get();
     const pool = questions.filter((q) => matches(q, filters));
-    const n = Math.min(filters.count, pool.length);
-    const picks = assemble(pool, n, []);
+    const picks = assembleDraft(pool, { strategy, targetMode, targetValue, ramp, spread }, []);
     set({
-      slots: Array.from({ length: n }, (_, i) => ({ qid: picks[i] ?? null, locked: false })),
+      slots: picks.map((qid) => ({ qid, locked: false })),
       drafting: false,
     });
   },
 
   redraftUnlocked: () => {
-    const { filters, questions, slots } = get();
+    const { filters, questions, slots, strategy, targetMode, targetValue, ramp, spread } = get();
     const pool = questions.filter((q) => matches(q, filters));
-    const target = Math.min(filters.count, pool.length);
     const lockedQids = slots.filter((s) => s.locked && s.qid).map((s) => s.qid as string);
-    const lockedCount = lockedQids.length;
-    const picks = assemble(pool, Math.max(0, target - lockedCount), lockedQids);
-    let pi = 0;
-    const base = slots.length >= target ? slots.slice(0, target) : [...slots];
-    const newSlots: Slot[] = base.map((s) =>
-      s.locked && s.qid ? s : { qid: picks[pi++] ?? null, locked: false },
-    );
-    while (newSlots.length < target) {
-      newSlots.push({ qid: picks[pi++] ?? null, locked: false });
-    }
-    set({ slots: newSlots });
+    const picks = assembleDraft(pool, { strategy, targetMode, targetValue, ramp, spread }, lockedQids);
+    set({ slots: placeAroundLocked(picks, slots, lockedQids) });
   },
 
   setSlotQuestion: (idx, qid) => {
@@ -206,4 +232,4 @@ export function poolStats(questions: Question[], f: Filters) {
   return { pool, topics };
 }
 
-export { matches };
+export { assembleDraft, estimateDraft, sectionOrder };
