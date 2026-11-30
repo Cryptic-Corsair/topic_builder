@@ -1,164 +1,209 @@
 [
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q1",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 1,
-  "questionId": "2024-oct-Q1",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "Which of the following units is equivalent to the watt?"
-  ],
+  "topic": "Work, energy & power",
+  "topicMachine": "Work, energy & power",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "easy",
+  "difficultyNote": "recall: watt = J/s",
+  "stem": {
+   "lines": [
+    "Which of the following units is equivalent to the watt?"
+   ],
+   "figures": []
+  },
   "options": [
    {
     "letter": "A",
-    "text": "N m"
+    "text": "N m"
    },
    {
     "letter": "B",
-    "text": "N m^{−1}"
+    "text": "N m^{−1}"
    },
    {
     "letter": "C",
-    "text": "J s"
+    "text": "J s"
    },
    {
     "letter": "D",
-    "text": "J s^{−1}"
+    "text": "J s^{−1}"
    }
   ],
   "optionsFigure": null,
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "Which of the following units is equivalent to the watt?",
-  "text": "Which of the following units is equivalent to the watt? ",
-  "topic": "Work, energy & power",
-  "topicTags": [
-   "Work, energy & power"
-  ],
-  "specArea": "Mechanics — Work, Energy & Power",
-  "pageSpan": [
-   2,
-   2
-  ],
-  "difficulty": "easy",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
     {
-     "part": "1",
-     "answer": "The only correct answer is D (J s-1) A is not correct because this is equivalent to the joule B is not correct because this is the unit for stiffness C is not correct because the watt is the joule per second",
-     "mark": null,
-     "page": null
+     "label": "1",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The only correct answer is D (J s^{-1}) A is not correct because this is equivalent to the joule B is not correct because this is the unit for stiffness C is not correct because the watt is the joule per second",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    2,
+    2
    ],
-   "total": null,
-   "correctOption": "D"
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q2",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 2,
-  "questionId": "2024-oct-Q2",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "Which row of the table gives two vector quantities?",
-   "acceleration",
-   "weight"
+  "topic": "Forces & Newton's laws",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "easy",
+  "difficultyNote": "vector quantity pairs",
+  "stem": {
+   "lines": [
+    "Which row of the table gives two vector quantities?"
+   ],
+   "figures": []
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "| acceleration | weight"
+   },
+   {
+    "letter": "B",
+    "text": "| displacement | kinetic energy"
+   },
+   {
+    "letter": "C",
+    "text": "| strain | velocity"
+   },
+   {
+    "letter": "D",
+    "text": "Young modulus | mass"
+   }
   ],
-  "options": [],
-  "optionsFigure": {
-   "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q2_options.png",
-   "page": 1,
-   "rect": [
-    60,
-    346.9,
-    545,
-    435.5
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "A",
+   "rows": [
+    {
+     "label": "2",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The only correct answer is A (acceleration, weight) B is not correct because kinetic energy is a scalar quantity C is not correct because strain is a scalar quantity D is not correct because Young modulus is a scalar quantity",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
    ]
   },
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "Which row of the table gives two vector quantities? acceleration weight",
-  "text": "Which row of the table gives two vector quantities? acceleration weight ",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics",
-   "Forces & Newton's laws"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   2,
-   2
-  ],
-  "difficulty": "easy",
-  "ms": {
-   "lines": [
-    {
-     "part": "2",
-     "answer": "The only correct answer is A (acceleration, weight) B is not correct because kinetic energy is a scalar quantity C is not correct because strain is a scalar quantity D is not correct because Young modulus is a scalar quantity",
-     "mark": null,
-     "page": null
-    }
+  "provenance": {
+   "qpPages": [
+    2,
+    2
    ],
-   "total": null,
-   "correctOption": "A"
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q3",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 3,
-  "questionId": "2024-oct-Q3",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "The displacement-time graph for a person running a race is shown.",
-   "km",
-   "Which of the following gives the average velocity of the person?"
-  ],
+  "topic": "Kinematics",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Motion",
+  "difficulty": "medium",
+  "difficultyNote": "s-t graph: average speed",
+  "stem": {
+   "lines": [
+    "The displacement-time graph for a person running a race is shown.",
+    "Which of the following gives the average velocity of the person?"
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q3_f1.png",
+     "page": 3,
+     "rect": [
+      133.6,
+      88.0,
+      462.9,
+      390.2
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [
    {
     "letter": "A",
@@ -174,79 +219,89 @@
    },
    {
     "letter": "D",
-    "text": "displacement at 4 hours divided by a time of 4 hours *P78391RA0228*"
+    "text": "displacement at 4 hours divided by a time of 4 hours"
    }
   ],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q3_f2.png",
-    "page": 2,
-    "rect": [
-     133.6,
-     88.0,
-     462.9,
-     390.2
-    ]
-   }
-  ],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "The displacement-time graph for a person running a race is shown. km Which of the following gives the average velocity of the person?",
-  "text": "The displacement-time graph for a person running a race is shown. km Which of the following gives the average velocity of the person? ",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   2,
-   3
-  ],
-  "difficulty": "easy",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
     {
-     "part": "3",
-     "answer": "The only correct answer is D (The displacement at 4 hours divided by a time of 4 hours) A is not correct because the area under a displacement-time graph has no significance B is not correct because this would give the instantaneous speed at the end of the marathon C is not correct because this would give the instantaneous speed at 2 hours",
-     "mark": null,
-     "page": null
+     "label": "3",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The only correct answer is D (The displacement at 4 hours divided by a time of 4 hours) A is not correct because the area under a displacement-time graph has no significance B is not correct because this would give the instantaneous speed at the end of the marathon C is not correct because this would give the instantaneous speed at 2 hours",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    3,
+    3
    ],
-   "total": null,
-   "correctOption": "D"
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q4",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 4,
-  "questionId": "2024-oct-Q4",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "The photograph shows a cable car hanging from a cable. The cable car is in equilibrium.",
-   "Which of the following forms a Newton’s third law pair of forces with the weight of the",
-   "cable car?"
-  ],
+  "topic": "Forces & Newton's laws",
+  "topicMachine": "Forces & Newton's laws",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "medium",
+  "difficultyNote": "cable car equilibrium, third-law pair",
+  "stem": {
+   "lines": [
+    "The photograph shows a cable car hanging from a cable. The cable car is in equilibrium.",
+    "Which of the following forms a Newton’s third law pair of forces with the weight of the",
+    "cable car?"
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q4_f2.png",
+     "page": 4,
+     "rect": [
+      143.8,
+      87.1,
+      451.4,
+      243.2
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [
    {
     "letter": "A",
@@ -262,221 +317,235 @@
    },
    {
     "letter": "D",
-    "text": "normal contact force of the cable car on the cable *P78391RA0328*"
+    "text": "normal contact force of the cable car on the cable"
    }
   ],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q4_f3.png",
-    "page": 3,
-    "rect": [
-     143.8,
-     87.1,
-     490.4,
-     262.5
-    ]
-   }
-  ],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "The photograph shows a cable car hanging from a cable. The cable car is in equilibrium. Which of the following forms a Newton’s third law pair of forces with the weight of the cable car?",
-  "text": "The photograph shows a cable car hanging from a cable. The cable car is in equilibrium. Which of the following forms a Newton’s third law pair of forces with the weight of the cable car? ",
-  "topic": "Forces & Newton's laws",
-  "topicTags": [
-   "Forces & Newton's laws"
-  ],
-  "specArea": "Mechanics — Forces",
-  "pageSpan": [
-   3,
-   4
-  ],
-  "difficulty": "easy",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "B",
+   "rows": [
     {
-     "part": "4",
-     "answer": "The only correct answer is B (The gravitational pull of the cable car on the Earth) A is not correct because air resistance is not a gravitational force C is not correct because upthrust is not a gravitational force D is not correct because normal contact force is not a gravitational force",
-     "mark": null,
-     "page": null
+     "label": "4",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The only correct answer is B (The gravitational pull of the cable car on the Earth) A is not correct because air resistance is not a gravitational force C is not correct because upthrust is not a gravitational force D is not correct because normal contact force is not a gravitational force",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    4,
+    4
    ],
-   "total": null,
-   "correctOption": "B"
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q5",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 5,
-  "questionId": "2024-oct-Q5",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "A box slides down a slope at a constant speed. Weight and resistive forces both act on",
-   "the box.",
-   "Which of the following is a reason why the speed of the box is constant?"
-  ],
+  "topic": "Forces & Newton's laws",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "medium",
+  "difficultyNote": "constant speed on slope: force balance",
+  "stem": {
+   "lines": [
+    "A box slides down a slope at a constant speed. Weight and resistive forces both act on",
+    "the box.",
+    "Which of the following is a reason why the speed of the box is constant?"
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": {
    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q5_options.png",
-   "page": 3,
+   "page": 4,
    "rect": [
     60,
     502.9,
-    545,
+    504.9,
     677.3
    ]
   },
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "A box slides down a slope at a constant speed. Weight and resistive forces both act on the box. Which of the following is a reason why the speed of the box is constant?",
-  "text": "A box slides down a slope at a constant speed. Weight and resistive forces both act on the box. Which of the following is a reason why the speed of the box is constant? ",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics",
-   "Forces & Newton's laws"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   4,
-   4
-  ],
-  "difficulty": "easy",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "A",
+   "rows": [
     {
-     "part": "5",
-     "answer": "The only correct answer is A (The component of the weight parallel to the slope is equal to the sum of the resistive forces) B is not correct because this would cause the box to accelerate C is not correct because the component of the weight perpendicular to the slope does not affect the speed of the box D is not correct because the component of the weight perpendicular to the slope does not affect the speed of the box",
-     "mark": null,
-     "page": null
+     "label": "5",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The only correct answer is A (The component of the weight parallel to the slope is equal to the sum of the resistive forces) B is not correct because this would cause the box to accelerate C is not correct because the component of the weight perpendicular to the slope does not affect the speed of the box D is not correct because the component of the weight perpendicular to the slope does not affect the speed of the box",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    4,
+    4
    ],
-   "total": null,
-   "correctOption": "A"
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q6",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 6,
-  "questionId": "2024-oct-Q6",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "A person stands on a moving staircase.",
-   "The moving staircase increases the gravitational potential energy of the person by 5000 J",
-   "in a time of 42 s.",
-   "The efficiency of the moving staircase is 0.63",
-   "Which of the following expressions gives the power input to the moving staircase",
-   "in watts?",
-   "42"
-  ],
+  "topic": "Work, energy & power",
+  "topicMachine": "Work, energy & power",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "medium",
+  "difficultyNote": "escalator: GPE gain per second",
+  "stem": {
+   "lines": [
+    "A person stands on a moving staircase.",
+    "The moving staircase increases the gravitational potential energy of the person by 5000 J",
+    "in a time of 42 s.",
+    "The efficiency of the moving staircase is 0.63",
+    "Which of the following expressions gives the power input to the moving staircase",
+    "in watts?"
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": {
    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q6_options.png",
-   "page": 3,
+   "page": 5,
    "rect": [
     60,
-    190.9,
-    545,
-    840.5
+    182.2,
+    181.2,
+    355.1
    ]
   },
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "A person stands on a moving staircase. The moving staircase increases the gravitational potential energy of the person by 5000 J in a time of 42 s. The efficiency of the moving staircase is 0.63 Which of the following expressions gives the power input to the moving staircase in watts? 42",
-  "text": "A person stands on a moving staircase. The moving staircase increases the gravitational potential energy of the person by 5000 J in a time of 42 s. The efficiency of the moving staircase is 0.63 Which of the following expressions gives the power input to the moving staircase in watts? 42 ",
-  "topic": "Work, energy & power",
-  "topicTags": [
-   "Work, energy & power"
-  ],
-  "specArea": "Mechanics — Work, Energy & Power",
-  "pageSpan": [
-   4,
-   5
-  ],
-  "difficulty": "medium",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
     {
-     "part": "6",
-     "answer": "The only correct answer is C ( 𝟓𝟎𝟎 𝟒𝟐×𝟎.𝟔𝟑 ) A is not correct because the useful output power should not be inverted B is not correct because the useful output power should not be inverted and should be divided by 0.63 D is not correct because the useful output power should be divided by 0.63",
-     "mark": null,
-     "page": null
+     "label": "6",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The only correct answer is C ( ^{5000} ) 42×0.63 A is not correct because the useful output power should not be inverted B is not correct because the useful output power should not be inverted and should be divided by 0.63 D is not correct because the useful output power should be divided by 0.63",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    5,
+    5
    ],
-   "total": null,
-   "correctOption": "C"
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q7",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 7,
-  "questionId": "2024-oct-Q7",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "A student applies a force to stretch a thin metal wire.",
-   "Which of the following describes the wire at the elastic limit?"
-  ],
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "verified",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "easy",
+  "difficultyNote": "elastic deformation definition",
+  "stem": {
+   "lines": [
+    "A student applies a force to stretch a thin metal wire.",
+    "Which of the following describes the wire at the elastic limit?"
+   ],
+   "figures": []
+  },
   "options": [
    {
     "letter": "A",
@@ -496,474 +565,556 @@
    }
   ],
   "optionsFigure": null,
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "A student applies a force to stretch a thin metal wire. Which of the following describes the wire at the elastic limit?",
-  "text": "A student applies a force to stretch a thin metal wire. Which of the following describes the wire at the elastic limit? ",
-  "topic": "Materials — solids",
-  "topicTags": [
-   "Materials — solids"
-  ],
-  "specArea": "Materials — Solid Materials",
-  "pageSpan": [
-   5,
-   5
-  ],
-  "difficulty": "medium",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "A",
+   "rows": [
     {
-     "part": "7",
-     "answer": "The only correct answer is A (the wire is elastically deformed) B is not correct because only elastic deformation occurs below the elastic limit. C is not correct because plastic deformation beyond the elastic limit increases the extension D is not correct because the wire can be extended beyond the elastic limit before it snaps",
-     "mark": null,
-     "page": null
+     "label": "7",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The only correct answer is A (the wire is elastically deformed) B is not correct because only elastic deformation occurs below the elastic limit. C is not correct because plastic deformation beyond the elastic limit increases the extension D is not correct because the wire can be extended beyond the elastic limit before it snaps",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    5,
+    5
    ],
-   "total": null,
-   "correctOption": "A"
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q8",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 8,
-  "questionId": "2024-oct-Q8",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "A student uses a wooden bat to hit a stationary ball of mass m.",
-   "As the bat hits the ball, the momentum of the bat decreases by Δp.",
-   "The ball then moves with velocity v.",
-   "The student then uses the bat to hit a stationary ball of mass 3m.",
-   "The momentum of the bat decreases by 2Δp.",
-   "Which of the following expressions gives the velocity of the ball of mass 3m after",
-   "being hit?"
-  ],
+  "topic": "Momentum",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Momentum",
+  "difficulty": "medium",
+  "difficultyNote": "bat-ball momentum transfer",
+  "stem": {
+   "lines": [
+    "A student uses a wooden bat to hit a stationary ball of mass m.",
+    "As the bat hits the ball, the momentum of the bat decreases by Δp.",
+    "The ball then moves with velocity v.",
+    "The student then uses the bat to hit a stationary ball of mass 3m.",
+    "The momentum of the bat decreases by 2Δp.",
+    "Which of the following expressions gives the velocity of the ball of mass 3m after",
+    "being hit?"
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": {
    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q8_options.png",
-   "page": 4,
+   "page": 6,
    "rect": [
     60,
-    195.6,
-    545,
-    840.5
+    202.9,
+    135.3,
+    351.5
    ]
   },
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "A student uses a wooden bat to hit a stationary ball of mass m. As the bat hits the ball, the momentum of the bat decreases by Δp. The ball then moves with velocity v. The student then uses the bat to hit a stationary ball of mass 3m. The momentum of the bat decreases by 2Δp. Which of the following expressions gives the velocity of the ball of mass 3m after being hit?",
-  "text": "A student uses a wooden bat to hit a stationary ball of mass m. As the bat hits the ball, the momentum of the bat decreases by Δp. The ball then moves with velocity v. The student then uses the bat to hit a stationary ball of mass 3m. The momentum of the bat decreases by 2Δp. Which of the following expressions gives the velocity of the ball of mass 3m after being hit? ",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics",
-   "Momentum"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   5,
-   6
-  ],
-  "difficulty": "medium",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "B",
+   "rows": [
     {
-     "part": "8",
-     "answer": "The only correct answer is B ( 𝟐 𝟑 𝒗) A is not correct because the momentum and mass of the ball should not be multiplied together C is not correct because the mass of the ball should not be divided by the momentum of the ball D is not correct because the momentum and mass of the cricket ball should not be multiplied together",
-     "mark": null,
-     "page": null
+     "label": "8",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The only correct answer is B ( ^{2/3} v) A is not correct because the momentum and mass of the ball should not be multiplied together C is not correct because the mass of the ball should not be divided by the momentum of the ball D is not correct because the momentum and mass of the cricket ball should not be multiplied together",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    6,
+    6
    ],
-   "total": null,
-   "correctOption": "B"
+   "msPages": [
+    7
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q9",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 9,
-  "questionId": "2024-oct-Q9",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "Two boats, A and B, are pulling a ship. Each boat is attached to the ship by a rope,",
-   "as shown.",
-   "The force from boat A on the ship is F_{A} .",
-   "The force from boat B on the ship is F_{B} .",
-   "Which of the following expressions gives the forwards component of the total force of",
-   "the boats on the ship?"
-  ],
+  "topic": "Forces & Newton's laws",
+  "topicMachine": "Mechanics (general)",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "medium",
+  "difficultyNote": "two boats: horizontal components",
+  "stem": {
+   "lines": [
+    "Two boats, A and B, are pulling a ship. Each boat is attached to the ship by a rope,",
+    "as shown.",
+    "The force from boat A on the ship is F_{A} .",
+    "The force from boat B on the ship is F_{B} .",
+    "Which of the following expressions gives the forwards component of the total force of",
+    "the boats on the ship?"
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q9_f6.png",
+     "page": 6,
+     "rect": [
+      149.6,
+      446.5,
+      445.7,
+      558.1
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [
    {
     "letter": "A",
-    "text": "F_{A} sin (31°) + F_{B} cos (27°)"
+    "text": "F_{A} sin (31°) + F_{B} cos (27°)"
    },
    {
     "letter": "B",
-    "text": "F_{A} sin (31°) + F_{B} sin (27°)"
+    "text": "F_{A} sin (31°) + F_{B} sin (27°)"
    },
    {
     "letter": "C",
-    "text": "F_{A} cos (31°) + F_{B} cos (27°)"
+    "text": "F_{A} cos (31°) + F_{B} cos (27°)"
    },
    {
     "letter": "D",
-    "text": "F_{A} cos (31°) + F_{B} sin (27°)"
+    "text": "F_{A} cos (31°) + F_{B} sin (27°)"
    }
   ],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q9_f7.png",
-    "page": 5,
-    "rect": [
-     149.6,
-     446.5,
-     445.7,
-     558.1
-    ]
-   }
-  ],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "Two boats, A and B, are pulling a ship. Each boat is attached to the ship by a rope, as shown. The force from boat A on the ship is F_{A} . The force from boat B on the ship is F_{B} . Which of the following expressions gives the forwards component of the total force of the boats on the ship?",
-  "text": "Two boats, A and B, are pulling a ship. Each boat is attached to the ship by a rope, as shown. The force from boat A on the ship is F_{A} . The force from boat B on the ship is F_{B} . Which of the following expressions gives the forwards component of the total force of the boats on the ship? ",
-  "topic": "Mechanics (general)",
-  "topicTags": [],
-  "specArea": "Mechanics (general)",
-  "pageSpan": [
-   6,
-   6
-  ],
-  "difficulty": "hard",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
     {
-     "part": "9",
-     "answer": "The only correct answer is C (𝑭𝐀𝐜𝐨𝐬(𝟑𝟏°)  + 𝑭𝐁𝐜𝐨𝐬(𝟐𝟕°)) A is not correct because sin (31°) gives a component perpendicular to the forwards direction B is not correct because sin(27°)and sin (31°) give components perpendicular to the forwards direction D is not correct because sin (27°) gives a component perpendicular to the forwards direction",
-     "mark": null,
-     "page": null
+     "label": "9",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The only correct answer is C (F_{A}cos(31°) + F_{B}cos(27°)) A is not correct because sin (31°) gives a component perpendicular to the forwards direction B is not correct because sin(27°)and sin (31°) give components perpendicular to the forwards direction D is not correct because sin (27°) gives a component perpendicular to the forwards direction",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    6,
+    6
    ],
-   "total": null,
-   "correctOption": "C"
+   "msPages": [
+    7
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q10",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 10,
-  "questionId": "2024-oct-Q10",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "A student puts a piece of wood on top of a cylinder. He stands on the wood with his feet",
-   "at distances x and y from the cylinder.",
-   "The weight of the student is W.",
-   "The diagram shows the force of each foot acting on the wood.",
-   "The wood is horizontal and in equilibrium.",
-   "The weight of the wood is negligible.",
-   "Which of the following expressions is equal to W?",
-   "Fx"
-  ],
+  "topic": "Moments & equilibrium",
+  "topicMachine": "Forces & Newton's laws",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Moments",
+  "difficulty": "medium",
+  "difficultyNote": "wood on cylinder with lever arms x, y",
+  "stem": {
+   "lines": [
+    "A student puts a piece of wood on top of a cylinder. He stands on the wood with his feet",
+    "at distances x and y from the cylinder.",
+    "The weight of the student is W.",
+    "The diagram shows the force of each foot acting on the wood.",
+    "The wood is horizontal and in equilibrium.",
+    "The weight of the wood is negligible.",
+    "Which of the following expressions is equal to W?"
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q10_f7.png",
+     "page": 7,
+     "rect": [
+      225.3,
+      146.9,
+      380.6,
+      214.3
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [],
   "optionsFigure": {
    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q10_options.png",
-   "page": 5,
+   "page": 7,
    "rect": [
     60,
-    310.9,
-    545,
-    840.5
+    303.2,
+    161.3,
+    480.7
    ]
   },
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q10_f8.png",
-    "page": 6,
-    "rect": [
-     225.3,
-     146.9,
-     380.6,
-     214.3
-    ]
-   }
-  ],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "A student puts a piece of wood on top of a cylinder. He stands on the wood with his feet at distances x and y from the cylinder. The weight of the student is W. The diagram shows the force of each foot acting on the wood. The wood is horizontal and in equilibrium. The weight of the wood is negligible. Which of the following expressions is equal to W? Fx",
-  "text": "A student puts a piece of wood on top of a cylinder. He stands on the wood with his feet at distances x and y from the cylinder. The weight of the student is W. The diagram shows the force of each foot acting on the wood. The wood is horizontal and in equilibrium. The weight of the wood is negligible. Which of the following expressions is equal to W? Fx ",
-  "topic": "Forces & Newton's laws",
-  "topicTags": [
-   "Forces & Newton's laws"
-  ],
-  "specArea": "Mechanics — Forces",
-  "pageSpan": [
-   6,
-   7
-  ],
-  "difficulty": "hard",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "A",
+   "rows": [
     {
-     "part": "10",
-     "answer": "The only correct answer is A ( 𝑭𝒙 𝒚+ 𝑭) B is not correct because W = 𝐹𝑥 𝑦+ 𝐹 C is not correct because W = 𝐹𝑥 𝑦+ 𝐹 D is not correct because W = 𝐹𝑥 𝑦+ 𝐹 Answer",
-     "mark": null,
-     "page": null
+     "label": "10",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The only correct answer is A ( ^{Fx/y}+ F) B is not correct because W = ^{Fx/y}+ F C is not correct because W = ^{Fx/y}+ F D is not correct because W = ^{Fx/y}+ F Answer | Mark",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      7,
+      8
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    7,
+    7
    ],
-   "total": null,
-   "correctOption": "A"
+   "msPages": [
+    7,
+    8
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q11",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 11,
-  "questionId": "2024-oct-Q11",
   "type": "written",
   "totalMarks": 2,
-  "stem": [],
+  "topic": "Forces & Newton's laws",
+  "topicMachine": "Forces & Newton's laws",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "easy",
+  "difficultyNote": "vector triangle of perpendicular forces",
+  "stem": {
+   "lines": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q11_f9.png",
+     "page": 8,
+     "rect": [
+      419.5,
+      176.9,
+      501.8,
+      197.2
+     ],
+     "position": "before"
+    },
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q11_f10.png",
+     "page": 8,
+     "rect": [
+      155.9,
+      287.0,
+      439.4,
+      683.9
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q11_f10.png",
-    "page": 7,
-    "rect": [
-     155.9,
-     287.0,
-     439.4,
-     683.9
-    ]
-   }
-  ],
   "parts": [
    {
     "label": null,
     "marks": 2,
     "qwc": false,
     "lines": [
-     "*P78391RA0728*",
-     "11 Two forces act on an object. The forces are perpendicular, as shown.",
+     "Two forces act on an object. The forces are perpendicular, as shown.",
      "1200 N",
-     "Not to scale",
      "2300 N",
      "Determine the magnitude of the resultant force using a scaled vector diagram.",
-     "Magnitude of resultant force = N"
+     "Magnitude of resultant force =  N"
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "11"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "*P78391RA0728* 11 Two forces act on an object. The forces are perpendicular, as shown. 1200 N Not to scale 2300 N Determine the magnitude of the resultant force using a scaled vector diagram. Magnitude of resultant force = N",
-    "marks": 2,
-    "qwc": false
-   }
-  ],
-  "stemText": "",
-  "text": " *P78391RA0728* 11 Two forces act on an object. The forces are perpendicular, as shown. 1200 N Not to scale 2300 N Determine the magnitude of the resultant force using a scaled vector diagram. Magnitude of resultant force = N",
-  "topic": "Forces & Newton's laws",
-  "topicTags": [
-   "Forces & Newton's laws"
-  ],
-  "specArea": "Mechanics — Forces",
-  "pageSpan": [
-   7,
-   8
-  ],
-  "difficulty": "medium",
   "ms": {
-   "lines": [
-    {
-     "part": "11",
-     "answer": "Correct vector triangle with arrows in correct directions. Resultant force = 2600 (N) (allow an answer between 2550 and 2650 N) Example (1) (1) Resultant force",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 2,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "11",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Correct vector triangle with arrows in correct directions.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Resultant force = 2600 (N) (allow an answer between 2550 and 2650 N) Example Resultant force",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      8
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    8,
+    8
+   ],
+   "msPages": [
+    8
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q12",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 12,
-  "questionId": "2024-oct-Q12",
   "type": "written",
   "totalMarks": 2,
-  "stem": [],
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "verified",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "easy",
+  "difficultyNote": "spring: delta-F = k delta-x",
+  "stem": {
+   "lines": [],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [],
   "parts": [
    {
     "label": null,
     "marks": 2,
     "qwc": false,
     "lines": [
-     "*P78391RA0828*",
-     "12 A student has a spring of length 0.18 m. The spring has a stiffness constant of 25 N m _{−1}.",
+     "A student has a spring of length 0.18 m. The spring has a stiffness constant of 25 N m^{−1}.",
      "The student applies a force of 7.0 N to stretch the spring.",
      "Calculate the new length of the spring.",
      "New length ="
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "12"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "*P78391RA0828* 12 A student has a spring of length 0.18 m. The spring has a stiffness constant of 25 N m _{−1}. The student applies a force of 7.0 N to stretch the spring. Calculate the new length of the spring. New length =",
-    "marks": 2,
-    "qwc": false
-   }
-  ],
-  "stemText": "",
-  "text": " *P78391RA0828* 12 A student has a spring of length 0.18 m. The spring has a stiffness constant of 25 N m _{−1}. The student applies a force of 7.0 N to stretch the spring. Calculate the new length of the spring. New length =",
-  "topic": "Materials — solids",
-  "topicTags": [
-   "Materials — solids"
-  ],
-  "specArea": "Materials — Solid Materials",
-  "pageSpan": [
-   8,
-   9
-  ],
-  "difficulty": "easy",
   "ms": {
-   "lines": [
-    {
-     "part": "12",
-     "answer": "Use of ∆𝐹= 𝑘∆𝑥 to calculate ∆𝑥 Length = 0.46 m Example calculation 7.0 N = 25 N m−1× ∆𝑥 ∆𝑥= 7.0 N 25 N m−1 = 0.28 m 𝑙= 0.28 m + 0.18 m = 0.46 m (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 2,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "12",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Use of ∆F= k∆x to calculate ∆x",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Length = 0.46 m Example calculation 7.0 N = 25 N m^{−1}× ∆x ∆x= 7.0 N / 25 N m^{−1} = 0.28 m l= 0.28 m + 0.18 m = 0.46 m",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      9
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    9,
+    9
+   ],
+   "msPages": [
+    9
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q13",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 13,
-  "questionId": "2024-oct-Q13",
   "type": "written",
   "totalMarks": 5,
-  "stem": [
-   "*P78391RA0928*",
-   "13 A bicycle pedal is connected to a circular ‘chain-ring’ by a lever. A person of weight W",
-   "stands on the pedal.",
-   "The lever is at an angle θ to the horizontal, as shown."
-  ],
+  "topic": "Moments & equilibrium",
+  "topicMachine": "Moments & equilibrium",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Moments",
+  "difficulty": "medium",
+  "difficultyNote": "pedal/chain-ring moment of W",
+  "stem": {
+   "lines": [
+    "A bicycle pedal is connected to a circular ‘chain-ring’ by a lever. A person of weight W",
+    "stands on the pedal.",
+    "The lever is at an angle θ to the horizontal, as shown."
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q13_f11.png",
-    "page": 9,
-    "rect": [
-     139.0,
-     126.0,
-     456.3,
-     304.3
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q13_f12.png",
-    "page": 10,
-    "rect": [
-     163.5,
-     85.0,
-     423.1,
-     213.3
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
@@ -973,10 +1124,25 @@
      "Determine the moment of W about the pivot when θ is 24°.",
      "W = 580 N",
      "length of lever = 0.21 m",
-     "Moment =",
-     "*P78391RA01028*"
+     "Moment ="
     ],
-    "subparts": []
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q13_f11.png",
+      "page": 10,
+      "rect": [
+       139.0,
+       126.0,
+       456.3,
+       304.3
+      ],
+      "position": "before"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "13(a)"
+    ]
    },
    {
     "label": "b",
@@ -988,107 +1154,145 @@
      "Explain how F changes as θ increases from 0° to 90°.",
      "You do not need to do any calculations."
     ],
-    "subparts": []
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q13_f12.png",
+      "page": 11,
+      "rect": [
+       163.5,
+       85.0,
+       423.1,
+       213.3
+      ],
+      "position": "before"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "13(b)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "Determine the moment of W about the pivot when θ is 24°. W = 580 N length of lever = 0.21 m Moment = *P78391RA01028*",
-    "marks": 3,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "The chain-ring exerts a force F on the chain, as shown. F is proportional to the moment of W about the pivot. Explain how F changes as θ increases from 0° to 90°. You do not need to do any calculations.",
-    "marks": 2,
-    "qwc": false
-   }
-  ],
-  "stemText": "*P78391RA0928* 13 A bicycle pedal is connected to a circular ‘chain-ring’ by a lever. A person of weight W stands on the pedal. The lever is at an angle θ to the horizontal, as shown.",
-  "text": "*P78391RA0928* 13 A bicycle pedal is connected to a circular ‘chain-ring’ by a lever. A person of weight W stands on the pedal. The lever is at an angle θ to the horizontal, as shown. Determine the moment of W about the pivot when θ is 24°. W = 580 N length of lever = 0.21 m Moment = *P78391RA01028* The chain-ring exerts a force F on the chain, as shown. F is proportional to the moment of W about the pivot. Explain how F changes as θ increases from 0° to 90°. You do not need to do any calculations.",
-  "topic": "Forces & Newton's laws",
-  "topicTags": [
-   "Forces & Newton's laws"
-  ],
-  "specArea": "Mechanics — Forces",
-  "pageSpan": [
-   9,
-   11
-  ],
-  "difficulty": "medium",
   "ms": {
-   "lines": [
+   "total": 5,
+   "correctOption": null,
+   "rows": [
     {
-     "part": "13(a)",
-     "answer": "Use of appropriate trigonometry Use of moment of force = Fx Moment = 110 N m Example calculation 580 N × 0.21 m × cos(24°) = 111 N m (1) (1) (1)",
-     "mark": null,
-     "page": null
+     "label": "13(a)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of appropriate trigonometry",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of moment of force = Fx",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Moment = 110 N m Example calculation 580 N × 0.21 m × cos(24°) = 111 N m",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      10
+     ]
     },
     {
-     "part": "13(b)",
-     "answer": "The horizontal/perpendicular distance between W and the pivot decreases Or The component of W perpendicular to the lever decreases Or cos (𝜃) decreases (from 1 to zero) So the moment (of W about the pivot) decreases andF decreases (to zero) (1) (1)",
-     "mark": null,
-     "page": null
+     "label": "13(b)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "The horizontal/perpendicular distance between W and the pivot decreases Or The component of W perpendicular to the lever decreases Or cos (θ) decreases (from 1 to zero)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "So the moment (of W about the pivot) decreases andF decreases (to zero)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      10
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    10,
+    11
    ],
-   "total": 5,
-   "correctOption": null
+   "msPages": [
+    10
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q14",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 14,
-  "questionId": "2024-oct-Q14",
   "type": "written",
   "totalMarks": 6,
-  "stem": [
-   "*P78391RA01128*",
-   "14 A student clamped a metre rule so that it was vertical. She dropped a ball from rest near",
-   "the top of the metre rule, as shown.",
-   "A strobe emits flashes of light. The time interval between flashes is constant.",
-   "The student photographed the falling ball using strobe lighting. The ball can be seen at",
-   "different heights in the photograph, as shown.",
-   "For each flash of light, the student determined the distance fallen by the ball."
-  ],
+  "topic": "Kinematics",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Motion",
+  "difficulty": "medium",
+  "difficultyNote": "strobe photos of a falling ball",
+  "stem": {
+   "lines": [
+    "A student clamped a metre rule so that it was vertical. She dropped a ball from rest near",
+    "the top of the metre rule, as shown.",
+    "A strobe emits flashes of light. The time interval between flashes is constant.",
+    "The student photographed the falling ball using strobe lighting. The ball can be seen at",
+    "different heights in the photograph, as shown.",
+    "For each flash of light, the student determined the distance fallen by the ball."
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f13.png",
+     "page": 12,
+     "rect": [
+      126.8,
+      101.6,
+      365.2,
+      255.5
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f13.png",
-    "page": 11,
-    "rect": [
-     126.8,
-     101.6,
-     365.2,
-     255.5
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f14.png",
-    "page": 11,
-    "rect": [
-     281.6,
-     339.0,
-     490.4,
-     507.1
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f15.png",
-    "page": 12,
-    "rect": [
-     180.6,
-     273.9,
-     447.2,
-     525.5
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
@@ -1101,10 +1305,13 @@
      "laboratory strobe. Each flash of light from the laboratory strobe has a smaller",
      "duration than each flash from the mobile phone.",
      "Explain how the smaller duration of each flash from the laboratory strobe affected",
-     "the uncertainty in the measurement of the distance fallen.",
-     "*P78391RA01228*"
+     "the uncertainty in the measurement of the distance fallen."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "14(a)"
+    ]
    },
    {
     "label": "b",
@@ -1114,108 +1321,166 @@
      "The student recorded the distances s fallen by the ball and corresponding values of",
      "the time t."
     ],
+    "figures": [],
     "subparts": [
      {
       "label": "i",
       "marks": 2,
       "lines": [
-       "Explain why a graph of s against t _{2} gives a straight line."
-      ]
+       "Explain why a graph of s against t^{2} gives a straight line."
+      ],
+      "figures": []
      },
      {
       "label": "ii",
       "marks": 2,
       "lines": [
-       "The student plotted a graph of s against t _{2}, as shown.",
+       "The student plotted a graph of s against t^{2}, as shown.",
        "s / m",
        "Determine the acceleration of free fall, g, using the student’s graph.",
        "g ="
+      ],
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f14.png",
+        "page": 13,
+        "rect": [
+         180.6,
+         273.9,
+         447.2,
+         525.5
+        ],
+        "position": "before"
+       }
       ]
      }
+    ],
+    "msLabels": [
+     "14(b)(i)",
+     "14(b)(ii)"
     ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "She took one photograph using a strobe app on a mobile phone. She took a second photograph using a laboratory strobe. The time interval between flashes was the same for the strobe app and for the laboratory strobe. Each flash of light from the laboratory strobe has a smaller duration than each flash from the mobile phone. Explain how the smaller duration of each flash from the laboratory strobe affected the uncertainty in the measurement of the distance fallen. *P78391RA01228*",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "The student recorded the distances s fallen by the ball and corresponding values of the time t.",
-    "marks": null,
-    "qwc": false
-   },
-   {
-    "label": "bi",
-    "text": "Explain why a graph of s against t _{2} gives a straight line.",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "bii",
-    "text": "The student plotted a graph of s against t _{2}, as shown. s / m Determine the acceleration of free fall, g, using the student’s graph. g =",
-    "marks": 2,
-    "qwc": false
-   }
-  ],
-  "stemText": "*P78391RA01128* 14 A student clamped a metre rule so that it was vertical. She dropped a ball from rest near the top of the metre rule, as shown. A strobe emits flashes of light. The time interval between flashes is constant. The student photographed the falling ball using strobe lighting. The ball can be seen at different heights in the photograph, as shown. For each flash of light, the student determined the distance fallen by the ball.",
-  "text": "*P78391RA01128* 14 A student clamped a metre rule so that it was vertical. She dropped a ball from rest near the top of the metre rule, as shown. A strobe emits flashes of light. The time interval between flashes is constant. The student photographed the falling ball using strobe lighting. The ball can be seen at different heights in the photograph, as shown. For each flash of light, the student determined the distance fallen by the ball. She took one photograph using a strobe app on a mobile phone. She took a second photograph using a laboratory strobe. The time interval between flashes was the same for the strobe app and for the laboratory strobe. Each flash of light from the laboratory strobe has a smaller duration than each flash from the mobile phone. Explain how the smaller duration of each flash from the laboratory strobe affected the uncertainty in the measurement of the distance fallen. *P78391RA01228* The student recorded the distances s fallen by the ball and corresponding values of the time t. Explain why a graph of s against t _{2} gives a straight line. The student plotted a graph of s against t _{2}, as shown. s / m Determine the acceleration of free fall, g, using the student’s graph. g =",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   11,
-   13
-  ],
-  "difficulty": "medium",
   "ms": {
-   "lines": [
-    {
-     "part": "14(a)",
-     "answer": "The ball fell a smaller distance (during each flash of the laboratory strobe) Or Each image of the ball would be smaller (using the laboratory strobe) The uncertainty was less (with the laboratory strobe) MP2 dependent on MP1 (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "14(b)(i)",
-     "answer": "(allow a for g throughout) 𝑠= (𝑢𝑡+) 1 2𝑔𝑡2andg is constant Comparison of 𝑠= 1 2𝑔𝑡2 (+𝑢𝑡) with 𝑦= 𝑚𝑥 (+𝑐) Or s is proportional to t2 so the gradient of graph is constant (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "14(b)(ii)",
-     "answer": "Use of 𝑠= 1 2𝑎𝑡2 and a pair of corresponding values from the graph Or Pair of corresponding values from the graph used to determine gradient g =10.0 m s−2 (allow answers in the range 9.8 m s−2 to 10.1 m s−2) (dependent on MP1) (answer must be consistent with their calculation) Example of calculation ∆ℎ ∆𝑡2 = 0.30 0.060 =  5.00 𝑔= 5.00 m s−2× 2 = 10.00 m s−2 (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 6,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "14(a)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "The ball fell a smaller distance (during each flash of the laboratory strobe) Or Each image of the ball would be smaller (using the laboratory strobe)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "The uncertainty was less (with the laboratory strobe) MP2 dependent on MP1",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      11
+     ]
+    },
+    {
+     "label": "14(b)(i)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "(allow a for g throughout) s= (ut+)½gt^{2}andg is constant",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Comparison of s=½gt^{2} (+ut) with y= mx (+c) Or s is proportional to t^{2}so the gradient of graph is constant",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      11
+     ]
+    },
+    {
+     "label": "14(b)(ii)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Use of s=½at^{2} and a pair of corresponding values from the graph Or Pair of corresponding values from the graph used to determine gradient",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "g =10.0 m s^{−2} (allow answers in the range 9.8 m s^{−2}to 10.1 m s^{−2}) (dependent on MP1) (answer must be consistent with their calculation) Example of calculation ∆h ∆t2 = 0.300.060 = 5.00 g= 5.00 m s^{−2}× 2 = 10.00 m s^{−2}",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": "/home/z/my-project/pipeline/bank/2024-oct/figures/MS_14bii_mp2.png"
+      }
+     ],
+     "pages": [
+      11
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    12,
+    13
+   ],
+   "msPages": [
+    11
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q15",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 15,
-  "questionId": "2024-oct-Q15",
   "type": "written",
   "totalMarks": 11,
-  "stem": [
-   "*P78391RA01328*",
-   "15 In a high jump competition, athletes jump over a bar.",
-   "An athlete has a weight of 680 N."
-  ],
+  "topic": "Forces & Newton's laws",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "hard",
+  "difficultyNote": "high jump: N3 explanation + KE/suvat, 11 marks",
+  "stem": {
+   "lines": [
+    "In a high jump competition, athletes jump over a bar.",
+    "An athlete has a weight of 680 N."
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [],
   "parts": [
    {
     "label": "a",
@@ -1226,7 +1491,11 @@
      "Explain why the athlete accelerates upwards.",
      "Your answer should refer to Newton’s third law."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "15(a)"
+    ]
    },
    {
     "label": "b",
@@ -1235,15 +1504,16 @@
     "lines": [
      "The athlete moves horizontally as he passes over the bar."
     ],
+    "figures": [],
     "subparts": [
      {
       "label": "i",
       "marks": 3,
       "lines": [
        "The kinetic energy of the athlete is 409 J.",
-       "Show that the athlete has a horizontal speed of about 3.4 m s _{−1}.",
-       "*P78391RA01428*"
-      ]
+       "Show that the athlete has a horizontal speed of about 3.4 m s^{−1}."
+      ],
+      "figures": []
      },
      {
       "label": "ii",
@@ -1254,117 +1524,226 @@
        "Calculate the velocity of the athlete as he lands.",
        "Magnitude of velocity =",
        "Angle from vertical ="
-      ]
+      ],
+      "figures": []
      }
+    ],
+    "msLabels": [
+     "15(b)(i)",
+     "15(b)(ii)"
     ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "The athlete exerts a force of 890 N on the ground as he jumps into the air. Explain why the athlete accelerates upwards. Your answer should refer to Newton’s third law.",
-    "marks": 3,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "The athlete moves horizontally as he passes over the bar.",
-    "marks": null,
-    "qwc": false
-   },
-   {
-    "label": "bi",
-    "text": "The kinetic energy of the athlete is 409 J. Show that the athlete has a horizontal speed of about 3.4 m s _{−1}. *P78391RA01428*",
-    "marks": 3,
-    "qwc": false
-   },
-   {
-    "label": "bii",
-    "text": "After passing over the bar, the athlete moves through a vertical distance of 1.4 m before he lands. Calculate the velocity of the athlete as he lands. Magnitude of velocity = Angle from vertical =",
-    "marks": 5,
-    "qwc": false
-   }
-  ],
-  "stemText": "*P78391RA01328* 15 In a high jump competition, athletes jump over a bar. An athlete has a weight of 680 N.",
-  "text": "*P78391RA01328* 15 In a high jump competition, athletes jump over a bar. An athlete has a weight of 680 N. The athlete exerts a force of 890 N on the ground as he jumps into the air. Explain why the athlete accelerates upwards. Your answer should refer to Newton’s third law. The athlete moves horizontally as he passes over the bar. The kinetic energy of the athlete is 409 J. Show that the athlete has a horizontal speed of about 3.4 m s _{−1}. *P78391RA01428* After passing over the bar, the athlete moves through a vertical distance of 1.4 m before he lands. Calculate the velocity of the athlete as he lands. Magnitude of velocity = Angle from vertical =",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics",
-   "Forces & Newton's laws"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   13,
-   15
-  ],
-  "difficulty": "hard",
   "ms": {
-   "lines": [
-    {
-     "part": "15(a)",
-     "answer": "By Newton’s third law, the ground exerts an upwards force of 890 N on the athlete Or By Newton’s third law, the ground exerts a force equal (in magnitude) and opposite (in direction) on the athlete The upwards force is greater than the athlete’s weight Or 890 N > 680 N Or 890 N – 680 N = 210 N (So) there is a resultant force (upwards on the athlete) (1) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "15(b)(i)",
-     "answer": "Use of 𝑊= 𝑚𝑔 Use of 𝐸k = 1 2𝑚𝑣2 𝑣= 3.44 (m s−1) Example calculation 𝑚= 680 N 9.81 N kg−1 = 69.3 kg 𝑣= √2 × 409 J 69.3 kg = 3.436 m s−1 (1) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "15(b)(ii)",
-     "answer": "Use of equations of motion to calculate final vertical velocity Or Use of ∆𝐸𝑔𝑟𝑎𝑣= ∆𝐸k Use of Pythagoras’ equation Magnitude of final velocity = 6.3 m s−1 (allow ecf from (b)(i)) (show that value gives 6.2 m/s) Use of appropriate trigonometry using velocities Angle from vertical = 33° (allow ecf from (b)(i)) OR Use of 𝑊= 𝑚𝑔 and use of 𝐸k = 1 2𝑚𝑣2 Use of conservation of energy Magnitude of final velocity = 6.3 m s−1 (allow ecf from (b)(i)) (show that value gives 6.2 m/s) Use of appropriate trigonometry using velocities Angle from vertical = 33° (allow ecf from (b)(i)) Example calculation 𝑣vertical = √2 × 9.81 m s−1× 1.4 m =  5.24 m s−1 Magnitude of final velocity = √(5.24 m s−1)2+ (3.44 m s−1)2= 6.27 m s−1 Angle = tan−1( 3.44 5.24) = 33.3° (1) (1) (1) (1) (1) (1) (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 11,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "15(a)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "By Newton’s third law, the ground exerts an upwards force of 890 N on the athlete Or By Newton’s third law, the ground exerts a force equal (in magnitude) and opposite (in direction) on the athlete",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "The upwards force is greater than the athlete’s weight Or 890 N > 680 N Or 890 N – 680 N = 210 N",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(So) there is a resultant force (upwards on the athlete)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      12
+     ]
+    },
+    {
+     "label": "15(b)(i)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of W= mg",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of E_{k} =1/2mv^{2}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "v= 3.44 (m s^{−1}) Example calculation m= 680 N / 9.81 N kg^{−1} = 69.3 kg v= √2 × 409 J69.3 kg = 3.436 m s^{−1}",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      13
+     ]
+    },
+    {
+     "label": "15(b)(ii)",
+     "marks": 5,
+     "markingPoints": [
+      {
+       "text": "Use of equations of motion to calculate final vertical velocity",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Or Use of ∆E_{grav} = ∆E_{k} Use of Pythagoras’ equation",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Magnitude of final velocity = 6.3 m s^{−1} (allow ecf from (b)(i))",
+       "marks": 1,
+       "guidance": [
+        "(show that value gives 6.2 m/s)"
+       ],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of appropriate trigonometry using velocities",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Angle from vertical = 33° (allow ecf from (b)(i))",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "OR Use of W= mg and use of E_{k} =1/2mv^{2}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of conservation of energy",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Magnitude of final velocity = 6.3 m s^{−1} (allow ecf from (b)(i))",
+       "marks": 1,
+       "guidance": [
+        "(show that value gives 6.2 m/s)"
+       ],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of appropriate trigonometry using velocities",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Angle from vertical = 33° (allow ecf from (b)(i)) vvertical Example calculation / = √2 × 9.81 m s^{−1}× 1.4 m = 5.24 m s −1 Magnitude of final velocity = √(5.24 m s^{−1})^{2}+ (3.44 m s^{−1})^{2} = 6.27 m s^{−1} Angle = tan^{−1}(^{3.44}) = 33.3° 5.24",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      13
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    14,
+    15
+   ],
+   "msPages": [
+    12,
+    13
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q16",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 16,
-  "questionId": "2024-oct-Q16",
   "type": "written",
   "totalMarks": 10,
-  "stem": [
-   "*P78391RA01528*",
-   "16 A simple hydrometer is a cylinder with a mass at one end. The cylinder floats vertically",
-   "in a liquid.",
-   "The diameter of the hydrometer is x. A scale on the side of the hydrometer shows the",
-   "vertical position of the hydrometer in the liquid, as shown.",
-   "A student placed the hydrometer in a sample of pure water."
-  ],
+  "topic": "Materials — fluids",
+  "topicMachine": "Materials — fluids",
+  "topicSource": "verified",
+  "specArea": "Materials — Fluids",
+  "difficulty": "hard",
+  "difficultyNote": "hydrometer floating: upthrust balance, 10 marks",
+  "stem": {
+   "lines": [
+    "A simple hydrometer is a cylinder with a mass at one end. The cylinder floats vertically",
+    "in a liquid.",
+    "The diameter of the hydrometer is x. A scale on the side of the hydrometer shows the",
+    "vertical position of the hydrometer in the liquid, as shown.",
+    "A student placed the hydrometer in a sample of pure water."
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f15.png",
+     "page": 16,
+     "rect": [
+      63.4,
+      136.9,
+      531.8,
+      312.2
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f16.png",
-    "page": 15,
-    "rect": [
-     63.4,
-     136.9,
-     531.8,
-     312.2
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f17.png",
-    "page": 16,
-    "rect": [
-     120.0,
-     149.6,
-     529.6,
-     336.2
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
@@ -1372,10 +1751,13 @@
     "qwc": false,
     "lines": [
      "Complete the free-body diagram below to show the forces acting on a hydrometer",
-     "when floating in water at equilibrium.",
-     "*P78391RA01628*"
+     "when floating in water at equilibrium."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "16(a)"
+    ]
    },
    {
     "label": "b",
@@ -1388,15 +1770,28 @@
      "than in the pure water, as shown.",
      "pure water"
     ],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f16.png",
+      "page": 17,
+      "rect": [
+       120.0,
+       149.6,
+       529.6,
+       336.2
+      ],
+      "position": "before"
+     }
+    ],
     "subparts": [
      {
       "label": "i",
       "marks": 3,
       "lines": [
        "Explain why the vertical position of the hydrometer was higher in the seawater",
-       "than in the pure water.",
-       "*P78391RA01728*"
-      ]
+       "than in the pure water."
+      ],
+      "figures": []
      },
      {
       "label": "ii",
@@ -1405,125 +1800,188 @@
        "Calculate the change in the vertical position of the hydrometer when moved",
        "from pure water into seawater.",
        "weight of hydrometer = 0.324 N",
-       "density of pure water = 997 kg m _{−3}",
-       "density of seawater = 1025 kg m _{−3}",
+       "density of pure water = 997 kg m^{−3}",
+       "density of seawater = 1025 kg m^{−3}",
        "x = 1.23 cm",
        "Change in vertical position ="
-      ]
+      ],
+      "figures": []
      }
+    ],
+    "msLabels": [
+     "16(b)(i)",
+     "16(b)(ii)"
     ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "Complete the free-body diagram below to show the forces acting on a hydrometer when floating in water at equilibrium. *P78391RA01628*",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "The student placed the hydrometer in a sample of seawater. Seawater is more dense than pure water. At equilibrium, the vertical position of the hydrometer was higher in the seawater than in the pure water, as shown. pure water",
-    "marks": null,
-    "qwc": false
-   },
-   {
-    "label": "bi",
-    "text": "Explain why the vertical position of the hydrometer was higher in the seawater than in the pure water. *P78391RA01728*",
-    "marks": 3,
-    "qwc": false
-   },
-   {
-    "label": "bii",
-    "text": "Calculate the change in the vertical position of the hydrometer when moved from pure water into seawater. weight of hydrometer = 0.324 N density of pure water = 997 kg m _{−3} density of seawater = 1025 kg m _{−3} x = 1.23 cm Change in vertical position =",
-    "marks": 5,
-    "qwc": false
-   }
-  ],
-  "stemText": "*P78391RA01528* 16 A simple hydrometer is a cylinder with a mass at one end. The cylinder floats vertically in a liquid. The diameter of the hydrometer is x. A scale on the side of the hydrometer shows the vertical position of the hydrometer in the liquid, as shown. A student placed the hydrometer in a sample of pure water.",
-  "text": "*P78391RA01528* 16 A simple hydrometer is a cylinder with a mass at one end. The cylinder floats vertically in a liquid. The diameter of the hydrometer is x. A scale on the side of the hydrometer shows the vertical position of the hydrometer in the liquid, as shown. A student placed the hydrometer in a sample of pure water. Complete the free-body diagram below to show the forces acting on a hydrometer when floating in water at equilibrium. *P78391RA01628* The student placed the hydrometer in a sample of seawater. Seawater is more dense than pure water. At equilibrium, the vertical position of the hydrometer was higher in the seawater than in the pure water, as shown. pure water Explain why the vertical position of the hydrometer was higher in the seawater than in the pure water. *P78391RA01728* Calculate the change in the vertical position of the hydrometer when moved from pure water into seawater. weight of hydrometer = 0.324 N density of pure water = 997 kg m _{−3} density of seawater = 1025 kg m _{−3} x = 1.23 cm Change in vertical position =",
-  "topic": "Materials — fluids",
-  "topicTags": [
-   "Materials — fluids"
-  ],
-  "specArea": "Materials — Fluids",
-  "pageSpan": [
-   15,
-   18
-  ],
-  "difficulty": "hard",
   "ms": {
-   "lines": [
-    {
-     "part": "16(a)",
-     "answer": "Upwards arrow labelled upthrust or U and downwards arrow labelled weight / W / mg Arrows of equal length (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "16(b)(i)",
-     "answer": "Any two from • The upthrust is equal to the weight of water displaced • The upthrust equals the weight of the hydrometer Or The upthrust is the same (in both types of water) • The weight of displaced water equals the weight of the hydrometer Or The weight of displaced water is the same in both types of water (So) a smaller volume of seawater needs to be displaced (because seawater has a greater density) (2) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "16(b)(ii)",
-     "answer": "Use of 𝑊= 𝑚𝑔 Use of 𝜌= 𝑚 𝑉  to calculate volume of displaced water Use of V= 𝜋𝑟2𝑙 Subtracts position in seawater from position in pure water Change in vertical position = 8 mm Example of calculation Mass of hydrometer = 0.324 N 9.81 N kg−1  = 0.033 kg Volume of pure water displaced = 0.033 kg 997 kg m−3 = 3.31 × 10−5 m3 Depth of hydrometer in pure water = 4×3.31×10−5 m3 π×(1.23×10−2)2 = 0.2786 m Volume of seawater displaced = 0.033 kg 1025 kg m−3 = 3.22 × 10−5 m3 Depth of hydrometer in seawater = 4×3.22×10−5 m3 π×(1.23×10−2)2 = 0.2710 m ∆𝐿= 0.2786 m −0.2710 m = 0.0076 m (1) (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 10,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "16(a)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Upwards arrow labelled upthrust or U and downwards arrow labelled weight / W / mg",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Arrows of equal length",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      14
+     ]
+    },
+    {
+     "label": "16(b)(i)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Any two from • The upthrust is equal to the weight of water displaced • The upthrust equals the weight of the hydrometer Or The upthrust is the same (in both types of water) • The weight of displaced water equals the weight of the hydrometer Or The weight of displaced water is the same in both types of water",
+       "marks": 2,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(So) a smaller volume of seawater needs to be displaced (because seawater has a greater density)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      14
+     ]
+    },
+    {
+     "label": "16(b)(ii)",
+     "marks": 5,
+     "markingPoints": [
+      {
+       "text": "Use of W= mg",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of ρ=^{m/V} to calculate volume of displaced water",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of V= πr^{2}l",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Subtracts position in seawater from position in pure water",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Change in vertical position = 8 mm Example of calculation Mass of hydrometer = 0.324 N / 9.81 N kg^{−1} = 0.033 kg Volume of pure water displaced = 0.033 kg / 997 kg m^{−3} = 3.31 × 10^{−5} m^{3} Depth of hydrometer in pure water = 4×3.31×10^{−5} m^{3} / π×(1.23×10^{−2})^{2} = 0.2786 m Volume of seawater displaced = 0.033 kg / 1025 kg m^{−3} = 3.22 × 10^{−5} m^{3} Depth of hydrometer in seawater = 4×3.22×10^{−5} m^{3} / π×(1.23×10^{−2})^{2} = 0.2710 m ∆L= 0.2786 m −0.2710 m = 0.0076 m",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      14
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    16,
+    18
+   ],
+   "msPages": [
+    14
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q17",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 17,
-  "questionId": "2024-oct-Q17",
   "type": "written",
   "totalMarks": 10,
-  "stem": [
-   "*P78391RA01828*",
-   "*P78391RA01928*",
-   "17 A student is about to do a bungee jump from a high bridge. The student is attached to",
-   "the bridge by an elastic rope.",
-   "The student jumps from the bridge and initially accelerates. The diagrams show the",
-   "student at three different positions during the bungee jump.",
-   "At Position A the distance fallen by the student is equal to the original length of",
-   "the rope.",
-   "At Position B the student is in equilibrium.",
-   "At Position C the rope has maximum extension.",
-   "bridge",
-   "Position A",
-   "Position B",
-   "Position C",
-   "original",
-   "length of",
-   "rope",
-   "maximum",
-   "length of",
-   "rope"
-  ],
+  "topic": "Work, energy & power",
+  "topicMachine": "Materials — solids",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "hard",
+  "difficultyNote": "bungee jump QWC energy chain, 10 marks",
+  "stem": {
+   "lines": [
+    "A student is about to do a bungee jump from a high bridge. The student is attached to",
+    "the bridge by an elastic rope.",
+    "The student jumps from the bridge and initially accelerates. The diagrams show the",
+    "student at three different positions during the bungee jump.",
+    "At Position A the distance fallen by the student is equal to the original length of",
+    "the rope.",
+    "At Position B the student is in equilibrium.",
+    "At Position C the rope has maximum extension.",
+    "bridge | Position A | Position B | Position C",
+    "original",
+    "length of",
+    "rope | maximum",
+    "length of",
+    "rope"
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [],
   "parts": [
    {
     "label": "a",
     "marks": 6,
-    "qwc": true,
+    "qwc": false,
     "lines": [
      "Explain how the acceleration of the student changes as she moves from Position A",
      "to Position C.",
-     "Assume that air resistance is negligible.",
-     "*P78391RA02028*"
+     "Assume that air resistance is negligible."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "17(a)"
+    ]
    },
    {
     "label": "b",
@@ -1534,93 +1992,138 @@
      "total length of 35 m during the bungee jump.",
      "The student has a mass of 65 kg.",
      "The original length of the rope is 17 m.",
-     "The rope behaves like a spring with stiffness constant 250 N m _{−1}.",
+     "The rope behaves like a spring with stiffness constant 250 N m^{−1}.",
      "Deduce whether the student will reach the river during the bungee jump."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "17(b)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "Explain how the acceleration of the student changes as she moves from Position A to Position C. Assume that air resistance is negligible. *P78391RA02028*",
-    "marks": 6,
-    "qwc": true
-   },
-   {
-    "label": "b",
-    "text": "The bridge is above a river. The student will reach the river if the rope stretches to a total length of 35 m during the bungee jump. The student has a mass of 65 kg. The original length of the rope is 17 m. The rope behaves like a spring with stiffness constant 250 N m _{−1}. Deduce whether the student will reach the river during the bungee jump.",
-    "marks": 4,
-    "qwc": false
-   }
-  ],
-  "stemText": "*P78391RA01828* *P78391RA01928* 17 A student is about to do a bungee jump from a high bridge. The student is attached to the bridge by an elastic rope. The student jumps from the bridge and initially accelerates. The diagrams show the student at three different positions during the bungee jump. At Position A the distance fallen by the student is equal to the original length of the rope. At Position B the student is in equilibrium. At Position C the rope has maximum extension. bridge Position A Position B Position C original length of rope maximum length of rope",
-  "text": "*P78391RA01828* *P78391RA01928* 17 A student is about to do a bungee jump from a high bridge. The student is attached to the bridge by an elastic rope. The student jumps from the bridge and initially accelerates. The diagrams show the student at three different positions during the bungee jump. At Position A the distance fallen by the student is equal to the original length of the rope. At Position B the student is in equilibrium. At Position C the rope has maximum extension. bridge Position A Position B Position C original length of rope maximum length of rope Explain how the acceleration of the student changes as she moves from Position A to Position C. Assume that air resistance is negligible. *P78391RA02028* The bridge is above a river. The student will reach the river if the rope stretches to a total length of 35 m during the bungee jump. The student has a mass of 65 kg. The original length of the rope is 17 m. The rope behaves like a spring with stiffness constant 250 N m _{−1}. Deduce whether the student will reach the river during the bungee jump.",
-  "topic": "Materials — solids",
-  "topicTags": [
-   "Materials — solids"
-  ],
-  "specArea": "Materials — Solid Materials",
-  "pageSpan": [
-   18,
-   21
-  ],
-  "difficulty": "hard",
   "ms": {
-   "lines": [
-    {
-     "part": "17(b)",
-     "answer": "Use of Δ𝐸grav = 𝑚𝑔∆ℎ Use of 𝛥𝐸el = 1 2𝐹Δ𝑥 Or 𝐹= 𝑘Δ𝑥 (At 35 m below bridge) Δ𝐸grav = 22 kJ and 𝛥𝐸el =  41 kJ Comparison of calculated values for Δ𝐸grav and𝛥𝐸el and consistent conclusion Example of calculation Δ𝐸grav = 65 kg × 9.81 Nkg−1× 35 m = 22 300 J 𝐹= 250 N m−1× (35 m −17 m) = 4500 N 𝛥𝐸el = 1 2 4500 N × (35 m −17 m) = 40 500 J 40 500 J > 22 300 J so the student will not reach the river (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 10,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "17(a)",
+     "marks": 6,
+     "markingPoints": [
+      {
+       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded IC points for indicative content. / IC mark Max linkage mark Max final mark 6/5 4 / 3 2/2 | 6/5 4/3 3 / 2 1/1 | 4/3 2/1 2 / 1 0/0 | 2/1 0 | 0 | 0 | 0 The following table shows how the marks should be awarded for structure and lines of reasoning. Number of marks awarded for structure of answer and sustained line of reasoning Answer shows a coherent and logical structure with linkages and fully sustained | 2 lines of reasoning demonstrated throughoutAnswer is partially structured with some | 1 linkages and lines of reasoning Answer has no linkages between points and | 0 is unstructured Indicative content IC1 Initially, weight is greater than tension (so resultant force is downwards) IC2 So acceleration is downwards IC3 Tension increases (as length of rope increases) IC4 (Between A and B) resultant force decreases, so acceleration decreases IC5 At B, resultant force is zero so acceleration is zero. Or At B, tension is equal to weight so acceleration is zero Or At B, forces are balanced so acceleration is zero IC6 Below B resultant force is upwards and the student decelerates",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      15
+     ]
+    },
+    {
+     "label": "17(b)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "Use of ΔEgrav = mg∆h",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of ΔE_{el} =1/2FΔx Or",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "F= kΔx",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(At 35 m below bridge) ΔE_{grav} = 22 kJ and ΔE_{el} = 41 kJ Comparison of calculated values for ΔE_{grav} andΔE_{el} and consistent conclusion Example of calculation ΔEgrav = 65 kg × 9.81 Nkg^{−1}× 35 m = 22 300 J F= 250 N m^{−1}× (35 m −17 m) = 4500 N 1 ΔE_{el} = 2 4500 N × (35 m −17 m) = 40 500 J 40 500 J > 22 300 J so the student will not reach the river",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      16
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    20,
+    21
+   ],
+   "msPages": [
+    15,
+    16
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q18",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 18,
-  "questionId": "2024-oct-Q18",
   "type": "written",
   "totalMarks": 12,
-  "stem": [
-   "*P78391RA02128*",
-   "18 Some spiders form silk in long, thin threads to catch flying insects.",
-   "The Darwin’s bark spider can produce very long threads. A scientist investigated the",
-   "properties of these threads.",
-   "The scientist applied forces to stretch threads of spider silk."
-  ],
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "verified",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "hard",
+  "difficultyNote": "spider silk stress/strain/Young modulus, 12 marks",
+  "stem": {
+   "lines": [
+    "Some spiders form silk in long, thin threads to catch flying insects.",
+    "The Darwin’s bark spider can produce very long threads. A scientist investigated the",
+    "properties of these threads.",
+    "The scientist applied forces to stretch threads of spider silk."
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f18.png",
-    "page": 22,
-    "rect": [
-     179.8,
-     236.8,
-     415.5,
-     363.8
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
     "marks": 3,
     "qwc": false,
     "lines": [
-     "The stress in one thread was 4.3 MPa. The radius of the thread was 1.9 × 10 _{−6} m.",
+     "The stress in one thread was 4.3 MPa. The radius of the thread was 1.9 × 10^{−6} m.",
      "Calculate the force applied to the thread.",
      "Force ="
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "18(a)"
+    ]
    },
    {
     "label": "b",
@@ -1631,10 +2134,13 @@
      "Determine the length of this thread when stretched to its limit of proportionality.",
      "Young modulus of spider silk = 8.70 GPa",
      "stress at limit of proportionality = 300 MPa",
-     "Length at limit of proportionality =",
-     "*P78391RA02228*"
+     "Length at limit of proportionality ="
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "18(b)"
+    ]
    },
    {
     "label": "c",
@@ -1642,16 +2148,11 @@
     "qwc": false,
     "lines": [
      "The table shows some properties of spider silk and a type of steel.",
-     "Material",
-     "Young modulus / GPa",
-     "Stress at limit of proportionality / MPa",
-     "Spider silk",
-     "8.70",
-     "300",
-     "Steel",
-     "200",
-     "350"
+     "Material Young modulus / GPa Stress at limit of proportionality / MPa",
+     "Spider silk | 8.70 | 300",
+     "Steel | 200 | 350"
     ],
+    "figures": [],
     "subparts": [
      {
       "label": "i",
@@ -1661,6 +2162,19 @@
        "limit of proportionality.",
        "Add a line to the sketch graph to show the stress-strain relationship for the steel",
        "up to its limit of proportionality."
+      ],
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f17.png",
+        "page": 23,
+        "rect": [
+         179.8,
+         236.8,
+         415.5,
+         363.8
+        ],
+        "position": "before"
+       }
       ]
      },
      {
@@ -1671,114 +2185,208 @@
        "sample of the spider silk.",
        "Each sample is stretched to its limit of proportionality.",
        "Explain which sample has the greater elastic strain energy."
-      ]
+      ],
+      "figures": []
      }
+    ],
+    "msLabels": [
+     "18(c)(i)",
+     "18(c)(ii)"
     ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "The stress in one thread was 4.3 MPa. The radius of the thread was 1.9 × 10 _{−6} m. Calculate the force applied to the thread. Force =",
-    "marks": 3,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "The scientist investigated a thread of length 25.0 m. Determine the length of this thread when stretched to its limit of proportionality. Young modulus of spider silk = 8.70 GPa stress at limit of proportionality = 300 MPa Length at limit of proportionality = *P78391RA02228*",
-    "marks": 4,
-    "qwc": false
-   },
-   {
-    "label": "c",
-    "text": "The table shows some properties of spider silk and a type of steel. Material Young modulus / GPa Stress at limit of proportionality / MPa Spider silk 8.70 300 Steel 200 350",
-    "marks": null,
-    "qwc": false
-   },
-   {
-    "label": "ci",
-    "text": "The sketch graph shows the stress-strain relationship for the spider silk up to its limit of proportionality. Add a line to the sketch graph to show the stress-strain relationship for the steel up to its limit of proportionality.",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "cii",
-    "text": "A sample of the steel has the same shape, length and cross-sectional area as a sample of the spider silk. Each sample is stretched to its limit of proportionality. Explain which sample has the greater elastic strain energy.",
-    "marks": 3,
-    "qwc": false
-   }
-  ],
-  "stemText": "*P78391RA02128* 18 Some spiders form silk in long, thin threads to catch flying insects. The Darwin’s bark spider can produce very long threads. A scientist investigated the properties of these threads. The scientist applied forces to stretch threads of spider silk.",
-  "text": "*P78391RA02128* 18 Some spiders form silk in long, thin threads to catch flying insects. The Darwin’s bark spider can produce very long threads. A scientist investigated the properties of these threads. The scientist applied forces to stretch threads of spider silk. The stress in one thread was 4.3 MPa. The radius of the thread was 1.9 × 10 _{−6} m. Calculate the force applied to the thread. Force = The scientist investigated a thread of length 25.0 m. Determine the length of this thread when stretched to its limit of proportionality. Young modulus of spider silk = 8.70 GPa stress at limit of proportionality = 300 MPa Length at limit of proportionality = *P78391RA02228* The table shows some properties of spider silk and a type of steel. Material Young modulus / GPa Stress at limit of proportionality / MPa Spider silk 8.70 300 Steel 200 350 The sketch graph shows the stress-strain relationship for the spider silk up to its limit of proportionality. Add a line to the sketch graph to show the stress-strain relationship for the steel up to its limit of proportionality. A sample of the steel has the same shape, length and cross-sectional area as a sample of the spider silk. Each sample is stretched to its limit of proportionality. Explain which sample has the greater elastic strain energy.",
-  "topic": "Materials — solids",
-  "topicTags": [
-   "Materials — solids"
-  ],
-  "specArea": "Materials — Solid Materials",
-  "pageSpan": [
-   21,
-   23
-  ],
-  "difficulty": "hard",
   "ms": {
-   "lines": [
-    {
-     "part": "18(a)",
-     "answer": "Use of 𝐴= 𝜋𝑟2 Use of 𝜎= 𝐹 𝐴 𝐹= 4.9 × 10−5N Example calculation 𝐴 = π × (1.9 × 10−6 m)2= 1.13 × 10−11 m2 𝐹= 4.3 × 106 Pa × 1.13 × 10−11m2= 4.88 × 10−5 N (1) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "18(b)",
-     "answer": "Use of 𝐸= 𝜎 𝜀 Use of 𝜀= ∆𝑥 𝑥 Use of stretched length =  𝑥+ ∆𝑥 Length at limit of proportionality = 25.9 m Example calculation 𝜀= 300 × 106 Pa 8.70 × 109 Pa = 3.448 × 10−2 ∆𝑥= 3.448 × 10−2× 25.0 m = 0.862 m 𝐿= 25 m + 0.862 m = 25.86 m (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "18(c)(i)",
-     "answer": "Straight line steeper than spider silk line, starting from the origin Line extending to a slightly greater stress than the spider silk line (dependent on MP1) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "18(c)(ii)",
-     "answer": "The force applied to the steel is (slightly) greater than that applied to the spider silk The extension / strain of the spider silk is much greater than the extension / strain of the steel (So) elastic strain energy of the spider silk is greater than the elastic strain energy of the steel (dependent on MP2) OR Elastic strain energy is proportional to area under graph The area under the spider silk graph is greater than the area under the steel graph (So) elastic strain energy of the spider silk is greater than the elastic strain energy of the steel (dependent on MP2) (1) (1) (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 12,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "18(a)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of A= πr^{2}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of σ=^{F/A}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "F= 4.9 × 10^{−5}N Example calculation A = π × (1.9 × 10^{−6} m)^{2} = 1.13 × 10^{−11} m^{2} F= 4.3 × 10^{6}Pa × 1.13 × 10^{−11}m^{2}= 4.88 × 10^{−5} N",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      17
+     ]
+    },
+    {
+     "label": "18(b)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "Use of E=^{σ/ε}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of ε=^{∆x/x}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of stretched length = x+ ∆x",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Length at limit of proportionality = 25.9 m Example calculation ε= 300 × 10^{6} Pa / 8.70 × 10^{9} = 3.448 × 10^{−2} ∆x= 3.448 × 10^{−2}× 25.0 m = 0.862 m L= 25 m + 0.862 m = 25.86 m",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      17
+     ]
+    },
+    {
+     "label": "18(c)(i)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Straight line steeper than spider silk line, starting from the origin",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Line extending to a slightly greater stress than the spider silk line (dependent on MP1)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      18
+     ]
+    },
+    {
+     "label": "18(c)(ii)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "The force applied to the steel is (slightly) greater than that applied to the spider silk",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "The extension / strain of the spider silk is much greater than the extension / strain of the steel",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(So) elastic strain energy of the spider silk is greater than the elastic strain energy of the steel (dependent on MP2)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "OR Elastic strain energy is proportional to area under graph",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "The area under the spider silk graph is greater than the area under the steel graph",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(So) elastic strain energy of the spider silk is greater than the elastic strain energy of the steel (dependent on MP2)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      18
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    22,
+    23
+   ],
+   "msPages": [
+    17,
+    18
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-oct-Q19",
   "session": "October 2024",
   "sessionKey": "2024-oct",
   "year": 2024,
   "series": "October",
   "paperCode": "WPH11/01",
   "number": 19,
-  "questionId": "2024-oct-Q19",
   "type": "written",
   "totalMarks": 12,
-  "stem": [
-   "*P78391RA02328*",
-   "19 A deep-sea diver is a person who swims at great depths below the surface of the sea."
-  ],
+  "topic": "Materials — fluids",
+  "topicMachine": "Materials — fluids",
+  "topicSource": "verified",
+  "specArea": "Materials — Fluids",
+  "difficulty": "hard",
+  "difficultyNote": "deep-sea diver: Stokes + upthrust + density, 12 marks",
+  "stem": {
+   "lines": [
+    "A deep-sea diver is a person who swims at great depths below the surface of the sea."
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q19_f19.png",
-    "page": 24,
-    "rect": [
-     146.2,
-     85.2,
-     495.4,
-     330.4
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
@@ -1789,13 +2397,15 @@
      "the diver.",
      "During a dive, one mass became unattached and fell to the bottom of the sea."
     ],
+    "figures": [],
     "subparts": [
      {
       "label": "i",
       "marks": 2,
       "lines": [
        "State the conditions for Stokes’ law to apply."
-      ]
+      ],
+      "figures": []
      },
      {
       "label": "ii",
@@ -1805,12 +2415,16 @@
        "At terminal velocity, the mass fell 25 m in a time of 0.36 s.",
        "There was a difference of 4.6 N between the weight of the mass and the upthrust",
        "on the mass.",
-       "The spherical mass has a volume of 45 cm _{3}.",
+       "The spherical mass has a volume of 45 cm^{3}.",
        "Deduce whether Stokes’ law applied as the mass fell through the water.",
-       "η_{water} = 1.2 × 10 _{−3} Pa s",
-       "*P78391RA02428*"
-      ]
+       "η_{water} = 1.2 × 10^{−3} Pa s"
+      ],
+      "figures": []
      }
+    ],
+    "msLabels": [
+     "19(a)(i)",
+     "19(a)(ii)"
     ]
    },
    {
@@ -1819,7 +2433,20 @@
     "qwc": false,
     "lines": [
      "The graph shows how the vertical velocity v of the diver varied during a dive.",
-     "v / m s^{–1}"
+     "v / m s^{–1} | 0 0 10 20 30 40 50 60 70 80 90 100"
+    ],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q19_f18.png",
+      "page": 25,
+      "rect": [
+       146.2,
+       85.2,
+       495.4,
+       330.4
+      ],
+      "position": "before"
+     }
     ],
     "subparts": [
      {
@@ -1829,7 +2456,8 @@
        "The diver was at the surface of the sea at 0 s.",
        "Explain how the graph could be used to show that the diver reached the surface",
        "of the sea again at 82 s."
-      ]
+      ],
+      "figures": []
      },
      {
       "label": "ii",
@@ -1837,90 +2465,159 @@
       "lines": [
        "Determine the vertical acceleration of the diver at 70 seconds.",
        "Acceleration ="
-      ]
+      ],
+      "figures": []
      }
+    ],
+    "msLabels": [
+     "19(b)(i)",
+     "19(b)(ii)"
     ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "To help a deep-sea diver move downwards quickly, spherical masses are attached to the diver. During a dive, one mass became unattached and fell to the bottom of the sea.",
-    "marks": null,
-    "qwc": false
-   },
-   {
-    "label": "ai",
-    "text": "State the conditions for Stokes’ law to apply.",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "aii",
-    "text": "The mass accelerated to terminal velocity as it fell to the bottom of the sea. At terminal velocity, the mass fell 25 m in a time of 0.36 s. There was a difference of 4.6 N between the weight of the mass and the upthrust on the mass. The spherical mass has a volume of 45 cm _{3}. Deduce whether Stokes’ law applied as the mass fell through the water. η_{water} = 1.2 × 10 _{−3} Pa s *P78391RA02428*",
-    "marks": 5,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "The graph shows how the vertical velocity v of the diver varied during a dive. v / m s^{–1}",
-    "marks": null,
-    "qwc": false
-   },
-   {
-    "label": "bi",
-    "text": "The diver was at the surface of the sea at 0 s. Explain how the graph could be used to show that the diver reached the surface of the sea again at 82 s.",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "bii",
-    "text": "Determine the vertical acceleration of the diver at 70 seconds. Acceleration =",
-    "marks": 3,
-    "qwc": false
-   }
-  ],
-  "stemText": "*P78391RA02328* 19 A deep-sea diver is a person who swims at great depths below the surface of the sea.",
-  "text": "*P78391RA02328* 19 A deep-sea diver is a person who swims at great depths below the surface of the sea. To help a deep-sea diver move downwards quickly, spherical masses are attached to the diver. During a dive, one mass became unattached and fell to the bottom of the sea. State the conditions for Stokes’ law to apply. The mass accelerated to terminal velocity as it fell to the bottom of the sea. At terminal velocity, the mass fell 25 m in a time of 0.36 s. There was a difference of 4.6 N between the weight of the mass and the upthrust on the mass. The spherical mass has a volume of 45 cm _{3}. Deduce whether Stokes’ law applied as the mass fell through the water. η_{water} = 1.2 × 10 _{−3} Pa s *P78391RA02428* The graph shows how the vertical velocity v of the diver varied during a dive. v / m s^{–1} The diver was at the surface of the sea at 0 s. Explain how the graph could be used to show that the diver reached the surface of the sea again at 82 s. Determine the vertical acceleration of the diver at 70 seconds. Acceleration =",
-  "topic": "Materials — fluids",
-  "topicTags": [
-   "Materials — fluids"
-  ],
-  "specArea": "Materials — Fluids",
-  "pageSpan": [
-   23,
-   25
-  ],
-  "difficulty": "hard",
   "ms": {
-   "lines": [
-    {
-     "part": "19(a)(i)",
-     "answer": "Small, spherical object Or Spherical object with low speed laminar flow Or flow is not turbulent (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "19(a)(ii)",
-     "answer": "Use of 𝑣= 𝑠 𝑡 Use of 𝑉= 4 3𝜋𝑟3 Use of 𝐹 = 6π𝜂𝑟𝑣 𝐹= 0.035 N comparison of their calculated force with 4.6 (N) and consistent conclusion Example calculation 𝑣= 25 m 0.36 s =  69.4 m s−1 𝑟= √3 × 45 × 10−6 m3 4 × π 3 = 0.0221 m 𝐹 = 6 × π × 1.2 × 10−3Pa s × 0.0221 m × 69.4 m s−1= 0.0347 N 0.0347 N < 4.6 N so Stokes’ law does not apply. (1) (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "19(b)(i)",
-     "answer": "The areas between the line and the x-axis should be determined Or The area between the line and the x-axis represents displacement The diver will be at the surface if the area below the x-axis (before 25 s) is equal to the area above the x-axis (after 25 s). Or The diver will be at the surface if the total (positive and negative values of) area is equal to zero (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "19(b)(ii)",
-     "answer": "Draws tangent at 70 s Determines values for Δv and Δt Acceleration = (−)0.008 m s−2 (allow an answer in the range (−)0.007 m s−2 to (−)0.01 m s−2) Example calculation Acceleration = −0.50 m s−1 65 s = −0.0077 m s−2 (1) (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 12,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "19(a)(i)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Small, spherical object Or Spherical object with low speed",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "laminar flow Or flow is not turbulent",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      19
+     ]
+    },
+    {
+     "label": "19(a)(ii)",
+     "marks": 5,
+     "markingPoints": [
+      {
+       "text": "Use of v=^{s/t}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of V=^{4/3}πr^{3}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of F = 6πηrv",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "F= 0.035 N",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "comparison of their calculated force with 4.6 (N) and consistent conclusion Example calculation v= 0.36 s 25 m = 69.4 m s^{−1} r= ^{3}√3 × 45 × 10^{−6} m^{3} = 0.0221 m 4 × π F = 6 × π × 1.2 × 10^{−3}Pa s × 0.0221 m × 69.4 m s^{−1} = 0.0347 N 0.0347 N < 4.6 N so Stokes’ law does not apply.",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      19
+     ]
+    },
+    {
+     "label": "19(b)(i)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "The areas between the line and the x-axis should be determined Or The area between the line and the x-axis represents displacement",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "The diver will be at the surface if the area below the x-axis (before 25 s) is equal to the area above the x-axis (after 25 s). Or The diver will be at the surface if the total (positive and negative values of) area is equal to zero",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      20
+     ]
+    },
+    {
+     "label": "19(b)(ii)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Draws tangent at 70 s",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Determines values for Δv and Δt",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Acceleration = (−)0.008 m s^{−2} (allow an answer in the range (−)0.007 m s^{−2}to (−)0.01 m s^{−2}) Example calculation Acceleration = ^{−0.50 m s}^{−1} = −0.0077 m s^{−2} 65 s",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": "/home/z/my-project/pipeline/bank/2024-oct/figures/MS_19bii_mp3.png"
+      }
+     ],
+     "pages": [
+      20
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    24,
+    25
+   ],
+   "msPages": [
+    19,
+    20
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-oct.pdf",
+    "ms": "ms-2024-oct.pdf"
+   },
+   "sourceSha256": {
+    "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
+    "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
+   }
   }
  }
 ]

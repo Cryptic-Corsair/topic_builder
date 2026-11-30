@@ -22,7 +22,6 @@ export async function GET() {
       type: r.type,
       totalMarks: r.totalMarks,
       topic: r.topic,
-      topicTags: JSON.parse(r.topicTags),
       specArea: r.specArea,
       difficulty: r.difficulty,
       correctOption: r.correctOption,

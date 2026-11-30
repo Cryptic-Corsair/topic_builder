@@ -1,635 +1,724 @@
 [
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q1",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 1,
-  "questionId": "2024-jan-Q1",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "Which of the following is an SI unit for stress?"
-  ],
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "verified",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "easy",
+  "difficultyNote": "recall of the Pa unit for stress",
+  "stem": {
+   "lines": [
+    "Which of the following is an SI unit for stress?"
+   ],
+   "figures": []
+  },
   "options": [
    {
     "letter": "A",
-    "text": "kg m^{−2}"
+    "text": "kg m^{−2}"
    },
    {
     "letter": "B",
-    "text": "m _{2} kg^{−2}"
+    "text": "m^{2} kg^{−2}"
    },
    {
     "letter": "C",
-    "text": "m _{2} N^{−1}"
+    "text": "m^{2} N^{−1}"
    },
    {
     "letter": "D",
-    "text": "N m^{−2}"
+    "text": "N m^{−2}"
    }
   ],
   "optionsFigure": null,
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "Which of the following is an SI unit for stress?",
-  "text": "Which of the following is an SI unit for stress? ",
-  "topic": "Materials — solids",
-  "topicTags": [
-   "Materials — solids"
-  ],
-  "specArea": "Materials — Solid Materials",
-  "pageSpan": [
-   2,
-   2
-  ],
-  "difficulty": "easy",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
     {
-     "part": "1",
-     "answer": "D is the correct answer A is not correct because this is the unit for mass divided by area B is not correct because this is the unit for area divided by mass C is not correct because this is equivalent to 1 Pa−1",
-     "mark": null,
-     "page": null
+     "label": "1",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "D is the correct answer A is not correct because this is the unit for mass divided by area B is not correct because this is the unit for area divided by mass C is not correct because this is equivalent to 1 Pa^{−1}",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      4
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    2,
+    2
    ],
-   "total": null,
-   "correctOption": "D"
+   "msPages": [
+    4
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q2",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 2,
-  "questionId": "2024-jan-Q2",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "Which row of the table only contains vector quantities?",
-   "acceleration",
-   "momentum",
-   "weight"
+  "topic": "Forces & Newton's laws",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "easy",
+  "difficultyNote": "vector/scalar classification",
+  "stem": {
+   "lines": [
+    "Which row of the table only contains vector quantities?"
+   ],
+   "figures": []
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "acceleration | momentum | weight"
+   },
+   {
+    "letter": "B",
+    "text": "| density | time | work done"
+   },
+   {
+    "letter": "C",
+    "text": "displacement | mass | velocity"
+   },
+   {
+    "letter": "D",
+    "text": "| force | kinetic energy temperature"
+   }
   ],
-  "options": [],
-  "optionsFigure": {
-   "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q2_options.png",
-   "page": 1,
-   "rect": [
-    60,
-    346.9,
-    545,
-    435.5
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "A",
+   "rows": [
+    {
+     "label": "2",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "A is the correct answer B is not correct because density, work done and time are scalar quantities C is not correct because mass is a scalar quantity D is not correct because kinetic energy and temperature are scalar quantities",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      4
+     ]
+    }
    ]
   },
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "Which row of the table only contains vector quantities? acceleration momentum weight",
-  "text": "Which row of the table only contains vector quantities? acceleration momentum weight ",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics",
-   "Forces & Newton's laws"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   2,
-   2
-  ],
-  "difficulty": "easy",
-  "ms": {
-   "lines": [
-    {
-     "part": "2",
-     "answer": "A is the correct answer B is not correct because density, work done and time are scalar quantities C is not correct because mass is a scalar quantity D is not correct because kinetic energy and temperature are scalar quantities",
-     "mark": null,
-     "page": null
-    }
+  "provenance": {
+   "qpPages": [
+    2,
+    2
    ],
-   "total": null,
-   "correctOption": "A"
+   "msPages": [
+    4
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q3",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 3,
-  "questionId": "2024-jan-Q3",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "A spring is stretched by applying a force of 3.0 N. The elastic strain energy stored by the",
-   "spring is 0.04 J.",
-   "Which of the following expressions gives the extension, in m, of the spring?",
-   "2",
-   "0 04"
-  ],
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "verified",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "easy",
+  "difficultyNote": "elastic strain energy of a spring",
+  "stem": {
+   "lines": [
+    "A spring is stretched by applying a force of 3.0 N. The elastic strain energy stored by the",
+    "spring is 0.04 J.",
+    "Which of the following expressions gives the extension, in m, of the spring?"
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": {
    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q3_options.png",
-   "page": 1,
+   "page": 2,
    "rect": [
     60,
-    562.9,
-    545,
-    729.2
+    556.0,
+    167.5,
+    731.6
    ]
   },
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "A spring is stretched by applying a force of 3.0 N. The elastic strain energy stored by the spring is 0.04 J. Which of the following expressions gives the extension, in m, of the spring? 2 0 04",
-  "text": "A spring is stretched by applying a force of 3.0 N. The elastic strain energy stored by the spring is 0.04 J. Which of the following expressions gives the extension, in m, of the spring? 2 0 04 ",
-  "topic": "Materials — solids",
-  "topicTags": [
-   "Materials — solids"
-  ],
-  "specArea": "Materials — Solid Materials",
-  "pageSpan": [
-   2,
-   2
-  ],
-  "difficulty": "easy",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "A",
+   "rows": [
     {
-     "part": "3",
-     "answer": "A is the correct answer B is not correct because the answer should not be square rooted C is not correct because the answer is inverted and should not be square rooted D is not correct because the answer is inverted",
-     "mark": null,
-     "page": null
+     "label": "3",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "A is the correct answer B is not correct because the answer should not be square rooted C is not correct because the answer is inverted and should not be square rooted D is not correct because the answer is inverted",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      4
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    2,
+    2
    ],
-   "total": null,
-   "correctOption": "A"
+   "msPages": [
+    4
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q4",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 4,
-  "questionId": "2024-jan-Q4",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "A cyclist moves along a horizontal road at a constant speed. She then moves at the same",
-   "speed up a hill with a constant gradient.",
-   "Which of the following graphs shows how the power output P of the cyclist varies with",
-   "time t?"
-  ],
+  "topic": "Work, energy & power",
+  "topicMachine": "Work, energy & power",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "medium",
+  "difficultyNote": "P = Fv on a gradient, graph interpretation",
+  "stem": {
+   "lines": [
+    "A cyclist moves along a horizontal road at a constant speed. She then moves at the same",
+    "speed up a hill with a constant gradient.",
+    "Which of the following graphs shows how the power output P of the cyclist varies with",
+    "time t?"
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": {
    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q4_options.png",
-   "page": 2,
+   "page": 3,
    "rect": [
     60,
-    136.2,
+    131.4,
     545,
     509.5
    ]
   },
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q4_f3.png",
-    "page": 2,
-    "rect": [
-     91.0,
-     131.4,
-     224.2,
-     183.5
-    ]
-   }
-  ],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "A cyclist moves along a horizontal road at a constant speed. She then moves at the same speed up a hill with a constant gradient. Which of the following graphs shows how the power output P of the cyclist varies with time t?",
-  "text": "A cyclist moves along a horizontal road at a constant speed. She then moves at the same speed up a hill with a constant gradient. Which of the following graphs shows how the power output P of the cyclist varies with time t? ",
-  "topic": "Work, energy & power",
-  "topicTags": [
-   "Kinematics",
-   "Work, energy & power"
-  ],
-  "specArea": "Mechanics — Work, Energy & Power",
-  "pageSpan": [
-   3,
-   3
-  ],
-  "difficulty": "easy",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
     {
-     "part": "4",
-     "answer": "D is the correct answer A is not correct because the initial power output should be a constant greater than zero, and the power output whilst going uphill should be constant B is not correct because whilst going uphill the power output should be constant C is not correct because the power output should increase",
-     "mark": null,
-     "page": null
+     "label": "4",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "D is the correct answer A is not correct because the initial power output should be a constant greater than zero, and the power output whilst going uphill should be constant B is not correct because whilst going uphill the power output should be constant C is not correct because the power output should increase",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      4
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    3,
+    3
    ],
-   "total": null,
-   "correctOption": "D"
+   "msPages": [
+    4
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q5",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 5,
-  "questionId": "2024-jan-Q5",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "A student dropped a table tennis ball. The ball fell for time t and had velocity v just",
-   "before it hit the ground.",
-   "The student used the equations of motion to calculate t and v. These equations ignore",
-   "air resistance.",
-   "Which row of the table shows how the actual values compared with the student’s",
-   "calculated values for t and v?",
-   "t",
-   "v",
-   "Less than calculated",
-   "Less than calculated"
+  "topic": "Kinematics",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Motion",
+  "difficulty": "medium",
+  "difficultyNote": "free fall with air resistance vs suvat",
+  "stem": {
+   "lines": [
+    "A student dropped a table tennis ball. The ball fell for time t and had velocity v just",
+    "before it hit the ground.",
+    "The student used the equations of motion to calculate t and v. These equations ignore",
+    "air resistance.",
+    "Which row of the table shows how the actual values compared with the student’s",
+    "calculated values for t and v?",
+    "t | v"
+   ],
+   "figures": []
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "Less than calculated | Less than calculated"
+   },
+   {
+    "letter": "B",
+    "text": "Less than calculated Greater than calculated"
+   },
+   {
+    "letter": "C",
+    "text": "Greater than calculated Less than calculated"
+   },
+   {
+    "letter": "D",
+    "text": "Greater than calculated Greater than calculated"
+   }
   ],
-  "options": [],
-  "optionsFigure": {
-   "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q5_options.png",
-   "page": 3,
-   "rect": [
-    60,
-    214.9,
-    545,
-    303.5
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
+    {
+     "label": "5",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "C is the correct answer A is not correct because air resistance would increase the time taken to fall B is not correct because air resistance would increase the time taken to fall and cause the final velocity to be less than calculated D is not correct because air resistance would cause the final velocity to be less than calculated",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      4
+     ]
+    }
    ]
   },
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "A student dropped a table tennis ball. The ball fell for time t and had velocity v just before it hit the ground. The student used the equations of motion to calculate t and v. These equations ignore air resistance. Which row of the table shows how the actual values compared with the student’s calculated values for t and v? t v Less than calculated Less than calculated",
-  "text": "A student dropped a table tennis ball. The ball fell for time t and had velocity v just before it hit the ground. The student used the equations of motion to calculate t and v. These equations ignore air resistance. Which row of the table shows how the actual values compared with the student’s calculated values for t and v? t v Less than calculated Less than calculated ",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   4,
-   4
-  ],
-  "difficulty": "easy",
-  "ms": {
-   "lines": [
-    {
-     "part": "5",
-     "answer": "C is the correct answer A is not correct because air resistance would increase the time taken to fall B is not correct because air resistance would increase the time taken to fall and cause the final velocity to be less than calculated D is not correct because air resistance would cause the final velocity to be less than calculated",
-     "mark": null,
-     "page": null
-    }
+  "provenance": {
+   "qpPages": [
+    4,
+    4
    ],
-   "total": null,
-   "correctOption": "C"
+   "msPages": [
+    4
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q6",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 6,
-  "questionId": "2024-jan-Q6",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "A length of string is attached between two vertical posts. A bird of weight W stands on",
-   "the middle of the string causing tension T in the string. The string makes an angle of 80°",
-   "with each post, as shown.",
-   "Which of the following expressions is correct?",
-   "W"
-  ],
+  "topic": "Forces & Newton's laws",
+  "topicMachine": "Forces & Newton's laws",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "hard",
+  "difficultyNote": "tension components, W = 2T sin(theta)",
+  "stem": {
+   "lines": [
+    "A length of string is attached between two vertical posts. A bird of weight W stands on",
+    "the middle of the string causing tension T in the string. The string makes an angle of 80°",
+    "with each post, as shown.",
+    "Which of the following expressions is correct?"
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q6_f3.png",
+     "page": 4,
+     "rect": [
+      184.7,
+      408.1,
+      410.5,
+      506.5
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [
    {
     "letter": "A",
-    "text": "T = 2 sin 80"
+    "text": "T = 2sinW80°"
    },
    {
     "letter": "B",
-    "text": "T = W × 2 sin 80° W"
+    "text": "T = W× 2 sin 80°"
    },
    {
     "letter": "C",
-    "text": "T = 2 cos 80"
+    "text": "T = 2cosW80°"
    },
    {
     "letter": "D",
-    "text": "T = W × 2 cos 80°"
+    "text": "T = W× 2 cos 80°"
    }
   ],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q6_f6.png",
-    "page": 3,
-    "rect": [
-     184.7,
-     408.1,
-     410.5,
-     506.5
-    ]
-   }
-  ],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "A length of string is attached between two vertical posts. A bird of weight W stands on the middle of the string causing tension T in the string. The string makes an angle of 80° with each post, as shown. Which of the following expressions is correct? W",
-  "text": "A length of string is attached between two vertical posts. A bird of weight W stands on the middle of the string causing tension T in the string. The string makes an angle of 80° with each post, as shown. Which of the following expressions is correct? W ",
-  "topic": "Forces & Newton's laws",
-  "topicTags": [
-   "Forces & Newton's laws"
-  ],
-  "specArea": "Mechanics — Forces",
-  "pageSpan": [
-   4,
-   4
-  ],
-  "difficulty": "medium",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
     {
-     "part": "6",
-     "answer": "C is the correct answer A is not correct because the components of T acting vertically should be cos B is not correct because the components of T acting vertically should be cos and should form the denominator D is not correct because the components of T acting vertically should form the denominator",
-     "mark": null,
-     "page": null
+     "label": "6",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "C is the correct answer A is not correct because the components of T acting vertically should be cos B is not correct because the components of T acting vertically should be cos and should form the denominator D is not correct because the components of T acting vertically should form the denominator",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      4
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    4,
+    4
    ],
-   "total": null,
-   "correctOption": "C"
+   "msPages": [
+    4
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q7",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 7,
-  "questionId": "2024-jan-Q7",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "A force is applied to stretch a spring. The graph shows how the length of the spring",
-   "varies with the applied force.",
-   "Which of the following gives the stiffness of the spring?"
-  ],
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "verified",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "medium",
+  "difficultyNote": "force-extension graph gradient/area",
+  "stem": {
+   "lines": [
+    "A force is applied to stretch a spring. The graph shows how the length of the spring",
+    "varies with the applied force.",
+    "Which of the following gives the stiffness of the spring?"
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q7_f4.png",
+     "page": 5,
+     "rect": [
+      198.0,
+      97.1,
+      397.3,
+      193.6
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [],
   "optionsFigure": {
    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q7_options.png",
-   "page": 4,
+   "page": 5,
    "rect": [
     60,
     238.9,
-    545,
+    321.9,
     342.5
    ]
   },
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q7_f7.png",
-    "page": 4,
-    "rect": [
-     198.0,
-     97.1,
-     397.3,
-     193.6
-    ]
-   }
-  ],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "A force is applied to stretch a spring. The graph shows how the length of the spring varies with the applied force. Which of the following gives the stiffness of the spring?",
-  "text": "A force is applied to stretch a spring. The graph shows how the length of the spring varies with the applied force. Which of the following gives the stiffness of the spring? ",
-  "topic": "Materials — solids",
-  "topicTags": [
-   "Materials — solids"
-  ],
-  "specArea": "Materials — Solid Materials",
-  "pageSpan": [
-   5,
-   5
-  ],
-  "difficulty": "medium",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
     {
-     "part": "7",
-     "answer": "C is the correct answer A is not correct because this would give the work done to stretch the spring B is not correct because an area on this graph would represent an energy D is not correct because it would give an answer of 1 𝑘",
-     "mark": null,
-     "page": null
+     "label": "7",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "C is the correct answer A is not correct because this would give the work done to stretch the spring B is not correct because an area on this graph would represent an energy D is not correct because it would give an answer of ^{1/k}",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      4
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    5,
+    5
    ],
-   "total": null,
-   "correctOption": "C"
+   "msPages": [
+    4
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q8",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 8,
-  "questionId": "2024-jan-Q8",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "A solid cube of weight W is made from material with density ρ.",
-   "Which expression gives the length of each side of the cube?",
-   "ρg^{3}"
-  ],
+  "topic": "Materials — fluids",
+  "topicMachine": "Forces & Newton's laws",
+  "topicSource": "verified",
+  "specArea": "Materials — Fluids",
+  "difficulty": "medium",
+  "difficultyNote": "density: side of cube from W and rho",
+  "stem": {
+   "lines": [
+    "A solid cube of weight W is made from material with density ρ.",
+    "Which expression gives the length of each side of the cube?"
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": {
    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q8_options.png",
-   "page": 4,
+   "page": 5,
    "rect": [
     60,
-    454.9,
-    545,
+    445.9,
+    154.8,
     624.8
    ]
   },
-  "figures": [],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "A solid cube of weight W is made from material with density ρ. Which expression gives the length of each side of the cube? ρg^{3}",
-  "text": "A solid cube of weight W is made from material with density ρ. Which expression gives the length of each side of the cube? ρg^{3} ",
-  "topic": "Forces & Newton's laws",
-  "topicTags": [
-   "Forces & Newton's laws",
-   "Materials — fluids"
-  ],
-  "specArea": "Mechanics — Forces",
-  "pageSpan": [
-   5,
-   5
-  ],
-  "difficulty": "medium",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
     {
-     "part": "8",
-     "answer": "D is the correct answer A is not correct because the answer is inverted and should not be cubed B is not correct because the answer is inverted C is not correct because the answer should not be cubed",
-     "mark": null,
-     "page": null
+     "label": "8",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "D is the correct answer A is not correct because the answer is inverted and should not be cubed B is not correct because the answer is inverted C is not correct because the answer should not be cubed",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      4
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    5,
+    5
    ],
-   "total": null,
-   "correctOption": "D"
+   "msPages": [
+    4
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q9",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 9,
-  "questionId": "2024-jan-Q9",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "A force is applied to stretch two wires, P and Q, until the wires break. Each wire is",
-   "made of a different metal.",
-   "The stress-strain graph for each wire is shown.",
-   "Which of the following statements is correct?"
-  ],
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "verified",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "medium",
+  "difficultyNote": "breaking stress/strain graph comparison",
+  "stem": {
+   "lines": [
+    "A force is applied to stretch two wires, P and Q, until the wires break. Each wire is",
+    "made of a different metal.",
+    "The stress-strain graph for each wire is shown.",
+    "Which of the following statements is correct?"
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q9_f7.png",
+     "page": 6,
+     "rect": [
+      210.3,
+      116.0,
+      385.0,
+      253.6
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [
    {
     "letter": "A",
@@ -649,170 +738,166 @@
    }
   ],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q9_f10.png",
-    "page": 5,
-    "rect": [
-     210.3,
-     116.0,
-     385.0,
-     253.6
-    ]
-   }
-  ],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "A force is applied to stretch two wires, P and Q, until the wires break. Each wire is made of a different metal. The stress-strain graph for each wire is shown. Which of the following statements is correct?",
-  "text": "A force is applied to stretch two wires, P and Q, until the wires break. Each wire is made of a different metal. The stress-strain graph for each wire is shown. Which of the following statements is correct? ",
-  "topic": "Materials — solids",
-  "topicTags": [
-   "Materials — solids"
-  ],
-  "specArea": "Materials — Solid Materials",
-  "pageSpan": [
-   6,
-   6
-  ],
-  "difficulty": "hard",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
     {
-     "part": "9",
-     "answer": "C is the correct answer A is not correct because P has a smaller breaking stress than Q B is not correct because P has a smaller breaking strain than Q D is not correct because graph P has an initial gradient greater than graph Q",
-     "mark": null,
-     "page": null
+     "label": "9",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "C is the correct answer A is not correct because P has a smaller breaking stress than Q B is not correct because P has a smaller breaking strain than Q D is not correct because graph P has an initial gradient greater than graph Q",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      5
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    6,
+    6
    ],
-   "total": null,
-   "correctOption": "C"
+   "msPages": [
+    5
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q10",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 10,
-  "questionId": "2024-jan-Q10",
   "type": "mcq",
   "totalMarks": 1,
-  "stem": [
-   "An object moves from rest with uniform acceleration for time t.",
-   "The acceleration-time graph for the object is shown. X is the area under the graph",
-   "between time 0 and time t.",
-   "Which of the following expressions gives the distance moved by the object?"
-  ],
+  "topic": "Kinematics",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Motion",
+  "difficulty": "medium",
+  "difficultyNote": "a-t graph to displacement",
+  "stem": {
+   "lines": [
+    "An object moves from rest with uniform acceleration for time t.",
+    "The acceleration-time graph for the object is shown. X is the area under the graph",
+    "between time 0 and time t.",
+    "Which of the following expressions gives the distance moved by the object?"
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q10_f8.png",
+     "page": 7,
+     "rect": [
+      169.7,
+      121.1,
+      425.6,
+      257.7
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [],
   "optionsFigure": {
    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q10_options.png",
-   "page": 6,
+   "page": 7,
    "rect": [
     60,
     298.9,
-    545,
+    135.9,
     432.0
    ]
   },
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q10_f11.png",
-    "page": 6,
-    "rect": [
-     169.7,
-     121.1,
-     425.6,
-     257.7
-    ]
-   }
-  ],
-  "parts": [
-   {
-    "label": null,
-    "marks": 1,
-    "qwc": false,
-    "lines": [],
-    "subparts": []
-   }
-  ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "",
-    "marks": 1,
-    "qwc": false
-   }
-  ],
-  "stemText": "An object moves from rest with uniform acceleration for time t. The acceleration-time graph for the object is shown. X is the area under the graph between time 0 and time t. Which of the following expressions gives the distance moved by the object?",
-  "text": "An object moves from rest with uniform acceleration for time t. The acceleration-time graph for the object is shown. X is the area under the graph between time 0 and time t. Which of the following expressions gives the distance moved by the object? ",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   7,
-   7
-  ],
-  "difficulty": "hard",
+  "parts": [],
   "ms": {
-   "lines": [
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
     {
-     "part": "10",
-     "answer": "Answer D is the correct answer A is not correct because this gives the change in velocity of the object B is not correct because this gives the average velocity of the object C is not correct because this gives twice the distance travelled by the object",
-     "mark": null,
-     "page": null
+     "label": "10",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "D is the correct answer A is not correct because this gives the change in velocity of the object B is not correct because this gives the average velocity of the object C is not correct because this gives twice the distance travelled by the object Answer | Mark",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      5
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    7,
+    7
    ],
-   "total": null,
-   "correctOption": "D"
+   "msPages": [
+    5
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q11",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 11,
-  "questionId": "2024-jan-Q11",
   "type": "written",
   "totalMarks": 4,
-  "stem": [
-   "A student applied a force F to a rubber band. The student measured the corresponding",
-   "extension, Δx, as F was increased and then decreased.",
-   "The graph shows how Δx varied as F was increased and then decreased."
-  ],
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "verified",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "medium",
+  "difficultyNote": "rubber band elasticity + work from graph",
+  "stem": {
+   "lines": [
+    "A student applied a force F to a rubber band. The student measured the corresponding",
+    "extension, Δx, as F was increased and then decreased.",
+    "The graph shows how Δx varied as F was increased and then decreased."
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q11_f13.png",
-    "page": 7,
-    "rect": [
-     110.2,
-     168.8,
-     449.2,
-     442.5
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
@@ -821,7 +906,23 @@
     "lines": [
      "State how the graph shows that the rubber band deformed elastically."
     ],
-    "subparts": []
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q11_f10.png",
+      "page": 8,
+      "rect": [
+       110.2,
+       168.8,
+       449.2,
+       442.5
+      ],
+      "position": "before"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "11(a)"
+    ]
    },
    {
     "label": "b",
@@ -835,99 +936,139 @@
      "to zero.",
      "Energy that caused heating ="
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "11(b)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "State how the graph shows that the rubber band deformed elastically.",
-    "marks": 1,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "The work done on the rubber band as F increased is greater than the work done by the rubber band as F was decreased. There is a difference in these values because heating occurred. Determine the energy that caused heating as F was increased and then decreased to zero. Energy that caused heating =",
-    "marks": 3,
-    "qwc": false
-   }
-  ],
-  "stemText": "A student applied a force F to a rubber band. The student measured the corresponding extension, Δx, as F was increased and then decreased. The graph shows how Δx varied as F was increased and then decreased.",
-  "text": "A student applied a force F to a rubber band. The student measured the corresponding extension, Δx, as F was increased and then decreased. The graph shows how Δx varied as F was increased and then decreased. State how the graph shows that the rubber band deformed elastically. The work done on the rubber band as F increased is greater than the work done by the rubber band as F was decreased. There is a difference in these values because heating occurred. Determine the energy that caused heating as F was increased and then decreased to zero. Energy that caused heating =",
-  "topic": "Work, energy & power",
-  "topicTags": [
-   "Work, energy & power",
-   "Materials — solids"
-  ],
-  "specArea": "Mechanics — Work, Energy & Power",
-  "pageSpan": [
-   8,
-   9
-  ],
-  "difficulty": "easy",
   "ms": {
-   "lines": [
+   "total": 4,
+   "correctOption": null,
+   "rows": [
     {
-     "part": "11(a)",
-     "answer": "When the force was removed the rubber band returned to its original length. Or When the force was removed the extension was 0. Or The decreasing force line returns to the origin. (1)",
-     "mark": null,
-     "page": null
+     "label": "11(a)",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "When the force was removed the rubber band returned to its original length. Or When the force was removed the extension was 0. Or The decreasing force line returns to the origin.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      5
+     ]
     },
     {
-     "part": "11(b)",
-     "answer": "Indication that Eel = area under force-extension graph. Uses area between graph lines to determine energy. Energy = 0.048 J (allow a range from 0.0425 J to 0.053 J) Example of calculation 1 cm2 on graph ≡ 0.5 N × 0.005 m = 0.0025 J Area between graphs ≈ 19 cm2 Energy that caused heating = 19 cm2 × 0.0025 J cm−2 = 0.0475 J (1) (1) (1)",
-     "mark": null,
-     "page": null
+     "label": "11(b)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Indication that E_{el} = area under force-extension graph.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Uses area between graph lines to determine energy.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Energy = 0.048 J (allow a range from 0.0425 J to 0.053 J) Example of calculation 1 cm^{2} on graph ≡ 0.5 N × 0.005 m = 0.0025 J Area between graphs ≈ 19 cm^{2} Energy that caused heating = 19 cm^{2} × 0.0025 J cm^{−2} = 0.0475 J",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      5
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    8,
+    9
    ],
-   "total": 4,
-   "correctOption": null
+   "msPages": [
+    5
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q12",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 12,
-  "questionId": "2024-jan-Q12",
   "type": "written",
   "totalMarks": 5,
-  "stem": [
-   "In a game called Darts, metal darts are thrown towards a dartboard. The darts hit the",
-   "dartboard as shown.",
-   "A dart is thrown with a velocity of 15.6 m s _{–1} at an angle of 5.0° to the horizontal.",
-   "The dart travels a horizontal distance D to the dartboard, as shown.",
-   "Not to scale",
-   "Just before the dart hits the dartboard, the vertical component of the velocity of the dart",
-   "is zero.",
-   "The air resistance acting on the dart is negligible."
-  ],
+  "topic": "Kinematics",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Motion",
+  "difficulty": "medium",
+  "difficultyNote": "dart projectile, components and range",
+  "stem": {
+   "lines": [
+    "In a game called Darts, metal darts are thrown towards a dartboard. The darts hit the",
+    "dartboard as shown.",
+    "A dart is thrown with a velocity of 15.6 m s^{–1} at an angle of 5.0° to the horizontal.",
+    "The dart travels a horizontal distance D to the dartboard, as shown.",
+    "dart | 15.6 m s5.0°^{–1} | dartboard | Not to scale",
+    "Just before the dart hits the dartboard, the vertical component of the velocity of the dart",
+    "is zero.",
+    "The air resistance acting on the dart is negligible."
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q12_f11.png",
+     "page": 10,
+     "rect": [
+      167.3,
+      101.3,
+      427.9,
+      276.2
+     ],
+     "position": "before"
+    },
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q12_f12.png",
+     "page": 10,
+     "rect": [
+      166.1,
+      335.0,
+      402.2,
+      433.6
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q12_f14.png",
-    "page": 9,
-    "rect": [
-     167.3,
-     101.3,
-     427.9,
-     276.2
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q12_f15.png",
-    "page": 9,
-    "rect": [
-     144.7,
-     335.0,
-     450.6,
-     433.6
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
@@ -936,7 +1077,11 @@
     "lines": [
      "Show that the time taken for the dart to reach the dartboard is about 0.14 s."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "12(a)"
+    ]
    },
    {
     "label": "b",
@@ -946,166 +1091,226 @@
      "Calculate the horizontal distance D travelled by the dart.",
      "D ="
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "12(b)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "Show that the time taken for the dart to reach the dartboard is about 0.14 s.",
-    "marks": 3,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "Calculate the horizontal distance D travelled by the dart. D =",
-    "marks": 2,
-    "qwc": false
-   }
-  ],
-  "stemText": "In a game called Darts, metal darts are thrown towards a dartboard. The darts hit the dartboard as shown. A dart is thrown with a velocity of 15.6 m s _{–1} at an angle of 5.0° to the horizontal. The dart travels a horizontal distance D to the dartboard, as shown. Not to scale Just before the dart hits the dartboard, the vertical component of the velocity of the dart is zero. The air resistance acting on the dart is negligible.",
-  "text": "In a game called Darts, metal darts are thrown towards a dartboard. The darts hit the dartboard as shown. A dart is thrown with a velocity of 15.6 m s _{–1} at an angle of 5.0° to the horizontal. The dart travels a horizontal distance D to the dartboard, as shown. Not to scale Just before the dart hits the dartboard, the vertical component of the velocity of the dart is zero. The air resistance acting on the dart is negligible. Show that the time taken for the dart to reach the dartboard is about 0.14 s. Calculate the horizontal distance D travelled by the dart. D =",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   10,
-   11
-  ],
-  "difficulty": "medium",
   "ms": {
-   "lines": [
+   "total": 5,
+   "correctOption": null,
+   "rows": [
     {
-     "part": "12(a)",
-     "answer": "Resolves velocity to determine vertical component Use of 𝑣= 𝑢+ 𝑎𝑡 Allow use of any valid suvat method t = 0.139 (s) Example of calculation 𝑢= 15.6 m s−1× sin(5°) = 1.36 m s−1 0 =  1.36 m s−1−9.81 𝑡 𝑡= 1.36 m s−1 9.81 m s−2 = 0.139 s (1) (1) (1)",
-     "mark": null,
-     "page": null
+     "label": "12(a)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Resolves velocity to determine vertical component",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of v= u+ at Allow use of any valid suvat method",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "t = 0.139 (s) Example of calculation u= 15.6 m s^{−1}× sin(5°) = 1.36 m s^{−1} 0 = 1.36 m s^{−1}−9.81 t t= 1.36 m s^{−1} / 9.81 m s^{−2} = 0.139 s",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
     },
     {
-     "part": "12(b)",
-     "answer": "Use of 𝑠 =  𝑢𝑡+ 0.5𝑎𝑡2 with 𝑎= 0 and horizontal component of u 𝐷= 2.2 m (allow ecf from 12(a)) Example of calculation 𝐷= 15.6 × cos( 5°) × 0.139 = 2.16 m (1) (1)",
-     "mark": null,
-     "page": null
+     "label": "12(b)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Use of s = ut+ 0.5at^{2} with a= 0 and horizontal component of u",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "D= 2.2 m (allow ecf from 12(a)) Example of calculation D= 15.6 × cos( 5°) × 0.139 = 2.16 m",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    10,
+    11
    ],
-   "total": 5,
-   "correctOption": null
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q13",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 13,
-  "questionId": "2024-jan-Q13",
   "type": "written",
   "totalMarks": 3,
-  "stem": [],
+  "topic": "Materials — fluids",
+  "topicMachine": "Materials — fluids",
+  "topicSource": "verified",
+  "specArea": "Materials — Fluids",
+  "difficulty": "medium",
+  "difficultyNote": "cartesian diver: upthrust vs volume",
+  "stem": {
+   "lines": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q13_f13.png",
+     "page": 12,
+     "rect": [
+      142.2,
+      125.6,
+      453.1,
+      314.1
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q13_f16.png",
-    "page": 11,
-    "rect": [
-     142.2,
-     125.6,
-     371.1,
-     314.1
-    ]
-   }
-  ],
   "parts": [
    {
     "label": null,
     "marks": 3,
     "qwc": false,
     "lines": [
-     "13 A student has a toy called a ‘cartesian diver’ inside a sealed plastic bottle of water.",
+     "A student has a toy called a ‘cartesian diver’ inside a sealed plastic bottle of water.",
      "The cartesian diver consists of a tube closed at one end. Air is trapped by water inside",
      "the tube, as shown.",
-     "cartesian diver",
      "The student squeezes the bottle. More water is forced into the tube, and the volume of",
      "the trapped air decreases.",
      "Explain why the cartesian diver accelerates downwards."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "13"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": null,
-    "text": "13 A student has a toy called a ‘cartesian diver’ inside a sealed plastic bottle of water. The cartesian diver consists of a tube closed at one end. Air is trapped by water inside the tube, as shown. cartesian diver The student squeezes the bottle. More water is forced into the tube, and the volume of the trapped air decreases. Explain why the cartesian diver accelerates downwards.",
-    "marks": 3,
-    "qwc": false
-   }
-  ],
-  "stemText": "",
-  "text": " 13 A student has a toy called a ‘cartesian diver’ inside a sealed plastic bottle of water. The cartesian diver consists of a tube closed at one end. Air is trapped by water inside the tube, as shown. cartesian diver The student squeezes the bottle. More water is forced into the tube, and the volume of the trapped air decreases. Explain why the cartesian diver accelerates downwards.",
-  "topic": "Materials — fluids",
-  "topicTags": [
-   "Materials — fluids"
-  ],
-  "specArea": "Materials — Fluids",
-  "pageSpan": [
-   12,
-   12
-  ],
-  "difficulty": "medium",
   "ms": {
-   "lines": [
-    {
-     "part": "13",
-     "answer": "(As the volume of the air bubble decreases) the upthrust (of the bubble) decreases Or (As water enters the diver) the weight (of the tube, air bubble and water inside) increases. (So) weight is greater than upthrust. (So) there is a resultant force downwards. If no other mark scored, allow one mark for the density of the diver becomes greater than the density of water. (1) (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 3,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "13",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "(As the volume of the air bubble decreases) the upthrust (of the bubble) decreases Or (As water enters the diver) the weight (of the tube, air bubble and water inside) increases.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(So) weight is greater than upthrust.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(So) there is a resultant force downwards. If no other mark scored, allow one mark for the density of the diver becomes greater than the density of water.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    12,
+    12
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q14",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 14,
-  "questionId": "2024-jan-Q14",
   "type": "written",
   "totalMarks": 9,
-  "stem": [
-   "A child’s slide has a vertical height of 1.7 m as shown."
-  ],
+  "topic": "Work, energy & power",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "hard",
+  "difficultyNote": "slide: GPE to KE, variable slope, 9 marks",
+  "stem": {
+   "lines": [
+    "A child’s slide has a vertical height of 1.7 m as shown."
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q14_f17.png",
-    "page": 13,
-    "rect": [
-     200.8,
-     87.2,
-     394.1,
-     254.6
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q14_f18.png",
-    "page": 14,
-    "rect": [
-     152.0,
-     97.1,
-     444.1,
-     171.6
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
@@ -1115,6 +1320,19 @@
      "A child starts from rest at the top of the slide and moves down the slide.",
      "The resistive forces acting on the child can be ignored."
     ],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q14_f14.png",
+      "page": 14,
+      "rect": [
+       200.8,
+       87.2,
+       394.1,
+       254.6
+      ],
+      "position": "before"
+     }
+    ],
     "subparts": [
      {
       "label": "i",
@@ -1123,7 +1341,8 @@
        "Explain why the equations of motion should not be used to determine the",
        "maximum speed of the child.",
        "You should consider the shape of the slide."
-      ]
+      ],
+      "figures": []
      },
      {
       "label": "ii",
@@ -1132,8 +1351,13 @@
        "The child has a mass of 24 kg.",
        "Determine the maximum speed v of the child on the slide.",
        "v ="
-      ]
+      ],
+      "figures": []
      }
+    ],
+    "msLabels": [
+     "14(a)(i)",
+     "14(a)(ii)"
     ]
    },
    {
@@ -1149,89 +1373,173 @@
      "The resistive forces acting on both children can be ignored.",
      "Explain how v_{X} compares with v_{Y} ."
     ],
-    "subparts": []
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q14_f15.png",
+      "page": 15,
+      "rect": [
+       152.0,
+       97.1,
+       444.1,
+       171.6
+      ],
+      "position": "before"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "14(b)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "A child starts from rest at the top of the slide and moves down the slide. The resistive forces acting on the child can be ignored.",
-    "marks": null,
-    "qwc": false
-   },
-   {
-    "label": "ai",
-    "text": "Explain why the equations of motion should not be used to determine the maximum speed of the child. You should consider the shape of the slide.",
-    "marks": 3,
-    "qwc": false
-   },
-   {
-    "label": "aii",
-    "text": "The child has a mass of 24 kg. Determine the maximum speed v of the child on the slide. v =",
-    "marks": 3,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "Two slides, X and Y, have the same height. Slide X is longer than slide Y, as shown. A child moves from rest down slide X and reaches a maximum speed v_{X} . A second child moves from rest down slide Y and reaches a maximum speed v_{Y} . The child on slide Y has a greater mass than the child on slide X. The resistive forces acting on both children can be ignored. Explain how v_{X} compares with v_{Y} .",
-    "marks": 3,
-    "qwc": false
-   }
-  ],
-  "stemText": "A child’s slide has a vertical height of 1.7 m as shown.",
-  "text": "A child’s slide has a vertical height of 1.7 m as shown. A child starts from rest at the top of the slide and moves down the slide. The resistive forces acting on the child can be ignored. Explain why the equations of motion should not be used to determine the maximum speed of the child. You should consider the shape of the slide. The child has a mass of 24 kg. Determine the maximum speed v of the child on the slide. v = Two slides, X and Y, have the same height. Slide X is longer than slide Y, as shown. A child moves from rest down slide X and reaches a maximum speed v_{X} . A second child moves from rest down slide Y and reaches a maximum speed v_{Y} . The child on slide Y has a greater mass than the child on slide X. The resistive forces acting on both children can be ignored. Explain how v_{X} compares with v_{Y} .",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   14,
-   15
-  ],
-  "difficulty": "hard",
   "ms": {
-   "lines": [
-    {
-     "part": "14(a)(i)",
-     "answer": "The gradient / steepness of the slide varies (So) the acceleration (of the child) varies The equations of motion require a constant acceleration (1) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "14(a)(ii)",
-     "answer": "Use of ∆𝐸grav = 𝑚𝑔ℎ Use of ∆𝐸𝑘= 1 2𝑚𝑣2 𝑣= 5.8 m s−1 Do not accept use of equations of motion. Example of calculation ∆𝐸grav = 24 kg × 9.81 N kg−1× 1.7 m = 400 J 400 J = 0.5 × 24 kg × 𝑣2 𝑣= √2 × 400 24 = 5.77 m s−1 (1) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "14(b)",
-     "answer": "vX = vY Maximum 2 from: ∆𝐸grav = ∆𝐸𝑘 and mass is in both equations (Maximum) speed of child = √2𝑔∆ℎ (and 𝑔 is constant) (Maximum) speed does not depend on mass of child Or (Maximum) speed is (only) dependent on ∆ℎ (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 9,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "14(a)(i)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "The gradient / steepness of the slide varies",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(So) the acceleration (of the child) varies",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "The equations of motion require a constant acceleration",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
+    },
+    {
+     "label": "14(a)(ii)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of ∆Egrav = mgh",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of ∆E_{k} =1/2mv^{2}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "v= 5.8 m s^{−1} Do not accept use of equations of motion. Example of calculation ∆Egrav = 24 kg × 9.81 N kg^{−1}× 1.7 m = 400 J 400 J = 0.5 × 24 ke × v^{2} v= √2 × 400= 5.77 m s^{−1} 24",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
+    },
+    {
+     "label": "14(b)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "v_{X} = v_{Y}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Maximum 2 from: ∆E_{grav} = ∆E_{k} and mass is in both equations",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(Maximum) speed of child = √2g∆h (and g is constant)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(Maximum) speed does not depend on mass of child Or (Maximum) speed is (only) dependent on ∆h",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    14,
+    15
+   ],
+   "msPages": [
+    7
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q15",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 15,
-  "questionId": "2024-jan-Q15",
   "type": "written",
   "totalMarks": 10,
-  "stem": [
-   "A student investigated small ball-bearings falling through a liquid to determine the",
-   "viscosity of the liquid."
-  ],
+  "topic": "Materials — fluids",
+  "topicMachine": "Materials — fluids",
+  "topicSource": "verified",
+  "specArea": "Materials — Fluids",
+  "difficulty": "hard",
+  "difficultyNote": "viscosity by falling ball-bearings, Stokes, 10 marks",
+  "stem": {
+   "lines": [
+    "A student investigated small ball-bearings falling through a liquid to determine the",
+    "viscosity of the liquid."
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [],
   "parts": [
    {
     "label": "a",
@@ -1240,151 +1548,212 @@
     "lines": [
      "State the conditions needed for Stokes’ law to apply to this investigation."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "15(a)"
+    ]
    },
    {
     "label": "b",
-    "marks": 2,
+    "marks": null,
     "qwc": false,
-    "lines": [
-     "(i) Complete the free-body force diagram for a ball-bearing when falling at",
-     "terminal velocity.",
-     "drag force"
-    ],
+    "lines": [],
+    "figures": [],
     "subparts": [
+     {
+      "label": "i",
+      "marks": 2,
+      "lines": [
+       "Complete the free-body force diagram for a ball-bearing when falling at",
+       "terminal velocity.",
+       "drag force"
+      ],
+      "figures": []
+     },
      {
       "label": "ii",
       "marks": 6,
       "lines": [
        "The student thought that the liquid she used might be glycerol.",
        "She made measurements to determine the terminal velocity of a ball-bearing.",
-       "The terminal velocity of the ball-bearing was 0.0824 m s _{–1}.",
+       "The terminal velocity of the ball-bearing was 0.0824 m s^{–1}.",
        "Deduce whether the liquid she used was glycerol.",
-       "density of glycerol = 1.26 × 10 _{3} kg m^{–3}",
+       "density of glycerol = 1.26 × 10^{3} kg m^{–3}",
        "radius of ball-bearing = 2.30 mm",
-       "weight of ball-bearing = 4.00 × 10 _{–3} N",
+       "weight of ball-bearing = 4.00 × 10^{–3} N",
        "viscosity of glycerol at room temperature = 0.934 Pa s"
-      ]
+      ],
+      "figures": []
      }
+    ],
+    "msLabels": [
+     "15(b)(i)",
+     "15(b)(ii)"
     ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "State the conditions needed for Stokes’ law to apply to this investigation.",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "(i) Complete the free-body force diagram for a ball-bearing when falling at terminal velocity. drag force",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "bii",
-    "text": "The student thought that the liquid she used might be glycerol. She made measurements to determine the terminal velocity of a ball-bearing. The terminal velocity of the ball-bearing was 0.0824 m s _{–1}. Deduce whether the liquid she used was glycerol. density of glycerol = 1.26 × 10 _{3} kg m^{–3} radius of ball-bearing = 2.30 mm weight of ball-bearing = 4.00 × 10 _{–3} N viscosity of glycerol at room temperature = 0.934 Pa s",
-    "marks": 6,
-    "qwc": false
-   }
-  ],
-  "stemText": "A student investigated small ball-bearings falling through a liquid to determine the viscosity of the liquid.",
-  "text": "A student investigated small ball-bearings falling through a liquid to determine the viscosity of the liquid. State the conditions needed for Stokes’ law to apply to this investigation. (i) Complete the free-body force diagram for a ball-bearing when falling at terminal velocity. drag force The student thought that the liquid she used might be glycerol. She made measurements to determine the terminal velocity of a ball-bearing. The terminal velocity of the ball-bearing was 0.0824 m s _{–1}. Deduce whether the liquid she used was glycerol. density of glycerol = 1.26 × 10 _{3} kg m^{–3} radius of ball-bearing = 2.30 mm weight of ball-bearing = 4.00 × 10 _{–3} N viscosity of glycerol at room temperature = 0.934 Pa s",
-  "topic": "Materials — fluids",
-  "topicTags": [
-   "Materials — fluids"
-  ],
-  "specArea": "Materials — Fluids",
-  "pageSpan": [
-   16,
-   17
-  ],
-  "difficulty": "medium",
   "ms": {
-   "lines": [
-    {
-     "part": "15(a)",
-     "answer": "Moving at low speed Laminar flow Or Flow not turbulent (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "15(b)(i)",
-     "answer": "Upwards arrow labelled upthrust or U, and downward arrow labelled weight or W or mg.  Both arrows start from dot. Length of weight arrow ≈ length of drag arrow + length of upthrust arrow Example diagrams (1) (1) Upthrust Weight Upthrust Weight Drag force Drag force",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "15(b)(ii)",
-     "answer": "Calculates volume of sphere Use of 𝜌= 𝑚 𝑉 Use of 𝑊= 𝑚𝑔 Use of weight = upthrust + viscous drag Use of viscous drag= 6π𝜂𝑟𝑣 𝜂 is 0.94 (Pa s) ≈ 0.93 (Pa s) valid conclusion based on comparison of 0.94 with value supplied in question. Example of calculation 𝑉= 4 3 × π × (2.3 × 10−3 m)3 = 5.10 × 10−8 m3 𝑚= 1.26 × 103 kg m−3× 5.10 × 10−8 m3= 6.43 × 10−5 kg Weight of liquid displaced = 6.43 × 10−5 kg × 9.81 N kg−1 = 6.31 × 10−4 N viscous drag =  6.31 × 10−4 N − 4.00 × 10−3 N = 3.37 × 10−3 N 𝜂= 3.37 × 10−3 N 6 π × 2.3 × 10−3 m × 0.0824 m s−1 =  0.943 Pa s (1) (1) (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 10,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "15(a)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Moving at low speed",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Laminar flow Or Flow not turbulent",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      8
+     ]
+    },
+    {
+     "label": "15(b)(i)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Upwards arrow labelled upthrust or U, and downward arrow labelled weight",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "or W or mg. Both arrows start from dot. Length of weight arrow ≈ length of drag arrow + length of upthrust arrow Example diagrams Upthrust Drag force | Drag force Upthrust Weight Weight",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      8
+     ]
+    },
+    {
+     "label": "15(b)(ii)",
+     "marks": 6,
+     "markingPoints": [
+      {
+       "text": "Calculates volume of sphere",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of ρ=^{m/V}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of W= mg",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of weight = upthrust + viscous drag",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of viscous drag= 6πηrv",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "η is 0.94 (Pa s) ≈ 0.93 (Pa s) valid conclusion based on comparison of 0.94 with value supplied in question. Example of calculation V= 4/3× π × (2.3 × 10^{−3} m)^{3} = 5.10 × 10^{−8} m^{3} m= 1.26 × 10^{3}kg m^{−3}× 5.10 × 10^{−8}m^{3} = 6.43 × 10^{−5} kg Weight of liquid displaced = 6.43 × 10^{−5} kg × 9.81 N kg^{−1} = 6.31 × 10^{−4} N viscous drag = 6.31 × 10^{−4} N − 4.00 × 10^{−3} N = 3.37 × 10^{−3} N 3.37 × 10^{−3} N η=6 π × 2.3 × 10^{−3} m × 0.0824 m s^{−1} = 0.943 Pa s",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      8
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    16,
+    17
+   ],
+   "msPages": [
+    8
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q16",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 16,
-  "questionId": "2024-jan-Q16",
   "type": "written",
   "totalMarks": 12,
-  "stem": [
-   "A skittle is a wooden object that can stand upright on one end.",
-   "In a game of Skittles, a ball is thrown at some skittles to knock them over, as shown.",
-   "The diagram below shows the ball just before it collides with a skittle."
-  ],
+  "topic": "Momentum",
+  "topicMachine": "Momentum",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Momentum",
+  "difficulty": "hard",
+  "difficultyNote": "ball-skittle collision with v-t graph, 12 marks",
+  "stem": {
+   "lines": [
+    "A skittle is a wooden object that can stand upright on one end.",
+    "In a game of Skittles, a ball is thrown at some skittles to knock them over, as shown.",
+    "The diagram below shows the ball just before it collides with a skittle."
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f16.png",
+     "page": 18,
+     "rect": [
+      205.1,
+      111.2,
+      390.2,
+      255.0
+     ],
+     "position": "before"
+    }
+   ]
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f19.png",
-    "page": 17,
-    "rect": [
-     166.0,
-     312.1,
-     273.0,
-     395.8
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f20.png",
-    "page": 17,
-    "rect": [
-     292.5,
-     341.6,
-     429.3,
-     395.8
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f21.png",
-    "page": 17,
-    "rect": [
-     130.9,
-     450.8,
-     462.4,
-     672.5
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f22.png",
-    "page": 17,
-    "rect": [
-     205.1,
-     111.2,
-     490.4,
-     274.3
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
@@ -1396,17 +1765,59 @@
      "Determine the average acceleration of the skittle during the collision.",
      "Average acceleration ="
     ],
-    "subparts": []
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f17.png",
+      "page": 18,
+      "rect": [
+       166.0,
+       312.1,
+       273.0,
+       395.8
+      ],
+      "position": "before"
+     },
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f18.png",
+      "page": 18,
+      "rect": [
+       292.5,
+       341.6,
+       429.3,
+       395.8
+      ],
+      "position": "before"
+     },
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f19.png",
+      "page": 18,
+      "rect": [
+       130.9,
+       450.8,
+       462.4,
+       672.5
+      ],
+      "position": "before"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "16(a)"
+    ]
    },
    {
     "label": "b",
     "marks": 6,
-    "qwc": true,
+    "qwc": false,
     "lines": [
      "Explain how Newton’s second and third laws of motion apply to the ball and the",
      "skittle during the collision."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "16(b)"
+    ]
    },
    {
     "label": "c",
@@ -1415,105 +1826,148 @@
     "lines": [
      "The ball is thrown again, and collides with another stationary skittle.",
      "During the collision the horizontal velocity of the ball changes",
-     "from 7.2 m s _{–1} to 1.6 m s _{–1} .",
-     "The horizontal velocity of the skittle immediately after the collision is 3.1 m s _{–1} in",
+     "from 7.2 m s^{–1} to 1.6 m s^{–1} .",
+     "The horizontal velocity of the skittle immediately after the collision is 3.1 m s^{–1} in",
      "the same direction as the ball.",
      "Determine the mass of the ball.",
      "mass of skittle = 1.4 kg",
      "Mass of ball ="
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "16(c)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "The graph shows how the velocity of the skittle varies with time. The time shown on the graph starts just before the ball hits the skittle. Determine the average acceleration of the skittle during the collision. Average acceleration =",
-    "marks": 3,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "Explain how Newton’s second and third laws of motion apply to the ball and the skittle during the collision.",
-    "marks": 6,
-    "qwc": true
-   },
-   {
-    "label": "c",
-    "text": "The ball is thrown again, and collides with another stationary skittle. During the collision the horizontal velocity of the ball changes from 7.2 m s _{–1} to 1.6 m s _{–1} . The horizontal velocity of the skittle immediately after the collision is 3.1 m s _{–1} in the same direction as the ball. Determine the mass of the ball. mass of skittle = 1.4 kg Mass of ball =",
-    "marks": 3,
-    "qwc": false
-   }
-  ],
-  "stemText": "A skittle is a wooden object that can stand upright on one end. In a game of Skittles, a ball is thrown at some skittles to knock them over, as shown. The diagram below shows the ball just before it collides with a skittle.",
-  "text": "A skittle is a wooden object that can stand upright on one end. In a game of Skittles, a ball is thrown at some skittles to knock them over, as shown. The diagram below shows the ball just before it collides with a skittle. The graph shows how the velocity of the skittle varies with time. The time shown on the graph starts just before the ball hits the skittle. Determine the average acceleration of the skittle during the collision. Average acceleration = Explain how Newton’s second and third laws of motion apply to the ball and the skittle during the collision. The ball is thrown again, and collides with another stationary skittle. During the collision the horizontal velocity of the ball changes from 7.2 m s _{–1} to 1.6 m s _{–1} . The horizontal velocity of the skittle immediately after the collision is 3.1 m s _{–1} in the same direction as the ball. Determine the mass of the ball. mass of skittle = 1.4 kg Mass of ball =",
-  "topic": "Kinematics",
-  "topicTags": [
-   "Kinematics",
-   "Momentum"
-  ],
-  "specArea": "Mechanics — Motion",
-  "pageSpan": [
-   18,
-   20
-  ],
-  "difficulty": "hard",
   "ms": {
-   "lines": [
+   "total": 12,
+   "correctOption": null,
+   "rows": [
     {
-     "part": "16(a)",
-     "answer": "A value of v and corresponding value of  t read from graph Use of 𝑎 = 𝛥𝑣 𝛥𝑡 using values of t between 14 ms and 50 ms or using a value of Δt ≤36 ms. Average acceleration = 86 m s−2 Example of calculation 𝑎= 2.85 m s−1 48 × 10−3 s −15 × 10−3 s = 86.3 m s−2 (1) (1) (1) This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content. The following table shows how the marks should be awarded for structure and lines of reasoning. Indicative content IC1The ball applies a force to the skittle. IC2The skittle applies a force to the ball. IC3Newton’s 3rd Law means that the forces (on the skittle and the ball) are equal (in size) and opposite (in direction). IC4There is a resultant force acting on the skittle / ball. IC5The skittle / ball accelerates according to Newton’s second law. IC6The skittle accelerates (to the left) and the ball decelerates. IC points IC mark Max linkage mark Max final mark 6 4 2 6 5 3 2 5 4 3 1 4 3 2 1 3 2 2 0 2 1 1 0 1 0 0 0 0 Number of marks awarded for structure of answer and sustained line of reasoning Answer shows a coherent and logical structure with linkages and fully sustained lines of reasoning demonstrated throughout 2 Answer is partially structured with some linkages and lines of reasoning 1 Answer has no linkages between points and is unstructured 0",
-     "mark": null,
-     "page": null
+     "label": "16(a)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "A value of v and corresponding value of t read from graph",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of a =^{Δv/Δt} using values of t between 14 ms and 50 ms or using a value of Δt ≤36 ms.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Average acceleration = 86 m s^{−2} Example of calculation a= 2.85 m s^{−1} / 48 × 10^{−3} s −15 × 10^{−3} = 86.3 m s^{−2}",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      9
+     ]
     },
     {
-     "part": "16(c)",
-     "answer": "Use of 𝑝= 𝑚𝑣 Use of total momentum before collision = total momentum after collision Mass of ball = 0.78 kg (1) (1) (1) Example of calculation 𝑚× 7.2 m s−1= 𝑚× 1.6 m s−1+ 1.4 kg × 3.1 m s−1 𝑚= 1.4 kg × 3.1 m s−1 7.2 m s−1−1.6 m s−1 = 0.775 kg",
-     "mark": null,
-     "page": null
+     "label": "16(b)",
+     "marks": 6,
+     "markingPoints": [
+      {
+       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content. / IC points IC mark Max linkage mark Max final mark 6/5 4 / 3 2/2 | 6/5 4/3 3 / 2 1/1 | 4/3 2/1 2 / 1 0/0 | 2/1 0 | 0 | 0 | 0 The following table shows how the marks should be awarded for structure and lines of reasoning. Number of marks awarded for structure of answer and sustained line of reasoning Answer shows a coherent and logical structure with linkages and fully sustained | 2 lines of reasoning demonstrated throughout Answer is partially structured with some | 1 linkages and lines of reasoning Answer has no linkages between points and | 0 is unstructured Indicative content IC1 The ball applies a force to the skittle. IC2 The skittle applies a force to the ball. IC3 Newton’s 3^{rd} Law means that the forces (on the skittle and the ball) are equal (in size) and opposite (in direction). IC4 There is a resultant force acting on the skittle / ball. IC5 The skittle / ball accelerates according to Newton’s second law. IC6 The skittle accelerates (to the left) and the ball decelerates.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      9
+     ]
+    },
+    {
+     "label": "16(c)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of p= mv",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of total momentum before collision = total momentum after collision",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Mass of ball = 0.78 kg Example of calculation m× 7.2 m s^{−1}= m× 1.6 m s^{−1}+ 1.4 kg × 3.1 m s^{−1} m= 1.4 kg × 3.1 m s^{−1} / 7.2 m s^{−1}−1.6 m s^{−1} = 0.775 kg",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      9,
+      10
+     ]
     }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    18,
+    20
    ],
-   "total": 12,
-   "correctOption": null
+   "msPages": [
+    9,
+    10
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q17",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 17,
-  "questionId": "2024-jan-Q17",
   "type": "written",
   "totalMarks": 11,
-  "stem": [
-   "A student determined the Young modulus of a material in the form of a wire."
-  ],
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "verified",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "hard",
+  "difficultyNote": "Young modulus QWC investigation, 11 marks",
+  "stem": {
+   "lines": [
+    "A student determined the Young modulus of a material in the form of a wire."
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q17_f23.png",
-    "page": 21,
-    "rect": [
-     139.3,
-     424.3,
-     456.0,
-     674.5
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q17_f24.png",
-    "page": 23,
-    "rect": [
-     164.8,
-     102.2,
-     418.3,
-     513.7
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
@@ -1522,10 +1976,14 @@
     "lines": [
      "The student used a micrometer to measure the diameter of the wire.",
      "Describe how the student should",
-     "check that the wire is uniform",
-     "check that the wire has a circular cross-section."
+     "• check that the wire is uniform",
+     "• check that the wire has a circular cross-section."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "17(a)"
+    ]
    },
    {
     "label": "b",
@@ -1539,6 +1997,7 @@
      "He added masses to the mass hanger and measured the corresponding extension Δx",
      "of the wire using the vernier scale."
     ],
+    "figures": [],
     "subparts": [
      {
       "label": "i",
@@ -1547,6 +2006,19 @@
        "The student kept his feet away from the apparatus so that the masses could not",
        "fall on his feet.",
        "Explain one other safety precaution."
+      ],
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q17_f20.png",
+        "page": 22,
+        "rect": [
+         139.3,
+         424.3,
+         456.0,
+         674.5
+        ],
+        "position": "before"
+       }
       ]
      },
      {
@@ -1555,8 +2027,13 @@
       "lines": [
        "Each time the student added more mass, Δx increased by a few mm.",
        "Explain why he should measure Δx using a vernier scale, instead of a metre rule."
-      ]
+      ],
+      "figures": []
      }
+    ],
+    "msLabels": [
+     "17(b)(i)",
+     "17(b)(ii)"
     ]
    },
    {
@@ -1568,144 +2045,234 @@
      "plotted the graph shown.",
      "Δx / mm",
      "The table gives the Young modulus for some materials.",
-     "Material",
-     "Young modulus / GPa",
-     "Aluminium",
-     "68",
-     "Brass",
-     "106",
-     "Steel",
-     "200",
+     "Material | Young modulus / GPa",
+     "Aluminium | 68",
+     "Brass | 106",
+     "Steel | 200",
      "Deduce which material the wire was made from.",
      "original length of wire = 1.80 m",
      "diameter of wire = 0.17 mm"
     ],
-    "subparts": []
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q17_f21.png",
+      "page": 24,
+      "rect": [
+       164.8,
+       102.2,
+       418.3,
+       513.7
+      ],
+      "position": "before"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "17(c)"
+    ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "The student used a micrometer to measure the diameter of the wire. Describe how the student should check that the wire is uniform check that the wire has a circular cross-section.",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "The student hung a reference wire and the wire being tested from the ceiling. At the lower end of the reference wire he positioned the fixed part of a vernier scale. The student attached a 100 g mass hanger to the wire being tested. The initial reading on the vernier scale was 0.0 mm, as shown. He added masses to the mass hanger and measured the corresponding extension Δx of the wire using the vernier scale.",
-    "marks": null,
-    "qwc": false
-   },
-   {
-    "label": "bi",
-    "text": "The student kept his feet away from the apparatus so that the masses could not fall on his feet. Explain one other safety precaution.",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "bii",
-    "text": "Each time the student added more mass, Δx increased by a few mm. Explain why he should measure Δx using a vernier scale, instead of a metre rule.",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "c",
-    "text": "For each mass added, the student determined the force on the wire. The student plotted the graph shown. Δx / mm The table gives the Young modulus for some materials. Material Young modulus / GPa Aluminium 68 Brass 106 Steel 200 Deduce which material the wire was made from. original length of wire = 1.80 m diameter of wire = 0.17 mm",
-    "marks": 5,
-    "qwc": false
-   }
-  ],
-  "stemText": "A student determined the Young modulus of a material in the form of a wire.",
-  "text": "A student determined the Young modulus of a material in the form of a wire. The student used a micrometer to measure the diameter of the wire. Describe how the student should check that the wire is uniform check that the wire has a circular cross-section. The student hung a reference wire and the wire being tested from the ceiling. At the lower end of the reference wire he positioned the fixed part of a vernier scale. The student attached a 100 g mass hanger to the wire being tested. The initial reading on the vernier scale was 0.0 mm, as shown. He added masses to the mass hanger and measured the corresponding extension Δx of the wire using the vernier scale. The student kept his feet away from the apparatus so that the masses could not fall on his feet. Explain one other safety precaution. Each time the student added more mass, Δx increased by a few mm. Explain why he should measure Δx using a vernier scale, instead of a metre rule. For each mass added, the student determined the force on the wire. The student plotted the graph shown. Δx / mm The table gives the Young modulus for some materials. Material Young modulus / GPa Aluminium 68 Brass 106 Steel 200 Deduce which material the wire was made from. original length of wire = 1.80 m diameter of wire = 0.17 mm",
-  "topic": "Materials — solids",
-  "topicTags": [
-   "Materials — solids"
-  ],
-  "specArea": "Materials — Solid Materials",
-  "pageSpan": [
-   22,
-   25
-  ],
-  "difficulty": "hard",
   "ms": {
-   "lines": [
-    {
-     "part": "17(a)",
-     "answer": "Measure (diameter) at several positions along the wire Measure (diameter) at several orientations (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "17(b)(i)",
-     "answer": "(Safety) goggles should be worn (Because) the wire could break. (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "17(b)(ii)",
-     "answer": "The vernier scale has a better resolution Or The vernier scale has a resolution of 0.1 mm There is a smaller (percentage) uncertainty (when using the vernier scale). (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "17(c)",
-     "answer": "EITHER Use of 𝐴= 𝜋𝑟2 Use of ∆𝜎= ∆𝐹 𝐴 with initial force greater than 0 N Use of ∆𝜀= ∆𝑥 𝑥 Use of 𝐸 = ∆𝜎 ∆𝜀 E = 107 (GPa) ≈106 (GPa) so material is brass OR Use of 𝐴= 𝜋𝑟2 Determines gradient of graph Calculates 𝑥 𝐴 Use of 𝐸 = ∆𝜎 ∆𝜀 E = 107 (GPa) ≈106 (GPa) so material is brass Example of calculation 𝐴=  π × (0.17 × 10−3 m ) 2 =  2.27 × 10−8 m2 (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) ∆𝜎= 14 N 2.27 × 10−8 m2 = 6.17 × 108 Pa ∆𝜀= 0.0104 m 1.80 m = 5.78 × 10−3 𝐸= 6.17 × 108 Pa 5.78 × 10−3 =  1.07 × 1011 Pa 107 GPa ≈ 106 GPa so material is brass.",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 11,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "17(a)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Measure (diameter) at several positions along the wire",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Measure (diameter) at several orientations",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      10
+     ]
+    },
+    {
+     "label": "17(b)(i)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "(Safety) goggles should be worn",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(Because) the wire could break.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      10
+     ]
+    },
+    {
+     "label": "17(b)(ii)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "The vernier scale has a better resolution Or The vernier scale has a resolution of 0.1 mm",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "There is a smaller (percentage) uncertainty (when using the vernier scale).",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      10
+     ]
+    },
+    {
+     "label": "17(c)",
+     "marks": 5,
+     "markingPoints": [
+      {
+       "text": "EITHER Use of A= πr^{2}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of ∆σ=^{∆F/A} with initial force greater than 0 N",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of ∆ε=^{∆x/x}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of E =^{∆σ/∆ε}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "E/OR = 107 (GPa) ≈106 (GPa) so material is brass",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of A= πr^{2}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Determines gradient of graph",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Calculates ^{x/A}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of E =^{∆σ/∆ε}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "E = 107 (GPa) ≈106 (GPa) so material is brass Example of calculation A= π × (0.17 × 10^{−3} m)^{2} = 2.27 × 10^{−8}m^{2} 2 ∆σ= 14 N / 2.27 × 10^{−8} m^{2} = 6.17 × 10^{8} Pa ∆ε= 0.0104 m= 5.78 × 10^{−3} 1.80 m E= 6.17 × 10^{8} Pa / 5.78 × 10^{−3} ^{1} Pa 107 GPa ≈ 106 GPa so material is brass.",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    22,
+    25
+   ],
+   "msPages": [
+    10,
+    11
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  },
  {
+  "schemaVersion": 2,
+  "engineVersion": "2.0.0",
+  "questionId": "2024-jan-Q18",
   "session": "January 2024",
   "sessionKey": "2024-jan",
   "year": 2024,
   "series": "January",
   "paperCode": "WPH11/01",
   "number": 18,
-  "questionId": "2024-jan-Q18",
   "type": "written",
   "totalMarks": 16,
-  "stem": [
-   "A uniform door of width w is supported by two hinges, X and Y.",
-   "X and Y are a vertical distance L apart as shown."
-  ],
+  "topic": "Moments & equilibrium",
+  "topicMachine": "Moments & equilibrium",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Moments",
+  "difficulty": "hard",
+  "difficultyNote": "hinge forces on a door, moments, 16 marks",
+  "stem": {
+   "lines": [
+    "A uniform door of width w is supported by two hinges, X and Y.",
+    "X and Y are a vertical distance L apart as shown."
+   ],
+   "figures": []
+  },
   "options": [],
   "optionsFigure": null,
-  "figures": [
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f25.png",
-    "page": 25,
-    "rect": [
-     205.4,
-     101.3,
-     403.2,
-     303.6
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f26.png",
-    "page": 26,
-    "rect": [
-     207.9,
-     87.2,
-     330.7,
-     280.5
-    ]
-   },
-   {
-    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f27.png",
-    "page": 27,
-    "rect": [
-     206.8,
-     125.2,
-     330.3,
-     318.1
-    ]
-   }
-  ],
   "parts": [
    {
     "label": "a",
@@ -1714,7 +2281,23 @@
     "lines": [
      "State the conditions needed for the door to be in equilibrium."
     ],
-    "subparts": []
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f22.png",
+      "page": 26,
+      "rect": [
+       205.4,
+       101.3,
+       403.2,
+       303.6
+      ],
+      "position": "before"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "18(a)"
+    ]
    },
    {
     "label": "b",
@@ -1723,7 +2306,11 @@
     "lines": [
      "Give the meaning of the term centre of gravity."
     ],
-    "subparts": []
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "18(b)"
+    ]
    },
    {
     "label": "c",
@@ -1731,9 +2318,32 @@
     "qwc": false,
     "lines": [
      "The diagram shows the force acting on the door at each hinge.",
-     "Not to scale",
      "The mass of the door is 14.4 kg.",
      "The weight of the door causes a moment about each hinge."
+    ],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f23.png",
+      "page": 27,
+      "rect": [
+       207.9,
+       87.2,
+       330.7,
+       280.5
+      ],
+      "position": "before"
+     },
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f24.png",
+      "page": 27,
+      "rect": [
+       414.6,
+       112.3,
+       490.1,
+       134.4
+      ],
+      "position": "before"
+     }
     ],
     "subparts": [
      {
@@ -1744,7 +2354,8 @@
        "about 40 N.",
        "L = 1.60 m",
        "w = 0.85 m"
-      ]
+      ],
+      "figures": []
      },
      {
       "label": "ii",
@@ -1753,9 +2364,21 @@
        "The vertical component of the force of each hinge on the door is equal to half",
        "the weight of the door.",
        "Hinge Y exerts a force F on the door at an angle θ to the vertical, as shown.",
-       "Not to scale",
        "Determine the force F and the angle θ.",
        "F ="
+      ],
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f25.png",
+        "page": 28,
+        "rect": [
+         206.8,
+         125.2,
+         490.2,
+         318.1
+        ],
+        "position": "before"
+       }
       ]
      },
      {
@@ -1765,96 +2388,225 @@
        "An identical door is supported by hinges that are much closer together.",
        "Explain how a smaller value of L affects F and θ.",
        "You should consider moments about point X."
-      ]
+      ],
+      "figures": []
      }
+    ],
+    "msLabels": [
+     "18(c)(i)",
+     "18(c)(ii)",
+     "18(c)(iii)"
     ]
    }
   ],
-  "partsFlat": [
-   {
-    "label": "a",
-    "text": "State the conditions needed for the door to be in equilibrium.",
-    "marks": 2,
-    "qwc": false
-   },
-   {
-    "label": "b",
-    "text": "Give the meaning of the term centre of gravity.",
-    "marks": 1,
-    "qwc": false
-   },
-   {
-    "label": "c",
-    "text": "The diagram shows the force acting on the door at each hinge. Not to scale The mass of the door is 14.4 kg. The weight of the door causes a moment about each hinge.",
-    "marks": null,
-    "qwc": false
-   },
-   {
-    "label": "ci",
-    "text": "Show that the horizontal component of the force of hinge Y on the door is about 40 N. L = 1.60 m w = 0.85 m",
-    "marks": 5,
-    "qwc": false
-   },
-   {
-    "label": "cii",
-    "text": "The vertical component of the force of each hinge on the door is equal to half the weight of the door. Hinge Y exerts a force F on the door at an angle θ to the vertical, as shown. Not to scale Determine the force F and the angle θ. F =",
-    "marks": 4,
-    "qwc": false
-   },
-   {
-    "label": "ciii",
-    "text": "An identical door is supported by hinges that are much closer together. Explain how a smaller value of L affects F and θ. You should consider moments about point X.",
-    "marks": 4,
-    "qwc": false
-   }
-  ],
-  "stemText": "A uniform door of width w is supported by two hinges, X and Y. X and Y are a vertical distance L apart as shown.",
-  "text": "A uniform door of width w is supported by two hinges, X and Y. X and Y are a vertical distance L apart as shown. State the conditions needed for the door to be in equilibrium. Give the meaning of the term centre of gravity. The diagram shows the force acting on the door at each hinge. Not to scale The mass of the door is 14.4 kg. The weight of the door causes a moment about each hinge. Show that the horizontal component of the force of hinge Y on the door is about 40 N. L = 1.60 m w = 0.85 m The vertical component of the force of each hinge on the door is equal to half the weight of the door. Hinge Y exerts a force F on the door at an angle θ to the vertical, as shown. Not to scale Determine the force F and the angle θ. F = An identical door is supported by hinges that are much closer together. Explain how a smaller value of L affects F and θ. You should consider moments about point X.",
-  "topic": "Forces & Newton's laws",
-  "topicTags": [
-   "Forces & Newton's laws"
-  ],
-  "specArea": "Mechanics — Forces",
-  "pageSpan": [
-   26,
-   29
-  ],
-  "difficulty": "hard",
   "ms": {
-   "lines": [
-    {
-     "part": "18(a)",
-     "answer": "No resultant force No resultant moment (about any point) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "18(b)",
-     "answer": "The point at which the weight of an object is considered to act (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "18(c)(i)",
-     "answer": "Use of 𝑊= 𝑚𝑔 Horizontal distance from edge of door to centre of gravity identified as 𝑤 2 Use of moment of force = 𝐹𝑥 Use of clockwise moment = anticlockwise moment Horizontal component of force of hinge Y on door = 37.5 (N) OR Use of 𝑊 =  𝑚𝑔 Use of tan 𝜃 with dimensions of door Use of vertical component of force of hinge Y on door = W/2 Use of tan 𝜃 with vertical and horizontal components of force of hinge Y on door Horizontal component of force of hinge Y on door = 37.5 (N) Example of calculation 𝑊= 14.4 kg × 9.81N kg−1= 141 N 141 N × 0.85 m 2 = 𝐹horizontal × 1.60 m 𝐹horizontal = 60.0 N m 1.60 m =  37.5 N (1) (1) (1) (1) (1) (1) (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "18(c)(ii)",
-     "answer": "Use of appropriate trigonometry to determine 𝜃 θ = 28° (allow ecf from 18(c)(i)) (show that answer gives 30°) Use of Pythagoras’ theorem to determine F Or Use of appropriate trigonometry to determine F F = 80 N (allow ecf from 18(c)(i)) (show that answer gives 81 N) Example of calculation 𝜃= tan−1( 37.5 (141 2 ) ) = 28.0° 𝐹= √(37.5 N)2+ (141 N 2 ) 2 = 80.0 N (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
-    },
-    {
-     "part": "18(c)(iii)",
-     "answer": "Moment of weight of door (about X) remains the same. Or 𝑚𝑔× 𝑤 2= 𝐹horizontal × 𝐿 (and m, g and w remain the same). (So) horizontal (component of) force increases (when L decreases). Vertical (component of) force remains the same. Or Each hinge still holds half the weight of the door. (So) F increases and θ increases. (1) (1) (1) (1)",
-     "mark": null,
-     "page": null
-    }
-   ],
    "total": 16,
-   "correctOption": null
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "18(a)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "No resultant force",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "No resultant moment (about any point)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      11
+     ]
+    },
+    {
+     "label": "18(b)",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The point at which the weight of an object is considered to act",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      11
+     ]
+    },
+    {
+     "label": "18(c)(i)",
+     "marks": 5,
+     "markingPoints": [
+      {
+       "text": "Use of W= mg",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Horizontal distance from edge of door to centre of gravity identified as ^{w/2}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of moment of force = Fx",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of clockwise moment = anticlockwise moment",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Horizontal component of force of hinge Y on door = 37.5 (N)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "OR Use of W = mg",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of tan θ with dimensions of door",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of vertical component of force of hinge Y on door = W/2",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of tan θ with vertical and horizontal components of force of hinge Y on",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "door Horizontal component of force of hinge Y on door = 37.5 (N) Example of calculation W= 14.4 kg × 9.81N kg^{−1} = 141 N 141 N × 0.85 m / 2 = Fhorizontal × 1.60 m 60.0 N m F_{horizontal} = 1.60 m = 37.5 N",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      11
+     ]
+    },
+    {
+     "label": "18(c)(ii)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "Use of appropriate trigonometry to determine θ",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "θ = 28° (allow ecf from 18(c)(i)) (show that answer gives 30°)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of Pythagoras’ theorem to determine F Or Use of appropriate trigonometry to determine F",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "F = 80 N (allow ecf from 18(c)(i)) (show that answer gives 81 N) Example of calculation θ= tan^{−1}( 37.5 ) = 28.0° (1412 ) F= √(37.5 N)^{2}+ (141 N)^{2} = 80.0 N 2",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      12
+     ]
+    },
+    {
+     "label": "18(c)(iii)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "Moment of weight of door (about X) remains the same. Or mg× w / 2 = F_{horizontal} × L (and m, g and w remain the same).",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(So) horizontal (component of) force increases (when L decreases). Vertical (component of) force remains the same. Or Each hinge still holds half the weight of the door.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(So) F increases and θ increases.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      12
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    26,
+    29
+   ],
+   "msPages": [
+    11,
+    12
+   ],
+   "sourceFiles": {
+    "qp": "qp-2024-jan.pdf",
+    "ms": "ms-2024-jan.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
+    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
+   }
   }
  }
 ]

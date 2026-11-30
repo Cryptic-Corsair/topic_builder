@@ -178,9 +178,35 @@ function drawDottedRules(ctx: Ctx, x: number, width: number, lines: number) {
 }
 
 function figurePaths(q: Question): string[] {
-  const paths = q.figures.map((f) => f.path);
+  const paths: string[] = [];
+  for (const f of q.stem?.figures ?? []) paths.push(f.path);
+  for (const p of q.parts ?? []) {
+    for (const f of p.figures ?? []) paths.push(f.path);
+    for (const sp of p.subparts ?? [])
+      for (const f of sp.figures ?? []) paths.push(f.path);
+  }
   if (q.optionsFigure) paths.push(q.optionsFigure.path);
+  for (const row of q.ms?.rows ?? [])
+    for (const mp of row.markingPoints ?? [])
+      if (mp.image) paths.push(mp.image);
   return paths;
+}
+
+function drawImage(ctx: Ctx, img: PDFImage, width: number, maxScale = 0.86) {
+  const maxW = width * maxScale;
+  const scale = Math.min(maxW / img.width, 1);
+  const w = img.width * scale;
+  const h = img.height * scale;
+  ensureSpace(ctx, h + 26, () => {});
+  ctx.page.drawImage(img, { x: M.left + (width - w) / 2, y: ctx.y - h - 6, width: w, height: h });
+  ctx.y -= h + 18;
+}
+
+function drawFigures(ctx: Ctx, figs: { path: string }[] | undefined, assets: Map<string, PDFImage>, width: number) {
+  for (const f of figs ?? []) {
+    const img = assets.get(f.path);
+    if (img) drawImage(ctx, img, width);
+  }
 }
 
 async function drawQuestion(ctx: Ctx, q: Question, displayNum: number, assets: Map<string, PDFImage>, skipAnswerSpace = false) {
@@ -201,23 +227,26 @@ async function drawQuestion(ctx: Ctx, q: Question, displayNum: number, assets: M
   ctx.y -= 10;
 
   // stem
-  for (const line of q.stem) {
+  const tableOpts = q.type === "mcq" && q.options.some((o) => o.text.includes(" | "));
+  const tableCols = tableOpts
+    ? Math.max(...q.options.map((o) => o.text.split(" | ").length))
+    : 0;
+  for (const line of q.stem?.lines ?? []) {
     ensureSpace(ctx, 26, () => {});
-    writeParagraph(ctx, line, { size: 10.5, font: ctx.serif, lineHeight: 15.5 }, M.left, width);
+    if (tableCols > 1 && line.includes(" | ") && !/[.?]$/.test(line.trim())) {
+      const colW = (width - 60) / tableCols;
+      const parts = line.split(" | ");
+      for (let c = 0; c < parts.length; c++) {
+        writeParagraph(ctx, parts[c].trim(), { size: 10.5, font: ctx.serif, lineHeight: 15.5 },
+                       M.left + 40 + c * colW, colW - 10);
+      }
+    } else {
+      writeParagraph(ctx, line, { size: 10.5, font: ctx.serif, lineHeight: 15.5 }, M.left, width);
+    }
   }
 
-  // figures (stem)
-  for (const f of q.figures) {
-    const img = assets.get(f.path);
-    if (!img) continue;
-    const maxW = width * 0.86;
-    const scale = Math.min(maxW / img.width, 1);
-    const w = img.width * scale;
-    const h = img.height * scale;
-    ensureSpace(ctx, h + 26, () => {});
-    ctx.page.drawImage(img, { x: M.left + (width - w) / 2, y: ctx.y - h - 6, width: w, height: h });
-    ctx.y -= h + 18;
-  }
+  // stem figures
+  drawFigures(ctx, q.stem?.figures, assets, width);
 
   // parts
   const drawPartLines = (lines: string[], indent: number) => {
@@ -229,6 +258,8 @@ async function drawQuestion(ctx: Ctx, q: Question, displayNum: number, assets: M
 
   for (const p of q.parts) {
     const indent = p.label ? 22 : 0;
+    // leading figures for this part (diagrams above the text)
+    drawFigures(ctx, (p.figures ?? []).filter((f) => f.position === "before"), assets, width);
     if (p.label) {
       ensureSpace(ctx, 26, () => {});
       const label = `(${p.label})${p.qwc ? "*" : ""}`;
@@ -241,6 +272,7 @@ async function drawQuestion(ctx: Ctx, q: Question, displayNum: number, assets: M
       ctx.y -= 16;
     }
     drawPartLines(p.lines, indent);
+    drawFigures(ctx, (p.figures ?? []).filter((f) => f.position !== "before"), assets, width);
     for (const sp of p.subparts) {
       ensureSpace(ctx, 26, () => {});
       ctx.page.drawText(`(${sp.label})`, { x: M.left + indent + 2, y: ctx.y - 10.5, size: 10.5, font: ctx.serif, color: INK });
@@ -249,6 +281,7 @@ async function drawQuestion(ctx: Ctx, q: Question, displayNum: number, assets: M
         ctx.page.drawText(mt, { x: M.left + width - ctx.serif.widthOfTextAtSize(mt, 10), y: ctx.y - 10.5, size: 10, font: ctx.serif, color: FAINT });
       }
       ctx.y -= 16;
+      drawFigures(ctx, sp.figures, assets, width);
       drawPartLines(sp.lines, indent + 22);
     }
     // answer space for written questions scaled to marks
@@ -262,23 +295,30 @@ async function drawQuestion(ctx: Ctx, q: Question, displayNum: number, assets: M
   // MCQ options
   if (q.type === "mcq") {
     if (q.options.length === 4) {
-      for (const o of q.options) {
-        ensureSpace(ctx, 24, () => {});
-        ctx.page.drawText(`${o.marker ?? o.letter}`, { x: M.left + 18, y: ctx.y - 10.5, size: 10.5, font: ctx.serifBold, color: FAINT });
-        writeParagraph(ctx, o.text, { size: 10.5, font: ctx.serif, lineHeight: 15 }, M.left + 40, width - 60);
+      const isTable = q.options.some((o) => o.text.includes(" | "));
+      if (isTable) {
+        const cells = Math.max(...q.options.map((o) => o.text.split(" | ").length));
+        const colW = (width - 60) / cells;
+        for (const o of q.options) {
+          ensureSpace(ctx, 24, () => {});
+          ctx.page.drawText(`${o.letter}`, { x: M.left + 18, y: ctx.y - 10.5, size: 10.5, font: ctx.serifBold, color: FAINT });
+          const parts = o.text.split(" | ");
+          for (let c = 0; c < parts.length; c++) {
+            writeParagraph(ctx, parts[c].trim(), { size: 10.5, font: ctx.serif, lineHeight: 15 }, M.left + 40 + c * colW, colW - 10);
+          }
+          ctx.y -= 8;
+        }
+      } else {
+        for (const o of q.options) {
+          ensureSpace(ctx, 24, () => {});
+          ctx.page.drawText(`${o.letter}`, { x: M.left + 18, y: ctx.y - 10.5, size: 10.5, font: ctx.serifBold, color: FAINT });
+          writeParagraph(ctx, o.text, { size: 10.5, font: ctx.serif, lineHeight: 15 }, M.left + 40, width - 60);
+        }
       }
       ctx.y -= 4;
     } else if (q.optionsFigure) {
       const img = assets.get(q.optionsFigure.path);
-      if (img) {
-        const maxW = width * 0.92;
-        const scale = Math.min(maxW / img.width, 1);
-        const w = img.width * scale;
-        const h = img.height * scale;
-        ensureSpace(ctx, h + 20, () => {});
-        ctx.page.drawImage(img, { x: M.left + (width - w) / 2, y: ctx.y - h - 6, width: w, height: h });
-        ctx.y -= h + 16;
-      }
+      if (img) drawImage(ctx, img, width, 0.92);
     }
     ctx.y -= 6;
   }
@@ -416,28 +456,69 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
     for (const q of questions) {
       ensureSpace(ctx, 80, () => {});
       ctx.page.drawText(`Question ${q.number}`, { x: M.left, y: ctx.y - 13, size: 11.5, font: ctx.helvBold, color: INK });
-      const tag = `${q.session}  ·  Q${q.number}  ·  ${q.totalMarks} marks`;
+      const tag = `${q.session}  ·  Q${q.number}  ·  ${q.totalMarks} mark${q.totalMarks > 1 ? "s" : ""}`;
       const tw = ctx.helv.widthOfTextAtSize(tag, 8.5);
       ctx.page.drawText(tag, { x: M.left + (A4[0] - M.left - M.right) - tw, y: ctx.y - 11, size: 8.5, font: ctx.helv, color: FAINT });
       ctx.y -= 22;
       ctx.page.drawLine({ start: { x: M.left, y: ctx.y }, end: { x: A4[0] - M.right, y: ctx.y }, thickness: 0.8, color: rgb(0.85, 0.86, 0.9) });
       ctx.y -= 12;
-      if (q.type === "mcq" && q.ms.correctOption) {
+      if (q.type === "mcq" && q.ms?.correctOption) {
         writeParagraph(ctx, `Correct answer: ${q.ms.correctOption}`, { size: 10.5, font: ctx.helvBold, lineHeight: 15 }, M.left, A4[0] - M.left - M.right);
         ctx.y -= 4;
       }
-      for (const line of q.ms.lines) {
+      for (const row of q.ms?.rows ?? []) {
         ensureSpace(ctx, 40, () => {});
-        const prefix = line.part && line.part !== String(q.number) ? line.part : "";
+        const prefix = row.label && row.label !== String(q.number) ? row.label : "";
+        const rowMarks = row.marks != null ? `${row.marks}` : "";
         if (prefix) {
-          writeParagraph(ctx, prefix, { size: 9, font: ctx.helvBold, lineHeight: 13, color: ACCENT }, M.left, 60);
+          writeParagraph(ctx, prefix, { size: 9, font: ctx.helvBold, lineHeight: 13, color: ACCENT }, M.left, 70);
+          if (rowMarks) {
+            const rm = `${rowMarks} mark${Number(rowMarks) > 1 ? "s" : ""}`;
+            const rmW = ctx.helv.widthOfTextAtSize(rm, 8);
+            ctx.page.drawText(rm, { x: A4[0] - M.right - rmW, y: ctx.y + 2, size: 8, font: ctx.helv, color: FAINT });
+          }
+        } else if (rowMarks) {
+          const rm = `${rowMarks} mark${Number(rowMarks) > 1 ? "s" : ""}`;
+          const rmW = ctx.helv.widthOfTextAtSize(rm, 8);
+          ctx.page.drawText(rm, { x: A4[0] - M.right - rmW, y: ctx.y - 9, size: 8, font: ctx.helv, color: FAINT });
+          ctx.y -= 14;
         }
-        const marks = line.mark != null ? `(${line.mark})` : "";
-        const avail = A4[0] - M.left - M.right - (prefix ? 70 : 0) - (marks ? 30 : 0);
-        const before = ctx.y;
-        writeParagraph(ctx, line.answer, { size: 9.5, font: ctx.serif, lineHeight: 13.5 }, M.left + (prefix ? 70 : 0), avail);
-        if (marks) {
-          ctx.page.drawText(marks, { x: A4[0] - M.right - ctx.helv.widthOfTextAtSize(marks, 9), y: Math.max(ctx.y, before - 12) - 2, size: 9, font: ctx.helv, color: FAINT });
+        const bodyX = M.left + (prefix ? 70 : 0);
+        const rightRail = rowMarks ? 56 : 32; // room for row marks + (n) token
+        const avail = A4[0] - M.left - M.right - 70 - rightRail;
+        for (const mp of row.markingPoints) {
+          const marks = mp.marks != null ? `(${mp.marks})` : "";
+          // estimate wrapped height so long examples never run past the margin
+          const estLines = Math.max(1, Math.ceil((mp.text.length * 5.4) / avail));
+          ensureSpace(ctx, 14 + estLines * 14 + 8, () => {});
+          const before = ctx.y;
+          let drewImage = false;
+          if (mp.image) {
+            const img = assets.get(mp.image);
+            if (img) {
+              const maxW = A4[0] - M.left - M.right - (prefix ? 70 : 0) - rightRail;
+              const scale = Math.min(maxW / img.width, 1);
+              const w = img.width * scale;
+              const h = img.height * scale;
+              ensureSpace(ctx, h + 20, () => {});
+              ctx.page.drawImage(img, { x: bodyX, y: ctx.y - h - 4, width: w, height: h });
+              ctx.y -= h + 10;
+              drewImage = true;
+            }
+          }
+          if (!drewImage) {
+            writeParagraph(ctx, mp.text, {
+              size: 9.5, font: mp.example ? ctx.serifItalic : ctx.serif,
+              lineHeight: 13.5, color: mp.example ? FAINT : INK,
+            }, bodyX, A4[0] - M.left - M.right - (prefix ? 70 : 0) - rightRail);
+            for (const g of mp.guidance ?? []) {
+              writeParagraph(ctx, g, { size: 8.5, font: ctx.serifItalic, lineHeight: 12, color: FAINT }, bodyX + 14, A4[0] - M.left - M.right - (prefix ? 70 : 0) - rightRail - 14);
+            }
+          }
+          if (marks) {
+            ctx.page.drawText(marks, { x: A4[0] - M.right - ctx.helv.widthOfTextAtSize(marks, 9), y: Math.max(ctx.y, before - 12) - 2, size: 9, font: ctx.helv, color: FAINT });
+          }
+          ctx.y -= 3;
         }
         ctx.y -= 6;
       }

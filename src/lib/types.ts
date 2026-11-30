@@ -1,23 +1,40 @@
 export type Difficulty = "easy" | "medium" | "hard";
 export type QType = "mcq" | "written";
 
-export interface MsLine {
-  part: string;
-  answer: string;
-  mark: number | null;
-  page?: number;
-}
-
 export interface Figure {
   path: string;
   page: number;
   rect: number[];
+  position?: "before" | "after";
+}
+
+export interface MarkingPoint {
+  text: string;
+  marks: number | null;
+  guidance: string[];
+  example: boolean;
+  image?: string | null;
+}
+
+export interface MsRow {
+  label: string;
+  marks: number | null;
+  markingPoints: MarkingPoint[];
+  pages: number[];
+  qwc?: boolean;
+}
+
+export interface Ms {
+  total: number | null;
+  correctOption: string | null;
+  rows: MsRow[];
 }
 
 export interface SubPart {
   label: string;
   marks: number | null;
   lines: string[];
+  figures: Figure[];
 }
 
 export interface Part {
@@ -25,13 +42,9 @@ export interface Part {
   marks: number | null;
   qwc: boolean;
   lines: string[];
+  figures: Figure[];
   subparts: SubPart[];
-}
-
-export interface Ms {
-  lines: MsLine[];
-  total: number | null;
-  correctOption: string | null;
+  msLabels?: string[];
 }
 
 export interface Option {
@@ -50,16 +63,22 @@ export interface Question {
   type: QType;
   totalMarks: number;
   topic: string;
-  topicTags: string[];
+  topicMachine?: string;
+  topicSource?: "verified" | "machine";
   specArea: string;
   difficulty: Difficulty;
+  difficultyNote?: string;
   correctOption: string | null;
-  stem: string[];
+  stem: { lines: string[]; figures: Figure[] };
   options: Option[];
   optionsFigure: Figure | null;
-  figures: Figure[];
   parts: Part[];
   ms: Ms;
+  provenance?: {
+    qpPages: number[];
+    msPages: number[];
+    sourceFiles: { qp: string; ms: string };
+  };
 }
 
 export interface Filters {
