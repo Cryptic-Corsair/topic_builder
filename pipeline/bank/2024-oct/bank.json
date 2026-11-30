@@ -96,7 +96,7 @@
   "type": "mcq",
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
-  "topicMachine": "Kinematics",
+  "topicMachine": "Mechanics (general)",
   "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
@@ -107,25 +107,17 @@
    ],
    "figures": []
   },
-  "options": [
-   {
-    "letter": "A",
-    "text": "| acceleration | weight"
-   },
-   {
-    "letter": "B",
-    "text": "| displacement | kinetic energy"
-   },
-   {
-    "letter": "C",
-    "text": "| strain | velocity"
-   },
-   {
-    "letter": "D",
-    "text": "Young modulus | mass"
-   }
-  ],
-  "optionsFigure": null,
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q2_options.png",
+   "page": 2,
+   "rect": [
+    60.0,
+    343.4,
+    315.9,
+    438.4
+   ]
+  },
   "parts": [],
   "ms": {
    "total": 1,
@@ -192,7 +184,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q3_f1.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q3_f2.png",
      "page": 3,
      "rect": [
       133.6,
@@ -200,7 +192,8 @@
       462.9,
       390.2
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 1
     }
    ]
   },
@@ -290,7 +283,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q4_f2.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q4_f3.png",
      "page": 4,
      "rect": [
       143.8,
@@ -298,7 +291,8 @@
       451.4,
       243.2
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 1
     }
    ]
   },
@@ -393,7 +387,7 @@
    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q5_options.png",
    "page": 4,
    "rect": [
-    60,
+    60.0,
     502.9,
     504.9,
     677.3
@@ -474,7 +468,7 @@
    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q6_options.png",
    "page": 5,
    "rect": [
-    60,
+    60.0,
     182.2,
     181.2,
     355.1
@@ -641,7 +635,7 @@
    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q8_options.png",
    "page": 6,
    "rect": [
-    60,
+    60.0,
     202.9,
     135.3,
     351.5
@@ -717,7 +711,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q9_f6.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q9_f7.png",
      "page": 6,
      "rect": [
       149.6,
@@ -725,7 +719,8 @@
       445.7,
       558.1
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 2
     }
    ]
   },
@@ -819,15 +814,16 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q10_f7.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q10_f8.png",
      "page": 7,
      "rect": [
-      225.3,
+      151.2,
       146.9,
-      380.6,
-      214.3
+      444.1,
+      214.9
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 4
     }
    ]
   },
@@ -836,7 +832,7 @@
    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q10_options.png",
    "page": 7,
    "rect": [
-    60,
+    60.0,
     303.2,
     161.3,
     480.7
@@ -907,7 +903,18 @@
    "lines": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q11_f9.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q11_f10.png",
+     "page": 8,
+     "rect": [
+      280.1,
+      140.0,
+      501.8,
+      240.6
+     ],
+     "position": "before"
+    },
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q11_f11.png",
      "page": 8,
      "rect": [
       419.5,
@@ -918,7 +925,7 @@
      "position": "before"
     },
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q11_f10.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q11_f12.png",
      "page": 8,
      "rect": [
       155.9,
@@ -939,8 +946,6 @@
     "qwc": false,
     "lines": [
      "Two forces act on an object. The forces are perpendicular, as shown.",
-     "1200 N",
-     "2300 N",
      "Determine the magnitude of the resultant force using a scaled vector diagram.",
      "Magnitude of resultant force =  N"
     ],
@@ -1128,7 +1133,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q13_f11.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q13_f13.png",
       "page": 10,
       "rect": [
        139.0,
@@ -1136,7 +1141,8 @@
        456.3,
        304.3
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 0
      }
     ],
     "subparts": [],
@@ -1156,15 +1162,16 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q13_f12.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q13_f14.png",
       "page": 11,
       "rect": [
        163.5,
        85.0,
-       423.1,
-       213.3
+       432.2,
+       225.6
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 1
      }
     ],
     "subparts": [],
@@ -1279,15 +1286,16 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f13.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f15.png",
      "page": 12,
      "rect": [
       126.8,
       101.6,
-      365.2,
+      468.5,
       255.5
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 2
     }
    ]
   },
@@ -1336,21 +1344,21 @@
       "marks": 2,
       "lines": [
        "The student plotted a graph of s against t^{2}, as shown.",
-       "s / m",
        "Determine the acceleration of free fall, g, using the student’s graph.",
        "g ="
       ],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f14.png",
+        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f16.png",
         "page": 13,
         "rect": [
-         180.6,
+         144.1,
          273.9,
          447.2,
          525.5
         ],
-        "position": "before"
+        "position": "before",
+        "afterLine": 1
        }
       ]
      }
@@ -1423,7 +1431,7 @@
        "image": null
       },
       {
-       "text": "g =10.0 m s^{−2} (allow answers in the range 9.8 m s^{−2}to 10.1 m s^{−2}) (dependent on MP1) (answer must be consistent with their calculation) Example of calculation ∆h ∆t2 = 0.300.060 = 5.00 g= 5.00 m s^{−2}× 2 = 10.00 m s^{−2}",
+       "text": "g =10.0 m s^{−2} (allow answers in the range 9.8 m s^{−2}to 10.1 m s^{−2}) (dependent on MP1) (answer must be consistent with their calculation) Example of calculation ∆h ∆t^{2} = 0.300.060 = 5.00 g= 5.00 m s^{−2}× 2 = 10.00 m s^{−2}",
        "marks": 1,
        "guidance": [],
        "example": true,
@@ -1730,7 +1738,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f15.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f17.png",
      "page": 16,
      "rect": [
       63.4,
@@ -1738,7 +1746,8 @@
       531.8,
       312.2
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 4
     }
    ]
   },
@@ -1767,22 +1776,9 @@
      "The student placed the hydrometer in a sample of seawater.",
      "Seawater is more dense than pure water.",
      "At equilibrium, the vertical position of the hydrometer was higher in the seawater",
-     "than in the pure water, as shown.",
-     "pure water"
+     "than in the pure water, as shown."
     ],
-    "figures": [
-     {
-      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f16.png",
-      "page": 17,
-      "rect": [
-       120.0,
-       149.6,
-       529.6,
-       336.2
-      ],
-      "position": "before"
-     }
-    ],
+    "figures": [],
     "subparts": [
      {
       "label": "i",
@@ -1791,7 +1787,20 @@
        "Explain why the vertical position of the hydrometer was higher in the seawater",
        "than in the pure water."
       ],
-      "figures": []
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f18.png",
+        "page": 17,
+        "rect": [
+         61.3,
+         149.6,
+         529.6,
+         336.2
+        ],
+        "position": "before",
+        "afterLine": 0
+       }
+      ]
      },
      {
       "label": "ii",
@@ -1955,13 +1964,7 @@
     "At Position A the distance fallen by the student is equal to the original length of",
     "the rope.",
     "At Position B the student is in equilibrium.",
-    "At Position C the rope has maximum extension.",
-    "bridge | Position A | Position B | Position C",
-    "original",
-    "length of",
-    "rope | maximum",
-    "length of",
-    "rope"
+    "At Position C the rope has maximum extension."
    ],
    "figures": []
   },
@@ -1977,7 +1980,20 @@
      "to Position C.",
      "Assume that air resistance is negligible."
     ],
-    "figures": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q17_f19.png",
+      "page": 20,
+      "rect": [
+       83.3,
+       199.9,
+       504.5,
+       380.6
+      ],
+      "position": "before",
+      "afterLine": 0
+     }
+    ],
     "subparts": [],
     "msLabels": [
      "17(a)"
@@ -2027,7 +2043,7 @@
      "marks": 4,
      "markingPoints": [
       {
-       "text": "Use of ΔEgrav = mg∆h",
+       "text": "Use of ΔE_{grav} = mg∆h",
        "marks": 1,
        "guidance": [],
        "example": false,
@@ -2048,7 +2064,7 @@
        "image": null
       },
       {
-       "text": "(At 35 m below bridge) ΔE_{grav} = 22 kJ and ΔE_{el} = 41 kJ Comparison of calculated values for ΔE_{grav} andΔE_{el} and consistent conclusion Example of calculation ΔEgrav = 65 kg × 9.81 Nkg^{−1}× 35 m = 22 300 J F= 250 N m^{−1}× (35 m −17 m) = 4500 N 1 ΔE_{el} = 2 4500 N × (35 m −17 m) = 40 500 J 40 500 J > 22 300 J so the student will not reach the river",
+       "text": "(At 35 m below bridge) ΔE_{grav} = 22 kJ and ΔE_{el} = 41 kJ Comparison of calculated values for ΔE_{grav} andΔE_{el} and consistent conclusion Example of calculation ΔE_{grav} = 65 kg × 9.81 Nkg^{−1}× 35 m = 22 300 J F= 250 N m^{−1}× (35 m −17 m) = 4500 N 1 ΔE_{el} = 2 4500 N × (35 m −17 m) = 40 500 J 40 500 J > 22 300 J so the student will not reach the river",
        "marks": 1,
        "guidance": [],
        "example": true,
@@ -2147,10 +2163,7 @@
     "marks": null,
     "qwc": false,
     "lines": [
-     "The table shows some properties of spider silk and a type of steel.",
-     "Material Young modulus / GPa Stress at limit of proportionality / MPa",
-     "Spider silk | 8.70 | 300",
-     "Steel | 200 | 350"
+     "The table shows some properties of spider silk and a type of steel."
     ],
     "figures": [],
     "subparts": [
@@ -2165,7 +2178,19 @@
       ],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f17.png",
+        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f20.png",
+        "page": 23,
+        "rect": [
+         96.1,
+         89.6,
+         499.1,
+         174.6
+        ],
+        "position": "before",
+        "afterLine": 0
+       },
+       {
+        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f21.png",
         "page": 23,
         "rect": [
          179.8,
@@ -2173,7 +2198,8 @@
          415.5,
          363.8
         ],
-        "position": "before"
+        "position": "before",
+        "afterLine": 2
        }
       ]
      },
@@ -2432,22 +2458,9 @@
     "marks": null,
     "qwc": false,
     "lines": [
-     "The graph shows how the vertical velocity v of the diver varied during a dive.",
-     "v / m s^{–1} | 0 0 10 20 30 40 50 60 70 80 90 100"
+     "The graph shows how the vertical velocity v of the diver varied during a dive."
     ],
-    "figures": [
-     {
-      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q19_f18.png",
-      "page": 25,
-      "rect": [
-       146.2,
-       85.2,
-       495.4,
-       330.4
-      ],
-      "position": "before"
-     }
-    ],
+    "figures": [],
     "subparts": [
      {
       "label": "i",
@@ -2457,7 +2470,20 @@
        "Explain how the graph could be used to show that the diver reached the surface",
        "of the sea again at 82 s."
       ],
-      "figures": []
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q19_f22.png",
+        "page": 25,
+        "rect": [
+         95.9,
+         85.2,
+         495.4,
+         330.4
+        ],
+        "position": "before",
+        "afterLine": 0
+       }
+      ]
      },
      {
       "label": "ii",

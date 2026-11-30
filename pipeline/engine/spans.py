@@ -302,17 +302,40 @@ def _join(r: Row, sp: Sp):
     r.spans.sort(key=lambda s: s.x0)
 
 
+def _dominant_baseline(spans: List[Sp]):
+    """Reference baseline for sup/sub classification.
+
+    Pearson papers mix two runs on one visual line: normal text and a
+    Cambria-Math run typeset ~2pt lower (e.g. '𝑚_people = 2000 kg'). The
+    widest span is then the *shifted* math run, so 'widest span wins' makes
+    true subscripts measure dy≈0 and go unmarked. Use the majority baseline
+    of full-size spans instead (mode of oy weighted by run width); fall back
+    to the widest span when full-size spans are ambiguous."""
+    full = [s for s in spans if s.size > 0]
+    if not full:
+        return 10.0, 0.0
+    dom = max(spans, key=lambda s: (s.x1 - s.x0) * s.size)
+    dom_size = dom.size
+    big = [s for s in full if s.size / dom_size >= 0.87] or full
+    # bucket oy to 0.25pt; weight each bucket by total run width
+    buckets = {}
+    for s in big:
+        b = round(s.oy * 4) / 4
+        e = buckets.setdefault(b, [0.0, s.size])
+        e[0] += (s.x1 - s.x0) * s.size
+        e[1] = max(e[1], s.size)
+    best_oy = max(buckets.items(), key=lambda kv: kv[1][0])[0]
+    return dom_size, best_oy
+
+
 def classify_supsub_spans(spans: List[Sp]):
-    """Mark spans sup/sub by baseline geometry vs the group's dominant span.
+    """Mark spans sup/sub by baseline geometry vs the row's dominant baseline.
     Subscripts hang only ~1-2pt below the base baseline (Pearson typography),
     superscripts sit ~4-6pt above."""
     if not spans:
         return
-    dom = max(spans, key=lambda s: (s.x1 - s.x0) * s.size)
-    dom_size, dom_oy = dom.size, dom.oy
+    dom_size, dom_oy = _dominant_baseline(spans)
     for sp in spans:
-        if sp is dom:
-            continue
         ratio = sp.size / dom_size if dom_size else 1.0
         dy = sp.oy - dom_oy
         if ratio < 0.87:

@@ -64,17 +64,7 @@
   {
    "check": "Q2_options",
    "ok": true,
-   "detail": "opts=4 fig=False"
-  },
-  {
-   "check": "Q2_option_letters",
-   "ok": true,
-   "detail": "['A', 'B', 'C', 'D']"
-  },
-  {
-   "check": "Q2_option_texts_distinct",
-   "ok": true,
-   "detail": "['| acceleration | weight', '| displacement | kinetic energy', '| strain | velocity', 'Young modulus | mass']"
+   "detail": "opts=0 fig=True"
   },
   {
    "check": "Q2_ms_answer",
@@ -89,7 +79,17 @@
   {
    "check": "Q2_figure_order",
    "ok": true,
-   "detail": "[]"
+   "detail": "[(2, 343.4)]"
+  },
+  {
+   "check": "Q2_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q2_options.png"
+  },
+  {
+   "check": "Q2_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 343.4, 315.9, 438.4] []"
   },
   {
    "check": "Q2_no_artifacts",
@@ -134,7 +134,7 @@
   {
    "check": "Q3_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q3_f1.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q3_f2.png"
   },
   {
    "check": "Q3_figure_containment",
@@ -184,7 +184,7 @@
   {
    "check": "Q4_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q4_f2.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q4_f3.png"
   },
   {
    "check": "Q4_figure_containment",
@@ -229,7 +229,7 @@
   {
    "check": "Q5_figure_containment",
    "ok": true,
-   "detail": "rect=[60, 502.9, 504.9, 677.3] []"
+   "detail": "rect=[60.0, 502.9, 504.9, 677.3] []"
   },
   {
    "check": "Q5_no_artifacts",
@@ -269,7 +269,7 @@
   {
    "check": "Q6_figure_containment",
    "ok": true,
-   "detail": "rect=[60, 182.2, 181.2, 355.1] []"
+   "detail": "rect=[60.0, 182.2, 181.2, 355.1] []"
   },
   {
    "check": "Q6_no_artifacts",
@@ -349,7 +349,7 @@
   {
    "check": "Q8_figure_containment",
    "ok": true,
-   "detail": "rect=[60, 202.9, 135.3, 351.5] []"
+   "detail": "rect=[60.0, 202.9, 135.3, 351.5] []"
   },
   {
    "check": "Q8_no_artifacts",
@@ -394,7 +394,7 @@
   {
    "check": "Q9_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q9_f6.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q9_f7.png"
   },
   {
    "check": "Q9_figure_containment",
@@ -434,7 +434,7 @@
   {
    "check": "Q10_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q10_f7.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q10_f8.png"
   },
   {
    "check": "Q10_figure_file",
@@ -444,12 +444,12 @@
   {
    "check": "Q10_figure_containment",
    "ok": true,
-   "detail": "rect=[225.3, 146.9, 380.6, 214.3] []"
+   "detail": "rect=[151.2, 146.9, 444.1, 214.9] []"
   },
   {
    "check": "Q10_figure_containment",
    "ok": true,
-   "detail": "rect=[60, 303.2, 161.3, 480.7] []"
+   "detail": "rect=[60.0, 303.2, 161.3, 480.7] []"
   },
   {
    "check": "Q10_no_artifacts",
@@ -479,17 +479,27 @@
   {
    "check": "Q11_figure_order",
    "ok": true,
-   "detail": "[(8, 176.9), (8, 287.0)]"
-  },
-  {
-   "check": "Q11_figure_file",
-   "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q11_f9.png"
+   "detail": "[(8, 140.0), (8, 176.9), (8, 287.0)]"
   },
   {
    "check": "Q11_figure_file",
    "ok": true,
    "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q11_f10.png"
+  },
+  {
+   "check": "Q11_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q11_f11.png"
+  },
+  {
+   "check": "Q11_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q11_f12.png"
+  },
+  {
+   "check": "Q11_figure_containment",
+   "ok": true,
+   "detail": "rect=[280.1, 140.0, 501.8, 240.6] []"
   },
   {
    "check": "Q11_figure_containment",
@@ -564,12 +574,12 @@
   {
    "check": "Q13_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q13_f11.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q13_f13.png"
   },
   {
    "check": "Q13_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q13_f12.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q13_f14.png"
   },
   {
    "check": "Q13_figure_containment",
@@ -579,7 +589,7 @@
   {
    "check": "Q13_figure_containment",
    "ok": true,
-   "detail": "rect=[163.5, 85.0, 423.1, 213.3] []"
+   "detail": "rect=[163.5, 85.0, 432.2, 225.6] []"
   },
   {
    "check": "Q13_no_artifacts",
@@ -614,22 +624,22 @@
   {
    "check": "Q14_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f13.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f15.png"
   },
   {
    "check": "Q14_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f14.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f16.png"
   },
   {
    "check": "Q14_figure_containment",
    "ok": true,
-   "detail": "rect=[126.8, 101.6, 365.2, 255.5] []"
+   "detail": "rect=[126.8, 101.6, 468.5, 255.5] []"
   },
   {
    "check": "Q14_figure_containment",
    "ok": true,
-   "detail": "rect=[180.6, 273.9, 447.2, 525.5] []"
+   "detail": "rect=[144.1, 273.9, 447.2, 525.5] []"
   },
   {
    "check": "Q14_no_artifacts",
@@ -694,12 +704,12 @@
   {
    "check": "Q16_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f15.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f17.png"
   },
   {
    "check": "Q16_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f16.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f18.png"
   },
   {
    "check": "Q16_figure_containment",
@@ -709,7 +719,7 @@
   {
    "check": "Q16_figure_containment",
    "ok": true,
-   "detail": "rect=[120.0, 149.6, 529.6, 336.2] []"
+   "detail": "rect=[61.3, 149.6, 529.6, 336.2] []"
   },
   {
    "check": "Q16_no_artifacts",
@@ -739,7 +749,17 @@
   {
    "check": "Q17_figure_order",
    "ok": true,
-   "detail": "[]"
+   "detail": "[(20, 199.9)]"
+  },
+  {
+   "check": "Q17_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q17_f19.png"
+  },
+  {
+   "check": "Q17_figure_containment",
+   "ok": true,
+   "detail": "rect=[83.3, 199.9, 504.5, 380.6] []"
   },
   {
    "check": "Q17_no_artifacts",
@@ -769,12 +789,22 @@
   {
    "check": "Q18_figure_order",
    "ok": true,
-   "detail": "[(23, 236.8)]"
+   "detail": "[(23, 89.6), (23, 236.8)]"
   },
   {
    "check": "Q18_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f17.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f20.png"
+  },
+  {
+   "check": "Q18_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f21.png"
+  },
+  {
+   "check": "Q18_figure_containment",
+   "ok": true,
+   "detail": "rect=[96.1, 89.6, 499.1, 174.6] []"
   },
   {
    "check": "Q18_figure_containment",
@@ -814,12 +844,12 @@
   {
    "check": "Q19_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q19_f18.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q19_f22.png"
   },
   {
    "check": "Q19_figure_containment",
    "ok": true,
-   "detail": "rect=[146.2, 85.2, 495.4, 330.4] []"
+   "detail": "rect=[95.9, 85.2, 495.4, 330.4] []"
   },
   {
    "check": "Q19_no_artifacts",
@@ -838,7 +868,7 @@
   }
  ],
  "warnings": [
-  "Q2: topic drift machine=Kinematics verified=Forces & Newton's laws",
+  "Q2: topic drift machine=Mechanics (general) verified=Forces & Newton's laws",
   "Q5: topic drift machine=Kinematics verified=Forces & Newton's laws",
   "Q8: topic drift machine=Kinematics verified=Momentum",
   "Q9: topic drift machine=Mechanics (general) verified=Forces & Newton's laws",

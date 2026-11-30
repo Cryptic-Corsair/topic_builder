@@ -6,6 +6,9 @@ export interface Figure {
   page: number;
   rect: number[];
   position?: "before" | "after";
+  /** Line index within the owner's lines array; figure renders immediately
+   *  before this line (exact original reading order). */
+  afterLine?: number;
 }
 
 export interface MarkingPoint {

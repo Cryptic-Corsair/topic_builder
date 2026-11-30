@@ -6,7 +6,7 @@
  */
 import { PDFDocument, rgb, PDFFont, PDFImage } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
-import type { Question, Part } from "@/lib/types";
+import type { Question, Part, Figure } from "@/lib/types";
 
 const A4: [number, number] = [595.28, 841.89];
 const M = { left: 56, right: 56, top: 60, bottom: 56 };
@@ -226,12 +226,28 @@ async function drawQuestion(ctx: Ctx, q: Question, displayNum: number, assets: M
   ctx.page.drawLine({ start: { x: M.left, y: ctx.y }, end: { x: M.left + width, y: ctx.y }, thickness: 0.8, color: rgb(0.85, 0.86, 0.9) });
   ctx.y -= 10;
 
-  // stem
+  // stem (figures with afterLine interleave at their anchored positions;
+  // unanchored figures render after all stem lines)
   const tableOpts = q.type === "mcq" && q.options.some((o) => o.text.includes(" | "));
   const tableCols = tableOpts
     ? Math.max(...q.options.map((o) => o.text.split(" | ").length))
     : 0;
-  for (const line of q.stem?.lines ?? []) {
+  const stemLines = q.stem?.lines ?? [];
+  const stemFigs = q.stem?.figures ?? [];
+  const stemAt = new Map<number, { path: string }[]>();
+  const stemTail: { path: string }[] = [];
+  for (const f of stemFigs) {
+    if (f.afterLine != null) {
+      const arr = stemAt.get(f.afterLine) ?? [];
+      arr.push(f);
+      stemAt.set(f.afterLine, arr);
+    } else {
+      stemTail.push(f);
+    }
+  }
+  for (let i = 0; i < stemLines.length; i++) {
+    drawFigures(ctx, stemAt.get(i), assets, width);
+    const line = stemLines[i];
     ensureSpace(ctx, 26, () => {});
     if (tableCols > 1 && line.includes(" | ") && !/[.?]$/.test(line.trim())) {
       const colW = (width - 60) / tableCols;
@@ -244,22 +260,57 @@ async function drawQuestion(ctx: Ctx, q: Question, displayNum: number, assets: M
       writeParagraph(ctx, line, { size: 10.5, font: ctx.serif, lineHeight: 15.5 }, M.left, width);
     }
   }
-
-  // stem figures
-  drawFigures(ctx, q.stem?.figures, assets, width);
+  drawFigures(ctx, stemTail, assets, width);
 
   // parts
-  const drawPartLines = (lines: string[], indent: number) => {
-    for (const line of lines) {
+  const drawPartLines = (lines: string[], indent: number,
+                         figs: Figure[] | undefined = undefined) => {
+    // only line-anchored figures with afterLine >= 1 are drawn here;
+    // afterLine 0 belongs above the part label, unanchored ones are handled
+    // by the pre-label / post-lines filters outside
+    const at = new Map<number, Figure[]>();
+    for (const f of figs ?? []) {
+      if (f.afterLine != null && f.afterLine > 0) {
+        const arr = at.get(f.afterLine) ?? [];
+        arr.push(f);
+        at.set(f.afterLine, arr);
+      }
+    }
+    const cellW = width - indent - 8;
+    for (let i = 0; i < lines.length; i++) {
+      drawFigures(ctx, at.get(i), assets, width);
       ensureSpace(ctx, 26, () => {});
+      const line = lines[i];
+      if (line.includes(" | ") && !/[.?]$/.test(line.trim())) {
+        // data-table row: find the full consecutive run for column layout
+        let j = i;
+        while (j < lines.length && lines[j].includes(" | ")
+               && !/[.?]$/.test(lines[j].trim())) j++;
+        const run = lines.slice(i, j);
+        const cols = Math.max(...run.map((l) => l.split(" | ").length));
+        const colW = (cellW - 40) / cols;
+        for (const rl of run) {
+          ensureSpace(ctx, 26, () => {});
+          const cells = rl.split(" | ");
+          for (let c = 0; c < cells.length; c++) {
+            writeParagraph(ctx, cells[c].trim(),
+                           { size: 10.5, font: ctx.serif, lineHeight: 15.5 },
+                           M.left + indent + 40 + c * colW, colW - 8);
+          }
+        }
+        i = j - 1;
+        continue;
+      }
       writeParagraph(ctx, line, { size: 10.5, font: ctx.serif, lineHeight: 15.5 }, M.left + indent, width - indent);
     }
   };
 
   for (const p of q.parts) {
     const indent = p.label ? 22 : 0;
-    // leading figures for this part (diagrams above the text)
-    drawFigures(ctx, (p.figures ?? []).filter((f) => f.position === "before"), assets, width);
+    // figures above the part label: unanchored 'before' diagrams and
+    // afterLine-0 anchors (the original prints them before the label)
+    drawFigures(ctx, (p.figures ?? []).filter((f) => f.position === "before"
+                   && (f.afterLine == null || f.afterLine === 0)), assets, width);
     if (p.label) {
       ensureSpace(ctx, 26, () => {});
       const label = `(${p.label})${p.qwc ? "*" : ""}`;
@@ -271,8 +322,8 @@ async function drawQuestion(ctx: Ctx, q: Question, displayNum: number, assets: M
       }
       ctx.y -= 16;
     }
-    drawPartLines(p.lines, indent);
-    drawFigures(ctx, (p.figures ?? []).filter((f) => f.position !== "before"), assets, width);
+    drawPartLines(p.lines, indent, p.figures);
+    drawFigures(ctx, (p.figures ?? []).filter((f) => f.position !== "before" && f.afterLine == null), assets, width);
     for (const sp of p.subparts) {
       ensureSpace(ctx, 26, () => {});
       ctx.page.drawText(`(${sp.label})`, { x: M.left + indent + 2, y: ctx.y - 10.5, size: 10.5, font: ctx.serif, color: INK });
@@ -281,8 +332,8 @@ async function drawQuestion(ctx: Ctx, q: Question, displayNum: number, assets: M
         ctx.page.drawText(mt, { x: M.left + width - ctx.serif.widthOfTextAtSize(mt, 10), y: ctx.y - 10.5, size: 10, font: ctx.serif, color: FAINT });
       }
       ctx.y -= 16;
-      drawFigures(ctx, sp.figures, assets, width);
-      drawPartLines(sp.lines, indent + 22);
+      drawFigures(ctx, (sp.figures ?? []).filter((f) => f.afterLine == null || f.afterLine === 0), assets, width);
+      drawPartLines(sp.lines, indent + 22, sp.figures);
     }
     // answer space for written questions scaled to marks
     if (!skipAnswerSpace && q.type === "written") {
