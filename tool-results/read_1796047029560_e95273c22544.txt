@@ -1,0 +1,495 @@
+  1481→    for (const g of (pt.guidance ?? []).map(cleanMsText)) {
+  1482→      if (!g) continue;
+  1483→      if (/^or\b/i.test(g)) guide.push(...wrapRuns(tokenizeBold(`**${g.slice(0, 2)}**${g.slice(2)}`, true), fonts, 11, MS.c2 - MS_TEXT_X - 8));
+  1484→      else guide.push(...wrapRuns(tokenizeBold(g, false), fonts, 11, MS.c2 - MS_TEXT_X - 8));
+  1485→    }
+  1486→    const h = runs.length * 12.6 + guide.length * 12.2 + (isExample ? 6 : 0) + 4;
+  1487→    out.push({ runs, guide, guideBold: false, exampleHeader: isExample, marks: pt.marks, h });
+  1488→  }
+  1489→  return out;
+  1490→}
+  1491→
+  1492→function buildMsTables(questions: Question[], numById: Map<string, number>, assets: Map<string, Asset>, fonts: Fonts): MsTr[] {
+  1493→  const trs: MsTr[] = [];
+  1494→  const mcqs = questions.filter((q) => q.type === "mcq");
+  1495→  const written = questions.filter((q) => q.type !== "mcq");
+  1496→
+  1497→  if (mcqs.length) {
+  1498→    trs.push({ kind: "header", h: MS_HDR_H });
+  1499→    for (const q of mcqs) {
+  1500→      const num = numById.get(q.questionId) ?? 0;
+  1501→      const blob = (q.ms.rows ?? []).flatMap((r) => r.markingPoints).map((p) => p.text).join(" ");
+  1502→      const { correct, note, distractors } = blob ? splitMcqBlob(blob) : { correct: `${q.ms.correctOption ?? ""} is the correct answer`, note: "", distractors: [] };
+  1503→      const cl = correct
+  1504→        ? wrapRuns(tokenizeBold(note ? `**${correct}** ${note}` : `**${correct}**`, true), fonts, 11, MS.c2 - MS_ANS_X - 10)
+  1505→        : [];
+  1506→      const dl = distractors.flatMap((d) => wrapRuns(tokenizeBold(d, false), fonts, 11, MS.c2 - MS_ANS_X - 10));
+  1507→      const contentH = cl.length * 12.6 + 12 + dl.length * 12.7;
+  1508→      trs.push({
+  1509→        kind: "row", label: String(num), total: 1, h: 9 + contentH + 8,
+  1510→        pts: [], ...({ mcqPre: [{ cl, dl }] } as any),
+  1511→      });
+  1512→    }
+  1513→  }
+  1514→
+  1515→  for (const q of written) {
+  1516→    trs.push({ kind: "header", h: MS_HDR_H });
+  1517→    const newNum = numById.get(q.questionId) ?? q.number;
+  1518→    // C2: rewrite source-session labels (e.g. "18(c)(i)") to the topical
+  1519→    // paper's numbering at assembly time
+  1520→    const remapLabel = (label: string | null | undefined): string => {
+  1521→      const t = (label ?? "").trim();
+  1522→      const m = t.match(/^(\d+)(.*)$/);
+  1523→      if (m && Number(m[1]) === q.number) return `${newNum}${m[2]}`;
+  1524→      return t || String(newNum);
+  1525→    };
+  1526→    const rows = q.ms.rows ?? [];
+  1527→    let sum = 0;
+  1528→    for (const row of rows) {
+  1529→      const blob = (row.markingPoints ?? []).map((p) => p.text).join(" ");
+  1530→      const isQwc = /^This question assesses/i.test(blob.trim());
+  1531→      const rowTotal = row.marks ?? null;
+  1532→      sum += rowTotal ?? 0;
+  1533→      if (isQwc) {
+  1534→        const qwc = planQwc(blob, fonts);
+  1535→        trs.push({ kind: "row", label: remapLabel(row.label), qwc, total: rowTotal, h: 10 + qwc.h + 8 });
+  1536→      } else {
+  1537→        const pts = planMsPoints(row.markingPoints ?? [], assets, fonts);
+  1538→        const inner = pts.reduce((a, p) => a + p.h, 0);
+  1539→        trs.push({ kind: "row", label: remapLabel(row.label), pts, total: rowTotal, h: 9 + inner + 8 });
+  1540→      }
+  1541→    }
+  1542→    trs.push({ kind: "total", label: `Total for question ${newNum}`, total: q.ms.total ?? sum, h: 24 });
+  1543→  }
+  1544→  return trs;
+  1545→}
+  1546→
+  1547→function drawMsHeaderRow(ctx: Ctx, yTop: number): number {
+  1548→  const serif = ctx.fonts.serif;
+  1549→  const h = MS_HDR_H;
+  1550→  ctx.page.drawRectangle({ x: MS.x0, y: ty(yTop + h), width: MS.x1 - MS.x0, height: h, color: HEADFILL, borderColor: BLACK, borderWidth: 0.6 });
+  1551→  ctx.page.drawLine({ start: { x: MS.c1, y: ty(yTop) }, end: { x: MS.c1, y: ty(yTop + h) }, thickness: 0.6, color: BLACK });
+  1552→  ctx.page.drawLine({ start: { x: MS.c2, y: ty(yTop) }, end: { x: MS.c2, y: ty(yTop + h) }, thickness: 0.6, color: BLACK });
+  1553→  T(ctx, "Question", 41.6, yTop + 9.5, 11, serif, INK);
+  1554→  T(ctx, "Number", 41.6, yTop + 22.6, 11, serif, INK);
+  1555→  T(ctx, "Answer", MS_ANS_X, yTop + 9.5, 11, serif, INK);
+  1556→  T(ctx, "Mark", 495, yTop + 9.5, 11, serif, INK);
+  1557→  return h;
+  1558→}
+  1559→
+  1560→function drawMsRow(ctx: Ctx, tr: MsTr, yTop: number) {
+  1561→  const serif = ctx.fonts.serif, serifB = ctx.fonts.serifBold;
+  1562→  const h = tr.h;
+  1563→  ctx.page.drawRectangle({ x: MS.x0, y: ty(yTop + h), width: MS.x1 - MS.x0, height: h, borderColor: BLACK, borderWidth: 0.6 });
+  1564→  ctx.page.drawLine({ start: { x: MS.c1, y: ty(yTop) }, end: { x: MS.c1, y: ty(yTop + h) }, thickness: 0.6, color: BLACK });
+  1565→  ctx.page.drawLine({ start: { x: MS.c2, y: ty(yTop) }, end: { x: MS.c2, y: ty(yTop + h) }, thickness: 0.6, color: BLACK });
+  1566→  if (tr.kind === "total") {
+  1567→    ctx.page.drawRectangle({ x: MS.x0 + 0.3, y: ty(yTop + h - 0.3), width: MS.x1 - MS.x0 - 0.6, height: h - 0.6, color: TOTALFILL });
+  1568→    ctx.page.drawLine({ start: { x: MS.c1, y: ty(yTop) }, end: { x: MS.c1, y: ty(yTop + h) }, thickness: 0.6, color: BLACK });
+  1569→    T(ctx, tr.label ?? "", MS_ANS_X, yTop + 16.5, 11, serifB, INK);
+  1570→    const v = String(tr.total ?? "");
+  1571→    T(ctx, v, MS_MARK_CX - serifB.widthOfTextAtSize(v, 11) / 2, yTop + 16.5, 11, serifB, INK);
+  1572→    return;
+  1573→  }
+  1574→  if (tr.label) T(ctx, tr.label, 41.6, yTop + 13, 11, serifB, INK);
+  1575→  let y = yTop + 11;
+  1576→  const mcqPre = (tr as any).mcqPre as Array<{ cl: Run[][]; dl: Run[][] }> | undefined;
+  1577→  if (mcqPre) {
+  1578→    // measured: "X is the correct answer" bold, one blank line, distractors regular @12.7
+  1579→    for (const p of mcqPre) {
+  1580→      for (const line of p.cl) {
+  1581→        drawRunsAt(ctx, line, MS_ANS_X, y, 11, INK, serifB);
+  1582→        y += 12.6;
+  1583→      }
+  1584→      y += 12;
+  1585→      for (const line of p.dl) {
+  1586→        drawRunsAt(ctx, line, MS_ANS_X, y, 11, INK);
+  1587→        y += 12.7;
+  1588→      }
+  1589→    }
+  1590→    const v = "(1)";
+  1591→    T(ctx, v, MS_MARK_CX - serifB.widthOfTextAtSize(v, 11) / 2, yTop + 13, 11, serifB, INK);
+  1592→    return;
+  1593→  }
+  1594→  if (tr.qwc) {
+  1595→    const q = tr.qwc;
+  1596→    for (const line of q.intro) {
+  1597→      drawRunsAt(ctx, line, MS_ANS_X, y, 11, INK);
+  1598→      y += 12.6;
+  1599→    }
+  1600→    y += 8;
+  1601→    // IC award table (boilerplate, identical in every Pearson QWC mark scheme)
+  1602→    y += drawQwcGrid(
+  1603→      ctx, MS_ANS_X, y, [58, 52, 92, 92],
+  1604→      ["IC points", "IC mark", "Max linkage mark", "Max final mark"],
+  1605→      [["6/5", "4", "3", "6"], ["4/3", "2", "2", "4"], ["2/1", "1", "1", "2"], ["0", "0", "0", "0"]],
+  1606→      13.4, ctx.fonts,
+  1607→    );
+  1608→    y += 10;
+  1609→    // structure award table
+  1610→    y += drawQwcGrid(
+  1611→      ctx, MS_ANS_X, y, [MS.c2 - MS_ANS_X - 56, 56],
+  1612→      ["Number of marks awarded for structure of answer and sustained line of reasoning", "Mark"],
+  1613→      [
+  1614→        ["Answer shows a coherent and logical structure with linkages and fully sustained lines of reasoning demonstrated throughout", "2"],
+  1615→        ["Answer is partially structured with some linkages and lines of reasoning", "1"],
+  1616→        ["Answer has no linkages between points and is unstructured", "0"],
+  1617→      ],
+  1618→      24, ctx.fonts,
+  1619→    );
+  1620→    y += 12;
+  1621→    T(ctx, "Indicative content", MS_ANS_X, y, 11, serifB, INK);
+  1622→    y += 15;
+  1623→    for (const ic of q.ics) {
+  1624→      T(ctx, ic.num, MS_ANS_X, y, 11, serif, INK);
+  1625→      ic.text.forEach((line, li) => {
+  1626→        drawRunsAt(ctx, line, 124, y + li * 12.6, 11, INK);
+  1627→      });
+  1628→      y += ic.text.length * 12.6 + 3;
+  1629→      for (const o of ic.ors) {
+  1630→        o.forEach((line, li) => {
+  1631→          drawRunsAt(ctx, line, MS_TEXT_X, y + li * 12.6, 11, INK);
+  1632→        });
+  1633→        y += o.length * 12.6 + 1.5;
+  1634→      }
+  1635→    }
+  1636→    if (tr.total != null) {
+  1637→      const v = tr.total > 0 ? `(${tr.total})` : "";
+  1638→      if (v) T(ctx, v, MS_MARK_CX - serifB.widthOfTextAtSize(v, 11) / 2, yTop + 13, 11, serifB, INK);
+  1639→    }
+  1640→    return;
+  1641→  }
+  1642→  for (const pt of tr.pts ?? []) {
+  1643→    if (pt.img) {
+  1644→      const ix = MS.c1 + 24 + (MS.c2 - MS.c1 - 48 - pt.img.dw) / 2;
+  1645→      ctx.page.drawImage(pt.img.img, { x: ix, y: ty(y + pt.img.dh + 5), width: pt.img.dw, height: pt.img.dh });
+  1646→      y += pt.img.dh + 14;
+  1647→      continue;
+  1648→    }
+  1649→    if (pt.exampleHeader) {
+  1650→      // measured: "Example of calculation" regular 12 at 98.3
+  1651→      T(ctx, "Example of calculation", 98.3, y, 12, serif, INK);
+  1652→      y += 13.8;
+  1653→    } else {
+  1654→      // measured: bullet at 114.6, text at 132.6
+  1655→      T(ctx, "\u2022", MS_BULLET_X, y, 11, serif, INK);
+  1656→    }
+  1657→    pt.runs.forEach((line, li) => {
+  1658→      drawRunsAt(ctx, line, pt.exampleHeader ? MS_EX_X : MS_TEXT_X, y, pt.exampleHeader ? 12 : 11, INK, pt.exampleHeader ? undefined : serifB);
+  1659→      if (li === 0 && pt.marks != null && !pt.exampleHeader) {
+  1660→        const v = `(${pt.marks})`;
+  1661→        T(ctx, v, rightX(ctx, v, 11, serif, MS_PT_END), y, 11, serif, INK);
+  1662→      }
+  1663→      y += pt.exampleHeader ? 13.8 : 12.6;
+  1664→    });
+  1665→    for (const line of pt.guide) {
+  1666→      drawRunsAt(ctx, line, MS_TEXT_X, y, 11, INK);
+  1667→      y += 12.2;
+  1668→    }
+  1669→    y += 4;
+  1670→  }
+  1671→  if (tr.total != null) {
+  1672→    const v = tr.total > 0 ? `(${tr.total})` : "";
+  1673→    if (v) T(ctx, v, MS_MARK_CX - serifB.widthOfTextAtSize(v, 11) / 2, yTop + 13, 11, serifB, INK);
+  1674→  }
+  1675→}
+  1676→
+  1677→function renderMsTables(ctx: Ctx, trs: MsTr[]) {
+  1678→  let y = MS.top;
+  1679→  let i = 0;
+  1680→  while (i < trs.length) {
+  1681→    const tr = trs[i];
+  1682→    if (tr.kind === "header") {
+  1683→      // keep the header with the first row of its table: never strand it at a page bottom
+  1684→      const nextRow = trs[i + 1];
+  1685→      const lookahead = (nextRow?.h ?? 0) + 60;
+  1686→      if (y + tr.h + lookahead > MS.limit) {
+  1687→        ctx.page = ctx.doc.addPage([PAGE_W, PAGE_H]);
+  1688→        ctx.y = 0; y = MS.top;
+  1689→      }
+  1690→      y += drawMsHeaderRow(ctx, y);
+  1691→      i++;
+  1692→      continue;
+  1693→    }
+  1694→    if (y + tr.h > MS.limit) {
+  1695→      ctx.page = ctx.doc.addPage([PAGE_W, PAGE_H]);
+  1696→      ctx.y = 0; y = MS.top;
+  1697→      y += drawMsHeaderRow(ctx, y);   // repeat header row on continuation pages
+  1698→    }
+  1699→    drawMsRow(ctx, tr, y);
+  1700→    y += tr.h;
+  1701→    i++;
+  1702→  }
+  1703→}
+  1704→
+  1705→/* ------------------------------------------------------- MS front matter */
+  1706→
+  1707→function msFlowPage(ctx: Ctx): void {
+  1708→  ctx.page = ctx.doc.addPage([PAGE_W, PAGE_H]);
+  1709→  ctx.y = 0;
+  1710→}
+  1711→
+  1712→interface FlowItem {
+  1713→  kind: "h1" | "h2" | "p" | "bullet" | "num" | "gap" | "indent";
+  1714→  text?: string;
+  1715→  gapAfter?: number;
+  1716→}
+  1717→
+  1718→function msFlow(ctx: Ctx, items: FlowItem[], startX = 36, w = 523): void {
+  1719→  // measured: real MS front matter is Trebuchet 10.6/12.9 starting at x=36 — Carlito stands in
+  1720→  const car = ctx.fonts.carlito, carB = ctx.fonts.carlitoBold;
+  1721→  let y = 75;
+  1722→  const newPage = () => { msFlowPage(ctx); y = 75; };
+  1723→  for (const it of items) {
+  1724→    if (it.kind === "gap") { y += it.gapAfter ?? 10; continue; }
+  1725→    const size = it.kind === "h1" ? 11.5 : it.kind === "h2" ? 10.8 : 10.6;
+  1726→    const regFont = it.kind === "h1" || it.kind === "h2" ? carB : car;
+  1727→    const boldFont = carB;
+  1728→    const lh = it.kind === "h1" ? 16 : it.kind === "h2" ? 14 : 12.9;
+  1729→    const indent = it.kind === "bullet" ? 14 : it.kind === "num" ? 24 : it.kind === "indent" ? 24 : 0;
+  1730→    const lines = wrapRuns(tokenizeBold(it.text ?? "", it.kind !== "num"), ctx.fonts, size, w - indent);
+  1731→    if (y + lines.length * lh > 788) newPage();
+  1732→    if (it.kind === "bullet") T(ctx, "\u2022", startX, y, size, car, INK);
+  1733→    if (it.kind === "num") T(ctx, (it.text ?? "").split(" ")[0], startX, y, size, carB, INK);
+  1734→    if (it.kind === "indent") T(ctx, "\u2022", startX + 10, y, 9.5, car, INK);
+  1735→    lines.forEach((line, li) => {
+  1736→      let cx = startX + indent;
+  1737→      for (const r of line) {
+  1738→        if (it.kind === "num" && li === 0 && r.text === (it.text ?? "").split(" ")[0]) continue;
+  1739→        const fs = r.sup || r.sub ? size * SCRIPT_SCALE : size;
+  1740→        const dy = r.sup ? -size * SUP_RISE : r.sub ? size * SUB_DROP : 0;
+  1741→        const f = r.fb ? ctx.fonts.fallback : r.b ? boldFont : regFont;
+  1742→        T(ctx, r.text, cx, y + li * lh + dy, fs, f, INK);
+  1743→        cx += advWidth(r, regFont, boldFont, ctx.fonts.fallback, size);
+  1744→      }
+  1745→    });
+  1746→    y += lines.length * lh + (it.gapAfter ?? 2);
+  1747→  }
+  1748→}
+  1749→
+  1750→function drawMsCover(ctx: Ctx, dateLabel: string) {
+  1751→  const sans = ctx.fonts.sans, sansB = ctx.fonts.sansBold, serif = ctx.fonts.serif, serifB = ctx.fonts.serifBold;
+  1752→  // logo mark + wordmark
+  1753→  ctx.page.drawSvgPath(`M 75 57 A 18 18 0 1 1 74.9 57 Z`, { x: 0, y: PAGE_H, color: rgb(0.11, 0.29, 0.5) } as any);
+  1754→  T(ctx, "Q", centerX(ctx, "Q", 20, sansB, 75), 81, 20, sansB, rgb(1, 1, 1));
+  1755→  T(ctx, "Quanta", 104, 88, 30, sansB, INK);
+  1756→  T(ctx, "Topical Paper Engine", 106, 110, 13, sans, GRAY6);
+  1757→  T(ctx, "Mark Scheme (Results)", 60, 205, 24, serifB, INK);
+  1758→  T(ctx, dateLabel, 60, 258, 22, serif, INK);
+  1759→  T(ctx, "Pearson Edexcel International Advanced Subsidiary Level in Physics (WPH11)", 60, 330, 15, sans, TEAL);
+  1760→  T(ctx, "Topical Paper: Mechanics and Materials", 60, 356, 15, sans, TEAL);
+  1761→}
+  1762→
+  1763→/* ------------------------------------------------------------------ main */
+  1764→
+  1765→function collectFigurePaths(q: Question): string[] {
+  1766→  const paths: string[] = [];
+  1767→  for (const f of q.stem?.figures ?? []) paths.push(f.path);
+  1768→  for (const p of q.parts ?? []) {
+  1769→    for (const f of p.figures ?? []) paths.push(f.path);
+  1770→    for (const sp of p.subparts ?? []) for (const f of sp.figures ?? []) paths.push(f.path);
+  1771→  }
+  1772→  if (q.optionsFigure) paths.push(q.optionsFigure.path);
+  1773→  for (const row of q.ms?.rows ?? []) for (const mp of row.markingPoints ?? []) if (mp.image) paths.push(mp.image);
+  1774→  return paths;
+  1775→}
+  1776→
+  1777→export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Promise<Uint8Array> {
+  1778→  const doc = await PDFDocument.create();
+  1779→  doc.registerFontkit(fontkit);
+  1780→  doc.setTitle(mode === "qp" ? "Quanta Topical Paper \u2014 WPH11 Unit 1" : "Quanta Mark Scheme \u2014 WPH11 Unit 1");
+  1781→  doc.setProducer("Quanta — topical paper engine");
+  1782→  const fs = await import("fs/promises");
+  1783→  const readFont = async (name: string) => new Uint8Array(await fs.readFile(name));
+  1784→  const fonts: Fonts = {
+  1785→    serif: await doc.embedFont(await readFont(`${F}LiberationSerif-Regular.ttf`), { subset: true }),
+  1786→    serifBold: await doc.embedFont(await readFont(`${F}LiberationSerif-Bold.ttf`), { subset: true }),
+  1787→    serifItalic: await doc.embedFont(await readFont(`${F}LiberationSerif-Italic.ttf`), { subset: true }),
+  1788→    serifBoldItalic: await doc.embedFont(await readFont(`${F}LiberationSerif-BoldItalic.ttf`), { subset: true }),
+  1789→    sans: await doc.embedFont(await readFont(`${F}LiberationSans-Regular.ttf`), { subset: true }),
+  1790→    sansBold: await doc.embedFont(await readFont(`${F}LiberationSans-Bold.ttf`), { subset: true }),
+  1791→    sansBoldItalic: await doc.embedFont(await readFont(`${F}LiberationSans-BoldItalic.ttf`), { subset: true }),
+  1792→    // Carlito: GSUB-stripped copies in assets/fonts (Calibri-style default ligatures
+  1793→    // like "ch"/"st"/"tt i" produce glyphs pdf-lib fails to map) and embedded WITHOUT
+  1794→    // subsetting (pdf-lib's fontkit subsetting collides glyph codes across drawText calls).
+  1795→    carlito: await doc.embedFont(await readFont("/home/z/my-project/assets/fonts/Carlito-Regular-noGSUB.ttf"), { subset: false }),
+  1796→    carlitoBold: await doc.embedFont(await readFont("/home/z/my-project/assets/fonts/Carlito-Bold-noGSUB.ttf"), { subset: false }),
+  1797→    fallback: await doc.embedFont(await readFont(`${F_DEJAVU}DejaVuSans.ttf`), { subset: true }),
+  1798→  };
+  1799→
+  1800→  const assets = new Map<string, Asset>();
+  1801→  const rects = new Map<string, number[] | null>();
+  1802→  const paths = new Set<string>();
+  1803→  for (const q of questions) {
+  1804→    for (const p of collectFigurePaths(q)) paths.add(p);
+  1805→    for (const f of q.stem?.figures ?? []) rects.set(f.path, f.rect ?? null);
+  1806→    for (const p of q.parts ?? []) {
+  1807→      for (const f of p.figures ?? []) rects.set(f.path, f.rect ?? null);
+  1808→      for (const sp of p.subparts ?? []) for (const f of sp.figures ?? []) rects.set(f.path, f.rect ?? null);
+  1809→    }
+  1810→    if (q.optionsFigure) rects.set(q.optionsFigure.path, q.optionsFigure.rect ?? null);
+  1811→  }
+  1812→  for (const p of paths) {
+  1813→    try {
+  1814→      const bytes = await fs.readFile(`/home/z/my-project/public${p}`);
+  1815→      const img = await doc.embedPng(bytes);
+  1816→      assets.set(p, { img, w: img.width, h: img.height });
+  1817→    } catch { /* missing figure — skip; QA validated presence */ }
+  1818→  }
+  1819→
+  1820→  const totalMarks = questions.reduce((a, q) => a + q.totalMarks, 0);
+  1821→  // C2: paper numbering is Section A first (MCQs 1..m), then Section B (m+1..n).
+  1822→  // The mark scheme tables are regenerated from this same map, whatever order
+  1823→  // the questions arrive in (site export, sample script, future strategies).
+  1824→  const mcqQs = questions.filter((q) => q.type === "mcq");
+  1825→  const writtenQs = questions.filter((q) => q.type !== "mcq");
+  1826→  const numById = new Map<string, number>([
+  1827→    ...mcqQs.map((q, i) => [q.questionId, i + 1] as [string, number]),
+  1828→    ...writtenQs.map((q, i) => [q.questionId, mcqQs.length + i + 1] as [string, number]),
+  1829→  ]);
+  1830→  const ctx: Ctx = { doc, page: doc.addPage([PAGE_W, PAGE_H]), y: 0, fonts };
+  1831→
+  1832→  if (mode === "qp") {
+  1833→    drawCoverQp(ctx, totalMarks);
+  1834→
+  1835→    const mcqs = mcqQs;
+  1836→    const written = writtenQs;
+  1837→    const blocks: Block[] = [];
+  1838→    if (mcqs.length) {
+  1839→      blocks.push({ kind: "secHead", title: "SECTION A", sub: "Answer ALL questions.", h: 44, run: "secA" });
+  1840→      const instrText = `For questions 1\u2013${mcqs.length}, in Section A, select one answer from A to D and put a cross in the box \u2610. If you change your mind, put a line through the box \u2610 and then mark your new answer with a cross \u2610.`;
+  1841→      const instrWords = tokenizeWithBoxes(instrText, true);
+  1842→      const instrLines = wrapRuns(instrWords, fonts, BODY, 460).length;
+  1843→      blocks.push({ kind: "instr", words: instrWords, h: 4 + instrLines * 14 + 10, run: "secA" });
+  1844→      mcqs.forEach((q, i) => blocks.push(...planQuestion(q, i + 1, assets, rects, fonts)));
+  1845→      blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 32 });
+  1846→      blocks.push({ kind: "brk", h: 0 });
+  1847→    }
+  1848→    if (written.length) {
+  1849→      blocks.push({ kind: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 44, run: "secB" });
+  1850→      written.forEach((q, i) => blocks.push(...planQuestion(q, mcqs.length + i + 1, assets, rects, fonts)));
+  1851→      blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 32 });
+  1852→    }
+  1853→    blocks.push({ kind: "secTotal", text: `TOTAL FOR PAPER = ${totalMarks} MARKS`, h: 16 });
+  1854→
+  1855→    const usable = LIMIT - TOP_FIRST;
+  1856→    const pages = paginate(blocks, usable);
+  1857→    for (let pi = 0; pi < pages.length; pi++) {
+  1858→      ctx.page = doc.addPage([PAGE_W, PAGE_H]);
+  1859→      ctx.y = TOP_FIRST;
+  1860→      renderQPBlocks(ctx, pages[pi]);
+  1861→    }
+  1862→    // formula pages: content only — decorations applied uniformly below
+  1863→    const qpPageCount = doc.getPageCount();          // cover + question pages
+  1864→    drawFormulaPages(ctx);
+  1865→    const total = doc.getPageCount();
+  1866→    const pagesAll = doc.getPages();
+  1867→    for (let i = 1; i < total; i++) {
+  1868→      ctx.page = pagesAll[i];
+  1869→      const pageNum = i + 1;
+  1870→      const isFormula = pageNum > qpPageCount;
+  1871→      const turnOver = pageNum % 2 === 1 && pageNum !== total && !isFormula;
+  1872→      decorateQPPage(ctx, pageNum, turnOver);
+  1873→    }
+  1874→  } else {
+  1875→    const now = new Date();
+  1876→    const dateLabel = now.toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "Asia/Dhaka" });
+  1877→    drawMsCover(ctx, dateLabel);
+  1878→
+  1879→    // page 2 — about
+  1880→    msFlowPage(ctx);
+  1881→    msFlow(ctx, [
+  1882→      { kind: "h1", text: "Quanta topical papers" },
+  1883→      { kind: "p", text: "Quanta topical papers are compiled from publicly available Pearson Edexcel International Advanced Level question papers and mark schemes. Questions are selected by topic so that a single paper targets one area of the specification, and every question keeps its original wording, figures and mark allocation." },
+  1884→      { kind: "gap", gapAfter: 14 },
+  1885→      { kind: "h2", text: "Quanta \u2014 helping teachers build better practice papers" },
+  1886→      { kind: "p", text: "Quanta aspires to make past-paper practice effortless: filter the question bank by topic, difficulty and question type, assemble a draft with a live mark scheme, and export a print-ready PDF that follows the original Pearson Edexcel layout. Every mark scheme in this publication is generated from the official Pearson Edexcel mark scheme for the source question." },
+  1887→      { kind: "gap", gapAfter: 60 },
+  1888→      { kind: "p", text: dateLabel },
+  1889→      { kind: "p", text: "Engine: Quanta Topical Paper Engine" },
+  1890→      { kind: "p", text: "All the material in this publication is copyright" },
+  1891→      { kind: "p", text: "Questions \u00a9 Pearson Education Ltd" },
+  1892→    ]);
+  1893→
+  1894→    // page 3+ — general marking guidance and notes
+  1895→    msFlowPage(ctx);
+  1896→    msFlow(ctx, [
+  1897→      { kind: "h1", text: "General Marking Guidance" },
+  1898→      { kind: "gap", gapAfter: 8 },
+  1899→      { kind: "bullet", text: "All candidates must receive the same treatment. Examiners must mark the first candidate in exactly the same way as they mark the last." },
+  1900→      { kind: "bullet", text: "Mark schemes should be applied positively. Candidates must be rewarded for what they have shown they can do rather than penalised for omissions." },
+  1901→      { kind: "bullet", text: "Examiners should mark according to the mark scheme not according to their perception of where the grade boundaries may lie." },
+  1902→      { kind: "bullet", text: "There is no ceiling on achievement. All marks on the mark scheme should be used appropriately." },
+  1903→      { kind: "bullet", text: "All the marks on the mark scheme are designed to be awarded. Examiners should always award full marks if deserved, i.e. if the answer matches the mark scheme. Examiners should also be prepared to award zero marks if the candidate\u2019s response is not worthy of credit according to the mark scheme." },
+  1904→      { kind: "bullet", text: "Where some judgement is required, mark schemes will provide the principles by which marks will be awarded and exemplification may be limited." },
+  1905→      { kind: "bullet", text: "When examiners are in doubt regarding the application of the mark scheme to a candidate\u2019s response, the team leader must be consulted." },
+  1906→      { kind: "bullet", text: "Crossed out work should be marked UNLESS the candidate has replaced it with an alternative response." },
+  1907→      { kind: "gap", gapAfter: 16 },
+  1908→      { kind: "h1", text: "Mark scheme notes" },
+  1909→      { kind: "gap", gapAfter: 6 },
+  1910→      { kind: "h2", text: "Underlying principle" },
+  1911→      { kind: "p", text: "The mark scheme will clearly indicate the concept that is being rewarded, backed up by examples. It is not a set of model answers." },
+  1912→      { kind: "gap", gapAfter: 10 },
+  1913→      { kind: "num", text: "1. Mark scheme format" },
+  1914→      { kind: "num", text: "1.1 You will not see \u2018wtte\u2019 (words to that effect). Alternative correct wording should be credited in every answer unless the ms has specified specific words that must be present. Such words will be indicated by underlining e.g. \u2018resonance\u2019" },
+  1915→      { kind: "num", text: "1.2 Bold lower case will be used for emphasis." },
+  1916→      { kind: "num", text: "1.3 Round brackets ( ) indicate words that are not essential e.g. \u201c(hence) distance is increased\u201d." },
+  1917→      { kind: "num", text: "1.4 Square brackets [ ] indicate advice to examiners or examples e.g. [Do not accept gravity] [ecf]." },
+  1918→      { kind: "gap", gapAfter: 8 },
+  1919→      { kind: "num", text: "2. Unit error penalties" },
+  1920→      { kind: "num", text: "2.1 A separate mark is not usually given for a unit but a missing or incorrect unit will normally mean that the final calculation mark will not be awarded." },
+  1921→      { kind: "num", text: "2.2 Incorrect use of case e.g. \u2018Watt\u2019 or \u2018w\u2019 will not be penalised." },
+  1922→      { kind: "num", text: "2.3 There will be no unit penalty applied in \u2018show that\u2019 questions or in any other question where the units to be used have been given, for example in a spreadsheet." },
+  1923→      { kind: "num", text: "2.4 The same missing or incorrect unit will not be penalised more than once within one question (one clip in epen)." },
+  1924→      { kind: "num", text: "2.5 Occasionally, it may be decided not to penalise a missing or incorrect unit e.g. the candidate may be calculating the gradient of a graph, resulting in a unit that is not one that should be known and is complex." },
+  1925→      { kind: "num", text: "2.6 The mark scheme will indicate if no unit error penalty is to be applied by means of [no ue]." },
+  1926→      { kind: "gap", gapAfter: 8 },
+  1927→      { kind: "num", text: "3. Significant figures" },
+  1928→      { kind: "num", text: "3.1 Use of an inappropriate number of significant figures in the theory papers will normally only be penalised in \u2018show that\u2019 questions where use of too few significant figures has resulted in the candidate not demonstrating the validity of the given answer." },
+  1929→      { kind: "num", text: "3.2 The use of g = 10 m s^{-2} or 10 N kg^{-1} instead of 9.81 m s^{-2} or 9.81 N kg^{-1} will be penalised by one mark (but not more than once per clip). Accept 9.8 m s^{-2} or 9.8 N kg^{-1}" },
+  1930→      { kind: "gap", gapAfter: 8 },
+  1931→      { kind: "num", text: "4. Calculations" },
+  1932→      { kind: "num", text: "4.1 Bald (i.e. no working shown) correct answers score full marks unless in a \u2018show that\u2019 question." },
+  1933→      { kind: "num", text: "4.2 If a \u2018show that\u2019 question is worth 2 marks then both marks will be available for a reverse working; if it is worth 3 marks then only 2 will be available." },
+  1934→      { kind: "num", text: "4.3 Use of the formula means that the candidate demonstrates substitution of physically correct values, although there may be conversion errors e.g. power of 10 error." },
+  1935→      { kind: "num", text: "4.4 Recall of the correct formula will be awarded when the formula is seen or implied by substitution." },
+  1936→      { kind: "num", text: "4.5 The mark scheme will show a correctly worked answer for illustration only." },
+  1937→      { kind: "num", text: "4.6 Example of mark scheme for a calculation:" },
+  1938→      { kind: "indent", text: "\u2018Show that\u2019 calculation of weight" },
+  1939→      { kind: "indent", text: "Use of L \u00d7 W \u00d7 H" },
+  1940→      { kind: "indent", text: "Substitution into density equation with a volume and density" },
+  1941→      { kind: "indent", text: "Correct answer [49.4 (N)] to at least 3 sig fig. [No ue]" },
+  1942→      { kind: "indent", text: "[If 5040 g rounded to 5000 g or 5 kg, do not give 3rd mark; if conversion to kg is omitted and then answer fudged, do not give 3rd mark]" },
+  1943→      { kind: "indent", text: "[Bald answer scores 0, reverse calculation 2/3]" },
+  1944→      { kind: "indent", text: "Example of answer:" },
+  1945→      { kind: "indent", text: "80 cm \u00d7 50 cm \u00d7 1.8 cm = 7200 cm^{3}" },
+  1946→      { kind: "indent", text: "7200 cm^{3} \u00d7 0.70 g cm^{-3} = 5040 g" },
+  1947→      { kind: "indent", text: "5040 \u00d7 10^{-3} kg \u00d7 9.81 N/kg" },
+  1948→      { kind: "indent", text: "= 49.4 N" },
+  1949→      { kind: "gap", gapAfter: 8 },
+  1950→      { kind: "num", text: "5. Quality of Written Communication" },
+  1951→      { kind: "num", text: "5.1 Indicated by QoWC in mark scheme. QWC \u2013 Work must be clear and organised in a logical manner using technical wording where appropriate." },
+  1952→      { kind: "num", text: "5.2 Usually it is part of a max mark, the final mark not being awarded unless the QoWC condition has been satisfied." },
+  1953→      { kind: "gap", gapAfter: 8 },
+  1954→      { kind: "num", text: "6. Graphs" },
+  1955→      { kind: "num", text: "6.1 A mark given for axes requires both axes to be labelled with quantities and units, and drawn the correct way round." },
+  1956→      { kind: "num", text: "6.2 Sometimes a separate mark will be given for units or for each axis if the units are complex. This will be indicated on the mark scheme." },
+  1957→      { kind: "num", text: "6.3 A mark given for choosing a scale requires that the chosen scale allows all points to be plotted, spreads plotted points over more than half of each axis and is not an awkward scale e.g. multiples of 3, 7 etc." },
+  1958→      { kind: "num", text: "6.4 Points should be plotted to within 1 mm:" },
+  1959→      { kind: "indent", text: "\u2022 Check the two points furthest from the best line. If both OK award mark." },
+  1960→      { kind: "indent", text: "\u2022 If either is 2 mm out do not award mark." },
+  1961→      { kind: "indent", text: "\u2022 If both are 1 mm out do not award mark." },
+  1962→      { kind: "indent", text: "\u2022 If either is 1 mm out then check another two and award mark if both of these OK, otherwise no mark." },
+  1963→      { kind: "indent", text: "\u2022 For a line mark there must be a thin continuous line which is the best-fit line for the candidate\u2019s results." },
+  1964→    ]);
+  1965→
+  1966→    // mark scheme tables
+  1967→    ctx.page = doc.addPage([PAGE_W, PAGE_H]);
+  1968→    ctx.y = 0;
+  1969→    const trs = buildMsTables(questions, numById, assets, fonts);
+  1970→    renderMsTables(ctx, trs);
+  1971→  }
+  1972→
+  1973→  return await doc.save();
+  1974→}
+  1975→

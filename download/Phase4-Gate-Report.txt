@@ -1,0 +1,33 @@
+========================================================================
+PHASE 4 GATE — figures that belong (F4)
+========================================================================
+[build] regenerating the every-figure sample ...
+
+Layer 1 — Phase 1 + 2 + 3 regression
+  PASS  phase1_gate.py regression
+  PASS  phase2_gate.py regression
+  PASS  phase3_gate.py regression
+
+Layer 2 — G1 vector grid
+  PASS  G1.0 grid question present
+  PASS  G1.1 grid page carries only the force-diagram image
+  PASS  G1.2 lattice = 51 vertical lines at 5.67pt pitch from x155.9
+  PASS  G1.3 lattice full height (396.9pt)
+
+Layer 2 — G2 contained duplicates dropped, distinct figures kept
+  PASS  G2.1 dedup decisions: exactly the duplicated crops dropped
+  PASS  G2.2 the floating 'Not to scale' crop (Q11_f11) is not rendered
+  PASS  G2.3 every kept figure appears in the sample
+
+Layer 2 — G3 photo credits as text
+  PASS  G3.1 six credits print as text
+  PASS  G3.2 credits right-aligned at 490.4, 10pt serif
+  PASS  G3.3 each credit sits under its photo
+
+Layer 2 — G4 source-faithful placement
+  PASS  G4.1 every crop drawn at its source x/size (±2.5pt)
+  PASS  G4.2 figure-option crops drawn at their source x (scaled to the 300pt cap)
+
+========================================================================
+PHASE 4 GATE: PASS (0 errors / 15 checks)
+========================================================================

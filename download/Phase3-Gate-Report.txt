@@ -1,0 +1,46 @@
+========================================================================
+PHASE 3 GATE — furniture fidelity (F1-F3)
+========================================================================
+[build] regenerating 12-question sample ...
+
+Layer 1 — Phase 1 + Phase 2 regression
+  PASS  phase1_gate.py regression
+  PASS  phase2_gate.py regression
+
+Layer 2 — F1 cover (measured against June 2021 vectors)
+  PASS  F1.1 outer details box square (no corner curves)
+  PASS  F1.2 title block box present (111.8,142 -> 520.2,296.6)
+  PASS  F1.3 white 'Paper reference' box (303->369.9)
+  PASS  F1.4 dark code box starts at 369.9
+  PASS  F1.5 triangle ticks: two 17.1pt squares + two triangles
+  PASS  F1.6 three-line bold wordmark present
+  PASS  F1.6a wordmark baselines 107.7/120.5/133.5 (+-2)
+  PASS  F1.6b wordmark set in the sans face (Carlito)
+  PASS  F1.7 publication box: code + press marks, no brand wordmark inside
+  PASS  F1.8 cover Code 39: 65 bars, narrow ~1.0 / wide ~3.1
+  PASS  F1.8b cover digit line reads Q66393A0128
+  PASS  F1.9 9pt circle bullets on cover (13 expected)
+  PASS  F1.10 cover instruction text in Carlito (Myriad stand-in)
+  PASS  F1.11 cover 'Turn over' triangle at (547,733.2)
+  PASS  F1.12 single brand mark bottom-right (logo tile)
+
+Layer 2 — F2 footer barcode (every interior page)
+  PASS  F2.1 Code 39 bars on every interior page (correct count/modules/height)
+  PASS  F2.2 digit line equals {pub}0{page}28 on every interior page
+
+Layer 2 — F3 strips, binding bars, crop marks, dots
+  PASS  F3.1 diamond-lattice strip band on every interior page (>=300 segments)
+  PASS  F3.2 strip label prints 3x per page
+  PASS  F3.3 corner binding bars y29.4/809 on the spine edge of every page
+  PASS  F3.4 one scanner bar per MCQ option row at the measured offset (+2.4)
+  PASS  F3.5 doubled-hairline corner crop marks on strip-side corners
+  PASS  F3.6 page furniture set in Carlito (Myriad stand-in)
+  PASS  F3.7 answer-dot ink weight matches the real booklet (ratio 0.75-1.30)
+
+Layer 3 — robustness: furniture on random mixes
+  PASS  mix 0: lattice + barcode on all 11 interior pages
+  PASS  mix 1: lattice + barcode on all 13 interior pages
+
+========================================================================
+PHASE 3 GATE: PASS (0 errors / 28 checks)
+========================================================================

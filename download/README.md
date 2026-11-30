@@ -2,6 +2,68 @@
 
 Engine v2.0.0 · 96 questions · 5 sessions · all QA gates green
 Renderer v5 · Phase 1 (correctness sprint) gate PASSED — 0 errors / 25 checks
+Phase 2 (question-block flow engine) gate PASSED — 0 errors / 25 + 11 + 4 checks
+Phase 3 (furniture fidelity) gate PASSED — 0 errors / 28 checks
+Phase 4 (figures that belong) gate PASSED — 0 errors / 15 checks
+
+## Phase 4 — figures that belong (shipped)
+
+Every figure-bearing question of the bank (78 questions, including every
+figure-option MCQ) rebuilt into one sample (`Phase4-Figure-Sample.pdf`)
+and checked by the gate (`python3 scripts/phase4_gate.py`):
+
+- **Source-faithful placement** — each crop is drawn at the x its ink
+  occupies in the real source page (the 83 real figure rects sit at their
+  authored positions; measured, not idealised) at its source size.
+- **The Q11 scaled-drawing grid is now a vector lattice** (cells 5.67pt,
+  border 1.5pt, every 5th line 1.0pt, grey 0.74 — all measured from the
+  source vectors), replacing the moire-prone raster crop.
+- **Ink-agreement dedup** — crops cut twice (a figure plus a standalone
+  copy of a label inside it) are detected by pixel comparison and the
+  floating duplicate is dropped; the Q11 "Not to scale" box now prints once.
+- **Photo credits as text** — the "(Source: © …)" lines print 10pt serif
+  right-aligned at 490.4 with the measured 16.2pt drop, and the three crops
+  that carried a clipped credit in their pixels are trimmed above it.
+- **Multi-figure anchoring fixed** — two figures anchored to the same stem
+  line both render (2024-jan Q18, 2025-jan Q18 lost their second figure).
+- **Long parts flow** — a run too tall for a page plus its marks/rows now
+  flows block-by-block like the real booklet (figures keep their glue,
+  the marks line keeps its two-row rule), so full-size 400pt figures never
+  orphan a marks line.
+
+Evidence: `Phase4-Evidence.png` (grid raster vs vector vs real; floating
+box before/after; credit line; placement), `Phase4-Gate-Report.txt`.
+
+## Phase 3 — furniture fidelity (shipped)
+
+Every cover / barcode / strip / binding-bar element rebuilt from vectors
+measured on the real June 2021 WPH11/01 booklet, with the gate machine
+(`python3 scripts/phase3_gate.py`):
+
+- **F1 cover** — square outer details box, rounded title block
+  (111.8,142 → 520.2,296.6), white "Paper reference" box beside the dark
+  code box (rounded top-right corner), the two triangle ticks inside the
+  17.1pt squares, three-line bold wordmark, Myriad→Carlito instruction text
+  with real **bold** / *italic* runs and 9pt circle bullets at the measured
+  rhythm (15pt lines, 30pt between blocks), publication-code box
+  (Q66393A + question copyright + press marks) and a single brand mark.
+- **F2 barcode** — the pseudo-bars are gone: every page now carries a
+  genuine Code 39 (ISO/IEC 16388) drawn bar-for-bar — narrow 1.0pt,
+  wide 3.1pt, bars 20.4pt at y 806.5, human-readable digits spread at
+  pitch width/(n+2) beneath — encoding `Q66393A0{page}28` exactly like the
+  real `P66393A0228`; the cover prints the same code 41.3pt tall.
+- **F3 strips, bars, marks, dots** — the strip label now sits on a diamond-
+  lattice crosshatch band (45° hairlines, 3.84pt pitch, 0.25pt, cap-height
+  8.4pt label); binding bars: corner bars y 29.4/809 on the spine edge of
+  every page **plus one scanner bar per MCQ option row** at the measured
+  offset (bar top = checkbox top + 2.4), including bars riding the option
+  rows inside figure-option crops (checkbox ink located with sharp);
+  corner crop marks rebuilt as doubled 0.5pt hairlines straddling the page
+  edge; furniture text set in Carlito (Myriad stand-in); answer dots
+  re-weighted to the real booklet's print ink (ratio gate 0.75–1.30).
+
+Evidence: `Phase3-Evidence.png` (eight side-by-side rows vs the real
+booklet), `Phase3-Gate-Report.txt`.
 
 ## Phase 1 — correctness sprint (shipped)
 
