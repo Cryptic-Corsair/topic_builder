@@ -45,7 +45,9 @@ const OPT_BOX_X = 60.6;      // MCQ checkbox x
 const ROW = 28;              // answer dot row pitch (28.2 measured)
 const ANS_PAD_TOP = 12;      // marks line → first answer row (dots drawn +2.1 low: 14+12+2.1 = 28.1 measured)
 const ROW_TAIL = 0;          // last answer row → closure line (28 − 2.1 dot offset = 25.9 ≈ 26 measured)
-const DOT_SIZE = 6;          // answer dot glyph size (original uses 6pt periods)
+const DOT_SIZE = 5.2;        // answer dot glyph size — Liberation Serif's period carries
+                             // ~1.35x the ink of the real Times 6pt period; 5.2pt matches
+                             // the real booklet's print weight at the same 2.1pt advance
 const DOT_ADV = 2.1;         // period advance (243 dots over 509.7pt)
 const ZOOM = 2.6;            // pipeline crop zoom → px / ZOOM = natural pt
 
@@ -60,6 +62,44 @@ const TOTALFILL = rgb(0.937, 0.937, 0.937);
 const GRAY6 = rgb(0.43, 0.43, 0.44);      // cover box stroke (measured 0.43)
 const DARK = rgb(0.34, 0.35, 0.36);       // paper-reference box fill
 const BLACK = rgb(0.14, 0.12, 0.13);
+const LATTICE_C = rgb(0.65, 0.66, 0.67);  // strip crosshatch ink (measured)
+const TICK_LIGHT = rgb(0.82, 0.83, 0.83); // cover triangle-tick squares (measured)
+
+/* Phase 3 furniture — every dimension below was measured from the June 2021
+ * WPH11/01 booklet with pymupdf (vector scans + 600 dpi ink centroids):
+ *  - strip: 20.2pt-wide diamond-lattice band (x 568.2→588.4 even, mirrored
+ *    odd), y 92.1→737.3, 45° diagonals pitch 3.4, 0.35pt hairlines; the grey
+ *    "DO NOT WRITE IN THIS AREA" text (outlined in the original) sits centred
+ *    in the band (ink 574.0→582.4);
+ *  - binding bars: 3.5pt tall, visible width 26.5, at y 29.4 / 809 on EVERY
+ *    page, on the edge OPPOSITE the strip; Section A pages additionally carry
+ *    one scanner bar per MCQ option row (baseline − 2.7, h 3.5);
+ *  - crop marks: registration cross at the two corners of the strip edge —
+ *    horizontal 0.5pt arm at y 0.2 / 841.6 (inward 14.2pt, gap ~1.2),
+ *    vertical DOUBLED hairlines straddling the page edge (±0.28/0.22),
+ *    inward 14.2pt with 1.0pt gap at the crossing;
+ *  - footer barcode: genuine Code 39 (BarCode39cHR in the original, size 26)
+ *    encoding {pub code}0{page}28 — P66393A0228 style — narrow 1.0pt /
+ *    wide 3.1pt, bars 20.4pt tall at y 806.5, human-readable digits 9.5pt
+ *    spread at pitch width/(n+2) beneath; the cover prints the same code at
+ *    41.3pt bar height (y 756.2) with 10pt digits;
+ *  - cover: square outer details box, rounded title block (111.8,142 →
+ *    520.2,296.6), white "Paper reference" box + dark code box with rounded
+ *    top-right corner, triangle ticks inside the two 17.1pt squares, three-
+ *    line bold wordmark, Myriad→Carlito instruction text with 9pt circle
+ *    bullets, single brand mark bottom-right. */
+const STRIP_BAND = { even: { x0: 568.2, x1: 588.4 }, odd: { x0: 6.9, x1: 27.1 }, y0: 92.1, y1: 737.3, pitch: 3.84, phase: 1.05, lw: 0.25 };
+const BAR_H = 3.5;                  // binding bar height
+const BAR_Y = [29.4, 809];          // corner binding bars
+const OPT_BAR_DY = -3.2;            // MCQ scanner bar: spans baseline−6.7 → baseline−3.2
+                                    // (measured: bar y0 = checkbox top + 2.4 on both
+                                    // June 2021 and the 2024 source, h 3.5)
+const C39_N = 1.0;                  // Code 39 narrow module (pt)
+const C39_W = 3.1;                  // Code 39 wide module (pt)
+const BARS_Y = 806.5, BARS_H = 20.4, BARS_DIGIT_BASE = 834.6, BARS_DIGIT_SIZE = 9.5;
+const COVER_BARS_Y = 756.2, COVER_BARS_H = 41.3, COVER_DIGIT_BASE = 805.0, COVER_DIGIT_SIZE = 10;
+const PUB_CODE = "Q66393A";         // Quanta publication code in the real format
+const paperCode = (page: number) => `${PUB_CODE}0${page}28`;
 
 const F = "/usr/share/fonts/truetype/liberation/";
 const F_DEJAVU = "/usr/share/fonts/truetype/dejavu/";
@@ -191,7 +231,7 @@ function needsFallback(text: string): boolean {
   return false;
 }
 
-type Run = { text: string; sup: boolean; sub: boolean; fb: boolean; b?: boolean; box?: boolean };
+type Run = { text: string; sup: boolean; sub: boolean; fb: boolean; b?: boolean; i?: boolean; box?: boolean };
 
 /** tokenize with optional **bold** markers → words (space-separated runs) */
 export function tokenizeBold(text: string, allowBold: boolean): Run[][] {
@@ -235,6 +275,7 @@ interface Fonts {
   serif: PDFFont; serifBold: PDFFont; serifItalic: PDFFont; serifBoldItalic: PDFFont;
   sans: PDFFont; sansBold: PDFFont; sansBoldItalic: PDFFont;
   carlito: PDFFont; carlitoBold: PDFFont;
+  carlitoItalic: PDFFont; carlitoBoldItalic: PDFFont;
   fallback: PDFFont;
 }
 
@@ -322,9 +363,10 @@ type BlockBody =
   | { kind: "qstem"; num: string; numBold: boolean; words: Run[][]; x: number; wrapX: number; w: number; h: number }
   | { kind: "partFirst"; label: string; labelX: number; words: Run[][]; x: number; w: number; h: number }
   | { kind: "para"; words: Run[][]; x: number; w: number; size: number; font: FKey; lh: number; h: number }
-  | { kind: "fig"; path: string; img: PDFImage; dw: number; dh: number; x: number; h: number }
+  | { kind: "fig"; path: string; img: PDFImage; dw: number; dh: number; x: number; h: number; credit?: string }
+  | { kind: "vecgrid"; path: string; spec: GridSpec; x: number; h: number }
   | { kind: "opts"; options: Option[]; x: number; h: number }
-  | { kind: "optsFig"; path: string; img: PDFImage; dw: number; dh: number; h: number }
+  | { kind: "optsFig"; path: string; img: PDFImage; dw: number; dh: number; x: number; h: number; optFracs?: number[] }
   | { kind: "marks"; n: number; h: number }
   | { kind: "answer"; labels: AnsLabel[]; extra: number; x: number; h: number; splittable: boolean; padTop?: number }
   | { kind: "qtotal"; text: string; rule: boolean; h: number }
@@ -339,6 +381,45 @@ const blockH = (b: { h: number }) => b.h;
 
 const FIG_PAD_TOP = 13;      // clearance above a figure
 const FIG_PAD_BOTTOM = 17;   // clearance below a figure (kills text/label collisions)
+const CREDIT_RISE = 16.2;    // photo credit baseline below the image bottom (measured)
+const CREDIT_RIGHT = 490.4;  // photo credit right-align stop (measured, all sources)
+
+/* Phase 4 — figures that belong (F4).  Measured on the June 2021 booklet and
+ * the source sessions:
+ *  - figure placement is source-faithful: each crop is drawn at the x its ink
+ *    occupies in the real source page (the audit's "content margin" idealised
+ *    this; the 83 real figure rects sit at their authored positions, 71 of 83
+ *    starting at x ≥ 100, so the rect x is the faithful target);
+ *  - photo credits print as a 10pt serif line under the photo, right-aligned
+ *    at 490.4, baseline 16.2pt below the image — matching
+ *    "(Source: © …)" spans measured in all five source sessions;
+ *  - the Q11 scaled-drawing grid (2024-oct p8) is redrawn as a vector
+ *    lattice: 5.67pt cells, border 1.5pt, every 5th line 1.0pt, minor 0.5pt,
+ *    grey 0.74 — replacing the moiré-prone raster crop;
+ *  - crops whose rect fully contains a sibling crop AND whose pixels agree
+ *    (e.g. the "Not to scale" label cut twice for Q11) are dropped;
+ *  - MCQ figure-option blocks keep the real convention (vertical list with
+ *    checkboxes at x 60.6 — verified: every WPH11 paper typesets options in
+ *    one column; the crops already carry it) drawn at their source x. */
+type GridSpec = { x0: number; w: number; h: number; pitch: number; border: number; major: number; majorEvery: number; minor: number; grey: number };
+const VECTOR_GRIDS: Record<string, GridSpec> = {
+  "/figures/2024-oct/Q11_f12.png": { x0: 155.9, w: 283.5, h: 396.9, pitch: 5.67, border: 1.5, major: 1.0, majorEvery: 5, minor: 0.5, grey: 0.74 },
+};
+const CREDIT_TEXTS: Record<string, string> = {
+  "/figures/2024-jan/Q16_f18.png": "(Source: © CMBiles/Getty Images)",
+  "/figures/2024-jun/Q12_f8.png": "(Source: © Doug Allan / Science Photo Library)",
+  "/figures/2024-oct/Q4_f3.png": "(Source: © zefart/Getty Images)",
+  "/figures/2025-jan/Q13_f12.png": "(Source: adapted from © Presse03)",
+  "/figures/2025-jan/Q18_f20.png": "(Source: adapted from © PJF Military Collection/Alamy Stock Photo)",
+  "/figures/2025-jun/Q18_f23.png": "(Source: © bob_sato_1973/Getty Images)",
+};
+/** crops with the credit text already cut into their pixels (clipped mid-glyph);
+ * value = the credit's source-page y — the image is trimmed just above it */
+const CREDIT_BAKED: Record<string, number> = {
+  "/figures/2025-jan/Q13_f12.png": 332.0,
+  "/figures/2025-jan/Q18_f20.png": 246.2,
+  "/figures/2025-jun/Q18_f23.png": 277.9,
+};
 
 /** natural draw size for a cropped figure: original rect when known, else px/ZOOM */
 function naturalSize(a: Asset, rect?: number[] | null): { w: number; h: number } {
@@ -348,15 +429,41 @@ function naturalSize(a: Asset, rect?: number[] | null): { w: number; h: number }
   return { w: a.w / ZOOM, h: a.h / ZOOM };
 }
 
-/** figure block: drawn at original size (rect-faithful), centred in its column with breathing room */
-function figBlock(path: string, assets: Map<string, Asset>, rects: Map<string, number[] | null>, x: number, maxW: number, maxH: number): Block | null {
+/** figure block: drawn at its source-rect position (phase 4), sized rect-faithful */
+function figBlock(path: string, assets: Map<string, Asset>, rects: Map<string, number[] | null>, maxW: number, maxH: number): Block | null {
   const a = assets.get(path);
   if (!a) return null;
-  const n = naturalSize(a, rects.get(path) ?? null);
+  const rect = rects.get(path) ?? null;
+  const n = naturalSize(a, rect);
   const scale = Math.min(maxW / n.w, maxH / n.h, 1);
   const dw = n.w * scale, dh = n.h * scale;
-  const cx = x + Math.max(0, (maxW - dw) / 2);   // centred within the text column
-  return { kind: "fig", path, img: a.img, dw, dh, x: cx, h: FIG_PAD_TOP + dh + FIG_PAD_BOTTOM };
+  // source-faithful x: the ink sits where the real booklet put it; clamp into
+  // the content column, falling back to the content margin when no rect is known
+  let x = DOT_X0;
+  if (rect && rect.length === 4) x = rect[0];
+  x = Math.min(Math.max(x, DOT_X0), DOT_X1 - dw);
+  const credit = CREDIT_TEXTS[path];
+  const creditH = credit ? CREDIT_RISE - 2 + 6 : 0;
+  return { kind: "fig", path, img: a.img, dw, dh, x, h: FIG_PAD_TOP + dh + creditH + FIG_PAD_BOTTOM, credit };
+}
+
+/** vector-grid block: the scaled-drawing lattice redrawn as hairlines.
+ * The grid is the question's answer area — it keeps its full source size
+ * (396.9pt for Q11), never squeezed by the ordinary 250pt figure cap. */
+function vecGridBlock(path: string): Block | null {
+  const spec0 = VECTOR_GRIDS[path];
+  if (!spec0) return null;
+  const scale = Math.min(1, 420 / spec0.h, (DOT_X1 - DOT_X0) / spec0.w);
+  const spec = { ...spec0, w: spec0.w * scale, h: spec0.h * scale, pitch: spec0.pitch * scale };
+  let x = spec0.x0;
+  x = Math.min(Math.max(x, DOT_X0), DOT_X1 - spec.w);
+  return { kind: "vecgrid", path, spec, x, h: FIG_PAD_TOP + spec.h + FIG_PAD_BOTTOM };
+}
+
+/** figure emit: vector rebuild takes precedence over the raster crop */
+function figureBlock(path: string, assets: Map<string, Asset>, rects: Map<string, number[] | null>, maxW: number, maxH: number): Block | null {
+  if (VECTOR_GRIDS[path]) return vecGridBlock(path);
+  return figBlock(path, assets, rects, maxW, maxH);
 }
 
 function paraBlock(text: string, x: number, w: number, fonts: Fonts, opts: Partial<{ size: number; font: FKey; lh: number }> = {}): Block {
@@ -393,7 +500,7 @@ function planPart(
   const blocks: Block[] = [];
   const labelX = level === 0 ? 60.9 : level === 1 ? 74.9 : 86;
   const textX = level === 0 ? 88 : level === 1 ? 102 : 113;
-  const maxFigH = level === 0 ? 250 : 220;
+  const maxFigH = level === 0 ? 430 : 380;
   const figW = DOT_X1 - DOT_X0;
   const label = "label" in part && part.label ? `(${part.label})` : null;
   const figs = part.figures ?? [];
@@ -412,7 +519,7 @@ function planPart(
   // F3: figures that introduce the part never leave the first text line —
   // they form the label run together with it (and the first stem paragraph)
   const leading = figs.filter((f) => f.position === "before" && (f.afterLine == null || f.afterLine === 0));
-  const anchored = (i: number) => figs.find((f) => f.afterLine === i && !leading.includes(f));
+  const anchored = (i: number) => figs.filter((f) => f.afterLine === i && !leading.includes(f));
   const trailing = figs.filter((f) => {
     if (leading.includes(f)) return false;
     if (f.afterLine == null) return f.position !== "before";
@@ -421,7 +528,7 @@ function planPart(
 
   if (label) {
     for (const f of leading) {
-      const b = figBlock(f.path, assets, rects, DOT_X0, figW, maxFigH);
+      const b = figureBlock(f.path, assets, rects, figW, maxFigH);
       if (b) blocks.push({ ...b, run: unitId });
     }
     const firstW = Math.max(40, RIGHT - textX);
@@ -432,20 +539,18 @@ function planPart(
       h: Math.max(1, firstLines.length) * LH, run: unitId,
     });
     for (let i = 1; i < body.length; i++) {
-      const f = anchored(i);
-      if (f) { const b = figBlock(f.path, assets, rects, DOT_X0, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
+      for (const f of anchored(i)) { const b = figureBlock(f.path, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
       blocks.push({ ...paraBlock(body[i], textX, RIGHT - textX, fonts), run: unitId });
     }
   } else {
     for (let i = 0; i < body.length; i++) {
-      const f = anchored(i);
-      if (f) { const b = figBlock(f.path, assets, rects, DOT_X0, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
+      for (const f of anchored(i)) { const b = figureBlock(f.path, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
       blocks.push({ ...paraBlock(body[i], labelX, RIGHT - labelX, fonts), run: unitId });
     }
   }
   // figures attached to stripped label lines, or trailing figures, stay in the head
   for (const f of trailing) {
-    const b = figBlock(f.path, assets, rects, DOT_X0, figW, maxFigH);
+    const b = figureBlock(f.path, assets, rects, figW, maxFigH);
     if (b) blocks.push({ ...b, run: unitId });
   }
 
@@ -475,7 +580,7 @@ function planPart(
   return blocks;
 }
 
-function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rects: Map<string, number[] | null>, fonts: Fonts): Block[] {
+function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rects: Map<string, number[] | null>, fonts: Fonts, optFracsByPath: Map<string, number[]> = new Map()): Block[] {
   const blocks: Block[] = [];
   const qwc = (q as any).qwc || q.parts.some((p) => (p as Part).qwc);
   const numStr = qwc ? `*${num}` : String(num);
@@ -522,19 +627,21 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
   // figures that introduce the stem go before the number line
   for (const f of stemFigs) {
     if (f.position === "before" && (f.afterLine === 0 || (f.afterLine == null && stemLines.length <= 1))) {
-      const b = figBlock(f.path, assets, rects, DOT_X0, figW, 250);
+      const b = figureBlock(f.path, assets, rects, figW, 430);
       if (b) blocks.unshift({ ...b, glueNext: !atomic });
     }
   }
   for (let i = 1; i < stemLines.length; i++) {
-    const f = stemFigs.find((ff) => ff.afterLine === i);
-    if (f) { const b = figBlock(f.path, assets, rects, DOT_X0, figW, 250); if (b) blocks.push({ ...b, glueNext: !atomic }); }
+    for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
+      const b = figureBlock(f.path, assets, rects, figW, 430);
+      if (b) blocks.push({ ...b, glueNext: !atomic });
+    }
     blocks.push(paraBlock(stemLines[i], stemWrap, RIGHT - stemWrap, fonts));
   }
   // unanchored stem figures print after the stem text (C4 order rule)
   for (const f of stemFigs) {
     if (f.afterLine == null && !(f.position === "before" && stemLines.length <= 1)) {
-      const b = figBlock(f.path, assets, rects, DOT_X0, figW, 250);
+      const b = figureBlock(f.path, assets, rects, figW, 430);
       if (b) blocks.push({ ...b, glueNext: !atomic });
     }
   }
@@ -550,11 +657,17 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
     } else if (q.optionsFigure) {
       const a = assets.get(q.optionsFigure.path);
       if (a) {
-        const n = naturalSize(a, rects.get(q.optionsFigure.path) ?? null);
+        const orect = rects.get(q.optionsFigure.path) ?? null;
+        const n = naturalSize(a, orect);
         const scale = Math.min((RIGHT - 57.5) / n.w, 300 / n.h, 1);
+        // source-faithful x: the crop's checkbox column lands at the real x 60.6
+        let ox = 57.5;
+        if (orect && orect.length === 4) ox = orect[0];
+        ox = Math.min(Math.max(ox, 42.5), RIGHT - n.w * scale);
         blocks.push({
           kind: "optsFig", path: q.optionsFigure.path, img: a.img,
           dw: n.w * scale, dh: n.h * scale, h: 12 + n.h * scale + 12,
+          optFracs: optFracsByPath.get(q.optionsFigure.path), x: ox,
         });
       }
     }
@@ -636,7 +749,31 @@ function paginate(blocks: Block[], usableH: number): Block[][] {
       let j = i;
       while (j < blocks.length && blocks[j].run === b.run) j++;
       const h = sum(i, j);
-      if (y < h + needAfter(j)) flush();
+      const need = h + needAfter(j);
+      if (y < need) {
+        if (need <= usableH) {
+          flush();
+        } else {
+          // a run that can never fit on a fresh page together with its
+          // requirement (very tall figures + marks + two rows) flows
+          // block-by-block, like the real booklet: figures keep their glue,
+          // the marks line keeps its two-row rule, text paras flow
+          for (; i < j; i++) {
+            const blk = blocks[i];
+            const nxt = blocks[i + 1];
+            let blkNeed = blk.h;
+            if (blk.kind === "marks" && nxt && nxt.kind === "answer") {
+              blkNeed = blk.h + (nxt.splittable ? ANS_PAD_TOP + 2 * ROW : Math.min(nxt.h, ANS_PAD_TOP + 2 * ROW));
+            } else if (blk.kind === "fig" || blk.kind === "vecgrid" || blk.glueNext) {
+              blkNeed = blk.h + (nxt && nxt.kind !== "answer" ? nxt.h : 0);
+            }
+            if (y < blkNeed && cur.length) flush();
+            cur.push(blk);
+            y -= blk.h;
+          }
+          continue;
+        }
+      }
       cur.push(...blocks.slice(i, j));
       y -= h;
       i = j;
@@ -802,103 +939,195 @@ function roundRect(ctx: Ctx, x: number, yTop: number, w: number, h: number, r: n
  * arms ~15pt, 0.5pt — measured from the original (doubled 0.5pt hairlines).
  */
 function cropMark(ctx: Ctx, cx: "left" | "right", cy: "top" | "bottom") {
-  const arm = 15.3;
-  const gap = 1.6;
+  const arm = 14.2;                              // inward arm length (measured 14.2)
   const ex = cx === "right" ? PAGE_W : 0;        // page edge x
   const ey = cy === "top" ? 0 : PAGE_H;          // page edge y
-  const yLine = ey + (cy === "top" ? 0.29 : -0.29);
-  const xLine = ex + (cx === "right" ? -0.29 : 0.29);
+  const yLine = cy === "top" ? 0.2 : PAGE_H - 0.29;   // horizontal arm sits 0.2 inside the edge
   const dirIn = cx === "right" ? -1 : 1;
   const dirYIn = cy === "top" ? 1 : -1;
-  // horizontal arm split around the vertical crossing
+  // horizontal hairline (0.5pt), inward arm with ~1.2pt gap at the crossing;
+  // the outward arm runs off-page and is clipped
   ctx.page.drawLine({
-    start: { x: ex + dirIn * gap, y: ty(yLine) },
-    end: { x: ex + dirIn * (gap + arm), y: ty(yLine) },
+    start: { x: ex + dirIn * 1.2, y: ty(yLine) },
+    end: { x: ex + dirIn * (1.2 + arm), y: ty(yLine) },
     thickness: 0.5, color: BLACK,
   });
   ctx.page.drawLine({
-    start: { x: ex - dirIn * gap, y: ty(yLine) },
-    end: { x: ex - dirIn * (gap + arm), y: ty(yLine) },
+    start: { x: ex - dirIn * 1.2, y: ty(yLine) },
+    end: { x: ex - dirIn * (1.2 + arm), y: ty(yLine) },
     thickness: 0.5, color: BLACK,
   });
-  // vertical arm split around the horizontal crossing
-  ctx.page.drawLine({
-    start: { x: xLine, y: ty(ey + dirYIn * gap) },
-    end: { x: xLine, y: ty(ey + dirYIn * (gap + arm)) },
-    thickness: 0.5, color: BLACK,
-  });
-  ctx.page.drawLine({
-    start: { x: xLine, y: ty(ey - dirYIn * gap) },
-    end: { x: xLine, y: ty(ey - dirYIn * (gap + arm)) },
-    thickness: 0.5, color: BLACK,
-  });
-}
-
-function pseudoBarcode(ctx: Ctx, xc: number, yTop: number, width: number, height: number, seed: string) {
-  let s = 0;
-  for (let i = 0; i < seed.length; i++) s = (s * 31 + seed.charCodeAt(i)) >>> 0;
-  const rnd = () => { s = (s * 1103515245 + 12345) >>> 0; return ((s >> 8) & 0x7f) / 0x7f; };
-  let x = xc - width / 2;
-  const end = xc + width / 2;
-  while (x < end) {
-    const bw = [1, 1, 1.6, 2.4, 1, 3][Math.min(5, Math.floor(rnd() * 6))];
-    if (rnd() > 0.28) ctx.page.drawRectangle({ x, y: ty(yTop + height), width: Math.min(bw, end - x), height, color: BLACK });
-    x += bw + (rnd() > 0.5 ? 1 : 1.8);
+  // vertical arm: DOUBLED 0.5pt hairlines straddling the page edge (measured
+  // x = edge−0.28 / edge+0.22), inward 14.2pt with a 1.0pt gap at the crossing
+  for (const dx of [-0.28, 0.22]) {
+    const xv = ex + dx;
+    ctx.page.drawLine({
+      start: { x: xv, y: ty(ey + dirYIn * 1.2) },
+      end: { x: xv, y: ty(ey + dirYIn * 15.4) },
+      thickness: 0.5, color: BLACK,
+    });
   }
 }
 
+/* ---------------------------------------------------- Code 39 (phase 3 F2)
+ * The real booklet prints its footer code with the BarCode39cHR font — a
+ * genuine Code 39 symbology.  Measured from the June 2021 vectors: narrow
+ * ≈1.0pt, wide ≈3.1pt, inter-character gap = narrow, bars 20.4pt tall
+ * (41.3pt on the cover), human-readable digits spread beneath at pitch
+ * width/(n+2).  Encoding per ISO/IEC 16388: nine elements per character
+ * (5 bars, 4 spaces), exactly three wide; digits carry their wide space in
+ * position 2, letters position 1/3/4 by group, start/stop '*' has bars
+ * N N W W N and space position 1 wide. */
+type C39Pattern = { bars: number[]; spaces: number[] };   // widths per element
+const C39_BAR_VAL: Record<number, number[]> = {           // wide-bar positions by 1..10
+  1: [1, 5], 2: [2, 5], 3: [1, 2], 4: [3, 5], 5: [1, 3],
+  6: [2, 3], 7: [4, 5], 8: [1, 4], 9: [2, 4], 10: [3, 4],
+};
+function c39Bars(value: number): number[] {
+  const wide = new Set(C39_BAR_VAL[value]);
+  return [1, 2, 3, 4, 5].map((p) => (wide.has(p) ? C39_W : C39_N));
+}
+function c39Spaces(pos: number): number[] {
+  return [1, 2, 3, 4].map((p) => (p === pos ? C39_W : C39_N));
+}
+function c39Char(ch: string): C39Pattern {
+  if (ch === "*") return { bars: c39Bars(10), spaces: c39Spaces(1) };      // start/stop
+  if (ch >= "0" && ch <= "9") return { bars: c39Bars(ch === "0" ? 10 : Number(ch)), spaces: c39Spaces(2) };
+  const c = ch.charCodeAt(0) - 64;                                        // A=1..Z=26
+  if (c >= 1 && c <= 26) {
+    const checksum = c + 9;                                               // A=10..Z=35
+    const group = checksum <= 19 ? 3 : checksum <= 29 ? 4 : 1;            // wide-space position
+    return { bars: c39Bars(((checksum - 10) % 10) + 1), spaces: c39Spaces(group) };
+  }
+  if (ch === "-") return { bars: c39Bars(1).map(() => C39_N), spaces: c39Spaces(2) };
+  throw new Error(`Code 39: unsupported character ${ch}`);
+}
+/** Code 39 bar sequence for a payload (start/stop added); returns run widths, bars first */
+function c39Runs(payload: string): { runs: number[]; total: number } {
+  const seq: number[] = [];
+  const chars = [...`*${payload}*`];
+  chars.forEach((ch, i) => {
+    const p = c39Char(ch);
+    for (let k = 0; k < 5; k++) {
+      seq.push(p.bars[k]);
+      if (k < 4) seq.push(p.spaces[k]);
+    }
+    if (i < chars.length - 1) seq.push(C39_N);                            // inter-character gap
+  });
+  return { runs: seq, total: seq.reduce((a, b) => a + b, 0) };
+}
+/** draw a Code 39 barcode with human-readable digits spread beneath (F2) */
+function drawCode39(
+  ctx: Ctx, code: string, xc: number, barsYTop: number, barsH: number,
+  digitBase: number, digitSize: number,
+) {
+  const { runs, total } = c39Runs(code);
+  let x = xc - total / 2;
+  for (let i = 0; i < runs.length; i += 2) {
+    const w = runs[i];
+    if (x + w > xc + total / 2 + 0.01) break;
+    ctx.page.drawRectangle({ x, y: ty(barsYTop + barsH), width: w, height: barsH, color: INK });
+    x += w + runs[i + 1];
+  }
+  // digits: one label per payload character, evenly spread, centred under the bars
+  const chars = [...code];
+  const pitch = total / (chars.length + 2);
+  chars.forEach((ch, i) => {
+    const cx = xc - total / 2 + (i + 1.55) * pitch;
+    T(ctx, ch, cx - ctx.fonts.carlito.widthOfTextAtSize(ch, digitSize) / 2, digitBase, digitSize, ctx.fonts.carlito, INK);
+  });
+}
+
 /** all booklet furniture on a question page: frame, strip, bars, marks, footer */
-function decorateQPPage(ctx: Ctx, pageNum: number, turnOver: boolean) {
+function decorateQPPage(ctx: Ctx, pageNum: number, turnOver: boolean, optRows: number[] = []) {
   // frame — square corners, measured grey
   ctx.page.drawRectangle({
     x: FRAME.x0, y: ty(FRAME.y1), width: FRAME.x1 - FRAME.x0, height: FRAME.y1 - FRAME.y0,
     borderColor: FRAME_C, borderWidth: 1.4,
   });
-  // ONE "DO NOT WRITE IN THIS AREA" strip per page: grey text on white,
-  // on the edge opposite the binding bars (even→right at 574, odd→left at 13)
   const even = pageNum % 2 === 0;
-  const stripX = even ? 574.2 : 12.9;
-  const stripTop = 92, stripBot = 737;
+  drawStripBand(ctx, even);
+  // "DO NOT WRITE IN THIS AREA" grey text inside the band — cap height 8.4pt
+  // (ink 574.0→582.4 in the original), i.e. ~12.8pt Carlito Bold
+  const stripX = even ? 582.4 : 21.2;
   const label = "DO NOT WRITE IN THIS AREA";
+  const stripTop = 92, stripBot = 737;
   const segH = (stripBot - stripTop - 40) / 3;
   for (let k = 0; k < 3; k++) {
     const yBase = stripBot - 14 - k * segH;
     ctx.page.drawText(label, {
-      x: stripX + 7.3, y: ty(yBase), size: 7.5, font: ctx.fonts.sansBold,
+      x: stripX, y: ty(yBase), size: 12.8, font: ctx.fonts.carlitoBold,
       color: STRIP_C, rotate: { type: "degrees", angle: 90 } as any,
     });
   }
-  // binding bars on the spine edge (mirrored by parity)
+  // binding bars on the spine edge (mirrored by parity): corner bars on every
+  // page + one scanner bar per MCQ option row (aligned to the option baseline)
   const barSide = even ? "left" : "right";
-  for (const yb of [29.4, 809]) {
+  for (const yb of BAR_Y) {
     ctx.page.drawRectangle({
-      x: barSide === "left" ? 0 : PAGE_W - 26.5, y: ty(yb + 3.5), width: 26.5, height: 3.5, color: BLACK,
+      x: barSide === "left" ? 0 : PAGE_W - 26.5, y: ty(yb + BAR_H), width: 26.5, height: BAR_H, color: BLACK,
+    });
+  }
+  for (const yy of optRows) {
+    ctx.page.drawRectangle({
+      x: barSide === "left" ? -28.3 : PAGE_W - 26.5, y: ty(yy - 3.2), width: 54.8, height: BAR_H, color: BLACK,
     });
   }
   cropMark(ctx, even ? "right" : "left", "top");
   cropMark(ctx, even ? "right" : "left", "bottom");
   // footer: page number (Myriad Bold 10 in the original; mirrored by parity),
-  // centred barcode with code line beneath, "Turn over ►" on odd pages
+  // centred Code 39 barcode with the digit line beneath, "Turn over ►" on odd pages
   const pn = String(pageNum);
-  if (even) T(ctx, pn, 52.1, 808.3, 10, ctx.fonts.sansBold, BLACK);
-  else T(ctx, pn, rightX(ctx, pn, 10, ctx.fonts.sansBold, 545.4), 808.3, 10, ctx.fonts.sansBold, BLACK);
-  pseudoBarcode(ctx, PAGE_W / 2, 799.5, 216, 26.5, `QU${pageNum}WPH`);
-  const code = `QW${String(pageNum).padStart(2, "0")}WPH11`;
-  const spaced = code.split("").join(" ");
-  T(ctx, spaced, centerX(ctx, spaced, 7.5, ctx.fonts.sans, PAGE_W / 2), 834, 7.5, ctx.fonts.sans, BLACK, 0.4);
+  if (even) T(ctx, pn, 52.1, 808.4, 10, ctx.fonts.carlitoBold, BLACK);
+  else T(ctx, pn, rightX(ctx, pn, 10, ctx.fonts.carlitoBold, 546), 808.9, 10, ctx.fonts.carlitoBold, BLACK);
+  drawCode39(ctx, paperCode(pageNum), PAGE_W / 2, BARS_Y, BARS_H, BARS_DIGIT_BASE, BARS_DIGIT_SIZE);
   if (turnOver) {
     const t = "Turn over";
-    const f = ctx.fonts.sansBoldItalic;
-    const tx = rightX(ctx, t, 12, f, 561.5);
-    T(ctx, t, tx, 828.5, 12, f, BLACK);
-    const triX = tx + f.widthOfTextAtSize(t, 12) + 4.5;
-    ctx.page.drawSvgPath("M 0 0 L 0 9 L 8 4.5 Z", { x: triX, y: ty(836.8), color: FRAME_C } as any);
+    const f = ctx.fonts.carlitoBoldItalic;
+    const tx = rightX(ctx, t, 12, f, 550.8);
+    T(ctx, t, tx, 827.9, 12, f, BLACK);
+    ctx.page.drawSvgPath("M 0 0 L 0 8.1 L 7 4.05 Z", { x: 552.3, y: ty(820.1), color: FRAME_C } as any);
   }
+}
+
+/** diamond-lattice crosshatch band behind the strip text (phase 3 F3).
+ * Two families of 45° hairlines clipped to the band rectangle. */
+function drawStripBand(ctx: Ctx, even: boolean) {
+  const { y0, y1, pitch, phase, lw } = STRIP_BAND;
+  const { x0, x1 } = even ? STRIP_BAND.even : STRIP_BAND.odd;
+  const w = x1 - x0;
+  const segs: string[] = [];
+  const clip = (xa: number, ya: number, xb: number, yb: number) => {
+    // segment (xa,ya)-(xb,yb) clipped to y in [y0,y1] (top-based, y grows down)
+    const dy = yb - ya, dx = xb - xa;
+    let t0 = 0, t1 = 1;
+    if (dy !== 0) {
+      let ta = (y0 - ya) / dy, tb = (y1 - ya) / dy;
+      if (ta > tb) [ta, tb] = [tb, ta];
+      t0 = Math.max(t0, ta); t1 = Math.min(t1, tb);
+    }
+    if (t0 > t1) return null;
+    return [xa + dx * t0, ya + dy * t0, xa + dx * t1, ya + dy * t1];
+  };
+  // family ↘ : left-edge intercepts every pitch; family ↗ offset by the measured
+  // phase so a horizontal scanline crosses the pairs 1.05 / 2.79 apart, as in the
+  // real booklet's pattern fill
+  for (let y = y0 - w; y < y1 + w; y += pitch) {
+    const c = clip(x0, y, x1, y + w);
+    if (c) segs.push(`M ${c[0].toFixed(2)} ${c[1].toFixed(2)} L ${c[2].toFixed(2)} ${c[3].toFixed(2)}`);
+  }
+  for (let y = y0 - w + phase; y < y1 + w; y += pitch) {
+    const c = clip(x0, y + w, x1, y);
+    if (c) segs.push(`M ${c[0].toFixed(2)} ${c[1].toFixed(2)} L ${c[2].toFixed(2)} ${c[3].toFixed(2)}`);
+  }
+  ctx.page.drawSvgPath(segs.join(" "), {
+    x: 0, y: PAGE_H, borderColor: LATTICE_C, borderWidth: lw,
+  } as any);
 }
 
 /* ---------------------------------------------------------- QP rendering */
 
-function renderQPBlocks(ctx: Ctx, blocks: Block[]) {
+function renderQPBlocks(ctx: Ctx, blocks: Block[], optRows: number[] = []) {
   for (const b of blocks) {
     switch (b.kind) {
       case "secHead": {
@@ -956,6 +1185,30 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[]) {
       }
       case "fig": {
         ctx.page.drawImage(b.img, { x: b.x, y: ty(ctx.y + FIG_PAD_TOP + b.dh), width: b.dw, height: b.dh });
+        if (b.credit) {
+          // photo credit: 10pt serif, right-aligned at the measured stop, 16.2pt below the image
+          T(ctx, b.credit, rightX(ctx, b.credit, 10, ctx.fonts.serif, CREDIT_RIGHT),
+            ctx.y + FIG_PAD_TOP + b.dh + (CREDIT_RISE - 2), 10, ctx.fonts.serif, INK);
+        }
+        ctx.y += b.h;
+        break;
+      }
+      case "vecgrid": {
+        // scaled-drawing lattice redrawn as vectors (phase 4)
+        const g = b.spec;
+        const nCols = Math.round(g.w / g.pitch);
+        const nRows = Math.round(g.h / g.pitch);
+        const top = ctx.y + FIG_PAD_TOP;
+        for (let c = 0; c <= nCols; c++) {
+          const x = b.x + c * g.pitch;
+          const lw = c === 0 || c === nCols ? g.border : c % g.majorEvery === 0 ? g.major : g.minor;
+          ctx.page.drawLine({ start: { x, y: ty(top) }, end: { x, y: ty(top + g.h) }, thickness: lw, color: rgb(g.grey, g.grey, g.grey + 0.005) });
+        }
+        for (let r = 0; r <= nRows; r++) {
+          const y = top + r * g.pitch;
+          const lw = r === 0 || r === nRows ? g.border : r % g.majorEvery === 0 ? g.major : g.minor;
+          ctx.page.drawLine({ start: { x: b.x, y: ty(y) }, end: { x: b.x + g.w, y: ty(y) }, thickness: lw, color: rgb(g.grey, g.grey, g.grey + 0.005) });
+        }
         ctx.y += b.h;
         break;
       }
@@ -965,6 +1218,7 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[]) {
         b.options.forEach((o, k) => {
           const lines = wrapRuns(tokenizeBold(sanitize(o.text), false), ctx.fonts, BODY, RIGHT - OPT_TEXT_X);
           drawBox(ctx, OPT_BOX_X, yy, false);
+          optRows.push(yy);                        // phase 3: scanner bar beside every option row
           T(ctx, o.letter, OPT_LETTER_X, yy, BODY, ctx.fonts.serifBold, INK);
           lines.forEach((line, li) => {
             drawRunsAt(ctx, line, OPT_TEXT_X, yy + li * LH, BODY, INK);
@@ -975,7 +1229,10 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[]) {
         break;
       }
       case "optsFig": {
-        ctx.page.drawImage(b.img, { x: 57.5, y: ty(ctx.y + 12 + b.dh), width: b.dw, height: b.dh });
+        ctx.page.drawImage(b.img, { x: b.x, y: ty(ctx.y + 12 + b.dh), width: b.dw, height: b.dh });
+        // scanner bars ride the option rows INSIDE the crop (fractions measured
+        // from the crop's checkbox ink); baseline = row bottom + 0.3pt
+        for (const fr of b.optFracs ?? []) optRows.push(ctx.y + 12 + fr * b.dh + 0.3);
         ctx.y += b.h;
         break;
       }
@@ -1032,121 +1289,168 @@ function minutesLabel(totalMarks: number): string {
 }
 
 const COVER_INSTR: string[] = [
-  "**Use black** ink or ball-point pen.",
-  "Fill in the boxes at the top of this page with your name, centre number and candidate number.",
+  "Use **black** ink or ball-point pen.",
+  "**Fill in the boxes** at the top of this page with your name, centre number and candidate number.",
   "Answer **all** questions.",
-  "Answer the questions in the spaces provided \u2013 **there may be more space than you need**.",
+  "Answer the questions in the spaces provided \u2013 *there may be more space than you need*.",
   "**Show all your working** in calculations and include units where appropriate.",
 ];
 const COVER_INFO = (total: number): string[] => [
   `The total mark for this paper is ${total}.`,
-  "The marks for **each** question are shown in brackets \u2013 use this as a guide as to how much time to spend on each question.",
-  "In questions marked with an asterisk (*), marks will be awarded for your ability to structure your answer logically showing how the points that you make are related or follow on from each other where appropriate.",
+  "The marks for **each** question are shown in brackets \u2013 *use this as a guide as to how much time to spend on each question*.",
+  "In questions marked with an **asterisk** (*), marks will be awarded for your ability to structure your answer logically showing how the points that you make are related or follow on from each other where appropriate.",
   "The list of data, formulae and relationships is printed at the end of this booklet.",
 ];
 const COVER_ADVICE: string[] = [
   "Read each question carefully before you start to answer it.",
   "Try to answer every question.",
   "Check your answers if you have time at the end.",
-  "**Good luck with your examination**.",
+  "Good luck with your examination.",
 ];
 
 function coverBulletBlock(ctx: Ctx, header: string, bullets: string[], yTop: number): number {
-  const sans = ctx.fonts.sans, sansB = ctx.fonts.sansBold;
-  T(ctx, header, 96.4, yTop, 14, sansB, INK);          // measured: 14pt semibold header
-  let y = yTop + 20;
+  const car = ctx.fonts.carlito, carB = ctx.fonts.carlitoBold, carI = ctx.fonts.carlitoItalic;
+  T(ctx, header, 96.4, yTop, 14, carB, INK);          // measured: 14pt semibold header
+  let y = yTop + 20;                                   // measured: header → first bullet +20
   for (const b of bullets) {
-    const words = tokenizeBold(b, true);
+    const words = coverRuns(b);
     const lines = wrapRuns(words, ctx.fonts, 12, 520 - 111.4);
-    T(ctx, "\u2022", 96.4, y, 12, sansB, INK);          // measured: 12pt text, 15pt pitch
+    // measured bullet: 9pt filled circle centred (103.3, baseline+1.4)
+    ctx.page.drawCircle({ x: 103.3, y: ty(y + 1.4), size: 4.5, color: INK });
     lines.forEach((line, li) => {
       let cx = 111.4;
       for (const r of line) {
         const fs = r.sup || r.sub ? 12 * SCRIPT_SCALE : 12;
         const dy = r.sup ? -12 * SUP_RISE : r.sub ? 12 * SUB_DROP : 0;
-        const f = r.fb ? ctx.fonts.fallback : r.b ? sansB : sans;
+        const f = r.fb ? ctx.fonts.fallback : r.b ? carB : r.i ? carI : car;
         T(ctx, r.text, cx, y + li * 15 + dy, fs, f, INK);
-        cx += advWidth(r, sans, sansB, ctx.fonts.fallback, 12);
+        cx += (r.fb ? ctx.fonts.fallback : r.b ? carB : r.i ? carI : car).widthOfTextAtSize(r.text, fs);
       }
     });
-    y += Math.max(1, lines.length) * 15 + 2.2;
+    y += Math.max(1, lines.length) * 15;               // measured: 15pt line pitch, no extra gap between bullets
   }
-  return y + 15;
+  return y + 15;                                       // measured: 30pt from last baseline (y already holds one pitch)
+}
+
+/** cover bullet tokenizer: **bold** and *italic* runs over the shared script pipeline */
+function coverRuns(text: string): Run[][] {
+  const segsRaw: Array<{ t: string; b: boolean; i: boolean }> = [];
+  const boldParts = text.split("**");
+  boldParts.forEach((p, i) => {
+    if (!p) return;
+    if (i % 2 === 1) segsRaw.push({ t: p, b: true, i: false });
+    else {
+      const itParts = p.split("*");
+      itParts.forEach((q, j) => { if (q) segsRaw.push({ t: q, b: false, i: j % 2 === 1 }); });
+    }
+  });
+  const words: Run[][] = [];
+  let cur: Run[] = [];
+  const flushWord = () => { if (cur.length) { words.push(cur); cur = []; } };
+  const flushSpace = () => { flushWord(); words.push([{ text: " ", sup: false, sub: false, fb: false }]); };
+  for (const s of segsRaw) {
+    for (const seg of parseSegments(s.t)) {
+      for (const p of seg.text.split(/(\s+)/)) {
+        if (!p) continue;
+        if (/^\s+$/.test(p)) flushSpace();
+        else cur.push({ text: p, sup: seg.sup, sub: seg.sub, fb: needsFallback(p), b: s.b, i: s.i });
+      }
+    }
+  }
+  flushWord();
+  return words;
 }
 
 function drawCoverQp(ctx: Ctx, totalMarks: number) {
   cropMark(ctx, "left", "top");
   cropMark(ctx, "left", "bottom");
-  for (const yb of [29.3, 809]) {
-    ctx.page.drawRectangle({ x: PAGE_W - 26.5, y: ty(yb + 3.5), width: 26.5, height: 3.5, color: BLACK });
+  for (const yb of BAR_Y) {
+    ctx.page.drawRectangle({ x: PAGE_W - 26.5, y: ty(yb + BAR_H), width: 26.5, height: BAR_H, color: BLACK });
   }
-  const sans = ctx.fonts.sans, sansB = ctx.fonts.sansBold, serif = ctx.fonts.serif;
-  // outer details box
-  roundRect(ctx, 97.2, 37.1, 534.5 - 97.2, 358.3 - 37.1, 10, 2, GRAY6);
-  T(ctx, "Please check the examination details below before entering your candidate information",
-    centerX(ctx, "Please check the examination details below before entering your candidate information", 9, sansB), 48, 9, sansB, INK);
+  const car = ctx.fonts.carlito, carB = ctx.fonts.carlitoBold, carBI = ctx.fonts.carlitoBoldItalic;
+  // outer details box — square corners (measured: no curve items in the original)
+  ctx.page.drawRectangle({
+    x: 97.2, y: ty(358.3), width: 534.5 - 97.2, height: 358.3 - 37.1,
+    borderColor: GRAY6, borderWidth: 2,
+  });
+  const checkLine = "Please check the examination details below before entering your candidate information";
+  T(ctx, checkLine, centerX(ctx, checkLine, 9, carB, 315.85), 50.3, 9, carB, INK);   // centred on the box (315.85)
   // candidate name row
   roundRect(ctx, 111.9, 56.8, 520.4 - 111.9, 87.2 - 56.8, 6, 2, GRAY6);
   ctx.page.drawLine({ start: { x: 360.3, y: ty(87) }, end: { x: 360.3, y: ty(57) }, thickness: 2, color: GRAY6 });
   roundRect(ctx, 117.5, 62, 354 - 117.5, 21.5, 5, 1.2, GRAY6, rgb(1, 1, 1));
   roundRect(ctx, 366.5, 62, 514.5 - 366.5, 21.5, 5, 1.2, GRAY6, rgb(1, 1, 1));
-  T(ctx, "Candidate surname", 123, 66.5, 9, sans, INK);
-  T(ctx, "Other names", 372, 66.5, 9, sans, INK);
-  // awarding-body wordmark (measured: 22pt + 14pt second line, baselines 103/117.5)
-  T(ctx, "Quanta", 116.4, 103, 22, sansB, INK);
-  T(ctx, "Topical Paper Engine", 116.8, 117.8, 14, sansB, INK);
-  // centre / candidate numbers (measured: 11pt labels, baseline 98.5)
-  T(ctx, "Centre Number", 287.7, 98.5, 11, sans, INK);
+  T(ctx, "Candidate surname", 123, 68.2, 9, car, INK);
+  T(ctx, "Other names", 367.5, 68.2, 9, car, INK);
+  // awarding-body wordmark — three bold lines (measured baselines 107.7/120.5/133.5)
+  let wmSize = 22;
+  while (carB.widthOfTextAtSize("Quanta Examinations", wmSize) > 168 && wmSize > 12) wmSize -= 1;
+  T(ctx, "Quanta Examinations", 116.4, 107.7, wmSize, carB, INK);
+  T(ctx, "International", 116.4, 120.5, 14, carB, INK);
+  T(ctx, "Advanced Level", 116.4, 133.5, 14, carB, INK);
+  // centre / candidate numbers (measured: 11pt labels, baseline 100.7)
+  T(ctx, "Centre Number", 286.7, 100.7, 11, car, INK);
   roundRect(ctx, 287.7, 104.9, 408.4 - 287.7, 132.9 - 104.9, 4, 2, GRAY6);
   for (const dx of [312.2, 336.2, 360.2, 384.1]) ctx.page.drawLine({ start: { x: dx, y: ty(132.5) }, end: { x: dx, y: ty(105.3) }, thickness: 2, color: GRAY6 });
-  T(ctx, "Candidate Number", 418.4, 98.5, 11, sans, INK);
+  T(ctx, "Candidate Number", 417.8, 100.7, 11, car, INK);
   roundRect(ctx, 418.4, 104.9, 520.4 - 418.4, 132.9 - 104.9, 4, 2, GRAY6);
   for (const dx of [443.7, 469.4, 495.1]) ctx.page.drawLine({ start: { x: dx, y: ty(132.5) }, end: { x: dx, y: ty(105.3) }, thickness: 2, color: GRAY6 });
-  // time row + paper reference
-  T(ctx, "Time", 119.5, 163.5, 12, sansB, INK);
-  T(ctx, minutesLabel(totalMarks), 152.5, 163.5, 12, sans, INK);
-  ctx.page.drawRectangle({ x: 305, y: ty(178.7), width: 520.4 - 305, height: 178.7 - 141.9, color: DARK });
-  ctx.page.drawLine({ start: { x: 111.4, y: ty(178.7) }, end: { x: 300, y: ty(178.7) }, thickness: 2, color: GRAY6 });
-  T(ctx, "Paper", 313, 158, 12, sansB, rgb(1, 1, 1));
-  T(ctx, "reference", 313, 172, 12, sansB, rgb(1, 1, 1));
+  // title block box (measured 111.8,142 → 520.2,296.6, rounded)
+  roundRect(ctx, 111.8, 142, 520.2 - 111.8, 296.6 - 142, 8, 2, GRAY6);
+  // paper reference: white label box + dark code box (rounded top-right corner)
+  roundRect(ctx, 303, 141.9, 369.9 - 303, 178.7 - 141.9, 5, 2, GRAY6, rgb(1, 1, 1));
+  ctx.page.drawSvgPath("M 369.9 141.9 L 510.3 141.9 A 10 10 0 0 1 520.3 151.9 L 520.3 178.7 L 369.9 178.7 Z",
+    { x: 0, y: PAGE_H, color: DARK } as any);
+  T(ctx, "Time", 119.5, 166, 12, carB, INK);
+  T(ctx, minutesLabel(totalMarks), 151.7, 166, 12, car, INK);
+  T(ctx, "Paper", 313.5, 158.5, 12, carB, BLACK);
+  T(ctx, "reference", 313.5, 172.5, 12, carB, BLACK);
   const code = "WPH11/01";
   let cs = 29;                                       // measured 29pt
-  while (sansB.widthOfTextAtSize(code, cs) > 150 && cs > 16) cs -= 1;
-  T(ctx, code, centerX(ctx, code, cs, sansB, 444), 166, cs, sansB, rgb(1, 1, 1));
-  // measured: two 17pt squares (light + dark) flush under the ref box right end
-  ctx.page.drawRectangle({ x: 485.9, y: ty(195.2), width: 17.1, height: 17.2, color: rgb(0.82, 0.83, 0.83) });
-  ctx.page.drawRectangle({ x: 503.0, y: ty(195.2), width: 17.1, height: 17.2, color: rgb(0.34, 0.35, 0.36) });
-  // title block (measured baselines 199.5 / 224.5 / 243)
-  T(ctx, "Physics", 119.5, 199.5, 24, sansB, INK);
-  T(ctx, "International Advanced Subsidiary/Advanced Level", 119.5, 224.5, 16, sansB, INK);
-  T(ctx, "UNIT 1: Mechanics and Materials", 119.7, 243, 18, sansB, INK);
+  while (carB.widthOfTextAtSize(code, cs) > 140 && cs > 16) cs -= 1;
+  T(ctx, code, centerX(ctx, code, cs, carB, 444.9), 171.9, cs, carB, rgb(1, 1, 1));
+  // triangle ticks: two 17.1pt squares (light + dark) with contrasting triangles
+  ctx.page.drawRectangle({ x: 485.9, y: ty(195.2), width: 17.1, height: 17.2, color: TICK_LIGHT });
+  ctx.page.drawRectangle({ x: 503.0, y: ty(195.2), width: 17.1, height: 17.2, color: DARK });
+  ctx.page.drawSvgPath("M 490.6 190.9 L 498.3 190.9 L 494.45 183.1 Z", { x: 0, y: PAGE_H, color: DARK } as any);
+  ctx.page.drawSvgPath("M 507.6 190.9 L 515.4 190.9 L 511.5 183.1 Z", { x: 0, y: PAGE_H, color: TICK_LIGHT } as any);
+  // title block (measured baselines 205.4 / 228.4 / 247.5)
+  T(ctx, "Physics", 119.5, 205.4, 24, carB, INK);
+  T(ctx, "International Advanced Subsidiary/Advanced Level", 119.5, 228.4, 16, carB, INK);
+  const unitLabel = "UNIT 1: ";
+  T(ctx, unitLabel, 119.7, 247.5, 18, carB, INK);
+  T(ctx, "Mechanics and Materials", 119.7 + carB.widthOfTextAtSize(unitLabel, 18) - 1.5, 247.5, 16, carB, INK);
   // you must have / total marks
   roundRect(ctx, 111.8, 303, 457.9 - 111.8, 351.2 - 303, 6, 2, GRAY6);
-  T(ctx, "You must have:", 118.4, 314, 12, sansB, INK);
-  T(ctx, "Scientific calculator", 118.4, 328.5, 12, sans, INK);
+  T(ctx, "You must have:", 118.4, 316.7, 12, carB, INK);
+  T(ctx, "Scientific calculator", 118.4, 331.1, 12, car, INK);
   roundRect(ctx, 464.3, 303, 520.4 - 464.3, 351.2 - 303, 6, 2, GRAY6);
-  T(ctx, "Total Marks", 468.3, 313, 10, sans, INK);
-  // instructions / information / advice (measured: header baseline 375)
-  let y = 375;
+  T(ctx, "Total Marks", 468.3, 315.9, 10, car, INK);
+  // instructions / information / advice (measured: first header baseline 378.2)
+  let y = 378.2;
   y = coverBulletBlock(ctx, "Instructions", COVER_INSTR, y);
   y = coverBulletBlock(ctx, "Information", COVER_INFO(totalMarks), y);
   y = coverBulletBlock(ctx, "Advice", COVER_ADVICE, y);
-  // bottom-left publication box: dashed outer + solid inner, code + barcode + copyright
+  // bottom-left publication box: code + question copyright + press code
   ctx.page.drawRectangle({ x: 28.8, y: ty(812), width: 123.2 - 28.8, height: 812 - 762.8, borderColor: BLACK, borderWidth: 1 });
   ctx.page.drawRectangle({ x: 30.4, y: ty(810.4), width: 121.6 - 30.4, height: 810.4 - 764.4, borderColor: BLACK, borderWidth: 0.7, borderDashArray: [0.4, 3], borderDashPhase: 1.5 } as any);
-  T(ctx, "QUANTA", 36, 776, 12, sansB, INK);
-  pseudoBarcode(ctx, 76, 780, 74, 13, "QUANTACOVER");
-  T(ctx, "Questions \u00a9 Pearson Education Ltd.", 36, 800, 6.5, sans, INK);
-  // bottom-right: turn over + brand block (logo tile + wordmark)
+  T(ctx, PUB_CODE, 36, 784, 20, car, INK);
+  T(ctx, "Questions \u00a9 Pearson Education Ltd", 36, 793.8, 5.5, car, INK);
+  T(ctx, "\u00a9 2026 Quanta Topical Papers", 36, 800.2, 5.5, car, INK);
+  T(ctx, "1/1/1/1/", 36, 806.4, 7, car, INK);
+  // bottom-centre: the same Code 39 barcode the interior pages carry, taller
+  drawCode39(ctx, paperCode(1), PAGE_W / 2, COVER_BARS_Y, COVER_BARS_H, COVER_DIGIT_BASE, COVER_DIGIT_SIZE);
+  // bottom-right: turn over + single brand mark (logo tile + wordmark)
   const t = "Turn over";
-  const f = ctx.fonts.sansBoldItalic;
-  const tx = rightX(ctx, t, 12, f, 546) - 10;
-  T(ctx, t, tx, 741, 12, f, INK);
-  ctx.page.drawSvgPath("M 0 0 L 0 9 L 8 4.5 Z", { x: tx + f.widthOfTextAtSize(t, 12) + 6, y: ty(749.3), color: FRAME_C } as any);
+  const f = carBI;
+  const tx = rightX(ctx, t, 12, f, 545.5);
+  T(ctx, t, tx, 741.4, 12, f, INK);
+  ctx.page.drawSvgPath("M 0 0 L 0 8.2 L 7 4.1 Z", { x: 547, y: ty(733.2), color: FRAME_C } as any);
   roundRect(ctx, 502.8, 754.3, 32, 35.7, 4, 0, BLACK, BLACK);
-  T(ctx, "Q", centerX(ctx, "Q", 20, sansB, 518.8), 781, 20, sansB, rgb(1, 1, 1));
-  const wm = "QUANTA";
-  T(ctx, wm, centerX(ctx, wm, 10.5, sansB, 518.8), 804, 10.5, sansB, INK);
+  T(ctx, "Q", centerX(ctx, "Q", 26, carB, 518.8), 783.4, 26, carB, rgb(1, 1, 1));
+  let qs = 20;
+  while (carB.widthOfTextAtSize("QUANTA", qs) > 71 && qs > 12) qs -= 0.5;
+  T(ctx, "QUANTA", centerX(ctx, "QUANTA", qs, carB, 518.8), 806.1, qs, carB, INK);
 }
 
 /* ------------------------------------------- list of data, formulae and relationships */
@@ -1760,7 +2064,48 @@ function drawMsCover(ctx: Ctx, dateLabel: string) {
   T(ctx, "Topical Paper: Mechanics and Materials", 60, 356, 15, sans, TEAL);
 }
 
-/* ------------------------------------------------------------------ main */
+/* --------------------------------------------- option-row detection (phase 3)
+ * The bank stores MCQ options with recovered mathematics as pixel crops
+ * (optionsFigure). The real booklet typesets those options and prints a
+ * scanner bar beside each row, so the renderer locates the checkbox ink
+ * inside each crop: the boxes sit at the crop's left edge (x ≤ 15pt), one
+ * per option, and a checkbox's bottom border is 0.3pt above its baseline.
+ * Returns per-option baselines as a fraction of the crop height. */
+async function optionRowFracs(png: Uint8Array): Promise<number[] | null> {
+  try {
+    const sharp = (await import("sharp")).default;
+    const { data, info } = await sharp(Buffer.from(png)).greyscale().raw().toBuffer({ resolveWithObject: true });
+    const w: number = info.width, h: number = info.height;
+    const winW = Math.min(40, w);                     // checkbox column only
+    const dark: boolean[] = [];
+    for (let y = 0; y < h; y++) {
+      let c = 0;
+      for (let x = 0; x < winW; x++) if (data[y * w + x] < 140) c++;
+      dark.push(c > 0);
+    }
+    const bands: Array<[number, number]> = [];
+    let s = -1;
+    for (let y = 0; y < h; y++) {
+      if (dark[y] && s < 0) s = y;
+      if (!dark[y] && s >= 0) { bands.push([s, y - 1]); s = -1; }
+    }
+    if (s >= 0) bands.push([s, h - 1]);
+    if (!bands.length) return null;
+    // merge bands closer than 25px (antialiasing splits); a checkbox is one band
+    const clusters: Array<[number, number]> = [];
+    let cs = bands[0][0], ce = bands[0][1];
+    for (let i = 1; i < bands.length; i++) {
+      if (bands[i][0] - ce < 25) ce = bands[i][1];
+      else { clusters.push([cs, ce]); cs = bands[i][0]; ce = bands[i][1]; }
+    }
+    clusters.push([cs, ce]);
+    return clusters.map(([, b]) => (b + 1) / h);
+  } catch {
+    return null;
+  }
+}
+
+/* --------------------------------------------------------------- main */
 
 function collectFigurePaths(q: Question): string[] {
   const paths: string[] = [];
@@ -1772,6 +2117,56 @@ function collectFigurePaths(q: Question): string[] {
   if (q.optionsFigure) paths.push(q.optionsFigure.path);
   for (const row of q.ms?.rows ?? []) for (const mp of row.markingPoints ?? []) if (mp.image) paths.push(mp.image);
   return paths;
+}
+
+/** all QP figure records of a question (stem + parts + subparts) */
+function collectQuestionFigures(q: Question): Array<{ path: string; rect?: number[] | null; page?: number }> {
+  const out: Array<{ path: string; rect?: number[] | null; page?: number }> = [];
+  for (const f of q.stem?.figures ?? []) out.push(f as any);
+  for (const p of q.parts ?? []) {
+    for (const f of (p as Part).figures ?? []) out.push(f as any);
+    for (const sp of (p as Part).subparts ?? []) for (const f of sp.figures ?? []) out.push(f as any);
+  }
+  return out;
+}
+
+/** does the container crop's ink at the contained rect actually match the
+ * contained crop's ink? (5px-block ink-presence agreement ≥ 0.85) */
+async function inkAgrees(
+  aPath: string, aRect: number[], bPath: string, bRect: number[],
+  rawBytes: Map<string, Uint8Array>,
+): Promise<boolean> {
+  const ab = rawBytes.get(aPath), bb = rawBytes.get(bPath);
+  if (!ab || !bb) return false;
+  try {
+    const sharp = (await import("sharp")).default;
+    const A = await sharp(Buffer.from(ab)).greyscale().raw().toBuffer({ resolveWithObject: true });
+    const B = await sharp(Buffer.from(bb)).greyscale().raw().toBuffer({ resolveWithObject: true });
+    const aw = A.info.width, ah = A.info.height;
+    const bw = B.info.width, bh = B.info.height;
+    // same pipeline zoom: px = source-pt × ZOOM, so the offset is a pure translation
+    const ox = Math.round((bRect[0] - aRect[0]) * ZOOM);
+    const oy = Math.round((bRect[1] - aRect[1]) * ZOOM);
+    const STEP = 5;
+    let match = 0, total = 0;
+    const inkAt = (data: Uint8Array, W: number, H: number, x: number, y: number, w: number, h: number) => {
+      for (let yy = Math.max(0, y); yy < Math.min(H, y + h); yy++)
+        for (let xx = Math.max(0, x); xx < Math.min(W, x + w); xx++)
+          if (data[yy * W + xx] < 200) return true;
+      return false;
+    };
+    for (let by = 0; by < bh; by += STEP) {
+      for (let bx = 0; bx < bw; bx += STEP) {
+        const bInk = inkAt(B.data, bw, bh, bx, by, STEP, STEP);
+        const aInk = inkAt(A.data, aw, ah, ox + bx, oy + by, STEP, STEP);
+        total++;
+        if (aInk === bInk) match++;
+      }
+    }
+    return total > 10 && match / total >= 0.85;
+  } catch {
+    return false;
+  }
 }
 
 export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Promise<Uint8Array> {
@@ -1794,14 +2189,18 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
     // subsetting (pdf-lib's fontkit subsetting collides glyph codes across drawText calls).
     carlito: await doc.embedFont(await readFont("/home/z/my-project/assets/fonts/Carlito-Regular-noGSUB.ttf"), { subset: false }),
     carlitoBold: await doc.embedFont(await readFont("/home/z/my-project/assets/fonts/Carlito-Bold-noGSUB.ttf"), { subset: false }),
+    carlitoItalic: await doc.embedFont(await readFont("/home/z/my-project/assets/fonts/Carlito-Italic-noGSUB.ttf"), { subset: false }),
+    carlitoBoldItalic: await doc.embedFont(await readFont("/home/z/my-project/assets/fonts/Carlito-BoldItalic-noGSUB.ttf"), { subset: false }),
     fallback: await doc.embedFont(await readFont(`${F_DEJAVU}DejaVuSans.ttf`), { subset: true }),
   };
 
   const assets = new Map<string, Asset>();
   const rects = new Map<string, number[] | null>();
   const paths = new Set<string>();
+  const optFigPaths = new Set<string>();
   for (const q of questions) {
     for (const p of collectFigurePaths(q)) paths.add(p);
+    if (q.optionsFigure && !(q.options.length === 4)) optFigPaths.add(q.optionsFigure.path);
     for (const f of q.stem?.figures ?? []) rects.set(f.path, f.rect ?? null);
     for (const p of q.parts ?? []) {
       for (const f of p.figures ?? []) rects.set(f.path, f.rect ?? null);
@@ -1809,12 +2208,66 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
     }
     if (q.optionsFigure) rects.set(q.optionsFigure.path, q.optionsFigure.rect ?? null);
   }
+  const optFracsByPath = new Map<string, number[]>();
+  const rawBytes = new Map<string, Uint8Array>();
   for (const p of paths) {
     try {
-      const bytes = await fs.readFile(`/home/z/my-project/public${p}`);
+      let bytes = await fs.readFile(`/home/z/my-project/public${p}`);
+      if (optFigPaths.has(p)) {
+        const fracs = await optionRowFracs(bytes);
+        if (fracs && fracs.length) optFracsByPath.set(p, fracs);
+      }
+      // phase 4: crops that carry a clipped "(Source: …)" line in their pixels
+      // are trimmed just above the credit; the credit prints as real text
+      const cut = CREDIT_BAKED[p];
+      if (cut !== undefined) {
+        const rect = rects.get(p);
+        if (rect && rect.length === 4) {
+          const sharp = (await import("sharp")).default;
+          const meta = await sharp(Buffer.from(bytes)).metadata();
+          const cutRow = Math.round((cut - rect[1] - 2.5) * ZOOM);
+          const height = Math.min(meta.height ?? 0, Math.max(10, cutRow));
+          if (height > 10 && height < (meta.height ?? 0)) {
+            bytes = await sharp(Buffer.from(bytes)).extract({ left: 0, top: 0, width: meta.width, height }).png().toBuffer();
+            rects.set(p, [rect[0], rect[1], rect[2], rect[1] + height / ZOOM]);
+          }
+        }
+      }
+      rawBytes.set(p, bytes);
       const img = await doc.embedPng(bytes);
       assets.set(p, { img, w: img.width, h: img.height });
     } catch { /* missing figure — skip; QA validated presence */ }
+  }
+
+  // phase 4: a crop fully contained in a sibling crop of the same question is
+  // dropped only when the container's pixels agree (kills the duplicated
+  // "Not to scale" boxes cut both standalone and inside the diagram)
+  if (questions.length > 1) {
+    const dropped = new Set<string>();
+    for (const q of questions) {
+      const figs = collectQuestionFigures(q);
+      for (const a of figs) {
+        for (const b of figs) {
+          if (a === b || !a.rect || !b.rect || a.rect.length !== 4 || b.rect.length !== 4) continue;
+          if ((a.page ?? -1) !== (b.page ?? -2)) continue;
+          const [ax0, ay0, ax1, ay1] = a.rect, [bx0, by0, bx1, by1] = b.rect;
+          const contained = ax0 <= bx0 + 0.5 && ay0 <= by0 + 0.5 && ax1 >= bx1 - 0.5 && ay1 >= by1 - 0.5
+            && (ax0 !== bx0 || ay0 !== by0 || ax1 !== bx1 || ay1 !== by1);
+          if (!contained || dropped.has(b.path)) continue;
+          if (await inkAgrees(a.path, a.rect, b.path, b.rect, rawBytes)) dropped.add(b.path);
+        }
+      }
+    }
+    if (dropped.size) {
+      const keep = (f: { path: string }) => !dropped.has(f.path);
+      for (const q of questions) {
+        if (q.stem?.figures) q.stem.figures = q.stem.figures.filter(keep);
+        for (const p of q.parts ?? []) {
+          (p as Part).figures = ((p as Part).figures ?? []).filter(keep);
+          for (const sp of (p as Part).subparts ?? []) sp.figures = (sp.figures ?? []).filter(keep);
+        }
+      }
+    }
   }
 
   const totalMarks = questions.reduce((a, q) => a + q.totalMarks, 0);
@@ -1841,23 +2294,26 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
       const instrWords = tokenizeWithBoxes(instrText, true);
       const instrLines = wrapRuns(instrWords, fonts, BODY, 460).length;
       blocks.push({ kind: "instr", words: instrWords, h: 4 + instrLines * 14 + 10, run: "secA" });
-      mcqs.forEach((q, i) => blocks.push(...planQuestion(q, i + 1, assets, rects, fonts)));
+      mcqs.forEach((q, i) => blocks.push(...planQuestion(q, i + 1, assets, rects, fonts, optFracsByPath)));
       blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 32 });
       blocks.push({ kind: "brk", h: 0 });
     }
     if (written.length) {
       blocks.push({ kind: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 44, run: "secB" });
-      written.forEach((q, i) => blocks.push(...planQuestion(q, mcqs.length + i + 1, assets, rects, fonts)));
+      written.forEach((q, i) => blocks.push(...planQuestion(q, mcqs.length + i + 1, assets, rects, fonts, optFracsByPath)));
       blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 32 });
     }
     blocks.push({ kind: "secTotal", text: `TOTAL FOR PAPER = ${totalMarks} MARKS`, h: 16 });
 
     const usable = LIMIT - TOP_FIRST;
     const pages = paginate(blocks, usable);
+    const optRowsByPage = new Map<number, number[]>();   // doc page index → option baselines
     for (let pi = 0; pi < pages.length; pi++) {
       ctx.page = doc.addPage([PAGE_W, PAGE_H]);
       ctx.y = TOP_FIRST;
-      renderQPBlocks(ctx, pages[pi]);
+      const optRows: number[] = [];
+      renderQPBlocks(ctx, pages[pi], optRows);
+      optRowsByPage.set(pi + 1, optRows);
     }
     // formula pages: content only — decorations applied uniformly below
     const qpPageCount = doc.getPageCount();          // cover + question pages
@@ -1869,7 +2325,7 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
       const pageNum = i + 1;
       const isFormula = pageNum > qpPageCount;
       const turnOver = pageNum % 2 === 1 && pageNum !== total && !isFormula;
-      decorateQPPage(ctx, pageNum, turnOver);
+      decorateQPPage(ctx, pageNum, turnOver, optRowsByPage.get(i) ?? []);
     }
   } else {
     const now = new Date();
