@@ -1,13 +1,7 @@
 import type { Metadata } from "next";
-import { Sora, IBM_Plex_Sans, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
-
-const sora = Sora({
-  variable: "--font-sora",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 const plex = IBM_Plex_Sans({
   variable: "--font-plex",
@@ -15,8 +9,8 @@ const plex = IBM_Plex_Sans({
   weight: ["400", "500", "600"],
 });
 
-const jbmono = JetBrains_Mono({
-  variable: "--font-jbmono",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-qmono",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
@@ -40,8 +34,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${sora.variable} ${plex.variable} ${jbmono.variable} ${sourceSerif.variable} antialiased`}>
+    <html lang="en">
+      <body className={`${plex.variable} ${plexMono.variable} ${sourceSerif.variable} antialiased`}>
         {children}
         <Toaster />
       </body>
