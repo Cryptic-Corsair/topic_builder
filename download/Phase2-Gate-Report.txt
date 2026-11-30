@@ -1,0 +1,99 @@
+========================================================================
+PHASE 2 GATE — question-block flow engine (L1, L2, C4, C6)
+========================================================================
+[build] regenerating golden probe + 12-question sample ...
+
+Layer 1 — Phase 1 regression
+  PASS  A1 no raw ^/_ markup in probe QP
+  PASS  A1 no raw ^/_ markup in probe MS
+  PASS  A1 no raw ^/_ markup in sample QP
+  PASS  A1 no raw ^/_ markup in sample MS
+  PASS  A2 every probe script span is raised or lowered (none flat)
+  PASS  A3 golden unit patterns (all channels)
+  PASS  A5 probe numbering MCQ=1 / written=2 under interleaved input
+  PASS  A6 probe MS labels remapped (1, 2(a), 2(b), total 2)
+  PASS  B1 question totals parse (12 questions)
+  PASS  B2 marks sum: questions == paper total
+  PASS  B3 Section A = 4 (4 MCQs x 1 mark)
+  PASS  B4 Section A + Section B == paper
+  PASS  B5 paper total matches cover
+  PASS  B6 MS totals present for every written question (5..12)
+  PASS  B7 MS totals == QP totals per question
+  PASS  B8 every MS row label maps into paper numbering 1..12
+  PASS  B9 written labels renumbered 5(a)..12
+  PASS  B10 no '(Total for Question ...)' line starts a page
+  PASS  B11 no source cross-references survive
+  PASS  B12 neutral shared-stem wording present
+  PASS  B13 'Efficiency =' prints exactly once
+  PASS  B14 'Magnitude of resultant force =' has dotted row + trailing N
+  PASS  B15 Section A instruction adapts to MCQ count
+  PASS  B16 sample question-page scripts all raised/lowered (none flat)
+  PASS  B17 formula sheet scripts raised/lowered
+
+Layer 2 — flow audit (June 2021 reference conventions)
+  PASS  G1 (F4) no closure line starts a page
+  PASS  G2 (F1) no '(N)' marks line ends a page
+  PASS  G2b no answer-label row starts a page
+  PASS  G3 (C4) no question number ends a page
+  PASS  G4 (F3) no figure stranded at a page bottom
+  PASS  G5 (L2) Section B avg blank 16.1% <= real reference 23.4%
+  PASS  G5b no Section B page > 30% blank (figure-atomic exempt)
+  PASS  G6a marks line → first answer row (target 28.2 ±2.5)
+  PASS  G6b answer row pitch (target 28.2 ±1.5)
+  PASS  G6c last row → closure line (target 26.0 ±3.0)
+  PASS  G7 short prompts (F =, P =, Q =) render as dotted rows
+
+Layer 3 — robustness smoke (random mixes)
+  PASS  mix 0: 13 pages, 10 questions (closure-top=0 marks-orphan=0 number-orphan=0 fig-strand=0)
+  PASS  mix 1: 15 pages, 10 questions (closure-top=0 marks-orphan=0 number-orphan=0 fig-strand=0)
+  PASS  mix 2: 10 pages, 10 questions (closure-top=0 marks-orphan=0 number-orphan=0 fig-strand=0)
+  PASS  mix 3: 11 pages, 10 questions (closure-top=0 marks-orphan=0 number-orphan=0 fig-strand=0)
+
+[evidence] rebuilding side-by-side montage ...
+
+========================================================================
+PHASE 2 GATE: PASS (0 errors / 25 + 11 + 4 checks)
+========================================================================
+
+
+------------------------------------------------------------------------
+WHAT PHASE 2 CHANGED (src/lib/pdf.ts — layout logic only, no new visuals)
+------------------------------------------------------------------------
+Typed part blocks + the real booklet's flow rules, measured from the June
+2021 WPH11/01 reference:
+
+ F1  the "(N)" mark label prints on its own line one leading below the last
+     stem line of the part, right-aligned to x=510.2 (Times bold 12) — and
+     it never stands without at least two answer rows below it
+ F2  a part splits across pages only after two answer rows; answer labels
+     ("P =", "Minimum value of F =", ...) always travel with the FINAL rows
+ F3  a figure never separates from the stem line it is anchored to (label
+     run + figures move as one); merged figure-questions keep figures AFTER
+     the number + stem (C4 order inversion fixed)
+ F4  closure lines ("(Total for Question N = M marks)", "TOTAL FOR ...")
+     never start a page — the final answer rows reserve the closure chain
+ F5  content flows continuously: Section B average trailing blank is 16.1%
+     versus the real reference's 23.4%; every page >30% blank is caused by
+     an unavoidable figure-bearing atomic unit (the real booklet has five
+     such pages, up to 53.8%)
+
+Also fixed inside the flow engine:
+ - spacing chain calibrated to the reference: marks -> first row 28.1pt,
+   row pitch 28, last row -> closure 26, qtotal -> next question 32
+ - partFirst/qstem heights now count wrapped lines (latent overlap bug)
+ - single-character and digit-bearing prompts ("F =", "P =", "Q =") render
+   as dotted answer-label rows instead of bare text lines
+ - labelless questions (stem cut into an unlabeled part by the pipeline)
+   render their text as the question stem with the number on the first line
+
+KNOWN NON-GOALS (scheduled for later phases)
+ - figure crops such as the floating "Not to scale" box on the Q11 grid,
+   centred figure alignment and credit lines  -> Phase 4
+ - cover, barcode, strip texture fidelity      -> Phase 3
+ - mark-scheme table geometry                  -> Phase 5
+
+EVIDENCE
+ - download/Phase2-Evidence.png  (v3 defect pages vs new output + the real
+   reference, four comparison rows)
+ - scripts/phase2_gate.py        (this gate), scripts/phase2_flow.py (flow
+   audit), scripts/phase2_evidence.py (montage)
