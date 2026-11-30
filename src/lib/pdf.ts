@@ -43,7 +43,8 @@ const OPT_LETTER_X = 86.5;   // MCQ option letter x (measured)
 const OPT_TEXT_X = 97.5;     // MCQ option text x
 const OPT_BOX_X = 60.6;      // MCQ checkbox x
 const ROW = 28;              // answer dot row pitch (28.2 measured)
-const ANS_PAD_TOP = 16;      // part text → first answer row
+const ANS_PAD_TOP = 12;      // marks line → first answer row (dots drawn +2.1 low: 14+12+2.1 = 28.1 measured)
+const ROW_TAIL = 0;          // last answer row → closure line (28 − 2.1 dot offset = 25.9 ≈ 26 measured)
 const DOT_SIZE = 6;          // answer dot glyph size (original uses 6pt periods)
 const DOT_ADV = 2.1;         // period advance (243 dots over 509.7pt)
 const ZOOM = 2.6;            // pipeline crop zoom → px / ZOOM = natural pt
@@ -299,19 +300,40 @@ function wrapRuns(words: Run[][], fonts: Fonts, size: number, width: number): Ru
 
 interface Asset { img: PDFImage; w: number; h: number }
 
-type Block =
-  | { kind: "secHead"; title: string; sub: string; h: number; soft: boolean; keep?: string }
-  | { kind: "instr"; words: Run[][]; h: number; soft: boolean; keep?: string }
-  | { kind: "qstem"; num: string; numBold: boolean; words: Run[][]; x: number; wrapX: number; w: number; h: number; soft: boolean; keep?: string }
-  | { kind: "partFirst"; label: string; labelX: number; words: Run[][]; x: number; w: number; h: number; soft: boolean; keep?: string }
-  | { kind: "para"; words: Run[][]; x: number; w: number; size: number; font: FKey; lh: number; h: number; soft: boolean; keep?: string }
-  | { kind: "fig"; path: string; img: PDFImage; dw: number; dh: number; x: number; h: number; soft: boolean; keep?: string }
-  | { kind: "opts"; options: Option[]; x: number; h: number; soft: boolean; keep?: string }
-  | { kind: "optsFig"; path: string; img: PDFImage; dw: number; dh: number; h: number; soft: boolean; keep?: string }
-  | { kind: "marks"; n: number; h: number; soft: boolean; keep?: string }
-  | { kind: "answer"; labels: AnsLabel[]; extra: number; x: number; h: number; soft: boolean; splittable: boolean; keep?: string }
-  | { kind: "qtotal"; text: string; rule: boolean; h: number; soft: boolean; keep?: string }
-  | { kind: "secTotal"; text: string; h: number; soft: boolean; keep?: string };
+/* ------------------------------------------------------ Phase 2 flow model
+ * Typed part blocks and the real booklet's flow rules, measured from the
+ * June 2021 WPH11/01 reference:
+ *   F1  the "(N)" mark label prints on its own line one leading below the
+ *       last stem line of the part, right-aligned to RIGHT, bold
+ *   F2  a part may split across pages only after two answer rows; the
+ *       answer labels always travel with the final rows
+ *   F3  a figure never separates from the stem line it is anchored to
+ *   F4  a closure line ("(Total for Question N = M marks)" / "TOTAL FOR …")
+ *       never starts a page — the final answer rows reserve space for it
+ *   F5  content flows continuously: a unit moves to the next page only when
+ *       its head plus two answer rows cannot fit
+ * Flow metadata rides on the blocks:
+ *   run       atomic run id — consecutive blocks with the same id move as one
+ *   glueNext  this block must stay on the page of the block after it
+ */
+type BlockBody =
+  | { kind: "secHead"; title: string; sub: string; h: number }
+  | { kind: "instr"; words: Run[][]; h: number }
+  | { kind: "qstem"; num: string; numBold: boolean; words: Run[][]; x: number; wrapX: number; w: number; h: number }
+  | { kind: "partFirst"; label: string; labelX: number; words: Run[][]; x: number; w: number; h: number }
+  | { kind: "para"; words: Run[][]; x: number; w: number; size: number; font: FKey; lh: number; h: number }
+  | { kind: "fig"; path: string; img: PDFImage; dw: number; dh: number; x: number; h: number }
+  | { kind: "opts"; options: Option[]; x: number; h: number }
+  | { kind: "optsFig"; path: string; img: PDFImage; dw: number; dh: number; h: number }
+  | { kind: "marks"; n: number; h: number }
+  | { kind: "answer"; labels: AnsLabel[]; extra: number; x: number; h: number; splittable: boolean; padTop?: number }
+  | { kind: "qtotal"; text: string; rule: boolean; h: number }
+  | { kind: "secTotal"; text: string; h: number }
+  | { kind: "brk"; h: number };
+type Block = BlockBody & { run?: string; glueNext?: boolean };
+
+/** height of the answer space for a slot count (one trailing row reserved for the closure pitch) */
+const answerH = (slots: number, pad = ANS_PAD_TOP) => pad + slots * ROW + ROW_TAIL;
 
 const blockH = (b: { h: number }) => b.h;
 
@@ -327,14 +349,14 @@ function naturalSize(a: Asset, rect?: number[] | null): { w: number; h: number }
 }
 
 /** figure block: drawn at original size (rect-faithful), centred in its column with breathing room */
-function figBlock(path: string, assets: Map<string, Asset>, rects: Map<string, number[] | null>, x: number, maxW: number, maxH: number, keep?: string): Block | null {
+function figBlock(path: string, assets: Map<string, Asset>, rects: Map<string, number[] | null>, x: number, maxW: number, maxH: number): Block | null {
   const a = assets.get(path);
   if (!a) return null;
   const n = naturalSize(a, rects.get(path) ?? null);
   const scale = Math.min(maxW / n.w, maxH / n.h, 1);
   const dw = n.w * scale, dh = n.h * scale;
   const cx = x + Math.max(0, (maxW - dw) / 2);   // centred within the text column
-  return { kind: "fig", path, img: a.img, dw, dh, x: cx, h: FIG_PAD_TOP + dh + FIG_PAD_BOTTOM, soft: true, keep };
+  return { kind: "fig", path, img: a.img, dw, dh, x: cx, h: FIG_PAD_TOP + dh + FIG_PAD_BOTTOM };
 }
 
 function paraBlock(text: string, x: number, w: number, fonts: Fonts, opts: Partial<{ size: number; font: FKey; lh: number }> = {}): Block {
@@ -344,16 +366,20 @@ function paraBlock(text: string, x: number, w: number, fonts: Fonts, opts: Parti
   const lines = wrapRuns(words, fonts, size, w);
   return {
     kind: "para", words, x, w, size, font: opts.font ?? "serif", lh,
-    h: Math.max(1, lines.length) * lh, soft: true,
+    h: Math.max(1, lines.length) * lh,
   };
 }
 
 /** trailing "X =" / "X = unit" lines become inline answer rows with a dotted line */
 function isLabelLine(s: string): AnsLabel | null {
-  // label widened to 42 chars ("Length at limit of proportionality =");
-  // unit group has no digits so given-value lines like "L = 1.60 m" never match
-  const m = s.trim().match(/^([A-Za-z ()α-ω]{1,42}?[a-zA-Z)])\s*=\s*([A-Za-z°/%]{1,6})?\s*$/);
-  return m ? { label: `${m[1].trim()} =`, unit: m[2] ?? "" } : null;
+  // label: 1-42 chars of letters, digits, spaces, parens or Greek, ending in a
+  // letter/digit/')'/Greek so "F =", "R1 =" and "θ =" all match; the unit group
+  // admits no digits, so given-value lines like "L = 1.60 m" never do.
+  const m = s.trim().match(/^([A-Za-z0-9 ()\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6})?\s*$/);
+  if (!m) return null;
+  const label = m[1].trim();
+  if (!label || !/[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$/.test(label)) return null;
+  return { label: `${label} =`, unit: m[2] ?? "" };
 }
 
 function planPart(
@@ -362,131 +388,89 @@ function planPart(
   assets: Map<string, Asset>,
   rects: Map<string, number[] | null>,
   fonts: Fonts,
-  keepId?: string,
+  unitId: string,
 ): Block[] {
   const blocks: Block[] = [];
   const labelX = level === 0 ? 60.9 : level === 1 ? 74.9 : 86;
   const textX = level === 0 ? 88 : level === 1 ? 102 : 113;
-  const maxFigW = RIGHT - labelX - 8;
   const maxFigH = level === 0 ? 250 : 220;
+  const figW = DOT_X1 - DOT_X0;
   const label = "label" in part && part.label ? `(${part.label})` : null;
+  const figs = part.figures ?? [];
 
-  for (const f of part.figures ?? []) {
-    if (f.position === "before" && (f.afterLine == null || f.afterLine === 0)) {
-      const b = figBlock(f.path, assets, rects, DOT_X0, DOT_X1 - DOT_X0, maxFigH);
-      if (b) blocks.push(b);
-    }
+  const raw = (part.lines ?? []).map((l) => scrubStem(sanitize(l)));
+  const tailLabels: AnsLabel[] = [];
+  let end = raw.length;
+  while (end > 1 && tailLabels.length < 4) {
+    const cand = isLabelLine(raw[end - 1]);
+    if (!cand) break;
+    tailLabels.unshift(cand);
+    end--;
   }
-  const ownBegin = blocks.length;
+  const body = raw.slice(0, end);
+
+  // F3: figures that introduce the part never leave the first text line —
+  // they form the label run together with it (and the first stem paragraph)
+  const leading = figs.filter((f) => f.position === "before" && (f.afterLine == null || f.afterLine === 0));
+  const anchored = (i: number) => figs.find((f) => f.afterLine === i && !leading.includes(f));
+  const trailing = figs.filter((f) => {
+    if (leading.includes(f)) return false;
+    if (f.afterLine == null) return f.position !== "before";
+    return f.afterLine >= end;
+  });
+
   if (label) {
-    const raw = (part.lines ?? []).map((l) => scrubStem(sanitize(l)));
-    const tailLabels: AnsLabel[] = [];
-    let end = raw.length;
-    while (end > 1) {
-      const cand = isLabelLine(raw[end - 1]);
-      if (!cand) break;
-      tailLabels.unshift(cand);
-      end--;
+    for (const f of leading) {
+      const b = figBlock(f.path, assets, rects, DOT_X0, figW, maxFigH);
+      if (b) blocks.push({ ...b, run: unitId });
     }
-    const body = raw.slice(0, end);
-    // first body line shares its baseline with the "(a)" label
-    const firstText = body[0] ?? "";
     const firstW = Math.max(40, RIGHT - textX);
+    const words = tokenizeBold(body[0] ?? "", false);
+    const firstLines = wrapRuns(words, fonts, BODY, firstW);
     blocks.push({
-      kind: "partFirst", label, labelX, words: tokenizeBold(firstText, false),
-      x: textX, w: firstW, h: LH, soft: false,
+      kind: "partFirst", label, labelX, words, x: textX, w: firstW,
+      h: Math.max(1, firstLines.length) * LH, run: unitId,
     });
     for (let i = 1; i < body.length; i++) {
-      const f = (part.figures ?? []).find((ff) => ff.afterLine === i);
-      if (f) { const b = figBlock(f.path, assets, rects, DOT_X0, DOT_X1 - DOT_X0, maxFigH); if (b) blocks.push(b); }
-      blocks.push(paraBlock(body[i], textX, RIGHT - textX, fonts));
-    }
-    // figures attached to stripped label lines must not vanish
-    for (const f of part.figures ?? []) {
-      if (f.afterLine != null && f.afterLine >= end) {
-        const b = figBlock(f.path, assets, rects, DOT_X0, DOT_X1 - DOT_X0, maxFigH);
-        if (b) blocks.push(b);
-      }
-    }
-    for (const f of part.figures ?? []) {
-      if (f.position !== "before" && f.afterLine == null) {
-        const b = figBlock(f.path, assets, rects, DOT_X0, DOT_X1 - DOT_X0, maxFigH);
-        if (b) blocks.push(b);
-      }
-    }
-    const marks = part.marks ?? 0;
-    const hasSubs = "subparts" in part ? (part as Part).subparts.length > 0 : false;
-    if (marks > 0 && !hasSubs) {
-      blocks.push({ kind: "marks", n: marks, h: 14, soft: false });
-      const rows = Math.min(16, Math.max(3, marks * 2)) + tailLabels.length;
-      const extra = rows - tailLabels.length;
-      blocks.push({
-        kind: "answer", labels: tailLabels, extra, x: labelX,
-        h: ANS_PAD_TOP + rows * ROW + 5, soft: true, splittable: true,
-      });
-    } else if (tailLabels.length) {
-      blocks.push({ kind: "answer", labels: tailLabels, extra: 0, x: labelX, h: ANS_PAD_TOP + tailLabels.length * ROW + 3, soft: true, splittable: false });
+      const f = anchored(i);
+      if (f) { const b = figBlock(f.path, assets, rects, DOT_X0, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
+      blocks.push({ ...paraBlock(body[i], textX, RIGHT - textX, fonts), run: unitId });
     }
   } else {
-    const raw = (part.lines ?? []).map((l) => scrubStem(sanitize(l)));
-    // C5: strip trailing answer-label lines BEFORE printing the part text —
-    // the prompt prints once, as the closing row of the answer space
-    const tailLabels: AnsLabel[] = [];
-    let end = raw.length;
-    while (end > 1) {
-      const cand = isLabelLine(raw[end - 1]);
-      if (!cand) break;
-      tailLabels.unshift(cand);
-      end--;
+    for (let i = 0; i < body.length; i++) {
+      const f = anchored(i);
+      if (f) { const b = figBlock(f.path, assets, rects, DOT_X0, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
+      blocks.push({ ...paraBlock(body[i], labelX, RIGHT - labelX, fonts), run: unitId });
     }
-    for (let i = 0; i < end; i++) {
-      const f = (part.figures ?? []).find((ff) => ff.afterLine === i);
-      if (f) { const b = figBlock(f.path, assets, rects, DOT_X0, DOT_X1 - DOT_X0, maxFigH); if (b) blocks.push(b); }
-      blocks.push(paraBlock(raw[i], labelX, RIGHT - labelX, fonts));
-    }
-    // figures attached to stripped label lines must not vanish
-    for (const f of part.figures ?? []) {
-      if (f.afterLine != null && f.afterLine >= end) {
-        const b = figBlock(f.path, assets, rects, DOT_X0, DOT_X1 - DOT_X0, maxFigH);
-        if (b) blocks.push(b);
-      }
-    }
-    for (const f of part.figures ?? []) {
-      if (f.position !== "before" && f.afterLine == null) {
-        const b = figBlock(f.path, assets, rects, DOT_X0, DOT_X1 - DOT_X0, maxFigH);
-        if (b) blocks.push(b);
-      }
-    }
-    // question-level answer space (e.g. *15 evaluate questions): no per-part marks line
-    const marks = part.marks ?? 0;
-    if (marks > 0 && !("subparts" in part && (part as Part).subparts.length)) {
-      const rows = Math.min(16, Math.max(3, marks * 2)) + tailLabels.length;
-      blocks.push({
-        kind: "answer", labels: tailLabels, extra: rows - tailLabels.length, x: labelX,
-        h: ANS_PAD_TOP + rows * ROW + 5, soft: true, splittable: true,
-      });
-    }
+  }
+  // figures attached to stripped label lines, or trailing figures, stay in the head
+  for (const f of trailing) {
+    const b = figBlock(f.path, assets, rects, DOT_X0, figW, maxFigH);
+    if (b) blocks.push({ ...b, run: unitId });
   }
 
-  const ownEnd = blocks.length;
-  if ("subparts" in part) {
-    const subIds = (part as Part).subparts.map((_, si) => (keepId ? `${keepId}-${si}` : undefined));
-    (part as Part).subparts.forEach((sp, si) => {
-      blocks.push(...planPart(sp, level + 1, assets, rects, fonts, subIds[si]));
+  const marks = part.marks ?? 0;
+  const hasSubs = "subparts" in part ? (part as Part).subparts.length > 0 : false;
+  if (marks > 0 && !hasSubs) {
+    // only labelled parts carry the "(N)" line — labelless (*-style) questions
+    // do not print one in the reference booklet
+    if (label) blocks.push({ kind: "marks", n: marks, h: 14, run: unitId });
+    const rows = Math.min(16, Math.max(3, marks * 2)) + tailLabels.length;
+    blocks.push({
+      kind: "answer", labels: tailLabels, extra: rows - tailLabels.length, x: labelX,
+      h: answerH(rows), splittable: true,
+    });
+  } else if (tailLabels.length) {
+    blocks.push({
+      kind: "answer", labels: tailLabels, extra: 0, x: labelX,
+      h: answerH(tailLabels.length), splittable: false,
     });
   }
-  // bind the part's own blocks so its label/figure/marks never strand across pages
-  if (keepId) {
-    const usable = LIMIT - TOP_FIRST;
-    let ownH = 0;
-    for (let i = ownBegin; i < ownEnd; i++) ownH += blocks[i].h;
-    if (ownH <= usable * 0.85) {
-      for (let i = ownBegin; i < ownEnd; i++) {
-        const b = blocks[i];
-        if (b.kind === "answer") blocks[i] = { ...b, splittable: false, soft: false };
-        blocks[i] = { ...blocks[i], keep: keepId };
-      }
-    }
+
+  if ("subparts" in part) {
+    (part as Part).subparts.forEach((sp, si) => {
+      blocks.push(...planPart(sp, level + 1, assets, rects, fonts, `${unitId}-${si}`));
+    });
   }
   return blocks;
 }
@@ -498,31 +482,60 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
   const numW = fonts.serif.widthOfTextAtSize(numStr, BODY);
   const textX = NUM_X + numW + 5;                 // small gap after the number, as in the original tab stop
   const stemX = textX, stemW = RIGHT - textX, stemWrap = 60.9;   // measured wrap x
-  const stemKeep = `q${num}`;
+  const qId = `q${num}`;
+  const figW = DOT_X1 - DOT_X0;
 
-  const stemLines = (q.stem?.lines ?? []).map((l) => scrubStem(sanitize(l)));
-  // figures that belong before the first stem line
-  for (const f of q.stem.figures ?? []) {
-    if (f.afterLine === 0 || (f.afterLine == null && stemLines.length <= 1)) {
-      const b = figBlock(f.path, assets, rects, DOT_X0, DOT_X1 - DOT_X0, 250, stemKeep);
-      if (b) blocks.push(b);
+  let stemLines = (q.stem?.lines ?? []).map((l) => scrubStem(sanitize(l)));
+  let stemFigs: Array<{ path: string; rect?: number[] | null; position?: string; afterLine?: number | null }> = q.stem?.figures ?? [];
+
+  // C4: when the cutter left the stem empty and the text sits in a single
+  // unlabeled part, that part's text becomes the question stem — the number
+  // rides the first line and the figures follow the text, never in front of
+  // the number. The whole question then moves as one unit, like an MCQ.
+  const first = q.parts[0];
+  const merge = stemLines.length === 0 && q.parts.length === 1 && first && !("label" in first && first.label);
+  let mergedTail: AnsLabel[] = [];
+  let mergedMarks = 0;
+  if (merge) {
+    const raw = (first.lines ?? []).map((l) => scrubStem(sanitize(l)));
+    let end = raw.length;
+    while (end > 1 && mergedTail.length < 4) {
+      const cand = isLabelLine(raw[end - 1]);
+      if (!cand) break;
+      mergedTail.unshift(cand);
+      end--;
     }
+    stemLines = raw.slice(0, end);
+    mergedMarks = first.marks ?? 0;
+    stemFigs = [...stemFigs, ...((first as Part).figures ?? [])];
   }
-  // stem first line carries the question number
+
   const stemWords = tokenizeBold(stemLines[0] ?? "", false);
+  const stemFirstLines = Math.max(1, wrapRuns(stemWords, fonts, BODY, stemW).length);
+  const atomic = q.type === "mcq" || merge;
   blocks.push({
     kind: "qstem", num: numStr, numBold: q.type === "written", words: stemWords,
-    x: stemX, wrapX: stemWrap, w: stemW, h: LH, soft: false, keep: stemKeep,
+    x: stemX, wrapX: stemWrap, w: stemW, h: stemFirstLines * LH,
+    glueNext: !atomic,
   });
+
+  // figures that introduce the stem go before the number line
+  for (const f of stemFigs) {
+    if (f.position === "before" && (f.afterLine === 0 || (f.afterLine == null && stemLines.length <= 1))) {
+      const b = figBlock(f.path, assets, rects, DOT_X0, figW, 250);
+      if (b) blocks.unshift({ ...b, glueNext: !atomic });
+    }
+  }
   for (let i = 1; i < stemLines.length; i++) {
-    const f = q.stem.figures?.find((ff) => ff.afterLine === i);
-    if (f) { const b = figBlock(f.path, assets, rects, DOT_X0, DOT_X1 - DOT_X0, 250); if (b) blocks.push(b); }
+    const f = stemFigs.find((ff) => ff.afterLine === i);
+    if (f) { const b = figBlock(f.path, assets, rects, DOT_X0, figW, 250); if (b) blocks.push({ ...b, glueNext: !atomic }); }
     blocks.push(paraBlock(stemLines[i], stemWrap, RIGHT - stemWrap, fonts));
   }
-  for (const f of q.stem.figures ?? []) {
-    if (f.afterLine == null && stemLines.length > 1) {
-      const b = figBlock(f.path, assets, rects, DOT_X0, DOT_X1 - DOT_X0, 250);
-      if (b) blocks.push(b);
+  // unanchored stem figures print after the stem text (C4 order rule)
+  for (const f of stemFigs) {
+    if (f.afterLine == null && !(f.position === "before" && stemLines.length <= 1)) {
+      const b = figBlock(f.path, assets, rects, DOT_X0, figW, 250);
+      if (b) blocks.push({ ...b, glueNext: !atomic });
     }
   }
 
@@ -533,7 +546,7 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
       let h = 33;                                    // stem baseline → first option baseline
       q.options.forEach((o) => { h += linesOf(o) * OPT_PITCH; });
       h += 26;
-      blocks.push({ kind: "opts", options: q.options, x: OPT_BOX_X, h, soft: false, keep: stemKeep });
+      blocks.push({ kind: "opts", options: q.options, x: OPT_BOX_X, h });
     } else if (q.optionsFigure) {
       const a = assets.get(q.optionsFigure.path);
       if (a) {
@@ -541,26 +554,43 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
         const scale = Math.min((RIGHT - 57.5) / n.w, 300 / n.h, 1);
         blocks.push({
           kind: "optsFig", path: q.optionsFigure.path, img: a.img,
-          dw: n.w * scale, dh: n.h * scale, h: 12 + n.h * scale + 12, soft: false, keep: stemKeep,
+          dw: n.w * scale, dh: n.h * scale, h: 12 + n.h * scale + 12,
         });
       }
     }
     blocks.push({
       kind: "qtotal", text: `(Total for Question ${num} = ${q.totalMarks} mark${q.totalMarks > 1 ? "s" : ""})`,
-      rule: true, h: 34, soft: false, keep: stemKeep,
+      rule: true, h: 34,
     });
-    const total = blocks.reduce((a, b) => a + blockH(b), 0);
-    const usable = LIMIT - TOP_FIRST;
-    if (total <= usable - 4) return blocks.map((b) => ({ ...b, keep: stemKeep, soft: false }));
-    return blocks;
+    return blocks.map((b) => ({ ...b, run: qId }));
+  }
+
+  if (merge) {
+    // merged question: the stem + figures move as one unit (C4 order), but the
+    // answer rows still flow after them so pages keep filling (F5)
+    const stemCount = blocks.length;
+    if (mergedMarks > 0) {
+      const rows = Math.min(16, Math.max(3, mergedMarks * 2)) + mergedTail.length;
+      blocks.push({
+        kind: "answer", labels: mergedTail, extra: rows - mergedTail.length, x: 60.9,
+        h: answerH(rows), splittable: true,
+      });
+    } else if (mergedTail.length) {
+      blocks.push({ kind: "answer", labels: mergedTail, extra: 0, x: 60.9, h: answerH(mergedTail.length), splittable: false });
+    }
+    blocks.push({
+      kind: "qtotal", text: `(Total for Question ${num} = ${q.totalMarks} mark${q.totalMarks > 1 ? "s" : ""})`,
+      rule: false, h: 32,
+    });
+    return blocks.map((b, idx) => (idx < stemCount ? { ...b, run: qId } : b));
   }
 
   for (const p of q.parts) {
-    blocks.push(...planPart(p, 0, assets, rects, fonts, `p${num}-${q.parts.indexOf(p)}`));
+    blocks.push(...planPart(p, 0, assets, rects, fonts, `${qId}-p${q.parts.indexOf(p)}`));
   }
   blocks.push({
     kind: "qtotal", text: `(Total for Question ${num} = ${q.totalMarks} mark${q.totalMarks > 1 ? "s" : ""})`,
-    rule: false, h: 30, soft: false,
+    rule: false, h: 32,
   });
   return blocks;
 }
@@ -571,82 +601,114 @@ function paginate(blocks: Block[], usableH: number): Block[][] {
   const pages: Block[][] = [];
   let cur: Block[] = [];
   let y = usableH;
-  const groupHeights = new Map<string, number>();
-  for (const b of blocks) if (b.keep) groupHeights.set(b.keep, (groupHeights.get(b.keep) ?? 0) + b.h);
+  const flush = () => { if (cur.length) pages.push(cur); cur = []; y = usableH; };
+  const sum = (from: number, to: number) => {
+    let h = 0;
+    for (let k = from; k < to; k++) h += blocks[k].h;
+    return h;
+  };
+  /** height of the closure chain (qtotal / secTotal) that immediately follows index i */
+  const closureAhead = (i: number) => {
+    let h = 0, j = i + 1;
+    while (j < blocks.length && (blocks[j].kind === "qtotal" || blocks[j].kind === "secTotal")) { h += blocks[j].h; j++; }
+    return h;
+  };
+  /** what must sit below a head on the same page: two answer rows, or the next block's minimum */
+  const needAfter = (j: number) => {
+    const next = blocks[j];
+    if (next && next.kind === "answer") {
+      if (!next.splittable) return Math.min(next.h, ANS_PAD_TOP + 2 * ROW);
+      // a run that ends in a figure already carries its own bottom clearance
+      const afterFig = j > i && blocks[j - 1].kind === "fig";
+      return 2 * ROW + (afterFig ? 0 : ANS_PAD_TOP);
+    }
+    return closureAhead(j - 1);
+  };
 
-  const newPage = () => { pages.push(cur); cur = []; y = usableH; };
-
-  for (let i = 0; i < blocks.length; i++) {
+  let i = 0;
+  while (i < blocks.length) {
     const b = blocks[i];
-    if ((b as any).kind === "brk") { newPage(); continue; }
-    if (b.keep) {
-      const gh = groupHeights.get(b.keep) ?? b.h;
-      if (gh <= usableH) {
-        const group: Block[] = [];
-        let j = i;
-        while (j < blocks.length && blocks[j].keep === b.keep) { group.push(blocks[j]); j++; }
-        if (y - gh < 0) newPage();
-        cur.push(...group);
-        y -= gh;
-        i = j - 1;
-        continue;
-      }
+
+    if (b.kind === "brk") { flush(); i++; continue; }
+
+    /* atomic run — section headers, part label groups, MCQ and merged questions */
+    if (b.run) {
+      let j = i;
+      while (j < blocks.length && blocks[j].run === b.run) j++;
+      const h = sum(i, j);
+      if (y < h + needAfter(j)) flush();
+      cur.push(...blocks.slice(i, j));
+      y -= h;
+      i = j;
+      continue;
     }
-    if (b.kind === "qtotal" && !b.keep) {
-      // C6 stopgap: "(Total for Question N = M marks)" must never start a page.
-      // If it does not fit, carry the trailing block-run of its question over
-      // the break together with it (the full flow engine arrives in Phase 2).
-      if (y - b.h < 0) {
-        if (cur.length > 0) {
-          let j = cur.length - 1;
-          const kid = cur[j].keep;
-          if (kid) while (j > 0 && cur[j - 1].keep === kid) j--;
-          const carried = cur.splice(j);
-          const ch = carried.reduce((a, c) => a + blockH(c), 0);
-          if (ch + b.h <= usableH) {
-            pages.push(cur);
-            cur = carried;
-            y = usableH - ch;
-          } else {
-            cur.push(...carried);   // too large to carry — keep previous behaviour
-            newPage();
-          }
-        } else {
-          newPage();
-        }
+
+    /* answer space — F2: split only after two rows, labels travel with the final rows */
+    if (b.kind === "answer") {
+      const reserve = closureAhead(i);
+      const slots = b.labels.length + b.extra;
+      const pad = b.padTop ?? ANS_PAD_TOP;
+      if (!b.splittable) {
+        if (y < b.h + reserve) flush();
+        cur.push(b); y -= b.h; i++; continue;
       }
-      // a totals line never pre-emptively breaks for the next block either
-    } else if ("splittable" in b && b.splittable && y - b.h < 0) {
-      const ab = b;
-      const totalRows = ab.labels.length + ab.extra;
-      const fitRows = Math.floor((y - ANS_PAD_TOP) / ROW);
-      if (fitRows >= 3 && fitRows < totalRows) {
-        const firstExtra = fitRows - ab.labels.length;
-        if (firstExtra >= 1) {
-          const first: Block = { ...ab, extra: firstExtra, h: ANS_PAD_TOP + fitRows * ROW + 4, splittable: false, soft: false };
-          const restRows = totalRows - fitRows;
-          const rest: Block = { ...ab, labels: [], extra: restRows, h: ANS_PAD_TOP + restRows * ROW + 4, splittable: false, soft: false };
-          cur.push(first);
-          y -= first.h;
-          newPage();
-          cur.push(rest);
-          y -= rest.h;
-          continue;
-        }
+      if (y >= b.h + reserve) { cur.push(b); y -= b.h; i++; continue; }   // fits with its closure
+      // fewer than two rows would stay on this page — move the whole space
+      if (Math.floor((y - pad) / ROW) < 2 && b.h + reserve <= usableH) {
+        flush();
+        cur.push(b); y -= b.h; i++; continue;
       }
-      newPage();
-    } else if ((b as any).kind === "marks") {
-      // "(n)" belongs on the same line as its question text — never pull it to the next page
-      if (y - b.h < 0) newPage();
-    } else if (!b.soft && i + 1 < blocks.length) {
+      // split: rows here, labels and closure travel with the final rows (F4)
+      let k = Math.floor((y - pad) / ROW);
+      if (k >= slots) k = Math.max(2, slots - 2);   // rows fit but the closure does not
+      if (k < 2) k = 2;                             // degenerate: split from a fresh page
+      if (k < slots && slots - k < 2) k = Math.max(2, slots - 2);   // no 1-row widow
+      if (k >= slots) { flush(); cur.push(b); y -= b.h; i++; continue; }
+      const first: Block = { ...b, labels: [], extra: k, h: pad + k * ROW, splittable: false, padTop: pad };
+      const restSlots = slots - k;
+      const rest: Block = { ...b, extra: restSlots - b.labels.length, h: restSlots * ROW + ROW_TAIL, splittable: false, padTop: 0 };
+      cur.push(first);
+      y -= first.h;
+      flush();
+      cur.push(rest);
+      y -= rest.h;
+      i++;
+      continue;
+    }
+
+    /* "(N)" mark line — F1: keeps at least two answer rows below it */
+    if (b.kind === "marks") {
       const next = blocks[i + 1];
-      const nextH = Math.min(next.h, usableH * 0.55);
-      if (y - b.h - nextH < 0) newPage();
-    } else if (y - b.h < 0) {
-      newPage();
+      const need = next && next.kind === "answer"
+        ? b.h + (next.splittable ? ANS_PAD_TOP + 2 * ROW : Math.min(next.h, ANS_PAD_TOP + 2 * ROW))
+        : b.h;
+      if (y < need) flush();
+      cur.push(b); y -= b.h; i++; continue;
     }
+
+    /* F3: this block must stay on the page of the block after it */
+    if (b.glueNext) {
+      const next = blocks[i + 1];
+      let need = b.h;
+      if (next) {
+        if (next.run) { let j = i + 1; while (j < blocks.length && blocks[j].run === next.run) j++; need += sum(i + 1, j); }
+        else need += next.h;
+      }
+      if (y < need) flush();
+      cur.push(b); y -= b.h; i++; continue;
+    }
+
+    /* F4 fallback: a closure line never starts a page — carry the tail block with it */
+    if ((b.kind === "qtotal" || b.kind === "secTotal") && y < b.h && cur.length) {
+      const tail = cur.pop()!;
+      pages.push(cur);
+      cur = [tail];
+      y = usableH - tail.h;
+    }
+    if (y < b.h) flush();
     cur.push(b);
     y -= b.h;
+    i++;
   }
   if (cur.length) pages.push(cur);
   return pages;
@@ -925,7 +987,7 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[]) {
       }
       case "answer": {
         const totalRows = b.labels.length + b.extra;
-        let yy = ctx.y + ANS_PAD_TOP;
+        let yy = ctx.y + (b.padTop ?? ANS_PAD_TOP);   // continuation fragments start rows at the page top
         for (let i = 0; i < totalRows; i++) {
           const lab = i >= b.extra ? b.labels[i - b.extra] : null;   // label row sits LAST, as in real papers
           if (lab) {
@@ -1774,21 +1836,21 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
     const written = writtenQs;
     const blocks: Block[] = [];
     if (mcqs.length) {
-      blocks.push({ kind: "secHead", title: "SECTION A", sub: "Answer ALL questions.", h: 44, soft: false });
+      blocks.push({ kind: "secHead", title: "SECTION A", sub: "Answer ALL questions.", h: 44, run: "secA" });
       const instrText = `For questions 1\u2013${mcqs.length}, in Section A, select one answer from A to D and put a cross in the box \u2610. If you change your mind, put a line through the box \u2610 and then mark your new answer with a cross \u2610.`;
       const instrWords = tokenizeWithBoxes(instrText, true);
       const instrLines = wrapRuns(instrWords, fonts, BODY, 460).length;
-      blocks.push({ kind: "instr", words: instrWords, h: 4 + instrLines * 14 + 10, soft: false });
+      blocks.push({ kind: "instr", words: instrWords, h: 4 + instrLines * 14 + 10, run: "secA" });
       mcqs.forEach((q, i) => blocks.push(...planQuestion(q, i + 1, assets, rects, fonts)));
-      blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 34, soft: false });
-    blocks.push({ kind: "brk", h: 0, soft: false } as any);
+      blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 32 });
+      blocks.push({ kind: "brk", h: 0 });
     }
     if (written.length) {
-      blocks.push({ kind: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 44, soft: false });
+      blocks.push({ kind: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 44, run: "secB" });
       written.forEach((q, i) => blocks.push(...planQuestion(q, mcqs.length + i + 1, assets, rects, fonts)));
-      blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 34, soft: false });
+      blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 32 });
     }
-    blocks.push({ kind: "secTotal", text: `TOTAL FOR PAPER = ${totalMarks} MARKS`, h: 34, soft: false });
+    blocks.push({ kind: "secTotal", text: `TOTAL FOR PAPER = ${totalMarks} MARKS`, h: 16 });
 
     const usable = LIMIT - TOP_FIRST;
     const pages = paginate(blocks, usable);

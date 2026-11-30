@@ -202,8 +202,10 @@ for pno in sorted(set(l["page"] for l in sq)):
             continue
         for s in l["spans"]:
             if s["text"].strip() and s["text"].strip() not in FURN and 36 < s["y"] < 795 and 35 < s["x"] < 561:
-                if set(s["text"].strip()) != {"."}:
-                    content.append(s)
+                # Phase 2: answer dot rows ARE page content — a continuation page
+                # that opens with rows and ends in its total is not an orphan
+                # (the real booklet's Q15 answer page has exactly this shape).
+                content.append(s)
     if content:
         first = min(content, key=lambda s: s["y"])
         if first["text"].strip().startswith("(Total for Question"):
