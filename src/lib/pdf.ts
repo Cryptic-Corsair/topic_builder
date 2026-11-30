@@ -206,16 +206,22 @@ const SUB_DROP = 0.225;      // subscript baseline drop, as a fraction of body s
 
 function parseSegments(text: string): Seg[] {
   const segs: Seg[] = [];
+  // composite stacked fractions: ^{num}/_{den} (optionally spaced) -> inline num/den
+  const flat = text.replace(/\^\{([^{}]*)\}\s*\/\s*_\{([^{}]*)\}/g, "$1/$2")
+                   .replace(/_\{([^{}]*)\}\s*\/\s*\^\{([^{}]*)\}/g, "$1/$2");
   const re = /(\^\{([^}]*)\})|(_\{([^}]*)\})/g;
   let last = 0;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(text))) {
-    if (m.index > last) segs.push({ text: sanitize(text.slice(last, m.index)), sup: false, sub: false });
-    if (m[2] !== undefined) segs.push({ text: sanitize(m[2]), sup: true, sub: false });
-    else if (m[4] !== undefined) segs.push({ text: sanitize(m[4]), sup: false, sub: true });
+  while ((m = re.exec(flat))) {
+    if (m.index > last) segs.push({ text: sanitize(flat.slice(last, m.index)), sup: false, sub: false });
+    // ^{num/den} / _{den} are stacked fractions flattened by extraction: the
+    // real booklet prints them as fractions, so the slash form stays INLINE
+    // (the pipeline's documented num / den convention), not raised/lowered
+    if (m[2] !== undefined) segs.push({ text: sanitize(m[2]), sup: !m[2].includes("/"), sub: false });
+    else if (m[4] !== undefined) segs.push({ text: sanitize(m[4]), sup: false, sub: !m[4].includes("/") });
     last = m.index + m[0].length;
   }
-  if (last < text.length) segs.push({ text: sanitize(text.slice(last)), sup: false, sub: false });
+  if (last < flat.length) segs.push({ text: sanitize(flat.slice(last)), sup: false, sub: false });
   return segs.filter((s) => s.text.length > 0);
 }
 
@@ -295,7 +301,11 @@ function fontOf(fonts: Fonts, key: FKey): PDFFont {
 function runWidth(r: Run, fonts: Fonts, size: number): number {
   if (r.box) return 12.8;
   const fs = r.sup || r.sub ? size * SCRIPT_SCALE : size;
-  const f = r.fb ? fonts.fallback : r.b ? fonts.serifBold : fonts.serif;
+  const f = r.fb ? fonts.fallback
+    : r.b && r.i ? fonts.serifBoldItalic
+    : r.b ? fonts.serifBold
+    : r.i ? fonts.serifItalic
+    : fonts.serif;
   return f.widthOfTextAtSize(r.text, fs);
 }
 
@@ -887,7 +897,11 @@ function drawRunsAt(
     const fs = r.sup || r.sub ? size * SCRIPT_SCALE : size;
     // top-based y grows DOWN the page: superscripts rise (negative dy), subscripts drop
     const dy = r.sup ? -size * SUP_RISE : r.sub ? size * SUB_DROP : 0;
-    const f = r.fb ? ctx.fonts.fallback : r.b ? (boldFont ?? ctx.fonts.serifBold) : ctx.fonts.serif;
+    const f = r.fb ? ctx.fonts.fallback
+      : r.b && r.i ? ctx.fonts.serifBoldItalic
+      : r.b ? (boldFont ?? ctx.fonts.serifBold)
+      : r.i ? ctx.fonts.serifItalic
+      : ctx.fonts.serif;
     T(ctx, r.text, cx, yBase + dy, fs, f, color);
     cx += runWidth(r, ctx.fonts, size);
   }
@@ -1639,6 +1653,7 @@ interface QwcPre {
 
 interface MsTr {
   kind: "header" | "row" | "total";
+  tbl?: "mcq" | "w";         // table anatomy (phase 5: two measured geometries)
   label?: string;         // "12(a)" / question number
   pts?: MsPtPre[];
   qwc?: QwcPre;
@@ -1646,14 +1661,138 @@ interface MsTr {
   h: number;
 }
 
-const MS = { x0: 36, c1: 90, c2: 508.8, x1: 544.7, top: 57.2, limit: 790 };
-const MS_HDR_H = 35.8;                 // measured header row height
-const MS_MARK_CX = (MS.c2 + MS.x1) / 2; // "(n)" centred in the mark column (measured 526.75)
-const MS_PT_END = 480.5;               // per-point "(n)" right edge (measured)
-const MS_BULLET_X = 114.6;             // measured bullet x
-const MS_TEXT_X = 132.6;               // measured marking-point text x
-const MS_ANS_X = 96.8;                 // measured correct-answer / distractor x
-const MS_EX_X = 96.6;                  // measured "Example of calculation" x
+/* Measured against the real January 2020 WPH11/01 mark scheme
+ * (IAL_PHYSICS_2020_Jan_U1_MS.pdf) — the Phase 5 side-by-side reference.
+ * The real booklet uses two table anatomies: the MCQ table (pp6-7, mark
+ * column from x 508.3 under a 34.9pt grey header) and the written table
+ * (pp8-17, mark column from x 489.4 under a 43.3pt header, per-point "(n)"
+ * right-aligned 6.6pt inside the answer column). */
+const MS_MCQ = { x0: 36, c1: 89.8, c2: 508.3, x1: 544.7, top: 57.2, limit: 790, hdrH: 34.9, markCx: 526.5 };
+const MS_W = { x0: 36, c1: 91, c2: 489.4, x1: 544.7, top: 57.2, limit: 790, hdrH: 43.3, markCx: 517.7 };
+const MS = MS_W;                        // shared references (front matter, wrapping)
+const MS_HDR_H = MS_W.hdrH;
+const MS_MARK_CX = MS_W.markCx;         // "(n)" centred in the written mark column (measured 517.7)
+const MS_PT_END = 482.8;                // per-point "(n)" right edge (measured, 6.6 inside the c2 rule)
+const MS_BULLET_X = 114.6;              // measured bullet x
+const MS_TEXT_X = 132.6;                // measured marking-point text x
+const MS_ANS_X = 96.8;                  // measured correct-answer / distractor x
+const MS_EX_X = 96.6;                   // measured example body x
+const MS_EX_HDR_X = 98.3;               // measured "Example of calculation" header x
+const MS_PT_GAP = 13.5;                 // paragraph gap after a point -> 26.1pt bullet pitch (measured)
+const MS_TOTAL_H = 21.7;                // grey "Total for question" row height (measured)
+
+/* --------------------------------------------- math-variable italics (phase 5)
+ * The real mark scheme sets physics variables and equation runs in Times
+ * italic while units and prose stay roman.  The bank text is flat, so the
+ * renderer classifies each token: validated at 96-97% token agreement
+ * against the real 2020 and 2024/2025 mark schemes (see
+ * scripts/phase5_italic_validate3.py). */
+const MATH_GREEK = new Set("\u03b8\u03b5\u03b7\u03c1\u03c0\u03bb\u03c9\u03b2\u03b3\u03c7\u03be\u03c6\u03c8\u0398\u03a9".split(""));
+const UNIT_LETTERS = new Set(["N", "J", "K", "V", "A", "F", "C", "T", "s", "m", "g", "h", "L", "a", "W"]);
+const MULTI_UNITS = new Set(["Pa", "kg", "Hz", "eV", "MeV", "MJ", "kJ", "kW", "MW", "kPa", "MPa", "nm", "mm", "cm", "km", "min", "ms", "mol", "rad", "rev"]);
+const KNOWN_PRODUCTS = new Set(["mg", "mgh", "mv", "ut", "vt", "ma", "Fx", "Ek", "Ep", "Eg"]);
+const MS_OPS = new Set(["=", "+", "\u2212", "-", "\u00d7", "\u00f7", "/", "\u00b1"]);
+const MS_SCRIPT_TOK = /(\^\{[^{}]*\}|_\{[^{}]*\})/g;
+
+const isNumTok = (s: string): boolean => /^[\d.]+$/.test(s);
+
+type TokKind = "op" | "num" | "unit" | "letter" | "math" | "word" | "empty";
+
+function tokenKind(base: string): TokKind {
+  if (!base) return "empty";
+  if (MS_OPS.has(base)) return "op";
+  if (isNumTok(base) || base === "\u00bd") return "num";
+  if (MULTI_UNITS.has(base)) return "unit";
+  let letters = "";
+  for (const ch of base) if (/[A-Za-z]/.test(ch) || MATH_GREEK.has(ch)) letters += ch;
+  if (!letters) return "num";
+  const c0 = base[0];
+  if (MATH_GREEK.has(c0) && c0 !== "\u0394" && c0 !== "\u03a3") return "math";
+  if (letters === base) {
+    if (base.length === 1) return "letter";
+    if (KNOWN_PRODUCTS.has(base)) return "math";
+    return "word";
+  }
+  if (/[()]/.test(base) || base.includes(".")) return "word";   // (a)(i), e.g.
+  if (/[-\u2013]/.test(base.slice(1))) return "word";           // x-axis
+  return letters.length <= 4 ? "math" : "word";                 // 2as, -g, 6prnv
+}
+
+/** wrap math tokens of one plain-text segment in *…* italic markers */
+function markMathItalics(text: string): string {
+  const toks = text.replace(/\*+/g, "").split(/(\s+)/);
+  const stripEnds = (s: string) => s.replace(/^[\s.,;:()\[\]'\u2018\u2019\u201c\u201d]+|[\s.,;:()\[\]'\u2018\u2019\u201c\u201d]+$/g, "");
+  const cores = toks.map((t) => stripEnds(t));
+  const bases = cores.map((c) => c.replace(MS_SCRIPT_TOK, ""));
+  const kinds = bases.map((b) => tokenKind(b));
+  const n = toks.length;
+  const nb = (i: number, step: number): TokKind | "start" | "end" => {
+    let j = i + step;
+    while (j >= 0 && j < n && kinds[j] === "empty") j += step;
+    if (j < 0) return "start";
+    if (j >= n) return "end";
+    return kinds[j];
+  };
+  const unitCtx = (i: number): boolean => {
+    for (const step of [-1, 1]) {
+      let j = i + step;
+      while (j >= 0 && j < n && !bases[j]) j += step;
+      if (j >= 0 && j < n) {
+        const b = bases[j];
+        if (isNumTok(b) || MULTI_UNITS.has(b) || (b.length === 1 && UNIT_LETTERS.has(b))) return true;
+      }
+    }
+    return false;
+  };
+  return toks.map((t, i) => {
+    const k = kinds[i];
+    let it = k === "math";
+    if (k === "letter") {
+      const ch = bases[i];
+      if ("ABCDEIO".includes(ch)) {
+        const nk = nb(i, 1);
+        it = nk === "op" || nk === "math" || nk === "letter";
+      } else if (ch === "\u0394" || ch === "\u03a3") {
+        it = false;
+      } else if (ch === "a") {
+        it = nb(i, 1) === "op" || nb(i, 1) === "math";
+      } else if (UNIT_LETTERS.has(ch)) {
+        it = !unitCtx(i) && (nb(i, 1) === "op" || nb(i, 1) === "math" || nb(i, -1) === "op" || nb(i, -1) === "math");
+      } else {
+        it = true;
+      }
+    }
+    return it && t.trim() ? `*${t}*` : t;
+  }).join("");
+}
+
+/** MS tokenizer: **bold** + *math-italic* markers over the shared script pipeline */
+function msTokenize(text: string, allowBold = true): Run[][] {
+  const words: Run[][] = [];
+  let cur: Run[] = [];
+  const flushWord = () => { if (cur.length) { words.push(cur); cur = []; } };
+  const flushSpace = () => { flushWord(); words.push([{ text: " ", sup: false, sub: false, fb: false }]); };
+  const segsRaw: Array<{ t: string; b: boolean; i: boolean }> = [];
+  const boldParts = allowBold ? text.split("**") : [text];
+  boldParts.forEach((p, bi) => {
+    if (!p) return;
+    const bold = allowBold && bi % 2 === 1;
+    markMathItalics(p).split("*").forEach((q, ji) => {
+      if (q) segsRaw.push({ t: q, b: bold, i: ji % 2 === 1 });
+    });
+  });
+  for (const s of segsRaw) {
+    for (const seg of parseSegments(s.t)) {
+      for (const p of seg.text.split(/(\s+)/)) {
+        if (!p) continue;
+        if (/^\s+$/.test(p)) flushSpace();
+        else cur.push({ text: p, sup: seg.sup, sub: seg.sub, fb: needsFallback(p), b: s.b, i: s.i });
+      }
+    }
+  }
+  flushWord();
+  return words;
+}
 
 /** targeted repairs for fraction markup flattened by extraction in QWC blobs */
 const QWC_TEXT_FIXES: Array<[RegExp, string]> = [
@@ -1667,8 +1806,11 @@ const QWC_TEXT_FIXES: Array<[RegExp, string]> = [
 function cleanMsText(t: string): string {
   return sanitize(t)
     .replace(/\s*Answer\s*\|\s*Mark\s*$/i, "")
+    .replace(/\s*\|\s*/g, " ")
+    .replace(/\s*Answer\s+Mark\s*$/i, "")
     .replace(/\((\d)\)/g, " ")
     .replace(/^[\s\u2212-]+/, "")
+    .replace(/\s+Example\s*$/i, "")
     .replace(/\s{2,}/g, " ")
     .trim();
 }
@@ -1703,7 +1845,7 @@ function planQwc(text: string, fonts: Fonts): QwcPre {
   // intro = everything before the boilerplate "The following table …" sentence
   const btIdx = head.search(/The following table shows how the marks should be awarded/i);
   const intro = (btIdx >= 0 ? head.slice(0, btIdx) : head).trim();
-  const introLines = wrapRuns(tokenizeBold(intro, false), fonts, 11, MS.c2 - MS_ANS_X - 8);
+  const introLines = wrapRuns(msTokenize(intro, false), fonts, 11, MS.c2 - MS_ANS_X - 8);
   // IC list: split on IC{n} tokens; "Or …" sentences become indented alternatives
   const icPart = icIdx >= 0 ? t.slice(icIdx).replace(/^Indicative content[:\s]*/i, "")
     .replace(/^The following table[^.]*\.\s*/i, "").trim() : "";
@@ -1719,47 +1861,99 @@ function planQwc(text: string, fonts: Fonts): QwcPre {
     const ors = sentences.slice(1);
     return {
       num,
-      text: wrapRuns(tokenizeBold(main, false), fonts, 11, wTxt),
-      ors: ors.map((o) => wrapRuns(tokenizeBold(o, false), fonts, 11, wOr)),
+      text: wrapRuns(msTokenize(main, false), fonts, 11, wTxt),
+      ors: ors.map((o) => wrapRuns(msTokenize(o, false), fonts, 11, wOr)),
     };
   });
-  // height: intro + IC table + structure table + heading + IC lines
-  const icTableH = 14 + 4 * 13.4;
-  const structTableH = 14 + 3 * 24;
-  let h = introLines.length * 12.6 + 8 + icTableH + 10 + structTableH + 12;
-  for (const ic of ics) h += ic.text.length * 12.6 + 3 + ic.ors.reduce((a, o) => a + o.length * 12.6, 0);
+  // height follows the measured drawing sequence exactly (see drawMsRow):
+  // intro 13.65 pitch, 13, IC grid 165.2, 12.1, structure table, 32.4,
+  // "Indicative content", 26.1, IC lines 12.6 pitch, then the row bottom
+  const structH = structureTableHeight(fonts);
+  let h = introLines.length * 13.65 + 13 + IC_GRID_H + 12.1 + structH + 32.4 + 26.1;
+  for (const ic of ics) h += ic.text.length * 12.6 + 3.2 + ic.ors.reduce((a, o) => a + o.length * 12.6 + 1.6, 0);
+  h += 12.2;
   return { intro: introLines, ics, h };
 }
 
-/** draw one bordered grid used inside QWC rows; returns height */
-function drawQwcGrid(
-  ctx: Ctx, x0: number, yTop: number, colW: number[],
-  header: string[], rows: string[][], rowH: number, fonts: Fonts,
-): number {
+/* ---- QWC award tables (phase 5, measured from the real 2020 p10 and the
+ * 2024/2025 sources: a 7-row IC grid at column x's 93.8/151.7/199.0/282.7/
+ * 354.7 with 10pt 2-line headers and 8pt values — cols 1 and 4 bold — and a
+ * 2-column structure table whose header text sits in the RIGHT cell). */
+const IC_GRID_H = 36.4 + 7 * 18.4;
+const IC_ROWS: Array<[string, string, string, string]> = [
+  ["6", "4", "2", "6"], ["5", "3", "2", "5"], ["4", "3", "1", "4"],
+  ["3", "2", "1", "3"], ["2", "2", "0", "2"], ["1", "1", "0", "1"], ["0", "0", "0", "0"],
+];
+const STRUCT_TEXTS = [
+  "Answer shows a coherent and logical structure with linkages and fully sustained lines of reasoning demonstrated throughout",
+  "Answer is partially structured with some linkages and lines of reasoning",
+  "Answer has no linkages between points and is unstructured",
+];
+const STRUCT_HDR = "Number of marks awarded for structure of answer and sustained line of reasoning";
+const STRUCT_COLS = [211.1, 163.6];
+
+/** the indicative-content award grid; returns its height */
+function drawIcGrid(ctx: Ctx, x0: number, yTop: number): number {
+  const serif = ctx.fonts.serif, serifB = ctx.fonts.serifBold;
+  const colW = [57.9, 47.3, 83.7, 72.0];
   const w = colW.reduce((a, b) => a + b, 0);
-  const hh = 14 + rows.length * rowH;
+  const hdrH = 36.4, rowH = 18.4, hh = IC_GRID_H;
   ctx.page.drawRectangle({ x: x0, y: ty(yTop + hh), width: w, height: hh, borderColor: BLACK, borderWidth: 0.6 });
-  ctx.page.drawLine({ start: { x: x0, y: ty(yTop + 14) }, end: { x: x0 + w, y: ty(yTop + 14) }, thickness: 0.6, color: BLACK });
+  ctx.page.drawLine({ start: { x: x0, y: ty(yTop + hdrH) }, end: { x: x0 + w, y: ty(yTop + hdrH) }, thickness: 0.6, color: BLACK });
+  const hdrs: Array<[string, string]> = [["IC points", ""], ["IC mark", ""], ["Max linkage", "mark available"], ["Max final", "mark"]];
   let cx = x0;
   for (let c = 0; c < colW.length; c++) {
     if (c > 0) ctx.page.drawLine({ start: { x: cx, y: ty(yTop) }, end: { x: cx, y: ty(yTop + hh) }, thickness: 0.6, color: BLACK });
-    const hdr = header[c] ?? "";
-    T(ctx, hdr, cx + 4, yTop + 10.2, 9.5, fonts.serifBold, INK);
+    const [l1, l2] = hdrs[c];
+    T(ctx, l1, cx + (colW[c] - serif.widthOfTextAtSize(l1, 10)) / 2, yTop + 10.4, 10, serif, INK);
+    if (l2) T(ctx, l2, cx + (colW[c] - serif.widthOfTextAtSize(l2, 10)) / 2, yTop + 22.7, 10, serif, INK);
     cx += colW[c];
   }
-  for (let r = 0; r < rows.length; r++) {
-    const ry = yTop + 14 + r * rowH;
+  for (let r = 0; r < IC_ROWS.length; r++) {
+    const ry = yTop + hdrH + r * rowH;
     if (r > 0) ctx.page.drawLine({ start: { x: x0, y: ty(ry) }, end: { x: x0 + w, y: ty(ry) }, thickness: 0.6, color: BLACK });
     let cx2 = x0;
     for (let c = 0; c < colW.length; c++) {
-      if (c > 0) ctx.page.drawLine({ start: { x: cx2, y: ty(ry) }, end: { x: cx2, y: ty(yTop + hh) }, thickness: 0.6, color: BLACK });
-      const cell = rows[r][c] ?? "";
-      const lines = wrapRuns(tokenizeBold(cell, false), fonts, 10, colW[c] - 8);
-      lines.forEach((ln, li) => drawRunsAt(ctx, ln, cx2 + 4, ry + 10.5 + li * 11, 10, INK));
+      const v = IC_ROWS[r][c];
+      const f = c === 0 || c === 3 ? serifB : serif;
+      T(ctx, v, cx2 + (colW[c] - f.widthOfTextAtSize(v, 8)) / 2, ry + 11.6, 8, f, INK);
       cx2 += colW[c];
     }
   }
   return hh;
+}
+
+/** height of the structure-award table for a given wrap (planning mirror) */
+function structureTableHeight(fonts: Fonts): number {
+  const hdrLines = wrapRuns(msTokenize(STRUCT_HDR, false), fonts, 9, STRUCT_COLS[1] - 11).length;
+  let h = 13 + hdrLines * 12.1;
+  for (const t of STRUCT_TEXTS) h += 5 + wrapRuns(msTokenize(t, false), fonts, 9, STRUCT_COLS[0] - 11).length * 12.1;
+  return h;
+}
+
+/** the structure-of-reasoning award table; returns its height */
+function drawStructureTable(ctx: Ctx, x0: number, yTop: number, fonts: Fonts): number {
+  const serif = ctx.fonts.serif;
+  const w = STRUCT_COLS[0] + STRUCT_COLS[1];
+  const hdrLines = wrapRuns(msTokenize(STRUCT_HDR, false), fonts, 9, STRUCT_COLS[1] - 11);
+  let y = yTop;
+  // header row: left cell empty, header text in the right cell (measured)
+  const hdrH = 13 + hdrLines.length * 12.1;
+  ctx.page.drawRectangle({ x: x0, y: ty(y + hdrH), width: w, height: hdrH, borderColor: BLACK, borderWidth: 0.6 });
+  ctx.page.drawLine({ start: { x: x0 + STRUCT_COLS[0], y: ty(y) }, end: { x: x0 + STRUCT_COLS[0], y: ty(y + hdrH) }, thickness: 0.6, color: BLACK });
+  hdrLines.forEach((ln, li) => drawRunsAt(ctx, ln, x0 + STRUCT_COLS[0] + 5.5, y + 10.4 + li * 12.1, 9, INK));
+  y += hdrH;
+  for (let r = 0; r < STRUCT_TEXTS.length; r++) {
+    const lines = wrapRuns(msTokenize(STRUCT_TEXTS[r], false), fonts, 9, STRUCT_COLS[0] - 11);
+    const rh = 5 + lines.length * 12.1;
+    ctx.page.drawRectangle({ x: x0, y: ty(y + rh), width: w, height: rh, borderColor: BLACK, borderWidth: 0.6 });
+    ctx.page.drawLine({ start: { x: x0 + STRUCT_COLS[0], y: ty(y) }, end: { x: x0 + STRUCT_COLS[0], y: ty(y + rh) }, thickness: 0.6, color: BLACK });
+    lines.forEach((ln, li) => drawRunsAt(ctx, ln, x0 + 5.5, y + 10.2 + li * 12.1, 9, INK));
+    const v = String(2 - r);
+    T(ctx, v, x0 + STRUCT_COLS[0] + (STRUCT_COLS[1] - serif.widthOfTextAtSize(v, 9)) / 2, y + 10.2, 9, serif, INK);
+    y += rh;
+  }
+  return y - yTop;
 }
 
 function planMsPoints(pts: Array<{ text: string; marks: number | null; guidance: string[]; example: boolean; image?: string | null }>, assets: Map<string, Asset>, fonts: Fonts): MsPtPre[] {
@@ -1769,26 +1963,37 @@ function planMsPoints(pts: Array<{ text: string; marks: number | null; guidance:
       const a = assets.get(pt.image);
       if (a) {
         const nat = { w: a.w / ZOOM, h: a.h / ZOOM };
-        const scale = Math.min(360 / nat.w, 150 / nat.h, 1);
+        // phase 5 (measured): MS figures sit inside the answer column at its
+        // text x at natural size — the real booklet caps nothing but the column
+        const scale = Math.min((MS.c2 - 12 - MS_ANS_X) / nat.w, 240 / nat.h, 1);
         const dw = nat.w * scale, dh = nat.h * scale;
-        out.push({ runs: [], guide: [], exampleHeader: false, img: { img: a.img, dw, dh }, marks: pt.marks, h: dh + 14 });
+        out.push({ runs: [], guide: [], exampleHeader: false, img: { img: a.img, dw, dh }, marks: pt.marks, h: dh + 2 + 12.6 + MS_PT_GAP });
         continue;
       }
     }
-    const isExample = pt.example;
-    const rawLines = isExample
-      ? cleanMsText(pt.text).split(/(?=Example (?:of )?calculation)/i).map((s) => s.trim()).filter(Boolean)
-      : [cleanMsText(pt.text)];
-    const runs: Run[][] = [];
-    for (const l of rawLines) runs.push(...wrapRuns(tokenizeBold(l, false), fonts, isExample ? 12 : 11, (isExample ? MS.c2 - MS_EX_X : MS.c2 - MS_TEXT_X) - 8));
-    const guide: Run[][] = [];
-    for (const g of (pt.guidance ?? []).map(cleanMsText)) {
-      if (!g) continue;
-      if (/^or\b/i.test(g)) guide.push(...wrapRuns(tokenizeBold(`**${g.slice(0, 2)}**${g.slice(2)}`, true), fonts, 11, MS.c2 - MS_TEXT_X - 8));
-      else guide.push(...wrapRuns(tokenizeBold(g, false), fonts, 11, MS.c2 - MS_TEXT_X - 8));
+    // phase 5 (measured): a marking point that carries a worked example splits
+    // into the point itself, then a 12pt underlined "Example of calculation"
+    // header at 98.3, then the example body at 96.6 (11pt).  The real booklet
+    // never repeats the words "Example calculation" in the body.
+    const cleaned = cleanMsText(pt.text);
+    const exSplit = cleaned.split(/Example (?:of )?calculation[:\s]*/i);
+    const pre = (exSplit[0] ?? "").replace(/\s+$/g, "");
+    const exBody = exSplit.length > 1 ? exSplit.slice(1).join(" ").trim() : "";
+    if (pre) {
+      const runs = wrapRuns(msTokenize(pre, false), fonts, 11, MS.c2 - MS_TEXT_X - 8);
+      const guide: Run[][] = [];
+      for (const g of (pt.guidance ?? []).map(cleanMsText)) {
+        if (!g) continue;
+        if (/^or\b/i.test(g)) guide.push(...wrapRuns(msTokenize(`**${g.slice(0, 2)}**${g.slice(2)}`, true), fonts, 11, MS.c2 - MS_TEXT_X - 8));
+        else guide.push(...wrapRuns(msTokenize(g, false), fonts, 11, MS.c2 - MS_TEXT_X - 8));
+      }
+      out.push({ runs, guide, guideBold: false, exampleHeader: false, marks: pt.marks, h: (runs.length - 1) * 12.6 + guide.length * 12.6 + 12.6 + MS_PT_GAP });
     }
-    const h = runs.length * 12.6 + guide.length * 12.2 + (isExample ? 6 : 0) + 4;
-    out.push({ runs, guide, guideBold: false, exampleHeader: isExample, marks: pt.marks, h });
+    if (exBody) {
+      const runs = wrapRuns(msTokenize(exBody, false), fonts, 11, MS.c2 - MS_EX_X - 8);
+      // header line (13.8 to the first body line, 13.8 between body lines)
+      out.push({ runs, guide: [], guideBold: false, exampleHeader: true, marks: null, h: 13.8 + runs.length * 13.8 + 12.3 + MS_PT_GAP });
+    }
   }
   return out;
 }
@@ -1799,25 +2004,26 @@ function buildMsTables(questions: Question[], numById: Map<string, number>, asse
   const written = questions.filter((q) => q.type !== "mcq");
 
   if (mcqs.length) {
-    trs.push({ kind: "header", h: MS_HDR_H });
+    trs.push({ kind: "header", tbl: "mcq", h: MS_MCQ.hdrH });
     for (const q of mcqs) {
       const num = numById.get(q.questionId) ?? 0;
       const blob = (q.ms.rows ?? []).flatMap((r) => r.markingPoints).map((p) => p.text).join(" ");
       const { correct, note, distractors } = blob ? splitMcqBlob(blob) : { correct: `${q.ms.correctOption ?? ""} is the correct answer`, note: "", distractors: [] };
       const cl = correct
-        ? wrapRuns(tokenizeBold(note ? `**${correct}** ${note}` : `**${correct}**`, true), fonts, 11, MS.c2 - MS_ANS_X - 10)
+        ? wrapRuns(msTokenize(note ? `**${correct}** ${note}` : `**${correct}**`, true), fonts, 11, MS_MCQ.c2 - MS_ANS_X - 10)
         : [];
-      const dl = distractors.flatMap((d) => wrapRuns(tokenizeBold(d, false), fonts, 11, MS.c2 - MS_ANS_X - 10));
-      const contentH = cl.length * 12.6 + 12 + dl.length * 12.7;
+      const dl = distractors.flatMap((d) => wrapRuns(msTokenize(d, false), fonts, 11, MS_MCQ.c2 - MS_ANS_X - 10));
+      // measured MCQ row: first baseline +10.4, 12.7 pitch, 4.2 bottom pad
+      const nLines = cl.length + 1 + dl.length;
       trs.push({
-        kind: "row", label: String(num), total: 1, h: 9 + contentH + 8,
+        kind: "row", tbl: "mcq", label: String(num), total: 1, h: 10.4 + (nLines - 1) * 12.7 + 4.2,
         pts: [], ...({ mcqPre: [{ cl, dl }] } as any),
       });
     }
   }
 
   for (const q of written) {
-    trs.push({ kind: "header", h: MS_HDR_H });
+    trs.push({ kind: "header", tbl: "w", h: MS_W.hdrH });
     const newNum = numById.get(q.questionId) ?? q.number;
     // C2: rewrite source-session labels (e.g. "18(c)(i)") to the topical
     // paper's numbering at assembly time
@@ -1836,131 +2042,132 @@ function buildMsTables(questions: Question[], numById: Map<string, number>, asse
       sum += rowTotal ?? 0;
       if (isQwc) {
         const qwc = planQwc(blob, fonts);
-        trs.push({ kind: "row", label: remapLabel(row.label), qwc, total: rowTotal, h: 10 + qwc.h + 8 });
+        trs.push({ kind: "row", tbl: "w", label: remapLabel(row.label), qwc, total: rowTotal, h: 11.2 + qwc.h - 1.3 });
       } else {
         const pts = planMsPoints(row.markingPoints ?? [], assets, fonts);
         const inner = pts.reduce((a, p) => a + p.h, 0);
-        trs.push({ kind: "row", label: remapLabel(row.label), pts, total: rowTotal, h: 9 + inner + 8 });
+        trs.push({ kind: "row", tbl: "w", label: remapLabel(row.label), pts, total: rowTotal, h: 11.2 + inner - 1.3 });
       }
     }
-    trs.push({ kind: "total", label: `Total for question ${newNum}`, total: q.ms.total ?? sum, h: 24 });
+    trs.push({ kind: "total", tbl: "w", label: `Total for question ${newNum}`, total: q.ms.total ?? sum, h: MS_TOTAL_H });
   }
   return trs;
 }
 
-function drawMsHeaderRow(ctx: Ctx, yTop: number): number {
+function drawMsHeaderRow(ctx: Ctx, yTop: number, tbl: "mcq" | "w"): number {
   const serif = ctx.fonts.serif;
-  const h = MS_HDR_H;
-  ctx.page.drawRectangle({ x: MS.x0, y: ty(yTop + h), width: MS.x1 - MS.x0, height: h, color: HEADFILL, borderColor: BLACK, borderWidth: 0.6 });
-  ctx.page.drawLine({ start: { x: MS.c1, y: ty(yTop) }, end: { x: MS.c1, y: ty(yTop + h) }, thickness: 0.6, color: BLACK });
-  ctx.page.drawLine({ start: { x: MS.c2, y: ty(yTop) }, end: { x: MS.c2, y: ty(yTop + h) }, thickness: 0.6, color: BLACK });
-  T(ctx, "Question", 41.6, yTop + 9.5, 11, serif, INK);
-  T(ctx, "Number", 41.6, yTop + 22.6, 11, serif, INK);
-  T(ctx, "Answer", MS_ANS_X, yTop + 9.5, 11, serif, INK);
-  T(ctx, "Mark", 495, yTop + 9.5, 11, serif, INK);
+  const g = tbl === "mcq" ? MS_MCQ : MS_W;
+  const h = g.hdrH;
+  ctx.page.drawRectangle({ x: g.x0, y: ty(yTop + h), width: g.x1 - g.x0, height: h, color: HEADFILL, borderColor: BLACK, borderWidth: 0.6 });
+  ctx.page.drawLine({ start: { x: g.c1, y: ty(yTop) }, end: { x: g.c1, y: ty(yTop + h) }, thickness: 0.6, color: BLACK });
+  ctx.page.drawLine({ start: { x: g.c2, y: ty(yTop) }, end: { x: g.c2, y: ty(yTop + h) }, thickness: 0.6, color: BLACK });
+  // measured: Question/Number baselines +10.4/+24.0 (MCQ) or +10.4/+32.1 (written);
+  // "Answer" and "Mark" sit +5.2..6.4 inside their columns — never on the rule
+  T(ctx, "Question", 41.6, yTop + 10.4, 11, serif, INK);
+  T(ctx, "Number", 41.6, yTop + (tbl === "mcq" ? 24.0 : 32.1), 11, serif, INK);
+  T(ctx, "Answer", tbl === "mcq" ? 95.4 : 96.6, yTop + 10.4, 11, serif, INK);
+  T(ctx, "Mark", g.c2 + 5.5, yTop + 10.4, 11, serif, INK);
   return h;
 }
 
 function drawMsRow(ctx: Ctx, tr: MsTr, yTop: number) {
   const serif = ctx.fonts.serif, serifB = ctx.fonts.serifBold;
+  const g = tr.tbl === "mcq" ? MS_MCQ : MS_W;
   const h = tr.h;
-  ctx.page.drawRectangle({ x: MS.x0, y: ty(yTop + h), width: MS.x1 - MS.x0, height: h, borderColor: BLACK, borderWidth: 0.6 });
-  ctx.page.drawLine({ start: { x: MS.c1, y: ty(yTop) }, end: { x: MS.c1, y: ty(yTop + h) }, thickness: 0.6, color: BLACK });
-  ctx.page.drawLine({ start: { x: MS.c2, y: ty(yTop) }, end: { x: MS.c2, y: ty(yTop + h) }, thickness: 0.6, color: BLACK });
+  ctx.page.drawRectangle({ x: g.x0, y: ty(yTop + h), width: g.x1 - g.x0, height: h, borderColor: BLACK, borderWidth: 0.6 });
+  ctx.page.drawLine({ start: { x: g.c1, y: ty(yTop) }, end: { x: g.c1, y: ty(yTop + h) }, thickness: 0.6, color: BLACK });
+  ctx.page.drawLine({ start: { x: g.c2, y: ty(yTop) }, end: { x: g.c2, y: ty(yTop + h) }, thickness: 0.6, color: BLACK });
   if (tr.kind === "total") {
-    ctx.page.drawRectangle({ x: MS.x0 + 0.3, y: ty(yTop + h - 0.3), width: MS.x1 - MS.x0 - 0.6, height: h - 0.6, color: TOTALFILL });
-    ctx.page.drawLine({ start: { x: MS.c1, y: ty(yTop) }, end: { x: MS.c1, y: ty(yTop + h) }, thickness: 0.6, color: BLACK });
-    T(ctx, tr.label ?? "", MS_ANS_X, yTop + 16.5, 11, serifB, INK);
+    // measured: totals rows print the same grey as the header (0.902), h 21.7,
+    // label bold at the answer column, value bold centred in the mark column
+    ctx.page.drawRectangle({ x: g.x0 + 0.3, y: ty(yTop + h - 0.3), width: g.x1 - g.x0 - 0.6, height: h - 0.6, color: HEADFILL });
+    T(ctx, tr.label ?? "", MS_ANS_X, yTop + 10.5, 11, serifB, INK);
     const v = String(tr.total ?? "");
-    T(ctx, v, MS_MARK_CX - serifB.widthOfTextAtSize(v, 11) / 2, yTop + 16.5, 11, serifB, INK);
+    T(ctx, v, g.markCx - serifB.widthOfTextAtSize(v, 11) / 2, yTop + 10.5, 11, serifB, INK);
     return;
   }
-  if (tr.label) T(ctx, tr.label, 41.6, yTop + 13, 11, serifB, INK);
-  let y = yTop + 11;
   const mcqPre = (tr as any).mcqPre as Array<{ cl: Run[][]; dl: Run[][] }> | undefined;
   if (mcqPre) {
-    // measured: "X is the correct answer" bold, one blank line, distractors regular @12.7
+    if (tr.label) T(ctx, tr.label, 41.6, yTop + 10.4, 11, serifB, INK);
+    // measured MCQ row: "X is the correct answer" bold, one blank line,
+    // distractors regular at 12.7 pitch, first baseline +10.4
+    let y = yTop + 10.4;
     for (const p of mcqPre) {
       for (const line of p.cl) {
         drawRunsAt(ctx, line, MS_ANS_X, y, 11, INK, serifB);
-        y += 12.6;
+        y += 12.7;
       }
-      y += 12;
+      y += 12.7;
       for (const line of p.dl) {
         drawRunsAt(ctx, line, MS_ANS_X, y, 11, INK);
         y += 12.7;
       }
     }
+    // measured: the MCQ "(1)" rides 11.4pt above the row bottom, centred in the mark column
     const v = "(1)";
-    T(ctx, v, MS_MARK_CX - serifB.widthOfTextAtSize(v, 11) / 2, yTop + 13, 11, serifB, INK);
+    T(ctx, v, g.markCx - serifB.widthOfTextAtSize(v, 11) / 2, yTop + h - 11.4, 11, serifB, INK);
     return;
   }
+  // written row: label baseline +10.8, first content line +11.2
+  if (tr.label) T(ctx, tr.label, 41.6, yTop + 10.8, 11, serifB, INK);
+  let y = yTop + 11.2;
   if (tr.qwc) {
     const q = tr.qwc;
     for (const line of q.intro) {
       drawRunsAt(ctx, line, MS_ANS_X, y, 11, INK);
-      y += 12.6;
+      y += 13.65;
     }
-    y += 8;
-    // IC award table (boilerplate, identical in every Pearson QWC mark scheme)
-    y += drawQwcGrid(
-      ctx, MS_ANS_X, y, [58, 52, 92, 92],
-      ["IC points", "IC mark", "Max linkage mark", "Max final mark"],
-      [["6/5", "4", "3", "6"], ["4/3", "2", "2", "4"], ["2/1", "1", "1", "2"], ["0", "0", "0", "0"]],
-      13.4, ctx.fonts,
-    );
-    y += 10;
-    // structure award table
-    y += drawQwcGrid(
-      ctx, MS_ANS_X, y, [MS.c2 - MS_ANS_X - 56, 56],
-      ["Number of marks awarded for structure of answer and sustained line of reasoning", "Mark"],
-      [
-        ["Answer shows a coherent and logical structure with linkages and fully sustained lines of reasoning demonstrated throughout", "2"],
-        ["Answer is partially structured with some linkages and lines of reasoning", "1"],
-        ["Answer has no linkages between points and is unstructured", "0"],
-      ],
-      24, ctx.fonts,
-    );
-    y += 12;
+    y += 13;
+    y += drawIcGrid(ctx, MS_ANS_X, y);
+    y += 12.1;
+    y += drawStructureTable(ctx, MS_ANS_X, y, ctx.fonts);
+    y += 32.4;
     T(ctx, "Indicative content", MS_ANS_X, y, 11, serifB, INK);
-    y += 15;
+    y += 26.1;
     for (const ic of q.ics) {
       T(ctx, ic.num, MS_ANS_X, y, 11, serif, INK);
       ic.text.forEach((line, li) => {
         drawRunsAt(ctx, line, 124, y + li * 12.6, 11, INK);
       });
-      y += ic.text.length * 12.6 + 3;
+      y += ic.text.length * 12.6 + 3.2;
       for (const o of ic.ors) {
         o.forEach((line, li) => {
           drawRunsAt(ctx, line, MS_TEXT_X, y + li * 12.6, 11, INK);
         });
-        y += o.length * 12.6 + 1.5;
+        y += o.length * 12.6 + 1.6;
       }
     }
-    if (tr.total != null) {
-      const v = tr.total > 0 ? `(${tr.total})` : "";
-      if (v) T(ctx, v, MS_MARK_CX - serifB.widthOfTextAtSize(v, 11) / 2, yTop + 13, 11, serifB, INK);
+    if (tr.total != null && tr.total > 0) {
+      const v = `(${tr.total})`;
+      T(ctx, v, g.markCx - serifB.widthOfTextAtSize(v, 11) / 2, yTop + h - 12, 11, serifB, INK);
     }
     return;
   }
   for (const pt of tr.pts ?? []) {
     if (pt.img) {
-      const ix = MS.c1 + 24 + (MS.c2 - MS.c1 - 48 - pt.img.dw) / 2;
-      ctx.page.drawImage(pt.img.img, { x: ix, y: ty(y + pt.img.dh + 5), width: pt.img.dw, height: pt.img.dh });
-      y += pt.img.dh + 14;
+      // measured: MS figures sit at the answer column's text x, natural size
+      ctx.page.drawImage(pt.img.img, { x: MS_ANS_X, y: ty(y + 2 + pt.img.dh), width: pt.img.dw, height: pt.img.dh });
+      if (pt.marks != null) {
+        const v = `(${pt.marks})`;
+        T(ctx, v, rightX(ctx, v, 11, serif, MS_PT_END), y, 11, serif, INK);
+      }
+      y += pt.img.dh + 2 + 12.6 + MS_PT_GAP;
       continue;
     }
     if (pt.exampleHeader) {
-      // measured: "Example of calculation" regular 12 at 98.3
-      T(ctx, "Example of calculation", 98.3, y, 12, serif, INK);
+      // measured: "Example of calculation" 12pt at 98.3, underlined for its text width
+      T(ctx, "Example of calculation", MS_EX_HDR_X, y, 12, serif, INK);
+      const uw = serif.widthOfTextAtSize("Example of calculation", 12);
+      ctx.page.drawLine({ start: { x: MS_EX_HDR_X, y: ty(y + 1.4) }, end: { x: MS_EX_HDR_X + uw, y: ty(y + 1.4) }, thickness: 0.6, color: BLACK });
       y += 13.8;
     } else {
       // measured: bullet at 114.6, text at 132.6
       T(ctx, "\u2022", MS_BULLET_X, y, 11, serif, INK);
     }
     pt.runs.forEach((line, li) => {
-      drawRunsAt(ctx, line, pt.exampleHeader ? MS_EX_X : MS_TEXT_X, y, pt.exampleHeader ? 12 : 11, INK, pt.exampleHeader ? undefined : serifB);
+      drawRunsAt(ctx, line, pt.exampleHeader ? MS_EX_X : MS_TEXT_X, y, pt.exampleHeader ? 11 : 11, INK, pt.exampleHeader ? undefined : serifB);
       if (li === 0 && pt.marks != null && !pt.exampleHeader) {
+        // measured: per-point "(n)" regular, right edge 6.6pt inside the answer column rule
         const v = `(${pt.marks})`;
         T(ctx, v, rightX(ctx, v, 11, serif, MS_PT_END), y, 11, serif, INK);
       }
@@ -1968,13 +2175,15 @@ function drawMsRow(ctx: Ctx, tr: MsTr, yTop: number) {
     });
     for (const line of pt.guide) {
       drawRunsAt(ctx, line, MS_TEXT_X, y, 11, INK);
-      y += 12.2;
+      y += 12.6;
     }
-    y += 4;
+    // measured: one blank line between marking points (26.1pt bullet pitch)
+    y += MS_PT_GAP;
   }
-  if (tr.total != null) {
-    const v = tr.total > 0 ? `(${tr.total})` : "";
-    if (v) T(ctx, v, MS_MARK_CX - serifB.widthOfTextAtSize(v, 11) / 2, yTop + 13, 11, serifB, INK);
+  if (tr.total != null && tr.total > 0) {
+    // measured: the part total rides ~12pt above the row bottom, bold, centred in the mark column
+    const v = `(${tr.total})`;
+    T(ctx, v, g.markCx - serifB.widthOfTextAtSize(v, 11) / 2, yTop + h - 12, 11, serifB, INK);
   }
 }
 
@@ -1983,22 +2192,24 @@ function renderMsTables(ctx: Ctx, trs: MsTr[]) {
   let i = 0;
   while (i < trs.length) {
     const tr = trs[i];
+    const g = tr.tbl === "mcq" ? MS_MCQ : MS_W;
     if (tr.kind === "header") {
       // keep the header with the first row of its table: never strand it at a page bottom
       const nextRow = trs[i + 1];
-      const lookahead = (nextRow?.h ?? 0) + 60;
-      if (y + tr.h + lookahead > MS.limit) {
+      const lookahead = (nextRow?.h ?? 0) + g.hdrH + 60;
+      if (y + tr.h + lookahead > g.limit) {
         ctx.page = ctx.doc.addPage([PAGE_W, PAGE_H]);
         ctx.y = 0; y = MS.top;
       }
-      y += drawMsHeaderRow(ctx, y);
+      y += drawMsHeaderRow(ctx, y, tr.tbl ?? "w");
       i++;
       continue;
     }
-    if (y + tr.h > MS.limit) {
+    if (y + tr.h > g.limit) {
       ctx.page = ctx.doc.addPage([PAGE_W, PAGE_H]);
       ctx.y = 0; y = MS.top;
-      y += drawMsHeaderRow(ctx, y);   // repeat header row on continuation pages
+      // phase 5 (measured): the real booklet does NOT repeat the header row on
+      // continuation pages — a row that moves simply continues bare
     }
     drawMsRow(ctx, tr, y);
     y += tr.h;

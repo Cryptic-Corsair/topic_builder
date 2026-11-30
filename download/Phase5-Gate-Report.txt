@@ -1,0 +1,53 @@
+========================================================================
+PHASE 5 GATE — mark scheme replica
+========================================================================
+[build] regenerating the 12-question sample ...
+
+Layer 1 — Phase 1-4 regression
+  PASS  phase1_gate.py regression
+  PASS  phase2_gate.py regression
+  PASS  phase3_gate.py regression
+  PASS  phase4_gate.py regression
+
+Layer 2 — measured MS table spec
+  PASS  M1.1 MCQ header Question/Number baselines 67.6/81.2
+  PASS  M1.2 MCQ header grey band h ~34.9
+  PASS  M1.3 MCQ 'Mark' inside the mark column (x >= 508.3)
+  PASS  M2.1 written header Question/Number baselines 67.6/89.3
+  PASS  M2.2 written header grey band h ~43.3
+  PASS  M2.3 written table verticals at ~91.0 and ~489.4
+  PASS  M2.4 written 'Mark' inside the mark column (x >= 489.4)
+  PASS  M3.1 per-point (n) marks present and regular
+  PASS  M3.2 per-point (n) right edge ~482.8 (just inside the answer column rule)
+  PASS  M4.1 written part totals bold, centred in the mark column (x0 ~511.3, cx ~517.7)
+  PASS  M4.2 MCQ (1) bold centred in the MCQ mark column (x0 ~520.1)
+  PASS  M5.1 totals rows present for every written question (8)
+  PASS  M5.2 totals label bold at the answer column x 96.8
+  PASS  M5.3 totals value present, bold, centred (x0 509-517.5)
+  PASS  M5.4 totals row grey band = header grey (0.902), h ~21.7
+  PASS  M6 blank line between marking points (every pitch >= 25.5, single-line pitch ~26.1)
+  PASS  M7.1 example headers 12pt at x 98.3, each underlined
+  PASS  M7.2 no duplicated 'Example calculation' body text
+  PASS  M7.3 at least 4 example blocks in the sample
+  PASS  M8.1 exactly one header per table (1 MCQ + 8 written = 9)
+  PASS  M8.2 page-top headers sit at the measured table top (y 67.6)
+  PASS  M8.3 no header stranded without its first row
+  PASS  M9.1 IC grid has the 7 measured rows (6 5 4 3 2 1 0)
+  PASS  M9.1b IC grid columns 1+4 bold, 2+3 regular
+  PASS  M9.2 IC grid 2-line headers present
+  PASS  M9.3 structure table rows 2/1/0 present
+  PASS  M9.4 structure header text sits in the right cell (x > 300)
+  PASS  M9.5 'Indicative content' heading present
+  PASS  M10.1 math variables set in Times italic
+  PASS  M10.2 no unit token is italic
+  PASS  M10.3 italic variable evidence (W/mg/theta/F)
+  PASS  M11 MS figures sit at the answer-column text x (~96.8) at natural size
+  PASS  M12 flattened stacked fractions print inline at body size (w/2, force/area)
+
+Layer 3 — robustness: random mixes keep the MS invariants
+  PASS  mix 0: 8 headers == 1+7 written, 7 totals, marks hug the rule, no stranded headers
+  PASS  mix 1: 9 headers == 1+8 written, 8 totals, marks hug the rule, no stranded headers
+
+========================================================================
+PHASE 5 GATE: PASS (0 errors / 39 checks)
+========================================================================

@@ -5,6 +5,53 @@ Renderer v5 · Phase 1 (correctness sprint) gate PASSED — 0 errors / 25 checks
 Phase 2 (question-block flow engine) gate PASSED — 0 errors / 25 + 11 + 4 checks
 Phase 3 (furniture fidelity) gate PASSED — 0 errors / 28 checks
 Phase 4 (figures that belong) gate PASSED — 0 errors / 15 checks
+Phase 5 (mark scheme replica) gate PASSED — 0 errors / 39 checks
+
+## Phase 5 — mark scheme replica (shipped)
+
+The mark scheme export is rebuilt to the measured spec of the real January
+2020 WPH11/01 MS (`upload/IAL_PHYSICS_2020_Jan_U1_MS.pdf`, the roadmap's
+side-by-side reference; every constant measured from its vectors via
+`scripts/phase5_measure*.py`), gated by `python3 scripts/phase5_gate.py`:
+
+- **Two table anatomies, as in the real booklet** — the MCQ table
+  (columns 36 / 89.8 / 508.3 / 544.7, 34.9pt grey header) and the written
+  table (columns 36 / 91 / 489.4 / 544.7, 43.3pt header) with "Mark" set
+  inside the mark column, never on the rule.
+- **Marks per the real geometry** — per-point "(n)" regular, right edge
+  6.6pt inside the answer-column rule (482.8); part totals bold, centred in
+  the mark column (517.7); the MCQ "(1)" rides 11.4pt above the row bottom.
+- **Totals rows** print the same 0.902 grey as the header (21.7pt, bold
+  label + bold centred value) — previously a paler 0.937 band.
+- **One blank line between marking points** (26.1pt bullet pitch — the real
+  booklet's air), bullets at 114.6, text at 132.6, "Or" alternatives bold.
+- **"Example of calculation"** prints once as a 12pt underlined header at
+  98.3 with the body at 96.6 — the old template duplicated the words
+  "Example calculation" from the bank text; that duplication is gone.
+- **Header rows never repeat on continuation pages** (the real doesn't) and
+  are never stranded without their first row; one header per table.
+- **QWC blocks to spec** — the 7-row indicative-content grid
+  (6→4,2,6 … 0→0,0,0 at 18.4pt pitch, 10pt two-line headers, cols 1+4 bold)
+  and the structure-award table with its header text in the right cell;
+  the old 4-row compressed grid was wrong versus both the 2020 reference
+  and the 2024/2025 sources.
+- **Math-variable italics** — variables and equation runs set in Times
+  italic, units and prose roman (token classifier validated at 96-97%
+  agreement against the real italic spans of five official mark schemes).
+- **Stacked fractions flattened by extraction** (`^{w/2}`, `^{force}/_{area}`)
+  now print inline as `w/2`, `force/area` at body size, per the engine's own
+  num / den convention — no more raised "w²"-style artefacts.
+- **MS figures** sit inside the answer column at its text x at natural
+  size (cap 240pt height), no longer force-centred and shrunk to 150pt.
+
+Known limitation (bank content, not layout): worked examples whose math was
+flattened lossily by extraction print their linearised fallback text; the
+six worst ones already ship as pixel-perfect crops. Example-text recovery
+quality is engine territory, logged for a future phase.
+
+Evidence: `Phase5-Evidence.png` (six side-by-side crops vs the real January
+2020 MS: MCQ row, written row, example block, totals row, QWC grids, italic
+variables), `Phase5-Gate-Report.txt`.
 
 ## Phase 4 — figures that belong (shipped)
 
@@ -182,10 +229,10 @@ npx tsx scripts/sample-pdf.ts               # regenerate sample PDFs
 ## Files
 
 - `Sample-WPH11-Topical-Paper.pdf` — 12-question mixed topical set
-  (4 MCQ + 8 written, 68 marks) rendered with the v5 renderer (22 pp incl.
+  (4 MCQ + 8 written, 68 marks) rendered with the v5 renderer (20 pp incl.
   cover + data sheet); carries one question per Phase 1 defect class
 - `Sample-WPH11-Mark-Scheme.pdf` — matching mark scheme, renumbered to the
-  paper (10 pp incl. guidance pages)
+  paper (12 pp incl. guidance pages, rebuilt to the January 2020 MS spec)
 - `Phase1-Evidence.png` — before/after zoom crops of every fixed defect
 - `Phase1-Gate-Report.txt` — full gate output (0 errors / 25 checks)
 - `Quanta-Audit-Roadmap-Blueprint.pdf` — the audit, roadmap and blueprint
