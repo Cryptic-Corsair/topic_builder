@@ -9,6 +9,11 @@ const picks: Array<[string, number]> = [
   ["2024-oct", 10], ["2024-jan", 18], ["2025-jun", 2], ["2024-jun", 16],
   ["2025-jan", 16], ["2024-jun", 18], ["2024-jun", 7], ["2025-jun", 19],
   ["2024-oct", 13],
+  // Phase 1 evidence carriers:
+  //  2024-jun Q5  — C3 shared-stem cross-reference ("Questions 5 and 6 refer ...")
+  //  2024-oct Q11 — C4 summary row "Magnitude of resultant force =  N" (lost dotted row)
+  //  2025-jun Q14 — C5 duplicated "Efficiency =" answer prompt (part without label)
+  ["2024-jun", 5], ["2024-oct", 11], ["2025-jun", 14],
 ];
 
 function normalize(key: string, r: any): Question {

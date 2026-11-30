@@ -78,7 +78,8 @@ const SUP_OF: Record<string, string> = {
 const SUB_OF: Record<string, string> = {
   "\u2080": "0", "\u2081": "1", "\u2082": "2", "\u2083": "3", "\u2084": "4",
   "\u2085": "5", "\u2086": "6", "\u2087": "7", "\u2088": "8", "\u2089": "9",
-};
+  "\u208b": "-", "\u208a": "+",
+}
 
 function remapScripts(s: string): string {
   // runs of superscript chars → ^{...}; runs of subscript chars → _{...}
@@ -103,9 +104,36 @@ function remapScripts(s: string): string {
   return out;
 }
 
+/**
+ * Canonical script-token pass (C1/C7):
+ *  - a subscript whose content is a negative number is a unit exponent the
+ *    extractor mis-tagged ("m s_{-1}"); physics subscripts in this bank are
+ *    never negative numbers, so promote them to superscripts;
+ *  - minus glyphs inside ^{...}/_{...} are normalised to ASCII so the serif
+ *    face draws them instead of the fallback (– U+2013 / − U+2212 variants).
+ */
+function normalizeScriptTokens(s: string): string {
+  return s
+    .replace(/_\{([−–-]\s*\d+)\}/g, (_m, c: string) => `^{${c}}`)
+    .replace(/([\^_])\{([^}]*)\}/g, (_m, k: string, body: string) => `${k}{${body.replace(/[−–]/g, "-")}}`);
+}
+
+/**
+ * C3 — stem scrub: shared-stem cross-references quote the SOURCE session's
+ * numbering ("Questions 5 and 6 refer to the information below"). In a
+ * topical paper they must read topic-neutral.
+ */
+const XREF_RE = /\bQuestions?\s+\d+(?:\s*(?:and|to|[\u2013-])\s*\d+)?\s+refers?\s+to\s+the\s+information\s+below\.?/g;
+function scrubStem(s: string): string {
+  return s.replace(XREF_RE, "The information below is for use in this question.");
+}
+
 function sanitize(s: string): string {
-  return remapScripts(
-    s
+  // remapScripts runs BEFORE NFKC: NFKC decomposes ² ³ ⁻ ¹ … to plain digits,
+  // which would flatten raw unicode superscripts instead of raising them.
+  const demoted = remapScripts(s);
+  return normalizeScriptTokens(remapScripts(
+    demoted
       .normalize("NFKC")
       .replace(/[\u2009\u200a\u202f\u00a0\u2007\u2008]/g, " ")
       .replace(/\u2212/g, "-")
@@ -119,10 +147,21 @@ function sanitize(s: string): string {
       // nested markup from chained remaps: ^{10^{3}} → ^{10^3} keeps one level
       .replace(/\^\{([^{}]*)\^\{([^{}]*)\}\}/g, "^{$1$2}")
       .replace(/_\{([^{}]*)_\{([^{}]*)\}\}/g, "_{$1$2}"),
-  );
+  ));
 }
 
 type Seg = { text: string; sup: boolean; sub: boolean };
+
+/** answer row label + optional trailing unit ("Magnitude of resultant force =" + "N") */
+interface AnsLabel { label: string; unit: string }
+
+/* One canonical script convention for every text pipeline in this file
+ * (stems, MCQ options, part labels, mark scheme, formula sheet, cover).
+ * Measured from the real booklet: 7pt scripts on 12pt body, superscripts
+ * rise 3.9pt, subscripts drop 2.7pt. */
+const SCRIPT_SCALE = 0.58;   // script glyph size as a fraction of body size
+const SUP_RISE = 0.325;      // superscript baseline rise, as a fraction of body size
+const SUB_DROP = 0.225;      // subscript baseline drop, as a fraction of body size
 
 function parseSegments(text: string): Seg[] {
   const segs: Seg[] = [];
@@ -213,7 +252,7 @@ function fontOf(fonts: Fonts, key: FKey): PDFFont {
 
 function runWidth(r: Run, fonts: Fonts, size: number): number {
   if (r.box) return 12.8;
-  const fs = r.sup || r.sub ? size * 0.58 : size;
+  const fs = r.sup || r.sub ? size * SCRIPT_SCALE : size;
   const f = r.fb ? fonts.fallback : r.b ? fonts.serifBold : fonts.serif;
   return f.widthOfTextAtSize(r.text, fs);
 }
@@ -221,7 +260,7 @@ function runWidth(r: Run, fonts: Fonts, size: number): number {
 /** advance width measured with the SAME fonts that will draw the run */
 function advWidth(r: Run, reg: PDFFont, bold: PDFFont, fb: PDFFont, size: number): number {
   if (r.box) return 12.8;
-  const fs = r.sup || r.sub ? size * 0.58 : size;
+  const fs = r.sup || r.sub ? size * SCRIPT_SCALE : size;
   return (r.fb ? fb : r.b ? bold : reg).widthOfTextAtSize(r.text, fs);
 }
 
@@ -237,7 +276,7 @@ function wrapRuns(words: Run[][], fonts: Fonts, size: number, width: number): Ru
     if (ww > width && !word[0].box) {
       for (const r of word) {
         let rest = r.text;
-        const fs = r.sup || r.sub ? size * 0.58 : size;
+        const fs = r.sup || r.sub ? size * SCRIPT_SCALE : size;
         while (rest.length) {
           let n = 1;
           while (n < rest.length && (r.fb ? fonts.fallback : r.b ? fonts.serifBold : fonts.serif).widthOfTextAtSize(rest.slice(0, n + 1), fs) <= width) n++;
@@ -270,7 +309,7 @@ type Block =
   | { kind: "opts"; options: Option[]; x: number; h: number; soft: boolean; keep?: string }
   | { kind: "optsFig"; path: string; img: PDFImage; dw: number; dh: number; h: number; soft: boolean; keep?: string }
   | { kind: "marks"; n: number; h: number; soft: boolean; keep?: string }
-  | { kind: "answer"; labels: string[]; extra: number; x: number; h: number; soft: boolean; splittable: boolean; keep?: string }
+  | { kind: "answer"; labels: AnsLabel[]; extra: number; x: number; h: number; soft: boolean; splittable: boolean; keep?: string }
   | { kind: "qtotal"; text: string; rule: boolean; h: number; soft: boolean; keep?: string }
   | { kind: "secTotal"; text: string; h: number; soft: boolean; keep?: string };
 
@@ -309,10 +348,12 @@ function paraBlock(text: string, x: number, w: number, fonts: Fonts, opts: Parti
   };
 }
 
-/** trailing "X =" lines become inline answer labels */
-function isLabelLine(s: string): string | null {
-  const m = s.trim().match(/^([A-Za-z ()α-ω]{0,26}?[a-zA-Z)])\s*=\s*$/);
-  return m ? `${m[1].trim()} =` : null;
+/** trailing "X =" / "X = unit" lines become inline answer rows with a dotted line */
+function isLabelLine(s: string): AnsLabel | null {
+  // label widened to 42 chars ("Length at limit of proportionality =");
+  // unit group has no digits so given-value lines like "L = 1.60 m" never match
+  const m = s.trim().match(/^([A-Za-z ()α-ω]{1,42}?[a-zA-Z)])\s*=\s*([A-Za-z°/%]{1,6})?\s*$/);
+  return m ? { label: `${m[1].trim()} =`, unit: m[2] ?? "" } : null;
 }
 
 function planPart(
@@ -338,8 +379,8 @@ function planPart(
   }
   const ownBegin = blocks.length;
   if (label) {
-    const raw = (part.lines ?? []).map((l) => sanitize(l));
-    const tailLabels: string[] = [];
+    const raw = (part.lines ?? []).map((l) => scrubStem(sanitize(l)));
+    const tailLabels: AnsLabel[] = [];
     let end = raw.length;
     while (end > 1) {
       const cand = isLabelLine(raw[end - 1]);
@@ -359,6 +400,13 @@ function planPart(
       const f = (part.figures ?? []).find((ff) => ff.afterLine === i);
       if (f) { const b = figBlock(f.path, assets, rects, DOT_X0, DOT_X1 - DOT_X0, maxFigH); if (b) blocks.push(b); }
       blocks.push(paraBlock(body[i], textX, RIGHT - textX, fonts));
+    }
+    // figures attached to stripped label lines must not vanish
+    for (const f of part.figures ?? []) {
+      if (f.afterLine != null && f.afterLine >= end) {
+        const b = figBlock(f.path, assets, rects, DOT_X0, DOT_X1 - DOT_X0, maxFigH);
+        if (b) blocks.push(b);
+      }
     }
     for (const f of part.figures ?? []) {
       if (f.position !== "before" && f.afterLine == null) {
@@ -380,11 +428,28 @@ function planPart(
       blocks.push({ kind: "answer", labels: tailLabels, extra: 0, x: labelX, h: ANS_PAD_TOP + tailLabels.length * ROW + 3, soft: true, splittable: false });
     }
   } else {
-    const raw = (part.lines ?? []).map((l) => sanitize(l));
-    for (let i = 0; i < raw.length; i++) {
+    const raw = (part.lines ?? []).map((l) => scrubStem(sanitize(l)));
+    // C5: strip trailing answer-label lines BEFORE printing the part text —
+    // the prompt prints once, as the closing row of the answer space
+    const tailLabels: AnsLabel[] = [];
+    let end = raw.length;
+    while (end > 1) {
+      const cand = isLabelLine(raw[end - 1]);
+      if (!cand) break;
+      tailLabels.unshift(cand);
+      end--;
+    }
+    for (let i = 0; i < end; i++) {
       const f = (part.figures ?? []).find((ff) => ff.afterLine === i);
       if (f) { const b = figBlock(f.path, assets, rects, DOT_X0, DOT_X1 - DOT_X0, maxFigH); if (b) blocks.push(b); }
       blocks.push(paraBlock(raw[i], labelX, RIGHT - labelX, fonts));
+    }
+    // figures attached to stripped label lines must not vanish
+    for (const f of part.figures ?? []) {
+      if (f.afterLine != null && f.afterLine >= end) {
+        const b = figBlock(f.path, assets, rects, DOT_X0, DOT_X1 - DOT_X0, maxFigH);
+        if (b) blocks.push(b);
+      }
     }
     for (const f of part.figures ?? []) {
       if (f.position !== "before" && f.afterLine == null) {
@@ -395,15 +460,6 @@ function planPart(
     // question-level answer space (e.g. *15 evaluate questions): no per-part marks line
     const marks = part.marks ?? 0;
     if (marks > 0 && !("subparts" in part && (part as Part).subparts.length)) {
-      const raw2 = (part.lines ?? []).map((l) => sanitize(l));
-      const tailLabels: string[] = [];
-      let e2 = raw2.length;
-      while (e2 > 1) {
-        const cand = isLabelLine(raw2[e2 - 1]);
-        if (!cand) break;
-        tailLabels.unshift(cand);
-        e2--;
-      }
       const rows = Math.min(16, Math.max(3, marks * 2)) + tailLabels.length;
       blocks.push({
         kind: "answer", labels: tailLabels, extra: rows - tailLabels.length, x: labelX,
@@ -444,7 +500,7 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
   const stemX = textX, stemW = RIGHT - textX, stemWrap = 60.9;   // measured wrap x
   const stemKeep = `q${num}`;
 
-  const stemLines = (q.stem?.lines ?? []).map((l) => sanitize(l));
+  const stemLines = (q.stem?.lines ?? []).map((l) => scrubStem(sanitize(l)));
   // figures that belong before the first stem line
   for (const f of q.stem.figures ?? []) {
     if (f.afterLine === 0 || (f.afterLine == null && stemLines.length <= 1)) {
@@ -473,7 +529,7 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
   if (q.type === "mcq") {
     if (q.options.length === 4) {
       // measured: pitch = 24pt per wrapped option line; last option → total gap 26
-      const linesOf = (o: Option) => wrapRuns(tokenizeBold(o.text, false), fonts, BODY, RIGHT - OPT_TEXT_X).length;
+      const linesOf = (o: Option) => wrapRuns(tokenizeBold(sanitize(o.text), false), fonts, BODY, RIGHT - OPT_TEXT_X).length;
       let h = 33;                                    // stem baseline → first option baseline
       q.options.forEach((o) => { h += linesOf(o) * OPT_PITCH; });
       h += 26;
@@ -536,7 +592,31 @@ function paginate(blocks: Block[], usableH: number): Block[][] {
         continue;
       }
     }
-    if ("splittable" in b && b.splittable && y - b.h < 0) {
+    if (b.kind === "qtotal" && !b.keep) {
+      // C6 stopgap: "(Total for Question N = M marks)" must never start a page.
+      // If it does not fit, carry the trailing block-run of its question over
+      // the break together with it (the full flow engine arrives in Phase 2).
+      if (y - b.h < 0) {
+        if (cur.length > 0) {
+          let j = cur.length - 1;
+          const kid = cur[j].keep;
+          if (kid) while (j > 0 && cur[j - 1].keep === kid) j--;
+          const carried = cur.splice(j);
+          const ch = carried.reduce((a, c) => a + blockH(c), 0);
+          if (ch + b.h <= usableH) {
+            pages.push(cur);
+            cur = carried;
+            y = usableH - ch;
+          } else {
+            cur.push(...carried);   // too large to carry — keep previous behaviour
+            newPage();
+          }
+        } else {
+          newPage();
+        }
+      }
+      // a totals line never pre-emptively breaks for the next block either
+    } else if ("splittable" in b && b.splittable && y - b.h < 0) {
       const ab = b;
       const totalRows = ab.labels.length + ab.extra;
       const fitRows = Math.floor((y - ANS_PAD_TOP) / ROW);
@@ -605,8 +685,9 @@ function drawRunsAt(
   let cx = x;
   for (const r of line) {
     if (r.box) { drawBox(ctx, cx, yBase, true); cx += 12.8; continue; }
-    const fs = r.sup || r.sub ? size * 0.58 : size;
-    const dy = r.sup ? size * 0.34 : r.sub ? -size * 0.18 : 0;
+    const fs = r.sup || r.sub ? size * SCRIPT_SCALE : size;
+    // top-based y grows DOWN the page: superscripts rise (negative dy), subscripts drop
+    const dy = r.sup ? -size * SUP_RISE : r.sub ? size * SUB_DROP : 0;
     const f = r.fb ? ctx.fonts.fallback : r.b ? (boldFont ?? ctx.fonts.serifBold) : ctx.fonts.serif;
     T(ctx, r.text, cx, yBase + dy, fs, f, color);
     cx += runWidth(r, ctx.fonts, size);
@@ -820,7 +901,7 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[]) {
         let yy = ctx.y + 33;                       // stem baseline → first option baseline (measured 33)
         const n = b.options.length;
         b.options.forEach((o, k) => {
-          const lines = wrapRuns(tokenizeBold(o.text, false), ctx.fonts, BODY, RIGHT - OPT_TEXT_X);
+          const lines = wrapRuns(tokenizeBold(sanitize(o.text), false), ctx.fonts, BODY, RIGHT - OPT_TEXT_X);
           drawBox(ctx, OPT_BOX_X, yy, false);
           T(ctx, o.letter, OPT_LETTER_X, yy, BODY, ctx.fonts.serifBold, INK);
           lines.forEach((line, li) => {
@@ -846,12 +927,14 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[]) {
         const totalRows = b.labels.length + b.extra;
         let yy = ctx.y + ANS_PAD_TOP;
         for (let i = 0; i < totalRows; i++) {
-          const label = i >= b.extra ? b.labels[i - b.extra] : null;   // label row sits LAST, as in real papers
-          if (label) {
-            const lw = ctx.fonts.serif.widthOfTextAtSize(label, BODY);
+          const lab = i >= b.extra ? b.labels[i - b.extra] : null;   // label row sits LAST, as in real papers
+          if (lab) {
+            const lw = ctx.fonts.serif.widthOfTextAtSize(lab.label, BODY);
             const lx = Math.max(b.x + 16, RIGHT - lw - 70);
-            T(ctx, label, lx, yy, BODY, ctx.fonts.serif, INK);
-            drawDots(ctx, lx + lw + 2.6, DOT_X1, yy);   // measured: dots to 552.8
+            T(ctx, lab.label, lx, yy, BODY, ctx.fonts.serif, INK);
+            const uw = lab.unit ? ctx.fonts.serif.widthOfTextAtSize(lab.unit, BODY) : 0;
+            drawDots(ctx, lx + lw + 2.6, lab.unit ? DOT_X1 - uw - 5 : DOT_X1, yy);   // measured: dots to 552.8
+            if (lab.unit) T(ctx, lab.unit, DOT_X1 - uw, yy, BODY, ctx.fonts.serif, INK);
           } else {
             drawDots(ctx, DOT_X0, DOT_X1, yy);
           }
@@ -917,9 +1000,10 @@ function coverBulletBlock(ctx: Ctx, header: string, bullets: string[], yTop: num
     lines.forEach((line, li) => {
       let cx = 111.4;
       for (const r of line) {
-        const fs = r.sup || r.sub ? 7 : 12;
+        const fs = r.sup || r.sub ? 12 * SCRIPT_SCALE : 12;
+        const dy = r.sup ? -12 * SUP_RISE : r.sub ? 12 * SUB_DROP : 0;
         const f = r.fb ? ctx.fonts.fallback : r.b ? sansB : sans;
-        T(ctx, r.text, cx, y + li * 15, fs, f, INK);
+        T(ctx, r.text, cx, y + li * 15 + dy, fs, f, INK);
         cx += advWidth(r, sans, sansB, ctx.fonts.fallback, 12);
       }
     });
@@ -1081,7 +1165,7 @@ function fPartWidth(p: FPart, fonts: Fonts, size: number): number {
     const w2 = f.widthOfTextAtSize(p.frac[1], fs);
     return Math.max(w1, w2) + 3;
   }
-  const fs = p.sup || p.sub ? size * 0.58 : size;
+  const fs = p.sup || p.sub ? size * SCRIPT_SCALE : size;
   const f = (p.it || p.subIt) ? fonts.serifItalic : fonts.serif;
   return f.widthOfTextAtSize(p.t ?? "", fs);
 }
@@ -1121,8 +1205,8 @@ function drawFormulaRow(ctx: Ctx, row: FRow, y: number, fonts: Fonts): number {
       }
       x += w + 2;
     } else {
-      const fs = p.sup || p.sub ? 7 : 12;
-      const dy = p.sup ? -3.9 : p.sub ? 2.7 : 0;
+      const fs = p.sup || p.sub ? 12 * SCRIPT_SCALE : 12;
+      const dy = p.sup ? -12 * SUP_RISE : p.sub ? 12 * SUB_DROP : 0;
       const f = (p.it || p.subIt) ? serifI : serif;
       T(ctx, p.sup ?? p.sub ?? p.t ?? "", x, y + dy, fs, f, INK);
       x += fPartWidth(p, fonts, 12) + (p.sup || p.sub ? 0.4 : 0.5);
@@ -1368,6 +1452,15 @@ function buildMsTables(questions: Question[], numById: Map<string, number>, asse
 
   for (const q of written) {
     trs.push({ kind: "header", h: MS_HDR_H });
+    const newNum = numById.get(q.questionId) ?? q.number;
+    // C2: rewrite source-session labels (e.g. "18(c)(i)") to the topical
+    // paper's numbering at assembly time
+    const remapLabel = (label: string | null | undefined): string => {
+      const t = (label ?? "").trim();
+      const m = t.match(/^(\d+)(.*)$/);
+      if (m && Number(m[1]) === q.number) return `${newNum}${m[2]}`;
+      return t || String(newNum);
+    };
     const rows = q.ms.rows ?? [];
     let sum = 0;
     for (const row of rows) {
@@ -1377,14 +1470,14 @@ function buildMsTables(questions: Question[], numById: Map<string, number>, asse
       sum += rowTotal ?? 0;
       if (isQwc) {
         const qwc = planQwc(blob, fonts);
-        trs.push({ kind: "row", label: row.label ?? String(q.number), qwc, total: rowTotal, h: 10 + qwc.h + 8 });
+        trs.push({ kind: "row", label: remapLabel(row.label), qwc, total: rowTotal, h: 10 + qwc.h + 8 });
       } else {
         const pts = planMsPoints(row.markingPoints ?? [], assets, fonts);
         const inner = pts.reduce((a, p) => a + p.h, 0);
-        trs.push({ kind: "row", label: row.label ?? String(q.number), pts, total: rowTotal, h: 9 + inner + 8 });
+        trs.push({ kind: "row", label: remapLabel(row.label), pts, total: rowTotal, h: 9 + inner + 8 });
       }
     }
-    trs.push({ kind: "total", label: `Total for question ${q.number}`, total: q.ms.total ?? sum, h: 24 });
+    trs.push({ kind: "total", label: `Total for question ${newNum}`, total: q.ms.total ?? sum, h: 24 });
   }
   return trs;
 }
@@ -1581,9 +1674,10 @@ function msFlow(ctx: Ctx, items: FlowItem[], startX = 36, w = 523): void {
       let cx = startX + indent;
       for (const r of line) {
         if (it.kind === "num" && li === 0 && r.text === (it.text ?? "").split(" ")[0]) continue;
-        const fs = r.sup || r.sub ? size * 0.58 : size;
+        const fs = r.sup || r.sub ? size * SCRIPT_SCALE : size;
+        const dy = r.sup ? -size * SUP_RISE : r.sub ? size * SUB_DROP : 0;
         const f = r.fb ? ctx.fonts.fallback : r.b ? boldFont : regFont;
-        T(ctx, r.text, cx, y + li * lh, fs, f, INK);
+        T(ctx, r.text, cx, y + li * lh + dy, fs, f, INK);
         cx += advWidth(r, regFont, boldFont, ctx.fonts.fallback, size);
       }
     });
@@ -1662,14 +1756,22 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
   }
 
   const totalMarks = questions.reduce((a, q) => a + q.totalMarks, 0);
-  const numById = new Map(questions.map((q, i) => [q.questionId, i + 1]));
+  // C2: paper numbering is Section A first (MCQs 1..m), then Section B (m+1..n).
+  // The mark scheme tables are regenerated from this same map, whatever order
+  // the questions arrive in (site export, sample script, future strategies).
+  const mcqQs = questions.filter((q) => q.type === "mcq");
+  const writtenQs = questions.filter((q) => q.type !== "mcq");
+  const numById = new Map<string, number>([
+    ...mcqQs.map((q, i) => [q.questionId, i + 1] as [string, number]),
+    ...writtenQs.map((q, i) => [q.questionId, mcqQs.length + i + 1] as [string, number]),
+  ]);
   const ctx: Ctx = { doc, page: doc.addPage([PAGE_W, PAGE_H]), y: 0, fonts };
 
   if (mode === "qp") {
     drawCoverQp(ctx, totalMarks);
 
-    const mcqs = questions.filter((q) => q.type === "mcq");
-    const written = questions.filter((q) => q.type !== "mcq");
+    const mcqs = mcqQs;
+    const written = writtenQs;
     const blocks: Block[] = [];
     if (mcqs.length) {
       blocks.push({ kind: "secHead", title: "SECTION A", sub: "Answer ALL questions.", h: 44, soft: false });
