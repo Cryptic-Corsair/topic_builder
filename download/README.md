@@ -1,6 +1,35 @@
 # Quanta — Topical Paper Engine (WPH11)
 
 Engine v2.0.0 · 96 questions · 5 sessions · all QA gates green
+Renderer v5 · Phase 1 (correctness sprint) gate PASSED — 0 errors / 25 checks
+
+## Phase 1 — correctness sprint (shipped)
+
+All seven content-correctness defects from the audit are fixed, with the gate
+machine to keep them fixed (`python3 scripts/phase1_gate.py`):
+
+- **C1/C7** — one canonical script pipeline (constants `SCRIPT_SCALE/SUP_RISE/
+  SUB_DROP`, measured from the real booklet) shared by stems, MCQ options,
+  part labels, mark scheme, MS front matter, cover and formula sheet. The old
+  inverted dy sign (superscripts printed *below* the baseline) is gone; minus
+  glyphs inside `^{…}`/`_{…}` normalise to ASCII; negative-digit subscripts
+  (`m s_{-1}`) are promoted to the exponents they really are; `remapScripts`
+  now runs before NFKC so raw unicode superscripts (`10³`, `m²`) survive.
+- **C2** — paper numbering (Section A MCQs first, then Section B) is computed
+  once in `buildPaper` and the MS table labels/totals are regenerated from
+  that map, whatever order questions arrive in (site export included).
+- **C3** — shared-stem cross-references ("Questions 5 and 6 refer…") are
+  scrubbed to topic-neutral wording.
+- **C4 (stopgap)** — label rows accept long labels and trailing units:
+  "Magnitude of resultant force = …… N".
+- **C5** — answer prompts print once (label lines stripped before part text).
+- **C6 (stopgap)** — a totals line never starts a page; it carries its
+  question's trailing block-run over the break.
+
+Golden probe: `npx tsx scripts/phase1_probe.ts` feeds every unit pattern
+through every text channel; `scripts/phase1_gate.py` asserts raised/lowered
+geometry, zero markup leaks, mark sums, QP↔MS 1:1 numbering, no orphans.
+Evidence: `Phase1-Evidence.png` (before/after crops), `Phase1-Gate-Report.txt`.
 
 ## What this is
 
@@ -90,7 +119,12 @@ npx tsx scripts/sample-pdf.ts               # regenerate sample PDFs
 
 ## Files
 
-- `Sample-WPH11-Topical-Paper.pdf` — 8-question mixed topical set
-  rendered with the v4 Pearson-replica template (15 pp incl. cover + data sheet)
-- `Sample-WPH11-Mark-Scheme.pdf` — matching mark scheme in the official
-  table format (8 pp incl. guidance pages)
+- `Sample-WPH11-Topical-Paper.pdf` — 12-question mixed topical set
+  (4 MCQ + 8 written, 68 marks) rendered with the v5 renderer (22 pp incl.
+  cover + data sheet); carries one question per Phase 1 defect class
+- `Sample-WPH11-Mark-Scheme.pdf` — matching mark scheme, renumbered to the
+  paper (10 pp incl. guidance pages)
+- `Phase1-Evidence.png` — before/after zoom crops of every fixed defect
+- `Phase1-Gate-Report.txt` — full gate output (0 errors / 25 checks)
+- `Quanta-Audit-Roadmap-Blueprint.pdf` — the audit, roadmap and blueprint
+  this phase executes

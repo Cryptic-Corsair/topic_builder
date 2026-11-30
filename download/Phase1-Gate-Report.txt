@@ -1,0 +1,37 @@
+========================================================================
+PHASE 1 GATE — correctness sprint (C1-C7)
+========================================================================
+[build] regenerating golden probe + 12-question sample ...
+
+Layer A — markup golden tests
+  PASS  A1 no raw ^/_ markup in probe QP
+  PASS  A1 no raw ^/_ markup in probe MS
+  PASS  A1 no raw ^/_ markup in sample QP
+  PASS  A1 no raw ^/_ markup in sample MS
+  PASS  A2 every probe script span is raised or lowered (none flat)
+  PASS  A3 golden unit patterns (all channels)
+  PASS  A5 probe numbering MCQ=1 / written=2 under interleaved input
+  PASS  A6 probe MS labels remapped (1, 2(a), 2(b), total 2)
+
+Layer B — paper invariants (12-question sample)
+  PASS  B1 question totals parse (12 questions)
+  PASS  B2 marks sum: questions == paper total
+  PASS  B3 Section A = 4 (4 MCQs x 1 mark)
+  PASS  B4 Section A + Section B == paper
+  PASS  B5 paper total matches cover
+  PASS  B6 MS totals present for every written question (5..12)
+  PASS  B7 MS totals == QP totals per question
+  PASS  B8 every MS row label maps into paper numbering 1..12
+  PASS  B9 written labels renumbered 5(a)..12
+  PASS  B10 no '(Total for Question ...)' line starts a page
+  PASS  B11 no source cross-references survive
+  PASS  B12 neutral shared-stem wording present
+  PASS  B13 'Efficiency =' prints exactly once
+  PASS  B14 'Magnitude of resultant force =' has dotted row + trailing N
+  PASS  B15 Section A instruction adapts to MCQ count
+  PASS  B16 sample question-page scripts all raised/lowered (none flat)
+  PASS  B17 formula sheet scripts raised/lowered
+
+========================================================================
+PHASE 1 GATE: PASS (0 errors / 25 checks)
+========================================================================
