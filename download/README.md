@@ -52,8 +52,21 @@ npx tsx scripts/seed.ts                     # load verified bank into the app
 npx tsx scripts/sample-pdf.ts               # regenerate sample PDFs
 ```
 
+## Template v3 (Edexcel-faithful PDF + site redesign)
+
+- PDF engine rebuilt: question numbers in the left margin, per-part marks
+  `(N)` right-aligned on the first line, dotted answer lines with inline
+  `F =`-style labels (scaled ≈1 row per mark), `(Total for Question N = M marks)`
+  closures, whole-MCQ keep-together pagination, figure height caps, and a
+  ruled mark-scheme grid with per-point marks.
+- Fonts: Liberation Serif/Sans (Times/Arial metrics) with DejaVu fallback for
+  glyphs Liberation lacks; extraction artifacts (`ඥ`, `൫`, `൯`, combining
+  arrows) are sanitised.
+- The site has a light "print-first" redesign with a true paginated A4
+  Preview tab that mirrors the PDF template (canvas-measured pagination).
+
 ## Files
 
-- `Sample-WPH11-Topical-Paper.pdf` — 7 questions, Kinematics topical set
-- `Sample-WPH11-Mark-Scheme.pdf` — matching mark scheme with marking points,
-  row marks and worked-example images
+- `Sample-WPH11-Topical-Paper.pdf` — 8-question mixed topical set
+  (the exact draft that surfaced the v2 template defects)
+- `Sample-WPH11-Mark-Scheme.pdf` — matching mark scheme

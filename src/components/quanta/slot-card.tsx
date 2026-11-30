@@ -10,6 +10,8 @@ const DIFF_DOT: Record<string, string> = {
   hard: "bg-q-rose",
 };
 
+const DIFF_LABEL: Record<string, string> = { easy: "Easy", medium: "Medium", hard: "Hard" };
+
 /** Renders extracted text with ^{sup} and _{sub} markers. */
 export function RichText({ text, className }: { text: string; className?: string }) {
   const parts: React.ReactNode[] = [];
@@ -27,12 +29,18 @@ export function RichText({ text, className }: { text: string; className?: string
   return <span className={className}>{parts}</span>;
 }
 
-export function FigureBlock({ figs, alt }: { figs: Figure[]; alt: string }) {
+function FigureBlock({ figs, alt }: { figs: Figure[]; alt: string }) {
   if (!figs?.length) return null;
   return (
     <>
       {figs.map((f, i) => (
-        <img key={i} src={f.path} alt={`${alt} (figure ${i + 1})`} className="q-fig my-3 max-h-64 w-auto max-w-full" loading="lazy" />
+        <img
+          key={i}
+          src={f.path}
+          alt={`${alt} (figure ${i + 1})`}
+          className="q-fig my-2.5 mx-auto max-h-48 w-auto max-w-full rounded-[3px]"
+          loading="lazy"
+        />
       ))}
     </>
   );
@@ -53,37 +61,35 @@ interface SlotCardProps {
 function MsReveal({ q }: { q: Question }) {
   const rows: MsRow[] = q.ms.rows ?? [];
   return (
-    <div className="mx-4 mb-4 rounded-lg border border-q-amber/20 bg-q-amber/[0.045] px-4 py-3">
-      <div className="q-label text-q-amber/80 mb-2">
+    <div className="mx-4 mb-4 rounded-lg border border-q-amberline bg-q-ambersoft px-4 py-3">
+      <div className="q-label text-q-amber mb-2">
         Mark scheme{q.ms.total != null ? ` · ${q.ms.total} marks` : ""}
       </div>
       {q.ms.correctOption && (
-        <div className="text-[12.5px] text-q-ink/90 mb-1.5">
+        <div className="text-[12.5px] text-q-ink mb-1.5">
           Correct answer: <span className="text-q-green font-semibold">{q.ms.correctOption}</span>
         </div>
       )}
       {rows.map((row, i) => (
-        <div key={i} className="py-1.5 border-t border-q-amber/10 first:border-0">
+        <div key={i} className="py-1.5 border-t border-q-amberline/70 first:border-0">
           {row.label !== String(q.number) && (
-            <div className="q-tag text-q-amber/70 mb-1">{row.label}{row.marks != null ? ` · ${row.marks} marks` : ""}</div>
+            <div className="q-tag text-q-amber mb-1">{row.label}{row.marks != null ? ` · ${row.marks} marks` : ""}</div>
           )}
           {row.markingPoints.map((mp, j) => (
             <div key={j} className="flex gap-2.5 py-0.5">
-              <span className="q-tag text-q-faint/80 shrink-0 pt-0.5 w-7 text-right">
+              <span className="q-tag text-q-faint shrink-0 pt-0.5 w-7 text-right">
                 {mp.marks != null ? `(${mp.marks})` : ""}
               </span>
               <div className="flex-1 min-w-0">
                 {mp.image ? (
-                  <img src={mp.image} alt="worked example" className="q-fig my-1 max-h-44 w-auto max-w-full rounded border border-q-amber/15" loading="lazy" />
+                  <img src={mp.image} alt="worked example" className="q-fig my-1 max-h-40 w-auto max-w-full rounded" loading="lazy" />
                 ) : (
-                  <span
-                    className={`text-[12px] leading-relaxed ${mp.example ? "text-q-ink/50 italic" : "text-q-ink/80"}`}
-                  >
+                  <span className={`text-[12px] leading-relaxed ${mp.example ? "text-q-muted italic" : "text-q-ink"}`}>
                     <RichText text={mp.text} />
                   </span>
                 )}
                 {!mp.image && mp.guidance?.map((g, gi) => (
-                  <div key={gi} className="text-[11px] text-q-amber/60 italic mt-0.5">
+                  <div key={gi} className="text-[11px] text-q-amber italic mt-0.5">
                     <RichText text={g} />
                   </div>
                 ))}
@@ -102,13 +108,13 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
 
   if (!q) {
     return (
-      <div className="q-swap-in rounded-xl border border-dashed border-q-line-strong/70 bg-white/[0.015] px-5 py-6 flex items-center justify-between">
+      <div className="q-swap-in rounded-lg border border-dashed border-q-line-strong bg-q-panel/60 px-5 py-5 flex items-center justify-between">
         <div className="flex items-center gap-3 text-q-faint">
           <span className="q-tag border border-q-line rounded px-1.5 py-0.5">{displayNum}</span>
           <span className="text-[12.5px]">Empty slot — pick a replacement</span>
         </div>
         {swappable && (
-          <button onClick={onFill} className="flex items-center gap-1.5 q-tag text-q-teal hover:text-q-ink transition-colors">
+          <button onClick={onFill} className="flex items-center gap-1.5 q-tag text-q-accent hover:text-q-accentstrong transition-colors">
             <Plus size={12} /> fill
           </button>
         )}
@@ -120,63 +126,62 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
   const alt = `Question ${q.number}, ${q.session}`;
 
   return (
-    <div className="q-swap-in group relative rounded-xl bg-q-panel/80 border border-q-line hover:border-q-linestrong transition-colors">
+    <div className="q-swap-in group relative rounded-lg bg-q-panel border border-q-line hover:border-q-linestrong shadow-[0_1px_2px_rgba(19,26,36,0.04)] transition-colors">
       {/* header row */}
-      <div className="flex items-center gap-2 px-4 pt-3 pb-2.5 border-b border-q-line/70">
+      <div className="flex items-center gap-2 px-4 pt-2.5 pb-2 border-b border-q-line/80">
         {dragHandle && (
           <div className="text-q-faint/70 hover:text-q-muted cursor-grab active:cursor-grabbing touch-none" {...((dragHandle as any).props ?? {})}>
-            <GripVertical size={15} />
+            <GripVertical size={14} />
           </div>
         )}
         <span
-          className="q-tag border border-q-line-strong rounded px-1.5 py-0.5 text-q-ink bg-white/[0.03]"
-          style={{ fontFamily: "var(--font-jbmono)" }}
+          className="q-tag font-medium bg-q-accentsoft text-q-accent rounded px-1.5 py-0.5"
         >
           {displayNum}
         </span>
-        <span className="q-tag text-q-faint">{q.session}</span>
+        <span className="q-tag text-q-muted">{q.session}</span>
         <span className="q-tag text-q-faint">·</span>
-        <span className="q-tag text-q-faint">Q{q.number}</span>
-        <span className={`q-dot ${DIFF_DOT[q.difficulty]} ml-1`} title={`${q.difficulty}${q.difficultyNote ? ` — ${q.difficultyNote}` : ""}`} />
-        <span className="q-tag text-q-muted/80 hidden md:inline">{q.topic}</span>
+        <span className="q-tag text-q-muted">Q{q.number}</span>
+        <span className={`q-dot ${DIFF_DOT[q.difficulty]} ml-0.5`} title={`${DIFF_LABEL[q.difficulty]}${q.difficultyNote ? ` — ${q.difficultyNote}` : ""}`} />
+        <span className="q-tag text-q-faint hidden md:inline">{q.topic}</span>
         <div className="flex-1" />
         <span
-          className="q-tag text-q-amber border border-q-amber/25 bg-q-amber/[0.07] rounded px-1.5 py-0.5"
+          className="q-tag text-q-muted border border-q-line rounded px-1.5 py-0.5"
           title={`${marks} mark${marks > 1 ? "s" : ""}`}
         >
           {marks} mk{marks > 1 ? "s" : ""}
         </span>
         {/* controls */}
-        <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+        <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
           {swappable && (
-            <button onClick={onSwap} title="Swap this question" className="p-1.5 rounded-md text-q-faint hover:text-q-teal hover:bg-white/[0.05] transition-colors">
+            <button onClick={onSwap} title="Swap this question" className="p-1.5 rounded-md text-q-faint hover:text-q-accent hover:bg-q-accentsoft transition-colors">
               <RefreshCw size={13.5} />
             </button>
           )}
-          <button onClick={onLock} title={slot.locked ? "Unlock (allow re-draft)" : "Lock (keep on re-draft)"} className={`p-1.5 rounded-md transition-colors ${slot.locked ? "text-q-teal bg-q-teal/10" : "text-q-faint hover:text-q-ink hover:bg-white/[0.05]"}`}>
+          <button onClick={onLock} title={slot.locked ? "Unlock (allow re-draft)" : "Lock (keep on re-draft)"} className={`p-1.5 rounded-md transition-colors ${slot.locked ? "text-q-accent bg-q-accentsoft" : "text-q-faint hover:text-q-ink hover:bg-q-panel2"}`}>
             {slot.locked ? <Pin size={13.5} /> : <PinOff size={13.5} />}
           </button>
-          <button onClick={() => setShowMs((v) => !v)} title={showMs ? "Hide mark scheme" : "Show mark scheme"} className={`p-1.5 rounded-md transition-colors ${showMs ? "text-q-amber bg-q-amber/10" : "text-q-faint hover:text-q-ink hover:bg-white/[0.05]"}`}>
+          <button onClick={() => setShowMs((v) => !v)} title={showMs ? "Hide mark scheme" : "Show mark scheme"} className={`p-1.5 rounded-md transition-colors ${showMs ? "text-q-amber bg-q-ambersoft" : "text-q-faint hover:text-q-ink hover:bg-q-panel2"}`}>
             {showMs ? <Eye size={13.5} /> : <EyeOff size={13.5} />}
           </button>
-          <button onClick={onRemove} title="Empty this slot" className="p-1.5 rounded-md text-q-faint hover:text-q-rose hover:bg-white/[0.05] transition-colors">
+          <button onClick={onRemove} title="Empty this slot" className="p-1.5 rounded-md text-q-faint hover:text-q-rose hover:bg-q-panel2 transition-colors">
             <X size={13.5} />
           </button>
         </div>
         {slot.locked && (
-          <span className="q-tag text-q-teal/90 flex items-center gap-1" title="Locked — survives re-drafts">
+          <span className="q-tag text-q-accent flex items-center gap-1" title="Locked — survives re-drafts">
             <Pin size={10} /> locked
           </span>
         )}
       </div>
 
       {/* question body */}
-      <div className="px-5 py-4">
+      <div className="px-5 py-3.5">
         {/* stem lines with figures interleaved at their anchored positions */}
         {q.stem.lines.map((line, i) => (
           <Fragment key={`sl${i}`}>
             <FigureBlock figs={q.stem.figures?.filter((f) => f.afterLine === i)} alt={alt} />
-            <p className="text-[13.5px] leading-relaxed text-q-ink/90 mb-1" style={{ fontFamily: "var(--font-source-serif)" }}>
+            <p className="text-[13.5px] leading-relaxed text-q-ink mb-0.5" style={{ fontFamily: "var(--font-source-serif)" }}>
               <RichText text={line} />
             </p>
           </Fragment>
@@ -185,10 +190,10 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
 
         {/* parts */}
         {q.parts.map((p, i) => (
-          <div key={i} className={p.label ? "mt-3" : ""}>
+          <div key={i} className={p.label ? "mt-2.5" : ""}>
             {p.label && (
               <div className="flex items-baseline gap-2">
-                <span className="text-[13.5px] font-semibold text-q-ink/90" style={{ fontFamily: "var(--font-source-serif)" }}>
+                <span className="text-[13.5px] font-semibold text-q-ink" style={{ fontFamily: "var(--font-source-serif)" }}>
                   ({p.label}){p.qwc && "*"}
                   {p.marks != null && (
                     <span className="text-q-faint font-normal text-[11px] ml-1.5">{p.marks}</span>
@@ -207,13 +212,13 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
                 {line.includes(" | ") && !/[.?]$/.test(line.trim()) ? (
                   <div className="flex flex-wrap gap-x-8 mb-1 ml-5">
                     {line.split(" | ").map((cell, ci) => (
-                      <span key={ci} className="text-[13.5px] text-q-ink/90" style={{ fontFamily: "var(--font-source-serif)" }}>
+                      <span key={ci} className="text-[13.5px] text-q-ink" style={{ fontFamily: "var(--font-source-serif)" }}>
                         <RichText text={cell.trim()} />
                       </span>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-[13.5px] leading-relaxed text-q-ink/90 mb-1 ml-5" style={{ fontFamily: "var(--font-source-serif)" }}>
+                  <p className="text-[13.5px] leading-relaxed text-q-ink mb-0.5 ml-5" style={{ fontFamily: "var(--font-source-serif)" }}>
                     <RichText text={line} />
                   </p>
                 )}
@@ -224,8 +229,8 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
             ) : null}
             {p.subparts.map((sp, j) => (
               <div key={j} className="ml-5">
-                <div className="flex items-baseline gap-2 mt-1.5">
-                  <span className="text-[13px] text-q-ink/80" style={{ fontFamily: "var(--font-source-serif)" }}>
+                <div className="flex items-baseline gap-2 mt-1">
+                  <span className="text-[13px] text-q-ink/90" style={{ fontFamily: "var(--font-source-serif)" }}>
                     ({sp.label})
                     {sp.marks != null && (
                       <span className="text-q-faint text-[11px] ml-1.5">{sp.marks}</span>
@@ -236,7 +241,7 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
                 {sp.lines.map((line, k2) => (
                   <Fragment key={`sp${i}-${j}-${k2}`}>
                     <FigureBlock figs={sp.figures?.filter((f) => f.afterLine === k2 && k2 > 0)} alt={alt} />
-                    <p className="text-[13.5px] leading-relaxed text-q-ink/90 mb-1 ml-5" style={{ fontFamily: "var(--font-source-serif)" }}>
+                    <p className="text-[13.5px] leading-relaxed text-q-ink mb-0.5 ml-5" style={{ fontFamily: "var(--font-source-serif)" }}>
                       <RichText text={line} />
                     </p>
                   </Fragment>
@@ -248,22 +253,22 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
 
         {/* MCQ options */}
         {q.type === "mcq" && q.options.length === 4 && (
-          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5">
+          <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1">
             {q.options.map((o) => (
               <div key={o.letter} className="flex items-baseline gap-2.5">
                 <span className="q-tag text-q-faint border border-q-line rounded-[4px] px-1 py-px">{o.letter}</span>
-                <span className="text-[13.5px] text-q-ink/90" style={{ fontFamily: "var(--font-source-serif)" }}>
+                <span className="text-[13.5px] text-q-ink" style={{ fontFamily: "var(--font-source-serif)" }}>
                   <RichText text={o.text} />
                 </span>
                 {q.ms.correctOption === o.letter && (
-                  <span className="q-tag text-q-green/90 ml-auto" title="Mark-scheme answer">✓</span>
+                  <span className="q-tag text-q-green ml-auto" title="Mark-scheme answer">✓</span>
                 )}
               </div>
             ))}
           </div>
         )}
         {q.type === "mcq" && q.optionsFigure && (
-          <img src={q.optionsFigure.path} alt={`Options for question ${q.number}, ${q.session}`} className="q-fig mt-3 max-h-56 w-auto max-w-full" loading="lazy" />
+          <img src={q.optionsFigure.path} alt={`Options for question ${q.number}, ${q.session}`} className="q-fig mt-2.5 mx-auto max-h-48 w-auto max-w-full rounded-[3px]" loading="lazy" />
         )}
       </div>
 

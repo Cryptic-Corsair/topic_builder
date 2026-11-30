@@ -19,7 +19,7 @@ const TYPES: { key: QType; label: string; hint: string }[] = [
 
 function SectionLabel({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between mb-2.5">
+    <div className="flex items-center justify-between mb-2">
       <div className="q-label">{children}</div>
       {right}
     </div>
@@ -74,13 +74,13 @@ export function FilterRail() {
   const anyActive = sessionActive || diffActive || typeActive || topicsActive;
 
   return (
-    <aside className="w-[300px] shrink-0 h-full overflow-y-auto q-scroll border-r border-q-line bg-q-bg2/60">
+    <aside className="w-[290px] shrink-0 h-full overflow-y-auto q-scroll border-r border-q-line bg-q-panel">
       <div className="px-5 py-5 flex flex-col gap-6">
         {/* source */}
         <div>
           <SectionLabel>Source</SectionLabel>
-          <div className="q-panel rounded-lg px-3.5 py-3">
-            <div className="text-[13px] font-medium text-q-ink" style={{ fontFamily: "var(--font-sora)" }}>
+          <div className="rounded-lg px-3.5 py-3 bg-q-panel2 border border-q-line">
+            <div className="text-[13px] font-medium text-q-ink">
               Edexcel IAL · Physics
             </div>
             <div className="q-tag text-q-muted mt-1">Unit 1 — Mechanics & Materials · WPH11</div>
@@ -93,7 +93,7 @@ export function FilterRail() {
           <SectionLabel
             right={
               topicsActive ? (
-                <span className="q-tag text-q-teal">{filters.topics.length} selected</span>
+                <span className="q-tag text-q-accent">{filters.topics.length} selected</span>
               ) : undefined
             }
           >
@@ -109,25 +109,25 @@ export function FilterRail() {
                   onClick={() => toggleTopic(t)}
                   className={`group flex items-center justify-between px-3 py-[7px] rounded-md text-left transition-all duration-150 border ${
                     on
-                      ? "bg-q-teal/10 border-q-teal/25 text-q-ink"
-                      : "border-transparent text-q-muted hover:text-q-ink hover:bg-white/[0.035]"
+                      ? "bg-q-accentsoft border-q-accent/25 text-q-ink"
+                      : "border-transparent text-q-muted hover:text-q-ink hover:bg-q-panel2"
                   }`}
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
                     <span
                       className={`w-[13px] h-[13px] rounded-[4px] border flex items-center justify-center transition-colors ${
-                        on ? "bg-q-teal border-q-teal" : "border-q-faint/60 group-hover:border-q-muted"
+                        on ? "bg-q-accent border-q-accent" : "border-q-line-strong group-hover:border-q-muted bg-white"
                       }`}
                     >
                       {on && (
                         <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-                          <path d="M1.5 4.2L3.2 5.9L6.6 2.2" stroke="#08221c" strokeWidth="1.5" strokeLinecap="round" />
+                          <path d="M1.5 4.2L3.2 5.9L6.6 2.2" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" />
                         </svg>
                       )}
                     </span>
                     <span className="text-[12.5px] truncate">{t}</span>
                   </span>
-                  <span className={`q-tag ${on ? "text-q-teal" : "text-q-faint"}`}>{n}</span>
+                  <span className={`q-tag ${on ? "text-q-accent" : "text-q-faint"}`}>{n}</span>
                 </button>
               );
             })}
@@ -136,7 +136,7 @@ export function FilterRail() {
 
         {/* difficulty */}
         <div>
-          <SectionLabel right={diffActive ? <span className="q-tag text-q-teal">filtered</span> : undefined}>
+          <SectionLabel right={diffActive ? <span className="q-tag text-q-accent">filtered</span> : undefined}>
             Difficulty
           </SectionLabel>
           <div className="grid grid-cols-3 gap-1.5">
@@ -147,12 +147,12 @@ export function FilterRail() {
                   key={d.key}
                   onClick={() => toggleDifficulty(d.key)}
                   className={`flex flex-col items-center gap-1.5 py-2.5 rounded-lg border transition-all duration-150 ${
-                    on ? "border-q-teal/40 bg-q-teal/[0.08]" : "border-q-line hover:border-q-linestrong"
+                    on ? "border-q-accent/30 bg-q-accentsoft" : "border-q-line bg-white hover:border-q-linestrong"
                   }`}
                 >
-                  <span className={`q-dot ${d.dot} ${on ? "" : "opacity-50"}`} />
+                  <span className={`q-dot ${d.dot} ${on ? "" : "opacity-40"}`} />
                   <span className={`text-[11px] ${on ? "text-q-ink" : "text-q-muted"}`}>{d.label}</span>
-                  <span className={`q-tag ${on ? "text-q-teal/80" : "text-q-faint"}`}>{diffCounts.get(d.key) ?? 0}</span>
+                  <span className={`q-tag ${on ? "text-q-accent" : "text-q-faint"}`}>{diffCounts.get(d.key) ?? 0}</span>
                 </button>
               );
             })}
@@ -161,7 +161,7 @@ export function FilterRail() {
 
         {/* question type */}
         <div>
-          <SectionLabel right={typeActive ? <span className="q-tag text-q-teal">filtered</span> : undefined}>
+          <SectionLabel right={typeActive ? <span className="q-tag text-q-accent">filtered</span> : undefined}>
             Question type
           </SectionLabel>
           <div className="grid grid-cols-2 gap-1.5">
@@ -172,7 +172,7 @@ export function FilterRail() {
                   key={t.key}
                   onClick={() => toggleType(t.key)}
                   className={`py-2.5 rounded-lg border transition-all duration-150 text-left px-3 ${
-                    on ? "border-q-teal/40 bg-q-teal/[0.08]" : "border-q-line hover:border-q-linestrong"
+                    on ? "border-q-accent/30 bg-q-accentsoft" : "border-q-line bg-white hover:border-q-linestrong"
                   }`}
                 >
                   <div className={`text-[12.5px] font-medium ${on ? "text-q-ink" : "text-q-muted"}`}>{t.label}</div>
@@ -185,7 +185,7 @@ export function FilterRail() {
 
         {/* sessions */}
         <div>
-          <SectionLabel right={sessionActive ? <span className="q-tag text-q-teal">{filters.sessions.length} of {sessions.length}</span> : undefined}>
+          <SectionLabel right={sessionActive ? <span className="q-tag text-q-accent">{filters.sessions.length} of {sessions.length}</span> : undefined}>
             Sessions
           </SectionLabel>
           <div className="flex flex-col gap-0.5">
@@ -196,11 +196,11 @@ export function FilterRail() {
                   key={key}
                   onClick={() => toggleSession(key)}
                   className={`group flex items-center justify-between px-3 py-[7px] rounded-md text-left transition-all duration-150 border ${
-                    on ? "bg-q-teal/10 border-q-teal/25" : "border-transparent hover:bg-white/[0.035]"
+                    on ? "bg-q-accentsoft border-q-accent/25" : "border-transparent hover:bg-q-panel2"
                   }`}
                 >
                   <span className={`text-[12.5px] ${on ? "text-q-ink" : "text-q-muted group-hover:text-q-ink"}`}>{s.label}</span>
-                  <span className={`q-tag ${on ? "text-q-teal" : "text-q-faint"}`}>{s.n}</span>
+                  <span className={`q-tag ${on ? "text-q-accent" : "text-q-faint"}`}>{s.n}</span>
                 </button>
               );
             })}
@@ -219,7 +219,7 @@ export function FilterRail() {
               max={30}
               step={1}
               onValueChange={(v) => setCount(v[0])}
-              className="[&_[data-slot=slider-track]]:bg-white/10 [&_[data-slot=slider-range]]:bg-q-teal [&_[data-slot=slider-thumb]]:border-q-teal [&_[data-slot=slider-thumb]]:bg-q-bg"
+              className="[&_[data-slot=slider-track]]:bg-q-line [&_[data-slot=slider-range]]:bg-q-accent [&_[data-slot=slider-thumb]]:border-q-accent [&_[data-slot=slider-thumb]]:bg-white"
             />
             <div className="flex justify-between mt-2">
               {[6, 10, 15, 20, 30].map((n) => (
@@ -227,7 +227,7 @@ export function FilterRail() {
                   key={n}
                   onClick={() => setCount(n)}
                   className={`q-tag px-1.5 py-0.5 rounded transition-colors ${
-                    filters.count === n ? "text-q-teal bg-q-teal/10" : "text-q-faint hover:text-q-muted"
+                    filters.count === n ? "text-q-accent bg-q-accentsoft" : "text-q-faint hover:text-q-muted"
                   }`}
                 >
                   {n}
@@ -241,8 +241,8 @@ export function FilterRail() {
           onClick={resetFilters}
           className={`flex items-center justify-center gap-2 py-2.5 rounded-lg border text-[12px] transition-all ${
             anyActive
-              ? "border-q-line text-q-muted hover:text-q-ink hover:border-q-linestrong"
-              : "border-q-line/50 text-q-faint/60 cursor-default"
+              ? "border-q-line text-q-muted hover:text-q-ink hover:border-q-linestrong bg-white"
+              : "border-q-line/60 text-q-faint/70 cursor-default"
           }`}
         >
           <RotateCcw size={13} />
