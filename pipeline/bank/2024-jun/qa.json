@@ -49,7 +49,7 @@
   {
    "check": "Q1_figure_containment",
    "ok": true,
-   "detail": "rect=[60, 214.9, 137.3, 344.5] []"
+   "detail": "rect=[60.0, 214.9, 137.3, 344.5] []"
   },
   {
    "check": "Q1_no_artifacts",
@@ -89,7 +89,7 @@
   {
    "check": "Q2_figure_order",
    "ok": true,
-   "detail": "[(2, 451.6)]"
+   "detail": "[(2, 421.4)]"
   },
   {
    "check": "Q2_figure_file",
@@ -99,7 +99,7 @@
   {
    "check": "Q2_figure_containment",
    "ok": true,
-   "detail": "rect=[196.3, 451.6, 378.3, 565.3] []"
+   "detail": "rect=[196.3, 421.4, 399.0, 565.3] []"
   },
   {
    "check": "Q2_no_artifacts",
@@ -114,17 +114,7 @@
   {
    "check": "Q3_options",
    "ok": true,
-   "detail": "opts=4 fig=False"
-  },
-  {
-   "check": "Q3_option_letters",
-   "ok": true,
-   "detail": "['A', 'B', 'C', 'D']"
-  },
-  {
-   "check": "Q3_option_texts_distinct",
-   "ok": true,
-   "detail": "['| any | any | turbulent', '| any | spherical | turbulent', '| small | spherical | laminar', '| small | any | laminar']"
+   "detail": "opts=0 fig=True"
   },
   {
    "check": "Q3_ms_answer",
@@ -139,7 +129,17 @@
   {
    "check": "Q3_figure_order",
    "ok": true,
-   "detail": "[]"
+   "detail": "[(3, 131.0)]"
+  },
+  {
+   "check": "Q3_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q3_options.png"
+  },
+  {
+   "check": "Q3_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 131.0, 403.2, 247.1] []"
   },
   {
    "check": "Q3_no_artifacts",
@@ -214,7 +214,7 @@
   {
    "check": "Q5_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q5_f3.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q5_f4.png"
   },
   {
    "check": "Q5_figure_file",
@@ -229,7 +229,7 @@
   {
    "check": "Q5_figure_containment",
    "ok": true,
-   "detail": "rect=[60, 375.3, 144.6, 514.4] []"
+   "detail": "rect=[60.0, 375.3, 144.6, 514.4] []"
   },
   {
    "check": "Q5_no_artifacts",
@@ -264,7 +264,7 @@
   {
    "check": "Q6_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q5_f3.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q5_f4.png"
   },
   {
    "check": "Q6_figure_file",
@@ -279,7 +279,7 @@
   {
    "check": "Q6_figure_containment",
    "ok": true,
-   "detail": "rect=[60, 603.3, 174.1, 735.5] []"
+   "detail": "rect=[60.0, 603.3, 174.1, 735.5] []"
   },
   {
    "check": "Q6_no_artifacts",
@@ -404,7 +404,7 @@
   {
    "check": "Q9_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q9_f6.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q9_f7.png"
   },
   {
    "check": "Q9_figure_containment",
@@ -514,12 +514,12 @@
   {
    "check": "Q12_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q12_f7.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q12_f8.png"
   },
   {
    "check": "Q12_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q12_f8.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q12_f9.png"
   },
   {
    "check": "Q12_figure_containment",
@@ -564,7 +564,7 @@
   {
    "check": "Q13_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q13_f9.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q13_f10.png"
   },
   {
    "check": "Q13_figure_containment",
@@ -634,22 +634,22 @@
   {
    "check": "Q15_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q15_f10.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q15_f11.png"
   },
   {
    "check": "Q15_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q15_f11.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q15_f12.png"
   },
   {
    "check": "Q15_figure_containment",
    "ok": true,
-   "detail": "rect=[167.0, 195.6, 333.5, 247.4] []"
+   "detail": "rect=[131.8, 195.6, 463.5, 248.0] []"
   },
   {
    "check": "Q15_figure_containment",
    "ok": true,
-   "detail": "rect=[337.5, 324.1, 425.3, 379.0] []"
+   "detail": "rect=[131.8, 324.1, 463.5, 379.6] []"
   },
   {
    "check": "Q15_no_artifacts",
@@ -684,12 +684,12 @@
   {
    "check": "Q16_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q16_f12.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q16_f13.png"
   },
   {
    "check": "Q16_figure_containment",
    "ok": true,
-   "detail": "rect=[104.0, 150.0, 518.0, 301.5] []"
+   "detail": "rect=[73.3, 150.0, 518.0, 301.5] []"
   },
   {
    "check": "Q16_no_artifacts",
@@ -724,12 +724,12 @@
   {
    "check": "Q17_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q17_f13.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q17_f14.png"
   },
   {
    "check": "Q17_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q17_f14.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q17_f15.png"
   },
   {
    "check": "Q17_figure_containment",
@@ -774,12 +774,12 @@
   {
    "check": "Q18_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q18_f15.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q18_f16.png"
   },
   {
    "check": "Q18_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q18_f16.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q18_f17.png"
   },
   {
    "check": "Q18_figure_containment",
@@ -789,7 +789,7 @@
   {
    "check": "Q18_figure_containment",
    "ok": true,
-   "detail": "rect=[91.0, 305.9, 504.3, 427.7] []"
+   "detail": "rect=[91.0, 305.9, 504.3, 464.0] []"
   },
   {
    "check": "Q18_no_artifacts",
@@ -824,17 +824,17 @@
   {
    "check": "Q19_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f17.png"
-  },
-  {
-   "check": "Q19_figure_file",
-   "ok": true,
    "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f18.png"
   },
   {
    "check": "Q19_figure_file",
    "ok": true,
    "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f19.png"
+  },
+  {
+   "check": "Q19_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f20.png"
   },
   {
    "check": "Q19_figure_containment",

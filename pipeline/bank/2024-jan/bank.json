@@ -96,7 +96,7 @@
   "type": "mcq",
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
-  "topicMachine": "Kinematics",
+  "topicMachine": "Mechanics (general)",
   "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
@@ -107,25 +107,17 @@
    ],
    "figures": []
   },
-  "options": [
-   {
-    "letter": "A",
-    "text": "acceleration | momentum | weight"
-   },
-   {
-    "letter": "B",
-    "text": "| density | time | work done"
-   },
-   {
-    "letter": "C",
-    "text": "displacement | mass | velocity"
-   },
-   {
-    "letter": "D",
-    "text": "| force | kinetic energy temperature"
-   }
-  ],
-  "optionsFigure": null,
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q2_options.png",
+   "page": 2,
+   "rect": [
+    60.0,
+    343.4,
+    364.1,
+    438.4
+   ]
+  },
   "parts": [],
   "ms": {
    "total": 1,
@@ -198,7 +190,7 @@
    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q3_options.png",
    "page": 2,
    "rect": [
-    60,
+    60.0,
     556.0,
     167.5,
     731.6
@@ -277,9 +269,9 @@
    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q4_options.png",
    "page": 3,
    "rect": [
-    60,
+    60.0,
     131.4,
-    545,
+    545.0,
     509.5
    ]
   },
@@ -349,30 +341,21 @@
     "The student used the equations of motion to calculate t and v. These equations ignore",
     "air resistance.",
     "Which row of the table shows how the actual values compared with the student’s",
-    "calculated values for t and v?",
-    "t | v"
+    "calculated values for t and v?"
    ],
    "figures": []
   },
-  "options": [
-   {
-    "letter": "A",
-    "text": "Less than calculated | Less than calculated"
-   },
-   {
-    "letter": "B",
-    "text": "Less than calculated Greater than calculated"
-   },
-   {
-    "letter": "C",
-    "text": "Greater than calculated Less than calculated"
-   },
-   {
-    "letter": "D",
-    "text": "Greater than calculated Greater than calculated"
-   }
-  ],
-  "optionsFigure": null,
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q5_options.png",
+   "page": 4,
+   "rect": [
+    60.0,
+    189.9,
+    371.5,
+    305.7
+   ]
+  },
   "parts": [],
   "ms": {
    "total": 1,
@@ -441,7 +424,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q6_f3.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q6_f5.png",
      "page": 4,
      "rect": [
       184.7,
@@ -449,7 +432,8 @@
       410.5,
       506.5
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 3
     }
    ]
   },
@@ -539,7 +523,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q7_f4.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q7_f6.png",
      "page": 5,
      "rect": [
       198.0,
@@ -547,7 +531,8 @@
       397.3,
       193.6
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 2
     }
    ]
   },
@@ -556,7 +541,7 @@
    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q7_options.png",
    "page": 5,
    "rect": [
-    60,
+    60.0,
     238.9,
     321.9,
     342.5
@@ -633,7 +618,7 @@
    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q8_options.png",
    "page": 5,
    "rect": [
-    60,
+    60.0,
     445.9,
     154.8,
     624.8
@@ -707,7 +692,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q9_f7.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q9_f9.png",
      "page": 6,
      "rect": [
       210.3,
@@ -715,7 +700,8 @@
       385.0,
       253.6
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 3
     }
    ]
   },
@@ -806,7 +792,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q10_f8.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q10_f10.png",
      "page": 7,
      "rect": [
       169.7,
@@ -814,7 +800,8 @@
       425.6,
       257.7
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 3
     }
    ]
   },
@@ -823,7 +810,7 @@
    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q10_options.png",
    "page": 7,
    "rect": [
-    60,
+    60.0,
     298.9,
     135.9,
     432.0
@@ -908,7 +895,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q11_f10.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q11_f12.png",
       "page": 8,
       "rect": [
        110.2,
@@ -916,7 +903,8 @@
        449.2,
        442.5
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 0
      }
     ],
     "subparts": [],
@@ -1037,14 +1025,13 @@
     "dartboard as shown.",
     "A dart is thrown with a velocity of 15.6 m s^{–1} at an angle of 5.0° to the horizontal.",
     "The dart travels a horizontal distance D to the dartboard, as shown.",
-    "dart | 15.6 m s5.0°^{–1} | dartboard | Not to scale",
     "Just before the dart hits the dartboard, the vertical component of the velocity of the dart",
     "is zero.",
     "The air resistance acting on the dart is negligible."
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q12_f11.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q12_f13.png",
      "page": 10,
      "rect": [
       167.3,
@@ -1052,18 +1039,20 @@
       427.9,
       276.2
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 2
     },
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q12_f12.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q12_f14.png",
      "page": 10,
      "rect": [
-      166.1,
+      140.7,
       335.0,
-      402.2,
+      552.5,
       433.6
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 4
     }
    ]
   },
@@ -1197,7 +1186,7 @@
    "lines": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q13_f13.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q13_f15.png",
      "page": 12,
      "rect": [
       142.2,
@@ -1322,7 +1311,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q14_f14.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q14_f16.png",
       "page": 14,
       "rect": [
        200.8,
@@ -1330,7 +1319,8 @@
        394.1,
        254.6
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 0
      }
     ],
     "subparts": [
@@ -1375,7 +1365,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q14_f15.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q14_f17.png",
       "page": 15,
       "rect": [
        152.0,
@@ -1383,7 +1373,8 @@
        444.1,
        171.6
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 2
      }
     ],
     "subparts": [],
@@ -1431,7 +1422,7 @@
      "marks": 3,
      "markingPoints": [
       {
-       "text": "Use of ∆Egrav = mgh",
+       "text": "Use of ∆E_{grav} = mgh",
        "marks": 1,
        "guidance": [],
        "example": false,
@@ -1740,7 +1731,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f16.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f18.png",
      "page": 18,
      "rect": [
       205.1,
@@ -1748,7 +1739,8 @@
       390.2,
       255.0
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 2
     }
    ]
   },
@@ -1767,7 +1759,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f17.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f19.png",
       "page": 18,
       "rect": [
        166.0,
@@ -1775,10 +1767,11 @@
        273.0,
        395.8
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 0
      },
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f18.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f20.png",
       "page": 18,
       "rect": [
        292.5,
@@ -1786,10 +1779,11 @@
        429.3,
        395.8
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 0
      },
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f19.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f21.png",
       "page": 18,
       "rect": [
        130.9,
@@ -1797,7 +1791,8 @@
        462.4,
        672.5
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 2
      }
     ],
     "subparts": [],
@@ -2009,7 +2004,7 @@
       ],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q17_f20.png",
+        "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q17_f22.png",
         "page": 22,
         "rect": [
          139.3,
@@ -2017,7 +2012,8 @@
          456.0,
          674.5
         ],
-        "position": "before"
+        "position": "before",
+        "afterLine": 0
        }
       ]
      },
@@ -2043,27 +2039,35 @@
     "lines": [
      "For each mass added, the student determined the force on the wire. The student",
      "plotted the graph shown.",
-     "Δx / mm",
      "The table gives the Young modulus for some materials.",
-     "Material | Young modulus / GPa",
-     "Aluminium | 68",
-     "Brass | 106",
-     "Steel | 200",
      "Deduce which material the wire was made from.",
      "original length of wire = 1.80 m",
      "diameter of wire = 0.17 mm"
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q17_f21.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q17_f23.png",
       "page": 24,
       "rect": [
-       164.8,
-       102.2,
+       112.8,
+       101.8,
        418.3,
        513.7
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 2
+     },
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q17_f24.png",
+      "page": 25,
+      "rect": [
+       190.6,
+       89.6,
+       404.6,
+       203.0
+      ],
+      "position": "before",
+      "afterLine": 3
      }
     ],
     "subparts": [],
@@ -2283,7 +2287,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f22.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f25.png",
       "page": 26,
       "rect": [
        205.4,
@@ -2291,7 +2295,8 @@
        403.2,
        303.6
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 0
      }
     ],
     "subparts": [],
@@ -2323,7 +2328,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f23.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f26.png",
       "page": 27,
       "rect": [
        207.9,
@@ -2331,10 +2336,11 @@
        330.7,
        280.5
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 1
      },
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f24.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f27.png",
       "page": 27,
       "rect": [
        414.6,
@@ -2342,7 +2348,8 @@
        490.1,
        134.4
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 1
      }
     ],
     "subparts": [
@@ -2369,7 +2376,7 @@
       ],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f25.png",
+        "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f28.png",
         "page": 28,
         "rect": [
          206.8,
@@ -2377,7 +2384,8 @@
          490.2,
          318.1
         ],
-        "position": "before"
+        "position": "before",
+        "afterLine": 3
        }
       ]
      },

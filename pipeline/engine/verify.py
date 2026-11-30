@@ -142,6 +142,12 @@ def run_session(key: str, records: List[dict], doc) -> dict:
         check(f"Q{n}_has_content",
               bool(r["stem"]["lines"] or r["parts"] or r["options"]
                    or r["optionsFigure"] or figs))
+        # ---- diagram-reference warning: text promises a visual, none captured
+        blob = " ".join(all_lines).lower()
+        if re.search(r"(as shown|shown below|diagrams? show|on the axes below|"
+                     r"graph shown|shown\.)", blob) and not figs \
+                and not r.get("optionsFigure"):
+            warn(f"Q{n}: references a visual ('shown') but has no figure crop")
         if r["topicSource"] == "verified" and r["topic"] != r["topicMachine"]:
             warn(f"Q{n}: topic drift machine={r['topicMachine']} verified={r['topic']}")
 

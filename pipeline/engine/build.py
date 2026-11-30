@@ -48,8 +48,11 @@ def _strip_number(lines):
 
 
 def _figure_entry(f):
-    return {"path": f["path"], "page": f["page"], "rect": f["rect"],
-            "position": f.get("position", "after")}
+    e = {"path": f["path"], "page": f["page"], "rect": f["rect"],
+         "position": f.get("position", "after")}
+    if f.get("afterLine") is not None:
+        e["afterLine"] = int(f["afterLine"])
+    return e
 
 
 def _distribute_figures(q, parts):

@@ -109,42 +109,34 @@
     "top of the support.",
     "Two children of equal weight sit on a see‑saw at equal distances from the support,",
     "as shown.",
-    "Which row of the table describes the resultant force and resultant moment on the beam?",
-    "Resultant force Resultant moment"
+    "Which row of the table describes the resultant force and resultant moment on the beam?"
    ],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q2_f1.png",
      "page": 2,
      "rect": [
-      170.3,
+      157.2,
       426.2,
-      424.7,
+      438.1,
       546.4
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 4
     }
    ]
   },
-  "options": [
-   {
-    "letter": "A",
-    "text": "| zero | zero"
-   },
-   {
-    "letter": "B",
-    "text": "| zero | anticlockwise"
-   },
-   {
-    "letter": "C",
-    "text": "| downwards | zero"
-   },
-   {
-    "letter": "D",
-    "text": "| downwards | anticlockwise"
-   }
-  ],
-  "optionsFigure": null,
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q2_options.png",
+   "page": 2,
+   "rect": [
+    60.0,
+    587.0,
+    338.6,
+    703.1
+   ]
+  },
   "parts": [],
   "ms": {
    "total": 1,
@@ -215,15 +207,16 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q3_f2.png",
+     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q3_f3.png",
      "page": 3,
      "rect": [
-      202.0,
+      198.5,
       85.0,
-      337.4,
+      396.7,
       190.2
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 1
     }
    ]
   },
@@ -232,7 +225,7 @@
    "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q3_options.png",
    "page": 3,
    "rect": [
-    60,
+    60.0,
     310.9,
     130.9,
     443.8
@@ -392,7 +385,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q5_f4.png",
+     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q5_f5.png",
      "page": 4,
      "rect": [
       142.0,
@@ -400,7 +393,8 @@
       453.2,
       258.2
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 2
     }
    ]
   },
@@ -409,7 +403,7 @@
    "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q5_options.png",
    "page": 4,
    "rect": [
-    60,
+    60.0,
     315.3,
     198.7,
     413.7
@@ -487,9 +481,9 @@
    "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q6_options.png",
    "page": 5,
    "rect": [
-    60,
+    60.0,
     125.2,
-    545,
+    545.0,
     531.5
    ]
   },
@@ -555,22 +549,21 @@
   "stem": {
    "lines": [
     "The forces acting on a helicopter are shown. The helicopter is represented by the dot.",
-    "14 500 N",
-    "15 000 N",
     "Which of the following expressions gives the magnitude of the resultant force,",
     "in newtons, on the helicopter?"
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q7_f7.png",
+     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q7_f8.png",
      "page": 6,
      "rect": [
-      241.1,
-      178.5,
+      192.8,
+      87.3,
       402.1,
-      200.7
+      302.5
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 1
     }
    ]
   },
@@ -579,7 +572,7 @@
    "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q7_options.png",
    "page": 6,
    "rect": [
-    60,
+    60.0,
     358.9,
     255.5,
     484.4
@@ -652,7 +645,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q8_f9.png",
+     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q8_f10.png",
      "page": 7,
      "rect": [
       148.6,
@@ -660,7 +653,8 @@
       451.2,
       194.0
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 2
     }
    ]
   },
@@ -756,7 +750,7 @@
    "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q9_options.png",
    "page": 7,
    "rect": [
-    60,
+    60.0,
     458.9,
     190.2,
     634.9
@@ -830,15 +824,16 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q10_f11.png",
+     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q10_f12.png",
      "page": 8,
      "rect": [
-      190.8,
+      178.3,
       99.0,
-      407.9,
-      173.0
+      417.0,
+      173.1
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 2
     }
    ]
   },
@@ -847,7 +842,7 @@
    "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q10_options.png",
    "page": 8,
    "rect": [
-    60,
+    60.0,
     243.1,
     130.6,
     392.5
@@ -1034,7 +1029,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q12_f13.png",
+      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q12_f14.png",
       "page": 10,
       "rect": [
        141.1,
@@ -1042,7 +1037,8 @@
        453.8,
        181.1
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 0
      }
     ],
     "subparts": [],
@@ -1056,21 +1052,21 @@
     "qwc": false,
     "lines": [
      "The velocity‑time graph for part of the bicycle ride is shown.",
-     "Velocity / m s^{–1}",
      "Determine the maximum acceleration of the person on the bicycle.",
      "Maximum acceleration ="
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q12_f14.png",
+      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q12_f15.png",
       "page": 11,
       "rect": [
-       214.2,
-       88.4,
+       128.6,
+       87.8,
        462.7,
        320.1
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 1
      }
     ],
     "subparts": [],
@@ -1182,10 +1178,10 @@
    "lines": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q13_f15.png",
+     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q13_f16.png",
      "page": 12,
      "rect": [
-      233.4,
+      192.9,
       149.6,
       401.5,
       302.6
@@ -1300,7 +1296,7 @@
    "lines": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q14_f16.png",
+     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q14_f17.png",
      "page": 13,
      "rect": [
       201.2,
@@ -1351,7 +1347,7 @@
        "image": null
       },
       {
-       "text": "Use of ∆Egrav = mgΔh",
+       "text": "Use of ∆E_{grav} = mgΔh",
        "marks": 1,
        "guidance": [],
        "example": false,
@@ -1423,22 +1419,9 @@
    "lines": [
     "A builder uses bricks to build a wall.",
     "As the wall gets taller, the force on a brick at the bottom of the wall increases.",
-    "A force‑compression graph for this brick is shown.",
-    "Force / N"
+    "A force‑compression graph for this brick is shown."
    ],
-   "figures": [
-    {
-     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q15_f17.png",
-     "page": 14,
-     "rect": [
-      223.1,
-      133.2,
-      428.4,
-      320.9
-     ],
-     "position": "before"
-    }
-   ]
+   "figures": []
   },
   "options": [],
   "optionsFigure": null,
@@ -1452,7 +1435,20 @@
      "from 85 N to 140 N.",
      "Increase in elastic strain energy ="
     ],
-    "figures": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q15_f18.png",
+      "page": 14,
+      "rect": [
+       162.9,
+       133.2,
+       428.4,
+       320.9
+      ],
+      "position": "before",
+      "afterLine": 0
+     }
+    ],
     "subparts": [],
     "msLabels": [
      "15(a)"
@@ -1576,7 +1572,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q16_f18.png",
+     "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q16_f19.png",
      "page": 16,
      "rect": [
       219.8,
@@ -1584,7 +1580,8 @@
       375.5,
       288.7
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 4
     }
    ]
   },
@@ -1774,18 +1771,13 @@
     "qwc": false,
     "lines": [
      "A force‑extension graph for a sample of one of the strings is shown below.",
-     "Force / N",
      "The table shows the stiffness for samples of three of the strings on the violin.",
      "Each sample was the same original length as the sample used to obtain the graph.",
-     "String | Stiffness / N m^{–1}",
-     "X | 1700",
-     "Y | 2700",
-     "Z | 6100",
      "Deduce which string was used to obtain the force‑extension graph."
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q17_f19.png",
+      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q17_f20.png",
       "page": 18,
       "rect": [
        207.0,
@@ -1793,18 +1785,32 @@
        388.2,
        174.5
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 0
      },
      {
-      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q17_f20.png",
+      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q17_f21.png",
       "page": 18,
       "rect": [
-       213.9,
-       232.6,
-       434.4,
+       155.7,
+       231.8,
+       435.1,
        525.0
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 1
+     },
+     {
+      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q17_f22.png",
+      "page": 19,
+      "rect": [
+       210.6,
+       113.6,
+       384.6,
+       227.0
+      ],
+      "position": "before",
+      "afterLine": 3
      }
     ],
     "subparts": [],
@@ -1985,15 +1991,16 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q18_f21.png",
+      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q18_f23.png",
       "page": 21,
       "rect": [
        111.6,
-       89.9,
-       483.7,
+       81.0,
+       494.4,
        287.0
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 0
      }
     ],
     "subparts": [],
@@ -2013,7 +2020,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q18_f22.png",
+      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q18_f24.png",
       "page": 22,
       "rect": [
        214.8,
@@ -2021,7 +2028,8 @@
        380.9,
        237.4
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 2
      }
     ],
     "subparts": [],
@@ -2039,22 +2047,22 @@
      "Spheres B, C and D remain at rest. Sphere E moves away from sphere D.",
      "Diagram 2 shows the position of the spheres when sphere E reaches the",
      "highest point.",
-     "Diagram 1 | Diagram 2",
      "Describe the changes in energy and momentum of spheres A and E, from the time",
      "sphere A is released until sphere E reaches its highest point.",
      "Ignore the effects of air resistance."
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q18_f23.png",
+      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q18_f25.png",
       "page": 23,
       "rect": [
        98.7,
-       199.6,
+       171.2,
        496.5,
        325.3
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 5
      }
     ],
     "subparts": [],
@@ -2186,7 +2194,7 @@
   "type": "written",
   "totalMarks": 9,
   "topic": "Moments & equilibrium",
-  "topicMachine": "Moments & equilibrium",
+  "topicMachine": "Forces & Newton's laws",
   "topicSource": "verified",
   "specArea": "Mechanics — Moments",
   "difficulty": "hard",
@@ -2199,8 +2207,7 @@
     "the ground.",
     "A piston applies a force to the rail as the rail is lowered to the ground.",
     "The diagrams show the bicycle on the rack before and after the rail has been lowered to",
-    "the ground.",
-    "pivot | bicycle"
+    "the ground."
    ],
    "figures": []
   },
@@ -2217,15 +2224,16 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q19_f24.png",
+      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q19_f26.png",
       "page": 25,
       "rect": [
-       85.3,
-       209.0,
+       71.9,
+       199.4,
        521.5,
        318.9
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 0
      }
     ],
     "subparts": [],
@@ -2257,15 +2265,16 @@
       ],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q19_f25.png",
+        "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q19_f27.png",
         "page": 26,
         "rect": [
-         146.3,
+         117.5,
          185.4,
          477.4,
          389.7
         ],
-        "position": "before"
+        "position": "before",
+        "afterLine": 4
        }
       ]
      },
@@ -2461,36 +2470,21 @@
     "lines": [
      "The displacement‑time graph for the skydiver between jumping from the aeroplane",
      "and opening his parachute is shown.",
-     "Vertical",
-     "displacement",
-     "/ m",
      "Sketch the velocity‑time graph, on the axes below, for the skydiver between jumping",
-     "from the aeroplane and opening his parachute.",
-     "Vertical",
-     "velocity"
+     "from the aeroplane and opening his parachute."
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q20_f26.png",
+      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q20_f28.png",
       "page": 29,
       "rect": [
-       143.1,
+       66.2,
        99.5,
        471.9,
        428.0
       ],
-      "position": "before"
-     },
-     {
-      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q20_f27.png",
-      "page": 29,
-      "rect": [
-       182.9,
-       505.2,
-       485.2,
-       733.6
-      ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 2
      }
     ],
     "subparts": [],
@@ -2508,7 +2502,20 @@
      "Explain how energy conservation applies to the skydiver before opening",
      "his parachute."
     ],
-    "figures": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q20_f29.png",
+      "page": 29,
+      "rect": [
+       120.5,
+       505.2,
+       485.2,
+       733.6
+      ],
+      "position": "before",
+      "afterLine": 0
+     }
+    ],
     "subparts": [],
     "msLabels": [
      "20(c)"

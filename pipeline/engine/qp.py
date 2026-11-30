@@ -195,8 +195,8 @@ def parse_qp(path: str, out_dir: str, session_key: str):
                 keep, taken, fbb = FG.absorb_rows(seg, c, pno=pno)
                 if not taken and not (c.width >= 40 and c.height >= 24):
                     continue
-                if q.qtype == "mcq" and opt_y is not None and fbb.y0 > opt_y - 6:
-                    continue  # options zone handled separately
+                if q.qtype == "mcq" and opt_y is not None and fbb.y1 > opt_y - 6:
+                    continue  # touches the options zone — handled separately
                 fbb = FG.clip_vs_prose(seg_p, taken, fbb, pno)
                 # pull in drawings/rasters that straddle the crop boundary
                 fbb = FG.absorb_boundary_drawings(doc[pno], fbb)
@@ -210,6 +210,42 @@ def parse_qp(path: str, out_dir: str, session_key: str):
                 seg = [r for r in seg if id(r) not in taken_ids]
             # merge overlapping/nearby regions (diagrams split by clustering)
             for fbb in FG.merge_regions(regions):
+                # finalize the crop: pull in diagram annotations (rows with
+                # table-pipe separators are figure labels, never prose),
+                # axis labels outside the plot, and straddling tick labels.
+                # Covered rows are dropped from the text flow so labels are
+                # neither duplicated nor sliced off the crop.
+                fbb2 = FG.absorb_axis_labels(doc[pno], fbb)
+                newly = [r for r in seg if r.page == pno
+                         and fbb2.intersects(fitz.Rect(r.x0, r.y0, r.x1, r.y1))
+                         and not fbb.intersects(fitz.Rect(r.x0, r.y0, r.x1, r.y1))
+                         and len(r.text.strip()) < 40]
+                fbb = fbb2
+                for r in seg:
+                    if r.page != pno or " | " not in r.text:
+                        continue
+                    if q.qtype == "mcq" and opt_y is not None \
+                            and r.y0 >= opt_y - 6:
+                        continue  # options zone — never absorb option rows
+                    rr = fitz.Rect(r.x0, r.y0, r.x1, r.y1)
+                    # intersects, or hovers just above/below the diagram
+                    # (e.g. a 'Position A | Position B | Position C' header)
+                    near = (min(rr.y1, fbb.y1) - max(rr.y0, fbb.y0) > -12
+                            and min(rr.x1, fbb.x1) - max(rr.x0, fbb.x0) > 20)
+                    if fbb.intersects(rr) or near:
+                        rr2 = fitz.Rect(max(55, rr.x0 - 4), rr.y0,
+                                        min(556, rr.x1 + 4), rr.y1)
+                        if rr2.get_area() < 0.30 * 520 * 700:
+                            fbb |= rr2
+                            newly.append(r)
+                ids = set(id(r) for r in newly)
+                if ids:
+                    q.stem_rows = [r for r in q.stem_rows if id(r) not in ids]
+                    zone = [r for r in zone if id(r) not in ids]
+                    seg = [r for r in seg if id(r) not in ids]
+                # the rect may have grown past drawings that now straddle its
+                # boundary (e.g. a 'Not to scale' box) — absorb them
+                fbb = FG.absorb_boundary_drawings(doc[pno], fbb)
                 fig_counter += 1
                 fpath = f"{out_dir}/figures/Q{qnum}_f{fig_counter}.png"
                 FG.crop_figure(doc, [(pno, fbb)], fpath)
@@ -221,13 +257,15 @@ def parse_qp(path: str, out_dir: str, session_key: str):
         if q.qtype == "mcq":
             prezone = [r for r in q.stem_rows if opt_y - 20 < r.y0 < opt_y]
             ok, options = _extract_options(zone, prezone=prezone)
-            if ok and not graph_options:
+            table_opts = ok and any("|" in o["text"] for o in options)
+            if ok and not graph_options and not table_opts:
                 q.options = options
             else:
                 fig_counter += 1
                 fpath = f"{out_dir}/figures/Q{qnum}_options.png"
                 bb = _options_zone_rect(doc, zone, full_width=graph_options)
                 if zone:
+                    bb = FG.absorb_boundary_drawings(doc[zone[0].page], bb)
                     FG.crop_figure(doc, [(zone[0].page, bb)], fpath)
                     q.options_figure = {"path": fpath, "page": zone[0].page + 1,
                                         "rect": [round(v, 1) for v in bb]}
@@ -450,8 +488,40 @@ def _parse_parts(q: Question, seg: List[Row]):
 
 # ---------------------------------------------------------------- figure anchoring
 
+def _owner_lines(q: Question, owner: str):
+    """The lines array owned by an owner tag ('stem', 'part#i', 'part#isub#j')."""
+    if owner == "stem":
+        return [r.text.strip() for r in q.stem_rows if r.text.strip()]
+    m = re.match(r"part#(\d+)(?:sub#(\d+))?$", owner)
+    if not m or not q.parts:
+        return None
+    pi = int(m.group(1))
+    if pi >= len(q.parts):
+        return None
+    if m.group(2) is None:
+        return q.parts[pi].lines
+    si = int(m.group(2))
+    subs = q.parts[pi].subparts
+    return subs[si].lines if si < len(subs) else None
+
+
+def _norm_line(t: str) -> str:
+    """Normalise a row/line for anchor matching: strip question/part label
+    prefixes ('(b)', '(ii)', '*(c)', '12 '), whitespace."""
+    t = t.strip().lstrip("*").strip()
+    t = re.sub(r"^\((?:[a-h]|\d+|[ivx]+)\)\s*", "", t)
+    t = re.sub(r"^\d{1,2}[\t ]+", "", t)
+    return t.strip()
+
+
 def _anchor_figures(q: Question, seg: List[Row]):
-    """Assign each stem figure an owner + position from reading order."""
+    """Assign each stem figure an owner + position from reading order.
+
+    When the first row after the figure belongs to a part/subpart, also
+    record afterLine = the index of that row's line within the owner's lines,
+    so renderers can place the figure exactly where the original paper does
+    (e.g. between '... is shown.' and the next sentence) instead of lumping
+    it before the whole part block."""
     if not q.stem_figures:
         return
     owner_of_row = {}
@@ -482,8 +552,16 @@ def _anchor_figures(q: Question, seg: List[Row]):
                 after_row = r
                 break
         if after_row is not None:
-            f["owner"] = owner_of_row.get(id(after_row), "stem")
+            owner = owner_of_row.get(id(after_row), "stem")
+            f["owner"] = owner
             f["position"] = "before"
+            lines = _owner_lines(q, owner)
+            if lines is not None:
+                tgt = _norm_line(after_row.text)
+                for i, ln in enumerate(lines):
+                    if _norm_line(ln) == tgt:
+                        f["afterLine"] = i
+                        break
         else:
             last = seg[-1] if seg else None
             f["owner"] = (owner_of_row.get(id(last), "stem")

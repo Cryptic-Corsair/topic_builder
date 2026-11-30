@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import type { Question, Figure, Slot, MsRow } from "@/lib/types";
 import { Pin, PinOff, RefreshCw, X, Eye, EyeOff, GripVertical, Plus } from "lucide-react";
 
@@ -172,13 +172,16 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
 
       {/* question body */}
       <div className="px-5 py-4">
-        {/* stem lines, figures interleaved at their anchored positions */}
+        {/* stem lines with figures interleaved at their anchored positions */}
         {q.stem.lines.map((line, i) => (
-          <p key={i} className="text-[13.5px] leading-relaxed text-q-ink/90 mb-1" style={{ fontFamily: "var(--font-source-serif)" }}>
-            <RichText text={line} />
-          </p>
+          <Fragment key={`sl${i}`}>
+            <FigureBlock figs={q.stem.figures?.filter((f) => f.afterLine === i)} alt={alt} />
+            <p className="text-[13.5px] leading-relaxed text-q-ink/90 mb-1" style={{ fontFamily: "var(--font-source-serif)" }}>
+              <RichText text={line} />
+            </p>
+          </Fragment>
         ))}
-        <FigureBlock figs={q.stem.figures} alt={alt} />
+        <FigureBlock figs={q.stem.figures?.filter((f) => f.afterLine == null)} alt={alt} />
 
         {/* parts */}
         {q.parts.map((p, i) => (
@@ -193,16 +196,31 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
                 </span>
               </div>
             )}
-            {p.figures?.filter((f) => f.position === "before").length ? (
-              <FigureBlock figs={p.figures.filter((f) => f.position === "before")} alt={alt} />
+            {p.figures?.filter((f) => f.position === "before"
+              && (f.afterLine == null || f.afterLine === 0)).length ? (
+              <FigureBlock figs={p.figures.filter((f) => f.position === "before"
+                && (f.afterLine == null || f.afterLine === 0))} alt={alt} />
             ) : null}
             {p.lines.map((line, j) => (
-              <p key={j} className="text-[13.5px] leading-relaxed text-q-ink/90 mb-1 ml-5" style={{ fontFamily: "var(--font-source-serif)" }}>
-                <RichText text={line} />
-              </p>
+              <Fragment key={`pl${i}-${j}`}>
+                <FigureBlock figs={p.figures?.filter((f) => f.afterLine === j && j > 0)} alt={alt} />
+                {line.includes(" | ") && !/[.?]$/.test(line.trim()) ? (
+                  <div className="flex flex-wrap gap-x-8 mb-1 ml-5">
+                    {line.split(" | ").map((cell, ci) => (
+                      <span key={ci} className="text-[13.5px] text-q-ink/90" style={{ fontFamily: "var(--font-source-serif)" }}>
+                        <RichText text={cell.trim()} />
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-[13.5px] leading-relaxed text-q-ink/90 mb-1 ml-5" style={{ fontFamily: "var(--font-source-serif)" }}>
+                    <RichText text={line} />
+                  </p>
+                )}
+              </Fragment>
             ))}
-            {p.figures?.filter((f) => f.position !== "before").length ? (
-              <FigureBlock figs={p.figures.filter((f) => f.position !== "before")} alt={alt} />
+            {p.figures?.filter((f) => f.position !== "before" && f.afterLine == null).length ? (
+              <FigureBlock figs={p.figures.filter((f) => f.position !== "before" && f.afterLine == null)} alt={alt} />
             ) : null}
             {p.subparts.map((sp, j) => (
               <div key={j} className="ml-5">
@@ -214,11 +232,14 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
                     )}
                   </span>
                 </div>
-                <FigureBlock figs={sp.figures} alt={alt} />
+                <FigureBlock figs={sp.figures?.filter((f) => f.afterLine == null || f.afterLine === 0)} alt={alt} />
                 {sp.lines.map((line, k2) => (
-                  <p key={k2} className="text-[13.5px] leading-relaxed text-q-ink/90 mb-1 ml-5" style={{ fontFamily: "var(--font-source-serif)" }}>
-                    <RichText text={line} />
-                  </p>
+                  <Fragment key={`sp${i}-${j}-${k2}`}>
+                    <FigureBlock figs={sp.figures?.filter((f) => f.afterLine === k2 && k2 > 0)} alt={alt} />
+                    <p className="text-[13.5px] leading-relaxed text-q-ink/90 mb-1 ml-5" style={{ fontFamily: "var(--font-source-serif)" }}>
+                      <RichText text={line} />
+                    </p>
+                  </Fragment>
                 ))}
               </div>
             ))}

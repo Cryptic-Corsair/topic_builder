@@ -30,7 +30,7 @@
    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q1_options.png",
    "page": 2,
    "rect": [
-    60,
+    60.0,
     214.9,
     137.3,
     344.5
@@ -106,11 +106,12 @@
      "page": 2,
      "rect": [
       196.3,
-      451.6,
-      378.3,
+      421.4,
+      399.0,
       565.3
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 1
     }
    ]
   },
@@ -196,30 +197,21 @@
    "lines": [
     "An object is moving through a fluid.",
     "Which row of the table states the conditions which must be met for Stokes’ law",
-    "to apply?",
-    "Size of object Shape of object Type of flow"
+    "to apply?"
    ],
    "figures": []
   },
-  "options": [
-   {
-    "letter": "A",
-    "text": "| any | any | turbulent"
-   },
-   {
-    "letter": "B",
-    "text": "| any | spherical | turbulent"
-   },
-   {
-    "letter": "C",
-    "text": "| small | spherical | laminar"
-   },
-   {
-    "letter": "D",
-    "text": "| small | any | laminar"
-   }
-  ],
-  "optionsFigure": null,
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q3_options.png",
+   "page": 3,
+   "rect": [
+    60.0,
+    131.0,
+    403.2,
+    247.1
+   ]
+  },
   "parts": [],
   "ms": {
    "total": 1,
@@ -372,7 +364,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q5_f3.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q5_f4.png",
      "page": 4,
      "rect": [
       159.7,
@@ -380,7 +372,8 @@
       435.6,
       334.5
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 3
     }
    ]
   },
@@ -389,7 +382,7 @@
    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q5_options.png",
    "page": 4,
    "rect": [
-    60,
+    60.0,
     375.3,
     144.6,
     514.4
@@ -464,7 +457,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q5_f3.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q5_f4.png",
      "page": 4,
      "rect": [
       159.7,
@@ -472,7 +465,8 @@
       435.6,
       334.5
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 3
     }
    ]
   },
@@ -481,7 +475,7 @@
    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q6_options.png",
    "page": 4,
    "rect": [
-    60,
+    60.0,
     603.3,
     174.1,
     735.5
@@ -730,7 +724,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q9_f6.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q9_f7.png",
      "page": 6,
      "rect": [
       225.2,
@@ -738,7 +732,8 @@
       370.5,
       319.8
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 3
     }
    ]
   },
@@ -1056,7 +1051,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q12_f7.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q12_f8.png",
      "page": 8,
      "rect": [
       134.9,
@@ -1064,10 +1059,11 @@
       460.4,
       322.4
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 2
     },
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q12_f8.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q12_f9.png",
      "page": 8,
      "rect": [
       103.5,
@@ -1075,7 +1071,8 @@
       491.7,
       703.4
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 5
     }
    ]
   },
@@ -1218,7 +1215,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q13_f9.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q13_f10.png",
      "page": 10,
      "rect": [
       43.1,
@@ -1226,7 +1223,8 @@
       551.8,
       350.7
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 3
     }
    ]
   },
@@ -1543,15 +1541,16 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q15_f10.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q15_f11.png",
      "page": 14,
      "rect": [
-      167.0,
+      131.8,
       195.6,
-      333.5,
-      247.4
+      463.5,
+      248.0
      ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 6
     }
    ]
   },
@@ -1567,15 +1566,16 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q15_f11.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q15_f12.png",
       "page": 14,
       "rect": [
-       337.5,
+       131.8,
        324.1,
-       425.3,
-       379.0
+       463.5,
+       379.6
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 0
      }
     ],
     "subparts": [],
@@ -1757,15 +1757,16 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q16_f12.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q16_f13.png",
       "page": 16,
       "rect": [
-       104.0,
+       73.3,
        150.0,
        518.0,
        301.5
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 3
      }
     ],
     "subparts": [],
@@ -1903,7 +1904,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q17_f13.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q17_f14.png",
       "page": 18,
       "rect": [
        107.2,
@@ -1911,7 +1912,8 @@
        488.2,
        311.4
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 0
      }
     ],
     "subparts": [],
@@ -1944,7 +1946,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q17_f14.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q17_f15.png",
       "page": 19,
       "rect": [
        107.2,
@@ -1952,7 +1954,8 @@
        488.2,
        276.4
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 2
      }
     ],
     "subparts": [],
@@ -2127,12 +2130,11 @@
     "A lorry is crossing a bridge. The bridge is supported by two columns, as shown.",
     "Forces P and Q act on the bridge from the columns. The centre of gravity of the bridge",
     "is at its centre. At a particular time the lorry is 35 m from point X.",
-    "A simplified diagram showing the positions of the forces on the bridge is shown below.",
-    "force from lorry"
+    "A simplified diagram showing the positions of the forces on the bridge is shown below."
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q18_f15.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q18_f16.png",
      "page": 20,
      "rect": [
       74.8,
@@ -2140,18 +2142,8 @@
       520.5,
       225.1
      ],
-     "position": "before"
-    },
-    {
-     "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q18_f16.png",
-     "page": 20,
-     "rect": [
-      91.0,
-      305.9,
-      504.3,
-      427.7
-     ],
-     "position": "before"
+     "position": "before",
+     "afterLine": 1
     }
    ]
   },
@@ -2170,7 +2162,20 @@
      "P =",
      "Q ="
     ],
-    "figures": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q18_f17.png",
+      "page": 20,
+      "rect": [
+       91.0,
+       305.9,
+       504.3,
+       464.0
+      ],
+      "position": "before",
+      "afterLine": 0
+     }
+    ],
     "subparts": [],
     "msLabels": [
      "18(a)"
@@ -2377,7 +2382,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f17.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f18.png",
       "page": 23,
       "rect": [
        105.1,
@@ -2385,7 +2390,8 @@
        490.1,
        283.0
       ],
-      "position": "before"
+      "position": "before",
+      "afterLine": 0
      }
     ],
     "subparts": [],
@@ -2411,7 +2417,7 @@
       ],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f18.png",
+        "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f19.png",
         "page": 24,
         "rect": [
          432.1,
@@ -2419,10 +2425,11 @@
          505.6,
          121.8
         ],
-        "position": "before"
+        "position": "before",
+        "afterLine": 0
        },
        {
-        "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f19.png",
+        "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f20.png",
         "page": 24,
         "rect": [
          206.3,
@@ -2430,7 +2437,8 @@
          377.2,
          247.7
         ],
-        "position": "before"
+        "position": "before",
+        "afterLine": 0
        }
       ]
      },

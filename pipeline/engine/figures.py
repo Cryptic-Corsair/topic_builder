@@ -28,6 +28,22 @@ class Fig:
     position: str = "after"  # before | after
 
 
+def _overlaps(a: fitz.Rect, b: fitz.Rect) -> bool:
+    """Inclusive overlap: unlike Rect.intersects this treats zero-area rects
+    (pure horizontal/vertical strokes from get_drawings) as participating,
+    so axis-aligned line diagrams cluster with their partners."""
+    return not (a.x1 < b.x0 or b.x1 < a.x0 or a.y1 < b.y0 or b.y1 < a.y0)
+
+
+def _union(a: fitz.Rect, b: fitz.Rect) -> fitz.Rect:
+    """Bounding box of two rects. Rect.__or__ short-circuits on EMPTY rects
+    (x0==x1 or y0==y1, i.e. every pure horizontal/vertical stroke) and
+    returns the other operand, which silently destroys clusters of
+    axis-aligned line drawings — so union explicitly."""
+    return fitz.Rect(min(a.x0, b.x0), min(a.y0, b.y0),
+                     max(a.x1, b.x1), max(a.y1, b.y1))
+
+
 def clusters_from_drawings(page, y0: float, y1: float, x_range=(34, 555)):
     """Union clusters of vector drawings + raster images within a y-span."""
     rects = []
@@ -62,8 +78,8 @@ def clusters_from_drawings(page, y0: float, y1: float, x_range=(34, 555)):
             merged = False
             for i, o in enumerate(out):
                 ex = fitz.Rect(o.x0 - gap, o.y0 - gap, o.x1 + gap, o.y1 + gap)
-                if ex.intersects(r):
-                    out[i] = fitz.Rect(o) | fitz.Rect(r)
+                if _overlaps(ex, r):
+                    out[i] = _union(o, r)
                     merged = True
                     changed = True
                     break
@@ -127,7 +143,7 @@ def absorb_rows(rows: List[Row], bbox: fitz.Rect, pno: int):
         if not taken:
             break
         for r in taken:
-            bb |= _row_rect(r)
+            bb = _union(bb, _row_rect(r))
     return [r for r in rows_p if r not in taken], taken, fitz.Rect(bb)
 
 
@@ -180,13 +196,13 @@ def absorb_boundary_drawings(page, rect: fitz.Rect) -> fitz.Rect:
     for d in page.get_drawings():
         r = fitz.Rect(d["rect"])
         if consider(r):
-            bb |= r
+            bb = _union(bb, r)
     for im in page.get_image_info():
         r = fitz.Rect(im["bbox"])
         if r.width < 6 or r.height < 6:
             continue
         if consider(r):
-            bb |= r
+            bb = _union(bb, r)
     return bb
 
 
@@ -201,8 +217,8 @@ def merge_regions(regions, gap: float = 10.0):
             merged = False
             for i, o in enumerate(out):
                 ex = fitz.Rect(o.x0 - gap, o.y0 - gap, o.x1 + gap, o.y1 + gap)
-                if ex.intersects(r):
-                    out[i] = fitz.Rect(o) | fitz.Rect(r)
+                if _overlaps(ex, r):
+                    out[i] = _union(o, r)
                     merged = True
                     changed = True
                     break
@@ -212,24 +228,141 @@ def merge_regions(regions, gap: float = 10.0):
     return sorted(rects, key=lambda r: (r.y0, r.x0))
 
 
+CHECKBOX_FONTS = re.compile(r"wingdings", re.I)
+
+
+def _checkbox_glyphs(doc, pno: int, r: fitz.Rect):
+    """Wingdings checkbox glyphs inside rect. Pearson prints U+F0A2 (empty
+    box) as MCQ answer markers; PyMuPDF's fallback font renders these as
+    .notdef crossed boxes, which look 'pre-checked' in exported papers.
+    Collect their bboxes so crops can redraw clean empty squares."""
+    out = []
+    try:
+        d = doc[pno].get_text("rawdict")
+    except Exception:
+        return out
+    for b in d.get("blocks", []):
+        if b.get("type", 0) != 0:
+            continue
+        for ln in b.get("lines", []):
+            for s in ln.get("spans", []):
+                if not CHECKBOX_FONTS.search(s.get("font", "")):
+                    continue
+                for c in s.get("chars", []):
+                    ch = c.get("c") or ""
+                    o = ord(ch[0]) if ch else 0
+                    if 0xF0A0 <= o <= 0xF0FF:
+                        g = fitz.Rect(c["bbox"])
+                        if r.intersects(g):
+                            out.append((g & r, o))
+    return out
+
+
+def _overlay_checkboxes(img: "Image.Image", glyphs, r: fitz.Rect, zoom: float):
+    """Redraw empty-box outlines over Wingdings checkbox glyph positions."""
+    if not glyphs:
+        return img
+    from PIL import ImageDraw
+    dr = ImageDraw.Draw(img)
+    for g, _code in glyphs:
+        x0 = (g.x0 - r.x0) * zoom
+        y0 = (g.y0 - r.y0) * zoom
+        x1 = (g.x1 - r.x0) * zoom
+        y1 = (g.y1 - r.y0) * zoom
+        pad = 0.15 * zoom
+        box = (x0 + pad, y0 + pad, x1 - pad, y1 - pad)
+        # white-out the .notdef artifact, then draw a clean empty square
+        dr.rectangle((x0, y0, x1, y1), fill=(255, 255, 255))
+        dr.rectangle(box, outline=(60, 60, 60), width=max(1, round(0.7 * zoom)))
+    return img
+
+
+def absorb_axis_labels(page, rect: fitz.Rect, max_side: float = 48.0) -> fitz.Rect:
+    """Pull axis labels into a graph crop.
+
+    clusters_from_drawings unions vector strokes only; axis labels ('Δx / mm',
+    'Velocity / m s–1') are text and sit ~5-45pt outside the plot rect, so
+    crops come out with the label sliced off. Labels in these papers are
+    short lines placed just outside the left/right edge, vertically
+    overlapping the plot band (upright text, not rotated). Also extend over
+    numeric tick labels straddling an edge by a couple of points."""
+    out = fitz.Rect(rect)
+    d = page.get_text("dict")
+    for b in d.get("blocks", []):
+        if b.get("type", 0) != 0:
+            continue
+        for ln in b.get("lines", []):
+            lb = fitz.Rect(ln["bbox"])
+            vo = min(lb.y1, rect.y1) - max(lb.y0, rect.y0)
+            if vo <= 0:
+                continue
+            txt = "".join(s["text"] for s in ln["spans"]).strip()
+            if not txt or len(txt) > 40:
+                continue
+            up = txt.upper()
+            if "WRITE" in up or "AREA" in up or "PAGE" in up:
+                continue  # margin furniture
+            rotated = abs(ln.get("dir", (1, 0))[0]) < 0.5
+            # short line fully just outside the left / right edge
+            if rect.x0 - max_side < lb.x1 <= rect.x0 + 2 and lb.x0 > 55:
+                out.x0 = min(out.x0, lb.x0 - 4)
+            elif rect.x1 - 2 <= lb.x0 < rect.x1 + max_side and lb.x1 < 556:
+                out.x1 = max(out.x1, lb.x1 + 4)
+            elif lb.x0 < rect.x0 < lb.x1 and vo > 0.4 * lb.height:
+                out.x0 = min(out.x0, lb.x0 - 4)      # straddles left edge
+            elif lb.x0 < rect.x1 < lb.x1 and vo > 0.4 * lb.height:
+                out.x1 = max(out.x1, lb.x1 + 4)      # straddles right edge
+            if rotated:
+                # rotated labels hug the axis: same rule, tighter window
+                if rect.x0 - 20 < lb.x1 <= rect.x0 + 2 and lb.x0 > 55:
+                    out.x0 = min(out.x0, lb.x0 - 4)
+                elif rect.x1 - 2 <= lb.x0 < rect.x1 + 20 and lb.x1 < 556:
+                    out.x1 = max(out.x1, lb.x1 + 4)
+    # tick labels / numbers straddling an edge by a couple of points
+    for w in page.get_text("words"):
+        wr = fitz.Rect(w[:4])
+        vo = min(wr.y1, rect.y1) - max(wr.y0, rect.y0)
+        if vo <= 0 or not re.match(r"^[\d.\u2212−%]+$", w[4]):
+            continue
+        if wr.x0 < rect.x0 - 1.5 and wr.x1 > rect.x0 - 6:
+            out.x0 = min(out.x0, wr.x0 - 2)
+        if wr.x1 > rect.x1 + 1.5 and wr.x0 < rect.x1 + 6:
+            out.x1 = max(out.x1, wr.x1 + 2)
+    return out
+
+
 def crop_figure(doc, page_rects, path: str, zoom: float = 2.6):
-    """Crop one or more (page, rect) regions; vertically stack if >1."""
+    """Crop one or more (page, rect) regions; vertically stack if >1.
+    Wingdings checkbox glyphs inside the region are redrawn as clean empty
+    squares (PyMuPDF renders them as crossed .notdef boxes)."""
+    from PIL import Image as PILImage
     crops = []
+    overlays = []  # per-crop glyph lists aligned with crops
     total_w = total_h = 0
     for pno, r in page_rects:
+        glyphs = _checkbox_glyphs(doc, pno, r)
         pix = doc[pno].get_pixmap(matrix=fitz.Matrix(zoom, zoom), clip=r)
         crops.append(pix)
+        overlays.append((glyphs, r))
         total_w = max(total_w, pix.width)
         total_h += pix.height + (6 if len(crops) > 1 else 0)
-    if len(crops) == 1:
+    if len(crops) == 1 and not any(g for g, _ in overlays):
         crops[0].save(path)
-    else:
-        img = fitz.Pixmap(fitz.csRGB, fitz.IRect(0, 0, total_w, total_h))
-        y = 0
-        for p in crops:
-            img.copy(p, fitz.IRect(0, y, p.width, y + p.height))
-            y += p.height + 6
+        return
+    if len(crops) == 1:
+        img = PILImage.frombytes("RGB", (crops[0].width, crops[0].height),
+                                 crops[0].samples)
+        _overlay_checkboxes(img, overlays[0][0], overlays[0][1], zoom)
         img.save(path)
+        return
+    img = PILImage.new("RGB", (total_w, total_h), (255, 255, 255))
+    y = 0
+    for p, (glyphs, r) in zip(crops, overlays):
+        part = PILImage.frombytes("RGB", (p.width, p.height), p.samples)
+        _overlay_checkboxes(part, glyphs, r, zoom)
+        img.paste(part, (0, y))
+        y += p.height + 6
+    img.save(path)
 
 
 def validate_crop(doc, pno: int, rect: fitz.Rect, x_range=(34, 555)) -> List[str]:
