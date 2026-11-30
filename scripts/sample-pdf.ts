@@ -6,8 +6,9 @@ import type { Question } from "../src/lib/types";
 const BANK = "/home/z/my-project/pipeline/bank";
 
 const picks: Array<[string, number]> = [
-  ["2024-oct", 10], ["2024-jan", 18], ["2025-jun", 2], ["2025-jan", 16],
-  ["2024-jun", 18], ["2024-jun", 7], ["2025-jun", 19], ["2024-oct", 13],
+  ["2024-oct", 10], ["2024-jan", 18], ["2025-jun", 2], ["2024-jun", 16],
+  ["2025-jan", 16], ["2024-jun", 18], ["2024-jun", 7], ["2025-jun", 19],
+  ["2024-oct", 13],
 ];
 
 function normalize(key: string, r: any): Question {
