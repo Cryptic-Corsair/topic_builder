@@ -128,7 +128,7 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
   return (
     <div className="q-swap-in group relative rounded-lg bg-q-panel border border-q-line hover:border-q-linestrong shadow-[0_1px_2px_rgba(19,26,36,0.04)] transition-colors">
       {/* header row */}
-      <div className="flex items-center gap-2 px-4 pt-2.5 pb-2 border-b border-q-line/80">
+      <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap px-4 pt-2.5 pb-2 border-b border-q-line/80">
         {dragHandle && (
           <div className="text-q-faint/70 hover:text-q-muted cursor-grab active:cursor-grabbing touch-none" {...((dragHandle as any).props ?? {})}>
             <GripVertical size={14} />
@@ -152,19 +152,19 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
           {marks} mk{marks > 1 ? "s" : ""}
         </span>
         {/* controls */}
-        <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+        <div className="q-hover-controls flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
           {swappable && (
-            <button onClick={onSwap} title="Swap this question" className="p-1.5 rounded-md text-q-faint hover:text-q-accent hover:bg-q-accentsoft transition-colors">
+            <button onClick={onSwap} title="Swap this question" className="p-2.5 sm:p-1.5 rounded-md text-q-faint hover:text-q-accent hover:bg-q-accentsoft transition-colors">
               <RefreshCw size={13.5} />
             </button>
           )}
-          <button onClick={onLock} title={slot.locked ? "Unlock (allow re-draft)" : "Lock (keep on re-draft)"} className={`p-1.5 rounded-md transition-colors ${slot.locked ? "text-q-accent bg-q-accentsoft" : "text-q-faint hover:text-q-ink hover:bg-q-panel2"}`}>
+          <button onClick={onLock} title={slot.locked ? "Unlock (allow re-draft)" : "Lock (keep on re-draft)"} className={`p-2.5 sm:p-1.5 rounded-md transition-colors ${slot.locked ? "text-q-accent bg-q-accentsoft" : "text-q-faint hover:text-q-ink hover:bg-q-panel2"}`}>
             {slot.locked ? <Pin size={13.5} /> : <PinOff size={13.5} />}
           </button>
-          <button onClick={() => setShowMs((v) => !v)} title={showMs ? "Hide mark scheme" : "Show mark scheme"} className={`p-1.5 rounded-md transition-colors ${showMs ? "text-q-amber bg-q-ambersoft" : "text-q-faint hover:text-q-ink hover:bg-q-panel2"}`}>
+          <button onClick={() => setShowMs((v) => !v)} title={showMs ? "Hide mark scheme" : "Show mark scheme"} className={`p-2.5 sm:p-1.5 rounded-md transition-colors ${showMs ? "text-q-amber bg-q-ambersoft" : "text-q-faint hover:text-q-ink hover:bg-q-panel2"}`}>
             {showMs ? <Eye size={13.5} /> : <EyeOff size={13.5} />}
           </button>
-          <button onClick={onRemove} title="Empty this slot" className="p-1.5 rounded-md text-q-faint hover:text-q-rose hover:bg-q-panel2 transition-colors">
+          <button onClick={onRemove} title="Empty this slot" className="p-2.5 sm:p-1.5 rounded-md text-q-faint hover:text-q-rose hover:bg-q-panel2 transition-colors">
             <X size={13.5} />
           </button>
         </div>

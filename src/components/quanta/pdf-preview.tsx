@@ -1,0 +1,355 @@
+"use client";
+
+/**
+ * PdfPreview — the site preview of the paper.
+ *
+ * S1/S2 of the roadmap: there is exactly ONE layout engine (src/lib/pdf.ts).
+ * This component does not lay anything out — it fetches the PDF that
+ * /api/export builds for the current draft and rasterizes it with pdf.js.
+ * What you see on screen is therefore the exported paper itself, not a
+ * re-implementation of it.
+ */
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { FileDown, Loader2, Maximize2, RefreshCw } from "lucide-react";
+
+export type PreviewMode = "qp" | "ms";
+
+type PdfjsModule = typeof import("pdfjs-dist");
+type PdfDoc = Awaited<ReturnType<PdfjsModule["getDocument"]>["promise"]>;
+
+let pdfjsPromise: Promise<PdfjsModule> | null = null;
+async function getPdfjs(): Promise<PdfjsModule> {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import("pdfjs-dist").then((m) => {
+      m.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+      return m;
+    });
+  }
+  return pdfjsPromise;
+}
+
+const PT_W = 595.28;
+const PT_H = 841.89;
+
+type Zoom = "fit" | 1 | 1.5 | 2;
+
+const ZOOMS: { key: Zoom; label: string }[] = [
+  { key: "fit", label: "Fit" },
+  { key: 1, label: "100%" },
+  { key: 1.5, label: "150%" },
+  { key: 2, label: "200%" },
+];
+
+interface PdfPageProps {
+  doc: PdfDoc;
+  pageNum: number;
+  scale: number; // css px per pt
+  dpr: number;
+  eager: boolean;
+  onVisible: (n: number) => void;
+}
+
+function PdfPage({ doc, pageNum, scale, dpr, eager, onVisible }: PdfPageProps) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [visible, setVisible] = useState(eager);
+  const renderTaskRef = useRef<{ cancel: () => void } | null>(null);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            setVisible(true);
+            if (e.intersectionRatio > 0.5) onVisible(pageNum);
+          }
+        }
+      },
+      { root: null, rootMargin: "800px 0px", threshold: [0, 0.5] },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [pageNum, onVisible]);
+
+  useEffect(() => {
+    if (!visible) return;
+    let cancelled = false;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    (async () => {
+      try {
+        const page = await doc.getPage(pageNum);
+        if (cancelled || !canvasRef.current) return;
+        const viewport = page.getViewport({ scale: scale * dpr });
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        renderTaskRef.current?.cancel();
+        const task = page.render({ canvas, viewport });
+        renderTaskRef.current = task;
+        await task.promise;
+      } catch (err: any) {
+        if (err?.name !== "RenderingCancelledException" && !cancelled) {
+          console.error(`page ${pageNum} render error:`, err?.message ?? err);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+      try {
+        renderTaskRef.current?.cancel();
+      } catch {
+        /* noop */
+      }
+    };
+  }, [doc, pageNum, scale, dpr, visible]);
+
+  const cssW = PT_W * scale;
+  const cssH = PT_H * scale;
+
+  return (
+    <div
+      ref={wrapRef}
+      data-page={pageNum}
+      className="relative bg-white shrink-0"
+      style={{
+        width: cssW,
+        height: cssH,
+        boxShadow: "0 0 0 1px rgba(19,26,36,0.10), 0 6px 22px -10px rgba(19,26,36,0.30)",
+      }}
+    >
+      <canvas
+        ref={canvasRef}
+        style={{ width: cssW, height: cssH, display: "block" }}
+        aria-label={`Page ${pageNum}`}
+      />
+      {!visible && (
+        <div className="absolute inset-0 flex items-center justify-center bg-q-panel2/60">
+          <Loader2 size={18} className="animate-spin text-q-faint" />
+        </div>
+      )}
+      <span className="absolute -top-0.5 right-1 q-tag text-q-faint/80 bg-q-bg/70 px-1 rounded-b">{pageNum}</span>
+    </div>
+  );
+}
+
+interface PdfPreviewProps {
+  ids: string[];
+  mode: PreviewMode;
+  onModeChange: (m: PreviewMode) => void;
+}
+
+export function PdfPreview({ ids, mode, onModeChange }: PdfPreviewProps) {
+  const [doc, setDoc] = useState<PdfDoc | null>(null);
+  const [numPages, setNumPages] = useState(0);
+  const [status, setStatus] = useState<"idle" | "fetching" | "ready" | "error">("idle");
+  const [error, setError] = useState<string | null>(null);
+  const [zoom, setZoom] = useState<Zoom>("fit");
+  const [containerW, setContainerW] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [reloadKey, setReloadKey] = useState(0);
+  const [docKey, setDocKey] = useState(0);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  /** current PDFDocumentLoadingTask — pdf.js v6: destroy() lives here, not on the doc */
+  const taskRef = useRef<{ destroy: () => Promise<void> } | null>(null);
+
+  const idsKey = useMemo(() => ids.join(","), [ids]);
+  const url = useMemo(
+    () => (idsKey ? `/api/export?ids=${encodeURIComponent(idsKey)}&mode=${mode}` : null),
+    [idsKey, mode],
+  );
+
+  /* measure the container so "Fit" tracks the real width */
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver((entries) => {
+      for (const e of entries) setContainerW(e.contentRect.width);
+    });
+    ro.observe(el);
+    setContainerW(el.getBoundingClientRect().width);
+    return () => ro.disconnect();
+  }, []);
+
+  /* phones start at 150% so body text is readable; desktop fits the column */
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 640px)").matches) {
+      setZoom(1.5);
+    }
+  }, []);
+
+  /* fetch + load the PDF (debounced, abortable, stale doc kept until replaced) */
+  useEffect(() => {
+    if (!url) {
+      setDoc(null);
+      setNumPages(0);
+      setStatus("idle");
+      return;
+    }
+    let cancelled = false;
+    const ac = new AbortController();
+    const timer = setTimeout(async () => {
+      setStatus("fetching");
+      try {
+        const [pdfjs, res] = await Promise.all([getPdfjs(), fetch(url, { signal: ac.signal })]);
+        if (!res.ok) throw new Error(`server returned ${res.status}`);
+        const buf = await res.arrayBuffer();
+        const task = pdfjs.getDocument({
+          data: new Uint8Array(buf),
+        });
+        const loaded = await task.promise;
+        if (cancelled) {
+          task.destroy().catch(() => {});
+          return;
+        }
+        taskRef.current?.destroy().catch(() => {});
+        taskRef.current = task;
+        setDoc(loaded);
+        setDocKey((k) => k + 1);
+        setNumPages(loaded.numPages);
+        setCurrentPage(1);
+        setStatus("ready");
+        setError(null);
+        if (scrollRef.current) scrollRef.current.scrollTop = 0;
+      } catch (err: any) {
+        if (cancelled || err?.name === "AbortError") return;
+        console.error("preview load error:", err);
+        setStatus("error");
+        setError(err?.message ?? "preview failed");
+      }
+    }, 450);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      ac.abort();
+    };
+  }, [url, reloadKey]);
+
+  /* teardown the worker when the preview unmounts */
+  useEffect(
+    () => () => {
+      taskRef.current?.destroy().catch(() => {});
+    },
+    [],
+  );
+
+  const scale = useMemo(() => {
+    if (zoom === "fit") return Math.max(0.3, containerW / PT_W);
+    return zoom;
+  }, [zoom, containerW]);
+
+  const dpr = useMemo(() => {
+    if (typeof window === "undefined") return 1;
+    return Math.min(2, window.devicePixelRatio || 1);
+  }, []);
+
+  const onVisible = useCallback((n: number) => setCurrentPage(n), []);
+
+  return (
+    <div ref={containerRef} className="flex flex-col min-h-0">
+      {/* toolbar */}
+      <div className="sticky top-0 z-10 bg-q-bg/95 backdrop-blur border-b border-q-line/70 -mx-1 px-1">
+        <div className="py-2.5 flex items-center gap-2 flex-wrap">
+          {/* QP / MS */}
+          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5">
+            {(["qp", "ms"] as const).map((m) => (
+              <button
+                key={m}
+                onClick={() => onModeChange(m)}
+                className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                  mode === m ? "bg-q-accent text-white shadow-sm" : "text-q-muted hover:text-q-ink"
+                }`}
+              >
+                {m === "qp" ? "Question paper" : "Mark scheme"}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex-1" />
+
+          {/* status / page count */}
+          {status === "fetching" && (
+            <span className="q-tag flex items-center gap-1.5 text-q-accent">
+              <Loader2 size={12} className="animate-spin" /> building paper…
+            </span>
+          )}
+          {status === "ready" && (
+            <span className="q-tag text-q-faint">
+              {numPages} pages · {currentPage}
+              <span className="text-q-faint/60">/{numPages}</span>
+            </span>
+          )}
+          {status === "error" && <span className="q-tag text-q-rose">error: {error}</span>}
+
+          {/* zoom */}
+          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5">
+            {ZOOMS.map((z) => (
+              <button
+                key={String(z.key)}
+                onClick={() => setZoom(z.key)}
+                className={`px-2.5 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                  zoom === z.key ? "bg-q-accentsoft text-q-accent" : "text-q-muted hover:text-q-ink"
+                }`}
+              >
+                {z.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            onClick={() => setReloadKey((k) => k + 1)}
+            title="Rebuild this preview"
+            className="p-2 rounded-lg border border-q-line bg-q-panel text-q-muted hover:text-q-ink transition-colors"
+          >
+            <RefreshCw size={13} className={status === "fetching" ? "animate-spin" : ""} />
+          </button>
+          {url && (
+            <button
+              onClick={() => window.open(url, "_blank")}
+              title="Open the PDF in a new tab"
+              className="p-2 rounded-lg border border-q-line bg-q-panel text-q-muted hover:text-q-ink transition-colors"
+            >
+              <Maximize2 size={13} />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* pages */}
+      <div ref={scrollRef} className="flex-1 min-h-0 pt-4 pb-10 flex justify-center">
+        {status === "idle" || !doc ? (
+          <div className="q-panel rounded-lg px-6 py-10 text-center mt-4 self-start">
+            <div className="text-q-ink font-medium">{status === "error" ? "Preview failed" : "Nothing to preview yet"}</div>
+            <div className="q-tag text-q-faint mt-2">
+              {status === "error" ? error : "Fill the draft on the Build tab, then come back"}
+            </div>
+          </div>
+        ) : (
+          <div
+            className={
+              zoom === "fit"
+                ? "flex flex-col items-center gap-5"
+                : "flex flex-col items-start gap-5 overflow-x-auto q-scroll px-1"
+            }
+          >
+            {Array.from({ length: numPages }, (_, i) => (
+              <PdfPage
+                key={`${docKey}-${i + 1}`}
+                doc={doc}
+                pageNum={i + 1}
+                scale={scale}
+                dpr={dpr}
+                eager={i < 2}
+                onVisible={onVisible}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

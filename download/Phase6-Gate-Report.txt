@@ -1,0 +1,76 @@
+========================================================================
+PHASE 6 GATE — site: one engine, real preview, builder upgrade
+========================================================================
+
+Layer 1 — Phase 1-5 regression
+  PASS  phase5_gate.py regression (nests phases 1-4)
+
+Layer 2 — one engine, real preview (S1+S2)
+  PASS  E1  the 905-line DOM replica paper-preview.tsx is deleted
+  PASS  E2  no src/ file imports or mentions the replica
+  PASS  E3  GET (preview path) → 200 inline application/pdf
+  PASS  E4  POST (download path) → 200 attachment application/pdf
+  PASS  E5  qp: preview GET and download POST render identical pages (12 pp)
+  PASS  E6  ms: preview GET and download POST render identical pages (7 pp)
+  PASS  E7  pdf.js worker served from /pdf.worker.min.mjs
+  PASS  E8  preview PDF is A4 with question text (pages ≥ 8, 595×842 pt)
+
+Layer 3 — builder strategy engine (S3)
+  PASS  phase6_assemble_probe.ts invariants (strategies, targets, spreads, ramps)
+
+Layer 4 — site surface smoke
+  PASS  GET / serves the app
+  PASS  /api/questions returns the full verified bank
+
+========================================================================
+PHASE 6 GATE: PASS (0 errors / 12 checks)
+========================================================================
+Layer 3 — locked-slot reservations
+  PASS  quick: reserved ids never picked
+  PASS  chapter: reserved ids never picked
+  PASS  coverage: reserved ids never picked
+  PASS  progressive: reserved ids never picked
+
+Layer 4 — spread ordering (within each printed section)
+  PASS  quick/balanced × 15 seeds: per-section order honoured
+  PASS  quick/hardest-first × 15 seeds: per-section order honoured
+  PASS  quick/recent-first × 15 seeds: per-section order honoured
+  PASS  chapter/balanced × 15 seeds: per-section order honoured
+  PASS  chapter/hardest-first × 15 seeds: per-section order honoured
+  PASS  chapter/recent-first × 15 seeds: per-section order honoured
+  PASS  coverage/balanced × 15 seeds: per-section order honoured
+  PASS  coverage/hardest-first × 15 seeds: per-section order honoured
+  PASS  coverage/recent-first × 15 seeds: per-section order honoured
+
+Layer 5 — progressive difficulty ramp
+  PASS  progressive/steady/count × 15 seeds: ramp ascends
+  PASS  progressive/steady/marks × 15 seeds: ramp ascends
+  PASS  progressive/late-surge/count × 15 seeds: ramp ascends
+  PASS  progressive/late-surge/marks × 15 seeds: ramp ascends
+  PASS  progressive/quick-climb/count × 15 seeds: ramp ascends
+  PASS  progressive/quick-climb/marks × 15 seeds: ramp ascends
+
+Layer 6 — full coverage picks every topic first
+  PASS  coverage with n = topic count covers all 7 topics × 15 seeds
+
+Layer 7 — chapter-weighted mix tracks bank proportions
+  PASS  chapter-weighted topic shares track the bank (12 runs × 30)
+
+Layer 8 — target estimates are self-consistent
+  PASS  estimates: count/marks/time identity + 90 min per 80 marks + empty pool
+
+Layer 9 — edge cases
+  PASS  count > pool returns the whole pool once
+  PASS  empty pool returns []
+  PASS  pool fully reserved returns []
+  PASS  pool smaller than target returns pool
+  PASS  marks target > bank returns whole bank
+
+Layer 10 — paper numbering matches buildPaper (Section A first)
+  PASS  numbering: MCQs 1..m, written m+1..n, bijection
+
+probe: 41 passed, 0 failed
+
+(the Layer 3 line above runs scripts/phase6_assemble_probe.ts; its full
+output is appended here for the record — 41 randomized invariant checks
+over the builder strategy engine src/lib/assemble.ts)

@@ -3,8 +3,18 @@
 import { useMemo } from "react";
 import { useQuanta, ALL_TOPICS, matches } from "@/lib/store";
 import type { Difficulty, QType } from "@/lib/types";
+import {
+  STRATEGIES,
+  SPREADS,
+  RAMP_SHAPES,
+  estimateDraft,
+  type Strategy,
+  type TargetMode,
+  type RampShape,
+  type Spread,
+} from "@/lib/assemble";
 import { Slider } from "@/components/ui/slider";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, Shuffle } from "lucide-react";
 
 const DIFFS: { key: Difficulty; label: string; dot: string }[] = [
   { key: "easy", label: "Easy", dot: "bg-q-green" },
@@ -17,6 +27,23 @@ const TYPES: { key: QType; label: string; hint: string }[] = [
   { key: "written", label: "Written", hint: "Section B style" },
 ];
 
+const TARGET_MODES: { key: TargetMode; label: string }[] = [
+  { key: "count", label: "Questions" },
+  { key: "marks", label: "Marks" },
+  { key: "time", label: "Time" },
+];
+
+function targetRange(mode: TargetMode): { min: number; max: number; step: number; quick: number[]; unit: string } {
+  switch (mode) {
+    case "count":
+      return { min: 3, max: 30, step: 1, quick: [6, 10, 15, 20, 30], unit: "questions" };
+    case "marks":
+      return { min: 10, max: 200, step: 5, quick: [20, 40, 60, 80], unit: "marks" };
+    case "time":
+      return { min: 10, max: 240, step: 5, quick: [25, 45, 90, 120], unit: "min" };
+  }
+}
+
 function SectionLabel({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between mb-2">
@@ -27,7 +54,33 @@ function SectionLabel({ children, right }: { children: React.ReactNode; right?: 
 }
 
 export function FilterRail() {
-  const { questions, filters, toggleTopic, toggleDifficulty, toggleType, toggleSession, setCount, resetFilters } = useQuanta();
+  const {
+    questions,
+    filters,
+    toggleTopic,
+    toggleDifficulty,
+    toggleType,
+    toggleSession,
+    resetFilters,
+    strategy,
+    setStrategy,
+    targetMode,
+    setTargetMode,
+    targetValue,
+    setTargetValue,
+    ramp,
+    setRamp,
+    spread,
+    setSpread,
+    shuffle,
+  } = useQuanta();
+
+  const pool = useMemo(() => questions.filter((q) => matches(q, filters)), [questions, filters]);
+  const est = useMemo(
+    () => estimateDraft(pool, { strategy, targetMode, targetValue, ramp, spread }),
+    [pool, strategy, targetMode, targetValue, ramp, spread],
+  );
+  const range = targetRange(targetMode);
 
   const sessions = useMemo(() => {
     const m = new Map<string, { label: string; n: number }>();
@@ -46,7 +99,6 @@ export function FilterRail() {
     return m;
   }, [questions, filters]);
 
-  const pool = useMemo(() => questions.filter((q) => matches(q, filters)).length, [questions, filters]);
   const typeCounts = useMemo(() => {
     const active = { ...filters, types: [] as QType[] };
     const m = new Map<string, number>();
@@ -84,9 +136,132 @@ export function FilterRail() {
               Edexcel IAL · Physics
             </div>
             <div className="q-tag text-q-muted mt-1">Unit 1 — Mechanics & Materials · WPH11</div>
-            <div className="q-tag text-q-faint mt-2">5 sessions · {questions.length} verified questions</div>
+            <div className="q-tag text-q-faint mt-2">{pool.length} match · {questions.length} verified</div>
           </div>
         </div>
+
+        {/* strategy */}
+        <div>
+          <SectionLabel
+            right={
+              <span className="q-tag text-q-faint">
+                {STRATEGIES.find((s) => s.key === strategy)?.label.split(" ")[0]}
+              </span>
+            }
+          >
+            Build strategy
+          </SectionLabel>
+          <div className="flex flex-col gap-1.5">
+            {STRATEGIES.map((s: { key: Strategy; label: string; hint: string }) => {
+              const on = strategy === s.key;
+              return (
+                <button
+                  key={s.key}
+                  onClick={() => setStrategy(s.key)}
+                  className={`text-left px-3 py-2 rounded-lg border transition-all duration-150 ${
+                    on ? "border-q-accent/30 bg-q-accentsoft" : "border-q-line bg-white hover:border-q-linestrong"
+                  }`}
+                >
+                  <div className={`text-[12.5px] font-medium ${on ? "text-q-ink" : "text-q-muted"}`}>{s.label}</div>
+                  <div className={`q-tag mt-0.5 leading-snug ${on ? "text-q-accent" : "text-q-faint"}`}>{s.hint}</div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* target */}
+        <div>
+          <SectionLabel
+            right={<span className="q-tag text-q-ink">{targetValue} {range.unit}</span>}
+          >
+            Target
+          </SectionLabel>
+          <div className="flex items-center rounded-lg border border-q-line bg-q-panel2 p-0.5 mb-3">
+            {TARGET_MODES.map((m) => (
+              <button
+                key={m.key}
+                onClick={() => setTargetMode(m.key)}
+                className={`flex-1 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                  targetMode === m.key ? "bg-q-accent text-white shadow-sm" : "text-q-muted hover:text-q-ink"
+                }`}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+          <div className="px-1 pt-1">
+            <Slider
+              value={[targetValue]}
+              min={range.min}
+              max={range.max}
+              step={range.step}
+              onValueChange={(v) => setTargetValue(v[0])}
+              className="[&_[data-slot=slider-track]]:bg-q-line [&_[data-slot=slider-range]]:bg-q-accent [&_[data-slot=slider-thumb]]:border-q-accent [&_[data-slot=slider-thumb]]:bg-white"
+            />
+            <div className="flex justify-between mt-2">
+              {range.quick.map((n) => (
+                <button
+                  key={n}
+                  onClick={() => setTargetValue(n)}
+                  className={`q-tag px-1.5 py-0.5 rounded transition-colors ${
+                    targetValue === n ? "text-q-accent bg-q-accentsoft" : "text-q-faint hover:text-q-muted"
+                  }`}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+            <div className="q-tag text-q-muted mt-2.5 leading-relaxed">
+              ≈ {est.count} questions · {est.marks} marks · {est.minutes} min
+            </div>
+          </div>
+        </div>
+
+        {/* ramp (progressive only) */}
+        {strategy === "progressive" ? (
+          <div>
+            <SectionLabel right={<span className="q-tag text-q-faint">{ramp}</span>}>Ramp shape</SectionLabel>
+            <div className="flex flex-col gap-1.5">
+              {RAMP_SHAPES.map((r: { key: RampShape; label: string; hint: string }) => {
+                const on = ramp === r.key;
+                return (
+                  <button
+                    key={r.key}
+                    onClick={() => setRamp(r.key)}
+                    className={`text-left px-3 py-2 rounded-lg border transition-all duration-150 ${
+                      on ? "border-q-accent/30 bg-q-accentsoft" : "border-q-line bg-white hover:border-q-linestrong"
+                    }`}
+                  >
+                    <div className={`text-[12.5px] font-medium ${on ? "text-q-ink" : "text-q-muted"}`}>{r.label}</div>
+                    <div className={`q-tag mt-0.5 ${on ? "text-q-accent" : "text-q-faint"}`}>{r.hint}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          <div>
+            <SectionLabel>Spread</SectionLabel>
+            <div className="flex flex-col gap-1.5">
+              {SPREADS.map((s: { key: Spread; label: string; hint: string }) => {
+                const on = spread === s.key;
+                return (
+                  <button
+                    key={s.key}
+                    onClick={() => setSpread(s.key)}
+                    className={`text-left px-3 py-2 rounded-lg border transition-all duration-150 ${
+                      on ? "border-q-accent/30 bg-q-accentsoft" : "border-q-line bg-white hover:border-q-linestrong"
+                    }`}
+                  >
+                    <div className={`text-[12.5px] font-medium ${on ? "text-q-ink" : "text-q-muted"}`}>{s.label}</div>
+                    <div className={`q-tag mt-0.5 ${on ? "text-q-accent" : "text-q-faint"}`}>{s.hint}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* topics */}
         <div>
@@ -207,36 +382,6 @@ export function FilterRail() {
           </div>
         </div>
 
-        {/* length */}
-        <div>
-          <SectionLabel right={<span className="q-tag text-q-ink">{filters.count} questions</span>}>
-            Paper length
-          </SectionLabel>
-          <div className="px-1 pt-1">
-            <Slider
-              value={[filters.count]}
-              min={3}
-              max={30}
-              step={1}
-              onValueChange={(v) => setCount(v[0])}
-              className="[&_[data-slot=slider-track]]:bg-q-line [&_[data-slot=slider-range]]:bg-q-accent [&_[data-slot=slider-thumb]]:border-q-accent [&_[data-slot=slider-thumb]]:bg-white"
-            />
-            <div className="flex justify-between mt-2">
-              {[6, 10, 15, 20, 30].map((n) => (
-                <button
-                  key={n}
-                  onClick={() => setCount(n)}
-                  className={`q-tag px-1.5 py-0.5 rounded transition-colors ${
-                    filters.count === n ? "text-q-accent bg-q-accentsoft" : "text-q-faint hover:text-q-muted"
-                  }`}
-                >
-                  {n}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
         <button
           onClick={resetFilters}
           className={`flex items-center justify-center gap-2 py-2.5 rounded-lg border text-[12px] transition-all ${
@@ -248,6 +393,21 @@ export function FilterRail() {
           <RotateCcw size={13} />
           Reset filters
         </button>
+
+        {/* shuffle & build CTA */}
+        <div className="sticky bottom-0 -mx-5 px-5 pb-1 pt-3 bg-gradient-to-t from-q-panel via-q-panel to-transparent">
+          <button
+            onClick={shuffle}
+            disabled={!pool.length}
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-q-accent hover:bg-q-accentstrong text-white font-medium text-[13px] transition-all disabled:opacity-40 disabled:cursor-default shadow-sm"
+          >
+            <Shuffle size={14} />
+            Shuffle &amp; build
+          </button>
+          <div className="q-tag text-q-faint text-center mt-1.5">
+            {pool.length ? `~${est.marks} marks · ~${est.minutes} min` : "no questions match the filters"}
+          </div>
+        </div>
       </div>
     </aside>
   );

@@ -6,6 +6,45 @@ Phase 2 (question-block flow engine) gate PASSED — 0 errors / 25 + 11 + 4 chec
 Phase 3 (furniture fidelity) gate PASSED — 0 errors / 28 checks
 Phase 4 (figures that belong) gate PASSED — 0 errors / 15 checks
 Phase 5 (mark scheme replica) gate PASSED — 0 errors / 39 checks
+Phase 6 (site: one engine, real preview, builder) gate PASSED — 0 errors / 12 checks + 41 probe checks
+
+## Phase 6 — site: one engine, real preview, builder upgrade (shipped)
+
+The S1-S4 defects of the audit are closed; the site is now a builder around
+the one thing that matters — the PDF. Gated by `python3 scripts/phase6_gate.py`
+(with `npx tsx scripts/phase6_assemble_probe.ts` as its builder-invariant layer):
+
+- **S1/S2 — one layout engine, WYSIWYG by construction.** The 905-line DOM
+  replica (`paper-preview.tsx`) is deleted. The Preview tab fetches the PDF
+  that `/api/export` builds for the current draft and rasterizes it with
+  pdf.js — the same endpoint, the same `buildPaper` bytes the download button
+  produces (gate E5/E6 raster-identical; browser-vs-PDF similarity 97.9% on
+  the evidence sheet). Debounced live rebuild on every draft change, lazy
+  per-page canvas rendering, QP/MS toggle, Fit/100/150/200% zoom, open-in-tab.
+- **S3 — the builder layer the benchmark has.** Four build strategies
+  (Quick Random, Chapter-Weighted, Full Coverage, Progressive Difficulty with
+  Steady / Late-surge / Quick-climb ramp shapes), targets by **questions,
+  marks or minutes** (marks/time accumulation with overshoot sweetening,
+  90 min per 80 marks like the real booklet), spread options (balanced
+  proportional interleave / hardest first / recent first), live
+  `≈ n questions · m marks · t min` estimates, per-slot swap and pin with
+  provenance chips (session, Qn, topic, difficulty, marks), "Shuffle & build"
+  CTA in the rail. All strategy logic lives in one pure module
+  (`src/lib/assemble.ts`, seeded-rng testable — 41 randomized invariant
+  checks: containment, no dupes, locked-slot reservations, target hits,
+  per-section spread order, ramp ascent, coverage, chapter proportions,
+  numbering bijection).
+- **Draft order mirrors the printed paper.** Assembled drafts come out
+  Section A (MCQ) first, then Section B, and the build view numbers cards
+  with the same map `buildPaper` uses — the list you edit is the paper that
+  prints.
+- **S4 — mobile-first ergonomics.** Card controls visible without hover on
+  touch devices with larger targets, wrapped status bar with thumb-reachable
+  export buttons, filter drawer, and the preview defaults to 150% zoom on
+  phones so body text is readable.
+
+Evidence: `Phase6-Evidence.png` (preview-vs-export identity row + desktop and
+mobile walkthrough), `Phase6-Gate-Report.txt`.
 
 ## Phase 5 — mark scheme replica (shipped)
 
