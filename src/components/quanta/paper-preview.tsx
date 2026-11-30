@@ -3,19 +3,34 @@
 /**
  * PaperPreview — a paginated A4 replica of the exported PDF, rendered in the DOM.
  *
- * Layout constants mirror src/lib/pdf.ts (v3 Edexcel-faithful template) and are
- * scaled by px-per-pt. Block heights are measured with a canvas text-metrics
- * pass (same wrap simulation as the PDF engine), then paginated with the same
- * keep-together rules: whole MCQs stay on one page, part labels never orphan,
- * answer areas split at ≥3 dotted rows.
+ * Layout constants mirror src/lib/pdf.ts (v4 Pearson-replica template): framed
+ * content area, "DO NOT WRITE IN THIS AREA" edge strips, binding bars, crop
+ * marks, barcode footers, Times-body typography, dotted answer spaces with
+ * trailing "F =" rows, "(Total for Question N = M marks)" closures and a
+ * Pearson-style cover.  Figures render at their natural size (source PDF rect)
+ * so they sit on the text grid exactly as in the exported paper.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Question, Part, SubPart, Option } from "@/lib/types";
 
-/* ------------------------------------------------------------- constants */
+/* ------------------------------------------------------------- constants (top-based pt, mirroring pdf.ts) */
 
-const PT = { left: 60, right: 50, top: 58, bottom: 64, numW: 26, body: 10.5, lh: 15.8, ruleSp: 22 };
-const SHEET_RATIO = 841.89 / 595.28;
+const G = {
+  frame: { x0: 35, y0: 36.4, x1: 560.3, y1: 794.1, r: 6 },
+  numX: 42.5,
+  right: 510.2,
+  ruleX1: 552.8,
+  dotX1: 545,
+  topFirst: 70.5,
+  limit: 780,
+  body: 12,
+  lh: 14,
+  optPitch: 24,
+  row: 22,
+  pageW: 595.28,
+  pageH: 841.89,
+};
+const SHEET_RATIO = G.pageH / G.pageW;
 
 /* ---------------------------------------------------------- text helpers */
 
@@ -36,9 +51,9 @@ function parseSegments(text: string): Seg[] {
   return segs.filter((s) => s.text.length > 0);
 }
 
-type Word = { runs: Seg[] };
+type Word = { runs: Seg[]; bold?: boolean };
 
-function tokenize(text: string): Word[] {
+function tokenize(text: string, bold = false): Word[] {
   const words: Word[] = [];
   let cur: Seg[] = [];
   for (const s of parseSegments(text)) {
@@ -46,31 +61,31 @@ function tokenize(text: string): Word[] {
     for (const p of parts) {
       if (!p) continue;
       if (/^\s+$/.test(p)) {
-        if (cur.length) words.push({ runs: cur });
-        words.push({ runs: [{ text: " ", sup: false, sub: false }] });
+        if (cur.length) words.push({ runs: cur, bold });
+        words.push({ runs: [{ text: " ", sup: false, sub: false }], bold });
         cur = [];
       } else {
         cur.push({ text: p, sup: s.sup, sub: s.sub });
       }
     }
   }
-  if (cur.length) words.push({ runs: cur });
+  if (cur.length) words.push({ runs: cur, bold });
   return words;
 }
 
 let canvas2d: CanvasRenderingContext2D | null = null;
 const wCache = new Map<string, number>();
-function textWidth(word: Word, fontSpec: (fs: number) => string, size: number): number {
+
+function textWidth(word: Word, size: number): number {
   let w = 0;
   for (const r of word.runs) {
-    const fs = r.sup || r.sub ? size * 0.62 : size;
-    const key = `${fs}|${fontSpec(fs)}|${r.text}`;
+    const fs = r.sup || r.sub ? size * 0.58 : size;
+    const key = `${fs}|${word.bold ? 1 : 0}|${r.text}`;
     let v = wCache.get(key);
     if (v === undefined) {
       if (!canvas2d) canvas2d = document.createElement("canvas").getContext("2d");
       v = canvas2d ? canvas2d.measureText(r.text.replace(/^\s+/, "\u00a0")).width : r.text.length * fs * 0.5;
-      // spaces collapse in measureText — approximate with em-width
-      if (/^\s*$/.test(r.text)) v = fs * 0.26;
+      if (/^\s*$/.test(r.text)) v = fs * 0.25;
       wCache.set(key, v);
     }
     w += v;
@@ -78,11 +93,11 @@ function textWidth(word: Word, fontSpec: (fs: number) => string, size: number): 
   return w;
 }
 
-function wrapWords(words: Word[], fontSpec: (fs: number) => string, size: number, width: number): number {
+function wrapWords(words: Word[], size: number, width: number): number {
   let lines = 1;
   let lw = 0;
   for (const word of words) {
-    const ww = textWidth(word, fontSpec, size);
+    const ww = textWidth(word, size);
     if (lw + ww > width && lw > 0) { lines++; lw = ww; }
     else lw += ww;
   }
@@ -92,14 +107,19 @@ function wrapWords(words: Word[], fontSpec: (fs: number) => string, size: number
 /* ---------------------------------------------------------------- blocks */
 
 type PBlock =
-  | { k: "qhead"; num: number; tag: string; h: number; soft: boolean; keep?: string }
-  | { k: "para"; text: string; h: number; soft: boolean; keep?: string; lh: number }
-  | { k: "partFirst"; label: string; qwc: boolean; marks: number | null; text: string; labelW: number; h: number; soft: boolean; keep?: string; lh: number }
-  | { k: "figure"; src: string; dw: number; dh: number; h: number; soft: boolean; keep?: string }
-  | { k: "answer"; labels: string[]; extra: number; h: number; soft: boolean; keep?: string }
-  | { k: "opts"; options: Option[]; twoCol: boolean; h: number; soft: boolean; keep?: string }
+  | { k: "secHead"; title: string; sub: string; h: number; soft: boolean; keep?: string }
+  | { k: "instr"; text: string; h: number; soft: boolean; keep?: string }
+  | { k: "qstem"; num: string; numBold: boolean; text: string; x: number; wrapX: number; w: number; h: number; soft: boolean; keep?: string }
+  | { k: "partFirst"; label: string; labelX: number; text: string; x: number; w: number; h: number; soft: boolean; keep?: string }
+  | { k: "para"; text: string; x: number; w: number; h: number; soft: boolean; keep?: string }
+  | { k: "figure"; src: string; x: number; dw: number; dh: number; h: number; soft: boolean; keep?: string }
+  | { k: "opts"; options: Option[]; x: number; h: number; soft: boolean; keep?: string }
   | { k: "optsFig"; src: string; dw: number; dh: number; h: number; soft: boolean; keep?: string }
-  | { k: "qtotal"; text: string; h: number; soft: boolean; keep?: string };
+  | { k: "marks"; n: number; h: number; soft: boolean; keep?: string }
+  | { k: "answer"; labels: string[]; extra: number; x: number; h: number; soft: boolean; keep?: string }
+  | { k: "qtotal"; text: string; rule: boolean; h: number; soft: boolean; keep?: string }
+  | { k: "secTotal"; text: string; h: number; soft: boolean; keep?: string }
+  | { k: "brk"; h: number; soft: boolean; keep?: string };
 
 interface ImgInfo { w: number; h: number }
 
@@ -119,50 +139,50 @@ const isLabelLine = (s: string): string | null => {
   return m ? `${m[1].trim()} =` : null;
 };
 
-const answerRows = (marks: number) => Math.min(13, marks + (marks >= 4 ? 2 : 1));
+/** natural size: original PDF rect when known, else px / 2.6 */
+function natural(info: ImgInfo, rect?: number[] | null): { w: number; h: number } {
+  if (rect && rect.length === 4 && rect[2] > rect[0] && rect[3] > rect[1]) {
+    return { w: rect[2] - rect[0], h: rect[3] - rect[1] };
+  }
+  return { w: info.w / 2.6, h: info.h / 2.6 };
+}
 
 /* ------------------------------------------------------------- planner */
 
-interface LayoutInput {
-  questions: Question[];
-  imgs: Map<string, ImgInfo>;
-  scale: number;          // px per pt
-  pageW: number;          // sheet width px
+interface CtxIn { imgs: Map<string, ImgInfo>; s: number; pageW: number }
+
+function figBlockPrev(path: string, rect: number[] | null | undefined, ctxIn: CtxIn, x: number, maxW: number, maxH: number, keep?: string): PBlock | null {
+  const info = ctxIn.imgs.get(path);
+  if (!info) return null;
+  const n = natural(info, rect);
+  const sc = Math.min(maxW / n.w, maxH / n.h, 1);
+  const dw = n.w * sc, dh = n.h * sc;
+  return { k: "figure", src: path, x, dw, dh, h: (10 + dh + 10) * ctxIn.s, soft: true, keep };
 }
-
-interface PPage { blocks: PBlock[]; number: number }
-
-const serifF = (w: 400 | 600) => (fs: number) => `${w} ${fs}px "Source Serif 4", Georgia, serif`;
-const sansF = (fs: number) => `${fs}px "IBM Plex Sans", sans-serif`;
 
 function planPartPrev(
   part: Part | SubPart,
-  isSub: boolean,
-  ctxIn: LayoutInput,
-  s: number,
+  level: number,
+  ctxIn: CtxIn,
   keepId?: string,
+  rects?: Map<string, number[] | null>,
 ): PBlock[] {
+  const s = ctxIn.s;
   const blocks: PBlock[] = [];
-  const indent = isSub ? 24 : 0;
-  const contentX = (PT.left + PT.numW + indent) * s;
-  const contentW = ctxIn.pageW - (PT.right + PT.left + PT.numW + indent) * s;
-  const label = part.label ? `(${part.label})${"qwc" in part && part.qwc ? "*" : ""}` : null;
-  const maxFigH = (isSub ? 200 : 240) * s;
-  const maxFigW = contentW * 0.92;
+  const labelX = level === 0 ? 60.9 : level === 1 ? 74.9 : 86;
+  const textX = level === 0 ? 88 : level === 1 ? 102 : 113;
+  const maxFigW = G.right - labelX - 8;
+  const maxFigH = level === 0 ? 250 : 220;
+  const label = "label" in part && part.label ? `(${part.label})` : null;
 
   for (const f of part.figures ?? []) {
     if (f.position === "before" && (f.afterLine == null || f.afterLine === 0)) {
-      const info = ctxIn.imgs.get(f.path);
-      if (info) {
-        const sc = Math.min(maxFigW / info.w, maxFigH / info.h, 1);
-        blocks.push({ k: "figure", src: f.path, dw: info.w * sc, dh: info.h * sc, h: info.h * sc + 16 * s, soft: true });
-      }
+      const b = figBlockPrev(f.path, rects?.get(f.path) ?? f.rect, ctxIn, labelX, maxFigW, maxFigH);
+      if (b) blocks.push(b);
     }
   }
-
   const ownBegin = blocks.length;
   if (label) {
-    const labelW = tokenize(label).reduce((a, w) => a + textWidth(w, serifF(600), PT.body * s), 0) + 7 * s;
     const raw = part.lines ?? [];
     const tailLabels: string[] = [];
     let end = raw.length;
@@ -173,70 +193,69 @@ function planPartPrev(
       end--;
     }
     const body = raw.slice(0, end);
-    const firstText = body[0] ?? "";
-    const firstW = Math.max(40 * s, contentW - labelW);
-    const firstLines = Math.max(1, wrapWords(tokenize(firstText), serifF(400), PT.body * s, firstW));
     blocks.push({
-      k: "partFirst", label, qwc: "qwc" in part && !!part.qwc, marks: part.marks ?? null,
-      text: firstText, labelW,
-      h: firstLines * PT.lh * s, soft: false, lh: PT.lh * s,
+      k: "partFirst", label, labelX, text: body[0] ?? "", x: textX, w: G.right - textX,
+      h: Math.max(1, wrapWords(tokenize(body[0] ?? ""), G.body * s, G.right - textX)) * G.lh * s, soft: false,
     });
     for (let i = 1; i < body.length; i++) {
       const f = (part.figures ?? []).find((ff) => ff.afterLine === i);
-      if (f) {
-        const info = ctxIn.imgs.get(f.path);
-        if (info) {
-          const sc = Math.min(maxFigW / info.w, maxFigH / info.h, 1);
-          blocks.push({ k: "figure", src: f.path, dw: info.w * sc, dh: info.h * sc, h: info.h * sc + 16 * s, soft: true });
-        }
-      }
-      const lines = Math.max(1, wrapWords(tokenize(body[i]), serifF(400), PT.body * s, contentW));
-      blocks.push({ k: "para", text: body[i], h: lines * PT.lh * s, soft: true, lh: PT.lh * s });
+      if (f) { const b = figBlockPrev(f.path, rects?.get(f.path) ?? f.rect, ctxIn, labelX, maxFigW, maxFigH); if (b) blocks.push(b); }
+      blocks.push({ k: "para", text: body[i], x: textX, w: G.right - textX, h: Math.max(1, wrapWords(tokenize(body[i]), G.body * s, G.right - textX)) * G.lh * s, soft: true });
     }
     for (const f of part.figures ?? []) {
       if (f.position !== "before" && f.afterLine == null) {
-        const info = ctxIn.imgs.get(f.path);
-        if (info) {
-          const sc = Math.min(maxFigW / info.w, maxFigH / info.h, 1);
-          blocks.push({ k: "figure", src: f.path, dw: info.w * sc, dh: info.h * sc, h: info.h * sc + 16 * s, soft: true });
-        }
+        const b = figBlockPrev(f.path, rects?.get(f.path) ?? f.rect, ctxIn, labelX, maxFigW, maxFigH);
+        if (b) blocks.push(b);
       }
     }
     const marks = part.marks ?? 0;
     const hasSubs = "subparts" in part ? (part as Part).subparts.length > 0 : false;
     if (marks > 0 && !hasSubs) {
-      const rows = answerRows(marks);
-      const extra = Math.max(1, rows - tailLabels.length);
-      blocks.push({ k: "answer", labels: tailLabels, extra, h: (tailLabels.length + extra) * PT.ruleSp * s, soft: true });
+      blocks.push({ k: "marks", n: marks, h: 14 * s, soft: false });
+      const rows = Math.min(14, Math.max(3, marks * 2)) + tailLabels.length;
+      blocks.push({ k: "answer", labels: tailLabels, extra: rows - tailLabels.length, x: labelX, h: (rows * G.row + 4) * s, soft: true });
+    } else if (tailLabels.length) {
+      blocks.push({ k: "answer", labels: tailLabels, extra: 0, x: labelX, h: tailLabels.length * G.row * s, soft: true });
     }
   } else {
     const raw = part.lines ?? [];
     for (let i = 0; i < raw.length; i++) {
       const f = (part.figures ?? []).find((ff) => ff.afterLine === i);
-      if (f) {
-        const info = ctxIn.imgs.get(f.path);
-        if (info) {
-          const sc = Math.min(maxFigW / info.w, maxFigH / info.h, 1);
-          blocks.push({ k: "figure", src: f.path, dw: info.w * sc, dh: info.h * sc, h: info.h * sc + 16 * s, soft: true });
-        }
+      if (f) { const b = figBlockPrev(f.path, rects?.get(f.path) ?? f.rect, ctxIn, labelX, maxFigW, maxFigH); if (b) blocks.push(b); }
+      blocks.push({ k: "para", text: raw[i], x: labelX, w: G.right - labelX, h: Math.max(1, wrapWords(tokenize(raw[i]), G.body * s, G.right - labelX)) * G.lh * s, soft: true });
+    }
+    for (const f of part.figures ?? []) {
+      if (f.position !== "before" && f.afterLine == null) {
+        const b = figBlockPrev(f.path, rects?.get(f.path) ?? f.rect, ctxIn, labelX, maxFigW, maxFigH);
+        if (b) blocks.push(b);
       }
-      const lines = Math.max(1, wrapWords(tokenize(raw[i]), serifF(400), PT.body * s, contentW));
-      blocks.push({ k: "para", text: raw[i], h: lines * PT.lh * s, soft: true, lh: PT.lh * s });
+    }
+    const marks = part.marks ?? 0;
+    if (marks > 0 && !("subparts" in part && (part as Part).subparts.length)) {
+      const tailLabels: string[] = [];
+      let e2 = raw.length;
+      while (e2 > 1) {
+        const cand = isLabelLine(raw[e2 - 1]);
+        if (!cand) break;
+        tailLabels.unshift(cand);
+        e2--;
+      }
+      const rows = Math.min(14, Math.max(3, marks * 2)) + tailLabels.length;
+      blocks.push({ k: "answer", labels: tailLabels, extra: rows - tailLabels.length, x: labelX, h: (rows * G.row + 4) * s, soft: true });
     }
   }
 
   const ownEnd = blocks.length;
   if ("subparts" in part) {
     (part as Part).subparts.forEach((sp, si) => {
-      blocks.push(...planPartPrev(sp, true, ctxIn, s, keepId ? `${keepId}-${si}` : undefined));
+      blocks.push(...planPartPrev(sp, level + 1, ctxIn, keepId ? `${keepId}-${si}` : undefined, rects));
     });
   }
-  // bind the part's own blocks so text never strands above a break while its figure jumps
   if (keepId) {
-    const usable = ctxIn.pageW * SHEET_RATIO - (PT.top + PT.bottom) * s;
+    const usable = (G.limit - G.topFirst) * s;
     let ownH = 0;
     for (let i = ownBegin; i < ownEnd; i++) ownH += blocks[i].h;
-    if (ownH <= usable * 0.9) {
+    if (ownH <= usable * 0.85) {
       for (let i = ownBegin; i < ownEnd; i++) {
         blocks[i] = { ...blocks[i], keep: keepId, soft: blocks[i].k === "answer" ? false : blocks[i].soft };
       }
@@ -245,76 +264,67 @@ function planPartPrev(
   return blocks;
 }
 
-function planQuestionPrev(q: Question, num: number, ctxIn: LayoutInput, s: number): PBlock[] {
-  const contentW = ctxIn.pageW - (PT.right + PT.left + PT.numW) * s;
+function planQuestionPrev(q: Question, num: number, ctxIn: CtxIn, rects: Map<string, number[] | null>): PBlock[] {
+  const s = ctxIn.s;
   const blocks: PBlock[] = [];
-  blocks.push({
-    k: "qhead", num,
-    tag: `${q.session}  ·  ${q.paperCode}  ·  Q${q.number}  ·  ${q.difficulty}`,
-    h: 24 * s, soft: false,
-  });
-
+  const qwc = (q as any).qwc || q.parts.some((p) => (p as Part).qwc);
+  const numStr = qwc ? `*${num}` : String(num);
+  const numW = tokenize(numStr).reduce((a, w) => a + textWidth(w, G.body * s), 0);
+  const textX = G.numX + numW + 6;
+  const stemWrap = textX + 6.4;
+  const stemKeep = `q${num}`;
   const stemLines = q.stem?.lines ?? [];
-  for (let i = 0; i < stemLines.length; i++) {
-    for (const f of q.stem.figures ?? []) {
-      if (f.afterLine === i) {
-        const info = ctxIn.imgs.get(f.path);
-        if (info) {
-          const sc = Math.min(contentW * 0.92 / info.w, 250 * s / info.h, 1);
-          blocks.push({ k: "figure", src: f.path, dw: info.w * sc, dh: info.h * sc, h: info.h * sc + 16 * s, soft: true });
-        }
-      }
+
+  for (const f of q.stem.figures ?? []) {
+    if (f.afterLine === 0 || (f.afterLine == null && stemLines.length <= 1)) {
+      const b = figBlockPrev(f.path, rects.get(f.path) ?? f.rect, ctxIn, textX, G.right - textX - 4, 250, stemKeep);
+      if (b) blocks.push(b);
     }
-    const lines = Math.max(1, wrapWords(tokenize(stemLines[i]), serifF(400), PT.body * s, contentW));
-    blocks.push({ k: "para", text: stemLines[i], h: lines * PT.lh * s, soft: true, lh: PT.lh * s });
+  }
+  blocks.push({
+    k: "qstem", num: numStr, numBold: q.type === "written", text: stemLines[0] ?? "",
+    x: textX, wrapX: stemWrap, w: G.right - textX,
+    h: Math.max(1, wrapWords(tokenize(stemLines[0] ?? ""), G.body * s, G.right - textX)) * G.lh * s,
+    soft: false, keep: stemKeep,
+  });
+  for (let i = 1; i < stemLines.length; i++) {
+    const f = q.stem.figures?.find((ff) => ff.afterLine === i);
+    if (f) { const b = figBlockPrev(f.path, rects.get(f.path) ?? f.rect, ctxIn, stemWrap, G.right - stemWrap - 4, 250); if (b) blocks.push(b); }
+    blocks.push({ k: "para", text: stemLines[i], x: stemWrap, w: G.right - stemWrap, h: Math.max(1, wrapWords(tokenize(stemLines[i]), G.body * s, G.right - stemWrap)) * G.lh * s, soft: true });
   }
   for (const f of q.stem.figures ?? []) {
-    if (f.afterLine == null) {
-      const info = ctxIn.imgs.get(f.path);
-      if (info) {
-        const sc = Math.min(contentW * 0.92 / info.w, 250 * s / info.h, 1);
-        blocks.push({ k: "figure", src: f.path, dw: info.w * sc, dh: info.h * sc, h: info.h * sc + 16 * s, soft: true });
-      }
+    if (f.afterLine == null && stemLines.length > 1) {
+      const b = figBlockPrev(f.path, rects.get(f.path) ?? f.rect, ctxIn, textX, G.right - textX - 4, 250);
+      if (b) blocks.push(b);
     }
   }
 
   if (q.type === "mcq") {
     if (q.options.length === 4) {
-      const maxLen = Math.max(...q.options.map((o) => o.text.length));
-      const twoCol = maxLen <= 20;
-      const letterW = 30 * s;
-      let h = 8 * s;
-      if (twoCol) {
-        const colW = (contentW - 8 * s) / 2;
-        const cellHs = q.options.map((o) =>
-          Math.max(1, wrapWords(tokenize(o.text), serifF(400), PT.body * s, colW - letterW)) * 14 * s + 6 * s,
-        );
-        h += Math.max(cellHs[0], cellHs[2]) + 4 * s + Math.max(cellHs[1], cellHs[3]) + 8 * s;
-      } else {
-        for (const o of q.options) {
-          const lines = Math.max(1, wrapWords(tokenize(o.text), serifF(400), PT.body * s, contentW - letterW));
-          h += lines * PT.lh * s + 8 * s;
-        }
-      }
-      blocks.push({ k: "opts", options: q.options, twoCol, h, soft: false, keep: `mcq${num}` });
+      let h = 33;
+      q.options.forEach((o, k) => {
+        const lines = Math.max(1, wrapWords(tokenize(o.text), G.body * s, G.right - 97.5));
+        h += k < q.options.length - 1 ? Math.max(G.optPitch, lines * G.lh + 6) : lines * G.lh;
+      });
+      h += 12;
+      blocks.push({ k: "opts", options: q.options, x: 60.6, h: h * s, soft: false, keep: stemKeep });
     } else if (q.optionsFigure) {
       const info = ctxIn.imgs.get(q.optionsFigure.path);
       if (info) {
-        const sc = Math.min(contentW * 0.94 / info.w, 205 * s / info.h, 1);
-        blocks.push({ k: "optsFig", src: q.optionsFigure.path, dw: info.w * sc, dh: info.h * sc, h: info.h * sc + 14 * s, soft: false, keep: `mcq${num}` });
+        const n = natural(info, rects.get(q.optionsFigure.path) ?? q.optionsFigure.rect);
+        const sc = Math.min((G.right - 57.5) / n.w, 300 / n.h, 1);
+        blocks.push({ k: "optsFig", src: q.optionsFigure.path, dw: n.w * sc, dh: n.h * sc, h: (12 + n.h * sc + 12) * s, soft: false, keep: stemKeep });
       }
     }
-    blocks.push({ k: "qtotal", text: `(Total for Question ${num} = ${q.totalMarks} mark${q.totalMarks > 1 ? "s" : ""})`, h: 26 * s, soft: false, keep: `mcq${num}` });
+    blocks.push({ k: "qtotal", text: `(Total for Question ${num} = ${q.totalMarks} mark${q.totalMarks > 1 ? "s" : ""})`, rule: true, h: 34 * s, soft: false, keep: stemKeep });
     const total = blocks.reduce((a, b) => a + b.h, 0);
-    const usable = ctxIn.pageW * SHEET_RATIO - (PT.top + PT.bottom) * s;
-    if (total <= usable - 6 * s) {
-      return blocks.map((b) => ({ ...b, keep: `mcq${num}`, soft: false }));
-    }
+    const usable = (G.limit - G.topFirst) * s;
+    if (total <= usable - 4 * s) return blocks.map((b) => ({ ...b, keep: stemKeep, soft: false }));
     return blocks;
   }
 
-  for (const p of q.parts) blocks.push(...planPartPrev(p, false, ctxIn, s, `p${num}-${q.parts.indexOf(p)}`));
-  blocks.push({ k: "qtotal", text: `(Total for Question ${num} = ${q.totalMarks} mark${q.totalMarks > 1 ? "s" : ""})`, h: 26 * s, soft: false });
+  for (const p of q.parts) blocks.push(...planPartPrev(p, 0, ctxIn, `p${num}-${q.parts.indexOf(p)}`, rects));
+  blocks.push({ k: "qtotal", text: `(Total for Question ${num} = ${q.totalMarks} mark${q.totalMarks > 1 ? "s" : ""})`, rule: false, h: 30 * s, soft: false });
   return blocks;
 }
 
@@ -330,6 +340,7 @@ function paginatePrev(blocks: PBlock[], usableH: number): PBlock[][] {
 
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
+    if (b.k === "brk") { newPage(); continue; }
     if (b.keep) {
       const g = gh.get(b.keep) ?? b.h;
       if (g <= usableH) {
@@ -345,16 +356,16 @@ function paginatePrev(blocks: PBlock[], usableH: number): PBlock[][] {
     }
     if (b.k === "answer" && y - b.h < 0) {
       const totalRows = b.labels.length + b.extra;
-      const fitRows = Math.floor((y - 6) / (PT.ruleSp * (b.h / Math.max(1, totalRows))));
+      const rowH = G.row * (b.h / ((totalRows * G.row + 4) * 1));
+      const fitRows = Math.floor((y - 4) / (rowH || 1));
       if (fitRows >= 3 && fitRows < totalRows) {
         const firstExtra = fitRows - b.labels.length;
         if (firstExtra >= 1) {
-          const rowH = PT.ruleSp * (b.h / Math.max(1, totalRows));
-          cur.push({ ...b, labels: b.labels, extra: firstExtra, h: fitRows * rowH, soft: false });
-          y -= fitRows * rowH;
+          cur.push({ ...b, extra: firstExtra, h: (fitRows * G.row + 4), soft: false } as PBlock);
+          y -= fitRows * G.row + 4;
           newPage();
-          cur.push({ ...b, labels: [], extra: totalRows - fitRows, h: (totalRows - fitRows) * rowH, soft: false });
-          y -= (totalRows - fitRows) * rowH;
+          cur.push({ ...b, labels: [], extra: totalRows - fitRows, h: (totalRows - fitRows) * G.row + 4, soft: false } as PBlock);
+          y -= (totalRows - fitRows) * G.row + 4;
           continue;
         }
       }
@@ -374,15 +385,68 @@ function paginatePrev(blocks: PBlock[], usableH: number): PBlock[][] {
 
 /* ------------------------------------------------------------- component */
 
-function RichTextIn({ text }: { text: string }) {
+function RichTextIn({ text, size }: { text: string; size: number }) {
   const parts: React.ReactNode[] = [];
   const segs = parseSegments(text);
-  parts.push(...segs.map((s, i) =>
-    s.sup ? <sup key={i} className="text-[0.62em]">{s.text}</sup>
-      : s.sub ? <sub key={i} className="text-[0.62em]">{s.text}</sub>
-        : <span key={i}>{s.text}</span>,
+  parts.push(...segs.map((sg, i) =>
+    sg.sup ? <sup key={i} style={{ fontSize: 0.58 * size, verticalAlign: "super" }}>{sg.text}</sup>
+      : sg.sub ? <sub key={i} style={{ fontSize: 0.58 * size, verticalAlign: "sub" }}>{sg.text}</sub>
+        : <span key={i}>{sg.text}</span>,
   ));
   return <>{parts}</>;
+}
+
+function CrossBox({ s, crossed }: { s: number; crossed: boolean }) {
+  return (
+    <span
+      className="inline-block align-baseline"
+      style={{
+        width: 8.8 * s, height: 8.8 * s, background: "#DCDDDE", border: `${Math.max(0.6, 0.8 * s)}px solid #1a1a1a`,
+        verticalAlign: "-1px", position: "relative",
+        backgroundImage: crossed
+          ? "linear-gradient(45deg, transparent 44%, #1a1a1a 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, #1a1a1a 44% 56%, transparent 56%)"
+          : undefined,
+      }}
+    />
+  );
+}
+
+function BoldBits({ text, size }: { text: string; size: number }) {
+  const parts = text.split("**");
+  return (
+    <>
+      {parts.map((p, i) =>
+        p ? (
+          <span key={i} style={{ fontWeight: i % 2 === 1 ? 700 : 400 }}>
+            <RichTextIn text={p} size={size} />
+          </span>
+        ) : null,
+      )}
+    </>
+  );
+}
+
+function Barcode({ s, width, height, seed }: { s: number; width: number; height: number; seed: string }) {
+  const bars = useMemo(() => {
+    let h = 0;
+    for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+    const rnd = () => { h = (h * 1103515245 + 12345) >>> 0; return ((h >> 8) & 0x7f) / 0x7f; };
+    const out: Array<{ x: number; w: number }> = [];
+    let x = 0;
+    while (x < width) {
+      const bw = [1, 1, 1.6, 2.4, 1, 3][Math.min(5, Math.floor(rnd() * 6))];
+      if (rnd() > 0.28) out.push({ x, w: Math.min(bw, width - x) });
+      x += bw + (rnd() > 0.5 ? 1 : 1.8);
+    }
+    return out;
+  }, [seed, width]);
+  return (
+    <div className="relative" style={{ width, height }}>
+      {bars.map((b, i) => (
+        <div key={i} className="absolute" style={{ left: b.x * s, width: b.w * s, top: 0, bottom: 0, background: "#1a1a1a" }} />
+      ))}
+    </div>
+  );
 }
 
 export function PaperPreview({ questions }: { questions: Question[] }) {
@@ -391,7 +455,6 @@ export function PaperPreview({ questions }: { questions: Question[] }) {
   const [imgs, setImgs] = useState<Map<string, ImgInfo>>(new Map());
   const [fontTick, setFontTick] = useState(0);
 
-  // container width
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -403,14 +466,12 @@ export function PaperPreview({ questions }: { questions: Question[] }) {
     return () => ro.disconnect();
   }, []);
 
-  // wait for webfonts so canvas metrics match the DOM
   useEffect(() => {
     let alive = true;
     document.fonts.ready.then(() => { if (alive) setFontTick((t) => t + 1); });
     return () => { alive = false; };
   }, []);
 
-  // preload figures once
   useEffect(() => {
     let alive = true;
     const paths = [...new Set(questions.flatMap(collectPaths))];
@@ -430,244 +491,395 @@ export function PaperPreview({ questions }: { questions: Question[] }) {
     }
     if (pending === 0) setImgs(new Map(next));
     return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questions.map((q) => q.questionId).join(",")]);
 
-  const { pages, total } = useMemo(() => {
-    if (!imgs.size) return { pages: [] as PPage[], total: 0 };
+  const rects = useMemo(() => {
+    const m = new Map<string, number[] | null>();
+    for (const q of questions) {
+      for (const f of q.stem?.figures ?? []) m.set(f.path, f.rect ?? null);
+      for (const p of q.parts ?? []) {
+        for (const f of p.figures ?? []) m.set(f.path, f.rect ?? null);
+        for (const sp of p.subparts ?? []) for (const f of sp.figures ?? []) m.set(f.path, f.rect ?? null);
+      }
+      if (q.optionsFigure) m.set(q.optionsFigure.path, q.optionsFigure.rect ?? null);
+    }
+    return m;
+  }, [questions.map((q) => q.questionId).join(",")]);
+
+  const { pages } = useMemo(() => {
+    if (!imgs.size) return { pages: [] as PBlock[][] };
     wCache.clear();
-    const s = pageW / 595.28;
-    const ctxIn: LayoutInput = { questions, imgs, scale: s, pageW };
-    const usableH = pageW * SHEET_RATIO - (PT.top + PT.bottom) * s - 2;
-    const blocks = questions.flatMap((q, i) => planQuestionPrev(q, i + 1, ctxIn, s));
+    const s = pageW / G.pageW;
+    const ctxIn: CtxIn = { imgs, s, pageW };
+    const mcqs = questions.filter((q) => q.type === "mcq");
+    const written = questions.filter((q) => q.type !== "mcq");
+    const blocks: PBlock[] = [];
+    if (mcqs.length) {
+      blocks.push({ k: "secHead", title: "SECTION A", sub: "Answer ALL questions.", h: 44 * s, soft: false });
+      const instrText = `For questions 1\u2013${mcqs.length}, in Section A, select one answer from A to D and put a cross in the box \u2610. If you change your mind, put a line through the box \u2610 and then mark your new answer with a cross \u2610.`;
+      const lines = wrapWords(tokenize(instrText), G.body * s, 460);
+      blocks.push({ k: "instr", text: instrText, h: (6 + lines * 16 + 4) * s, soft: false });
+      mcqs.forEach((q, i) => blocks.push(...planQuestionPrev(q, i + 1, ctxIn, rects)));
+      blocks.push({ k: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 34 * s, soft: false });
+      blocks.push({ k: "brk", h: 0, soft: false });
+    }
+    if (written.length) {
+      blocks.push({ k: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 44 * s, soft: false });
+      written.forEach((q, i) => blocks.push(...planQuestionPrev(q, mcqs.length + i + 1, ctxIn, rects)));
+      blocks.push({ k: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 34 * s, soft: false });
+    }
+    blocks.push({ k: "secTotal", text: `TOTAL FOR PAPER = ${questions.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 34 * s, soft: false });
+    const usableH = (G.limit - G.topFirst) * s;
     const pgs = paginatePrev(blocks, usableH);
-    return { pages: pgs.map((b, i) => ({ blocks: b, number: i + 1 })), total: pgs.length };
-  }, [questions.map((q) => q.questionId).join(","), imgs, pageW, fontTick]);
+    return { pages: pgs };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [questions.map((q) => q.questionId).join(","), imgs, pageW, fontTick, rects]);
 
-  const s = pageW / 595.28;
+  const s = pageW / G.pageW;
   const sheetH = pageW * SHEET_RATIO;
-  const padX1 = (PT.left + PT.numW) * s;
-  const padXr = PT.right * s;
-  const padTop = PT.top * s;
-  const contentW = pageW - padX1 - padXr;
+  const totalMarks = questions.reduce((a, q) => a + q.totalMarks, 0);
+  const minutes = Math.max(10, Math.round((totalMarks * 90 / 80) / 5) * 5);
+  const minutesLabel = `${Math.floor(minutes / 60) > 0 ? `${Math.floor(minutes / 60)} hour${Math.floor(minutes / 60) > 1 ? "s" : ""} ` : ""}${minutes % 60 > 0 ? `${minutes % 60} minutes` : ""}`.trim();
 
+  /* -------- page furniture (frame, strips, bars, marks, footer) -------- */
+  const furniture = (pageNum: number, totalPages: number, turnOver: boolean) => {
+    const even = pageNum % 2 === 0;
+    const strip = (sx: number) => (
+      <div key={sx} className="absolute" style={{ left: sx * s, top: 92 * s, width: 8.4 * s, height: 645 * s, background: "#939799" }}>
+        {[0, 1, 2].map((k) => (
+          <div
+            key={k}
+            style={{
+              position: "absolute", left: "50%", bottom: (14 + k * 202) * s,
+              transform: "translateX(-50%) rotate(180deg)",
+              writingMode: "vertical-rl", fontSize: 7.5 * s, fontWeight: 700, letterSpacing: 1.1,
+              color: "#fff", whiteSpace: "nowrap", fontFamily: "Arial, Helvetica, sans-serif",
+            }}
+          >
+            DO NOT WRITE IN THIS AREA
+          </div>
+        ))}
+      </div>
+    );
+    return (
+      <>
+        <div className="absolute" style={{
+          left: G.frame.x0 * s, top: G.frame.y0 * s, width: (G.frame.x1 - G.frame.x0) * s, height: (G.frame.y1 - G.frame.y0) * s,
+          border: `${Math.max(1, 1.3 * s)}px solid #A6A8AB`, borderRadius: 6 * s, pointerEvents: "none",
+        }} />
+        {[12.8, 574].map((sx) => strip(sx))}
+        {[29.4, 809].map((yb) => (
+          <div key={yb} className="absolute" style={{
+            [even ? "left" : "right"]: 0, top: yb * s, width: 26.5 * s, height: 3.5 * s, background: "#1a1a1a",
+          } as React.CSSProperties} />
+        ))}
+        {/* page number */}
+        <div className="absolute" style={{
+          [even ? "left" : "right"]: 49.3 * s, bottom: (G.pageH - 818.3) * s,
+          fontSize: 10 * s, fontWeight: 700, fontFamily: "Arial, Helvetica, sans-serif", color: "#1a1a1a",
+        } as React.CSSProperties}>
+          {pageNum}
+        </div>
+        {/* barcode */}
+        <div className="absolute" style={{ left: (G.pageW / 2 + 22) * s - 102 * s, bottom: (G.pageH - 815.5) * s, width: 205 * s, height: 16 * s }}>
+          <Barcode s={s} width={205} height={16} seed={`QU${pageNum}WPH`} />
+          <div style={{ marginTop: 3 * s, textAlign: "center", fontSize: 7 * s, letterSpacing: 1.2, color: "#1a1a1a", fontFamily: "Arial, Helvetica, sans-serif" }}>
+            {`QUANTA WPH11 ${String(pageNum).padStart(2, "0")}`.split("").join(" ")}
+          </div>
+        </div>
+        {turnOver && (
+          <div className="absolute" style={{ right: 49.3 * s, bottom: (G.pageH - 830) * s, fontSize: 12 * s, fontStyle: "italic", fontWeight: 700, fontFamily: '"Liberation Serif","Times New Roman",serif', color: "#1a1a1a" }}>
+            Turn over <span style={{ color: "#A6A8AB", fontStyle: "normal" }}>▶</span>
+          </div>
+        )}
+        <div style={{ display: "none" }}>{totalPages}</div>
+      </>
+    );
+  };
+
+  /* ------------------------------ cover ------------------------------ */
   const cover = (
-    <div className="q-sheet relative overflow-hidden rounded-[2px] shrink-0" style={{ width: pageW, height: sheetH }}>
-      <div className="absolute top-0 left-0 right-0" style={{ height: 104 * s, background: "#1D3A5F" }}>
-        <div className="absolute" style={{ left: PT.left * s, top: 30 * s }}>
-          <div style={{ fontFamily: "var(--font-qmono)", fontSize: 21 * s, letterSpacing: 5 * s / 2, color: "#fff" }}>QUANTA</div>
-          <div style={{ fontSize: 7 * s, letterSpacing: 3 * s / 2, color: "#BFCBDB", marginTop: 4 * s }}>TOPICAL PAPER ENGINE</div>
+    <div className="q-sheet relative overflow-hidden rounded-[2px] shrink-0" style={{ width: pageW, height: sheetH, background: "#fff" }}>
+      {/* binding bars right + crop marks left */}
+      {[29.3, 809].map((yb) => (
+        <div key={yb} className="absolute" style={{ right: 0, top: yb * s, width: 26.5 * s, height: 3.5 * s, background: "#1a1a1a" }} />
+      ))}
+      {/* outer details box */}
+      <div className="absolute" style={{ left: 97.2 * s, top: 37.1 * s, width: (534.5 - 97.2) * s, height: (358.3 - 37.1) * s, border: `${2 * s}px solid #6D6E71`, borderRadius: 10 * s }}>
+        <div style={{ position: "absolute", top: 6 * s, left: 0, right: 0, textAlign: "center", fontSize: 9 * s, fontWeight: 700, fontFamily: "Arial, Helvetica, sans-serif", color: "#1a1a1a" }}>
+          Please check the examination details below before entering your candidate information
         </div>
-        <div className="absolute text-right" style={{ right: PT.right * s, top: 30 * s }}>
-          <div style={{ fontSize: 12 * s, fontWeight: 600, color: "#fff" }}>WPH11/01</div>
-          <div style={{ fontSize: 7.5 * s, letterSpacing: 2 * s / 2, color: "#BFCBDB", marginTop: 4 * s }}>QUESTION PAPER</div>
+        {/* candidate name row */}
+        <div style={{ position: "absolute", left: (111.9 - 97.2) * s, top: (56.8 - 37.1) * s, width: (520.4 - 111.9) * s, height: (87.2 - 56.8) * s, border: `${2 * s}px solid #6D6E71`, borderRadius: 6 * s }}>
+          <div style={{ position: "absolute", left: (360.3 - 111.9) * s, top: 0, bottom: 0, borderLeft: `${2 * s}px solid #6D6E71` }} />
+          <div style={{ position: "absolute", left: 5.5 * s, top: 5 * s, width: (354 - 117.5) * s, height: 21.5 * s, border: `${1.2 * s}px solid #6D6E71`, borderRadius: 5 * s, background: "#fff" }}>
+            <span style={{ position: "absolute", left: 6 * s, top: 4 * s, fontSize: 9 * s, fontFamily: "Arial, Helvetica, sans-serif" }}>Candidate surname</span>
+          </div>
+          <div style={{ position: "absolute", left: (366.5 - 111.9) * s, top: 5 * s, width: (514.5 - 366.5) * s, height: 21.5 * s, border: `${1.2 * s}px solid #6D6E71`, borderRadius: 5 * s, background: "#fff" }}>
+            <span style={{ position: "absolute", left: 6 * s, top: 4 * s, fontSize: 9 * s, fontFamily: "Arial, Helvetica, sans-serif" }}>Other names</span>
+          </div>
         </div>
-      </div>
-      <div className="absolute" style={{ left: PT.left * s, right: PT.right * s, top: (104 + 40) * s }}>
-        <div style={{ fontSize: 8 * s, fontWeight: 600, letterSpacing: 2 * s / 2, color: "#1D3A5F" }}>PEARSON EDEXCEL IAL · PHYSICS</div>
-        <div style={{ fontSize: 19 * s, fontWeight: 600, fontFamily: "var(--font-source-serif)", marginTop: 14 * s }}>Unit 1: Mechanics and Materials</div>
-        <div style={{ fontSize: 10.5 * s, fontStyle: "italic", fontFamily: "var(--font-source-serif)", color: "#4b5563", marginTop: 8 * s }}>
-          A topical practice paper compiled from past exam questions
+        {/* awarding-body wordmark */}
+        <div style={{ position: "absolute", left: (116.4 - 97.2) * s, top: (85 - 37.1) * s }}>
+          <div style={{ fontSize: 22 * s, fontWeight: 700, fontFamily: "Arial, Helvetica, sans-serif", color: "#1a1a1a" }}>Quanta</div>
+          <div style={{ fontSize: 10.5 * s, fontFamily: "Arial, Helvetica, sans-serif", color: "#1a1a1a", marginTop: 2 * s }}>Topical Paper Engine</div>
         </div>
-        <div style={{ borderTop: `${Math.max(1, 0.8 * s)}px solid #C9CFD8`, marginTop: 20 * s }} />
-        <div className="flex" style={{ gap: 12 * s, marginTop: 26 * s }}>
-          {[["QUESTIONS", String(questions.length)], ["TOTAL MARKS", String(questions.reduce((a, q) => a + q.totalMarks, 0))],
-            ["SUGGESTED TIME", `${Math.round(questions.reduce((a, q) => a + q.totalMarks, 0) * (90 / 80))} min`]].map(([k, v]) => (
-            <div key={k} className="flex-1" style={{ border: "1px solid #C9CFD8", padding: `${14 * s}px ${14 * s}px`, background: "#fff" }}>
-              <div style={{ fontSize: 7 * s, letterSpacing: 1.5 * s / 2, color: "#8b95a3" }}>{k}</div>
-              <div style={{ fontSize: 15 * s, fontWeight: 600, fontFamily: "var(--font-source-serif)", marginTop: 8 * s }}>{v}</div>
+        {/* centre + candidate numbers */}
+        {[
+          { label: "Centre Number", x: 287.7, divs: [312.2, 336.2, 360.2, 384.1] },
+          { label: "Candidate Number", x: 418.4, divs: [443.7, 469.4, 495.1] },
+        ].map((box) => (
+          <div key={box.label}>
+            <div style={{ position: "absolute", left: (box.x - 97.2) * s, top: (88 - 37.1) * s, fontSize: 9 * s, fontFamily: "Arial, Helvetica, sans-serif" }}>{box.label}</div>
+            <div style={{ position: "absolute", left: (box.x - 97.2) * s, top: (104.9 - 37.1) * s, width: (520.4 - box.x) * s, height: (132.9 - 104.9) * s, border: `${2 * s}px solid #6D6E71`, borderRadius: 4 * s }}>
+              {box.divs.map((dx) => (
+                <div key={dx} style={{ position: "absolute", left: (dx - box.x) * s, top: 0, bottom: 0, borderLeft: `${2 * s}px solid #6D6E71` }} />
+              ))}
             </div>
-          ))}
-        </div>
-        <div className="flex" style={{ gap: 24 * s, marginTop: 32 * s }}>
-          <div className="flex-1 flex items-end" style={{ gap: 8 * s }}>
-            <span style={{ fontSize: 7 * s, letterSpacing: 1.5 * s / 2, color: "#8b95a3" }}>NAME</span>
-            <div className="flex-1" style={{ borderBottom: `1px solid #C9CFD8`, height: 12 * s }} />
           </div>
-          <div className="flex-1 flex items-end" style={{ gap: 8 * s }}>
-            <span style={{ fontSize: 7 * s, letterSpacing: 1.5 * s / 2, color: "#8b95a3" }}>DATE</span>
-            <div className="flex-1" style={{ borderBottom: `1px solid #C9CFD8`, height: 12 * s }} />
+        ))}
+        {/* time + paper reference */}
+        <div style={{ position: "absolute", left: (119.5 - 97.2) * s, top: (153 - 37.1) * s, fontSize: 12 * s, fontFamily: "Arial, Helvetica, sans-serif" }}>
+          <b>Time</b>&nbsp;&nbsp;{minutesLabel}
+        </div>
+        <div style={{ position: "absolute", left: (305 - 97.2) * s, top: (141.9 - 37.1) * s, width: (520.4 - 305) * s, height: (178.7 - 141.9) * s, background: "#58595B" }}>
+          <div style={{ position: "absolute", left: 8 * s, top: 4 * s, fontSize: 12 * s, fontWeight: 700, color: "#fff", fontFamily: "Arial, Helvetica, sans-serif", lineHeight: `${13.5 * s}px` }}>
+            Paper<br />reference
+          </div>
+          <div style={{ position: "absolute", right: 8 * s, top: "50%", transform: "translateY(-50%)", fontSize: 26 * s, fontWeight: 700, color: "#fff", fontFamily: "Arial, Helvetica, sans-serif" }}>
+            WPH11/01
           </div>
         </div>
-        <div style={{ marginTop: 34 * s, background: "#F6F7F9", border: "1px solid #E2E5EA", padding: `${16 * s}px ${16 * s}px` }}>
-          <div style={{ fontSize: 7.5 * s, fontWeight: 600, letterSpacing: 2 * s / 2, color: "#1D3A5F" }}>INSTRUCTIONS</div>
-          <ul style={{ marginTop: 10 * s, display: "flex", flexDirection: "column", gap: 7 * s }}>
-            {["Answer all questions in the spaces provided.",
-              "Show all your working for calculations and include units where appropriate.",
-              "The marks for each part are shown in brackets — use them as a time guide.",
-              "Questions are taken from Pearson Edexcel IAL WPH11 past papers."].map((line) => (
-              <li key={line} className="flex" style={{ gap: 8 * s, fontSize: 9.5 * s, fontFamily: "var(--font-source-serif)" }}>
-                <span style={{ color: "#4b5563" }}>•</span><span>{line}</span>
-              </li>
-            ))}
-          </ul>
+        <div style={{ position: "absolute", left: (111.4 - 97.2) * s, top: (178.7 - 37.1) * s, width: (300 - 111.4) * s, borderTop: `${2 * s}px solid #6D6E71` }} />
+        {/* title block */}
+        <div style={{ position: "absolute", left: (119.5 - 97.2) * s, top: (186 - 37.1) * s }}>
+          <div style={{ fontSize: 24 * s, fontWeight: 700, fontFamily: "Arial, Helvetica, sans-serif", color: "#1a1a1a" }}>Physics</div>
+          <div style={{ fontSize: 15.5 * s, fontWeight: 700, fontFamily: "Arial, Helvetica, sans-serif", color: "#1a1a1a", marginTop: 3 * s }}>International Advanced Subsidiary/Advanced Level</div>
+          <div style={{ fontSize: 18 * s, fontWeight: 700, fontFamily: "Arial, Helvetica, sans-serif", color: "#1a1a1a", marginTop: 2 * s }}>UNIT 1: Mechanics and Materials</div>
+          <div style={{ fontSize: 10 * s, fontFamily: "Arial, Helvetica, sans-serif", color: "#58595B", marginTop: 7 * s }}>Topical practice paper · compiled from past Pearson Edexcel questions</div>
         </div>
-        <div style={{ marginTop: 30 * s }}>
-          <div style={{ fontSize: 7 * s, letterSpacing: 2 * s / 2, color: "#8b95a3" }}>COVERAGE</div>
-          <div className="flex flex-wrap" style={{ gap: 8 * s, marginTop: 12 * s }}>
-            {[...new Set(questions.map((q) => q.topic))].map((t) => (
-              <span key={t} style={{ border: "1px solid #C9CFD8", padding: `${4 * s}px ${10 * s}px`, fontSize: 8.5 * s }}>{t}</span>
-            ))}
-          </div>
+        {/* you must have / total marks */}
+        <div style={{ position: "absolute", left: (111.8 - 97.2) * s, top: (303 - 37.1) * s, width: (457.9 - 111.8) * s, height: (351.2 - 303) * s, border: `${2 * s}px solid #6D6E71`, borderRadius: 6 * s }}>
+          <div style={{ position: "absolute", left: 6.6 * s, top: 6 * s, fontSize: 12 * s, fontWeight: 700, fontFamily: "Arial, Helvetica, sans-serif" }}>You must have:</div>
+          <div style={{ position: "absolute", left: 6.6 * s, top: 25 * s, fontSize: 12 * s, fontFamily: "Arial, Helvetica, sans-serif" }}>Scientific calculator</div>
+        </div>
+        <div style={{ position: "absolute", left: (464.3 - 97.2) * s, top: (303 - 37.1) * s, width: (520.4 - 464.3) * s, height: (351.2 - 303) * s, border: `${2 * s}px solid #6D6E71`, borderRadius: 6 * s }}>
+          <div style={{ position: "absolute", left: 4 * s, top: 6 * s, fontSize: 10 * s, fontFamily: "Arial, Helvetica, sans-serif" }}>Total Marks</div>
         </div>
       </div>
-      <div className="absolute" style={{ left: PT.left * s, right: PT.right * s, bottom: 38 * s }}>
-        <div style={{ borderTop: `${Math.max(1, 0.6 * s)}px solid #E2E5EA` }} />
-        <div style={{ fontSize: 7.5 * s, color: "#8b95a3", marginTop: 10 * s }}>
-          Generated with Quanta — topical past-paper engine · Question content © Pearson Edexcel
-        </div>
+      {/* instructions / information / advice */}
+      <div style={{ position: "absolute", left: 96.4 * s, width: 428 * s, top: 364 * s, color: "#1a1a1a" }}>
+        {[
+          ["Instructions", [
+            "**Use black** ink or ball-point pen.",
+            "Fill in the boxes at the top of this page with your name, centre number and candidate number.",
+            "Answer **all** questions.",
+            "Answer the questions in the spaces provided – **there may be more space than you need**.",
+            "**Show all your working** in calculations and include units where appropriate.",
+          ]],
+          ["Information", [
+            `The total mark for this paper is ${totalMarks}.`,
+            "The marks for **each** question are shown in brackets – use this as a guide as to how much time to spend on each question.",
+            "In questions marked with an asterisk (*), marks will be awarded for your ability to structure your answer logically showing how the points that you make are related or follow on from each other where appropriate.",
+            "The list of data, formulae and relationships is printed at the end of this booklet.",
+          ]],
+          ["Advice", [
+            "Read each question carefully before you start to answer it.",
+            "Try to answer every question.",
+            "Check your answers if you have time at the end.",
+            "**Good luck with your examination**.",
+          ]],
+        ].map(([header, items]) => (
+          <div key={header as string} style={{ marginBottom: 13 * s }}>
+            <div style={{ fontSize: 13 * s, fontWeight: 700, fontFamily: "Arial, Helvetica, sans-serif", marginBottom: 6 * s }}>{header as string}</div>
+            {(items as string[]).map((line) => (
+              <div key={line} className="flex" style={{ gap: 7 * s, fontSize: 9.5 * s, fontFamily: "Arial, Helvetica, sans-serif", lineHeight: `${12.4 * s}px`, marginBottom: 3.4 * s }}>
+                <span>•</span>
+                <span><BoldBits text={line} size={9.5 * s} /></span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      {/* bottom-left code box */}
+      <div className="absolute" style={{ left: 28.8 * s, top: 762.8 * s, width: (123.2 - 28.8) * s, height: (812 - 762.8) * s, border: `${1 * s}px solid #1a1a1a` }}>
+        <div style={{ position: "absolute", left: 7 * s, top: 10 * s, fontSize: 13 * s, fontWeight: 700, fontFamily: "Arial, Helvetica, sans-serif" }}>QUANTA</div>
+        <div style={{ position: "absolute", left: 7 * s, top: 27 * s, fontSize: 6.5 * s, fontFamily: "Arial, Helvetica, sans-serif" }}>Topical Paper Engine</div>
+        <div style={{ position: "absolute", left: 7 * s, top: 36 * s, fontSize: 6.5 * s, fontFamily: "Arial, Helvetica, sans-serif" }}>Questions © Pearson Education Ltd.</div>
+      </div>
+      {/* bottom-right: turn over, logo, barcode */}
+      <div className="absolute" style={{ right: (G.pageW - 546) * s, top: 730 * s, fontSize: 12 * s, fontStyle: "italic", fontWeight: 700, fontFamily: '"Liberation Serif","Times New Roman",serif', color: "#1a1a1a" }}>
+        Turn over <span style={{ color: "#A6A8AB", fontStyle: "normal" }}>▶</span>
+      </div>
+      <div className="absolute flex items-center justify-center" style={{ left: 502.8 * s, top: 754.3 * s, width: 32 * s, height: 35.7 * s, background: "#1a1a1a", borderRadius: 4 * s }}>
+        <span style={{ color: "#fff", fontSize: 20 * s, fontWeight: 700, fontFamily: "Arial, Helvetica, sans-serif" }}>Q</span>
+      </div>
+      <div className="absolute" style={{ left: 483 * s, top: 791 * s, width: 71 * s, height: 15 * s }}>
+        <Barcode s={s} width={71} height={15} seed="QUANTACOVER" />
+      </div>
+      <div className="absolute" style={{ left: 460 * s, top: 813 * s, width: 118 * s, textAlign: "center", fontSize: 6.5 * s, letterSpacing: 1, color: "#1a1a1a", fontFamily: "Arial, Helvetica, sans-serif" }}>
+        {"QUANTA WPH11".split("").join(" ")}
       </div>
     </div>
   );
 
+  /* ------------------------------ content pages ------------------------------ */
+  const totalPages = pages.length + 1;
+
   return (
     <div ref={containerRef} className="w-full">
       {pages.length === 0 && (
-        <div className="q-sheet rounded-[2px] shrink-0 mx-auto" style={{ width: Math.min(pageW, 680), height: Math.min(pageW, 680) * SHEET_RATIO }} />
+        <div className="q-sheet rounded-[2px] shrink-0 mx-auto" style={{ width: Math.min(pageW, 680), height: Math.min(pageW, 680) * SHEET_RATIO, background: "#fff" }} />
       )}
       {cover}
-      {pages.map((pg) => (
-        <div
-          key={pg.number}
-          className="q-sheet relative overflow-hidden rounded-[2px] shrink-0 mx-auto mt-6"
-          style={{ width: pageW, height: sheetH }}
-        >
+      {pages.map((pg, pi) => {
+        const pageNum = pi + 2;
+        const even = pageNum % 2 === 0;
+        const turnOver = pageNum % 2 === 1 && pageNum !== totalPages;
+        void even;
+        return (
           <div
-            className="absolute"
-            style={{ left: padX1, right: padXr, top: padTop, bottom: PT.bottom * s, width: contentW }}
+            key={pageNum}
+            className="q-sheet relative overflow-hidden rounded-[2px] shrink-0 mx-auto mt-6"
+            style={{ width: pageW, height: sheetH, background: "#fff" }}
           >
-            {pg.blocks.map((b, bi) => {
-              switch (b.k) {
-                case "qhead":
-                  return (
-                    <div key={bi} className="relative" style={{ height: b.h }}>
-                      <span
-                        className="absolute font-semibold"
-                        style={{ left: -PT.numW * s, top: 0, fontSize: 12 * s, fontFamily: "var(--font-source-serif)", color: "#131a24" }}
-                      >
-                        {b.num}
-                      </span>
-                      <span className="absolute text-right w-full" style={{ top: 3 * s, fontSize: 7.5 * s, color: "#8b95a3", fontFamily: "var(--font-qmono)" }}>
-                        {b.tag}
-                      </span>
-                    </div>
-                  );
-                case "para":
-                  return (
-                    <p
-                      key={bi}
-                      style={{
-                        fontSize: PT.body * s, lineHeight: `${b.lh}px`, fontFamily: "var(--font-source-serif)",
-                        color: "#131a24", margin: 0,
-                      }}
-                    >
-                      <RichTextIn text={b.text} />
-                    </p>
-                  );
-                case "partFirst":
-                  return (
-                    <div key={bi} className="relative" style={{ marginTop: 3 * s }}>
-                      <span
-                        className="absolute"
-                        style={{ right: 0, top: 0, fontSize: PT.body * s, fontFamily: "var(--font-source-serif)", color: "#4b5563" }}
-                      >
-                        {b.marks != null ? `(${b.marks})` : ""}
-                      </span>
-                      <div style={{ paddingLeft: b.labelW, fontSize: PT.body * s, lineHeight: `${b.lh}px`, fontFamily: "var(--font-source-serif)", color: "#131a24" }}>
-                        <span className="font-semibold" style={{ marginLeft: -b.labelW }}>
-                          {b.label}{b.qwc ? "*" : ""}
-                        </span>{" "}
-                        <RichTextIn text={b.text} />
+            {furniture(pageNum, totalPages, turnOver)}
+            <div
+              className="absolute"
+              style={{ left: G.numX * s, top: G.topFirst * s, width: (G.right - G.numX) * s, fontFamily: '"Liberation Serif","Times New Roman",Times,serif', color: "#1f1f20" }}
+            >
+              {pg.map((b, bi) => {
+                switch (b.k) {
+                  case "secHead":
+                    return (
+                      <div key={bi} style={{ height: b.h, marginLeft: -G.numX * s, marginRight: -(G.pageW - G.right) * s }}>
+                        <div style={{ textAlign: "center", fontSize: G.body * s, fontWeight: 700, height: G.lh * s }}>{b.title}</div>
+                        <div style={{ textAlign: "center", fontSize: G.body * s, fontWeight: 700, marginTop: (24 - G.lh) * s }}>{b.sub}</div>
                       </div>
-                    </div>
-                  );
-                case "figure":
-                  return (
-                    <div key={bi} className="flex justify-center" style={{ paddingTop: 8 * s }}>
-                      <img src={b.src} alt="" style={{ width: b.dw, height: b.dh, border: "1px solid #E8E6E0", background: "#fff", padding: 4 * s }} />
-                    </div>
-                  );
-                case "optsFig":
-                  return (
-                    <div key={bi} className="flex justify-center" style={{ paddingTop: 6 * s }}>
-                      <img src={b.src} alt="" style={{ width: b.dw, height: b.dh, border: "1px solid #E8E6E0", background: "#fff", padding: 4 * s }} />
-                    </div>
-                  );
-                case "opts":
-                  return b.twoCol ? (
-                    <div key={bi} className="grid grid-cols-2" style={{ columnGap: 8 * s, paddingTop: 6 * s }}>
-                      {[b.options[0], b.options[2], b.options[1], b.options[3]].map((o) => (
-                        <div key={o.letter} className="flex" style={{ gap: 8 * s }}>
-                          <span style={{ width: 7.5 * s, height: 7.5 * s, border: "1px solid #C9CFD8", marginTop: 3 * s, flexShrink: 0 }} />
-                          <span className="font-semibold" style={{ fontSize: PT.body * s, fontFamily: "var(--font-source-serif)" }}>{o.letter}</span>
-                          <span style={{ fontSize: PT.body * s, lineHeight: `${PT.lh * s}px`, fontFamily: "var(--font-source-serif)" }}><RichTextIn text={o.text} /></span>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div key={bi} style={{ paddingTop: 6 * s }}>
-                      {b.options.map((o) => (
-                        <div key={o.letter} className="flex" style={{ gap: 9 * s, marginBottom: 8 * s }}>
-                          <span style={{ width: 7.5 * s, height: 7.5 * s, border: "1px solid #C9CFD8", marginTop: 4 * s, flexShrink: 0 }} />
-                          <span className="font-semibold" style={{ fontSize: PT.body * s, fontFamily: "var(--font-source-serif)", width: 12 * s }}>{o.letter}</span>
-                          <span style={{ fontSize: PT.body * s, lineHeight: `${PT.lh * s}px`, fontFamily: "var(--font-source-serif)", flex: 1 }}>
-                            <RichTextIn text={o.text} />
+                    );
+                  case "instr": {
+                    const segs = b.text.split("\u2610");
+                    return (
+                      <div key={bi} style={{ paddingTop: 6 * s, fontSize: G.body * s, fontWeight: 700, lineHeight: `${16 * s}px`, textAlign: "center", marginLeft: -G.numX * s, marginRight: -(G.pageW - G.right) * s }}>
+                        {segs.map((chunk, i) => (
+                          <span key={i}>
+                            {chunk}
+                            {i < segs.length - 1 && <CrossBox s={s} crossed />}
                           </span>
-                        </div>
-                      ))}
-                    </div>
-                  );
-                case "answer": {
-                  const rows: (string | null)[] = [
-                    ...b.labels,
-                    ...Array.from({ length: b.extra }, () => null),
-                  ];
-                  return (
-                    <div key={bi} style={{ paddingTop: 4 * s }}>
-                      {rows.map((label, ri) => (
-                        <div key={ri} className="relative" style={{ height: PT.ruleSp * s }}>
-                          {label && (
-                            <span
-                              className="absolute"
-                              style={{ left: 0, top: 5 * s, fontSize: PT.body * s, fontFamily: "var(--font-source-serif)", color: "#131a24", background: "#fff", zIndex: 1, paddingRight: 8 * s }}
-                            >
-                              {label}
-                            </span>
-                          )}
-                          <div
-                            className="absolute"
-                            style={{
-                              left: label ? `${tokenize(label).reduce((a, w) => a + textWidth(w, serifF(400), PT.body * s), 0) + 12 * s}px` : 10 * s,
-                              right: 0,
-                              top: `${PT.ruleSp * s - 7 * s}px`,
-                              borderBottom: "1.2px dotted #B8BFC9",
-                            }}
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  );
-                }
-                case "qtotal":
-                  return (
-                    <div key={bi} style={{ height: b.h, borderTop: "1px solid #E2E5EA", paddingTop: 5 * s }}>
-                      <div className="text-right font-semibold" style={{ fontSize: 9.5 * s, fontFamily: "var(--font-source-serif)", color: "#131a24" }}>
-                        {b.text}
+                        ))}
                       </div>
-                    </div>
-                  );
-              }
-            })}
-          </div>
-          {/* footer */}
-          <div className="absolute" style={{ left: PT.left * s, right: PT.right * s, bottom: 32 * s }}>
-            <div style={{ borderTop: `${Math.max(1, 0.5 * s)}px solid #E2E5EA` }} />
-            <div className="flex justify-between" style={{ fontSize: 7.5 * s, color: "#8b95a3", marginTop: 9 * s, fontFamily: "var(--font-qmono)" }}>
-              <span>Quanta · WPH11 Topical Paper · Unit 1 — Mechanics and Materials</span>
-              <span>Page {pg.number + 1} of {total + 1}</span>
+                    );
+                  }
+                  case "qstem":
+                    return (
+                      <div key={bi} className="relative" style={{ height: b.h }}>
+                        <span className="absolute" style={{ left: 0, top: 0, fontSize: G.body * s, fontWeight: b.numBold ? 700 : 400 }}>{b.num}</span>
+                        <p style={{ margin: 0, paddingLeft: (b.wrapX - G.numX) * s, textIndent: -6.4 * s, fontSize: G.body * s, lineHeight: `${G.lh * s}px` }}>
+                          <RichTextIn text={b.text} size={G.body * s} />
+                        </p>
+                      </div>
+                    );
+                  case "partFirst":
+                    return (
+                      <div key={bi} className="relative" style={{ height: b.h }}>
+                        <span className="absolute" style={{ left: (b.labelX - G.numX) * s, top: 0, fontSize: G.body * s }}>{b.label}</span>
+                        <p style={{ margin: 0, paddingLeft: (b.x - G.numX) * s, fontSize: G.body * s, lineHeight: `${G.lh * s}px` }}>
+                          <RichTextIn text={b.text} size={G.body * s} />
+                        </p>
+                      </div>
+                    );
+                  case "para":
+                    return (
+                      <p key={bi} style={{ margin: 0, paddingLeft: (b.x - G.numX) * s, fontSize: G.body * s, lineHeight: `${G.lh * s}px` }}>
+                        <RichTextIn text={b.text} size={G.body * s} />
+                      </p>
+                    );
+                  case "figure":
+                    return (
+                      <div key={bi} style={{ paddingTop: 10 * s, paddingBottom: 10 * s, paddingLeft: (b.x - G.numX) * s }}>
+                        <img src={b.src} alt="" style={{ width: b.dw * s, height: b.dh * s, background: "#fff" }} />
+                      </div>
+                    );
+                  case "optsFig":
+                    return (
+                      <div key={bi} style={{ paddingTop: 12 * s, paddingBottom: 12 * s, paddingLeft: (57.5 - G.numX) * s }}>
+                        <img src={b.src} alt="" style={{ width: b.dw * s, height: b.dh * s, background: "#fff" }} />
+                      </div>
+                    );
+                  case "opts":
+                    return (
+                      <div key={bi} style={{ paddingTop: 33 * s - G.lh * s }}>
+                        {b.options.map((o, oi) => (
+                          <div key={o.letter} className="relative" style={{ height: Math.max(G.optPitch, Math.max(1, wrapWords(tokenize(o.text), G.body * s, G.right - 97.5)) * G.lh) * s, marginBottom: oi < b.options.length - 1 ? 0 : 12 * s }}>
+                            <span className="absolute" style={{ left: (b.x - G.numX) * s, top: 2.4 * s }}>
+                              <CrossBox s={s} crossed={false} />
+                            </span>
+                            <span className="absolute" style={{ left: (69.6 - G.numX) * s, top: 0, fontSize: G.body * s }}>{o.letter}</span>
+                            <span style={{ position: "absolute", left: (97.5 - G.numX) * s, right: (G.pageW - G.right) * s, top: 0, fontSize: G.body * s, lineHeight: `${G.lh * s}px` }}>
+                              <RichTextIn text={o.text} size={G.body * s} />
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  case "marks":
+                    return (
+                      <div key={bi} style={{ height: b.h, textAlign: "right", fontSize: G.body * s, fontWeight: 700 }}>({b.n})</div>
+                    );
+                  case "answer": {
+                    const totalRows = b.labels.length + b.extra;
+                    const rows: Array<string | null> = [];
+                    for (let i = 0; i < totalRows; i++) rows.push(i >= b.extra ? b.labels[i - b.extra] : null);
+                    return (
+                      <div key={bi} style={{ paddingTop: 0 }}>
+                        {rows.map((label, ri) => {
+                          const lw = label ? tokenize(label).reduce((a, w) => a + textWidth(w, G.body * s), 0) : 0;
+                          const lx = label ? Math.max((b.x - G.numX) + 16, G.right - G.numX - lw / s - 70) * s : 0;
+                          return (
+                            <div key={ri} className="relative" style={{ height: G.row * s }}>
+                              {label && (
+                                <span className="absolute bg-white" style={{ left: lx, top: 0, fontSize: G.body * s, paddingRight: 6 * s, zIndex: 1 }}>
+                                  {label}
+                                </span>
+                              )}
+                              <div
+                                className="absolute"
+                                style={{
+                                  left: label ? `${lx + lw + 6 * s}px` : (b.x - G.numX + 2) * s,
+                                  right: label ? 0 : -((G.dotX1 - G.right) * s),
+                                  top: `${G.row * s - 4 * s}px`,
+                                  borderBottom: "1.4px dotted #6b6d6f",
+                                }}
+                              />
+                            </div>
+                          );
+                        })}
+                        <div style={{ height: 4 * s }} />
+                      </div>
+                    );
+                  }
+                  case "qtotal":
+                    return (
+                      <div key={bi} style={{ height: b.h }}>
+                        <div className="text-right" style={{ fontSize: G.body * s, fontWeight: 700 }}>{b.text}</div>
+                        {b.rule && <div style={{ marginTop: 2 * s, borderTop: `${Math.max(0.7, 0.9 * s)}px solid #939799`, marginLeft: -(G.numX - G.frame.x0) * s, marginRight: (G.pageW - G.ruleX1) * s }} />}
+                      </div>
+                    );
+                  case "secTotal":
+                    return (
+                      <div key={bi} style={{ height: b.h }}>
+                        <div className="text-right" style={{ fontSize: G.body * s, fontWeight: 700 }}>{b.text}</div>
+                      </div>
+                    );
+                  default:
+                    return null;
+                }
+              })}
             </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

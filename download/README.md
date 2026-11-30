@@ -52,21 +52,45 @@ npx tsx scripts/seed.ts                     # load verified bank into the app
 npx tsx scripts/sample-pdf.ts               # regenerate sample PDFs
 ```
 
-## Template v3 (Edexcel-faithful PDF + site redesign)
+## Template v4 (Pearson replica — questions, figures, mark scheme)
 
-- PDF engine rebuilt: question numbers in the left margin, per-part marks
-  `(N)` right-aligned on the first line, dotted answer lines with inline
-  `F =`-style labels (scaled ≈1 row per mark), `(Total for Question N = M marks)`
-  closures, whole-MCQ keep-together pagination, figure height caps, and a
-  ruled mark-scheme grid with per-point marks.
-- Fonts: Liberation Serif/Sans (Times/Arial metrics) with DejaVu fallback for
-  glyphs Liberation lacks; extraction artifacts (`ඥ`, `൫`, `൯`, combining
-  arrows) are sanitised.
-- The site has a light "print-first" redesign with a true paginated A4
-  Preview tab that mirrors the PDF template (canvas-measured pagination).
+- **Striking resemblance to a real WPH11 booklet.** Every measurement was
+  taken from a real June 2021 paper with pymupdf: the framed content area
+  (35.0 / 36.4 / 560.3 / 794.1 pt, 6 pt corner radius), `DO NOT WRITE IN
+  THIS AREA` edge strips, parity-mirrored binding bars and crop marks,
+  outside-corner page numbers, barcode footers with spaced code digits,
+  `Turn over \u25b6` on odd pages, and the printed **List of data, formulae
+  and relationships** (with true stacked fractions) closing the paper.
+- **Cover replicated**: candidate surname / Other names input boxes, Centre
+  and Candidate number grids, `Time` computed from total marks (90 min per
+  80 marks, rounded to 5 min), dark `Paper reference WPH11/01` block,
+  Physics title block with an honest "Topical practice paper · compiled
+  from past Pearson Edexcel questions" line, and the exact Instructions /
+  Information / Advice copy with bold emphasis.
+- **Question pages**: Times-metric body at 12 pt / 14 leading (numbers at
+  x 42.5, text at +6, wraps +6.4), Section A instruction block with drawn
+  \u2612 cross boxes, 8.8 pt light-filled MCQ boxes, 24 pt option pitch,
+  bold `(N)` marks lines, dotted answer rows at 22 pt with trailing
+  `F =`-style label rows (right-aligned block ending at x 510.2), and
+  `(Total for Question N = M marks)` with the full-width hairline rule
+  under MCQ totals only. `*N` QWC numbering preserved.
+- **Figures belong on the page now**: every crop is drawn at its NATURAL
+  size (source PDF rect, or px / 2.6 zoom), left-aligned on the text grid,
+  with no frames or boxes - figure text matches body text exactly.
+- **Mark scheme mirrors the official tables**: Pearson-style cover,
+  about page, General Marking Guidance + Mark scheme notes, then bordered
+  `Question Number | Answer | Mark` tables with repeated header rows on
+  page breaks, bullet marking points with per-point `(1)`, bold row
+  totals, `Example of calculation` blocks, natural-size MS figures and
+  MCQ rows split into "correct answer" + distractor rationale lines.
+- Fonts: Liberation Serif/Sans (Times/Arial metrics) + DejaVu fallback.
+- The site Preview tab mirrors the same v4 template in the DOM (cover,
+  frame, strips, bars, barcode footers, answer-line styling), so what you
+  see on screen is what the export prints.
 
 ## Files
 
 - `Sample-WPH11-Topical-Paper.pdf` — 8-question mixed topical set
-  (the exact draft that surfaced the v2 template defects)
-- `Sample-WPH11-Mark-Scheme.pdf` — matching mark scheme
+  rendered with the v4 Pearson-replica template (15 pp incl. cover + data sheet)
+- `Sample-WPH11-Mark-Scheme.pdf` — matching mark scheme in the official
+  table format (8 pp incl. guidance pages)
