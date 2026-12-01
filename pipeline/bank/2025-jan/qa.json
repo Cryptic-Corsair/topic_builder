@@ -574,7 +574,7 @@
   {
    "check": "Q13_figure_containment",
    "ok": true,
-   "detail": "rect=[97.7, 125.2, 497.6, 345.5] []"
+   "detail": "rect=[97.7, 125.2, 497.6, 326.2] []"
   },
   {
    "check": "Q13_figure_containment",
@@ -799,7 +799,7 @@
   {
    "check": "Q18_figure_containment",
    "ok": true,
-   "detail": "rect=[138.0, 85.9, 525.3, 259.6] []"
+   "detail": "rect=[138.0, 85.9, 525.3, 241.9] []"
   },
   {
    "check": "Q18_no_artifacts",
@@ -885,6 +885,11 @@
    "check": "text_coverage",
    "ok": true,
    "detail": "100.0% (0/278 rows missing)"
+  },
+  {
+   "check": "raster_coverage",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [

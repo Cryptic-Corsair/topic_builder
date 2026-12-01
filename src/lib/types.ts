@@ -9,6 +9,10 @@ export interface Figure {
   /** Line index within the owner's lines array; figure renders immediately
    *  before this line (exact original reading order). */
   afterLine?: number;
+  /** Photo credit printed as a text line under the figure, exactly as the
+   *  source booklet typesets it — captured from the source page by the
+   *  pipeline (never baked into the crop pixels). */
+  credit?: string;
 }
 
 export interface MarkingPoint {
@@ -37,6 +41,9 @@ export interface SubPart {
   label: string;
   marks: number | null;
   lines: string[];
+  /** Line indices that start a new paragraph (the source booklet sets
+   *  sentence groups 24pt baseline-to-baseline instead of 14pt). */
+  paraBreaks?: number[];
   figures: Figure[];
 }
 
@@ -45,6 +52,7 @@ export interface Part {
   marks: number | null;
   qwc: boolean;
   lines: string[];
+  paraBreaks?: number[];
   figures: Figure[];
   subparts: SubPart[];
   msLabels?: string[];
@@ -72,7 +80,7 @@ export interface Question {
   difficulty: Difficulty;
   difficultyNote?: string;
   correctOption: string | null;
-  stem: { lines: string[]; figures: Figure[] };
+  stem: { lines: string[]; paraBreaks?: number[]; figures: Figure[] };
   options: Option[];
   optionsFigure: Figure | null;
   parts: Part[];

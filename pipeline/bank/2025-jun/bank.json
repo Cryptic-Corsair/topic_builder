@@ -1,7 +1,7 @@
 [
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q1",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -23,6 +23,7 @@
     "the liquid.",
     "Which of the following gives the magnitude of the upthrust acting on the cube?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [
@@ -87,7 +88,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q2",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -111,6 +112,7 @@
     "as shown.",
     "Which row of the table describes the resultant force and resultant moment on the beam?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q2_f1.png",
@@ -133,8 +135,8 @@
    "rect": [
     60.0,
     587.0,
-    329.23,
-    703.54
+    338.6,
+    703.1
    ]
   },
   "parts": [],
@@ -180,7 +182,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q3",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -205,15 +207,16 @@
     "Which of the following gives the time taken between the second ball leaving the table",
     "and landing on the floor?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q3_f3.png",
      "page": 3,
      "rect": [
       198.5,
-      90.0,
-      396.96,
-      190.77
+      85.0,
+      396.7,
+      190.2
      ],
      "position": "before",
      "afterLine": 1
@@ -225,10 +228,10 @@
    "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q3_options.png",
    "page": 3,
    "rect": [
-    62.31,
-    312.05,
-    121.54,
-    442.44
+    60.0,
+    310.9,
+    130.9,
+    443.8
    ]
   },
   "parts": [],
@@ -274,7 +277,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q4",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -296,6 +299,7 @@
     "Which of the following gives a reason why these forces do not form a Newton’s third",
     "law pair?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [
@@ -360,7 +364,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q5",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -383,6 +387,7 @@
     "Which of the following describes the relationship between the forces when the picture is",
     "hanging on the wall?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q5_f5.png",
@@ -404,9 +409,9 @@
    "page": 4,
    "rect": [
     60.0,
-    320.3,
-    188.85,
-    414.15
+    315.3,
+    198.7,
+    413.7
    ]
   },
   "parts": [],
@@ -452,7 +457,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q6",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -474,6 +479,7 @@
     "Which of the following displacement‑time graphs could represent the motion of",
     "the object?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -481,10 +487,10 @@
    "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q6_options.png",
    "page": 5,
    "rect": [
-    62.31,
+    60.0,
     125.2,
-    525.38,
-    530.2
+    545.0,
+    531.5
    ]
   },
   "parts": [],
@@ -530,7 +536,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q7",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -552,6 +558,7 @@
     "Which of the following expressions gives the magnitude of the resultant force,",
     "in newtons, on the helicopter?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q7_f8.png",
@@ -574,8 +581,8 @@
    "rect": [
     60.0,
     358.9,
-    245.77,
-    484.67
+    255.5,
+    484.4
    ]
   },
   "parts": [],
@@ -621,7 +628,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q8",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -643,6 +650,7 @@
     "A frictional force F acts on the box, as shown.",
     "Which of the following is correct when the box moves at a constant speed?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q8_f10.png",
@@ -720,7 +728,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q9",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -743,6 +751,7 @@
     "The car moves a distance of 13 m in a time of 2.3 s before coming to rest.",
     "Which of the following expressions gives F in newtons?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -750,10 +759,10 @@
    "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q9_options.png",
    "page": 7,
    "rect": [
-    62.31,
+    60.0,
     458.9,
-    180.77,
-    635.05
+    190.2,
+    634.9
    ]
   },
   "parts": [],
@@ -799,7 +808,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q10",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -822,15 +831,16 @@
     "The train and truck collide and move off together.",
     "Which of the following expressions gives the new speed of the train and truck?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q10_f12.png",
      "page": 8,
      "rect": [
       178.3,
-      103.62,
-      417.53,
-      173.62
+      99.0,
+      417.0,
+      173.1
      ],
      "position": "before",
      "afterLine": 2
@@ -843,9 +853,9 @@
    "page": 8,
    "rect": [
     60.0,
-    247.72,
-    121.92,
-    392.72
+    243.1,
+    130.6,
+    392.5
    ]
   },
   "parts": [],
@@ -895,7 +905,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q11",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -913,6 +923,7 @@
   "difficultyNote": "boat: F = ma with 4800 N",
   "stem": {
    "lines": [],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -927,6 +938,10 @@
      "The acceleration of the boat is 0.31 m s^{–2}.",
      "Calculate the weight of the boat.",
      "Weight of boat ="
+    ],
+    "paraBreaks": [
+     1,
+     2
     ],
     "figures": [],
     "subparts": [],
@@ -993,7 +1008,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q12",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -1013,6 +1028,7 @@
    "lines": [
     "A person rides a bicycle along the path shown."
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -1026,6 +1042,9 @@
      "At the end of the path, the magnitude of the displacement from the start is less than",
      "the distance travelled by the person.",
      "Describe why the displacement is less than the distance travelled by the person."
+    ],
+    "paraBreaks": [
+     2
     ],
     "figures": [
      {
@@ -1055,6 +1074,7 @@
      "Determine the maximum acceleration of the person on the bicycle.",
      "Maximum acceleration ="
     ],
+    "paraBreaks": [],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q12_f15.png",
@@ -1158,7 +1178,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q13",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -1176,6 +1196,7 @@
   "difficultyNote": "basketball: v^2 = u^2 + 2as",
   "stem": {
    "lines": [],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q13_f16.png",
@@ -1207,6 +1228,13 @@
      "As the ball entered the hoop, the vertical component of the velocity of the ball",
      "was 2.1 m s^{–1}.",
      "Deduce whether d was 3.0 m."
+    ],
+    "paraBreaks": [
+     2,
+     3,
+     5,
+     6,
+     8
     ],
     "figures": [],
     "subparts": [],
@@ -1276,7 +1304,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q14",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -1294,6 +1322,7 @@
   "difficultyNote": "regenerative brakes: KE recovered",
   "stem": {
    "lines": [],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q14_f17.png",
@@ -1323,6 +1352,10 @@
      "displacement of the car is 0.76 m and the energy stored in the battery increases by 45 kJ.",
      "Calculate the efficiency of using the brakes to charge the battery.",
      "Efficiency ="
+    ],
+    "paraBreaks": [
+     2,
+     5
     ],
     "figures": [],
     "subparts": [],
@@ -1399,7 +1432,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q15",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -1421,6 +1454,10 @@
     "As the wall gets taller, the force on a brick at the bottom of the wall increases.",
     "A force‑compression graph for this brick is shown."
    ],
+   "paraBreaks": [
+    1,
+    2
+   ],
    "figures": []
   },
   "options": [],
@@ -1435,6 +1472,7 @@
      "from 85 N to 140 N.",
      "Increase in elastic strain energy ="
     ],
+    "paraBreaks": [],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q15_f18.png",
@@ -1461,6 +1499,9 @@
     "lines": [
      "The brick undergoes elastic deformation.",
      "State what is meant by elastic deformation."
+    ],
+    "paraBreaks": [
+     1
     ],
     "figures": [],
     "subparts": [],
@@ -1545,7 +1586,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q16",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -1569,6 +1610,10 @@
     "as shown.",
     "The ball‑bearing reached terminal velocity. The student then measured the time taken",
     "for the ball‑bearing to fall 20.0 cm."
+   ],
+   "paraBreaks": [
+    1,
+    2
    ],
    "figures": [
     {
@@ -1595,6 +1640,7 @@
     "lines": [
      "Give one other measurement needed to determine the viscosity of the oil."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1612,6 +1658,9 @@
      "Calculate the viscosity of the oil.",
      "Viscosity =  Pa s"
     ],
+    "paraBreaks": [
+     3
+    ],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1626,6 +1675,9 @@
      "The student repeated the experiment. He used the same oil at a lower temperature.",
      "Explain how using oil at a lower temperature affected the time taken for the",
      "ball‑bearing to fall 20.0 cm."
+    ],
+    "paraBreaks": [
+     1
     ],
     "figures": [],
     "subparts": [],
@@ -1740,7 +1792,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q17",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -1760,6 +1812,7 @@
    "lines": [
     "A violin is a musical instrument that has four strings, as shown."
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -1775,18 +1828,22 @@
      "Each sample was the same original length as the sample used to obtain the graph.",
      "Deduce which string was used to obtain the force‑extension graph."
     ],
+    "paraBreaks": [
+     2
+    ],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q17_f20.png",
       "page": 18,
       "rect": [
-       208.92,
-       97.68,
-       386.62,
-       165.76
+       207.0,
+       87.3,
+       388.2,
+       174.5
       ],
       "position": "before",
-      "afterLine": 0
+      "afterLine": 0,
+      "credit": "(Source: © bob_sato_1973/Getty Images)"
      },
      {
       "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q17_f21.png",
@@ -1829,6 +1886,11 @@
      "The radius of the string is 0.85 × 10^{–3} m.",
      "Determine the Young modulus of the material used to make the string.",
      "Young modulus ="
+    ],
+    "paraBreaks": [
+     1,
+     3,
+     4
     ],
     "figures": [],
     "subparts": [],
@@ -1953,7 +2015,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q18",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -1974,6 +2036,7 @@
     "A ‘Newton’s cradle’ has five identical steel spheres, A, B, C, D and E. Each sphere",
     "hangs on string from a frame, as shown."
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -1989,6 +2052,10 @@
      "density of steel = 7.8 × 10^{3} kg m^{–3}",
      "Mass of one sphere ="
     ],
+    "paraBreaks": [
+     1,
+     2
+    ],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q18_f23.png",
@@ -1997,10 +2064,11 @@
        111.6,
        81.0,
        494.4,
-       287.0
+       274.9
       ],
       "position": "before",
-      "afterLine": 0
+      "afterLine": 0,
+      "credit": "(Source: © f9photos/Getty Images)"
      }
     ],
     "subparts": [],
@@ -2018,6 +2086,7 @@
      "Determine the initial acceleration of sphere A when released.",
      "Initial acceleration ="
     ],
+    "paraBreaks": [],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q18_f24.png",
@@ -2051,15 +2120,21 @@
      "sphere A is released until sphere E reaches its highest point.",
      "Ignore the effects of air resistance."
     ],
+    "paraBreaks": [
+     1,
+     2,
+     3,
+     7
+    ],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q18_f25.png",
       "page": 23,
       "rect": [
        98.7,
-       172.35,
-       497.16,
-       321.97
+       171.2,
+       496.5,
+       325.3
       ],
       "position": "before",
       "afterLine": 5
@@ -2183,7 +2258,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q19",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -2209,6 +2284,11 @@
     "The diagrams show the bicycle on the rack before and after the rail has been lowered to",
     "the ground."
    ],
+   "paraBreaks": [
+    1,
+    4,
+    5
+   ],
    "figures": []
   },
   "options": [],
@@ -2221,6 +2301,9 @@
     "lines": [
      "When the rail is in equilibrium, the principle of moments applies.",
      "State what is meant by the principle of moments."
+    ],
+    "paraBreaks": [
+     1
     ],
     "figures": [
      {
@@ -2249,6 +2332,7 @@
      "After taking the bicycle off the rack, the student lifts the rail back to its",
      "original position."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [
      {
@@ -2262,6 +2346,10 @@
        "Determine the minimum value of F needed to lift the end of the rail off",
        "the ground.",
        "Minimum value of F ="
+      ],
+      "paraBreaks": [
+       1,
+       3
       ],
       "figures": [
        {
@@ -2288,6 +2376,11 @@
        "with when the force is perpendicular to the rail.",
        "Explain how the minimum vertical force needed is different.",
        "You do not need to include any further calculations."
+      ],
+      "paraBreaks": [
+       2,
+       4,
+       5
       ],
       "figures": []
      }
@@ -2420,7 +2513,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jun-Q20",
   "session": "June 2025",
   "sessionKey": "2025-jun",
@@ -2440,6 +2533,7 @@
    "lines": [
     "A skydiver jumped from an aeroplane."
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -2457,6 +2551,11 @@
      "Deduce whether the air resistance acting on the skydiver was negligible during the",
      "first 1.5 s."
     ],
+    "paraBreaks": [
+     1,
+     2,
+     4
+    ],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2473,6 +2572,7 @@
      "Sketch the velocity‑time graph, on the axes below, for the skydiver between jumping",
      "from the aeroplane and opening his parachute."
     ],
+    "paraBreaks": [],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q20_f28.png",
@@ -2502,6 +2602,9 @@
      "Explain how energy conservation applies to the skydiver before opening",
      "his parachute."
     ],
+    "paraBreaks": [
+     2
+    ],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2025-jun/figures/Q20_f29.png",
@@ -2530,6 +2633,9 @@
      "a terminal velocity.",
      "Explain how the forces on the skydiver caused his acceleration to vary after his",
      "parachute opened."
+    ],
+    "paraBreaks": [
+     2
     ],
     "figures": [],
     "subparts": [],

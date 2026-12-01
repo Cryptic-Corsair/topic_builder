@@ -819,7 +819,7 @@
   {
    "check": "Q18_figure_containment",
    "ok": true,
-   "detail": "rect=[111.6, 81.0, 494.4, 287.0] []"
+   "detail": "rect=[111.6, 81.0, 494.4, 274.9] []"
   },
   {
    "check": "Q18_figure_containment",
@@ -945,6 +945,11 @@
    "check": "text_coverage",
    "ok": true,
    "detail": "100.0% (0/313 rows missing)"
+  },
+  {
+   "check": "raster_coverage",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [

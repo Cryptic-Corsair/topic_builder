@@ -53,6 +53,10 @@ const TOP_FIRST = 70.5;      // first text baseline on a content page
 const LIMIT = 780;           // last allowed baseline
 const BODY = 12;             // body text size (Times 12 in the real paper)
 const LH = 14;               // body leading
+const PARA_GAP = 10;         // extra leading before a paragraph: the real
+                             // booklet sets sentence groups 24pt
+                             // baseline-to-baseline (14 + 10) — measured
+                             // bimodal across all five sources
 const OPT_PITCH = 24;        // MCQ option baseline pitch (per line, as original)
 const OPT_LETTER_X = 86.5;   // MCQ option letter x (measured)
 const OPT_TEXT_X = 104.5;    // MCQ option first text-glyph x — the real letter span
@@ -397,8 +401,8 @@ type BlockBody =
   | { kind: "instr"; words: Run[][]; h: number }
   | { kind: "intro"; words: Run[][]; h: number }
   | { kind: "qstem"; num: string; numBold: boolean; words: Run[][]; x: number; wrapX: number; w: number; h: number }
-  | { kind: "partFirst"; label: string; labelX: number; words: Run[][]; x: number; w: number; h: number }
-  | { kind: "para"; words: Run[][]; x: number; w: number; size: number; font: FKey; lh: number; h: number }
+  | { kind: "partFirst"; label: string; labelX: number; words: Run[][]; x: number; w: number; h: number; padTop?: number }
+  | { kind: "para"; words: Run[][]; x: number; w: number; size: number; font: FKey; lh: number; h: number; paraPad?: number }
   | { kind: "fig"; path: string; img: PDFImage; dw: number; dh: number; x: number; h: number; credit?: string }
   | { kind: "vecgrid"; path: string; spec: GridSpec; x: number; h: number }
   | { kind: "opts"; options: Option[]; x: number; h: number }
@@ -441,20 +445,15 @@ type GridSpec = { x0: number; w: number; h: number; pitch: number; border: numbe
 const VECTOR_GRIDS: Record<string, GridSpec> = {
   "/figures/2024-oct/Q11_f12.png": { x0: 155.9, w: 283.5, h: 396.9, pitch: 5.67, border: 1.5, major: 1.0, majorEvery: 5, minor: 0.5, grey: 0.74 },
 };
+/** legacy fallback for records built before pipeline v2.1 captured credits
+ *  as data — the bank now carries `credit` on every photo figure */
 const CREDIT_TEXTS: Record<string, string> = {
   "/figures/2024-jan/Q16_f18.png": "(Source: © CMBiles/Getty Images)",
   "/figures/2024-jun/Q12_f8.png": "(Source: © Doug Allan / Science Photo Library)",
   "/figures/2024-oct/Q4_f3.png": "(Source: © zefart/Getty Images)",
   "/figures/2025-jan/Q13_f12.png": "(Source: adapted from © Presse03)",
   "/figures/2025-jan/Q18_f20.png": "(Source: adapted from © PJF Military Collection/Alamy Stock Photo)",
-  "/figures/2025-jun/Q18_f23.png": "(Source: © bob_sato_1973/Getty Images)",
-};
-/** crops with the credit text already cut into their pixels (clipped mid-glyph);
- * value = the credit's source-page y — the image is trimmed just above it */
-const CREDIT_BAKED: Record<string, number> = {
-  "/figures/2025-jan/Q13_f12.png": 332.0,
-  "/figures/2025-jan/Q18_f20.png": 246.2,
-  "/figures/2025-jun/Q18_f23.png": 277.9,
+  "/figures/2025-jun/Q18_f23.png": "(Source: © f9photos/Getty Images)",
 };
 
 /** natural draw size for a cropped figure: original rect when known, else px/ZOOM */
@@ -465,11 +464,13 @@ function naturalSize(a: Asset, rect?: number[] | null): { w: number; h: number }
   return { w: a.w / ZOOM, h: a.h / ZOOM };
 }
 
-/** figure block: drawn at its source-rect position (phase 4), sized rect-faithful */
-function figBlock(path: string, assets: Map<string, Asset>, rects: Map<string, number[] | null>, maxW: number, maxH: number): Block | null {
-  const a = assets.get(path);
+/** figure block: drawn at its source-rect position (phase 4), sized rect-faithful.
+ * The photo credit comes from the figure DATA (pipeline-captured); the
+ * hardcoded map is only a legacy fallback. */
+function figBlock(f: { path: string; credit?: string }, assets: Map<string, Asset>, rects: Map<string, number[] | null>, maxW: number, maxH: number): Block | null {
+  const a = assets.get(f.path);
   if (!a) return null;
-  const rect = rects.get(path) ?? null;
+  const rect = rects.get(f.path) ?? null;
   const n = naturalSize(a, rect);
   const scale = Math.min(maxW / n.w, maxH / n.h, 1);
   const dw = n.w * scale, dh = n.h * scale;
@@ -478,9 +479,9 @@ function figBlock(path: string, assets: Map<string, Asset>, rects: Map<string, n
   let x = DOT_X0;
   if (rect && rect.length === 4) x = rect[0];
   x = Math.min(Math.max(x, DOT_X0), DOT_X1 - dw);
-  const credit = CREDIT_TEXTS[path];
+  const credit = f.credit ?? CREDIT_TEXTS[f.path];
   const creditH = credit ? CREDIT_RISE - 2 + 6 : 0;
-  return { kind: "fig", path, img: a.img, dw, dh, x, h: FIG_PAD_TOP + dh + creditH + FIG_PAD_BOTTOM, credit };
+  return { kind: "fig", path: f.path, img: a.img, dw, dh, x, h: FIG_PAD_TOP + dh + creditH + FIG_PAD_BOTTOM, credit };
 }
 
 /** vector-grid block: the scaled-drawing lattice redrawn as hairlines.
@@ -497,19 +498,21 @@ function vecGridBlock(path: string): Block | null {
 }
 
 /** figure emit: vector rebuild takes precedence over the raster crop */
-function figureBlock(path: string, assets: Map<string, Asset>, rects: Map<string, number[] | null>, maxW: number, maxH: number): Block | null {
-  if (VECTOR_GRIDS[path]) return vecGridBlock(path);
-  return figBlock(path, assets, rects, maxW, maxH);
+function figureBlock(f: { path: string; credit?: string }, assets: Map<string, Asset>, rects: Map<string, number[] | null>, maxW: number, maxH: number): Block | null {
+  if (VECTOR_GRIDS[f.path]) return vecGridBlock(f.path);
+  return figBlock(f, assets, rects, maxW, maxH);
 }
 
-function paraBlock(text: string, x: number, w: number, fonts: Fonts, opts: Partial<{ size: number; font: FKey; lh: number }> = {}): Block {
+function paraBlock(text: string, x: number, w: number, fonts: Fonts, opts: Partial<{ size: number; font: FKey; lh: number; paraPad: number }> = {}): Block {
   const size = opts.size ?? BODY;
   const lh = opts.lh ?? LH;
+  const paraPad = opts.paraPad ?? 0;
   const words = tokenizeBold(text, false);
   const lines = wrapRuns(words, fonts, size, w);
   return {
     kind: "para", words, x, w, size, font: opts.font ?? "serif", lh,
-    h: Math.max(1, lines.length) * lh,
+    paraPad,
+    h: paraPad + Math.max(1, lines.length) * lh,
   };
 }
 
@@ -543,6 +546,7 @@ function planPart(
   const figW = DOT_X1 - DOT_X0;
   const label = "label" in part && part.label ? `(${part.label})` : null;
   const figs = part.figures ?? [];
+  const paraAt = (i: number) => ((part as Part).paraBreaks ?? []).includes(i) ? PARA_GAP : 0;
 
   const raw = (part.lines ?? []).map((l) => scrubStem(sanitize(l)));
   const tailLabels: AnsLabel[] = [];
@@ -567,7 +571,7 @@ function planPart(
 
   if (label) {
     for (const f of leading) {
-      const b = figureBlock(f.path, assets, rects, figW, maxFigH);
+      const b = figureBlock(f, assets, rects, figW, maxFigH);
       if (b) blocks.push({ ...b, run: unitId });
     }
     const firstW = Math.max(40, TEXT_RIGHT - textX);
@@ -578,18 +582,18 @@ function planPart(
       h: Math.max(1, firstLines.length) * LH, run: unitId,
     });
     for (let i = 1; i < body.length; i++) {
-      for (const f of anchored(i)) { const b = figureBlock(f.path, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
-      blocks.push({ ...paraBlock(body[i], textX, TEXT_RIGHT - textX, fonts), run: unitId });
+      for (const f of anchored(i)) { const b = figureBlock(f, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
+      blocks.push({ ...paraBlock(body[i], textX, TEXT_RIGHT - textX, fonts, { paraPad: paraAt(i) }), run: unitId });
     }
   } else {
     for (let i = 0; i < body.length; i++) {
-      for (const f of anchored(i)) { const b = figureBlock(f.path, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
-      blocks.push({ ...paraBlock(body[i], labelX, TEXT_RIGHT - labelX, fonts), run: unitId });
+      for (const f of anchored(i)) { const b = figureBlock(f, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
+      blocks.push({ ...paraBlock(body[i], labelX, TEXT_RIGHT - labelX, fonts, { paraPad: i > 0 ? paraAt(i) : 0 }), run: unitId });
     }
   }
   // figures attached to stripped label lines, or trailing figures, stay in the head
   for (const f of trailing) {
-    const b = figureBlock(f.path, assets, rects, figW, maxFigH);
+    const b = figureBlock(f, assets, rects, figW, maxFigH);
     if (b) blocks.push({ ...b, run: unitId });
   }
 
@@ -632,7 +636,11 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
   const figW = DOT_X1 - DOT_X0;
 
   let stemLines = (q.stem?.lines ?? []).map((l) => scrubStem(sanitize(l)));
-  let stemFigs: Array<{ path: string; rect?: number[] | null; position?: string; afterLine?: number | null }> = q.stem?.figures ?? [];
+  let stemFigs: Array<{ path: string; rect?: number[] | null; position?: string; afterLine?: number | null; credit?: string }> = q.stem?.figures ?? [];
+  // paragraph breaks: stem lines carry them directly; merged unlabeled parts
+  // carry them on the part (line indices survive the tail-label strip)
+  let paraBreaks: number[] = q.stem?.paraBreaks ?? [];
+  let stemParaAt = (i: number) => (paraBreaks.includes(i) ? PARA_GAP : 0);
 
   // C4: when the cutter left the stem empty and the text sits in a single
   // unlabeled part, that part's text becomes the question stem — the number
@@ -654,6 +662,8 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
     stemLines = raw.slice(0, end);
     mergedMarks = first.marks ?? 0;
     stemFigs = [...stemFigs, ...((first as Part).figures ?? [])];
+    paraBreaks = (first as Part).paraBreaks ?? [];
+    stemParaAt = (i: number) => (paraBreaks.includes(i) ? PARA_GAP : 0);
   }
 
   const stemWords = tokenizeBold(stemLines[0] ?? "", false);
@@ -687,14 +697,14 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
      * 549–555.8 — hugging the frame, wider than question text) */
     for (let i = hasIntro ? 1 : 0; i < qLineIdx; i++) {
       for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
-        const b = figureBlock(f.path, assets, rects, figW, 430);
+        const b = figureBlock(f, assets, rects, figW, 430);
         if (b) blocks.push({ ...b, glueNext: true });
       }
-      blocks.push(paraBlock(stemLines[i], NUM_X, CONTEXT_RIGHT - NUM_X, fonts));
+      blocks.push(paraBlock(stemLines[i], NUM_X, CONTEXT_RIGHT - NUM_X, fonts, { paraPad: stemParaAt(i) }));
     }
     /* figures anchored to the question line sit between the context and it */
     for (const f of stemFigs.filter((ff) => ff.afterLine === qLineIdx)) {
-      const b = figureBlock(f.path, assets, rects, figW, 430);
+      const b = figureBlock(f, assets, rects, figW, 430);
       if (b) blocks.push({ ...b, glueNext: true });
     }
     const qWords = tokenizeBold(qLine, false);
@@ -706,7 +716,7 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
     /* unanchored stem figures still print after the stem text (C4 order) */
     for (const f of stemFigs) {
       if (f.afterLine == null && f.position !== "before") {
-        const b = figureBlock(f.path, assets, rects, figW, 430);
+        const b = figureBlock(f, assets, rects, figW, 430);
         if (b) blocks.push({ ...b, glueNext: true });
       }
     }
@@ -720,21 +730,21 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
     // figures that introduce the stem go before the number line
     for (const f of stemFigs) {
       if (f.position === "before" && (f.afterLine === 0 || (f.afterLine == null && stemLines.length <= 1))) {
-        const b = figureBlock(f.path, assets, rects, figW, 430);
+        const b = figureBlock(f, assets, rects, figW, 430);
         if (b) blocks.unshift({ ...b, glueNext: !atomic });
       }
     }
     for (let i = 1; i < stemLines.length; i++) {
       for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
-        const b = figureBlock(f.path, assets, rects, figW, 430);
+        const b = figureBlock(f, assets, rects, figW, 430);
         if (b) blocks.push({ ...b, glueNext: !atomic });
       }
-      blocks.push(paraBlock(stemLines[i], stemWrap, TEXT_RIGHT - stemWrap, fonts));
+      blocks.push(paraBlock(stemLines[i], stemWrap, TEXT_RIGHT - stemWrap, fonts, { paraPad: stemParaAt(i) }));
     }
     // unanchored stem figures print after the stem text (C4 order rule)
     for (const f of stemFigs) {
       if (f.afterLine == null && !(f.position === "before" && stemLines.length <= 1)) {
-        const b = figureBlock(f.path, assets, rects, figW, 430);
+        const b = figureBlock(f, assets, rects, figW, 430);
         if (b) blocks.push({ ...b, glueNext: !atomic });
       }
     }
@@ -805,6 +815,22 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
     kind: "qtotal", text: `(Total for Question ${num} = ${q.totalMarks} mark${q.totalMarks > 1 ? "s" : ""})`,
     rule: false, h: 32,
   });
+
+  /* Edexcel paragraph rhythm: a part-label line sits one paragraph gap
+   * (24pt baseline-to-baseline, not 14) below the preceding stem/part text
+   * or figure — measured on all five sources (2024-oct Q14: 515.5→539.5;
+   * 2024-jun Q16: 58.0→82.2; 2025-jun Q17: photo bottom 174.5→202.2).
+   * After answer rows the label keeps the answer block's own tail. */
+  for (let i = 1; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (b.kind !== "partFirst") continue;
+    const prev = blocks[i - 1].kind;
+    if (prev === "qstem" || prev === "para" || prev === "partFirst" || prev === "intro"
+      || prev === "fig" || prev === "vecgrid") {
+      b.padTop = (b.padTop ?? 0) + PARA_GAP;
+      b.h += PARA_GAP;
+    }
+  }
   return blocks;
 }
 
@@ -1292,6 +1318,8 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[], optRows: number[] = []) {
         break;
       }
       case "partFirst": {
+        const pad = b.padTop ?? 0;
+        ctx.y += pad;               // paragraph gap above the label line
         T(ctx, b.label, b.labelX, ctx.y, BODY, ctx.fonts.serif, INK);
         const lines = wrapRuns(b.words, ctx.fonts, BODY, b.w);
         if (lines.length) {
@@ -1301,17 +1329,18 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[], optRows: number[] = []) {
             drawRunsAt(ctx, line, b.x, ctx.y, BODY, INK);
           }
         }
-        ctx.y += b.h;
+        ctx.y += b.h - pad;         // h includes the pad — keep original exit
         break;
       }
       case "para": {
         const f = fontOf(ctx.fonts, b.font);
         const lines = wrapRuns(b.words, ctx.fonts, b.size, b.w);
+        ctx.y += b.paraPad ?? 0;          // paragraph gap: 24pt baseline rhythm
         for (const line of lines) {
           drawRunsAt(ctx, line, b.x, ctx.y, b.size, INK, f);
           ctx.y += b.lh;
         }
-        ctx.y += b.h - lines.length * b.lh;
+        ctx.y += b.h - (b.paraPad ?? 0) - lines.length * b.lh;
         break;
       }
       case "fig": {
@@ -2638,27 +2667,14 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
   const rawBytes = new Map<string, Uint8Array>();
   for (const p of paths) {
     try {
-      let bytes = await fs.readFile(assetPath("public", p));
+      const bytes = await fs.readFile(assetPath("public", p));
       if (optFigPaths.has(p)) {
         const fracs = await optionRowFracs(bytes);
         if (fracs && fracs.length) optFracsByPath.set(p, fracs);
       }
-      // phase 4: crops that carry a clipped "(Source: …)" line in their pixels
-      // are trimmed just above the credit; the credit prints as real text
-      const cut = CREDIT_BAKED[p];
-      if (cut !== undefined) {
-        const rect = rects.get(p);
-        if (rect && rect.length === 4) {
-          const sharp = (await import("sharp")).default;
-          const meta = await sharp(Buffer.from(bytes)).metadata();
-          const cutRow = Math.round((cut - rect[1] - 2.5) * ZOOM);
-          const height = Math.min(meta.height ?? 0, Math.max(10, cutRow));
-          if (height > 10 && height < (meta.height ?? 0)) {
-            bytes = await sharp(Buffer.from(bytes)).extract({ left: 0, top: 0, width: meta.width, height }).png().toBuffer();
-            rects.set(p, [rect[0], rect[1], rect[2], rect[1] + height / ZOOM]);
-          }
-        }
-      }
+      // photo credits print as real text from figure DATA (pipeline v2.1
+      // captures them and pre-trims the crops above the credit line) — no
+      // pixel trimming here anymore
       rawBytes.set(p, bytes);
       const img = await doc.embedPng(bytes);
       assets.set(p, { img, w: img.width, h: img.height });

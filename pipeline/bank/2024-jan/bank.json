@@ -1,7 +1,7 @@
 [
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q1",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -21,6 +21,7 @@
    "lines": [
     "Which of the following is an SI unit for stress?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [
@@ -85,7 +86,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q2",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -105,6 +106,7 @@
    "lines": [
     "Which row of the table only contains vector quantities?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -114,8 +116,8 @@
    "rect": [
     60.0,
     343.4,
-    354.62,
-    438.78
+    364.1,
+    438.4
    ]
   },
   "parts": [],
@@ -161,7 +163,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q3",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -183,6 +185,7 @@
     "spring is 0.04 J.",
     "Which of the following expressions gives the extension, in m, of the spring?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -191,9 +194,9 @@
    "page": 2,
    "rect": [
     60.0,
-    557.54,
-    158.08,
-    731.77
+    556.0,
+    167.5,
+    731.6
    ]
   },
   "parts": [],
@@ -239,7 +242,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q4",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -262,6 +265,7 @@
     "Which of the following graphs shows how the power output P of the cyclist varies with",
     "time t?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -269,10 +273,10 @@
    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q4_options.png",
    "page": 3,
    "rect": [
-    62.31,
-    132.94,
-    226.92,
-    508.71
+    60.0,
+    131.4,
+    545.0,
+    509.5
    ]
   },
   "parts": [],
@@ -318,7 +322,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q5",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -343,6 +347,7 @@
     "Which row of the table shows how the actual values compared with the student’s",
     "calculated values for t and v?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -352,8 +357,8 @@
    "rect": [
     60.0,
     189.9,
-    361.92,
-    306.05
+    371.5,
+    305.7
    ]
   },
   "parts": [],
@@ -399,7 +404,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q6",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -422,6 +427,7 @@
     "with each post, as shown.",
     "Which of the following expressions is correct?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q6_f5.png",
@@ -499,7 +505,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q7",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -521,6 +527,7 @@
     "varies with the applied force.",
     "Which of the following gives the stiffness of the spring?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q7_f6.png",
@@ -541,10 +548,10 @@
    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q7_options.png",
    "page": 5,
    "rect": [
-    62.31,
-    239.67,
-    311.92,
-    342.75
+    60.0,
+    238.9,
+    321.9,
+    342.5
    ]
   },
   "parts": [],
@@ -590,7 +597,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q8",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -611,6 +618,7 @@
     "A solid cube of weight W is made from material with density ρ.",
     "Which expression gives the length of each side of the cube?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -618,10 +626,10 @@
    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q8_options.png",
    "page": 5,
    "rect": [
-    62.31,
+    60.0,
     445.9,
-    144.62,
-    625.13
+    154.8,
+    624.8
    ]
   },
   "parts": [],
@@ -667,7 +675,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q9",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -690,15 +698,16 @@
     "The stress-strain graph for each wire is shown.",
     "Which of the following statements is correct?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q9_f9.png",
      "page": 6,
      "rect": [
       210.3,
-      122.92,
-      385.68,
-      252.92
+      116.0,
+      385.0,
+      253.6
      ],
      "position": "before",
      "afterLine": 3
@@ -767,7 +776,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q10",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -790,15 +799,16 @@
     "between time 0 and time t.",
     "Which of the following expressions gives the distance moved by the object?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q10_f10.png",
      "page": 7,
      "rect": [
       169.7,
-      123.02,
-      425.85,
-      256.87
+      121.1,
+      425.6,
+      257.7
      ],
      "position": "before",
      "afterLine": 3
@@ -810,10 +820,10 @@
    "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q10_options.png",
    "page": 7,
    "rect": [
-    62.31,
-    299.67,
-    127.69,
-    430.82
+    60.0,
+    298.9,
+    135.9,
+    432.0
    ]
   },
   "parts": [],
@@ -859,7 +869,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q11",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -881,6 +891,9 @@
     "extension, Δx, as F was increased and then decreased.",
     "The graph shows how Δx varied as F was increased and then decreased."
    ],
+   "paraBreaks": [
+    2
+   ],
    "figures": []
   },
   "options": [],
@@ -893,6 +906,7 @@
     "lines": [
      "State how the graph shows that the rubber band deformed elastically."
     ],
+    "paraBreaks": [],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q11_f12.png",
@@ -923,6 +937,10 @@
      "Determine the energy that caused heating as F was increased and then decreased",
      "to zero.",
      "Energy that caused heating ="
+    ],
+    "paraBreaks": [
+     2,
+     3
     ],
     "figures": [],
     "subparts": [],
@@ -1003,7 +1021,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q12",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -1028,6 +1046,9 @@
     "Just before the dart hits the dartboard, the vertical component of the velocity of the dart",
     "is zero.",
     "The air resistance acting on the dart is negligible."
+   ],
+   "paraBreaks": [
+    6
    ],
    "figures": [
     {
@@ -1066,6 +1087,7 @@
     "lines": [
      "Show that the time taken for the dart to reach the dartboard is about 0.14 s."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1080,6 +1102,7 @@
      "Calculate the horizontal distance D travelled by the dart.",
      "D ="
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1166,7 +1189,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q13",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -1184,6 +1207,7 @@
   "difficultyNote": "cartesian diver: upthrust vs volume",
   "stem": {
    "lines": [],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q13_f15.png",
@@ -1212,6 +1236,10 @@
      "The student squeezes the bottle. More water is forced into the tube, and the volume of",
      "the trapped air decreases.",
      "Explain why the cartesian diver accelerates downwards."
+    ],
+    "paraBreaks": [
+     1,
+     5
     ],
     "figures": [],
     "subparts": [],
@@ -1276,7 +1304,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q14",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -1296,6 +1324,7 @@
    "lines": [
     "A child’s slide has a vertical height of 1.7 m as shown."
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -1309,6 +1338,7 @@
      "A child starts from rest at the top of the slide and moves down the slide.",
      "The resistive forces acting on the child can be ignored."
     ],
+    "paraBreaks": [],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q14_f16.png",
@@ -1332,6 +1362,9 @@
        "maximum speed of the child.",
        "You should consider the shape of the slide."
       ],
+      "paraBreaks": [
+       2
+      ],
       "figures": []
      },
      {
@@ -1341,6 +1374,9 @@
        "The child has a mass of 24 kg.",
        "Determine the maximum speed v of the child on the slide.",
        "v ="
+      ],
+      "paraBreaks": [
+       1
       ],
       "figures": []
      }
@@ -1363,15 +1399,21 @@
      "The resistive forces acting on both children can be ignored.",
      "Explain how v_{X} compares with v_{Y} ."
     ],
+    "paraBreaks": [
+     3,
+     4,
+     5,
+     6
+    ],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q14_f17.png",
       "page": 15,
       "rect": [
        152.0,
-       99.02,
-       444.31,
-       172.1
+       97.1,
+       444.1,
+       171.6
       ],
       "position": "before",
       "afterLine": 2
@@ -1506,7 +1548,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q15",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -1527,6 +1569,7 @@
     "A student investigated small ball-bearings falling through a liquid to determine the",
     "viscosity of the liquid."
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -1539,6 +1582,7 @@
     "lines": [
      "State the conditions needed for Stokes’ law to apply to this investigation."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1550,6 +1594,7 @@
     "marks": null,
     "qwc": false,
     "lines": [],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [
      {
@@ -1560,6 +1605,7 @@
        "terminal velocity.",
        "drag force"
       ],
+      "paraBreaks": [],
       "figures": []
      },
      {
@@ -1574,6 +1620,11 @@
        "radius of ball-bearing = 2.30 mm",
        "weight of ball-bearing = 4.00 × 10^{–3} N",
        "viscosity of glycerol at room temperature = 0.934 Pa s"
+      ],
+      "paraBreaks": [
+       2,
+       3,
+       4
       ],
       "figures": []
      }
@@ -1707,7 +1758,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q16",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -1729,6 +1780,9 @@
     "In a game of Skittles, a ball is thrown at some skittles to knock them over, as shown.",
     "The diagram below shows the ball just before it collides with a skittle."
    ],
+   "paraBreaks": [
+    1
+   ],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f18.png",
@@ -1740,7 +1794,8 @@
       255.0
      ],
      "position": "before",
-     "afterLine": 2
+     "afterLine": 2,
+     "credit": "(Source: © CMBiles/Getty Images)"
     }
    ]
   },
@@ -1757,6 +1812,7 @@
      "Determine the average acceleration of the skittle during the collision.",
      "Average acceleration ="
     ],
+    "paraBreaks": [],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q16_f19.png",
@@ -1775,9 +1831,9 @@
       "page": 18,
       "rect": [
        292.5,
-       343.52,
-       429.81,
-       395.83
+       341.6,
+       429.3,
+       395.8
       ],
       "position": "before",
       "afterLine": 0
@@ -1808,6 +1864,7 @@
      "Explain how Newton’s second and third laws of motion apply to the ball and the",
      "skittle during the collision."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1827,6 +1884,12 @@
      "Determine the mass of the ball.",
      "mass of skittle = 1.4 kg",
      "Mass of ball ="
+    ],
+    "paraBreaks": [
+     1,
+     3,
+     5,
+     6
     ],
     "figures": [],
     "subparts": [],
@@ -1939,7 +2002,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q17",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -1959,6 +2022,7 @@
    "lines": [
     "A student determined the Young modulus of a material in the form of a wire."
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -1973,6 +2037,10 @@
      "Describe how the student should",
      "• check that the wire is uniform",
      "• check that the wire has a circular cross-section."
+    ],
+    "paraBreaks": [
+     1,
+     2
     ],
     "figures": [],
     "subparts": [],
@@ -1992,6 +2060,11 @@
      "He added masses to the mass hanger and measured the corresponding extension Δx",
      "of the wire using the vernier scale."
     ],
+    "paraBreaks": [
+     1,
+     2,
+     4
+    ],
     "figures": [],
     "subparts": [
      {
@@ -2001,6 +2074,9 @@
        "The student kept his feet away from the apparatus so that the masses could not",
        "fall on his feet.",
        "Explain one other safety precaution."
+      ],
+      "paraBreaks": [
+       2
       ],
       "figures": [
        {
@@ -2024,6 +2100,9 @@
        "Each time the student added more mass, Δx increased by a few mm.",
        "Explain why he should measure Δx using a vernier scale, instead of a metre rule."
       ],
+      "paraBreaks": [
+       1
+      ],
       "figures": []
      }
     ],
@@ -2043,6 +2122,9 @@
      "Deduce which material the wire was made from.",
      "original length of wire = 1.80 m",
      "diameter of wire = 0.17 mm"
+    ],
+    "paraBreaks": [
+     4
     ],
     "figures": [
      {
@@ -2252,7 +2334,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jan-Q18",
   "session": "January 2024",
   "sessionKey": "2024-jan",
@@ -2273,6 +2355,7 @@
     "A uniform door of width w is supported by two hinges, X and Y.",
     "X and Y are a vertical distance L apart as shown."
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -2285,6 +2368,7 @@
     "lines": [
      "State the conditions needed for the door to be in equilibrium."
     ],
+    "paraBreaks": [],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2024-jan/figures/Q18_f25.png",
@@ -2311,6 +2395,7 @@
     "lines": [
      "Give the meaning of the term centre of gravity."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2325,6 +2410,9 @@
      "The diagram shows the force acting on the door at each hinge.",
      "The mass of the door is 14.4 kg.",
      "The weight of the door causes a moment about each hinge."
+    ],
+    "paraBreaks": [
+     2
     ],
     "figures": [
      {
@@ -2362,6 +2450,9 @@
        "L = 1.60 m",
        "w = 0.85 m"
       ],
+      "paraBreaks": [
+       2
+      ],
       "figures": []
      },
      {
@@ -2373,6 +2464,9 @@
        "Hinge Y exerts a force F on the door at an angle θ to the vertical, as shown.",
        "Determine the force F and the angle θ.",
        "F ="
+      ],
+      "paraBreaks": [
+       2
       ],
       "figures": [
        {
@@ -2396,6 +2490,10 @@
        "An identical door is supported by hinges that are much closer together.",
        "Explain how a smaller value of L affects F and θ.",
        "You should consider moments about point X."
+      ],
+      "paraBreaks": [
+       1,
+       2
       ],
       "figures": []
      }

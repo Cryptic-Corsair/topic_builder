@@ -83,6 +83,7 @@ class Part:
     lines: List[str] = field(default_factory=list)
     subparts: List["Part"] = field(default_factory=list)
     figures: List[dict] = field(default_factory=list)
+    para_breaks: List[int] = field(default_factory=list)
     y0: float = 0.0
     page: int = 0
 
@@ -94,6 +95,7 @@ class Question:
     qtype: str          # mcq | written
     page_span: List[int]
     stem_rows: List[Row] = field(default_factory=list)
+    stem_para_breaks: List[int] = field(default_factory=list)
     stem_figures: List[dict] = field(default_factory=list)
     options: List[dict] = field(default_factory=list)
     options_figure: Optional[dict] = None
@@ -193,8 +195,9 @@ def parse_qp(path: str, out_dir: str, session_key: str):
             regions = []
             for c in FG.clusters_from_drawings(doc[pno], y0, y1):
                 keep, taken, fbb = FG.absorb_rows(seg, c, pno=pno)
-                if not taken and not (c.width >= 40 and c.height >= 24):
-                    continue
+                has_photo = FG.cluster_has_raster(doc[pno], c)
+                if not taken and not has_photo and not (c.width >= 40 and c.height >= 24):
+                    continue  # noise cluster (photos are always real content)
                 if q.qtype == "mcq" and opt_y is not None and fbb.y1 > opt_y - 6:
                     continue  # touches the options zone — handled separately
                 fbb = FG.clip_vs_prose(seg_p, taken, fbb, pno)
@@ -219,7 +222,8 @@ def parse_qp(path: str, out_dir: str, session_key: str):
                 newly = [r for r in seg if r.page == pno
                          and fbb2.intersects(fitz.Rect(r.x0, r.y0, r.x1, r.y1))
                          and not fbb.intersects(fitz.Rect(r.x0, r.y0, r.x1, r.y1))
-                         and len(r.text.strip()) < 40]
+                         and len(r.text.strip()) < 40
+                         and not FG.is_credit_text(r.text)]
                 fbb = fbb2
                 for r in seg:
                     if r.page != pno or " | " not in r.text:
@@ -246,12 +250,24 @@ def parse_qp(path: str, out_dir: str, session_key: str):
                 # the rect may have grown past drawings that now straddle its
                 # boundary (e.g. a 'Not to scale' box) — absorb them
                 fbb = FG.absorb_boundary_drawings(doc[pno], fbb)
+                # photo credit: never baked into the crop pixels — attach it
+                # as data (the renderer prints it under the figure) and trim
+                # the crop bottom above a credit line caught inside the rect
+                credit, credit_bb = FG.find_credit_below(doc[pno], fbb)
+                if credit and credit_bb.y0 < fbb.y1:
+                    trimmed = fitz.Rect(fbb.x0, fbb.y0, fbb.x1,
+                                        min(fbb.y1, credit_bb.y0 - 3))
+                    if trimmed.height >= 14 and trimmed.width >= 24:
+                        fbb = trimmed
                 fig_counter += 1
                 fpath = f"{out_dir}/figures/Q{qnum}_f{fig_counter}.png"
                 FG.crop_figure(doc, [(pno, fbb)], fpath)
-                q.stem_figures.append({"path": fpath, "page": pno + 1,
-                                       "rect": [round(v, 1) for v in fbb],
-                                       "position": "after"})
+                entry = {"path": fpath, "page": pno + 1,
+                         "rect": [round(v, 1) for v in fbb],
+                         "position": "after"}
+                if credit:
+                    entry["credit"] = credit
+                q.stem_figures.append(entry)
 
         # ---------- MCQ options
         if q.qtype == "mcq":
@@ -421,11 +437,51 @@ def _options_zone_rect(doc, zone: List[Row], full_width: bool = False) -> fitz.R
 
 # ---------------------------------------------------------------- written parts
 
+def _is_para_gap(a: Row, b: Row, figures: List[dict]) -> bool:
+    """Edexcel sets question text 14pt line-to-line but 24pt baseline-to-
+    baseline between sentence groups (measured bimodal across all five
+    source sessions: 303 hits at 14pt, 323 at 24pt). A 20-28pt gap on the
+    same page, with no figure occupying the band between the rows, marks a
+    paragraph break before b."""
+    if a.page != b.page:
+        return False
+    gap = b.y0 - a.y0
+    if not (20 <= gap <= 28):
+        return False
+    band = fitz.Rect(min(a.x0, b.x0), a.y1, max(a.x1, b.x1), b.y0)
+    if not band.is_empty and band.height > 0:
+        for f in figures:
+            if f.get("page", 0) - 1 != a.page:
+                continue
+            fr = fitz.Rect(f["rect"])
+            inter = fr & band
+            if not inter.is_empty and inter.get_area() > 2:
+                return False  # a figure already separates these rows
+    return True
+
+
+def _para_breaks_from_rows(rows: List[Row], figures: List[dict]) -> List[int]:
+    return [i for i in range(1, len(rows))
+            if _is_para_gap(rows[i - 1], rows[i], figures)]
+
+
 def _parse_parts(q: Question, seg: List[Row]):
     parts: List[Part] = []
     cur_part: Optional[Part] = None
     cur_sub: Optional[Part] = None
     first_part_row = None
+    # (page, y0) of the last row appended to the current part / subpart,
+    # for paragraph-gap detection (row i and line i are 1:1)
+    last_row: dict = {}
+
+    def append_line(target: Part, text: str, r: Row):
+        target.lines.append(text)
+        key = id(target)
+        prev = last_row.get(key)
+        if prev is not None and _is_para_gap(prev, r, q.stem_figures):
+            target.para_breaks.append(len(target.lines) - 1)
+        last_row[key] = r
+
     for r in seg:
         t = r.text.strip()
         mt = MARK_TOK_RE.match(t)
@@ -444,24 +500,27 @@ def _parse_parts(q: Question, seg: List[Row]):
                                 qwc=pm.group(1) == "*", y0=r.y0, page=r.page)
                 parts.append(cur_part)
                 cur_sub = None
+                last_row[id(cur_part)] = r
                 rest = t2[pm.end():]
                 sm = SUB_RE.match(rest)
                 if sm:
                     cur_sub = Part(label=sm.group(2), marks=None, qwc=False,
                                    y0=r.y0, page=r.page)
                     cur_part.subparts.append(cur_sub)
+                    last_row[id(cur_sub)] = r
                     rest = rest[sm.end():]
                 if rest.strip():
-                    (cur_sub or cur_part).lines.append(tidy_markers(rest.strip()))
+                    append_line(cur_sub or cur_part, tidy_markers(rest.strip()), r)
                 continue
             sm = SUB_RE.match(t2)
             if sm and cur_part is not None:
                 cur_sub = Part(label=sm.group(2), marks=None, qwc=False,
                                y0=r.y0, page=r.page)
                 cur_part.subparts.append(cur_sub)
+                last_row[id(cur_sub)] = r
                 rest = t2[sm.end():]
                 if rest.strip():
-                    cur_sub.lines.append(tidy_markers(rest.strip()))
+                    append_line(cur_sub, tidy_markers(rest.strip()), r)
                 continue
         # plain content row: belongs to the current part/subpart; rows before
         # any part label stay in the stem only
@@ -470,19 +529,25 @@ def _parse_parts(q: Question, seg: List[Row]):
             continue
         line = tidy_markers(line)
         if cur_sub is not None:
-            cur_sub.lines.append(line)
+            append_line(cur_sub, line, r)
         elif cur_part is not None:
-            cur_part.lines.append(line)
+            append_line(cur_part, line, r)
 
     if not parts:
         # no labeled parts at all -> single unlabeled part holds the body
-        lines = [tidy_markers(strip_dots(r.text)) for r in seg if strip_dots(r.text)]
-        q.parts = [Part(label=None, marks=q.total_marks, qwc=False, lines=lines)]
+        body = Part(label=None, marks=q.total_marks, qwc=False)
+        for r in seg:
+            text = tidy_markers(strip_dots(r.text))
+            if text:
+                append_line(body, text, r)
+        q.parts = [body]
         q.stem_rows = []
         return
     if first_part_row is not None:
         q.stem_rows = [r for r in seg
-                       if (r.page, r.y0) < (first_part_row.page, first_part_row.y0)]
+                       if (r.page, r.y0) < (first_part_row.page, first_part_row.y0)
+                       and r.text.strip()]
+    q.stem_para_breaks = _para_breaks_from_rows(q.stem_rows, q.stem_figures)
     q.parts = parts
 
 
@@ -586,8 +651,8 @@ def _share_context(questions: List[Question]):
         if not other or other is q:
             continue
         shared_rows = q.stem_rows[:-1]      # everything but q's own question line
-        shared_texts = [r.text for r in shared_rows]
         other.stem_rows = shared_rows + other.stem_rows
+        other.stem_para_breaks = _para_breaks_from_rows(other.stem_rows, q.figures)
         for f in q.figures:
             if f not in other.figures:
                 other.figures.append(dict(f))

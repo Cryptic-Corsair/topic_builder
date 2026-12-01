@@ -1,7 +1,7 @@
 [
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q1",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -23,6 +23,7 @@
     "The graph shows the relationship between stress and strain for the sample.",
     "Which of the following gives the Young modulus of the material?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2025-jan/figures/Q1_f1.png",
@@ -30,8 +31,8 @@
      "rect": [
       187.6,
       187.0,
-      369.91,
-      317.77
+      369.4,
+      321.1
      ],
      "position": "before",
      "afterLine": 2
@@ -100,7 +101,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q2",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -121,6 +122,7 @@
     "A coin and a feather are dropped from the same height, through air.",
     "Which row of the table is correct as the coin and feather fall to the ground?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -128,10 +130,10 @@
    "path": "/home/z/my-project/pipeline/bank/2025-jan/figures/Q2_options.png",
    "page": 3,
    "rect": [
-    62.31,
+    60.0,
     119.4,
-    467.31,
-    235.94
+    476.9,
+    235.5
    ]
   },
   "parts": [],
@@ -177,7 +179,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q3",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -198,6 +200,7 @@
     "A physical quantity can be either a scalar or a vector.",
     "Which row of the table is correct for acceleration and work done?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -205,10 +208,10 @@
    "path": "/home/z/my-project/pipeline/bank/2025-jan/figures/Q3_options.png",
    "page": 3,
    "rect": [
-    62.31,
+    60.0,
     346.7,
-    340.0,
-    463.24
+    349.4,
+    462.8
    ]
   },
   "parts": [],
@@ -254,7 +257,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q4",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -275,6 +278,7 @@
     "A spring is stretched beyond its elastic limit. The applied force is then removed.",
     "Which of the following describes the behaviour of the spring?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [
@@ -339,7 +343,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q5",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -361,6 +365,7 @@
     "The graph shows how the deceleration of the aeroplane varies with time.",
     "Which of the following does the shaded area on the graph represent?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2025-jan/figures/Q5_f4.png",
@@ -438,7 +443,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q6",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -460,6 +465,7 @@
     "A force 2F is applied to a second spring of stiffness 3k.",
     "Which of the following expressions gives the extension of the second spring?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -467,10 +473,10 @@
    "path": "/home/z/my-project/pipeline/bank/2025-jan/figures/Q6_options.png",
    "page": 5,
    "rect": [
-    62.31,
-    137.32,
-    136.54,
-    302.71
+    60.0,
+    135.4,
+    146.0,
+    303.5
    ]
   },
   "parts": [],
@@ -483,7 +489,7 @@
      "marks": 1,
      "markingPoints": [
       {
-       "text": "The only correct answer is A ( ^{2}/_{3} ∆x ) B is not correct because doubling the force does not give half the extension and three times the stiffness does not give three times the extension C is not correct because doubling the force does not give half the extension D is not correct because three times the stiffness does not give three times the extension",
+       "text": "The only correct answer is A 2/3∆x B is not correct because doubling the force does not give half the extension and three times the stiffness does not give three times the extension C is not correct because doubling the force does not give half the extension D is not correct because three times the stiffness does not give three times the extension",
        "marks": null,
        "guidance": [],
        "example": false,
@@ -516,7 +522,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q7",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -540,6 +546,7 @@
     "He plots height on the y-axis of his graph.",
     "Which row of the table is correct for the student’s graph?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -547,10 +554,10 @@
    "path": "/home/z/my-project/pipeline/bank/2025-jan/figures/Q7_options.png",
    "page": 5,
    "rect": [
-    62.31,
+    60.0,
     476.2,
-    425.0,
-    690.82
+    434.4,
+    690.4
    ]
   },
   "parts": [],
@@ -596,7 +603,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q8",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -617,6 +624,7 @@
     "Thevelocity-time graph for a train journey is shown.",
     "Which of the following expressions gives the distance travelled by the train in time 2t ?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2025-jan/figures/Q8_f7.png",
@@ -638,9 +646,9 @@
    "page": 6,
    "rect": [
     60.0,
-    299.67,
-    125.0,
-    465.44
+    298.9,
+    133.3,
+    465.0
    ]
   },
   "parts": [],
@@ -653,7 +661,7 @@
      "marks": 1,
      "markingPoints": [
       {
-       "text": "The only correct answer is D ( ^{5vt}/_{2} ) A is not correct because this gives the distance travelled at a constant velocity 2v for time 2t B is not correct because this gives twice the distance travelled C is not correct because 3ut / 2 is not the area under the graph",
+       "text": "The only correct answer is D 555 / 2 A is not correct because this gives the distance travelled at a constant velocity 2v for time 2t B is not correct because this gives twice the distance travelled C is not correct because 3ut / 2 is not the area under the graph",
        "marks": null,
        "guidance": [],
        "example": false,
@@ -686,7 +694,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q9",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -712,6 +720,7 @@
     "The object is accelerating upwards at 4 m s^{−2}.",
     "Which of the following gives the magnitude of the drag force in newtons?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2025-jan/figures/Q9_f9.png",
@@ -789,7 +798,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q10",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -811,6 +820,7 @@
     "The wire is held at an angle θ to the horizontal by two supports, as shown.",
     "Which of the following expressions gives the tension in the wire?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2025-jan/figures/Q10_f10.png",
@@ -855,7 +865,7 @@
      "marks": 1,
      "markingPoints": [
       {
-       "text": "The only correct answer is B ( ^{W}/_{(2sin θ)} ) A is not correct because W= 2 sin θ× tension C is not correct because T cos θ is the horizontal component of tension T D is not correct because T cos θ is the horizontal component of tension T Answer | Mark",
+       "text": "The only correct answer is B W / 2sin θ A is not correct because W= 2 sin θ× tension C is not correct because T cos θ is the horizontal component of tension T D is not correct because T cos θ is the horizontal component of tension T Answer | Mark",
        "marks": null,
        "guidance": [],
        "example": false,
@@ -890,7 +900,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q11",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -908,6 +918,7 @@
   "difficultyNote": "F = ma for people in a car",
   "stem": {
    "lines": [],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -923,6 +934,10 @@
      "force on the car is 460 N.",
      "Calculate the total mass of the people in the car.",
      "Total mass of people ="
+    ],
+    "paraBreaks": [
+     1,
+     3
     ],
     "figures": [],
     "subparts": [],
@@ -987,7 +1002,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q12",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -1005,6 +1020,7 @@
   "difficultyNote": "skier down 14 degree slope: suvat",
   "stem": {
    "lines": [],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2025-jan/figures/Q12_f11.png",
@@ -1032,6 +1048,9 @@
      "The resistive forces acting on the person are negligible.",
      "Calculate the speed of the person after moving 15 m down the slope.",
      "Speed ="
+    ],
+    "paraBreaks": [
+     3
     ],
     "figures": [],
     "subparts": [],
@@ -1117,7 +1136,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q13",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -1138,8 +1157,13 @@
     "An ‘escape lane’ can stop cars or trucks safely if the brakes stop working when moving",
     "downhill.",
     "The photograph shows an escape lane.",
+    "(Source: adapted from © Presse03)",
     "The escape lane is made of sand and is horizontal, as shown below. The resistive force",
     "of the sand on a vehicle reduces the kinetic energy of the vehicle."
+   ],
+   "paraBreaks": [
+    2,
+    4
    ],
    "figures": [
     {
@@ -1149,10 +1173,11 @@
       97.7,
       125.2,
       497.6,
-      345.5
+      326.2
      ],
      "position": "before",
-     "afterLine": 3
+     "afterLine": 3,
+     "credit": "(Source: adapted from © Presse03)"
     }
    ]
   },
@@ -1169,6 +1194,10 @@
      "comes to rest.",
      "Calculate the distance moved by the truck on the escape lane.",
      "Distance ="
+    ],
+    "paraBreaks": [
+     1,
+     3
     ],
     "figures": [
      {
@@ -1199,6 +1228,10 @@
      "The weight of a car is less than the weight of a truck.",
      "Explain how the deceleration of a car on the escape lane would compare with the",
      "deceleration of a truck."
+    ],
+    "paraBreaks": [
+     2,
+     3
     ],
     "figures": [],
     "subparts": [],
@@ -1279,7 +1312,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q14",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -1303,6 +1336,10 @@
     "conservation of linear momentum.",
     "Gliders A and B move towards each other and then collide."
    ],
+   "paraBreaks": [
+    2,
+    4
+   ],
    "figures": []
   },
   "options": [],
@@ -1315,6 +1352,7 @@
     "lines": [
      "State how Newton’s third law applies to the gliders during the collision."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1331,6 +1369,10 @@
      "The gliders stick together in the collision.",
      "A student predicts that the gliders will move to the left after the collision.",
      "Deduce whether the prediction is correct."
+    ],
+    "paraBreaks": [
+     3,
+     4
     ],
     "figures": [
      {
@@ -1431,7 +1473,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q15",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -1455,6 +1497,9 @@
     "horizontal, as shown.",
     "The gravitational potential energy of the water in the lake is used to generate",
     "electrical power."
+   ],
+   "paraBreaks": [
+    1
    ],
    "figures": [
     {
@@ -1483,6 +1528,9 @@
      "The density of the water in the lake is 1100 kg m^{−3}.",
      "Show that the power transferred by the water in each pipe is about 88 MW."
     ],
+    "paraBreaks": [
+     2
+    ],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1498,6 +1546,10 @@
      "As water moves through the 4 pipes to the generator, the total power wasted is 256 MW.",
      "Calculate the efficiency of the power station.",
      "Efficiency ="
+    ],
+    "paraBreaks": [
+     1,
+     2
     ],
     "figures": [],
     "subparts": [],
@@ -1634,7 +1686,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q16",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -1656,6 +1708,9 @@
     "and the balance is used to measure a fixed portion of rice.",
     "When the dish contains one portion of rice, the balance is in equilibrium, as shown."
    ],
+   "paraBreaks": [
+    2
+   ],
    "figures": []
   },
   "options": [],
@@ -1668,6 +1723,7 @@
     "lines": [
      "State the conditions needed for an object to be in equilibrium."
     ],
+    "paraBreaks": [],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2025-jan/figures/Q16_f16.png",
@@ -1699,6 +1755,11 @@
      "You should include a calculation of the weight of 1 portion of rice.",
      "weight of beam = 3.1 N",
      "weight of empty dish = 0.64 N"
+    ],
+    "paraBreaks": [
+     2,
+     3,
+     5
     ],
     "figures": [],
     "subparts": [],
@@ -1807,7 +1868,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q17",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -1830,6 +1891,9 @@
     "A sample of the rope is tested to make sure that the rope will not break when a ship",
     "is pulled."
    ],
+   "paraBreaks": [
+    2
+   ],
    "figures": []
   },
   "options": [],
@@ -1843,6 +1907,9 @@
      "The original length of the sample was 36.8 m.",
      "Calculate the strain in the sample when the length of the sample increased to 38.1 m.",
      "Strain ="
+    ],
+    "paraBreaks": [
+     1
     ],
     "figures": [],
     "subparts": [],
@@ -1858,6 +1925,7 @@
      "The stress-strain graph for the sample is shown.",
      "Stress / MPa 100"
     ],
+    "paraBreaks": [],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2025-jan/figures/Q17_f17.png",
@@ -1881,6 +1949,9 @@
        "Determine the force applied to the sample when the strain was 0.025",
        "Force ="
       ],
+      "paraBreaks": [
+       1
+      ],
       "figures": []
      },
      {
@@ -1890,6 +1961,7 @@
        "Explain how the area under the stress-strain graph and the volume of the sample",
        "can be used to determine the energy stored."
       ],
+      "paraBreaks": [],
       "figures": []
      }
     ],
@@ -2015,7 +2087,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q18",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -2035,6 +2107,7 @@
    "lines": [
     "A small, remotely controlled submarine is used to explore the sea."
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -2052,15 +2125,16 @@
      "Magnitude of resultant force =",
      "Angle of resultant force to horizontal ="
     ],
+    "paraBreaks": [],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2025-jan/figures/Q18_f18.png",
       "page": 22,
       "rect": [
        224.5,
-       125.32,
-       467.19,
-       178.02
+       123.4,
+       466.7,
+       177.4
       ],
       "position": "before",
       "afterLine": 2
@@ -2089,6 +2163,7 @@
     "qwc": false,
     "lines": [
      "A crane on a ship can lift the submarine out of the sea, as shown.",
+     "(Source: adapted from © PJF Military Collection/Alamy Stock Photo)",
      "The submarine is initially completely underwater and at rest just below the surface.",
      "A cable from the crane is attached to the submarine, so that the cable is vertical.",
      "The crane pulls on the cable. The submarine moves vertically upwards at a constant",
@@ -2096,6 +2171,12 @@
      "Explain how the tension in the cable changes as the submarine moves from below",
      "the surface of the water to being completely out of the water.",
      "You should assume the drag force on the submarine is negligible."
+    ],
+    "paraBreaks": [
+     2,
+     4,
+     6,
+     8
     ],
     "figures": [
      {
@@ -2105,10 +2186,11 @@
        138.0,
        85.9,
        525.3,
-       259.6
+       241.9
       ],
       "position": "before",
-      "afterLine": 1
+      "afterLine": 1,
+      "credit": "(Source: adapted from © PJF Military Collection/Alamy Stock Photo)"
      }
     ],
     "subparts": [],
@@ -2205,7 +2287,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q19",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -2229,6 +2311,9 @@
     "A ship was a horizontal distance of 15 km from the launch site, as shown. The projectile",
     "passed over the ship."
    ],
+   "paraBreaks": [
+    3
+   ],
    "figures": []
   },
   "options": [],
@@ -2239,6 +2324,7 @@
     "marks": null,
     "qwc": false,
     "lines": [],
+    "paraBreaks": [],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2025-jan/figures/Q19_f21.png",
@@ -2260,6 +2346,9 @@
        "Show that the projectile was vertically above the ship about 30 s after launch.",
        "You should ignore the effects of air resistance."
       ],
+      "paraBreaks": [
+       1
+      ],
       "figures": []
      },
      {
@@ -2269,6 +2358,9 @@
        "Determine the height above sea level of the projectile as it passed over the ship.",
        "You should ignore the effects of air resistance.",
        "Height above sea level ="
+      ],
+      "paraBreaks": [
+       1
       ],
       "figures": []
      }
@@ -2289,6 +2381,11 @@
      "in the sea increased to a maximum value and then decreased.",
      "Explain why the horizontal distance travelled reached a maximum value.",
      "You should consider the components of the initial velocity."
+    ],
+    "paraBreaks": [
+     2,
+     4,
+     5
     ],
     "figures": [],
     "subparts": [],
@@ -2429,7 +2526,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2025-jan-Q20",
   "session": "January 2025",
   "sessionKey": "2025-jan",
@@ -2450,6 +2547,7 @@
     "A student determined the terminal velocity of a metal sphere falling through a container",
     "of oil."
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -2462,6 +2560,9 @@
     "lines": [
      "The student released the sphere from rest in the oil.",
      "Explain why the sphere reached terminal velocity."
+    ],
+    "paraBreaks": [
+     1
     ],
     "figures": [],
     "subparts": [],
@@ -2477,6 +2578,7 @@
      "The student measured the time taken for the sphere to fall through 0.45 m of the oil",
      "at terminal velocity."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [
      {
@@ -2489,6 +2591,10 @@
        "radius of sphere = 0.90 × 10^{−3} m",
        "viscosity of oil = 2.1 × 10^{−1} Pa s",
        "Viscous drag force ="
+      ],
+      "paraBreaks": [
+       1,
+       2
       ],
       "figures": []
      },
@@ -2504,6 +2610,11 @@
        "Stokes’ law applied.",
        "Explain how the time takenfor the second sphere to fall through 0.45 m at",
        "terminal velocity compares with the time takenfor the original sphere."
+      ],
+      "paraBreaks": [
+       2,
+       4,
+       6
       ],
       "figures": []
      }
