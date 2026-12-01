@@ -158,7 +158,53 @@ def run_session(key: str, records: List[dict], doc) -> dict:
     if cov["missing"]:
         for m in cov["examples"][:5]:
             warn(f"uncovered row: {m}")
+
+    # ---- QP raster coverage: every photo must be captured by a figure crop
+    # (regression gate for the 2024-oct Q14 strobe-photo loss)
+    lost = _raster_coverage(records, doc)
+    check("raster_coverage", not lost, f"{lost[:3]}")
     return qa
+
+
+def _raster_coverage(records: List[dict], doc) -> List[str]:
+    """Every content raster image between the first and last question page
+    must be covered (>= 85%) by some figure crop rect — a lost photo is a
+    hard build failure, not a warning."""
+    if doc is None:
+        return []
+    fig_rects = []
+    for rec in records:
+        figs = list(rec["stem"]["figures"])
+        for p in rec["parts"]:
+            figs += p["figures"]
+            for s in p["subparts"]:
+                figs += s.get("figures", [])
+        if rec["optionsFigure"]:
+            figs.append(rec["optionsFigure"])
+        for f in figs:
+            if f.get("page") and f.get("rect"):
+                fig_rects.append((f["page"] - 1, fitz.Rect(f["rect"])))
+    if not fig_rects:
+        return []
+    first_page = min(p for p, _ in fig_rects)
+    last_page = max(p for p, _ in fig_rects)
+    missing = []
+    for pno in range(first_page, last_page + 1):
+        page = doc[pno]
+        pa = page.rect.width * page.rect.height
+        for im in page.get_image_info():
+            bb = fitz.Rect(im["bbox"])
+            if bb.x1 < 44 or bb.x0 > 555:          # margin furniture strips
+                continue
+            if bb.width < 8 or bb.height < 8:
+                continue
+            if bb.get_area() > 0.55 * pa:           # page furniture
+                continue
+            covered = any(p == pno and (r & bb).get_area() > 0.85 * bb.get_area()
+                          for p, r in fig_rects)
+            if not covered:
+                missing.append(f"p{pno + 1} raster {[round(v, 1) for v in bb]}")
+    return missing
 
 
 def _text_coverage(key: str, records: List[dict]) -> dict:

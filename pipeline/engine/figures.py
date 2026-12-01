@@ -7,6 +7,14 @@ Improvements over v1:
   * "Not to scale" captions are absorbed into the figure they belong to
   * MCQ option-table crops include the column-header band above the letters
   * crop containment is validated (no clipped drawings / raster images)
+
+v2.1 (photo & credit correctness):
+  * clusters that contain a raster PHOTO are never discarded — photos are
+    always real content (the 2024-oct Q14 strope photo, a 32pt-wide strip,
+    was previously dropped by the "no absorbed text and width < 40" rule)
+  * "(Source: © …)" photo-credit rows are never absorbed into crop pixels;
+    they are attached to the figure entry as data (renderer prints them as
+    text under the photo, like the real booklet)
 """
 import re
 from dataclasses import dataclass
@@ -17,6 +25,7 @@ import fitz
 from .spans import Row
 
 NOT_TO_SCALE_RE = re.compile(r"^(not to scale|n\.?b\.? not to scale)\.?$',?", re.I)
+CREDIT_RE = re.compile(r"^\(?source\b|^adapted from\b", re.I)
 
 
 @dataclass
@@ -69,6 +78,12 @@ def clusters_from_drawings(page, y0: float, y1: float, x_range=(34, 555)):
         rects.append(bb)
     if not rects:
         return []
+    # raster bbs seen before clustering: clusters covering one are exempt
+    # from the minimum-size filter (narrow strobe-photo strips are real)
+    raster_bbs = [fitz.Rect(im["bbox"]) for im in page.get_image_info()
+                  if 34 < im["bbox"][0] and im["bbox"][2] < 555
+                  and im["bbox"][2] - im["bbox"][0] >= 8
+                  and im["bbox"][3] - im["bbox"][1] >= 8]
     gap = 9.0
     changed = True
     while changed:
@@ -86,9 +101,17 @@ def clusters_from_drawings(page, y0: float, y1: float, x_range=(34, 555)):
             if not merged:
                 out.append(fitz.Rect(r))
         rects = out
+
+    def covers_raster(r: fitz.Rect) -> bool:
+        for bb in raster_bbs:
+            inter = bb & r
+            if not inter.is_empty and inter.get_area() > 0.5 * bb.get_area():
+                return True
+        return False
+
     result = []
     for r in rects:
-        if r.width < 24 or r.height < 14:
+        if (r.width < 24 or r.height < 14) and not covers_raster(r):
             continue
         if r.y0 > 742 and r.x0 > 430:
             continue  # "Turn over" box
@@ -112,6 +135,62 @@ def _row_rect(r) -> fitz.Rect:
     return fitz.Rect(r.x0, r.y0, r.x1, r.y1)
 
 
+def cluster_has_raster(page, rect, min_side: float = 8.0) -> bool:
+    """True when the cluster covers a real raster image (a photo).
+
+    Photos are always genuine content: the 2024-oct Q14 strobe photo is a
+    32pt-wide strip that the old 'no absorbed text and w < 40' rule threw
+    away. Any cluster that mostly covers a raster >= min_side is kept."""
+    r = fitz.Rect(rect)
+    for im in page.get_image_info():
+        bb = fitz.Rect(im["bbox"])
+        if bb.x1 < 34 or bb.x0 > 555:
+            continue
+        if bb.width < min_side or bb.height < min_side:
+            continue
+        if bb.get_area() > 0.55 * page.rect.width * page.rect.height:
+            continue  # page furniture
+        inter = bb & r
+        if not inter.is_empty and inter.get_area() > 0.5 * bb.get_area():
+            return True
+    return False
+
+
+def is_credit_text(t: str) -> bool:
+    """Photo credit line: '(Source: © …)' / '(Source: adapted from …)'."""
+    t = t.strip()
+    return "©" in t or bool(CREDIT_RE.match(t))
+
+
+def find_credit_below(page, rect, max_rise: float = 45.0, look_into: float = 40.0):
+    """The photo-credit text line at the bottom of / just below a figure rect.
+
+    Returns (text, line_rect) of the nearest credit whose top sits within
+    [rect.y1 - look_into, rect.y1 + max_rise] and horizontally overlaps the
+    rect.  `look_into` matters because raster photos often carry a white
+    bottom margin that the credit is typeset ON (2025-jun Q18: image ends
+    y 287.0, credit top y 277.9) — those credits are trimmed out of the crop."""
+    d = page.get_text("dict")
+    best = None
+    for b in d.get("blocks", []):
+        if b.get("type", 0) != 0:
+            continue
+        for ln in b.get("lines", []):
+            lb = fitz.Rect(ln["bbox"])
+            txt = "".join(s["text"] for s in ln["spans"]).strip()
+            if not txt or not is_credit_text(txt):
+                continue
+            if lb.y0 < rect.y1 - look_into or lb.y0 > rect.y1 + max_rise:
+                continue
+            if min(lb.x1, rect.x1) - max(lb.x0, rect.x0) <= 2:
+                continue
+            if best is None or lb.y0 < best[1].y0:
+                best = (txt, lb)
+    if best is None:
+        return None, None
+    return best
+
+
 def absorb_rows(rows: List[Row], bbox: fitz.Rect, pno: int):
     """Rows absorbed into a figure: same page, intersecting the bbox
     (2-pass expansion), excluding prose-heavy rows and structural labels."""
@@ -132,6 +211,8 @@ def absorb_rows(rows: List[Row], bbox: fitz.Rect, pno: int):
                 continue  # structural labels
             if re.match(r"^\(\d+\)$", t):
                 continue  # mark tokens
+            if is_credit_text(t):
+                continue  # photo credits print as text, never crop pixels
             content_w = 500
             wide = (rr.x1 - rr.x0) > 0.72 * content_w and len(r.text.strip()) > 40
             fully = ex.contains(rr)

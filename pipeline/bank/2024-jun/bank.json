@@ -1,7 +1,7 @@
 [
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q1",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -23,6 +23,7 @@
     "water at a rate of 180 kW and wastes energy at a rate of 60 kW.",
     "Which of the following expressions gives the efficiency of the engine?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -32,8 +33,8 @@
    "rect": [
     60.0,
     214.9,
-    128.08,
-    344.9
+    137.3,
+    344.5
    ]
   },
   "parts": [],
@@ -79,7 +80,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q2",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -100,6 +101,7 @@
     "The graph shows how the velocity of an object varies with time.",
     "Which of the following describes the motion of the object?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q2_f2.png",
@@ -177,7 +179,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q3",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -199,6 +201,7 @@
     "Which row of the table states the conditions which must be met for Stokes’ law",
     "to apply?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -206,10 +209,10 @@
    "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q3_options.png",
    "page": 3,
    "rect": [
-    62.31,
+    60.0,
     131.0,
-    393.85,
-    247.54
+    403.2,
+    247.1
    ]
   },
   "parts": [],
@@ -255,7 +258,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q4",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -275,6 +278,7 @@
    "lines": [
     "Which of the following expressions gives a vector quantity?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [
@@ -339,7 +343,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q5",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -362,6 +366,7 @@
     "shows how the length of the spring changes as the student increases the force from zero to a magnitude R.",
     "5 Which of the following expressions gives the stiffness of the spring?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q5_f4.png",
@@ -383,9 +388,9 @@
    "page": 4,
    "rect": [
     60.0,
-    379.53,
-    135.77,
-    514.92
+    375.3,
+    144.6,
+    514.4
    ]
   },
   "parts": [],
@@ -431,7 +436,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q6",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -455,6 +460,9 @@
     "6 Which of the following expressions gives the work done stretching the spring from its",
     "original length p to length q?"
    ],
+   "paraBreaks": [
+    1
+   ],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q5_f4.png",
@@ -476,9 +484,9 @@
    "page": 4,
    "rect": [
     60.0,
-    605.22,
-    165.77,
-    735.99
+    603.3,
+    174.1,
+    735.5
    ]
   },
   "parts": [],
@@ -524,7 +532,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q7",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -544,6 +552,7 @@
    "lines": [
     "Which of the following describes the centre of gravity of an object?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [
@@ -608,7 +617,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q8",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -632,6 +641,7 @@
     "The student calculates a value of g that is greater than 9.81 m s^{–2}.",
     "Which of the following could be an explanation for the student’s result?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [
@@ -696,7 +706,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q9",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -722,6 +732,7 @@
     "The second wire had a larger extension before breaking.",
     "Which of the following produced this result?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q9_f7.png",
@@ -799,7 +810,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q10",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -822,6 +833,7 @@
     "Which of the following expressions gives the magnitude of the drag force, in N, on",
     "the ship?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [
@@ -888,7 +900,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q11",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -909,6 +921,7 @@
     "A train moves up an inclined track at constant velocity. The train moves through a",
     "vertical height of 25 m."
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -921,6 +934,9 @@
     "lines": [
      "Show that the gravitational potential energy gained by the train is about 400 MJ.",
      "mass of train = 1.7 × 10^{6} kg"
+    ],
+    "paraBreaks": [
+     1
     ],
     "figures": [],
     "subparts": [],
@@ -937,6 +953,9 @@
      "move through the vertical height of 25 m.",
      "Calculate the work done by the engine against resistive forces.",
      "Work done ="
+    ],
+    "paraBreaks": [
+     2
     ],
     "figures": [],
     "subparts": [],
@@ -1024,7 +1043,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q12",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -1049,6 +1068,9 @@
     "as shown.",
     "The block of ice has a horizontal cross-sectional area of 3500 m^{2}."
    ],
+   "paraBreaks": [
+    3
+   ],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q12_f8.png",
@@ -1060,7 +1082,8 @@
       322.4
      ],
      "position": "before",
-     "afterLine": 2
+     "afterLine": 2,
+     "credit": "(Source: © Doug Allan / Science Photo Library)"
     },
     {
      "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q12_f9.png",
@@ -1088,6 +1111,9 @@
      "density of seawater = 1.03 × 10^{3} kg m^{–3}",
      "Weight of block ="
     ],
+    "paraBreaks": [
+     1
+    ],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1102,6 +1128,9 @@
      "An identical block of ice floats in water of a lower density than the seawater in (a).",
      "A larger volume of this block is below the surface of the water.",
      "Explain why."
+    ],
+    "paraBreaks": [
+     2
     ],
     "figures": [],
     "subparts": [],
@@ -1189,7 +1218,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q13",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -1212,6 +1241,9 @@
     "car B, as shown.",
     "At this instant, car B has a velocity of 93 m s^{–1}. Car B is accelerating with a constant",
     "acceleration of 14 m s^{–2}."
+   ],
+   "paraBreaks": [
+    1
    ],
    "figures": [
     {
@@ -1238,6 +1270,7 @@
     "lines": [
      "Show that car A and car B are side by side after a time of about 1.1 s."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1251,6 +1284,9 @@
     "lines": [
      "At the instant shown, car A is 100 m from the finish line.",
      "Deduce whether car A reaches the finish line before car B."
+    ],
+    "paraBreaks": [
+     1
     ],
     "figures": [],
     "subparts": [],
@@ -1345,7 +1381,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q14",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -1365,6 +1401,7 @@
    "lines": [
     "A grain of sand quickly reaches terminal velocity when it falls into water."
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -1377,6 +1414,7 @@
     "lines": [
      "State why the grain of sand reaches terminal velocity."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1397,6 +1435,11 @@
      "viscosity of water = 1.2 × 10^{–3} Pa s",
      "diameter of grain of sand = 1.5 × 10^{–3} m"
     ],
+    "paraBreaks": [
+     2,
+     4,
+     6
+    ],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1411,6 +1454,7 @@
      "Explain how the temperature of the water affects the terminal velocity of a grain of",
      "sand if Stokes’ law does apply."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1513,7 +1557,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q15",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -1538,6 +1582,10 @@
     "0.691 m s^{–1}, as shown.",
     "Before collision",
     "After collision"
+   ],
+   "paraBreaks": [
+    2,
+    3
    ],
    "figures": [
     {
@@ -1564,15 +1612,16 @@
     "lines": [
      "Show that the velocity of ball A immediately after the collision is about 0.05 m s^{–1}."
     ],
+    "paraBreaks": [],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q15_f12.png",
       "page": 14,
       "rect": [
        131.8,
-       325.64,
-       464.11,
-       379.87
+       324.1,
+       463.5,
+       379.6
       ],
       "position": "before",
       "afterLine": 0
@@ -1593,6 +1642,9 @@
      "Determine the decrease in total kinetic energy during the collision.",
      "Decrease in total kinetic energy =  J"
     ],
+    "paraBreaks": [
+     2
+    ],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1606,6 +1658,9 @@
     "lines": [
      "During the collision there is a resultant force on ball B from ball A.",
      "Explain, in terms of Newton’s laws, why ball A decelerates during the collision."
+    ],
+    "paraBreaks": [
+     1
     ],
     "figures": [],
     "subparts": [],
@@ -1716,7 +1771,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q16",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -1736,6 +1791,7 @@
    "lines": [
     "A student carried out an experiment to determine the Young modulus of copper."
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -1754,6 +1810,11 @@
      "Describe the other measurements that need to be made using this apparatus and how",
      "they will be used to determine the Young modulus of copper.",
      "You should define the meanings of any symbols you use."
+    ],
+    "paraBreaks": [
+     2,
+     5,
+     7
     ],
     "figures": [
      {
@@ -1784,6 +1845,10 @@
      "length of wire = 2.5 m",
      "Young modulus of copper = 1.1 × 10^{11} Pa",
      "Extension ="
+    ],
+    "paraBreaks": [
+     1,
+     2
     ],
     "figures": [],
     "subparts": [],
@@ -1865,7 +1930,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q17",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -1889,6 +1954,10 @@
     "The stone leaves the child’s hand at a height of 1.25 m above the surface of the water,",
     "as shown."
    ],
+   "paraBreaks": [
+    2,
+    3
+   ],
    "figures": []
   },
   "options": [],
@@ -1902,6 +1971,7 @@
      "Show that the vertical component of the stone’s initial velocity is about 5 m s^{–1} and",
      "that the horizontal component is about 4 m s^{–1}."
     ],
+    "paraBreaks": [],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q17_f14.png",
@@ -1929,6 +1999,7 @@
      "Show that the greatest height above the surface of the water reached by the stone is",
      "about 3 m."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1944,6 +2015,7 @@
      "as shown.",
      "Deduce whether the stone thrown by the child lands inside the tyre."
     ],
+    "paraBreaks": [],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q17_f15.png",
@@ -2109,7 +2181,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q18",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -2131,6 +2203,9 @@
     "Forces P and Q act on the bridge from the columns. The centre of gravity of the bridge",
     "is at its centre. At a particular time the lorry is 35 m from point X.",
     "A simplified diagram showing the positions of the forces on the bridge is shown below."
+   ],
+   "paraBreaks": [
+    3
    ],
    "figures": [
     {
@@ -2162,6 +2237,10 @@
      "P =",
      "Q ="
     ],
+    "paraBreaks": [
+     1,
+     2
+    ],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q18_f17.png",
@@ -2188,6 +2267,7 @@
     "lines": [
      "Explain why force Q increases as the lorry moves across the bridge."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2344,7 +2424,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-jun-Q19",
   "session": "June 2024",
   "sessionKey": "2024-jun",
@@ -2366,6 +2446,9 @@
     "A person hangs from a wire attached to a wheel, as shown. The wheel can move along",
     "the cable. The wheel moves the person along the cable."
    ],
+   "paraBreaks": [
+    1
+   ],
    "figures": []
   },
   "options": [],
@@ -2379,6 +2462,9 @@
      "In the position shown, the person is accelerating.",
      "Complete the free-body force diagram below to show the three forces acting on the",
      "person in this position."
+    ],
+    "paraBreaks": [
+     1
     ],
     "figures": [
      {
@@ -2407,6 +2493,7 @@
      "At a particular instant, the tension in the cable is 1200 N and the angle formed by the",
      "cable at the wheel is 144°, as shown."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [
      {
@@ -2415,6 +2502,7 @@
       "lines": [
        "Show, by calculation, that the force on the wheel from the cable is about 740 N."
       ],
+      "paraBreaks": [],
       "figures": [
        {
         "path": "/home/z/my-project/pipeline/bank/2024-jun/figures/Q19_f19.png",
@@ -2454,6 +2542,11 @@
        "You should ignore the weight of the wheel.",
        "Resultant force on the wheel ="
       ],
+      "paraBreaks": [
+       1,
+       3,
+       5
+      ],
       "figures": []
      }
     ],
@@ -2471,6 +2564,9 @@
      "The people are initially at rest at the high point.",
      "Explain why the speeds of people with different masses are always about the same",
      "when they reach the low point."
+    ],
+    "paraBreaks": [
+     2
     ],
     "figures": [],
     "subparts": [],

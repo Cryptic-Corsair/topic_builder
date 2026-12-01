@@ -1,7 +1,7 @@
 [
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q1",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -21,6 +21,7 @@
    "lines": [
     "Which of the following units is equivalent to the watt?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [
@@ -85,7 +86,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q2",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -105,6 +106,7 @@
    "lines": [
     "Which row of the table gives two vector quantities?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -114,8 +116,8 @@
    "rect": [
     60.0,
     343.4,
-    306.54,
-    438.78
+    315.9,
+    438.4
    ]
   },
   "parts": [],
@@ -161,7 +163,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q3",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -182,6 +184,7 @@
     "The displacement-time graph for a person running a race is shown.",
     "Which of the following gives the average velocity of the person?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q3_f2.png",
@@ -259,7 +262,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q4",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -281,6 +284,7 @@
     "Which of the following forms a Newton’s third law pair of forces with the weight of the",
     "cable car?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q4_f3.png",
@@ -292,7 +296,8 @@
       243.2
      ],
      "position": "before",
-     "afterLine": 1
+     "afterLine": 1,
+     "credit": "(Source: © zefart/Getty Images)"
     }
    ]
   },
@@ -358,7 +363,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q5",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -380,6 +385,7 @@
     "the box.",
     "Which of the following is a reason why the speed of the box is constant?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -388,9 +394,9 @@
    "page": 4,
    "rect": [
     60.0,
-    504.05,
-    491.92,
-    676.36
+    502.9,
+    504.9,
+    677.3
    ]
   },
   "parts": [],
@@ -436,7 +442,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q6",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -461,6 +467,7 @@
     "Which of the following expressions gives the power input to the moving staircase",
     "in watts?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -468,10 +475,10 @@
    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q6_options.png",
    "page": 5,
    "rect": [
-    62.31,
-    183.35,
-    171.54,
-    355.66
+    60.0,
+    182.2,
+    181.2,
+    355.1
    ]
   },
   "parts": [],
@@ -517,7 +524,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q7",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -538,6 +545,7 @@
     "A student applies a force to stretch a thin metal wire.",
     "Which of the following describes the wire at the elastic limit?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [
@@ -602,7 +610,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q8",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -628,6 +636,7 @@
     "Which of the following expressions gives the velocity of the ball of mass 3m after",
     "being hit?"
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -637,8 +646,8 @@
    "rect": [
     60.0,
     202.9,
-    125.77,
-    350.59
+    135.3,
+    351.5
    ]
   },
   "parts": [],
@@ -684,7 +693,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q9",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -709,6 +718,7 @@
     "Which of the following expressions gives the forwards component of the total force of",
     "the boats on the ship?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q9_f7.png",
@@ -786,7 +796,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q10",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -812,15 +822,16 @@
     "The weight of the wood is negligible.",
     "Which of the following expressions is equal to W?"
    ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q10_f8.png",
      "page": 7,
      "rect": [
       151.2,
-      151.9,
-      444.28,
-      215.36
+      146.9,
+      444.1,
+      214.9
      ],
      "position": "before",
      "afterLine": 4
@@ -832,10 +843,10 @@
    "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q10_options.png",
    "page": 7,
    "rect": [
-    62.31,
-    305.12,
-    152.31,
-    479.74
+    60.0,
+    303.2,
+    161.3,
+    480.7
    ]
   },
   "parts": [],
@@ -883,7 +894,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q11",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -901,6 +912,7 @@
   "difficultyNote": "vector triangle of perpendicular forces",
   "stem": {
    "lines": [],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q11_f10.png",
@@ -949,6 +961,7 @@
      "Determine the magnitude of the resultant force using a scaled vector diagram.",
      "Magnitude of resultant force =  N"
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1005,7 +1018,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q12",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -1023,6 +1036,7 @@
   "difficultyNote": "spring: delta-F = k delta-x",
   "stem": {
    "lines": [],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -1037,6 +1051,10 @@
      "The student applies a force of 7.0 N to stretch the spring.",
      "Calculate the new length of the spring.",
      "New length ="
+    ],
+    "paraBreaks": [
+     1,
+     2
     ],
     "figures": [],
     "subparts": [],
@@ -1094,7 +1112,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q13",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -1116,6 +1134,9 @@
     "stands on the pedal.",
     "The lever is at an angle θ to the horizontal, as shown."
    ],
+   "paraBreaks": [
+    2
+   ],
    "figures": []
   },
   "options": [],
@@ -1130,6 +1151,9 @@
      "W = 580 N",
      "length of lever = 0.21 m",
      "Moment ="
+    ],
+    "paraBreaks": [
+     1
     ],
     "figures": [
      {
@@ -1159,6 +1183,10 @@
      "F is proportional to the moment of W about the pivot.",
      "Explain how F changes as θ increases from 0° to 90°.",
      "You do not need to do any calculations."
+    ],
+    "paraBreaks": [
+     2,
+     3
     ],
     "figures": [
      {
@@ -1259,7 +1287,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q14",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -1284,6 +1312,9 @@
     "different heights in the photograph, as shown.",
     "For each flash of light, the student determined the distance fallen by the ball."
    ],
+   "paraBreaks": [
+    3
+   ],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f15.png",
@@ -1296,6 +1327,19 @@
      ],
      "position": "before",
      "afterLine": 2
+    },
+    {
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f16.png",
+     "page": 12,
+     "rect": [
+      281.6,
+      339.0,
+      313.7,
+      487.8
+     ],
+     "position": "before",
+     "afterLine": 5,
+     "credit": "(Source: © sciencephotos/Alamy Stock Photo)"
     }
    ]
   },
@@ -1315,6 +1359,10 @@
      "Explain how the smaller duration of each flash from the laboratory strobe affected",
      "the uncertainty in the measurement of the distance fallen."
     ],
+    "paraBreaks": [
+     2,
+     5
+    ],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1329,6 +1377,7 @@
      "The student recorded the distances s fallen by the ball and corresponding values of",
      "the time t."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [
      {
@@ -1337,6 +1386,7 @@
       "lines": [
        "Explain why a graph of s against t^{2} gives a straight line."
       ],
+      "paraBreaks": [],
       "figures": []
      },
      {
@@ -1347,9 +1397,10 @@
        "Determine the acceleration of free fall, g, using the student’s graph.",
        "g ="
       ],
+      "paraBreaks": [],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f16.png",
+        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f17.png",
         "page": 13,
         "rect": [
          144.1,
@@ -1464,7 +1515,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q15",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -1485,6 +1536,9 @@
     "In a high jump competition, athletes jump over a bar.",
     "An athlete has a weight of 680 N."
    ],
+   "paraBreaks": [
+    1
+   ],
    "figures": []
   },
   "options": [],
@@ -1499,6 +1553,10 @@
      "Explain why the athlete accelerates upwards.",
      "Your answer should refer to Newton’s third law."
     ],
+    "paraBreaks": [
+     1,
+     2
+    ],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1512,6 +1570,7 @@
     "lines": [
      "The athlete moves horizontally as he passes over the bar."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [
      {
@@ -1520,6 +1579,9 @@
       "lines": [
        "The kinetic energy of the athlete is 409 J.",
        "Show that the athlete has a horizontal speed of about 3.4 m s^{−1}."
+      ],
+      "paraBreaks": [
+       1
       ],
       "figures": []
      },
@@ -1532,6 +1594,9 @@
        "Calculate the velocity of the athlete as he lands.",
        "Magnitude of velocity =",
        "Angle from vertical ="
+      ],
+      "paraBreaks": [
+       2
       ],
       "figures": []
      }
@@ -1712,7 +1777,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q16",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -1736,15 +1801,18 @@
     "vertical position of the hydrometer in the liquid, as shown.",
     "A student placed the hydrometer in a sample of pure water."
    ],
+   "paraBreaks": [
+    2
+   ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f17.png",
+     "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f18.png",
      "page": 16,
      "rect": [
       63.4,
-      141.52,
-      532.25,
-      311.9
+      136.9,
+      531.8,
+      312.2
      ],
      "position": "before",
      "afterLine": 4
@@ -1762,6 +1830,7 @@
      "Complete the free-body diagram below to show the forces acting on a hydrometer",
      "when floating in water at equilibrium."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1778,6 +1847,10 @@
      "At equilibrium, the vertical position of the hydrometer was higher in the seawater",
      "than in the pure water, as shown."
     ],
+    "paraBreaks": [
+     1,
+     2
+    ],
     "figures": [],
     "subparts": [
      {
@@ -1787,9 +1860,10 @@
        "Explain why the vertical position of the hydrometer was higher in the seawater",
        "than in the pure water."
       ],
+      "paraBreaks": [],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f18.png",
+        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f19.png",
         "page": 17,
         "rect": [
          61.3,
@@ -1813,6 +1887,9 @@
        "density of seawater = 1025 kg m^{−3}",
        "x = 1.23 cm",
        "Change in vertical position ="
+      ],
+      "paraBreaks": [
+       2
       ],
       "figures": []
      }
@@ -1939,7 +2016,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q17",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -1966,6 +2043,10 @@
     "At Position B the student is in equilibrium.",
     "At Position C the rope has maximum extension."
    ],
+   "paraBreaks": [
+    2,
+    4
+   ],
    "figures": []
   },
   "options": [],
@@ -1980,9 +2061,10 @@
      "to Position C.",
      "Assume that air resistance is negligible."
     ],
+    "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q17_f19.png",
+      "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q17_f20.png",
       "page": 20,
       "rect": [
        83.3,
@@ -2010,6 +2092,12 @@
      "The original length of the rope is 17 m.",
      "The rope behaves like a spring with stiffness constant 250 N m^{−1}.",
      "Deduce whether the student will reach the river during the bungee jump."
+    ],
+    "paraBreaks": [
+     2,
+     3,
+     4,
+     5
     ],
     "figures": [],
     "subparts": [],
@@ -2098,7 +2186,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q18",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -2121,6 +2209,10 @@
     "properties of these threads.",
     "The scientist applied forces to stretch threads of spider silk."
    ],
+   "paraBreaks": [
+    1,
+    3
+   ],
    "figures": []
   },
   "options": [],
@@ -2134,6 +2226,9 @@
      "The stress in one thread was 4.3 MPa. The radius of the thread was 1.9 × 10^{−6} m.",
      "Calculate the force applied to the thread.",
      "Force ="
+    ],
+    "paraBreaks": [
+     1
     ],
     "figures": [],
     "subparts": [],
@@ -2152,6 +2247,10 @@
      "stress at limit of proportionality = 300 MPa",
      "Length at limit of proportionality ="
     ],
+    "paraBreaks": [
+     1,
+     2
+    ],
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2165,6 +2264,7 @@
     "lines": [
      "The table shows some properties of spider silk and a type of steel."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [
      {
@@ -2176,9 +2276,10 @@
        "Add a line to the sketch graph to show the stress-strain relationship for the steel",
        "up to its limit of proportionality."
       ],
+      "paraBreaks": [],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f20.png",
+        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f21.png",
         "page": 23,
         "rect": [
          96.1,
@@ -2190,13 +2291,13 @@
         "afterLine": 0
        },
        {
-        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f21.png",
+        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f22.png",
         "page": 23,
         "rect": [
          179.8,
          236.8,
-         415.95,
-         360.65
+         415.5,
+         363.8
         ],
         "position": "before",
         "afterLine": 2
@@ -2211,6 +2312,10 @@
        "sample of the spider silk.",
        "Each sample is stretched to its limit of proportionality.",
        "Explain which sample has the greater elastic strain energy."
+      ],
+      "paraBreaks": [
+       2,
+       3
       ],
       "figures": []
      }
@@ -2389,7 +2494,7 @@
  },
  {
   "schemaVersion": 2,
-  "engineVersion": "2.0.0",
+  "engineVersion": "2.1.0",
   "questionId": "2024-oct-Q19",
   "session": "October 2024",
   "sessionKey": "2024-oct",
@@ -2409,6 +2514,7 @@
    "lines": [
     "A deep-sea diver is a person who swims at great depths below the surface of the sea."
    ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -2423,6 +2529,9 @@
      "the diver.",
      "During a dive, one mass became unattached and fell to the bottom of the sea."
     ],
+    "paraBreaks": [
+     2
+    ],
     "figures": [],
     "subparts": [
      {
@@ -2431,6 +2540,7 @@
       "lines": [
        "State the conditions for Stokes’ law to apply."
       ],
+      "paraBreaks": [],
       "figures": []
      },
      {
@@ -2444,6 +2554,13 @@
        "The spherical mass has a volume of 45 cm^{3}.",
        "Deduce whether Stokes’ law applied as the mass fell through the water.",
        "η_{water} = 1.2 × 10^{−3} Pa s"
+      ],
+      "paraBreaks": [
+       1,
+       2,
+       4,
+       5,
+       6
       ],
       "figures": []
      }
@@ -2460,6 +2577,7 @@
     "lines": [
      "The graph shows how the vertical velocity v of the diver varied during a dive."
     ],
+    "paraBreaks": [],
     "figures": [],
     "subparts": [
      {
@@ -2470,15 +2588,18 @@
        "Explain how the graph could be used to show that the diver reached the surface",
        "of the sea again at 82 s."
       ],
+      "paraBreaks": [
+       1
+      ],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q19_f22.png",
+        "path": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q19_f23.png",
         "page": 25,
         "rect": [
-         97.82,
-         86.74,
-         495.52,
-         327.12
+         95.9,
+         85.2,
+         495.4,
+         330.4
         ],
         "position": "before",
         "afterLine": 0
@@ -2492,6 +2613,7 @@
        "Determine the vertical acceleration of the diver at 70 seconds.",
        "Acceleration ="
       ],
+      "paraBreaks": [],
       "figures": []
      }
     ],

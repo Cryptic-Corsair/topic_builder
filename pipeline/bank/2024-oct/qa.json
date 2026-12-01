@@ -619,7 +619,7 @@
   {
    "check": "Q14_figure_order",
    "ok": true,
-   "detail": "[(12, 101.6), (13, 273.9)]"
+   "detail": "[(12, 101.6), (12, 339.0), (13, 273.9)]"
   },
   {
    "check": "Q14_figure_file",
@@ -632,9 +632,19 @@
    "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f16.png"
   },
   {
+   "check": "Q14_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q14_f17.png"
+  },
+  {
    "check": "Q14_figure_containment",
    "ok": true,
    "detail": "rect=[126.8, 101.6, 468.5, 255.5] []"
+  },
+  {
+   "check": "Q14_figure_containment",
+   "ok": true,
+   "detail": "rect=[281.6, 339.0, 313.7, 487.8] []"
   },
   {
    "check": "Q14_figure_containment",
@@ -704,12 +714,12 @@
   {
    "check": "Q16_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f17.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f18.png"
   },
   {
    "check": "Q16_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f18.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q16_f19.png"
   },
   {
    "check": "Q16_figure_containment",
@@ -754,7 +764,7 @@
   {
    "check": "Q17_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q17_f19.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q17_f20.png"
   },
   {
    "check": "Q17_figure_containment",
@@ -794,12 +804,12 @@
   {
    "check": "Q18_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f20.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f21.png"
   },
   {
    "check": "Q18_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f21.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q18_f22.png"
   },
   {
    "check": "Q18_figure_containment",
@@ -844,7 +854,7 @@
   {
    "check": "Q19_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q19_f22.png"
+   "detail": "/home/z/my-project/pipeline/bank/2024-oct/figures/Q19_f23.png"
   },
   {
    "check": "Q19_figure_containment",
@@ -865,6 +875,11 @@
    "check": "text_coverage",
    "ok": true,
    "detail": "100.0% (0/312 rows missing)"
+  },
+  {
+   "check": "raster_coverage",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [

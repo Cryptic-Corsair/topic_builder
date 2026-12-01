@@ -22,7 +22,7 @@ from engine import verify
 
 SRC = "/home/z/my-project/pipeline/sources"
 BANK = "/home/z/my-project/pipeline/bank"
-ENGINE_VERSION = "2.0.0"
+ENGINE_VERSION = "2.1.0"
 
 SESSIONS = {
     "2024-jan": {"label": "January 2024", "code": "WPH11/01", "year": 2024, "series": "January"},
@@ -52,6 +52,8 @@ def _figure_entry(f):
          "position": f.get("position", "after")}
     if f.get("afterLine") is not None:
         e["afterLine"] = int(f["afterLine"])
+    if f.get("credit"):
+        e["credit"] = f["credit"]
     return e
 
 
@@ -106,6 +108,7 @@ def build_session(key):
                 "marks": p.marks,
                 "qwc": p.qwc,
                 "lines": plines,
+                "paraBreaks": [i for i in p.para_breaks if i < len(plines)],
                 "figures": [],
                 "subparts": [],
             })
@@ -115,10 +118,12 @@ def build_session(key):
             parts[pi]["figures"] = figs
         for pi, sp_list in enumerate(q.parts):
             for si, sp in enumerate(sp_list.subparts):
+                splines = [l for l in sp.lines if l.strip()]
                 parts[pi]["subparts"].append({
                     "label": sp.label,
                     "marks": sp.marks,
-                    "lines": [l for l in sp.lines if l.strip()],
+                    "lines": splines,
+                    "paraBreaks": [i for i in sp.para_breaks if i < len(splines)],
                     "figures": sub_figs.get((pi, si), []),
                 })
 
@@ -164,7 +169,9 @@ def build_session(key):
             "specArea": SPEC_AREAS.get(topic, "Mechanics (general)"),
             "difficulty": difficulty,
             "difficultyNote": ver.get("note", ""),
-            "stem": {"lines": stem_lines, "figures": stem_figs},
+            "stem": {"lines": stem_lines,
+                     "paraBreaks": [i for i in q.stem_para_breaks if i < len(stem_lines)],
+                     "figures": stem_figs},
             "options": q.options,
             "optionsFigure": q.options_figure,
             "parts": parts,
