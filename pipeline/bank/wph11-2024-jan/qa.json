@@ -1,0 +1,1186 @@
+{
+ "session": "wph11-2024-jan",
+ "checks": [
+  {
+   "check": "schema_dims",
+   "ok": true,
+   "detail": "ial-physics-u1"
+  },
+  {
+   "check": "question_count",
+   "ok": true,
+   "detail": "got 18 (expected 15-25)"
+  },
+  {
+   "check": "numbering_continuous",
+   "ok": true,
+   "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]"
+  },
+  {
+   "check": "paper_total",
+   "ok": true,
+   "detail": "sum=80 expected=80"
+  },
+  {
+   "check": "mcq_structure",
+   "ok": true,
+   "detail": "10 mcqs (expected 10 x 1 mark)"
+  },
+  {
+   "check": "Q1_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q1_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q1_option_texts_distinct",
+   "ok": true,
+   "detail": "['kg m^{−2}', 'm^{2} kg^{−2}', 'm^{2} N^{−1}', 'N m^{−2}']"
+  },
+  {
+   "check": "Q1_ms_answer",
+   "ok": true,
+   "detail": "correct=D"
+  },
+  {
+   "check": "Q1_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q1_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q2_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q2_ms_answer",
+   "ok": true,
+   "detail": "correct=A"
+  },
+  {
+   "check": "Q2_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q2_figure_order",
+   "ok": true,
+   "detail": "[(2, 343.4)]"
+  },
+  {
+   "check": "Q2_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q2_options.png"
+  },
+  {
+   "check": "Q2_figure_sha",
+   "ok": true,
+   "detail": "Q2_options.png stored=7d0cb064b487 actual=7d0cb064b487"
+  },
+  {
+   "check": "Q2_figure_ink",
+   "ok": true,
+   "detail": "Q2_options.png ink=0.0917"
+  },
+  {
+   "check": "Q2_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 343.4, 364.1, 438.4] []"
+  },
+  {
+   "check": "Q2_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q3_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q3_ms_answer",
+   "ok": true,
+   "detail": "correct=A"
+  },
+  {
+   "check": "Q3_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q3_figure_order",
+   "ok": true,
+   "detail": "[(2, 556.0)]"
+  },
+  {
+   "check": "Q3_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q3_options.png"
+  },
+  {
+   "check": "Q3_figure_sha",
+   "ok": true,
+   "detail": "Q3_options.png stored=d1c9c01bac97 actual=d1c9c01bac97"
+  },
+  {
+   "check": "Q3_figure_ink",
+   "ok": true,
+   "detail": "Q3_options.png ink=0.0500"
+  },
+  {
+   "check": "Q3_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 556.0, 167.5, 731.6] []"
+  },
+  {
+   "check": "Q3_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q3_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q4_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q4_ms_answer",
+   "ok": true,
+   "detail": "correct=D"
+  },
+  {
+   "check": "Q4_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q4_figure_order",
+   "ok": true,
+   "detail": "[(3, 131.4)]"
+  },
+  {
+   "check": "Q4_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q4_options.png"
+  },
+  {
+   "check": "Q4_figure_sha",
+   "ok": true,
+   "detail": "Q4_options.png stored=000f87421801 actual=000f87421801"
+  },
+  {
+   "check": "Q4_figure_ink",
+   "ok": true,
+   "detail": "Q4_options.png ink=0.0091"
+  },
+  {
+   "check": "Q4_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 131.4, 545.0, 509.5] []"
+  },
+  {
+   "check": "Q4_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q5_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q5_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q5_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q5_figure_order",
+   "ok": true,
+   "detail": "[(4, 189.9)]"
+  },
+  {
+   "check": "Q5_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q5_options.png"
+  },
+  {
+   "check": "Q5_figure_sha",
+   "ok": true,
+   "detail": "Q5_options.png stored=d29f645a49e1 actual=d29f645a49e1"
+  },
+  {
+   "check": "Q5_figure_ink",
+   "ok": true,
+   "detail": "Q5_options.png ink=0.0948"
+  },
+  {
+   "check": "Q5_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 189.9, 371.5, 305.7] []"
+  },
+  {
+   "check": "Q5_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q6_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q6_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q6_option_texts_distinct",
+   "ok": true,
+   "detail": "['T = 2sinW80°', 'T = W× 2 sin 80°', 'T = 2cosW80°', 'T = W× 2 cos 80°']"
+  },
+  {
+   "check": "Q6_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q6_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q6_figure_order",
+   "ok": true,
+   "detail": "[(4, 408.1)]"
+  },
+  {
+   "check": "Q6_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q6_f5.png"
+  },
+  {
+   "check": "Q6_figure_sha",
+   "ok": true,
+   "detail": "Q6_f5.png stored=eb02c64c8ee5 actual=eb02c64c8ee5"
+  },
+  {
+   "check": "Q6_figure_ink",
+   "ok": true,
+   "detail": "Q6_f5.png ink=0.0356"
+  },
+  {
+   "check": "Q6_figure_containment",
+   "ok": true,
+   "detail": "rect=[184.7, 408.1, 410.5, 506.5] []"
+  },
+  {
+   "check": "Q6_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q6_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q7_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q7_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q7_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q7_figure_order",
+   "ok": true,
+   "detail": "[(5, 97.1), (5, 238.9)]"
+  },
+  {
+   "check": "Q7_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q7_f6.png"
+  },
+  {
+   "check": "Q7_figure_sha",
+   "ok": true,
+   "detail": "Q7_f6.png stored=9180e9c634d9 actual=9180e9c634d9"
+  },
+  {
+   "check": "Q7_figure_ink",
+   "ok": true,
+   "detail": "Q7_f6.png ink=0.0380"
+  },
+  {
+   "check": "Q7_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q7_options.png"
+  },
+  {
+   "check": "Q7_figure_sha",
+   "ok": true,
+   "detail": "Q7_options.png stored=45c80d9e48f3 actual=45c80d9e48f3"
+  },
+  {
+   "check": "Q7_figure_ink",
+   "ok": true,
+   "detail": "Q7_options.png ink=0.0693"
+  },
+  {
+   "check": "Q7_figure_containment",
+   "ok": true,
+   "detail": "rect=[198.0, 97.1, 397.3, 193.6] []"
+  },
+  {
+   "check": "Q7_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 238.9, 321.9, 342.5] []"
+  },
+  {
+   "check": "Q7_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q8_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q8_ms_answer",
+   "ok": true,
+   "detail": "correct=D"
+  },
+  {
+   "check": "Q8_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q8_figure_order",
+   "ok": true,
+   "detail": "[(5, 445.9)]"
+  },
+  {
+   "check": "Q8_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q8_options.png"
+  },
+  {
+   "check": "Q8_figure_sha",
+   "ok": true,
+   "detail": "Q8_options.png stored=0563aa10199c actual=0563aa10199c"
+  },
+  {
+   "check": "Q8_figure_ink",
+   "ok": true,
+   "detail": "Q8_options.png ink=0.0448"
+  },
+  {
+   "check": "Q8_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 445.9, 154.8, 624.8] []"
+  },
+  {
+   "check": "Q8_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q9_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q9_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q9_option_texts_distinct",
+   "ok": true,
+   "detail": "['P has a greater breaking stress than Q.', 'P has a greater breaking strain than Q.', 'P has a greater yield stress than Q.', 'P has a lower Young modulus than Q.']"
+  },
+  {
+   "check": "Q9_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q9_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q9_figure_order",
+   "ok": true,
+   "detail": "[(6, 116.0)]"
+  },
+  {
+   "check": "Q9_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q9_f9.png"
+  },
+  {
+   "check": "Q9_figure_sha",
+   "ok": true,
+   "detail": "Q9_f9.png stored=c90f6337cc39 actual=c90f6337cc39"
+  },
+  {
+   "check": "Q9_figure_ink",
+   "ok": true,
+   "detail": "Q9_f9.png ink=0.0306"
+  },
+  {
+   "check": "Q9_figure_containment",
+   "ok": true,
+   "detail": "rect=[210.3, 116.0, 385.0, 253.6] []"
+  },
+  {
+   "check": "Q9_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q10_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q10_ms_answer",
+   "ok": true,
+   "detail": "correct=D"
+  },
+  {
+   "check": "Q10_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q10_figure_order",
+   "ok": true,
+   "detail": "[(7, 121.1), (7, 298.9)]"
+  },
+  {
+   "check": "Q10_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q10_f10.png"
+  },
+  {
+   "check": "Q10_figure_sha",
+   "ok": true,
+   "detail": "Q10_f10.png stored=ef924aa464f8 actual=ef924aa464f8"
+  },
+  {
+   "check": "Q10_figure_ink",
+   "ok": true,
+   "detail": "Q10_f10.png ink=0.0196"
+  },
+  {
+   "check": "Q10_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q10_options.png"
+  },
+  {
+   "check": "Q10_figure_sha",
+   "ok": true,
+   "detail": "Q10_options.png stored=6584b6915f89 actual=6584b6915f89"
+  },
+  {
+   "check": "Q10_figure_ink",
+   "ok": true,
+   "detail": "Q10_options.png ink=0.0401"
+  },
+  {
+   "check": "Q10_figure_containment",
+   "ok": true,
+   "detail": "rect=[169.7, 121.1, 425.6, 257.7] []"
+  },
+  {
+   "check": "Q10_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 298.9, 135.9, 432.0] []"
+  },
+  {
+   "check": "Q10_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q11_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q11_ms_total",
+   "ok": true,
+   "detail": "ms=4 qp=4"
+  },
+  {
+   "check": "Q11_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=4 total=4"
+  },
+  {
+   "check": "Q11_figure_order",
+   "ok": true,
+   "detail": "[(8, 168.8)]"
+  },
+  {
+   "check": "Q11_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q11_f12.png"
+  },
+  {
+   "check": "Q11_figure_sha",
+   "ok": true,
+   "detail": "Q11_f12.png stored=4b88a3852f18 actual=4b88a3852f18"
+  },
+  {
+   "check": "Q11_figure_ink",
+   "ok": true,
+   "detail": "Q11_f12.png ink=0.1194"
+  },
+  {
+   "check": "Q11_figure_containment",
+   "ok": true,
+   "detail": "rect=[110.2, 168.8, 449.2, 442.5] []"
+  },
+  {
+   "check": "Q11_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q12_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q12_ms_total",
+   "ok": true,
+   "detail": "ms=5 qp=5"
+  },
+  {
+   "check": "Q12_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=5 total=5"
+  },
+  {
+   "check": "Q12_figure_order",
+   "ok": true,
+   "detail": "[(10, 101.3), (10, 335.0)]"
+  },
+  {
+   "check": "Q12_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q12_f13.png"
+  },
+  {
+   "check": "Q12_figure_sha",
+   "ok": true,
+   "detail": "Q12_f13.png stored=40e77c760f3b actual=40e77c760f3b"
+  },
+  {
+   "check": "Q12_figure_ink",
+   "ok": true,
+   "detail": "Q12_f13.png ink=0.3662"
+  },
+  {
+   "check": "Q12_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q12_f14.png"
+  },
+  {
+   "check": "Q12_figure_sha",
+   "ok": true,
+   "detail": "Q12_f14.png stored=fb557b95e09c actual=fb557b95e09c"
+  },
+  {
+   "check": "Q12_figure_ink",
+   "ok": true,
+   "detail": "Q12_f14.png ink=0.0302"
+  },
+  {
+   "check": "Q12_figure_containment",
+   "ok": true,
+   "detail": "rect=[167.3, 101.3, 427.9, 276.2] []"
+  },
+  {
+   "check": "Q12_figure_containment",
+   "ok": true,
+   "detail": "rect=[140.7, 335.0, 552.5, 433.6] []"
+  },
+  {
+   "check": "Q12_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q12_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q13_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q13_ms_total",
+   "ok": true,
+   "detail": "ms=3 qp=3"
+  },
+  {
+   "check": "Q13_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=3 total=3"
+  },
+  {
+   "check": "Q13_figure_order",
+   "ok": true,
+   "detail": "[(12, 125.6)]"
+  },
+  {
+   "check": "Q13_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q13_f15.png"
+  },
+  {
+   "check": "Q13_figure_sha",
+   "ok": true,
+   "detail": "Q13_f15.png stored=b83344fb379e actual=b83344fb379e"
+  },
+  {
+   "check": "Q13_figure_ink",
+   "ok": true,
+   "detail": "Q13_f15.png ink=0.0259"
+  },
+  {
+   "check": "Q13_figure_containment",
+   "ok": true,
+   "detail": "rect=[142.2, 125.6, 453.1, 314.1] []"
+  },
+  {
+   "check": "Q13_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q13_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q14_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q14_ms_total",
+   "ok": true,
+   "detail": "ms=9 qp=9"
+  },
+  {
+   "check": "Q14_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=9 total=9"
+  },
+  {
+   "check": "Q14_figure_order",
+   "ok": true,
+   "detail": "[(14, 87.2), (15, 97.1)]"
+  },
+  {
+   "check": "Q14_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q14_f16.png"
+  },
+  {
+   "check": "Q14_figure_sha",
+   "ok": true,
+   "detail": "Q14_f16.png stored=df86aca94555 actual=df86aca94555"
+  },
+  {
+   "check": "Q14_figure_ink",
+   "ok": true,
+   "detail": "Q14_f16.png ink=0.0659"
+  },
+  {
+   "check": "Q14_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q14_f17.png"
+  },
+  {
+   "check": "Q14_figure_sha",
+   "ok": true,
+   "detail": "Q14_f17.png stored=ffebac5ee6e5 actual=ffebac5ee6e5"
+  },
+  {
+   "check": "Q14_figure_ink",
+   "ok": true,
+   "detail": "Q14_f17.png ink=0.0300"
+  },
+  {
+   "check": "Q14_figure_containment",
+   "ok": true,
+   "detail": "rect=[200.8, 87.2, 394.1, 254.6] []"
+  },
+  {
+   "check": "Q14_figure_containment",
+   "ok": true,
+   "detail": "rect=[152.0, 97.1, 444.1, 171.6] []"
+  },
+  {
+   "check": "Q14_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q14_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q15_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q15_ms_total",
+   "ok": true,
+   "detail": "ms=10 qp=10"
+  },
+  {
+   "check": "Q15_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=10 total=10"
+  },
+  {
+   "check": "Q15_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q16_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q16_ms_total",
+   "ok": true,
+   "detail": "ms=12 qp=12"
+  },
+  {
+   "check": "Q16_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=12 total=12"
+  },
+  {
+   "check": "Q16_figure_order",
+   "ok": true,
+   "detail": "[(18, 111.2), (18, 312.1), (18, 341.6), (18, 450.8)]"
+  },
+  {
+   "check": "Q16_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q16_f18.png"
+  },
+  {
+   "check": "Q16_figure_sha",
+   "ok": true,
+   "detail": "Q16_f18.png stored=7d2db22f7de2 actual=7d2db22f7de2"
+  },
+  {
+   "check": "Q16_figure_ink",
+   "ok": true,
+   "detail": "Q16_f18.png ink=0.9543"
+  },
+  {
+   "check": "Q16_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q16_f19.png"
+  },
+  {
+   "check": "Q16_figure_sha",
+   "ok": true,
+   "detail": "Q16_f19.png stored=f2e508745f68 actual=f2e508745f68"
+  },
+  {
+   "check": "Q16_figure_ink",
+   "ok": true,
+   "detail": "Q16_f19.png ink=0.0356"
+  },
+  {
+   "check": "Q16_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q16_f20.png"
+  },
+  {
+   "check": "Q16_figure_sha",
+   "ok": true,
+   "detail": "Q16_f20.png stored=e1d203786074 actual=e1d203786074"
+  },
+  {
+   "check": "Q16_figure_ink",
+   "ok": true,
+   "detail": "Q16_f20.png ink=0.1614"
+  },
+  {
+   "check": "Q16_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q16_f21.png"
+  },
+  {
+   "check": "Q16_figure_sha",
+   "ok": true,
+   "detail": "Q16_f21.png stored=bdbd8d2b5e6a actual=bdbd8d2b5e6a"
+  },
+  {
+   "check": "Q16_figure_ink",
+   "ok": true,
+   "detail": "Q16_f21.png ink=0.0965"
+  },
+  {
+   "check": "Q16_figure_containment",
+   "ok": true,
+   "detail": "rect=[205.1, 111.2, 390.2, 255.0] []"
+  },
+  {
+   "check": "Q16_figure_containment",
+   "ok": true,
+   "detail": "rect=[166.0, 312.1, 273.0, 395.8] []"
+  },
+  {
+   "check": "Q16_figure_containment",
+   "ok": true,
+   "detail": "rect=[292.5, 341.6, 429.3, 395.8] []"
+  },
+  {
+   "check": "Q16_figure_containment",
+   "ok": true,
+   "detail": "rect=[130.9, 450.8, 462.4, 672.5] []"
+  },
+  {
+   "check": "Q16_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q17_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q17_ms_total",
+   "ok": true,
+   "detail": "ms=11 qp=11"
+  },
+  {
+   "check": "Q17_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=11 total=11"
+  },
+  {
+   "check": "Q17_figure_order",
+   "ok": true,
+   "detail": "[(22, 424.3), (24, 101.8), (25, 89.6)]"
+  },
+  {
+   "check": "Q17_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q17_f22.png"
+  },
+  {
+   "check": "Q17_figure_sha",
+   "ok": true,
+   "detail": "Q17_f22.png stored=727776c0bc19 actual=727776c0bc19"
+  },
+  {
+   "check": "Q17_figure_ink",
+   "ok": true,
+   "detail": "Q17_f22.png ink=0.0293"
+  },
+  {
+   "check": "Q17_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q17_f23.png"
+  },
+  {
+   "check": "Q17_figure_sha",
+   "ok": true,
+   "detail": "Q17_f23.png stored=8810de643ab5 actual=8810de643ab5"
+  },
+  {
+   "check": "Q17_figure_ink",
+   "ok": true,
+   "detail": "Q17_f23.png ink=0.1064"
+  },
+  {
+   "check": "Q17_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q17_f24.png"
+  },
+  {
+   "check": "Q17_figure_sha",
+   "ok": true,
+   "detail": "Q17_f24.png stored=0243b5faaf5b actual=0243b5faaf5b"
+  },
+  {
+   "check": "Q17_figure_ink",
+   "ok": true,
+   "detail": "Q17_f24.png ink=0.0864"
+  },
+  {
+   "check": "Q17_figure_containment",
+   "ok": true,
+   "detail": "rect=[139.3, 424.3, 456.0, 674.5] []"
+  },
+  {
+   "check": "Q17_figure_containment",
+   "ok": true,
+   "detail": "rect=[112.8, 101.8, 418.3, 513.7] []"
+  },
+  {
+   "check": "Q17_figure_containment",
+   "ok": true,
+   "detail": "rect=[190.6, 89.6, 404.6, 203.0] []"
+  },
+  {
+   "check": "Q17_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q18_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q18_ms_total",
+   "ok": true,
+   "detail": "ms=16 qp=16"
+  },
+  {
+   "check": "Q18_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=16 total=16"
+  },
+  {
+   "check": "Q18_figure_order",
+   "ok": true,
+   "detail": "[(26, 101.3), (27, 87.2), (27, 112.3), (28, 125.2)]"
+  },
+  {
+   "check": "Q18_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q18_f25.png"
+  },
+  {
+   "check": "Q18_figure_sha",
+   "ok": true,
+   "detail": "Q18_f25.png stored=8e64ea6fdb60 actual=8e64ea6fdb60"
+  },
+  {
+   "check": "Q18_figure_ink",
+   "ok": true,
+   "detail": "Q18_f25.png ink=0.4356"
+  },
+  {
+   "check": "Q18_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q18_f26.png"
+  },
+  {
+   "check": "Q18_figure_sha",
+   "ok": true,
+   "detail": "Q18_f26.png stored=0c080f327471 actual=0c080f327471"
+  },
+  {
+   "check": "Q18_figure_ink",
+   "ok": true,
+   "detail": "Q18_f26.png ink=0.7174"
+  },
+  {
+   "check": "Q18_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q18_f27.png"
+  },
+  {
+   "check": "Q18_figure_sha",
+   "ok": true,
+   "detail": "Q18_f27.png stored=abffe9a074f8 actual=abffe9a074f8"
+  },
+  {
+   "check": "Q18_figure_ink",
+   "ok": true,
+   "detail": "Q18_f27.png ink=0.1421"
+  },
+  {
+   "check": "Q18_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q18_f28.png"
+  },
+  {
+   "check": "Q18_figure_sha",
+   "ok": true,
+   "detail": "Q18_f28.png stored=f8f13f2ce613 actual=f8f13f2ce613"
+  },
+  {
+   "check": "Q18_figure_ink",
+   "ok": true,
+   "detail": "Q18_f28.png ink=0.3056"
+  },
+  {
+   "check": "Q18_figure_containment",
+   "ok": true,
+   "detail": "rect=[205.4, 101.3, 403.2, 303.6] []"
+  },
+  {
+   "check": "Q18_figure_containment",
+   "ok": true,
+   "detail": "rect=[207.9, 87.2, 330.7, 280.5] []"
+  },
+  {
+   "check": "Q18_figure_containment",
+   "ok": true,
+   "detail": "rect=[414.6, 112.3, 490.1, 134.4] []"
+  },
+  {
+   "check": "Q18_figure_containment",
+   "ok": true,
+   "detail": "rect=[206.8, 125.2, 490.2, 318.1] []"
+  },
+  {
+   "check": "Q18_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q18_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "text_coverage",
+   "ok": true,
+   "detail": "100.0% (0/302 rows missing)"
+  },
+  {
+   "check": "raster_coverage",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "vector_coverage",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "para_breaks_match",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "warnings": [
+  "Q2: topic drift machine=Mechanics (general) verified=Forces & Newton's laws",
+  "Q8: topic drift machine=Forces & Newton's laws verified=Materials — fluids",
+  "Q14: topic drift machine=Kinematics verified=Work, energy & power"
+ ],
+ "failCount": 0
+}

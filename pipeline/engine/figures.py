@@ -111,7 +111,14 @@ def clusters_from_drawings(page, y0: float, y1: float, x_range=(34, 555)):
 
     result = []
     for r in rects:
-        if (r.width < 24 or r.height < 14) and not covers_raster(r):
+        # tall-narrow vector diagrams are real content too: free-body force
+        # diagrams draw as a thin vertical arrow stack (2025-jan Q9: 8.5pt
+        # wide, 128pt tall) — the min-width rule below dropped the whole
+        # diagram and kept only its 'Not to scale' box. Rasters got this
+        # exemption in v2.1 (the strobe photo); tall-narrow strokes get it
+        # now. Text absorption widens the cluster once it survives.
+        tall_narrow = r.height >= 40 and r.width >= 4
+        if (r.width < 24 or r.height < 14) and not covers_raster(r) and not tall_narrow:
             continue
         if r.y0 > 742 and r.x0 > 430:
             continue  # "Turn over" box

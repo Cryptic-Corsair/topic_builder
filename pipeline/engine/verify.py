@@ -1,23 +1,37 @@
 """
-Quanta engine v2 — verification gate.
+Quanta engine v3 — verification gate.
 
-Hard failures (build fails):
-  * question count / numbering / 80-mark total / 10x1 MCQ invariants
-  * every written part's marks accounted for (part marks sum == total)
-  * MS linkage: every QP leaf part has an MS row; every MS row maps back
-  * MS row marks sum == MS total == QP total
-  * MCQ: 4 options (text or image) + correct letter from MS
-  * figures: file exists, non-blank, reading order, crop containment
-  * artifact scan (watermarks, headers, dotted lines, PUA, control chars)
-  * text coverage: every content row of the QP appears in a record
-    (stem / part / figure-absorbed) — coverage < 99% fails
+Hard failures (build fails, the session never reaches the bank):
+  Invariants (registry-driven, so each paper enforces its OWN expected shape):
+    * schema v3 dims present and consistent (qual/subject/unit/paperCode)
+    * question count / numbering / expected total marks / MCQ structure
+  Content integrity (the "never lose a diagram" gates):
+    * raster_coverage  — every content raster image covered by a figure crop
+    * vector_coverage  — every vector-drawing cluster covered by a figure crop
+    * reference_figures — text promising a visual ("as shown") w/o a figure
+    * figure_sha       — every figure file's sha256 matches the record
+    * figure_nonblank  — every figure file has real ink (not a white crop)
+    * para_breaks      — stored paragraph breaks match the source geometry
+  Structure:
+    * every written part's marks accounted for (part marks sum == total)
+    * MS linkage: every QP leaf part has an MS row; every MS row maps back
+    * MS row marks sum == MS total == QP total
+    * MCQ: 4 options (text or image) + correct letter from MS
+    * figures: file exists, reading order, crop containment
+    * artifact scan (watermarks, headers, dotted lines, PUA, control chars)
+    * text coverage: every content row of the QP appears in a record
 Warnings (visible, non-blocking):
   * machine-vs-verified topic drift, OCR recoveries, long unanswered rows
 """
+import json
 import os
-import fitz
 import re
 from typing import List
+
+import fitz
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = "/home/z/my-project/pipeline/sources"
 
 ARTIFACT_PATTERNS = [
     (r"P\d{4,}[A-Z]?\d*", "watermark"),
@@ -35,8 +49,41 @@ ARTIFACT_PATTERNS = [
 
 LEAF_ALLOWED_GAP = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10"}
 
+REF_RE = re.compile(
+    r"(as shown|shown below|shown in the figure|diagrams? show|on the axes below|"
+    r"graph shown|shown\.)"
+)
 
-def run_session(key: str, records: List[dict], doc) -> dict:
+REF_EXCEPTIONS_PATH = os.path.join(_HERE, "reference_exceptions.json")
+
+
+def _load_ref_exceptions() -> List[dict]:
+    if not os.path.exists(REF_EXCEPTIONS_PATH):
+        return []
+    data = json.load(open(REF_EXCEPTIONS_PATH, encoding="utf-8"))
+    return data.get("exceptions", [])
+
+
+def _figs(rec):
+    figs = list(rec["stem"]["figures"])
+    if rec["optionsFigure"]:
+        figs.append(rec["optionsFigure"])
+    for p in rec["parts"]:
+        figs += p["figures"]
+        for s in p["subparts"]:
+            figs += s.get("figures", [])
+    return figs
+
+
+def _fig_rects(rec):
+    out = []
+    for f in _figs(rec):
+        if f.get("page") and f.get("rect"):
+            out.append((f["page"] - 1, fitz.Rect(f["rect"])))
+    return out
+
+
+def run_session(key: str, records: List[dict], doc, reg: dict) -> dict:
     qa = {"session": key, "checks": [], "warnings": [], "failCount": 0}
 
     def check(name, ok, detail=""):
@@ -47,14 +94,41 @@ def run_session(key: str, records: List[dict], doc) -> dict:
     def warn(text):
         qa["warnings"].append(str(text))
 
+    s = reg["sessions"][key]
+    paper = reg["papers"][s["paper"]]
+    expected = paper.get("expected", {})
+
+    # ---- identity dims (schema v3)
+    for r in records:
+        dims_ok = (r.get("qual") == paper["qual"] and r.get("subject") == paper["subject"]
+                   and r.get("unit") == paper["unit"] and r.get("paperCode") == s["paper"]
+                   and r.get("schemaVersion") == 3)
+        if not dims_ok:
+            check(f"Q{r['number']}_schema_dims", False,
+                  f"qual={r.get('qual')} subject={r.get('subject')} "
+                  f"unit={r.get('unit')} code={r.get('paperCode')} "
+                  f"schema={r.get('schemaVersion')}")
+    check("schema_dims", all(r.get("subject") == paper["subject"] and r.get("qual") == paper["qual"]
+                             for r in records), paper["key"])
+
+    # ---- registry-driven paper invariants
     nums = [r["number"] for r in records]
-    check("question_count", len(records) >= 15, f"got {len(records)}")
+    lo, hi = expected.get("questions", [15, 25])
+    check("question_count", lo <= len(records) <= hi, f"got {len(records)} (expected {lo}-{hi})")
     check("numbering_continuous", nums == list(range(1, len(records) + 1)), f"{nums}")
     total = sum(r["totalMarks"] for r in records)
-    check("paper_total_80", total == 80, f"sum={total}")
+    exp_total = expected.get("totalMarks")
+    if exp_total is not None:
+        check("paper_total", total == exp_total, f"sum={total} expected={exp_total}")
     mcqs = [r for r in records if r["type"] == "mcq"]
-    check("mcq_section_10x1", len(mcqs) == 10 and all(
-        r["totalMarks"] == 1 for r in mcqs), f"{len(mcqs)} mcqs")
+    exp_mcq = expected.get("mcqCount")
+    exp_mcq_marks = expected.get("mcqMarks", 1)
+    if exp_mcq is not None:
+        check("mcq_structure", len(mcqs) == exp_mcq and all(
+            r["totalMarks"] == exp_mcq_marks for r in mcqs),
+            f"{len(mcqs)} mcqs (expected {exp_mcq} x {exp_mcq_marks} mark)")
+
+    ref_exceptions = {(x["session"], x["question"]) for x in _load_ref_exceptions()}
 
     for r in records:
         n = r["number"]
@@ -92,7 +166,7 @@ def run_session(key: str, records: List[dict], doc) -> dict:
                     qp_leaves.append(f"{n}({p['label']})")
             ms_labels = [row["label"] for row in r["ms"]["rows"]]
             if not qp_leaves:
-                qp_leaves = [str(n)]  # single unlabeled part
+                qp_leaves = [str(n)]
             missing = [l for l in qp_leaves if l not in ms_labels]
             check(f"Q{n}_ms_linkage", not missing, f"qp leaves missing in MS: {missing}")
         # ---- MS totals reconcile
@@ -101,24 +175,27 @@ def run_session(key: str, records: List[dict], doc) -> dict:
                   f"ms={r['ms']['total']} qp={r['totalMarks']}")
         row_sum = sum(row["marks"] or 0 for row in r["ms"]["rows"])
         if r["type"] == "written" and r["ms"]["total"] and row_sum:
-            # QWC rows and alternative routes can inflate the row total, but
-            # the sum must never be LOWER than the awarded total
             check(f"Q{n}_ms_rowmarks", row_sum >= r["ms"]["total"] or row_sum == 0,
                   f"rows={row_sum} total={r['ms']['total']}")
-        # ---- figures
-        figs = list(r["stem"]["figures"])
-        if r["optionsFigure"]:
-            figs.append(r["optionsFigure"])
-        for p in r["parts"]:
-            figs += p["figures"]
-            for s in p["subparts"]:
-                figs += s.get("figures", [])
+        # ---- figures: order, file, sha, ink, containment
+        figs = _figs(r)
         keys = [(f["page"], f["rect"][1]) for f in figs if f.get("page")]
         check(f"Q{n}_figure_order", keys == sorted(keys), f"{keys}")
+        import hashlib
         for f in figs:
             p = f["path"]
             ok = os.path.exists(p) and os.path.getsize(p) > 2000
             check(f"Q{n}_figure_file", ok, p)
+            if not ok:
+                continue
+            # byte identity with the extraction moment — catches any silent
+            # asset mutation between pipeline and render
+            sha = hashlib.sha256(open(p, "rb").read()).hexdigest()
+            check(f"Q{n}_figure_sha", f.get("sha256") == sha,
+                  f"{os.path.basename(p)} stored={str(f.get('sha256'))[:12]} actual={sha[:12]}")
+            # real ink, not an accidental all-white crop
+            ink = _ink_ratio(p)
+            check(f"Q{n}_figure_ink", ink > 0.001, f"{os.path.basename(p)} ink={ink:.4f}")
         # crop containment: drawings/rasters must not be clipped by the rect
         if doc is not None:
             from engine.figures import validate_crop
@@ -142,28 +219,128 @@ def run_session(key: str, records: List[dict], doc) -> dict:
         check(f"Q{n}_has_content",
               bool(r["stem"]["lines"] or r["parts"] or r["options"]
                    or r["optionsFigure"] or figs))
-        # ---- diagram-reference warning: text promises a visual, none captured
+        # ---- diagram-reference: text promises a visual, none captured.
+        # HARD FAIL: a question whose text says "as shown" with no figure is
+        # the strobe-photo defect class. Legitimate exceptions must be listed
+        # (with a reason) in engine/reference_exceptions.json.
         blob = " ".join(all_lines).lower()
-        if re.search(r"(as shown|shown below|diagrams? show|on the axes below|"
-                     r"graph shown|shown\.)", blob) and not figs \
-                and not r.get("optionsFigure"):
-            warn(f"Q{n}: references a visual ('shown') but has no figure crop")
+        if REF_RE.search(blob) and not figs:
+            if (key, n) in ref_exceptions:
+                warn(f"Q{n}: references a visual, no figure — whitelisted exception")
+            else:
+                check(f"Q{n}_reference_figures", False,
+                      "text references a visual ('shown') but no figure captured — "
+                      "if legitimate, add to reference_exceptions.json with a reason")
         if r["topicSource"] == "verified" and r["topic"] != r["topicMachine"]:
             warn(f"Q{n}: topic drift machine={r['topicMachine']} verified={r['topic']}")
 
     # ---- QP text coverage (content rows accounted for)
-    cov = _text_coverage(key, records)
+    qp_path = os.path.join(SRC, s["srcQp"])
+    cov = _text_coverage(key, records, qp_path)
     check("text_coverage", cov["pct"] >= 99.0,
           f"{cov['pct']:.1f}% ({cov['missing']}/{cov['total']} rows missing)")
     if cov["missing"]:
         for m in cov["examples"][:5]:
             warn(f"uncovered row: {m}")
 
-    # ---- QP raster coverage: every photo must be captured by a figure crop
-    # (regression gate for the 2024-oct Q14 strobe-photo loss)
+    # ---- QP raster coverage: every photo captured by a figure crop
     lost = _raster_coverage(records, doc)
     check("raster_coverage", not lost, f"{lost[:3]}")
+
+    # ---- QP vector coverage: every diagram cluster captured by a figure crop
+    vlost = _vector_coverage(records, doc)
+    check("vector_coverage", not vlost, f"{vlost[:3]}")
+
+    # ---- paragraph rhythm: stored paraBreaks must equal the source geometry
+    pl = _para_breaks_issues(records, doc, qp_path)
+    check("para_breaks_match", not pl, f"{pl[:4]}")
     return qa
+
+
+def _ink_ratio(path: str) -> float:
+    """fraction of pixels that are not near-white (greyscale < 200)"""
+    try:
+        pm = fitz.Pixmap(path)
+        w, h, n = pm.width, pm.height, pm.n
+        samples = pm.samples
+        dark = 0
+        total = w * h
+        if total == 0:
+            return 0.0
+        step = max(1, (w * h) // 20000)  # sample at most ~20k pixels
+        for i in range(0, total, step):
+            base = i * n
+            if n >= 3:
+                v = (samples[base] + samples[base + 1] + samples[base + 2]) / 3
+            else:
+                v = samples[base]
+            if v < 200:
+                dark += 1
+        return dark / max(1, len(range(0, total, step)))
+    except Exception:
+        return 0.0
+
+
+def _item_is_furniture(d) -> bool:
+    """furniture every Edexcel page carries — calibrated on all five source
+    sessions + fault-injection (scripts/test_gate_controls.py). Item-level
+    on purpose: cluster_drawings() merges thin line diagrams into the page
+    frame, so a dropped force diagram can hide inside the excluded frame
+    cluster (that is exactly how 2025-jan Q9 slipped through)."""
+    r = d["rect"]
+    if r.x1 < 30 or r.x0 > 565:          # side strips (DO NOT WRITE lattice)
+        return True
+    if r.y1 < 34 or r.y0 > 800:          # binding bars / footer / header bands
+        return True
+    if r.width <= 15 and r.height <= 15:  # crop marks / MCQ checkboxes
+        return True
+    if abs(r.x0 - 35) <= 2 and abs(r.y0 - 36.4) <= 2 and abs(r.x1 - 560.3) <= 2 \
+            and abs(r.y1 - 794.1) <= 2:  # the content frame rect itself
+        return True
+    if r.width > 300 and r.height < 3:
+        return True
+    if r.height > 300 and r.width < 3:
+        return True
+    if r.height <= 2.2 and r.width >= 25:  # table rules (horizontal)
+        return True
+    if r.width <= 2.2 and r.height >= 25:  # table rules (vertical)
+        return True
+    return False
+
+
+def _vector_coverage(records: List[dict], doc) -> List[str]:
+    """Every non-furniture VECTOR DRAWING ITEM on the question pages must be
+    at least 60%-covered by a figure crop — a lost LINE DIAGRAM (the
+    metre-rule / force-diagram class) is a hard build failure, not a
+    warning."""
+    if doc is None:
+        return []
+    fig_rects = []
+    for rec in records:
+        fig_rects += _fig_rects(rec)
+    if not fig_rects:
+        return ["no figure rects at all"]
+    pages = sorted({p for p, _ in fig_rects})
+    missing = []
+    for pno in pages:
+        page = doc[pno]
+        for d in page.get_drawings():
+            r = fitz.Rect(d["rect"])
+            if r.is_empty or r.width < 4 or r.height < 4:
+                continue
+            if _item_is_furniture(d):
+                continue
+            cov = 0.0
+            for p, fr in fig_rects:
+                if p == pno:
+                    cov = max(cov, (fr & r).get_area())
+            frac = cov / r.get_area() if r.get_area() else 1.0
+            if frac < 0.6:
+                missing.append(f"p{pno + 1} vector item "
+                               f"{round(r.x0, 1)},{round(r.y0, 1)}"
+                               f"→{round(r.x1, 1)},{round(r.y1, 1)} "
+                               f"({round(frac * 100)}% covered)")
+    return missing
 
 
 def _raster_coverage(records: List[dict], doc) -> List[str]:
@@ -174,16 +351,7 @@ def _raster_coverage(records: List[dict], doc) -> List[str]:
         return []
     fig_rects = []
     for rec in records:
-        figs = list(rec["stem"]["figures"])
-        for p in rec["parts"]:
-            figs += p["figures"]
-            for s in p["subparts"]:
-                figs += s.get("figures", [])
-        if rec["optionsFigure"]:
-            figs.append(rec["optionsFigure"])
-        for f in figs:
-            if f.get("page") and f.get("rect"):
-                fig_rects.append((f["page"] - 1, fitz.Rect(f["rect"])))
+        fig_rects += _fig_rects(rec)
     if not fig_rects:
         return []
     first_page = min(p for p, _ in fig_rects)
@@ -207,14 +375,109 @@ def _raster_coverage(records: List[dict], doc) -> List[str]:
     return missing
 
 
-def _text_coverage(key: str, records: List[dict]) -> dict:
+def _norm(t: str) -> str:
+    return re.sub(r"\s+", " ", t).strip().lower()
+
+
+def _para_breaks_issues(records: List[dict], doc, qp_path: str) -> List[str]:
+    """Recompute the expected paragraph breaks from the SOURCE page geometry
+    (24pt baseline gap between sentence groups, no figure in the band) and
+    compare with the stored paraBreaks of every stem / part / subpart.
+
+    This is the 'sentences ran together' defect class: if the extraction
+    misses a break, or invents one, the paper's rhythm silently drifts from
+    the original — now it fails the build instead."""
+    if doc is None:
+        return []
+    from engine.spans import build_rows
+    rows_by_page = {}
+    for pno in range(len(doc)):
+        rows_by_page[pno] = build_rows(doc[pno], pno, do_ocr=False,
+                                      x_range=(30, 560), y_range=(42, 800),
+                                      table_gap=25.0)
+    issues = []
+    for rec in records:
+        fig_rects = _fig_rects(rec)
+        # provenance qpPages are 1-based [first, last]; expand to the full
+        # inclusive span — subparts can live on the middle pages
+        span = rec.get("provenance", {}).get("qpPages") or []
+        pages = (sorted(set(range(span[0] - 1, span[-1]))) if span
+                else sorted({p for p, _ in fig_rects}))
+        # flatten candidate rows for this record's page span
+        cand = []
+        for pno in pages:
+            for r in rows_by_page.get(pno, []):
+                t = r.text.strip()
+                if t:
+                    cand.append((pno, r))
+        cursor = 0
+        used = set()
+
+        def find_row(line):
+            nonlocal cursor
+            ln = _norm(line)
+            for k in range(cursor, len(cand)):
+                if k in used:
+                    continue
+                if ln and ln in _norm(cand[k][1].text):
+                    used.add(k)
+                    cursor = k + 1
+                    return cand[k]
+            # fall back: search from the start (line order may interleave with
+            # dotted/marks rows already skipped)
+            for k, (pno, r) in enumerate(cand):
+                if k in used:
+                    continue
+                if ln and ln in _norm(r.text):
+                    used.add(k)
+                    return (pno, r)
+            return None
+
+        groups = [(rec["stem"]["lines"], rec["stem"]["paraBreaks"], f"Q{rec['number']} stem")]
+        for p in rec["parts"]:
+            if p["lines"]:
+                groups.append((p["lines"], p["paraBreaks"], f"Q{rec['number']} part {p['label']}"))
+            for sp in p["subparts"]:
+                if sp["lines"]:
+                    groups.append((sp["lines"], sp["paraBreaks"],
+                                   f"Q{rec['number']} subpart {p['label']}/{sp['label']}"))
+        for lines, stored, label in groups:
+            if len(lines) < 2:
+                continue
+            expected = []
+            prev = find_row(lines[0])
+            for i in range(1, len(lines)):
+                cur = find_row(lines[i])
+                if prev is None or cur is None:
+                    prev = cur
+                    continue
+                (pa, ra), (pb, rb) = prev, cur
+                if pa == pb:
+                    gap = rb.y0 - ra.y0
+                    if 20 <= gap <= 28:
+                        band = fitz.Rect(min(ra.x0, rb.x0), ra.y1,
+                                         max(ra.x1, rb.x1), rb.y0)
+                        fig_between = any(
+                            p == pa and not (fr & band).is_empty
+                            and (fr & band).get_area() > 2
+                            for p, fr in fig_rects)
+                        if not fig_between:
+                            expected.append(i)
+                prev = cur
+            if sorted(stored or []) != expected:
+                issues.append(f"{label}: stored={sorted(stored or [])} "
+                              f"expected={expected}")
+    return issues
+
+
+def _text_coverage(key: str, records: List[dict], qp_path: str) -> dict:
     """Every content row of the QP (between Q1 and the last anchor) must
     appear in a record's text, be absorbed into a figure, or be an artifact."""
-    from engine.qp import parse_qp, is_artifact_row, is_dotted_row, strip_dots, TOTAL_RE
+    from engine.qp import is_artifact_row, is_dotted_row, strip_dots, TOTAL_RE
     import fitz
     from engine.spans import build_rows
 
-    doc = fitz.open(f"/home/z/my-project/pipeline/sources/qp-{key}.pdf")
+    doc = fitz.open(qp_path)
     all_rows = []
     for pno in range(len(doc)):
         rows = build_rows(doc[pno], pno, do_ocr=False, x_range=(30, 560),
@@ -227,9 +490,6 @@ def _text_coverage(key: str, records: List[dict]) -> dict:
                 r.text = rest
             all_rows.append(r)
     anchors = [i for i, r in enumerate(all_rows) if TOTAL_RE.search(r.text)]
-    content = [r for r in all_rows[:anchors[-1] + 1]
-               if not is_artifact_row(r) or TOTAL_RE.search(r.text)]
-    content = content[1:]  # drop the Q1 number row? keep; anchors excluded below
     # recompute content between first question row and last anchor
     start = next((i for i, r in enumerate(all_rows)
                   if re.match(r"^1[\t ]+\S", r.text)), 0)
@@ -242,28 +502,18 @@ def _text_coverage(key: str, records: List[dict]) -> dict:
                      + [l for p in rec["parts"] for l in p["lines"]
                         + [x for s in p["subparts"] for x in s["lines"]]]
                      + [o["text"] for o in rec["options"]]):
-            used.add(re.sub(r"\s+", " ", line).strip().lower())
-    # figure-absorbed regions: rows inside figure rects count as covered
+            used.add(_norm(line))
+
     fig_rects = []
     for rec in records:
-        for f in (rec["stem"]["figures"] + rec["parts"][0]["figures"] if False else []):
-            pass
-        figs = list(rec["stem"]["figures"])
-        for p in rec["parts"]:
-            figs += p["figures"]
-            for s in p["subparts"]:
-                figs += s.get("figures", [])
-        if rec["optionsFigure"]:
-            figs.append(rec["optionsFigure"])
-        for f in figs:
-            if f.get("page"):
-                fig_rects.append((f["page"] - 1, f["rect"]))
+        fig_rects += [(f["page"] - 1, f["rect"]) for f in _figs(rec)
+                      if f.get("page")]
 
     missing = []
     total = 0
     for r in content:
         total += 1
-        cand = re.sub(r"\s+", " ", r.text).strip().lower()
+        cand = _norm(r.text)
         # strip leading question numbers, part labels and option letters
         cand2 = re.sub(r"^\d{1,2}[\t ]+", "", cand)
         cand2 = re.sub(r"^[*]*\([a-h]\)[\t ]+", "", cand2)

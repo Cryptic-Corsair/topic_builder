@@ -1,10 +1,20 @@
 """
-Quanta engine v2 — build orchestrator.
+Quanta engine v3 — build orchestrator.
 
-Produces bank/<session>/bank.json (schema v2) + manifest.json + qa.json.
-Every record carries provenance (source files, sha256, pages) and the
-verified topic/difficulty from topics_verified.json (manual audit) with the
-machine proposal kept for drift detection.
+Everything session-specific comes from src/lib/paper-registry.json (the single
+source of truth shared with the TS render engine): paper identity (qual,
+subject, unit, paperCode), expected invariants for the QA gates, and the
+source PDF locations. Adding 2015-2025 / chemistry / maths / IGCSE sessions
+means adding registry entries (+ a taxonomy file for a new subject) — never
+code changes here.
+
+Produces bank/<sessionKey>/bank.json (schema v3) + manifest.json + qa.json.
+Every record carries:
+  * identity: sessionKey / questionId / qual / subject / unit / paperCode
+  * provenance (source files, sha256, pages)
+  * verified topic/difficulty from topics_verified.json with the machine
+    proposal kept for drift detection
+  * per-figure sha256 so later stages can prove asset integrity end-to-end.
 """
 import hashlib
 import json
@@ -17,20 +27,30 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from engine.qp import parse_qp
 from engine.ms import parse_ms, ms_to_dict
-from engine.taxonomy import propose_topic, propose_difficulty, SPEC_AREAS
+from engine.taxonomy import propose_topic, propose_difficulty, spec_areas_of
 from engine import verify
 
-SRC = "/home/z/my-project/pipeline/sources"
-BANK = "/home/z/my-project/pipeline/bank"
-ENGINE_VERSION = "2.1.0"
+ROOT = "/home/z/my-project"
+SRC = f"{ROOT}/pipeline/sources"
+BANK = f"{ROOT}/pipeline/bank"
+REGISTRY_PATH = f"{ROOT}/src/lib/paper-registry.json"
+ENGINE_VERSION = "3.0.0"
+SCHEMA_VERSION = 3
 
-SESSIONS = {
-    "2024-jan": {"label": "January 2024", "code": "WPH11/01", "year": 2024, "series": "January"},
-    "2024-jun": {"label": "June 2024", "code": "WPH11/01", "year": 2024, "series": "June"},
-    "2024-oct": {"label": "October 2024", "code": "WPH11/01", "year": 2024, "series": "October"},
-    "2025-jan": {"label": "January 2025", "code": "WPH11/01", "year": 2025, "series": "January"},
-    "2025-jun": {"label": "June 2025", "code": "WPH11/01", "year": 2025, "series": "June"},
-}
+
+def load_registry():
+    reg = json.load(open(REGISTRY_PATH, encoding="utf-8"))
+    if reg.get("version") != 3:
+        raise ValueError(f"registry version must be 3, got {reg.get('version')}")
+    for key, s in reg["sessions"].items():
+        paper = reg["papers"].get(s["paper"])
+        if paper is None:
+            raise ValueError(f"session {key} references unknown paper {s['paper']}")
+        for src in ("srcQp", "srcMs"):
+            if not os.path.exists(os.path.join(SRC, s[src])):
+                raise FileNotFoundError(
+                    f"session {key}: missing source {s[src]}")
+    return reg
 
 
 def sha256(path):
@@ -54,6 +74,9 @@ def _figure_entry(f):
         e["afterLine"] = int(f["afterLine"])
     if f.get("credit"):
         e["credit"] = f["credit"]
+    # asset fingerprint: every later stage (seed, render, gate) can prove the
+    # file it serves is byte-identical to the one the pipeline extracted
+    e["sha256"] = sha256(f["path"])
     return e
 
 
@@ -78,11 +101,12 @@ def _distribute_figures(q, parts):
     return stem_figs, part_figs, sub_figs
 
 
-def build_session(key):
-    meta = SESSIONS[key]
+def build_session(key: str, reg: dict):
+    s = reg["sessions"][key]
+    paper = reg["papers"][s["paper"]]
     out_dir = f"{BANK}/{key}"
-    qp_path = f"{SRC}/qp-{key}.pdf"
-    ms_path = f"{SRC}/ms-{key}.pdf"
+    qp_path = os.path.join(SRC, s["srcQp"])
+    ms_path = os.path.join(SRC, s["srcMs"])
 
     doc, qs = parse_qp(qp_path, out_dir, key)
     ms = ms_to_dict(parse_ms(ms_path, figures_dir=f"{out_dir}/figures"))
@@ -91,8 +115,9 @@ def build_session(key):
     vpath = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                          "topics_verified.json")
     if os.path.exists(vpath):
-        verified = json.load(open(vpath)).get(key, {})
+        verified = json.load(open(vpath, encoding="utf-8")).get(key, {})
 
+    subject = paper["subject"]
     records = []
     for q in qs:
         stem_lines = [r.text.strip() for r in q.stem_rows if r.text.strip()]
@@ -146,34 +171,37 @@ def build_session(key):
                           [x for s in p["subparts"] for x in s["lines"]]])
         options_text = " ".join(o["text"] for o in q.options)
 
-        topic_machine = propose_topic(full_text, options_text)
+        topic_machine = propose_topic(full_text, options_text, subject)
         ver = verified.get(str(q.number), {})
         topic = ver.get("topic", topic_machine)
-        difficulty = ver.get("difficulty") or propose_difficulty(q, parts)
+        difficulty = ver.get("difficulty") or propose_difficulty(q, parts, subject)
 
         rec = {
-            "schemaVersion": 2,
+            "schemaVersion": SCHEMA_VERSION,
             "engineVersion": ENGINE_VERSION,
             "questionId": f"{key}-Q{q.number}",
-            "session": meta["label"],
+            "session": s["label"],
             "sessionKey": key,
-            "year": meta["year"],
-            "series": meta["series"],
-            "paperCode": meta["code"],
+            "qual": paper["qual"],
+            "subject": subject,
+            "unit": paper["unit"],
+            "year": s["year"],
+            "series": s["series"],
+            "paperCode": s["paper"],
             "number": q.number,
             "type": q.qtype,
             "totalMarks": q.total_marks,
             "topic": topic,
             "topicMachine": topic_machine,
             "topicSource": "verified" if ver.get("topic") else "machine",
-            "specArea": SPEC_AREAS.get(topic, "Mechanics (general)"),
+            "specArea": spec_areas_of(subject).get(topic, "General"),
             "difficulty": difficulty,
             "difficultyNote": ver.get("note", ""),
             "stem": {"lines": stem_lines,
                      "paraBreaks": [i for i in q.stem_para_breaks if i < len(stem_lines)],
                      "figures": stem_figs},
             "options": q.options,
-            "optionsFigure": q.options_figure,
+            "optionsFigure": _figure_entry(q.options_figure) if q.options_figure else None,
             "parts": parts,
             "ms": {
                 "total": qms.get("total"),
@@ -185,8 +213,8 @@ def build_session(key):
                 "msPages": sorted({p for row in qms.get("rows", [])
                                    for p in row.get("pages", [])}),
                 "sourceFiles": {
-                    "qp": f"qp-{key}.pdf",
-                    "ms": f"ms-{key}.pdf",
+                    "qp": s["srcQp"],
+                    "ms": s["srcMs"],
                 },
                 "sourceSha256": {
                     "qp": sha256(qp_path),
@@ -196,7 +224,7 @@ def build_session(key):
         }
         records.append(rec)
 
-    qa = verify.run_session(key, records, doc)
+    qa = verify.run_session(key, records, doc, reg)
     os.makedirs(out_dir, exist_ok=True)
     with open(f"{out_dir}/bank.json", "w") as f:
         json.dump(records, f, indent=1, ensure_ascii=False)
@@ -206,26 +234,42 @@ def build_session(key):
 
 
 def main():
-    sel = sys.argv[1:] or list(SESSIONS.keys())
+    reg = load_registry()
+    sel = sys.argv[1:] or list(reg["sessions"].keys())
+    unknown = [s for s in sel if s not in reg["sessions"]]
+    if unknown:
+        raise SystemExit(f"unknown sessions (not in registry): {unknown}")
     manifest = {
-        "schemaVersion": 2,
+        "schemaVersion": SCHEMA_VERSION,
         "engineVersion": ENGINE_VERSION,
+        "registry": REGISTRY_PATH,
         "builtAt": datetime.now(timezone.utc).isoformat(),
         "sessions": {},
     }
     all_ok = True
     for key in sel:
-        records, qa = build_session(key)
+        s = reg["sessions"][key]
+        records, qa = build_session(key, reg)
         manifest["sessions"][key] = {
-            "label": SESSIONS[key]["label"],
+            "label": s["label"],
+            "paper": s["paper"],
+            "qual": reg["papers"][s["paper"]]["qual"],
+            "subject": reg["papers"][s["paper"]]["subject"],
+            "unit": reg["papers"][s["paper"]]["unit"],
             "questions": len(records),
             "totalMarks": sum(r["totalMarks"] for r in records),
             "qaFails": qa["failCount"],
             "qaWarnings": len(qa.get("warnings", [])),
             "bankSha256": sha256(f"{BANK}/{key}/bank.json"),
+            "figureCount": sum(
+                len(r["stem"]["figures"])
+                + (1 if r["optionsFigure"] else 0)
+                + sum(len(p["figures"]) + sum(len(sp["figures"])
+                       for sp in p["subparts"]) for p in r["parts"])
+                for r in records),
             "sources": {
-                "qp": sha256(f"{SRC}/qp-{key}.pdf"),
-                "ms": sha256(f"{SRC}/ms-{key}.pdf"),
+                "qp": sha256(os.path.join(SRC, s["srcQp"])),
+                "ms": sha256(os.path.join(SRC, s["srcMs"])),
             },
         }
         fails = [c for c in qa["checks"] if not c["ok"]]
@@ -241,6 +285,8 @@ def main():
     with open(f"{BANK}/manifest.json", "w") as f:
         json.dump(manifest, f, indent=1, ensure_ascii=False)
     print("\nALL SESSIONS PASS" if all_ok else "\nBUILD INCOMPLETE — see failures")
+    if not all_ok:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

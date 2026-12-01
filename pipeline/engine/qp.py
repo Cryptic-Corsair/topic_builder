@@ -287,6 +287,11 @@ def parse_qp(path: str, out_dir: str, session_key: str):
                                         "rect": [round(v, 1) for v in bb]}
                     q.stem_rows = [r for r in q.stem_rows
                                    if not bb.intersects(fitz.Rect(r.x0, r.y0, r.x1, r.y1))]
+            # MCQ stems carry the paper's sentence-group rhythm too: the
+            # 'Which of the following...' line sits a paragraph gap (24pt
+            # baseline) below the context sentences in the original. Without
+            # this the extracted MCQ runs its sentences together on the page.
+            q.stem_para_breaks = _para_breaks_from_rows(q.stem_rows, q.stem_figures)
 
         # ---------- written parts
         if q.qtype == "written":

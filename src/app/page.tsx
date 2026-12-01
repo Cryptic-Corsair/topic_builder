@@ -17,6 +17,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useQuanta, matches } from "@/lib/store";
+import { activePaperMeta, type PaperMeta } from "@/lib/paper-meta";
 import { QuantaMark, QuantaWordmark } from "@/components/quanta/logo";
 import { FilterRail } from "@/components/quanta/rail";
 import { SlotCard } from "@/components/quanta/slot-card";
@@ -115,13 +116,21 @@ export default function Page() {
     useSensor(KeyboardSensor),
   );
 
+  /** Active paper profile — derived from the draft's questions via the
+   *  registry, never hardcoded: chemistry / maths / more units appear the
+   *  moment their banks are seeded. */
+  const paper: PaperMeta = useMemo(
+    () => activePaperMeta(draftQuestions.map((q) => q.paperCode).filter(Boolean) as string[]),
+    [draftQuestions],
+  );
+
   const stats = useMemo(() => {
     const marks = draftQuestions.reduce((a, q) => a + q.totalMarks, 0);
-    const minutes = Math.round(marks * (90 / 80));
+    const minutes = Math.round(marks * paper.minutesPerMark);
     const topics = new Map<string, number>();
     for (const q of draftQuestions) topics.set(q.topic, (topics.get(q.topic) ?? 0) + 1);
     return { marks, minutes, topics, filled: draftQuestions.length, total: slots.length };
-  }, [draftQuestions, slots]);
+  }, [draftQuestions, slots, paper]);
 
   const pool = useMemo(() => questions.filter((q) => matches(q, filters)).length, [questions, filters]);
 
@@ -142,6 +151,18 @@ export default function Page() {
     [moveSlot],
   );
 
+  /** Filename from the server's Content-Disposition, which the export route
+   *  derives from the paper's registry profile — physics, chemistry, maths all
+   *  download under their own fileLabel. Fallback keeps a sane name if a
+   *  proxy strips the header. */
+  const filenameFrom = (res: Response, mode: "qp" | "ms"): string => {
+    const cd = res.headers.get("content-disposition") ?? "";
+    const m = cd.match(/filename="([^"]+)"/);
+    if (m) return m[1];
+    const label = mode === "qp" ? "Topical-Paper" : "Mark-Scheme";
+    return `Quanta-${paper.fileLabel}-${label}.pdf`;
+  };
+
   const doExport = useCallback(
     async (mode: "qp" | "ms") => {
       const ids = slots.map((s) => s.qid).filter(Boolean) as string[];
@@ -161,7 +182,7 @@ export default function Page() {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = mode === "qp" ? "Quanta-WPH11-Topical-Paper.pdf" : "Quanta-WPH11-Mark-Scheme.pdf";
+        a.download = filenameFrom(res, mode);
         a.click();
         URL.revokeObjectURL(url);
         toast({
@@ -174,7 +195,7 @@ export default function Page() {
         setExporting(null);
       }
     },
-    [slots, toast],
+    [slots, toast, paper],
   );
 
   const swapSlot = useCallback(
@@ -208,11 +229,11 @@ export default function Page() {
       <header className="h-14 shrink-0 flex items-center gap-4 px-4 sm:px-5 border-b border-q-line bg-q-panel/90 backdrop-blur z-30">
         <QuantaWordmark />
         <div className="hidden md:flex items-center gap-2 q-tag text-q-faint pl-4 border-l border-q-line">
-          <span className="text-q-muted">Edexcel IAL</span>
+          <span className="text-q-muted">Edexcel {paper.qual}</span>
           <span className="text-q-linestrong">/</span>
-          <span className="text-q-muted">Physics</span>
+          <span className="text-q-muted">{paper.subjectDisplay}</span>
           <span className="text-q-linestrong">/</span>
-          <span className="text-q-accent font-medium">Unit 1 · WPH11</span>
+          <span className="text-q-accent font-medium">Unit {paper.unit} · {paper.fileLabel}</span>
         </div>
         <div className="flex-1" />
         <button

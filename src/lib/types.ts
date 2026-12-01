@@ -13,6 +13,10 @@ export interface Figure {
    *  source booklet typesets it — captured from the source page by the
    *  pipeline (never baked into the crop pixels). */
   credit?: string;
+  /** asset fingerprint captured at extraction (bank schema v3): the seed,
+   *  renderer and E2E gate can all prove the served file is byte-identical
+   *  to the one the pipeline extracted. */
+  sha256?: string;
 }
 
 export interface MarkingPoint {
@@ -67,9 +71,14 @@ export interface Question {
   questionId: string;
   session: string;
   sessionKey: string;
+  /** bank schema v3 identity dimensions — every record carries them; the
+   *  renderer resolves its paper profile from paperCode (see paper-registry). */
+  qual?: string;          // "IAL" | "IGCSE"
+  subject?: string;        // "physics" | "chemistry" | "maths"
+  unit?: number;
+  paperCode: string;       // e.g. "WPH11/01"
   year: number;
   series: string;
-  paperCode: string;
   number: number;
   type: QType;
   totalMarks: number;
@@ -97,6 +106,9 @@ export interface Filters {
   difficulty: Difficulty[]; // empty = all
   types: QType[];          // empty = all
   sessions: string[];      // empty = all
+  papers: string[];        // paperCodes in the pool — MUST be exactly one
+                            // paper for a draft to be exportable as one PDF
+                            // (the render guardrail enforces the same rule)
   count: number;
 }
 

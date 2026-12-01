@@ -29,7 +29,12 @@ from .spans import (page_spans, group_rows, classify_supsub_spans, spans_text,
                     row_text_with_fractions, fraction_rules, fraction_groups,
                     tidy_markers, Row, Sp, norm_text)
 
-LABEL_END = 112.0          # label column right edge (answers start at 115.7+)
+# Label-column right edge. Calibrated across ALL WPH11 sources 2020-2025:
+# every QCELL label span sits at x0 <= 92.6, every answer-content span at
+# x0 >= 95.4 (the 2020-2021 mark schemes put the answer column at x~96-110,
+# under the previous 112 cutoff — their MCQ tables then swallowed the answer
+# text into the label cell). 95.0 sits inside that measured 2.8pt gap.
+LABEL_END = 95.0
 MARKING_TOK_RE = re.compile(r"^\((\d+)\)$")
 BARE_NUM_RE = re.compile(r"^\d{1,2}$")
 QCELL_RE = re.compile(r"^(\d{1,2})(\([a-h]\))?(\([ivx]{1,4}\))?(\([ivx]{1,4}\))?\s*$")
@@ -37,10 +42,30 @@ TOTAL_ROW_RE = re.compile(r"total for question\s*(\d+)", re.I)
 TOTAL_INLINE_RE = re.compile(r"\(Total for Question\s+(\d+)\s*=\s*(\d+)\s*marks?\)", re.I)
 CORRECT_ANSWER_RE = re.compile(
     r"(?:only correct answer is\s*([A-D])|([A-D])\s+is the correct answer"
-    r"|the correct answer is\s*([A-D]))", re.I)
+    r"|the correct answer is\s*([A-D])|([A-D])\s+is the only correct answer)", re.I)
 
 HEADER_TEXTS = {"Question", "Number", "Answer", "Mark", "Acceptable Answer",
                 "Additional Guidance", "Question Number"}
+
+# Header rows on repeating table pages ("Question Number | Answer | Mark",
+# "Acceptable Answer | Additional Guidance | Mark", sometimes split as
+# "Questio" + "n Number") group into multi-word rows that escape the exact
+# HEADER_TEXTS drop and leak into the open question's marking points (the
+# leaked "Answer | Mark" / "Acceptable Answer" tail found in Q10 rows).
+# A row made ONLY of header words is never marking content — drop it.
+_HEADER_WORDS = {"question", "number", "answer", "answers", "mark", "marks",
+                 "acceptable", "additional", "guidance", "questio", "n"}
+
+
+def _is_header_junk(row_text: str) -> bool:
+    toks = [t for t in re.split(r"[\s|\u2022\u00b7]+", row_text.strip().lower()) if t]
+    return bool(toks) and all(t in _HEADER_WORDS for t in toks)
+
+
+# marking bullets typeset inside the label band (2020-era files put the answer
+# cell's leading bullet at x~93, left of LABEL_END): a real label cell is only
+# ever digits/parens/roman, so bullet glyphs are stripped before matching
+BULLET_RE = re.compile(r"[\u2022\u25aa\u25e6\u2023\u00b7]\s*")
 
 
 @dataclass
@@ -304,7 +329,7 @@ def parse_ms(path: str, figures_dir: str = None):
         xmax = page.rect.width - 30
         ymax = page.rect.height - 35
         spans = [s for s in page_spans(page, pno)
-                 if 40 <= s.x0 <= xmax and 40 <= (s.y0 + s.y1) / 2 <= ymax]
+                 if 25 <= s.x0 <= xmax and 40 <= (s.y0 + s.y1) / 2 <= ymax]
         tokens = [s for s in spans if _is_marks_token(s, lay)]
         content = [s for s in spans if s not in tokens]
         rows = group_rows(content)
@@ -318,7 +343,8 @@ def parse_ms(path: str, figures_dir: str = None):
             r.row_totals = []
             r.rules = rules
         rows = [r for r in rows if r.text.strip()
-                and r.text.strip() not in HEADER_TEXTS]
+                and r.text.strip() not in HEADER_TEXTS
+                and not _is_header_junk(r.text)]
         _assign_tokens(tokens, rows)
 
         for r in rows:
@@ -332,7 +358,7 @@ def parse_ms(path: str, figures_dir: str = None):
                 continue
             label_spans = [s for s in r.spans if s.x0 < LABEL_END]
             label_txt = norm_text(" ".join(s.text for s in label_spans)).strip()
-            label_clean = label_txt.strip().strip("*").strip()
+            label_clean = BULLET_RE.sub("", label_txt).strip("*").strip()
             tm = TOTAL_ROW_RE.search(full)
             if tm and not QCELL_RE.match(label_clean):
                 close_row()
@@ -390,7 +416,7 @@ def parse_ms(path: str, figures_dir: str = None):
                 txt = " ".join(mp.text for mp in row.marking_points)
                 m = CORRECT_ANSWER_RE.search(txt)
                 if m:
-                    q["correct"] = m.group(1) or m.group(2) or m.group(3)
+                    q["correct"] = m.group(1) or m.group(2) or m.group(3) or m.group(4)
                     break
             if q["total"] is None:
                 q["total"] = 1

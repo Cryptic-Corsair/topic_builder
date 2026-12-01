@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo } from "react";
-import { useQuanta, ALL_TOPICS, matches } from "@/lib/store";
+import { useQuanta, matches } from "@/lib/store";
+import { allPapers, paperMetaOf, TOPIC_ORDER, type PaperMeta } from "@/lib/paper-meta";
 import type { Difficulty, QType } from "@/lib/types";
 import {
   STRATEGIES,
@@ -56,7 +57,9 @@ function SectionLabel({ children, right }: { children: React.ReactNode; right?: 
 export function FilterRail() {
   const {
     questions,
+    papers,
     filters,
+    setPaper,
     toggleTopic,
     toggleDifficulty,
     toggleType,
@@ -75,6 +78,19 @@ export function FilterRail() {
     shuffle,
   } = useQuanta();
 
+  /** Active paper (the pool is scoped to one paperCode by the store). All
+   *  rail metadata — source card, sessions, topic order — derives from it via
+   *  the registry, so more units / subjects appear here the moment they are
+   *  seeded, with zero UI changes. */
+  const activePaper: PaperMeta = useMemo(
+    () => paperMetaOf(filters.papers[0] ?? papers[0] ?? Object.keys(allPapers())[0]),
+    [filters.papers, papers],
+  );
+  const paperQuestions = useMemo(
+    () => questions.filter((q) => q.paperCode === activePaper.paperCode),
+    [questions, activePaper],
+  );
+
   const pool = useMemo(() => questions.filter((q) => matches(q, filters)), [questions, filters]);
   const est = useMemo(
     () => estimateDraft(pool, { strategy, targetMode, targetValue, ramp, spread }),
@@ -84,40 +100,41 @@ export function FilterRail() {
 
   const sessions = useMemo(() => {
     const m = new Map<string, { label: string; n: number }>();
-    for (const q of questions) {
+    for (const q of paperQuestions) {
       const e = m.get(q.sessionKey) ?? { label: q.session, n: 0 };
       e.n++;
       m.set(q.sessionKey, e);
     }
     return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  }, [questions]);
+  }, [paperQuestions]);
 
   const topicCounts = useMemo(() => {
     const active = { ...filters, topics: [] as string[] };
     const m = new Map<string, number>();
-    for (const q of questions) if (matches(q, active)) m.set(q.topic, (m.get(q.topic) ?? 0) + 1);
+    for (const q of paperQuestions) if (matches(q, active)) m.set(q.topic, (m.get(q.topic) ?? 0) + 1);
     return m;
-  }, [questions, filters]);
+  }, [paperQuestions, filters]);
 
   const typeCounts = useMemo(() => {
     const active = { ...filters, types: [] as QType[] };
     const m = new Map<string, number>();
-    for (const q of questions) if (matches(q, active)) m.set(q.type, (m.get(q.type) ?? 0) + 1);
+    for (const q of paperQuestions) if (matches(q, active)) m.set(q.type, (m.get(q.type) ?? 0) + 1);
     return m;
-  }, [questions, filters]);
+  }, [paperQuestions, filters]);
 
   const topics = useMemo(() => {
-    const ordered = ALL_TOPICS.filter((t) => (topicCounts.get(t) ?? 0) > 0);
-    const extra = [...topicCounts.keys()].filter((t) => !ordered.includes(t));
-    return [...ordered, ...extra].sort();
-  }, [topicCounts]);
+    const order = TOPIC_ORDER[activePaper.subject] ?? [];
+    const known = order.filter((t) => (topicCounts.get(t) ?? 0) > 0);
+    const extra = [...topicCounts.keys()].filter((t) => !known.includes(t));
+    return [...known, ...extra.sort()];
+  }, [topicCounts, activePaper]);
 
   const diffCounts = useMemo(() => {
     const active = { ...filters, difficulty: [] as Difficulty[] };
     const m = new Map<string, number>();
-    for (const q of questions) if (matches(q, active)) m.set(q.difficulty, (m.get(q.difficulty) ?? 0) + 1);
+    for (const q of paperQuestions) if (matches(q, active)) m.set(q.difficulty, (m.get(q.difficulty) ?? 0) + 1);
     return m;
-  }, [questions, filters]);
+  }, [paperQuestions, filters]);
 
   const sessionActive = filters.sessions.length > 0;
   const diffActive = filters.difficulty.length > 0;
@@ -131,15 +148,37 @@ export function FilterRail() {
         {/* source */}
         <div>
           <SectionLabel>Source</SectionLabel>
+          {papers.length > 1 && (
+            <div className="flex flex-wrap gap-1 mb-2">
+              {papers.map((code) => {
+                const on = code === activePaper.paperCode;
+                const meta = paperMetaOf(code);
+                return (
+                  <button
+                    key={code}
+                    onClick={() => setPaper(code)}
+                    className={`px-2 py-1 rounded-md border text-[11px] font-medium transition-all ${
+                      on
+                        ? "bg-q-accent text-white border-q-accent"
+                        : "border-q-line text-q-muted hover:text-q-ink hover:border-q-linestrong bg-white"
+                    }`}
+                    title={`${meta.qual} · ${meta.subjectDisplay} · ${meta.unitLabel}`}
+                  >
+                    {meta.fileLabel}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           <div className="rounded-xl px-3.5 py-3 bg-q-panel2 border border-q-line q-shadow-sm">
             <div className="flex items-center gap-2">
               <span className="w-1 h-4 rounded-full bg-q-accent" />
               <div className="text-[13px] font-medium text-q-ink">
-                Edexcel IAL · Physics
+                Edexcel {activePaper.qual} · {activePaper.subjectDisplay}
               </div>
             </div>
-            <div className="q-tag text-q-muted mt-1.5">Unit 1 — Mechanics & Materials · WPH11</div>
-            <div className="q-tag text-q-faint mt-2">{pool.length} match · {questions.length} verified</div>
+            <div className="q-tag text-q-muted mt-1.5">{activePaper.unitLabel} · {activePaper.fileLabel}</div>
+            <div className="q-tag text-q-faint mt-2">{pool.length} match · {paperQuestions.length} verified</div>
           </div>
         </div>
 

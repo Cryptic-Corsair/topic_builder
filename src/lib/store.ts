@@ -13,15 +13,10 @@ import {
   type Spread,
 } from "@/lib/assemble";
 
-export const ALL_TOPICS = [
-  "Kinematics",
-  "Forces & Newton's laws",
-  "Moments & equilibrium",
-  "Momentum",
-  "Work, energy & power",
-  "Materials — solids",
-  "Materials — fluids",
-];
+/** Curated topic order lives in paper-meta (per subject, registry-adjacent
+ *  data) — the topic filter itself derives from the bank, so a new subject's
+ *  topics appear automatically. */
+export { TOPIC_ORDER } from "@/lib/paper-meta";
 
 const DEFAULT_COUNT = 12;
 
@@ -30,6 +25,10 @@ export function matches(q: Question, f: Filters): boolean {
   if (f.difficulty.length && !f.difficulty.includes(q.difficulty)) return false;
   if (f.types.length && !f.types.includes(q.type)) return false;
   if (f.sessions.length && !f.sessions.includes(q.sessionKey)) return false;
+  // one draft = one paper: a pool spanning two papers cannot be exported
+  // as a single PDF (the render guardrail throws on it) — the builder keeps
+  // the pool scoped to the selected paperCode(s).
+  if (f.papers.length && !f.papers.includes(q.paperCode)) return false;
   return true;
 }
 
@@ -37,6 +36,10 @@ interface QuantaState {
   questions: Question[];
   loading: boolean;
   loaded: boolean;
+  /** paperCodes present in the bank (from the DB) — the active paper filter
+   *  defaults to the first, so drafts never mix papers even when chemistry /
+   *  maths / more units land in the bank later. */
+  papers: string[];
   filters: Filters;
   slots: Slot[];
   drafting: boolean;
@@ -47,6 +50,7 @@ interface QuantaState {
   ramp: RampShape;
   spread: Spread;
   load: () => Promise<void>;
+  setPaper: (code: string) => void;
   setStrategy: (s: Strategy) => void;
   setTargetMode: (m: TargetMode) => void;
   setTargetValue: (v: number) => void;
@@ -103,7 +107,8 @@ export const useQuanta = create<QuantaState>((set, get) => ({
   questions: [],
   loading: false,
   loaded: false,
-  filters: { topics: [], difficulty: [], types: [], sessions: [], count: DEFAULT_COUNT },
+  papers: [],
+  filters: { topics: [], difficulty: [], types: [], sessions: [], papers: [], count: DEFAULT_COUNT },
   slots: [],
   drafting: false,
 
@@ -118,7 +123,16 @@ export const useQuanta = create<QuantaState>((set, get) => ({
     set({ loading: true });
     const res = await fetch("/api/questions");
     const data = await res.json();
-    set({ questions: data.questions, loading: false, loaded: true });
+    const papers = [...new Set((data.questions as Question[]).map((q) => q.paperCode))].sort();
+    const filters = { ...get().filters, papers: papers.slice(0, 1) };
+    set({ questions: data.questions, papers, filters, loading: false, loaded: true });
+    get().shuffle();
+  },
+
+  setPaper: (code: string) => {
+    const f = get().filters;
+    if (!code || f.papers[0] === code) return;
+    set({ filters: { ...f, papers: [code], sessions: [], topics: [] } });
     get().shuffle();
   },
 
@@ -180,7 +194,8 @@ export const useQuanta = create<QuantaState>((set, get) => ({
     get().redraftUnlocked();
   },
   resetFilters: () => {
-    set({ filters: { topics: [], difficulty: [], types: [], sessions: [], count: get().filters.count } });
+    const f = get().filters;
+    set({ filters: { topics: [], difficulty: [], types: [], sessions: [], papers: f.papers, count: f.count } });
     get().redraftUnlocked();
   },
 
