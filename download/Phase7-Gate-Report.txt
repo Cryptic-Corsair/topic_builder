@@ -1,0 +1,200 @@
+==========================================================================
+PHASE 7 GATE — robustness and readiness proof
+==========================================================================
+
+Layer 1 — Phase 1-6 regression + engine freeze
+  PASS  phase6_gate.py regression (nests phases 1-5)
+  PASS  engine golden regression (96 records digest-locked to the accepted build)
+
+Layer 2 — ten randomized full regenerations (production path)
+  master seed 20261201 · 10 runs: every strategy ×2, every target mode ≥2, every spread ≥2, all three ramp shapes, 3 topic-subset pools, one real-booklet run (80 marks), two edge runs (written-only / MCQ-only)
+  PASS  R1 QP export (download POST) → 200 application/pdf
+  PASS  R1 MS export (download POST) → 200 application/pdf
+  PASS  R1 QP export (preview GET) → 200
+  PASS  R1 MS export (preview GET) → 200
+  PASS  R1 qp: preview GET and download POST render identical pages (20 pp)
+  PASS  R1 ms: preview GET and download POST render identical pages (11 pp)
+  PASS  R1 re-export deterministic (same ids → same pages)
+  PASS  R1 QP shape: A4, 20 pp, cover total 54 + Time 1 hour
+  PASS  R1 MS shape: A4, 11 pp, guidance present
+  PASS  R1 numbering bijection: questions 1..15, each printed once
+  PASS  R1 mark sums: per-question == builder, paper 54, sections A:9/B:45
+  PASS  R1 MS labels map into paper numbering 1..15 (no stray rows)
+  PASS  R1 MS carries rows for every question (9 MCQ + 6 written)
+  PASS  R1 MS totals == QP totals for all 6 written questions
+  PASS  R1 no raw ^/_{ markup tokens in QP or MS extracted text
+  PASS  R1 flow: no closure/marks/number orphans, no stranded figures
+  PASS  R1 figures: 16/16 drawn at expected size, 16/16 inside their question's page range (0 grid lattices)
+    -> R1: 15 questions · 54 marks (A:9 B:6) · QP 20 pp · MS 11 pp · 16 figure draws + 0 grid lattices · 6.9s
+  PASS  R2 QP export (download POST) → 200 application/pdf
+  PASS  R2 MS export (download POST) → 200 application/pdf
+  PASS  R2 QP export (preview GET) → 200
+  PASS  R2 MS export (preview GET) → 200
+  PASS  R2 qp: preview GET and download POST render identical pages (21 pp)
+  PASS  R2 ms: preview GET and download POST render identical pages (10 pp)
+  PASS  R2 re-export deterministic (same ids → same pages)
+  PASS  R2 QP shape: A4, 21 pp, cover total 57 + Time 1 hour 5 minutes
+  PASS  R2 MS shape: A4, 10 pp, guidance present
+  PASS  R2 numbering bijection: questions 1..14, each printed once
+  PASS  R2 mark sums: per-question == builder, paper 57, sections A:7/B:50
+  PASS  R2 MS labels map into paper numbering 1..14 (no stray rows)
+  PASS  R2 MS carries rows for every question (7 MCQ + 7 written)
+  PASS  R2 MS totals == QP totals for all 7 written questions
+  PASS  R2 no raw ^/_{ markup tokens in QP or MS extracted text
+  PASS  R2 flow: no closure/marks/number orphans, no stranded figures
+  PASS  R2 figures: 20/20 drawn at expected size, 19/19 inside their question's page range (1 grid lattices)
+    -> R2: 14 questions · 57 marks (A:7 B:7) · QP 21 pp · MS 10 pp · 19 figure draws + 1 grid lattices · 7.5s
+  PASS  R3 QP export (download POST) → 200 application/pdf
+  PASS  R3 MS export (download POST) → 200 application/pdf
+  PASS  R3 QP export (preview GET) → 200
+  PASS  R3 MS export (preview GET) → 200
+  PASS  R3 qp: preview GET and download POST render identical pages (22 pp)
+  PASS  R3 ms: preview GET and download POST render identical pages (13 pp)
+  PASS  R3 re-export deterministic (same ids → same pages)
+  PASS  R3 QP shape: A4, 22 pp, cover total 74 + Time 1 hour 25 minutes
+  PASS  R3 MS shape: A4, 13 pp, guidance present
+  PASS  R3 numbering bijection: questions 1..17, each printed once
+  PASS  R3 mark sums: per-question == builder, paper 74, sections A:8/B:66
+  PASS  R3 MS labels map into paper numbering 1..17 (no stray rows)
+  PASS  R3 MS carries rows for every question (8 MCQ + 9 written)
+  PASS  R3 MS totals == QP totals for all 9 written questions
+  PASS  R3 no raw ^/_{ markup tokens in QP or MS extracted text
+  PASS  R3 flow: no closure/marks/number orphans, no stranded figures
+  PASS  R3 figures: 16/16 drawn at expected size, 16/16 inside their question's page range (0 grid lattices)
+    -> R3: 17 questions · 74 marks (A:8 B:9) · QP 22 pp · MS 13 pp · 16 figure draws + 0 grid lattices · 8.8s
+  PASS  R4 QP export (download POST) → 200 application/pdf
+  PASS  R4 MS export (download POST) → 200 application/pdf
+  PASS  R4 QP export (preview GET) → 200
+  PASS  R4 MS export (preview GET) → 200
+  PASS  R4 qp: preview GET and download POST render identical pages (22 pp)
+  PASS  R4 ms: preview GET and download POST render identical pages (14 pp)
+  PASS  R4 re-export deterministic (same ids → same pages)
+  PASS  R4 QP shape: A4, 22 pp, cover total 78 + Time 1 hour 30 minutes
+  PASS  R4 MS shape: A4, 14 pp, guidance present
+  PASS  R4 numbering bijection: questions 1..13, each printed once
+  PASS  R4 mark sums: per-question == builder, paper 78, sections A:5/B:73
+  PASS  R4 MS labels map into paper numbering 1..13 (no stray rows)
+  PASS  R4 MS carries rows for every question (5 MCQ + 8 written)
+  PASS  R4 MS totals == QP totals for all 8 written questions
+  PASS  R4 no raw ^/_{ markup tokens in QP or MS extracted text
+  PASS  R4 flow: no closure/marks/number orphans, no stranded figures
+  PASS  R4 figures: 19/19 drawn at expected size, 19/19 inside their question's page range (0 grid lattices)
+    -> R4: 13 questions · 78 marks (A:5 B:8) · QP 22 pp · MS 14 pp · 19 figure draws + 0 grid lattices · 9.5s
+  PASS  R5 QP export (download POST) → 200 application/pdf
+  PASS  R5 MS export (download POST) → 200 application/pdf
+  PASS  R5 QP export (preview GET) → 200
+  PASS  R5 MS export (preview GET) → 200
+  PASS  R5 qp: preview GET and download POST render identical pages (28 pp)
+  PASS  R5 ms: preview GET and download POST render identical pages (14 pp)
+  PASS  R5 re-export deterministic (same ids → same pages)
+  PASS  R5 QP shape: A4, 28 pp, cover total 80 + Time 1 hour 30 minutes
+  PASS  R5 MS shape: A4, 14 pp, guidance present
+  PASS  R5 numbering bijection: questions 1..23, each printed once
+  PASS  R5 mark sums: per-question == builder, paper 80, sections A:13/B:67
+  PASS  R5 MS labels map into paper numbering 1..23 (no stray rows)
+  PASS  R5 MS carries rows for every question (13 MCQ + 10 written)
+  PASS  R5 MS totals == QP totals for all 10 written questions
+  PASS  R5 no raw ^/_{ markup tokens in QP or MS extracted text
+  PASS  R5 flow: no closure/marks/number orphans, no stranded figures
+  PASS  R5 figures: 24/24 drawn at expected size, 24/24 inside their question's page range (0 grid lattices)
+    -> R5: 23 questions · 80 marks (A:13 B:10) · QP 28 pp · MS 14 pp · 24 figure draws + 0 grid lattices · 9.4s
+  PASS  R6 QP export (download POST) → 200 application/pdf
+  PASS  R6 MS export (download POST) → 200 application/pdf
+  PASS  R6 QP export (preview GET) → 200
+  PASS  R6 MS export (preview GET) → 200
+  PASS  R6 qp: preview GET and download POST render identical pages (19 pp)
+  PASS  R6 ms: preview GET and download POST render identical pages (9 pp)
+  PASS  R6 re-export deterministic (same ids → same pages)
+  PASS  R6 QP shape: A4, 19 pp, cover total 47 + Time 55 minutes
+  PASS  R6 MS shape: A4, 9 pp, guidance present
+  PASS  R6 numbering bijection: questions 1..13, each printed once
+  PASS  R6 mark sums: per-question == builder, paper 47, sections A:9/B:38
+  PASS  R6 MS labels map into paper numbering 1..13 (no stray rows)
+  PASS  R6 MS carries rows for every question (9 MCQ + 4 written)
+  PASS  R6 MS totals == QP totals for all 4 written questions
+  PASS  R6 no raw ^/_{ markup tokens in QP or MS extracted text
+  PASS  R6 flow: no closure/marks/number orphans, no stranded figures
+  PASS  R6 figures: 16/16 drawn at expected size, 15/15 inside their question's page range (1 grid lattices)
+    -> R6: 13 questions · 47 marks (A:9 B:4) · QP 19 pp · MS 9 pp · 15 figure draws + 1 grid lattices · 6.1s
+  PASS  R7 QP export (download POST) → 200 application/pdf
+  PASS  R7 MS export (download POST) → 200 application/pdf
+  PASS  R7 QP export (preview GET) → 200
+  PASS  R7 MS export (preview GET) → 200
+  PASS  R7 qp: preview GET and download POST render identical pages (16 pp)
+  PASS  R7 ms: preview GET and download POST render identical pages (10 pp)
+  PASS  R7 re-export deterministic (same ids → same pages)
+  PASS  R7 QP shape: A4, 16 pp, cover total 50 + Time 55 minutes
+  PASS  R7 MS shape: A4, 10 pp, guidance present
+  PASS  R7 numbering bijection: questions 1..12, each printed once
+  PASS  R7 mark sums: per-question == builder, paper 50, sections A:7/B:43
+  PASS  R7 MS labels map into paper numbering 1..12 (no stray rows)
+  PASS  R7 MS carries rows for every question (7 MCQ + 5 written)
+  PASS  R7 MS totals == QP totals for all 5 written questions
+  PASS  R7 no raw ^/_{ markup tokens in QP or MS extracted text
+  PASS  R7 flow: no closure/marks/number orphans, no stranded figures
+  PASS  R7 figures: 19/19 drawn at expected size, 19/19 inside their question's page range (0 grid lattices)
+    -> R7: 12 questions · 50 marks (A:7 B:5) · QP 16 pp · MS 10 pp · 19 figure draws + 0 grid lattices · 6.7s
+  PASS  R8 QP export (download POST) → 200 application/pdf
+  PASS  R8 MS export (download POST) → 200 application/pdf
+  PASS  R8 QP export (preview GET) → 200
+  PASS  R8 MS export (preview GET) → 200
+  PASS  R8 qp: preview GET and download POST render identical pages (25 pp)
+  PASS  R8 ms: preview GET and download POST render identical pages (12 pp)
+  PASS  R8 re-export deterministic (same ids → same pages)
+  PASS  R8 QP shape: A4, 25 pp, cover total 64 + Time 1 hour 10 minutes
+  PASS  R8 MS shape: A4, 12 pp, guidance present
+  PASS  R8 numbering bijection: questions 1..16, each printed once
+  PASS  R8 mark sums: per-question == builder, paper 64, sections A:9/B:55
+  PASS  R8 MS labels map into paper numbering 1..16 (no stray rows)
+  PASS  R8 MS carries rows for every question (9 MCQ + 7 written)
+  PASS  R8 MS totals == QP totals for all 7 written questions
+  PASS  R8 no raw ^/_{ markup tokens in QP or MS extracted text
+  PASS  R8 flow: no closure/marks/number orphans, no stranded figures
+  PASS  R8 figures: 24/24 drawn at expected size, 24/24 inside their question's page range (0 grid lattices)
+    -> R8: 16 questions · 64 marks (A:9 B:7) · QP 25 pp · MS 12 pp · 24 figure draws + 0 grid lattices · 8.3s
+  PASS  R9 QP export (download POST) → 200 application/pdf
+  PASS  R9 MS export (download POST) → 200 application/pdf
+  PASS  R9 QP export (preview GET) → 200
+  PASS  R9 MS export (preview GET) → 200
+  PASS  R9 qp: preview GET and download POST render identical pages (17 pp)
+  PASS  R9 ms: preview GET and download POST render identical pages (10 pp)
+  PASS  R9 re-export deterministic (same ids → same pages)
+  PASS  R9 QP shape: A4, 17 pp, cover total 60 + Time 1 hour 10 minutes
+  PASS  R9 MS shape: A4, 10 pp, guidance present
+  PASS  R9 numbering bijection: questions 1..9, each printed once
+  PASS  R9 mark sums: per-question == builder, paper 60, sections A:0/B:60
+  PASS  R9 MS labels map into paper numbering 1..9 (no stray rows)
+  PASS  R9 MS carries rows for every question (0 MCQ + 9 written)
+  PASS  R9 MS totals == QP totals for all 9 written questions
+  PASS  R9 no raw ^/_{ markup tokens in QP or MS extracted text
+  PASS  R9 flow: no closure/marks/number orphans, no stranded figures
+  PASS  R9 figures: 11/11 drawn at expected size, 10/10 inside their question's page range (1 grid lattices)
+    -> R9: 9 questions · 60 marks (A:0 B:9) · QP 17 pp · MS 10 pp · 10 figure draws + 1 grid lattices · 6.4s
+  PASS  R10 QP export (download POST) → 200 application/pdf
+  PASS  R10 MS export (download POST) → 200 application/pdf
+  PASS  R10 QP export (preview GET) → 200
+  PASS  R10 MS export (preview GET) → 200
+  PASS  R10 qp: preview GET and download POST render identical pages (24 pp)
+  PASS  R10 ms: preview GET and download POST render identical pages (8 pp)
+  PASS  R10 re-export deterministic (same ids → same pages)
+  PASS  R10 QP shape: A4, 24 pp, cover total 30 + Time 35 minutes
+  PASS  R10 MS shape: A4, 8 pp, guidance present
+  PASS  R10 numbering bijection: questions 1..30, each printed once
+  PASS  R10 mark sums: per-question == builder, paper 30, sections A:30/B:0
+  PASS  R10 MS labels map into paper numbering 1..30 (no stray rows)
+  PASS  R10 MS carries rows for every question (30 MCQ + 0 written)
+  PASS  R10 MS totals == QP totals for all 0 written questions
+  PASS  R10 no raw ^/_{ markup tokens in QP or MS extracted text
+  PASS  R10 flow: no closure/marks/number orphans, no stranded figures
+  PASS  R10 figures: 36/36 drawn at expected size, 36/36 inside their question's page range (0 grid lattices)
+    -> R10: 30 questions · 30 marks (A:30 B:0) · QP 24 pp · MS 8 pp · 36 figure draws + 0 grid lattices · 8.3s
+
+Layer 3 — visual spot checks
+  PASS  contact sheet of 30 pages across the ten runs (Phase7-Evidence.png)
+
+==========================================================================
+PHASE 7 GATE: PASS (0 errors / 173 checks)
+==========================================================================
+readiness: one engine · production export path · deterministic rebuilds ·
+digest-locked bank · ten randomized papers with all invariants green —
+expansion to more units and subjects may now be considered with evidence.

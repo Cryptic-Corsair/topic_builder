@@ -1,0 +1,52 @@
+========================================================================
+PHASE 8 GATE — typography and alignment fidelity
+========================================================================
+[build] regenerating the 12-question sample ...
+
+T1 — answer dot rows span the full measured width
+  PASS  T1.1 dot rows exist
+  PASS  T1.2 every bare dot row spans 42.5 → ≥547 (real 550.1)
+  PASS  T1.3 dot advance uniform (single row width)
+
+T2 — question text column (tab 60.9, wrap 550.1, bold numbers)
+  PASS  T2.1 ≥10 numbered question lines found
+  PASS  T2.2 question text tab stop 60.9 (all numbers, ±1.5)
+  PASS  T2.3 question numbers bold
+  PASS  T2.4 body wraps at the 60.9 hanging indent
+  PASS  T2.5 no question text runs past 553.5 (wrap edge 550.1)
+
+T3 — MCQ option geometry
+  PASS  T3.1 four option letters at x 86.5
+  PASS  T3.2 option pitch 24pt
+  PASS  T3.3 option first text glyph at 104.5 (±1.5)
+  PASS  T3.4 four option boxes at x 60.6
+  PASS  T3.5 box top at option baseline − 9.1 (real geometry)
+  PASS  T3.6 question line → option A baseline = 33 (±3)
+  PASS  T3.7 option D → total line = 24 (±3)
+
+T4 — shared-stem MCQ structure (the scrubbed 'Questions N and M' case)
+  PASS  T4.1 centred bold header present
+  PASS  T4.2 header centred on the text column (297.65 ±2)
+  PASS  T4.3 numbered question line present (‘4 Which …’)
+  PASS  T4.4 no phantom source number (‘5 Which’ gone)
+  PASS  T4.5 context paragraph on the full column (x 42.5)
+
+T5 — written part geometry (label 60.2, text 79.4, marks +14)
+  PASS  T5.1 part labels at x 60.2 (±1)
+  PASS  T5.2 part text first glyph at 79.4 (±1.5)
+  PASS  T5.3 marks '(n)' end at 510.2 (±1.5)
+  PASS  T5.4 marks baseline = part text + 14 (±1.5)
+  PASS  T5.5 first answer row = marks + 28.1 (±2.5)
+  PASS  T5.6 label-row dots share the label baseline (Δ ≤ 1)
+
+T6 — total lines and rules
+  PASS  T6.1 '(Total for Question …)' ends at 510.2 (±1)
+  PASS  T6.2 MCQ total rule spans 42.5→552.8
+
+T7 — no character-spacing leak after dot rows
+  PASS  T7.1 text after dot rows keeps its x (labels (a)/(b) aligned)
+  PASS  T7.2 text after dot rows renders at natural width (no Tc leak)
+
+========================================================================
+PHASE 8 GATE: PASS (0 errors / 30 checks)
+========================================================================

@@ -7,6 +7,94 @@ Phase 3 (furniture fidelity) gate PASSED — 0 errors / 28 checks
 Phase 4 (figures that belong) gate PASSED — 0 errors / 15 checks
 Phase 5 (mark scheme replica) gate PASSED — 0 errors / 39 checks
 Phase 6 (site: one engine, real preview, builder) gate PASSED — 0 errors / 12 checks + 41 probe checks
+Phase 7 (robustness and readiness proof) gate PASSED — 0 errors / 173 checks
+Phase 8 (typography and alignment fidelity) gate PASSED — 0 errors / 30 checks
+
+## Phase 8 — typography and alignment fidelity (shipped)
+
+The accepted build still had four classes of print-quality defects, each now
+measured against the real booklets (June 2021 QP + 2024/2025 sources + the
+January 2020 MS) and fixed in `src/lib/pdf.ts`, locked by
+`python3 scripts/phase8_gate.py` (T1–T7, 30 checks):
+
+- **The dotted answer lines stopped two-thirds across the page** — pdf-lib
+  1.17.1 silently ignores `drawText`'s `characterSpacing` option, so 243 period
+glyphs advanced only their glyph width (1.3pt instead of 2.1pt; rows ended at
+  x≈357). `drawDots` now emits a real text object with a `Tc` operator through
+  `pushOperators`, wrapped in `q…Q` with an explicit reset (Tc is text state —
+  it survives `ET`; unreset it leaked +0.75pt onto every later glyph, which
+  surfaced as drifting photo credits). Dot size re-tuned to 5.4pt: ink ratio
+  1.00 vs the real booklet under the gate's own 300dpi methodology, and the
+  extracted text layer stays contiguous like the original. Every answer row
+  now spans 42.5→550 like the real; label-row dots sit ON the label baseline
+  (Δ=0.0 on all 36 measured real rows).
+- **Question text wrapped 40pt short** — the wrap edge was the marks/totals stop
+  (510.2), but the real booklets wrap question text at 550.1 (134 measured
+  stem lines). New `TEXT_RIGHT` splits the two roles; the question-number →
+  text gap is now the real fixed tab stop (60.9 for 1- and 2-digit numbers
+  alike, first glyph and wraps), and all question numbers print bold as in
+  the real.
+- **MCQ structure** — option text now starts at the real first-glyph x (104.5,
+  not 97.5), question line → option A baseline is the real 33 (was 47),
+  option D → total line 24 (was 50), and the Section A instruction block wraps
+  at the real width. Table/fraction option crops ride the measured rhythm
+  (crop top ≈ 19 below the question line, total 20 below the crop).
+- **Shared-stem MCQs printed a phantom number** — stems extracted as "Questions
+  5 and 6 refer to the information below" carry their question line with the
+  SOURCE number ("5 Which of the following…"), which printed as a second
+  numbered line. These now print like the real booklet: centred bold header,
+  context paragraphs on the full 42.5→556 column, figures, then ONE numbered
+  question line carrying the paper's own number.
+- **Written part geometry** — part labels at the real 60.2, text tab 79.4
+  (subparts 97.8), marks "(n)" +14 below the part text, first answer row
+  +28.1 below the marks, exactly as measured on the real papers.
+
+Evidence: `Phase8-Evidence.png` (before / after / real crops of all four defect
+  classes), `Phase8-Gate-Report.txt`. All earlier gates re-run green on the new
+  build (phases 1–7, including the ten randomized phase-7 regenerations).
+
+## Phase 7 — robustness and readiness proof (shipped)
+
+Ten randomized full regenerations through the production export path, each checked
+against the roadmap invariant list plus the site's identity properties, gated by
+`python3 scripts/phase7_gate.py` (matrix from `scripts/phase7_driver.ts`, master
+seed **20261201** — fully reproducible):
+
+- **The randomized matrix** — every build strategy twice, every target mode and
+  spread ≥2, all three ramp shapes, three topic-subset pools, one real-booklet
+  run (80 marks / late-surge), and two deliberate edge runs: written-only (no
+  Section A) and MCQ-only (no Section B). 9–30 questions, 30–80 marks,
+  16–28 QP pages per run; 198 figure draws + 3 vector-grid lattices verified.
+- **Per-run invariants V1–V9** — paper shape and honest cover (total + Time box),
+  numbering bijection, mark sums against builder metadata, QP→MS mapping with
+  per-question totals, no raw `^`/`_{` markup tokens, no closure/marks/number
+  orphans and no stranded figures, figure containment inside each question's
+  page range (grid question as vector lattice, credits as text), preview GET =
+  download POST rasters, and re-export determinism.
+- **Layer 1 regression** — phase6_gate.py (nests phases 1–5) plus the engine
+  golden regression; the bank freeze is now machine-enforced
+  (`python3 -m pipeline.engine.test_golden`, 96 records digest-locked to the
+  accepted build, re-locked through the documented `--update` path after three
+  verified content repairs).
+- **Six real defects surfaced and fixed** — the randomized inputs hit cases all
+  curated-sample gates had missed: the MCQ blob splitter cut markup tokens on
+  nested-parenthesis notes (raw `^{` leaks: 2024-jun Q6, 2025-jun Q7); mangled
+  fraction notes left stray denominators on distractor lines (2024-jun Q5/Q6,
+  2024-oct Q6); plain-text notes were silently dropped (2024-jun Q7); an
+  unconditional section break stranded "TOTAL FOR PAPER" alone on a page in
+  MCQ-only papers; the MS italic marker split markup tokens at whitespace
+  inside `_{(2sin θ)}`; and three OCR-corrupted answer notes were repaired
+  against the real source mark schemes (2025-jan Q6/Q8/Q10 — e.g. "555 / 2"
+  was really 5vt/2), then golden re-locked and the site re-seeded.
+- **Visual spot checks** — `Phase7-Evidence.png`: a 30-page contact sheet
+  (cover / figure page / MS tables for each run), eyeball-verified.
+
+Readiness: the methodology, mechanisms, workflow and environment are proven —
+expansion to more units and subjects may be considered with evidence, starting
+with one unit (e.g. WPH12) gated by the same randomized proof. Full narrative
+and expansion guidance: `Phase7-Readiness-Report.pdf`. Evidence:
+`Phase7-Evidence.png`, `Phase7-Gate-Report.txt`, `phase7-runs/` (20 PDFs +
+`manifest.json` with SHA-256 per paper).
 
 ## Phase 6 — site: one engine, real preview, builder upgrade (shipped)
 
@@ -276,3 +364,10 @@ npx tsx scripts/sample-pdf.ts               # regenerate sample PDFs
 - `Phase1-Gate-Report.txt` — full gate output (0 errors / 25 checks)
 - `Quanta-Audit-Roadmap-Blueprint.pdf` — the audit, roadmap and blueprint
   this phase executes
+- `Phase8-Evidence.png` — before/after/real crops of the four typography
+  defect classes (dots, text column, shared stems, part geometry)
+- `Phase8-Gate-Report.txt` — Phase 8 gate output (0 errors / 30 checks)
+- `Phase7-Readiness-Report.pdf` — Phase 7 readiness report for expansion
+- `Phase7-Gate-Report.txt` — Phase 7 gate output (0 errors / 173 checks)
+- `Phase7-Evidence.png` — 30-page visual contact sheet of the ten runs
+- `phase7-runs/` — the ten regenerated paper pairs + manifest.json
