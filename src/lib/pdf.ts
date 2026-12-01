@@ -21,7 +21,11 @@
  * (padTop) and reports h = padTop + content + padBottom, leaving ctx.y at
  * the next block's first baseline.
  */
-import { PDFDocument, rgb, PDFFont, PDFImage } from "pdf-lib";
+import {
+  PDFDocument, rgb, PDFFont, PDFImage,
+  beginText, endText, setFontAndSize, setCharacterSpacing, setFillingRgbColor, moveText, showText,
+  pushGraphicsState, popGraphicsState,
+} from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import type { Question, Part, SubPart, Option } from "@/lib/types";
 
@@ -31,7 +35,17 @@ const PAGE_H = 841.89;
 
 const FRAME = { x0: 35, y0: 36.4, x1: 560.3, y1: 794.1, r: 0 };   // frame on question pages (square, as original)
 const NUM_X = 42.5;          // question number x
-const RIGHT = 510.2;         // right edge of question text / totals / marks
+const RIGHT = 510.2;         // right edge for marks "(n)" / "(Total for ...)" lines
+                             //   (measured: every marks and totals token ends here)
+const TEXT_RIGHT = 550.1;    // right edge of the QUESTION TEXT column — the real
+                             //   booklets wrap stems/part text here (134 measured
+                             //   stem lines end at 550 in 2024-jan; June 2021 550.1)
+const STEM_TEXT_X = 60.9;    // question-text tab stop: number prints at 42.5, first
+                             //   text glyph AND wraps land here (measured on June
+                             //   2021, 2024-jan, 2025-jun — 1- and 2-digit numbers)
+const CONTEXT_RIGHT = 556.0; // shared-stem context paragraphs run wider still:
+                             //   the real 2024-jun context lines end at 549.0/555.8
+                             //   (they hug the frame, 35→560.3)
 const RULE_X0 = 42.5, RULE_X1 = 552.8;   // hairline rule under MCQ totals
 const DOT_X0 = 42.5, DOT_X1 = 552.8;     // answer dot rows span (measured from original)
 const TOP_FIRST = 70.5;      // first text baseline on a content page
@@ -40,14 +54,20 @@ const BODY = 12;             // body text size (Times 12 in the real paper)
 const LH = 14;               // body leading
 const OPT_PITCH = 24;        // MCQ option baseline pitch (per line, as original)
 const OPT_LETTER_X = 86.5;   // MCQ option letter x (measured)
-const OPT_TEXT_X = 97.5;     // MCQ option text x
+const OPT_TEXT_X = 104.5;    // MCQ option first text-glyph x — the real letter span
+                             //   runs 86.5→97.5 (letter+tab) and the first text
+                             //   glyph lands at 104.5 (June 2021 + 2025-jun rawdict)
 const OPT_BOX_X = 60.6;      // MCQ checkbox x
 const ROW = 28;              // answer dot row pitch (28.2 measured)
 const ANS_PAD_TOP = 12;      // marks line → first answer row (dots drawn +2.1 low: 14+12+2.1 = 28.1 measured)
 const ROW_TAIL = 0;          // last answer row → closure line (28 − 2.1 dot offset = 25.9 ≈ 26 measured)
-const DOT_SIZE = 5.2;        // answer dot glyph size — Liberation Serif's period carries
-                             // ~1.35x the ink of the real Times 6pt period; 5.2pt matches
-                             // the real booklet's print weight at the same 2.1pt advance
+const DOT_SIZE = 5.4;        // answer dot glyph size, ink-matched to the real
+                             //   booklet's 6pt Times period with the gate's own
+                             //   300dpi methodology (ratio 1.00) — and small
+                             //   enough that pymupdf keeps the extracted text
+                             //   layer contiguous like the original (5.2pt made
+                             //   it insert synthetic spaces between the glyphs;
+                             //   6.0pt drew the dots 36% too heavy)
 const DOT_ADV = 2.1;         // period advance (243 dots over 509.7pt)
 const ZOOM = 2.6;            // pipeline crop zoom → px / ZOOM = natural pt
 
@@ -370,6 +390,7 @@ interface Asset { img: PDFImage; w: number; h: number }
 type BlockBody =
   | { kind: "secHead"; title: string; sub: string; h: number }
   | { kind: "instr"; words: Run[][]; h: number }
+  | { kind: "intro"; words: Run[][]; h: number }
   | { kind: "qstem"; num: string; numBold: boolean; words: Run[][]; x: number; wrapX: number; w: number; h: number }
   | { kind: "partFirst"; label: string; labelX: number; words: Run[][]; x: number; w: number; h: number }
   | { kind: "para"; words: Run[][]; x: number; w: number; size: number; font: FKey; lh: number; h: number }
@@ -508,8 +529,11 @@ function planPart(
   unitId: string,
 ): Block[] {
   const blocks: Block[] = [];
-  const labelX = level === 0 ? 60.9 : level === 1 ? 74.9 : 86;
-  const textX = level === 0 ? 88 : level === 1 ? 102 : 113;
+  // Real tab columns (measured, all five sources): part labels sit at 60.2,
+  // their text tabs to 79.4 and wraps there; subpart labels at ~77.5 tab to
+  // 97.8; one more level extrapolates to 116.2.
+  const labelX = level === 0 ? 60.2 : level === 1 ? 77.5 : 95;
+  const textX = level === 0 ? 79.4 : level === 1 ? 97.8 : 116.2;
   const maxFigH = level === 0 ? 430 : 380;
   const figW = DOT_X1 - DOT_X0;
   const label = "label" in part && part.label ? `(${part.label})` : null;
@@ -541,7 +565,7 @@ function planPart(
       const b = figureBlock(f.path, assets, rects, figW, maxFigH);
       if (b) blocks.push({ ...b, run: unitId });
     }
-    const firstW = Math.max(40, RIGHT - textX);
+    const firstW = Math.max(40, TEXT_RIGHT - textX);
     const words = tokenizeBold(body[0] ?? "", false);
     const firstLines = wrapRuns(words, fonts, BODY, firstW);
     blocks.push({
@@ -550,12 +574,12 @@ function planPart(
     });
     for (let i = 1; i < body.length; i++) {
       for (const f of anchored(i)) { const b = figureBlock(f.path, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
-      blocks.push({ ...paraBlock(body[i], textX, RIGHT - textX, fonts), run: unitId });
+      blocks.push({ ...paraBlock(body[i], textX, TEXT_RIGHT - textX, fonts), run: unitId });
     }
   } else {
     for (let i = 0; i < body.length; i++) {
       for (const f of anchored(i)) { const b = figureBlock(f.path, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
-      blocks.push({ ...paraBlock(body[i], labelX, RIGHT - labelX, fonts), run: unitId });
+      blocks.push({ ...paraBlock(body[i], labelX, TEXT_RIGHT - labelX, fonts), run: unitId });
     }
   }
   // figures attached to stripped label lines, or trailing figures, stay in the head
@@ -594,9 +618,11 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
   const blocks: Block[] = [];
   const qwc = (q as any).qwc || q.parts.some((p) => (p as Part).qwc);
   const numStr = qwc ? `*${num}` : String(num);
-  const numW = fonts.serif.widthOfTextAtSize(numStr, BODY);
-  const textX = NUM_X + numW + 5;                 // small gap after the number, as in the original tab stop
-  const stemX = textX, stemW = RIGHT - textX, stemWrap = 60.9;   // measured wrap x
+  // The real booklets tab the question text to a FIXED stop: number at 42.5,
+  // first glyph and every wrap at 60.9 — for 1- and 2-digit numbers alike
+  // (measured: June 2021 'W' at 60.9, 2024-jan Q14 'A' at 60.9).
+  const textX = STEM_TEXT_X;
+  const stemX = textX, stemW = TEXT_RIGHT - textX, stemWrap = 60.9;   // measured wrap x
   const qId = `q${num}`;
   const figW = DOT_X1 - DOT_X0;
 
@@ -628,41 +654,97 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
   const stemWords = tokenizeBold(stemLines[0] ?? "", false);
   const stemFirstLines = Math.max(1, wrapRuns(stemWords, fonts, BODY, stemW).length);
   const atomic = q.type === "mcq" || merge;
-  blocks.push({
-    kind: "qstem", num: numStr, numBold: q.type === "written", words: stemWords,
-    x: stemX, wrapX: stemWrap, w: stemW, h: stemFirstLines * LH,
-    glueNext: !atomic,
-  });
 
-  // figures that introduce the stem go before the number line
-  for (const f of stemFigs) {
-    if (f.position === "before" && (f.afterLine === 0 || (f.afterLine == null && stemLines.length <= 1))) {
-      const b = figureBlock(f.path, assets, rects, figW, 430);
-      if (b) blocks.unshift({ ...b, glueNext: !atomic });
-    }
+  /* Shared-stem MCQs were extracted with the source numbering still riding
+   * the QUESTION line ("5 Which of the following ..." after the "Questions 5
+   * and 6 refer to the information below." header).  The real booklet prints
+   * these as: centered bold header, context paragraphs on the full text
+   * column, figures, then the question line carrying its own number.  Detect
+   * the numbered tail and rebuild the block order to match. */
+  const INTRO_RE = /^The information below is for use in this question\.$/;
+  const QLINE_RE = /^\*?\d{1,2}\s+(.+)$/;
+  let qLine: string | null = null;
+  let qLineIdx = -1;
+  if (q.type === "mcq" && !merge && stemLines.length > 1) {
+    const m = stemLines[stemLines.length - 1].match(QLINE_RE);
+    if (m) { qLine = m[1]; qLineIdx = stemLines.length - 1; }
   }
-  for (let i = 1; i < stemLines.length; i++) {
-    for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
-      const b = figureBlock(f.path, assets, rects, figW, 430);
-      if (b) blocks.push({ ...b, glueNext: !atomic });
+
+  if (qLine != null) {
+    /* centered bold header, exactly like the real "Questions 5 and 6 refer to
+     * the information below." (bold, centred on the text column, 2024-jun p4) */
+    const hasIntro = INTRO_RE.test(stemLines[0]);
+    if (hasIntro) {
+      // whole line bold, like the real header (TimesNewRomanPS-Bo, 2024-jun p4)
+      blocks.push({ kind: "intro", words: tokenizeBold(`**${stemLines[0]}**`, true), h: LH });
     }
-    blocks.push(paraBlock(stemLines[i], stemWrap, RIGHT - stemWrap, fonts));
-  }
-  // unanchored stem figures print after the stem text (C4 order rule)
-  for (const f of stemFigs) {
-    if (f.afterLine == null && !(f.position === "before" && stemLines.length <= 1)) {
+    /* context paragraphs sit on the FULL text column (real: x 42.5, wrap to
+     * 549–555.8 — hugging the frame, wider than question text) */
+    for (let i = hasIntro ? 1 : 0; i < qLineIdx; i++) {
+      for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
+        const b = figureBlock(f.path, assets, rects, figW, 430);
+        if (b) blocks.push({ ...b, glueNext: true });
+      }
+      blocks.push(paraBlock(stemLines[i], NUM_X, CONTEXT_RIGHT - NUM_X, fonts));
+    }
+    /* figures anchored to the question line sit between the context and it */
+    for (const f of stemFigs.filter((ff) => ff.afterLine === qLineIdx)) {
       const b = figureBlock(f.path, assets, rects, figW, 430);
-      if (b) blocks.push({ ...b, glueNext: !atomic });
+      if (b) blocks.push({ ...b, glueNext: true });
+    }
+    const qWords = tokenizeBold(qLine, false);
+    const qLines = Math.max(1, wrapRuns(qWords, fonts, BODY, stemW).length);
+    blocks.push({
+      kind: "qstem", num: numStr, numBold: true, words: qWords,
+      x: stemX, wrapX: stemWrap, w: stemW, h: qLines * LH,
+    });
+    /* unanchored stem figures still print after the stem text (C4 order) */
+    for (const f of stemFigs) {
+      if (f.afterLine == null && f.position !== "before") {
+        const b = figureBlock(f.path, assets, rects, figW, 430);
+        if (b) blocks.push({ ...b, glueNext: true });
+      }
+    }
+  } else {
+    blocks.push({
+      kind: "qstem", num: numStr, numBold: true, words: stemWords,
+      x: stemX, wrapX: stemWrap, w: stemW, h: stemFirstLines * LH,
+      glueNext: !atomic,
+    });
+
+    // figures that introduce the stem go before the number line
+    for (const f of stemFigs) {
+      if (f.position === "before" && (f.afterLine === 0 || (f.afterLine == null && stemLines.length <= 1))) {
+        const b = figureBlock(f.path, assets, rects, figW, 430);
+        if (b) blocks.unshift({ ...b, glueNext: !atomic });
+      }
+    }
+    for (let i = 1; i < stemLines.length; i++) {
+      for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
+        const b = figureBlock(f.path, assets, rects, figW, 430);
+        if (b) blocks.push({ ...b, glueNext: !atomic });
+      }
+      blocks.push(paraBlock(stemLines[i], stemWrap, TEXT_RIGHT - stemWrap, fonts));
+    }
+    // unanchored stem figures print after the stem text (C4 order rule)
+    for (const f of stemFigs) {
+      if (f.afterLine == null && !(f.position === "before" && stemLines.length <= 1)) {
+        const b = figureBlock(f.path, assets, rects, figW, 430);
+        if (b) blocks.push({ ...b, glueNext: !atomic });
+      }
     }
   }
 
   if (q.type === "mcq") {
     if (q.options.length === 4) {
-      // measured: pitch = 24pt per wrapped option line; last option → total gap 26
-      const linesOf = (o: Option) => wrapRuns(tokenizeBold(sanitize(o.text), false), fonts, BODY, RIGHT - OPT_TEXT_X).length;
-      let h = 33;                                    // stem baseline → first option baseline
+      // Real pitch measurements: question-line baseline → option A baseline =
+      // 32–33; block entry (ctx.y) already sits 14 below that baseline, so the
+      // option run starts at ctx.y + 19.  The total line rides 24 below the
+      // last option baseline (2025-jun Q1: 299.6→323.6), which the natural
+      // per-option pitch already provides — no extra tail.
+      const linesOf = (o: Option) => wrapRuns(tokenizeBold(sanitize(o.text).replace(/^\s+/, ""), false), fonts, BODY, TEXT_RIGHT - OPT_TEXT_X).length;
+      let h = 19;
       q.options.forEach((o) => { h += linesOf(o) * OPT_PITCH; });
-      h += 26;
       blocks.push({ kind: "opts", options: q.options, x: OPT_BOX_X, h });
     } else if (q.optionsFigure) {
       const a = assets.get(q.optionsFigure.path);
@@ -673,10 +755,13 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
         // source-faithful x: the crop's checkbox column lands at the real x 60.6
         let ox = 57.5;
         if (orect && orect.length === 4) ox = orect[0];
-        ox = Math.min(Math.max(ox, 42.5), RIGHT - n.w * scale);
+        ox = Math.min(Math.max(ox, 42.5), TEXT_RIGHT - n.w * scale);
+        // Real vertical rhythm (28 measured option-figure MCQs): the crop's ink
+        // top sits ~19 below the question-line baseline (median; ctx.y entry is
+        // baseline+14, hence +5) and the total line ~20 below the crop bottom.
         blocks.push({
           kind: "optsFig", path: q.optionsFigure.path, img: a.img,
-          dw: n.w * scale, dh: n.h * scale, h: 12 + n.h * scale + 12,
+          dw: n.w * scale, dh: n.h * scale, h: 5 + n.h * scale + 20,
           optFracs: optFracsByPath.get(q.optionsFigure.path), x: ox,
         });
       }
@@ -921,19 +1006,32 @@ function drawBox(ctx: Ctx, x: number, yBase: number, crossed: boolean) {
 /**
  * Answer-space rule: the original booklets print rows of 6pt period glyphs
  * (243 dots spanning 42.5→552.8, advance ≈2.1pt, ink colour).  We reproduce
- * that with a single drawText of N periods + characterSpacing.
+ * that with a raw text object carrying a real Tc (character-spacing) operator:
+ * pdf-lib 1.17.1's drawText silently IGNORES its characterSpacing option, which
+ * left the dots advancing only the glyph width (1.3pt) — the rows stopped at
+ * x≈357, barely two-thirds across the page.
  */
-function drawDots(ctx: Ctx, x0: number, x1: number, yBase: number) {
+function drawDots(ctx: Ctx, x0: number, x1: number, yBase: number, dy = 2.1) {
   if (x1 - x0 < 3) return;
   const n = Math.max(3, Math.floor((x1 - x0) / DOT_ADV));
-  ctx.page.drawText(".".repeat(n), {
-    x: x0,
-    y: ty(yBase + 2.1),                       // dots sit on the writing line
-    size: DOT_SIZE,
-    font: ctx.fonts.serif,
-    color: INK,
-    characterSpacing: DOT_ADV - ctx.fonts.serif.widthOfTextAtSize(".", DOT_SIZE),
-  } as any);
+  const font = ctx.fonts.serif;
+  const fontKey = ctx.page.node.newFontDictionary(font.name, font.ref);
+  const tc = DOT_ADV - font.widthOfTextAtSize(".", DOT_SIZE);
+  // q/Q + the explicit reset: Tc is TEXT STATE — it survives ET (BT/ET only
+  // reset the text matrix), so an unreset Tc would widen every glyph drawn
+  // later on the page (the leaked +0.75pt/char showed up in the photo credits)
+  ctx.page.pushOperators(
+    pushGraphicsState(),
+    beginText(),
+    setFontAndSize(fontKey, DOT_SIZE),
+    setFillingRgbColor(INK.red, INK.green, INK.blue),
+    setCharacterSpacing(tc),
+    moveText(x0, ty(yBase + dy)),
+    showText(font.encodeText(".".repeat(n))),
+    setCharacterSpacing(0),
+    endText(),
+    popGraphicsState(),
+  );
 }
 
 function roundRectPath(x: number, yTop: number, w: number, h: number, r: number): string {
@@ -1151,12 +1249,26 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[], optRows: number[] = []) {
         break;
       }
       case "instr": {
-        const lines = wrapRuns(b.words, ctx.fonts, BODY, 460);
+        const lines = wrapRuns(b.words, ctx.fonts, BODY, 508);
         let yy = ctx.y + 4;                        // measured: sub baseline +24
         for (const line of lines) {
           const w = line.reduce((a, r) => a + runWidth(r, ctx.fonts, BODY), 0);
           drawRunsAt(ctx, line, (PAGE_W - w) / 2, yy, BODY, INK);
           yy += 14;                                // measured 14pt leading
+        }
+        ctx.y += b.h;
+        break;
+      }
+      case "intro": {
+        // shared-stem header — centred bold, like the real "Questions 5 and 6
+        // refer to the information below." (2024-jun p4: bold, centred on the
+        // text column)
+        const lines = wrapRuns(b.words, ctx.fonts, BODY, TEXT_RIGHT - NUM_X);
+        let yy = ctx.y;
+        for (const line of lines) {
+          const w = line.reduce((a, r) => a + runWidth(r, ctx.fonts, BODY), 0);
+          drawRunsAt(ctx, line, (PAGE_W - w) / 2, yy, BODY, INK, ctx.fonts.serifBold);
+          yy += LH;
         }
         ctx.y += b.h;
         break;
@@ -1227,10 +1339,10 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[], optRows: number[] = []) {
         break;
       }
       case "opts": {
-        let yy = ctx.y + 33;                       // stem baseline → first option baseline (measured 33)
+        let yy = ctx.y + 19;                       // question-line baseline +33 (measured 32–33)
         const n = b.options.length;
         b.options.forEach((o, k) => {
-          const lines = wrapRuns(tokenizeBold(sanitize(o.text), false), ctx.fonts, BODY, RIGHT - OPT_TEXT_X);
+          const lines = wrapRuns(tokenizeBold(sanitize(o.text).replace(/^\s+/, ""), false), ctx.fonts, BODY, TEXT_RIGHT - OPT_TEXT_X);
           drawBox(ctx, OPT_BOX_X, yy, false);
           optRows.push(yy);                        // phase 3: scanner bar beside every option row
           T(ctx, o.letter, OPT_LETTER_X, yy, BODY, ctx.fonts.serifBold, INK);
@@ -1243,10 +1355,10 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[], optRows: number[] = []) {
         break;
       }
       case "optsFig": {
-        ctx.page.drawImage(b.img, { x: b.x, y: ty(ctx.y + 12 + b.dh), width: b.dw, height: b.dh });
+        ctx.page.drawImage(b.img, { x: b.x, y: ty(ctx.y + 5 + b.dh), width: b.dw, height: b.dh });
         // scanner bars ride the option rows INSIDE the crop (fractions measured
         // from the crop's checkbox ink); baseline = row bottom + 0.3pt
-        for (const fr of b.optFracs ?? []) optRows.push(ctx.y + 12 + fr * b.dh + 0.3);
+        for (const fr of b.optFracs ?? []) optRows.push(ctx.y + 5 + fr * b.dh + 0.3);
         ctx.y += b.h;
         break;
       }
@@ -1266,7 +1378,9 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[], optRows: number[] = []) {
             const lx = Math.max(b.x + 16, RIGHT - lw - 70);
             T(ctx, lab.label, lx, yy, BODY, ctx.fonts.serif, INK);
             const uw = lab.unit ? ctx.fonts.serif.widthOfTextAtSize(lab.unit, BODY) : 0;
-            drawDots(ctx, lx + lw + 2.6, lab.unit ? DOT_X1 - uw - 5 : DOT_X1, yy);   // measured: dots to 552.8
+            // label-row dots sit ON the label baseline (36 measured real rows,
+            // all Δ=0.0) — not 2.1pt low like bare answer rows
+            drawDots(ctx, lx + lw + 2.6, lab.unit ? DOT_X1 - uw - 5 : DOT_X1, yy, 0);   // measured: dots to 552.8
             if (lab.unit) T(ctx, lab.unit, DOT_X1 - uw, yy, BODY, ctx.fonts.serif, INK);
           } else {
             drawDots(ctx, DOT_X0, DOT_X1, yy);
@@ -1720,7 +1834,12 @@ function tokenKind(base: string): TokKind {
 
 /** wrap math tokens of one plain-text segment in *…* italic markers */
 function markMathItalics(text: string): string {
-  const toks = text.replace(/\*+/g, "").split(/(\s+)/);
+  // markup tokens are atomic: whitespace inside ^{…}/_{…} must not split a
+  // token across word boundaries (e.g. "_{(2sin θ)}"), or the italic marker
+  // lands inside the token and the script pipeline can no longer parse it
+  const guarded = text.replace(/([\^_])\{([^{}]*)\}/g, (_m, k: string, body: string) =>
+    `${k}{${body.replace(/\s/g, "\u0000")}}`);
+  const toks = guarded.replace(/\*+/g, "").split(/(\s+)/);
   const stripEnds = (s: string) => s.replace(/^[\s.,;:()\[\]'\u2018\u2019\u201c\u201d]+|[\s.,;:()\[\]'\u2018\u2019\u201c\u201d]+$/g, "");
   const cores = toks.map((t) => stripEnds(t));
   const bases = cores.map((c) => c.replace(MS_SCRIPT_TOK, ""));
@@ -1763,7 +1882,7 @@ function markMathItalics(text: string): string {
       }
     }
     return it && t.trim() ? `*${t}*` : t;
-  }).join("");
+  }).join("").replace(/\u0000/g, " ");
 }
 
 /** MS tokenizer: **bold** + *math-italic* markers over the shared script pipeline */
@@ -1815,23 +1934,40 @@ function cleanMsText(t: string): string {
     .trim();
 }
 
+/**
+ * Fraction notes flattened by extraction leave the denominator outside the
+ * parens ("( ^{R} ) q−p", "(^{(q−p)×R}) 2", "( ^{5000} ) 42×0.63"): rebuild
+ * the engine's ^{num}/_{den} convention from the two pieces. Compound
+ * denominators are parenthesized so the inline form stays unambiguous
+ * ("R/(q−p)", "5000/(42×0.63)"); the fragment must not contain distractor
+ * prose, so a note that really ends at ")" is left untouched.
+ */
+function repairMcqFractionNote(t: string): string {
+  return t.replace(
+    /\(\s*\^\{([^{}]+)\}\s*\)\s+((?:(?!\b(?:because|incorrect|correct|wrong)\b).)+?)\s+(?=\b[A-D]\s+is\s+(?:not\s+the\s+correct|not\s+correct|incorrect|the\s+correct|wrong))/,
+    (_m, num: string, den: string) => {
+      const d = den.trim();
+      const wrapped = /[×/+\-]/.test(d) ? `(${d})` : d;
+      return `( ^{${num}}/_{${wrapped}} ) `;
+    },
+  );
+}
+
 /** split an MCQ marking-point blob into correct answer + distractor lines */
 function splitMcqBlob(text: string): { correct: string; note: string; distractors: string[] } {
-  const t = cleanMsText(text).replace(/\s+/g, " ");
-  let m = t.match(/^The (?:only )?correct answer is\s+([A-D])\s*\(([^)]*)\)\s*/i);
-  if (!m) m = t.match(/^The (?:only )?correct answer is\s+([A-D])\s*/i);
-  if (!m) m = t.match(/^([A-D])\s+is\s+the\s+(?:only\s+)?correct\s+answer\s*(\(([^)]*)\))?/i);
+  const t = repairMcqFractionNote(cleanMsText(text).replace(/\s+/g, " "));
+  const m = t.match(/^(?:The\s+(?:only\s+)?correct\s+answer\s+is\s+([A-D])|([A-D])\s+is\s+the\s+(?:only\s+)?correct\s+answer)\s*/i);
   if (m) {
-    const correct = `${m[1]} is the correct answer`;
-    const note = (m[2] && !/^\s*$/.test(m[2]) && m[2].includes("^{")) || (m[3] && m[3].includes("^{"))
-      ? (m[2] ?? m[3] ?? "")
-      : "";
+    const correct = `${m[1] ?? m[2]} is the correct answer`;
+    // the note may itself contain parentheses (linearised fractions), so the
+    // capture runs to the first distractor sentence instead of the first ")"
     const rest = t.slice(m[0].length).trim();
     const parts = rest
       .split(/(?=\b[A-D]\s+is\s+(?:not\s+the\s+correct|not\s+correct|incorrect|the\s+correct|wrong))/g)
       .map((s) => s.trim())
       .filter(Boolean);
-    return { correct, note: note ? `(${note.trim()})` : "", distractors: parts };
+    const note = parts.length > 1 ? parts.shift()! : "";
+    return { correct, note, distractors: parts };
   }
   return { correct: "", note: "", distractors: [t] };
 }
@@ -2503,11 +2639,13 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
       blocks.push({ kind: "secHead", title: "SECTION A", sub: "Answer ALL questions.", h: 44, run: "secA" });
       const instrText = `For questions 1\u2013${mcqs.length}, in Section A, select one answer from A to D and put a cross in the box \u2610. If you change your mind, put a line through the box \u2610 and then mark your new answer with a cross \u2610.`;
       const instrWords = tokenizeWithBoxes(instrText, true);
-      const instrLines = wrapRuns(instrWords, fonts, BODY, 460).length;
+      const instrLines = wrapRuns(instrWords, fonts, BODY, 508).length;
       blocks.push({ kind: "instr", words: instrWords, h: 4 + instrLines * 14 + 10, run: "secA" });
       mcqs.forEach((q, i) => blocks.push(...planQuestion(q, i + 1, assets, rects, fonts, optFracsByPath)));
       blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 32 });
-      blocks.push({ kind: "brk", h: 0 });
+      // Section B opens on a fresh page — but only when a Section B follows;
+      // in MCQ-only papers the break would strand the paper total alone
+      if (written.length) blocks.push({ kind: "brk", h: 0 });
     }
     if (written.length) {
       blocks.push({ kind: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 44, run: "secB" });

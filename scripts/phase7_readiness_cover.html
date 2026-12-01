@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Noto+Serif+SC:wght@400;700;900&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    @page { size: 794px 1123px; margin: 0; }
+    :root {
+      /* cascade palette (dark mode) — same hue family as the body PDF */
+      --c-bg: #111110;
+      --c-accent: #e1c367;
+      --c-text: #ededec;
+      --c-muted: #88867e;
+      --c-footer: #6f6d65;
+    }
+    html, body { margin: 0; padding: 0; width: 794px; height: 1123px; background: var(--c-bg); color: var(--c-text); font-family: 'Inter', 'Noto Sans SC', sans-serif; }
+    @media screen {
+      html { height: auto; display: flex; justify-content: center; min-height: 100vh; background: var(--c-bg); }
+      body { transform-origin: top center; scale: min(1, calc(100vw / 794), calc(100vh / 1123)); margin: 0 auto; box-shadow: 0 0 60px rgba(0,0,0,0.3); }
+    }
+    .cover { width: 794px; height: 1123px; position: relative; box-sizing: border-box; border: none; outline: none; box-shadow: none; }
+    .vline { position: absolute; left: 57px; top: 76px; bottom: 76px; width: 2.5px; background: var(--c-accent); z-index: 2; }
+    .content { position: absolute; left: 100px; right: 76px; top: 0; bottom: 0; z-index: 3; }
+    .label { position: absolute; top: 132px; font-size: 9pt; color: var(--c-accent); letter-spacing: 3px; text-transform: uppercase; font-family: 'Inter', 'Noto Sans SC', sans-serif; }
+    .title { position: absolute; top: 220px; font-size: 34pt; font-weight: 700; line-height: 1.25; font-family: 'Playfair Display', 'Noto Serif SC', serif; color: var(--c-text); max-width: 560px; }
+    .subtitle { position: absolute; top: 540px; font-size: 12pt; line-height: 1.65; color: var(--c-muted); max-width: 500px; }
+    .authors { position: absolute; top: 760px; font-size: 12pt; color: var(--c-text); letter-spacing: 0.5px; }
+    .institution { position: absolute; top: 800px; font-size: 10pt; color: var(--c-muted); line-height: 1.4; }
+    .footer { position: absolute; bottom: 76px; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 9pt; color: var(--c-footer); }
+  </style>
+</head>
+<body>
+  <div class="cover">
+      <div class="grid-line-h" style="top: 448px;"></div>
+      <div class="grid-line-h" style="top: 672px;"></div>
+      <div class="grid-line-h" style="top: 896px;"></div>
+      <div class="grid-line-v" style="left: 199px;"></div>
+      <div class="grid-line-v" style="left: 398px;"></div>
+      <div class="grid-line-v" style="left: 597px;"></div>
+    </div>
+    <div class="vline"></div>
+    <div class="content">
+      <div class="label">Phase 7 Gate &middot; Readiness Report</div>
+      <div class="title">Quanta:<br>Robustness &amp;<br>Readiness Proof</div>
+      <div class="subtitle">Ten randomized full regenerations of WPH11 topical papers &mdash; question paper and mark scheme each &mdash; assembled by the builder engine and exported through the production path, checked by 173 automated invariants with zero errors. The methodology, mechanisms, workflow and environment are proven; expansion to more units and subjects may now be considered with evidence.</div>
+      <div class="authors">Quanta &mdash; Topical Paper Engine</div>
+      <div class="institution">Edexcel IAL Physics &middot; Unit 1 (WPH11) &middot; 96 verified questions &middot; 5 sessions</div>
+      <div class="footer">
+        <span>PHASE 7 OF 7 &middot; GATE PASSED</span>
+        <span>1 DECEMBER 2026</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
