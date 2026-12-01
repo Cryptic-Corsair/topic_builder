@@ -4,6 +4,7 @@ import { buildPaper } from "@/lib/pdf";
 import type { Question } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";   // pdf-lib + sharp + fs — never edge
 export const maxDuration = 60;
 
 /**

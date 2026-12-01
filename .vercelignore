@@ -1,0 +1,15 @@
+# Runtime needs only: src/, prisma/, public/, assets/, db/ (+ manifests below).
+# Everything else is local tooling — kept out of the upload for lean deploys.
+pipeline/
+scripts/
+download/
+upload/
+examples/
+tests/
+skills/
+mini-services/
+tool-results/
+Caddyfile
+dev.log
+server.log
+agent-ctx/

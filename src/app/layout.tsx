@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   title: "Quanta — Topical Past-Paper Engine",
   description:
     "Build topical practice papers from Edexcel IAL Physics past papers. Filter by topic, difficulty and question type; export exam-style papers and mark schemes.",
-  icons: { icon: "/figures/Q1_f1.png" },
+  icons: { icon: "/quanta-mark.svg" },
 };
 
 export default function RootLayout({

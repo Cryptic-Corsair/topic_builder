@@ -131,11 +131,14 @@ export function FilterRail() {
         {/* source */}
         <div>
           <SectionLabel>Source</SectionLabel>
-          <div className="rounded-lg px-3.5 py-3 bg-q-panel2 border border-q-line">
-            <div className="text-[13px] font-medium text-q-ink">
-              Edexcel IAL · Physics
+          <div className="rounded-xl px-3.5 py-3 bg-q-panel2 border border-q-line q-shadow-sm">
+            <div className="flex items-center gap-2">
+              <span className="w-1 h-4 rounded-full bg-q-accent" />
+              <div className="text-[13px] font-medium text-q-ink">
+                Edexcel IAL · Physics
+              </div>
             </div>
-            <div className="q-tag text-q-muted mt-1">Unit 1 — Mechanics & Materials · WPH11</div>
+            <div className="q-tag text-q-muted mt-1.5">Unit 1 — Mechanics & Materials · WPH11</div>
             <div className="q-tag text-q-faint mt-2">{pool.length} match · {questions.length} verified</div>
           </div>
         </div>
@@ -158,10 +161,11 @@ export function FilterRail() {
                 <button
                   key={s.key}
                   onClick={() => setStrategy(s.key)}
-                  className={`text-left px-3 py-2 rounded-lg border transition-all duration-150 ${
-                    on ? "border-q-accent/30 bg-q-accentsoft" : "border-q-line bg-white hover:border-q-linestrong"
+                  className={`text-left px-3 py-2 rounded-lg border transition-all duration-150 relative ${
+                    on ? "border-q-accent/30 bg-q-accentsoft q-shadow-sm" : "border-q-line bg-white hover:border-q-linestrong"
                   }`}
                 >
+                  {on && <span className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r bg-q-accent" />}
                   <div className={`text-[12.5px] font-medium ${on ? "text-q-ink" : "text-q-muted"}`}>{s.label}</div>
                   <div className={`q-tag mt-0.5 leading-snug ${on ? "text-q-accent" : "text-q-faint"}`}>{s.hint}</div>
                 </button>
@@ -386,7 +390,7 @@ export function FilterRail() {
           onClick={resetFilters}
           className={`flex items-center justify-center gap-2 py-2.5 rounded-lg border text-[12px] transition-all ${
             anyActive
-              ? "border-q-line text-q-muted hover:text-q-ink hover:border-q-linestrong bg-white"
+              ? "border-q-line text-q-muted hover:text-q-ink hover:border-q-linestrong bg-white q-shadow-sm"
               : "border-q-line/60 text-q-faint/70 cursor-default"
           }`}
         >
@@ -395,11 +399,11 @@ export function FilterRail() {
         </button>
 
         {/* shuffle & build CTA */}
-        <div className="sticky bottom-0 -mx-5 px-5 pb-1 pt-3 bg-gradient-to-t from-q-panel via-q-panel to-transparent">
+        <div className="sticky bottom-0 -mx-5 px-5 pb-1 pt-3 bg-gradient-to-t from-q-panel via-q-panel/95 to-transparent">
           <button
             onClick={shuffle}
             disabled={!pool.length}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-q-accent hover:bg-q-accentstrong text-white font-medium text-[13px] transition-all disabled:opacity-40 disabled:cursor-default shadow-sm"
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-q-accent hover:bg-q-accentstrong q-btn-primary text-white font-medium text-[13px] transition-all disabled:opacity-40 disabled:cursor-default q-shadow-sm"
           >
             <Shuffle size={14} />
             Shuffle &amp; build

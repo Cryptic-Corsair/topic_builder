@@ -252,10 +252,10 @@ export function PdfPreview({ ids, mode, onModeChange }: PdfPreviewProps) {
   return (
     <div ref={containerRef} className="flex flex-col min-h-0">
       {/* toolbar */}
-      <div className="sticky top-0 z-10 bg-q-bg/95 backdrop-blur border-b border-q-line/70 -mx-1 px-1">
+      <div className="sticky top-0 z-10 bg-q-bg/90 backdrop-blur-md border-b border-q-line/70 -mx-1 px-1">
         <div className="py-2.5 flex items-center gap-2 flex-wrap">
           {/* QP / MS */}
-          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5">
+          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
             {(["qp", "ms"] as const).map((m) => (
               <button
                 key={m}
@@ -278,9 +278,8 @@ export function PdfPreview({ ids, mode, onModeChange }: PdfPreviewProps) {
             </span>
           )}
           {status === "ready" && (
-            <span className="q-tag text-q-faint">
-              {numPages} pages · {currentPage}
-              <span className="text-q-faint/60">/{numPages}</span>
+            <span className="q-tag text-q-muted border border-q-line bg-q-panel rounded-full px-2.5 py-1">
+              {currentPage} <span className="text-q-faint">/ {numPages} pages</span>
             </span>
           )}
           {status === "error" && <span className="q-tag text-q-rose">error: {error}</span>}
@@ -322,7 +321,7 @@ export function PdfPreview({ ids, mode, onModeChange }: PdfPreviewProps) {
       {/* pages */}
       <div ref={scrollRef} className="flex-1 min-h-0 pt-4 pb-10 flex justify-center">
         {status === "idle" || !doc ? (
-          <div className="q-panel rounded-lg px-6 py-10 text-center mt-4 self-start">
+          <div className="q-panel rounded-xl px-6 py-10 text-center mt-4 self-start q-shadow-sm">
             <div className="text-q-ink font-medium">{status === "error" ? "Preview failed" : "Nothing to preview yet"}</div>
             <div className="q-tag text-q-faint mt-2">
               {status === "error" ? error : "Fill the draft on the Build tab, then come back"}
