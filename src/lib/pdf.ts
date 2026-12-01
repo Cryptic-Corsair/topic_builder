@@ -27,6 +27,7 @@ import {
   pushGraphicsState, popGraphicsState,
 } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
+import { isAbsolute, join, resolve } from "path";
 import type { Question, Part, SubPart, Option } from "@/lib/types";
 
 /* ----------------------------------------------------------- geometry (top-based pts) */
@@ -76,14 +77,11 @@ const FRAME_C = rgb(0.66, 0.66, 0.67);    // measured frame grey
 const STRIP_C = rgb(0.577, 0.586, 0.596);
 const RULE_C = rgb(0.577, 0.586, 0.596);
 const BOXFILL = rgb(0.8616, 0.8663, 0.8712);  // measured checkbox fill
-const TEAL = rgb(0.18, 0.64, 0.81);
 const HEADFILL = rgb(0.9019, 0.9021, 0.9019); // measured MS header fill
 const TOTALFILL = rgb(0.937, 0.937, 0.937);
-const GRAY6 = rgb(0.43, 0.43, 0.44);      // cover box stroke (measured 0.43)
-const DARK = rgb(0.34, 0.35, 0.36);       // paper-reference box fill
+const GRAY6 = rgb(0.43, 0.43, 0.44);      // cover box stroke
 const BLACK = rgb(0.14, 0.12, 0.13);
 const LATTICE_C = rgb(0.65, 0.66, 0.67);  // strip crosshatch ink (measured)
-const TICK_LIGHT = rgb(0.82, 0.83, 0.83); // cover triangle-tick squares (measured)
 
 /* Phase 3 furniture — every dimension below was measured from the June 2021
  * WPH11/01 booklet with pymupdf (vector scans + 600 dpi ink centroids):
@@ -121,9 +119,16 @@ const COVER_BARS_Y = 756.2, COVER_BARS_H = 41.3, COVER_DIGIT_BASE = 805.0, COVER
 const PUB_CODE = "Q66393A";         // Quanta publication code in the real format
 const paperCode = (page: number) => `${PUB_CODE}0${page}28`;
 
-const F = "/usr/share/fonts/truetype/liberation/";
-const F_DEJAVU = "/usr/share/fonts/truetype/dejavu/";
-const F_CARL = "/usr/share/fonts/truetype/english/";   // Carlito ≈ Myriad/Trebuchet stand-in
+/* Font + figure loading (Vercel-portable): everything resolves from the
+ * deployment root via process.cwd() — the fonts are bundled in assets/fonts
+ * and the cropped figures ship in public/figures. outputFileTracingIncludes
+ * in next.config.ts keeps both inside the serverless bundle. */
+const PROJECT_ROOT = process.env.QUANTA_PROJECT_ROOT
+  ? resolve(process.env.QUANTA_PROJECT_ROOT)
+  : process.cwd();
+const assetPath = (...parts: string[]) => (isAbsolute(parts[0]) ? join(...parts) : join(PROJECT_ROOT, ...parts));
+
+const F = assetPath("assets", "fonts") + "/";          // Liberation (serif/sans) + Carlito
 
 const ty = (yTop: number) => PAGE_H - yTop;   // top-based → pdf-lib
 
@@ -1426,7 +1431,8 @@ const COVER_INSTR: string[] = [
 const COVER_INFO = (total: number): string[] => [
   `The total mark for this paper is ${total}.`,
   "The marks for **each** question are shown in brackets \u2013 *use this as a guide as to how much time to spend on each question*.",
-  "In questions marked with an **asterisk** (*), marks will be awarded for your ability to structure your answer logically showing how the points that you make are related or follow on from each other where appropriate.",
+  "Questions marked with an **asterisk** (\\*) award marks for logical structure and sustained lines of reasoning.",
+  "You must have a **scientific calculator**.",
   "The list of data, formulae and relationships is printed at the end of this booklet.",
 ];
 const COVER_ADVICE: string[] = [
@@ -1436,40 +1442,68 @@ const COVER_ADVICE: string[] = [
   "Good luck with your examination.",
 ];
 
-function coverBulletBlock(ctx: Ctx, header: string, bullets: string[], yTop: number): number {
+/* Quanta cover palette — own identity, not a Pearson replica */
+const ACCENT = rgb(0.114, 0.227, 0.373);       // Quanta deep blue #1D3A5F
+const ACCENT_SOFT = rgb(0.929, 0.945, 0.965);  // #EDF1F6
+const CHIP_FILL = rgb(0.953, 0.960, 0.972);
+const LINE_SOFT = rgb(0.80, 0.83, 0.87);
+const MUTED_C = rgb(0.42, 0.45, 0.50);
+
+/** one write-line (candidate details) */
+function coverWriteLine(ctx: Ctx, x0: number, x1: number, y: number) {
+  ctx.page.drawLine({ start: { x: x0, y: ty(y) }, end: { x: x1, y: ty(y) }, thickness: 0.9, color: LINE_SOFT });
+}
+
+/** a row of digit boxes (centre / candidate number) */
+function coverDigitBoxes(ctx: Ctx, x: number, yTop: number, n: number, w: number, h: number, gap: number) {
+  for (let i = 0; i < n; i++) {
+    roundRect(ctx, x + i * (w + gap), yTop, w, h, 5, 1.1, GRAY6, rgb(1, 1, 1));
+  }
+}
+
+/** section header: bold accent title + hairline running to the right edge */
+function coverSection(ctx: Ctx, title: string, y: number) {
+  const carB = ctx.fonts.carlitoBold;
+  T(ctx, title, 42.5, y, 12.5, carB, ACCENT);
+  const w = carB.widthOfTextAtSize(title, 12.5);
+  ctx.page.drawLine({ start: { x: 42.5 + w + 10, y: ty(y - 4.2) }, end: { x: DOT_X1, y: ty(y - 4.2) }, thickness: 0.7, color: LINE_SOFT });
+}
+
+/** bullet list at 12pt Carlito; returns the next free baseline */
+function coverBullets(ctx: Ctx, bullets: string[], y: number): number {
   const car = ctx.fonts.carlito, carB = ctx.fonts.carlitoBold, carI = ctx.fonts.carlitoItalic;
-  T(ctx, header, 96.4, yTop, 14, carB, INK);          // measured: 14pt semibold header
-  let y = yTop + 20;                                   // measured: header → first bullet +20
   for (const b of bullets) {
-    const words = coverRuns(b);
-    const lines = wrapRuns(words, ctx.fonts, 12, 520 - 111.4);
-    // measured bullet: 9pt filled circle centred (103.3, baseline+1.4)
-    ctx.page.drawCircle({ x: 103.3, y: ty(y + 1.4), size: 4.5, color: INK });
+    const lines = wrapRuns(coverRuns(b), ctx.fonts, 12, DOT_X1 - 58);
+    ctx.page.drawCircle({ x: 49, y: ty(y + 1.6), size: 3.3, color: ACCENT });
     lines.forEach((line, li) => {
-      let cx = 111.4;
+      let cx = 58;
       for (const r of line) {
         const fs = r.sup || r.sub ? 12 * SCRIPT_SCALE : 12;
         const dy = r.sup ? -12 * SUP_RISE : r.sub ? 12 * SUB_DROP : 0;
         const f = r.fb ? ctx.fonts.fallback : r.b ? carB : r.i ? carI : car;
-        T(ctx, r.text, cx, y + li * 15 + dy, fs, f, INK);
+        T(ctx, r.text, cx, y + li * 13.6 + dy, fs, f, INK);
         cx += (r.fb ? ctx.fonts.fallback : r.b ? carB : r.i ? carI : car).widthOfTextAtSize(r.text, fs);
       }
     });
-    y += Math.max(1, lines.length) * 15;               // measured: 15pt line pitch, no extra gap between bullets
+    y += lines.length * 13.6 + 5;
   }
-  return y + 15;                                       // measured: 30pt from last baseline (y already holds one pitch)
+  return y;
 }
 
-/** cover bullet tokenizer: **bold** and *italic* runs over the shared script pipeline */
+/** cover bullet tokenizer: **bold** and *italic* runs over the shared script pipeline.
+ * A literal asterisk is written as the escape sequence \* so it survives the
+ * italic-marker split ("asterisk (*)" must keep its glyph). */
 function coverRuns(text: string): Run[][] {
+  const ESC = "\uE000";                                  // private-use placeholder for a literal '*'
+  const src = text.replace(/\\\*/g, ESC);
   const segsRaw: Array<{ t: string; b: boolean; i: boolean }> = [];
-  const boldParts = text.split("**");
+  const boldParts = src.split("**");
   boldParts.forEach((p, i) => {
     if (!p) return;
-    if (i % 2 === 1) segsRaw.push({ t: p, b: true, i: false });
+    if (i % 2 === 1) segsRaw.push({ t: p.replace(ESC, "*"), b: true, i: false });
     else {
       const itParts = p.split("*");
-      itParts.forEach((q, j) => { if (q) segsRaw.push({ t: q, b: false, i: j % 2 === 1 }); });
+      itParts.forEach((q, j) => { if (q) segsRaw.push({ t: q.replace(ESC, "*"), b: false, i: j % 2 === 1 }); });
     }
   });
   const words: Run[][] = [];
@@ -1496,70 +1530,62 @@ function drawCoverQp(ctx: Ctx, totalMarks: number) {
     ctx.page.drawRectangle({ x: PAGE_W - 26.5, y: ty(yb + BAR_H), width: 26.5, height: BAR_H, color: BLACK });
   }
   const car = ctx.fonts.carlito, carB = ctx.fonts.carlitoBold, carBI = ctx.fonts.carlitoBoldItalic;
-  // outer details box — square corners (measured: no curve items in the original)
-  ctx.page.drawRectangle({
-    x: 97.2, y: ty(358.3), width: 534.5 - 97.2, height: 358.3 - 37.1,
-    borderColor: GRAY6, borderWidth: 2,
-  });
-  const checkLine = "Please check the examination details below before entering your candidate information";
-  T(ctx, checkLine, centerX(ctx, checkLine, 9, carB, 315.85), 50.3, 9, carB, INK);   // centred on the box (315.85)
-  // candidate name row
-  roundRect(ctx, 111.9, 56.8, 520.4 - 111.9, 87.2 - 56.8, 6, 2, GRAY6);
-  ctx.page.drawLine({ start: { x: 360.3, y: ty(87) }, end: { x: 360.3, y: ty(57) }, thickness: 2, color: GRAY6 });
-  roundRect(ctx, 117.5, 62, 354 - 117.5, 21.5, 5, 1.2, GRAY6, rgb(1, 1, 1));
-  roundRect(ctx, 366.5, 62, 514.5 - 366.5, 21.5, 5, 1.2, GRAY6, rgb(1, 1, 1));
-  T(ctx, "Candidate surname", 123, 68.2, 9, car, INK);
-  T(ctx, "Other names", 367.5, 68.2, 9, car, INK);
-  // awarding-body wordmark — three bold lines (measured baselines 107.7/120.5/133.5)
-  let wmSize = 22;
-  while (carB.widthOfTextAtSize("Quanta Examinations", wmSize) > 168 && wmSize > 12) wmSize -= 1;
-  T(ctx, "Quanta Examinations", 116.4, 107.7, wmSize, carB, INK);
-  T(ctx, "International", 116.4, 120.5, 14, carB, INK);
-  T(ctx, "Advanced Level", 116.4, 133.5, 14, carB, INK);
-  // centre / candidate numbers (measured: 11pt labels, baseline 100.7)
-  T(ctx, "Centre Number", 286.7, 100.7, 11, car, INK);
-  roundRect(ctx, 287.7, 104.9, 408.4 - 287.7, 132.9 - 104.9, 4, 2, GRAY6);
-  for (const dx of [312.2, 336.2, 360.2, 384.1]) ctx.page.drawLine({ start: { x: dx, y: ty(132.5) }, end: { x: dx, y: ty(105.3) }, thickness: 2, color: GRAY6 });
-  T(ctx, "Candidate Number", 417.8, 100.7, 11, car, INK);
-  roundRect(ctx, 418.4, 104.9, 520.4 - 418.4, 132.9 - 104.9, 4, 2, GRAY6);
-  for (const dx of [443.7, 469.4, 495.1]) ctx.page.drawLine({ start: { x: dx, y: ty(132.5) }, end: { x: dx, y: ty(105.3) }, thickness: 2, color: GRAY6 });
-  // title block box (measured 111.8,142 → 520.2,296.6, rounded)
-  roundRect(ctx, 111.8, 142, 520.2 - 111.8, 296.6 - 142, 8, 2, GRAY6);
-  // paper reference: white label box + dark code box (rounded top-right corner)
-  roundRect(ctx, 303, 141.9, 369.9 - 303, 178.7 - 141.9, 5, 2, GRAY6, rgb(1, 1, 1));
-  ctx.page.drawSvgPath("M 369.9 141.9 L 510.3 141.9 A 10 10 0 0 1 520.3 151.9 L 520.3 178.7 L 369.9 178.7 Z",
-    { x: 0, y: PAGE_H, color: DARK } as any);
-  T(ctx, "Time", 119.5, 166, 12, carB, INK);
-  T(ctx, minutesLabel(totalMarks), 151.7, 166, 12, car, INK);
-  T(ctx, "Paper", 313.5, 158.5, 12, carB, BLACK);
-  T(ctx, "reference", 313.5, 172.5, 12, carB, BLACK);
-  const code = "WPH11/01";
-  let cs = 29;                                       // measured 29pt
-  while (carB.widthOfTextAtSize(code, cs) > 140 && cs > 16) cs -= 1;
-  T(ctx, code, centerX(ctx, code, cs, carB, 444.9), 171.9, cs, carB, rgb(1, 1, 1));
-  // triangle ticks: two 17.1pt squares (light + dark) with contrasting triangles
-  ctx.page.drawRectangle({ x: 485.9, y: ty(195.2), width: 17.1, height: 17.2, color: TICK_LIGHT });
-  ctx.page.drawRectangle({ x: 503.0, y: ty(195.2), width: 17.1, height: 17.2, color: DARK });
-  ctx.page.drawSvgPath("M 490.6 190.9 L 498.3 190.9 L 494.45 183.1 Z", { x: 0, y: PAGE_H, color: DARK } as any);
-  ctx.page.drawSvgPath("M 507.6 190.9 L 515.4 190.9 L 511.5 183.1 Z", { x: 0, y: PAGE_H, color: TICK_LIGHT } as any);
-  // title block (measured baselines 205.4 / 228.4 / 247.5)
-  T(ctx, "Physics", 119.5, 205.4, 24, carB, INK);
-  T(ctx, "International Advanced Subsidiary/Advanced Level", 119.5, 228.4, 16, carB, INK);
-  const unitLabel = "UNIT 1: ";
-  T(ctx, unitLabel, 119.7, 247.5, 18, carB, INK);
-  T(ctx, "Mechanics and Materials", 119.7 + carB.widthOfTextAtSize(unitLabel, 18) - 1.5, 247.5, 16, carB, INK);
-  // you must have / total marks
-  roundRect(ctx, 111.8, 303, 457.9 - 111.8, 351.2 - 303, 6, 2, GRAY6);
-  T(ctx, "You must have:", 118.4, 316.7, 12, carB, INK);
-  T(ctx, "Scientific calculator", 118.4, 331.1, 12, car, INK);
-  roundRect(ctx, 464.3, 303, 520.4 - 464.3, 351.2 - 303, 6, 2, GRAY6);
-  T(ctx, "Total Marks", 468.3, 315.9, 10, car, INK);
-  // instructions / information / advice (measured: first header baseline 378.2)
-  let y = 378.2;
-  y = coverBulletBlock(ctx, "Instructions", COVER_INSTR, y);
-  y = coverBulletBlock(ctx, "Information", COVER_INFO(totalMarks), y);
-  y = coverBulletBlock(ctx, "Advice", COVER_ADVICE, y);
-  // bottom-left publication box: code + question copyright + press code
+  const WHITE = rgb(1, 1, 1);
+
+  /* ── header band: brand mark + wordmark left, publication code right ── */
+  roundRect(ctx, 42.5, 40, 24, 24, 6, 0, BLACK, BLACK);
+  T(ctx, "Q", centerX(ctx, "Q", 15, carB, 54.5), 58.2, 15, carB, WHITE);
+  T(ctx, "QUANTA", 75, 52.5, 16, carB, INK, 2.6);
+  T(ctx, "TOPICAL PAPER ENGINE", 76, 64, 7.5, carB, MUTED_C, 1.9);
+  T(ctx, "TOPICAL PRACTICE PAPER", 552.8 - carB.widthOfTextAtSize("TOPICAL PRACTICE PAPER", 7.5) + 1.5, 39.5, 7.5, carB, MUTED_C, 1.6);
+  T(ctx, PUB_CODE, rightX(ctx, PUB_CODE, 11, car, 552.8), 53.5, 11, car, MUTED_C);
+  // two-tone rule closing the header
+  ctx.page.drawRectangle({ x: 42.5, y: ty(76.6), width: 108, height: 2.6, color: ACCENT });
+  ctx.page.drawRectangle({ x: 154.5, y: ty(76.1), width: 552.8 - 154.5, height: 0.7, color: LINE_SOFT });
+
+  /* ── candidate details panel ── */
+  roundRect(ctx, 42.5, 86, 552.8 - 42.5, 208 - 86, 10, 1.3, GRAY6, WHITE);
+  T(ctx, "CANDIDATE DETAILS", 58, 104, 7.5, carB, MUTED_C, 1.6);
+  // row 1 — surname + centre number
+  T(ctx, "Surname", 58, 126, 9, car, MUTED_C);
+  coverWriteLine(ctx, 58, 300, 150);
+  T(ctx, "Centre number", 368, 126, 9, car, MUTED_C);
+  coverDigitBoxes(ctx, 368, 130, 4, 34, 30, 8);
+  // row 2 — other names + candidate number
+  T(ctx, "Other names", 58, 170, 9, car, MUTED_C);
+  coverWriteLine(ctx, 58, 300, 194);
+  T(ctx, "Candidate number", 368, 170, 9, car, MUTED_C);
+  coverDigitBoxes(ctx, 368, 174, 4, 34, 30, 8);
+
+  /* ── title block ── */
+  ctx.page.drawRectangle({ x: 42.5, y: ty(228), width: 30, height: 4, color: ACCENT });
+  T(ctx, "Physics", 42.5, 262, 32, carB, INK);
+  T(ctx, "International Advanced Subsidiary/Advanced Level", 42.5, 284, 12.5, car, MUTED_C);
+  T(ctx, "Unit 1 \u00b7 Mechanics and Materials", 42.5, 310, 16, carB, ACCENT);
+
+  /* ── meta chips: reference / time / total marks ── */
+  roundRect(ctx, 42.5, 326, 150, 54, 8, 0, ACCENT, ACCENT);
+  T(ctx, "PAPER REFERENCE", 54.5, 342, 7.5, carB, ACCENT_SOFT, 1.5);
+  T(ctx, "WPH11/01", 54.5, 366, 19, carB, WHITE);
+  roundRect(ctx, 202.5, 326, 175, 54, 8, 1.1, LINE_SOFT, CHIP_FILL);
+  T(ctx, "TIME", 214.5, 342, 7.5, carB, MUTED_C, 1.5);
+  T(ctx, minutesLabel(totalMarks), 214.5, 364, 13.5, carB, INK);
+  roundRect(ctx, 387.5, 326, 552.8 - 387.5, 54, 8, 1.1, LINE_SOFT, CHIP_FILL);
+  T(ctx, "TOTAL MARKS", 399.5, 342, 7.5, carB, MUTED_C, 1.5);
+  T(ctx, String(totalMarks), 399.5, 364, 13.5, carB, INK);
+
+  /* ── instructions / information / advice ── */
+  let y = 400;
+  coverSection(ctx, "Instructions", y);
+  y = coverBullets(ctx, COVER_INSTR, y + 18);
+  y += 14;
+  coverSection(ctx, "Information", y);
+  y = coverBullets(ctx, COVER_INFO(totalMarks), y + 18);
+  y += 14;
+  coverSection(ctx, "Advice", y);
+  y = coverBullets(ctx, COVER_ADVICE, y + 18);
+
+  /* ── footer: publication box, barcode, turn over + brand block ── */
   ctx.page.drawRectangle({ x: 28.8, y: ty(812), width: 123.2 - 28.8, height: 812 - 762.8, borderColor: BLACK, borderWidth: 1 });
   ctx.page.drawRectangle({ x: 30.4, y: ty(810.4), width: 121.6 - 30.4, height: 810.4 - 764.4, borderColor: BLACK, borderWidth: 0.7, borderDashArray: [0.4, 3], borderDashPhase: 1.5 } as any);
   T(ctx, PUB_CODE, 36, 784, 20, car, INK);
@@ -1570,12 +1596,11 @@ function drawCoverQp(ctx: Ctx, totalMarks: number) {
   drawCode39(ctx, paperCode(1), PAGE_W / 2, COVER_BARS_Y, COVER_BARS_H, COVER_DIGIT_BASE, COVER_DIGIT_SIZE);
   // bottom-right: turn over + single brand mark (logo tile + wordmark)
   const t = "Turn over";
-  const f = carBI;
-  const tx = rightX(ctx, t, 12, f, 545.5);
-  T(ctx, t, tx, 741.4, 12, f, INK);
+  const tx = rightX(ctx, t, 12, carBI, 545.5);
+  T(ctx, t, tx, 741.4, 12, carBI, INK);
   ctx.page.drawSvgPath("M 0 0 L 0 8.2 L 7 4.1 Z", { x: 547, y: ty(733.2), color: FRAME_C } as any);
   roundRect(ctx, 502.8, 754.3, 32, 35.7, 4, 0, BLACK, BLACK);
-  T(ctx, "Q", centerX(ctx, "Q", 26, carB, 518.8), 783.4, 26, carB, rgb(1, 1, 1));
+  T(ctx, "Q", centerX(ctx, "Q", 26, carB, 518.8), 783.4, 26, carB, WHITE);
   let qs = 20;
   while (carB.widthOfTextAtSize("QUANTA", qs) > 71 && qs > 12) qs -= 0.5;
   T(ctx, "QUANTA", centerX(ctx, "QUANTA", qs, carB, 518.8), 806.1, qs, carB, INK);
@@ -1629,7 +1654,7 @@ const DATA_ROWS: FRow[] = [
   { indent: 1, h: 34, parts: [D("efficiency = "), FBIG("useful power output", "total power input")] },
   { subgroup: "Materials" },
   { name: "Density", indent: 1, parts: [I("\u03c1"), D(" = "), FR("m", "V", true)] },
-  { name: "Stokes' law", indent: 1, parts: [I("F"), D(" = 6\u03c0"), I("r\u03b7v")] },
+  { name: "Stokes' law", indent: 1, parts: [I("F"), D(" = 6\u03c0"), I("\u03b7rv")] },
   { name: "Hooke's law", indent: 1, parts: [D("\u0394"), I("F"), D(" = "), I("k"), D("\u0394"), I("x")] },
   { name: "Elastic strain energy", indent: 1, parts: [D("\u0394"), I("E"), SUB("el"), D(" = "), FR("1", "2"), I("F"), D("\u0394"), I("x")] },
   { indent: 1, parts: [D("\u0394"), I("E"), SUB("el"), D(" = "), FR("1", "2"), I("k"), D("\u0394"), I("x"), SUP("2")] },
@@ -1642,44 +1667,54 @@ const FX_CONST = 223.5;      // measured: formula column, constants block
 const FX_UNIT1 = 244.5;      // measured: formula column, Unit 1 block
 const NOTE_X = 372.5;        // measured: note column
 
-/** row height by content (measured pitches: 21 plain, 27 fraction, 47 big fraction) */
+/** row height by content (roomier pitches than the source scan for legibility:
+ * 22 plain, 28 fraction, 34 group, 28 subgroup) */
 function fRowHeight(row: FRow): number {
   if (row.h) return row.h;
-  if (row.group) return 30;
-  if (row.subgroup) return 27;
-  return (row.parts ?? []).some((p) => p.frac) ? 27 : 21;
+  if (row.group) return 34;
+  if (row.subgroup) return 28;
+  return (row.parts ?? []).some((p) => p.frac) ? 28 : 22;
 }
 
 /** width of a formula part at given size */
 function fPartWidth(p: FPart, fonts: Fonts, size: number): number {
   if (p.frac) {
-    const fs = p.big ? 12 : 10.5;
+    const fs = p.big ? 12 : 11;
     const f = p.it ? fonts.serifItalic : fonts.serif;
     const w1 = f.widthOfTextAtSize(p.frac[0], fs);
     const w2 = f.widthOfTextAtSize(p.frac[1], fs);
-    return Math.max(w1, w2) + 3;
+    return Math.max(w1, w2) + 4;
   }
   const fs = p.sup || p.sub ? size * SCRIPT_SCALE : size;
   const f = (p.it || p.subIt) ? fonts.serifItalic : fonts.serif;
-  return f.widthOfTextAtSize(p.t ?? "", fs);
+  // sup/sub parts carry their text in p.sup / p.sub — measuring p.t would
+  // return 0 and the following glyph would print ON TOP of the exponent
+  return f.widthOfTextAtSize(p.sup ?? p.sub ?? p.t ?? "", fs);
 }
 
 function drawFormulaRow(ctx: Ctx, row: FRow, y: number, fonts: Fonts): number {
   const serif = fonts.serif, serifB = fonts.serifBold, serifI = fonts.serifItalic;
   if (row.group) {
-    T(ctx, row.group, 42.5, y, 12, serifB, INK);
+    // section band: bold label with a hairline rule running to the right edge
+    T(ctx, row.group, 42.5, y + 10, 12.5, serifB, INK);
+    const lw = serifB.widthOfTextAtSize(row.group, 12.5);
+    ctx.page.drawLine({
+      start: { x: 42.5 + lw + 10, y: ty(y + 6.2) }, end: { x: DOT_X1, y: ty(y + 6.2) },
+      thickness: 0.6, color: RULE_C,
+    });
     return fRowHeight(row);
   }
   if (row.subgroup) {
-    T(ctx, row.subgroup, 42.5, y, 12, serifI, INK);
+    T(ctx, row.subgroup, 42.5, y + 8, 12, serifI, INK);
     return fRowHeight(row);
   }
   const inUnit1 = !!row.indent;
   if (row.name) T(ctx, row.name, inUnit1 ? 66.5 : 42.5, y, 12, serif, INK);
   let x = inUnit1 ? FX_UNIT1 : FX_CONST;
+  let afterFrac = false;          // last part was an inline fraction
   for (const p of row.parts ?? []) {
     if (p.frac) {
-      const fs = p.big ? 12 : 10.5;
+      const fs = p.big ? 12 : 11;
       const f = p.it ? serifI : serif;
       const w = fPartWidth(p, fonts, fs);
       const cx = x + w / 2;
@@ -1688,22 +1723,31 @@ function drawFormulaRow(ctx: Ctx, row: FRow, y: number, fonts: Fonts): number {
         const w1 = f.widthOfTextAtSize(p.frac[0], fs);
         const w2 = f.widthOfTextAtSize(p.frac[1], fs);
         T(ctx, p.frac[0], cx - w1 / 2, y + 2.5, fs, f, INK);
-        ctx.page.drawLine({ start: { x: cx - w / 2, y: ty(y + 14.8) }, end: { x: cx + w / 2, y: ty(y + 14.8) }, thickness: 0.8, color: INK });
-        T(ctx, p.frac[1], cx - w2 / 2, y + 27, fs, f, INK);
+        ctx.page.drawLine({ start: { x: cx - w / 2, y: ty(y + 15.2) }, end: { x: cx + w / 2, y: ty(y + 15.2) }, thickness: 0.7, color: INK });
+        T(ctx, p.frac[1], cx - w2 / 2, y + 27.5, fs, f, INK);
       } else {
+        // inline fraction: numerator above the bar, denominator below; the bar
+        // overshoots the text by 1.5pt each side for a cleaner cut
         const w1 = f.widthOfTextAtSize(p.frac[0], fs);
         const w2 = f.widthOfTextAtSize(p.frac[1], fs);
-        T(ctx, p.frac[0], cx - w1 / 2, y - 4.5, fs, f, INK);
-        ctx.page.drawLine({ start: { x: cx - w / 2, y: ty(y + 3) }, end: { x: cx + w / 2, y: ty(y + 3) }, thickness: 0.8, color: INK });
-        T(ctx, p.frac[1], cx - w2 / 2, y + 12.5, fs, f, INK);
+        T(ctx, p.frac[0], cx - w1 / 2, y - 5.2, fs, f, INK);
+        ctx.page.drawLine({ start: { x: cx - w / 2, y: ty(y + 3.4) }, end: { x: cx + w / 2, y: ty(y + 3.4) }, thickness: 0.7, color: INK });
+        T(ctx, p.frac[1], cx - w2 / 2, y + 13.4, fs, f, INK);
       }
-      x += w + 2;
+      x += w + 3;
+      afterFrac = !p.big;
     } else {
       const fs = p.sup || p.sub ? 12 * SCRIPT_SCALE : 12;
-      const dy = p.sup ? -12 * SUP_RISE : p.sub ? 12 * SUB_DROP : 0;
+      // a script glyph right after an inline fraction rides the denominator's
+      // baseline (the "0" of 4πε₀), tucked closer than a normal advance
+      const snug = afterFrac && (p.sup || p.sub);
+      const dy = afterFrac && p.sub ? 13.4
+        : p.sup ? -12 * SUP_RISE : p.sub ? 12 * SUB_DROP : 0;
       const f = (p.it || p.subIt) ? serifI : serif;
-      T(ctx, p.sup ?? p.sub ?? p.t ?? "", x, y + dy, fs, f, INK);
-      x += fPartWidth(p, fonts, 12) + (p.sup || p.sub ? 0.4 : 0.5);
+      const px = snug ? x - 1.8 : x;
+      T(ctx, p.sup ?? p.sub ?? p.t ?? "", px, y + dy, fs, f, INK);
+      x = px + fPartWidth(p, fonts, 12) + (p.sup || p.sub ? 0.7 : 0.5);
+      afterFrac = false;
     }
   }
   if (row.note) T(ctx, row.note, NOTE_X, y, 12, serif, INK);
@@ -1712,6 +1756,7 @@ function drawFormulaRow(ctx: Ctx, row: FRow, y: number, fonts: Fonts): number {
 
 function drawFormulaPages(ctx: Ctx): number {
   const serifB = ctx.fonts.serifBold;
+  const TITLE = "List of data, formulae and relationships";
   let first = true;
   let idx = 0;
   let count = 0;
@@ -1720,8 +1765,12 @@ function drawFormulaPages(ctx: Ctx): number {
     ctx.y = TOP_FIRST;
     count++;
     if (first) {
-      T(ctx, "List of data, formulae and relationships", centerX(ctx, "List of data, formulae and relationships", 12, serifB), ctx.y, 12, serifB, INK);
-      ctx.y += 25.5;
+      T(ctx, TITLE, centerX(ctx, TITLE, 13, serifB), ctx.y, 13, serifB, INK);
+      ctx.page.drawLine({
+        start: { x: NUM_X, y: ty(ctx.y + 9) }, end: { x: DOT_X1, y: ty(ctx.y + 9) },
+        thickness: 0.7, color: RULE_C,
+      });
+      ctx.y += 34;
       first = false;
     } else {
       ctx.y += 6;
@@ -1731,7 +1780,7 @@ function drawFormulaPages(ctx: Ctx): number {
       const isHead = !!(row.group || row.subgroup);
       const h = fRowHeight(row);
       // keep group/subgroup headers with the following row
-      if (ctx.y + h + (isHead ? 60 : 0) > LIMIT - 8) break;
+      if (ctx.y + h + (isHead ? 62 : 0) > LIMIT - 8) break;
       // keep a named row (e.g. "Power") together with its unnamed formula row(s)
       if (row.name && idx + 1 < DATA_ROWS.length && !DATA_ROWS[idx + 1].name) {
         let follow = 0;
@@ -2399,16 +2448,46 @@ function msFlow(ctx: Ctx, items: FlowItem[], startX = 36, w = 523): void {
 }
 
 function drawMsCover(ctx: Ctx, dateLabel: string) {
-  const sans = ctx.fonts.sans, sansB = ctx.fonts.sansBold, serif = ctx.fonts.serif, serifB = ctx.fonts.serifBold;
-  // logo mark + wordmark
-  ctx.page.drawSvgPath(`M 75 57 A 18 18 0 1 1 74.9 57 Z`, { x: 0, y: PAGE_H, color: rgb(0.11, 0.29, 0.5) } as any);
-  T(ctx, "Q", centerX(ctx, "Q", 20, sansB, 75), 81, 20, sansB, rgb(1, 1, 1));
-  T(ctx, "Quanta", 104, 88, 30, sansB, INK);
-  T(ctx, "Topical Paper Engine", 106, 110, 13, sans, GRAY6);
-  T(ctx, "Mark Scheme (Results)", 60, 205, 24, serifB, INK);
-  T(ctx, dateLabel, 60, 258, 22, serif, INK);
-  T(ctx, "Pearson Edexcel International Advanced Subsidiary Level in Physics (WPH11)", 60, 330, 15, sans, TEAL);
-  T(ctx, "Topical Paper: Mechanics and Materials", 60, 356, 15, sans, TEAL);
+  const sans = ctx.fonts.sans, sansB = ctx.fonts.sansBold, serif = ctx.fonts.serif;
+  const WHITE = rgb(1, 1, 1);
+  /* header band — same brand language as the question paper cover */
+  roundRect(ctx, 42.5, 40, 24, 24, 6, 0, BLACK, BLACK);
+  T(ctx, "Q", centerX(ctx, "Q", 15, sansB, 54.5), 58.2, 15, sansB, WHITE);
+  T(ctx, "QUANTA", 75, 52.5, 16, sansB, INK, 2.6);
+  T(ctx, "TOPICAL PAPER ENGINE", 76, 64, 7.5, sansB, MUTED_C, 1.9);
+  T(ctx, "MARK SCHEME", 552.8 - sansB.widthOfTextAtSize("MARK SCHEME", 7.5) + 1.2, 39.5, 7.5, sansB, MUTED_C, 1.6);
+  ctx.page.drawRectangle({ x: 42.5, y: ty(76.6), width: 108, height: 2.6, color: ACCENT });
+  ctx.page.drawRectangle({ x: 154.5, y: ty(76.1), width: 552.8 - 154.5, height: 0.7, color: LINE_SOFT });
+
+  /* title block */
+  ctx.page.drawRectangle({ x: 42.5, y: ty(228), width: 30, height: 4, color: ACCENT });
+  T(ctx, "Mark Scheme", 42.5, 262, 32, sansB, INK);
+  T(ctx, "Guidance for marking the accompanying topical question paper", 42.5, 284, 12.5, sans, MUTED_C);
+  T(ctx, dateLabel, 42.5, 310, 16, serif, INK);
+
+  /* meta chips mirroring the question paper cover */
+  roundRect(ctx, 42.5, 326, 150, 54, 8, 0, ACCENT, ACCENT);
+  T(ctx, "PAPER REFERENCE", 54.5, 342, 7.5, sansB, ACCENT_SOFT, 1.5);
+  T(ctx, "WPH11/01", 54.5, 366, 19, sansB, WHITE);
+  roundRect(ctx, 202.5, 326, 175, 54, 8, 1.1, LINE_SOFT, CHIP_FILL);
+  T(ctx, "SUBJECT", 214.5, 342, 7.5, sansB, MUTED_C, 1.5);
+  T(ctx, "Physics \u2014 Unit 1", 214.5, 364, 13.5, sansB, INK);
+  roundRect(ctx, 387.5, 326, 552.8 - 387.5, 54, 8, 1.1, LINE_SOFT, CHIP_FILL);
+  T(ctx, "TOPIC", 399.5, 342, 7.5, sansB, MUTED_C, 1.5);
+  T(ctx, "Mechanics & Materials", 399.5, 364, 11.5, sansB, INK);
+
+  /* provenance note */
+  T(ctx, "Pearson Edexcel International Advanced Subsidiary Level in Physics (WPH11)", 42.5, 424, 12, sans, MUTED_C);
+  T(ctx, "Topical Paper: Mechanics and Materials", 42.5, 446, 12, sans, MUTED_C);
+  T(ctx, "Every mark scheme in this publication is generated from the official Pearson Edexcel", 42.5, 472, 10.5, sans, MUTED_C);
+  T(ctx, "mark scheme for the source question.", 42.5, 489, 10.5, sans, MUTED_C);
+
+  /* bottom-right brand block */
+  roundRect(ctx, 502.8, 754.3, 32, 35.7, 4, 0, BLACK, BLACK);
+  T(ctx, "Q", centerX(ctx, "Q", 26, sansB, 518.8), 783.4, 26, sansB, WHITE);
+  let qs = 20;
+  while (sansB.widthOfTextAtSize("QUANTA", qs) > 71 && qs > 12) qs -= 0.5;
+  T(ctx, "QUANTA", centerX(ctx, "QUANTA", qs, sansB, 518.8), 806.1, qs, sansB, INK);
 }
 
 /* --------------------------------------------- option-row detection (phase 3)
@@ -2534,11 +2613,11 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
     // Carlito: GSUB-stripped copies in assets/fonts (Calibri-style default ligatures
     // like "ch"/"st"/"tt i" produce glyphs pdf-lib fails to map) and embedded WITHOUT
     // subsetting (pdf-lib's fontkit subsetting collides glyph codes across drawText calls).
-    carlito: await doc.embedFont(await readFont("/home/z/my-project/assets/fonts/Carlito-Regular-noGSUB.ttf"), { subset: false }),
-    carlitoBold: await doc.embedFont(await readFont("/home/z/my-project/assets/fonts/Carlito-Bold-noGSUB.ttf"), { subset: false }),
-    carlitoItalic: await doc.embedFont(await readFont("/home/z/my-project/assets/fonts/Carlito-Italic-noGSUB.ttf"), { subset: false }),
-    carlitoBoldItalic: await doc.embedFont(await readFont("/home/z/my-project/assets/fonts/Carlito-BoldItalic-noGSUB.ttf"), { subset: false }),
-    fallback: await doc.embedFont(await readFont(`${F_DEJAVU}DejaVuSans.ttf`), { subset: true }),
+    carlito: await doc.embedFont(await readFont(assetPath("assets", "fonts", "Carlito-Regular-noGSUB.ttf")), { subset: false }),
+    carlitoBold: await doc.embedFont(await readFont(assetPath("assets", "fonts", "Carlito-Bold-noGSUB.ttf")), { subset: false }),
+    carlitoItalic: await doc.embedFont(await readFont(assetPath("assets", "fonts", "Carlito-Italic-noGSUB.ttf")), { subset: false }),
+    carlitoBoldItalic: await doc.embedFont(await readFont(assetPath("assets", "fonts", "Carlito-BoldItalic-noGSUB.ttf")), { subset: false }),
+    fallback: await doc.embedFont(await readFont(`${F}DejaVuSans.ttf`), { subset: true }),
   };
 
   const assets = new Map<string, Asset>();
@@ -2559,7 +2638,7 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
   const rawBytes = new Map<string, Uint8Array>();
   for (const p of paths) {
     try {
-      let bytes = await fs.readFile(`/home/z/my-project/public${p}`);
+      let bytes = await fs.readFile(assetPath("public", p));
       if (optFigPaths.has(p)) {
         const fracs = await optionRowFracs(bytes);
         if (fracs && fracs.length) optFracsByPath.set(p, fracs);

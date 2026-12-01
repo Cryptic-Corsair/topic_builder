@@ -205,15 +205,14 @@ export default function Page() {
   return (
     <div className="h-screen flex flex-col">
       {/* top bar */}
-      <header className="h-14 shrink-0 flex items-center gap-5 px-5 border-b border-q-line bg-q-panel z-30">
+      <header className="h-14 shrink-0 flex items-center gap-4 px-4 sm:px-5 border-b border-q-line bg-q-panel/90 backdrop-blur z-30">
         <QuantaWordmark />
-        <div className="hidden sm:block h-6 w-px bg-q-line" />
-        <div className="hidden sm:flex items-center gap-2 q-tag text-q-faint">
+        <div className="hidden md:flex items-center gap-2 q-tag text-q-faint pl-4 border-l border-q-line">
           <span className="text-q-muted">Edexcel IAL</span>
-          <span>/</span>
-          <span>Physics</span>
-          <span>/</span>
-          <span className="text-q-accent">Unit 1 · WPH11</span>
+          <span className="text-q-linestrong">/</span>
+          <span className="text-q-muted">Physics</span>
+          <span className="text-q-linestrong">/</span>
+          <span className="text-q-accent font-medium">Unit 1 · WPH11</span>
         </div>
         <div className="flex-1" />
         <button
@@ -223,13 +222,16 @@ export default function Page() {
         >
           <CircleHelp size={16} />
         </button>
-        <div className="q-tag text-q-faint">
-          <span className="text-q-ink font-medium">{questions.length}</span> in bank
+        <div className="flex items-center gap-2 rounded-full border border-q-line bg-q-panel2 pl-2.5 pr-3 py-[7px]">
+          <span className="w-1.5 h-1.5 rounded-full bg-q-green" />
+          <span className="q-tag text-q-muted">
+            <span className="text-q-ink font-semibold">{questions.length}</span> in bank
+          </span>
         </div>
       </header>
 
       {showHelp && (
-        <div className="px-5 py-3 border-b border-q-line bg-q-accentsoft text-[12.5px] text-q-muted leading-relaxed">
+        <div className="px-5 py-3 border-b border-q-line bg-q-accentsoft text-[12.5px] text-q-muted leading-relaxed q-fade-in">
           <span className="text-q-ink font-medium">How it works — </span>
           pick a <span className="text-q-accent">build strategy</span> and set your target by questions, marks or
           minutes; the draft re-assembles automatically as filters change. Hover any question to
@@ -263,17 +265,17 @@ export default function Page() {
 
         <main className="flex-1 min-w-0 overflow-y-auto q-scroll relative">
           {/* canvas header */}
-          <div className="sticky top-0 z-10 bg-q-bg/90 backdrop-blur border-b border-q-line/70">
-            <div className="max-w-[860px] mx-auto px-6 py-3 flex items-center gap-4">
+          <div className="sticky top-0 z-10 bg-q-bg/85 backdrop-blur-md border-b border-q-line/70">
+            <div className="max-w-[880px] mx-auto px-6 py-3 flex items-center gap-4">
               <button
                 onClick={() => setRailOpen(true)}
-                className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel"
+                className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
                 title="Filters"
               >
                 <SlidersHorizontal size={15} />
               </button>
               <div className="min-w-0">
-                <h1 className="text-[16px] font-semibold text-q-ink tracking-tight leading-tight">Draft paper</h1>
+                <h1 className="text-[16.5px] font-semibold text-q-ink tracking-tight leading-tight">Draft paper</h1>
                 <p className="q-tag text-q-faint mt-0.5 truncate">
                   {pool} in pool · {slots.length} slots · {strategyLabel}
                   {strategy === "progressive" ? ` · ${ramp}` : ""}
@@ -281,24 +283,28 @@ export default function Page() {
               </div>
               <div className="flex-1" />
               {/* view switcher */}
-              <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5">
-                {([["build", "Build", PencilRuler], ["preview", "Preview", Eye]] as const).map(([key, label, Icon]) => (
-                  <button
-                    key={key}
-                    onClick={() => setView(key)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-all ${
-                      view === key ? "bg-q-accent text-white shadow-sm" : "text-q-muted hover:text-q-ink"
-                    }`}
-                  >
-                    <Icon size={13} />
-                    {label}
-                  </button>
-                ))}
+              <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+                {(["build", "preview"] as const).map((key) => {
+                  const meta = { build: ["Build", PencilRuler], preview: ["Preview", Eye] } as const;
+                  const [label, Icon] = meta[key];
+                  return (
+                    <button
+                      key={key}
+                      onClick={() => setView(key)}
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-all ${
+                        view === key ? "bg-q-accent text-white shadow-sm" : "text-q-muted hover:text-q-ink"
+                      }`}
+                    >
+                      <Icon size={13} />
+                      {label}
+                    </button>
+                  );
+                })}
               </div>
               <Button
                 onClick={shuffle}
                 variant="outline"
-                className="border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong gap-1.5 h-9"
+                className="border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong gap-1.5 h-9 q-shadow-sm"
               >
                 <Shuffle size={13} />
                 <span className="hidden sm:inline">Shuffle</span>
@@ -306,7 +312,7 @@ export default function Page() {
             </div>
           </div>
 
-          <div className="max-w-[860px] mx-auto px-6 pt-5 pb-40">
+          <div className="max-w-[880px] mx-auto px-6 pt-5 pb-40">
             {loading && (
               <div className="space-y-3">
                 {Array.from({ length: 4 }).map((_, i) => (
@@ -316,8 +322,8 @@ export default function Page() {
             )}
 
             {loaded && !loading && slots.length === 0 && (
-              <div className="q-panel rounded-lg px-6 py-10 text-center mt-4">
-                <QuantaMark size={30} />
+              <div className="q-panel rounded-xl px-6 py-12 text-center mt-4 q-shadow-sm">
+                <QuantaMark size={34} />
                 <div className="mt-3 text-q-ink font-medium">Your draft is empty</div>
                 <div className="q-tag text-q-faint mt-2">Adjust the filters and hit “Shuffle”</div>
               </div>
@@ -362,41 +368,41 @@ export default function Page() {
       </div>
 
       {/* status bar */}
-      <footer className="border-t border-q-line bg-q-panel z-30">
-        <div className="min-h-[64px] px-4 sm:px-5 py-2.5 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <div className="flex items-center gap-5">
+      <footer className="border-t border-q-line bg-q-panel/95 backdrop-blur z-30">
+        <div className="min-h-[68px] px-4 sm:px-5 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div className="flex items-center gap-6">
             <div>
               <div className="q-label">Draft</div>
-              <div className="text-[14px] font-semibold text-q-ink mt-0.5">
+              <div className="text-[15px] font-semibold text-q-ink mt-0.5">
                 {stats.filled}/{stats.total}
-                <span className="q-tag text-q-faint font-normal ml-2">questions</span>
+                <span className="q-tag text-q-faint font-normal ml-1.5">questions</span>
               </div>
             </div>
-            <div className="h-8 w-px bg-q-line" />
+            <div className="h-9 w-px bg-q-line" />
             <div>
               <div className="q-label">Marks</div>
-              <div className="text-[14px] font-semibold text-q-accent mt-0.5">
+              <div className="text-[15px] font-semibold text-q-accent mt-0.5">
                 {stats.marks}
-                <span className="q-tag text-q-faint font-normal ml-2">total</span>
+                <span className="q-tag text-q-faint font-normal ml-1.5">total</span>
               </div>
             </div>
-            <div className="h-8 w-px bg-q-line" />
+            <div className="h-9 w-px bg-q-line" />
             <div>
               <div className="q-label">Time</div>
-              <div className="text-[14px] font-semibold text-q-ink mt-0.5">
+              <div className="text-[15px] font-semibold text-q-ink mt-0.5">
                 {stats.minutes}
-                <span className="q-tag text-q-faint font-normal ml-2">min</span>
+                <span className="q-tag text-q-faint font-normal ml-1.5">min</span>
               </div>
             </div>
           </div>
 
           {/* topic balance */}
-          <div className="hidden lg:flex items-center gap-3 flex-1 min-w-0 ml-2 overflow-hidden">
-            <div className="h-8 w-px bg-q-line shrink-0" />
+          <div className="hidden lg:flex items-center gap-3 flex-1 min-w-0 ml-1 overflow-hidden">
+            <div className="h-9 w-px bg-q-line shrink-0" />
             <div className="min-w-0 flex items-center gap-1.5 flex-nowrap overflow-hidden">
               <span className="q-label mr-1 shrink-0">Topics</span>
               {[...stats.topics.entries()].slice(0, 3).map(([t, n]) => (
-                <span key={t} className="q-tag text-q-muted bg-q-panel2 border border-q-line rounded px-1.5 py-0.5 truncate max-w-[150px] whitespace-nowrap shrink" title={t}>
+                <span key={t} className="q-tag text-q-muted bg-q-panel2 border border-q-line rounded-full px-2.5 py-1 truncate max-w-[150px] whitespace-nowrap shrink" title={t}>
                   {t} · {n}
                 </span>
               ))}
@@ -414,7 +420,7 @@ export default function Page() {
               onClick={() => doExport("ms")}
               disabled={exporting !== null || stats.filled === 0}
               variant="outline"
-              className="border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong gap-2 flex-1 sm:flex-none"
+              className="border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong gap-2 flex-1 sm:flex-none h-10 sm:h-9"
             >
               <FileText size={14} />
               <span className="hidden sm:inline">{exporting === "ms" ? "Building…" : "Mark scheme"}</span>
@@ -422,7 +428,7 @@ export default function Page() {
             <Button
               onClick={() => doExport("qp")}
               disabled={exporting !== null || stats.filled === 0}
-              className="bg-q-accent hover:bg-q-accentstrong text-white font-medium gap-2 flex-1 sm:flex-none"
+              className="bg-q-accent hover:bg-q-accentstrong q-btn-primary text-white font-medium gap-2 flex-1 sm:flex-none h-10 sm:h-9 q-shadow-sm"
             >
               <FileDown size={14} />
               <span className="hidden sm:inline">{exporting === "qp" ? "Building…" : "Export paper"}</span>
