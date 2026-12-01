@@ -1,0 +1,1102 @@
+{
+ "session": "wph11-2022-jan",
+ "checks": [
+  {
+   "check": "schema_dims",
+   "ok": true,
+   "detail": "ial-physics-u1"
+  },
+  {
+   "check": "question_count",
+   "ok": true,
+   "detail": "got 18 (expected 15-25)"
+  },
+  {
+   "check": "numbering_continuous",
+   "ok": true,
+   "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]"
+  },
+  {
+   "check": "paper_total",
+   "ok": true,
+   "detail": "sum=80 expected=80"
+  },
+  {
+   "check": "mcq_structure",
+   "ok": true,
+   "detail": "10 mcqs (expected 10 x 1 mark)"
+  },
+  {
+   "check": "Q1_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q1_ms_answer",
+   "ok": true,
+   "detail": "correct=A"
+  },
+  {
+   "check": "Q1_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q1_figure_order",
+   "ok": true,
+   "detail": "[(2, 185.8), (2, 418.3)]"
+  },
+  {
+   "check": "Q1_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q1_f1.png"
+  },
+  {
+   "check": "Q1_figure_sha",
+   "ok": true,
+   "detail": "Q1_f1.png stored=aa46dffb1231 actual=aa46dffb1231"
+  },
+  {
+   "check": "Q1_figure_ink",
+   "ok": true,
+   "detail": "Q1_f1.png ink=0.0907"
+  },
+  {
+   "check": "Q1_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q1_options.png"
+  },
+  {
+   "check": "Q1_figure_sha",
+   "ok": true,
+   "detail": "Q1_options.png stored=6d4f4a8e49a5 actual=6d4f4a8e49a5"
+  },
+  {
+   "check": "Q1_figure_ink",
+   "ok": true,
+   "detail": "Q1_options.png ink=0.0648"
+  },
+  {
+   "check": "Q1_figure_containment",
+   "ok": true,
+   "detail": "rect=[174.0, 185.8, 429.7, 362.2] []"
+  },
+  {
+   "check": "Q1_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 418.3, 344.3, 534.4] []"
+  },
+  {
+   "check": "Q1_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q2_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q2_ms_answer",
+   "ok": true,
+   "detail": "correct=D"
+  },
+  {
+   "check": "Q2_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q2_figure_order",
+   "ok": true,
+   "detail": "[(2, 634.3)]"
+  },
+  {
+   "check": "Q2_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q2_options.png"
+  },
+  {
+   "check": "Q2_figure_sha",
+   "ok": true,
+   "detail": "Q2_options.png stored=c091520630ac actual=c091520630ac"
+  },
+  {
+   "check": "Q2_figure_ink",
+   "ok": true,
+   "detail": "Q2_options.png ink=0.0773"
+  },
+  {
+   "check": "Q2_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 634.3, 372.6, 750.4] []"
+  },
+  {
+   "check": "Q2_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q3_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q3_ms_answer",
+   "ok": true,
+   "detail": "correct=A"
+  },
+  {
+   "check": "Q3_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q3_figure_order",
+   "ok": true,
+   "detail": "[(3, 88.1), (3, 280.1)]"
+  },
+  {
+   "check": "Q3_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q3_f4.png"
+  },
+  {
+   "check": "Q3_figure_sha",
+   "ok": true,
+   "detail": "Q3_f4.png stored=02e7443a15ce actual=02e7443a15ce"
+  },
+  {
+   "check": "Q3_figure_ink",
+   "ok": true,
+   "detail": "Q3_f4.png ink=0.0263"
+  },
+  {
+   "check": "Q3_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q3_options.png"
+  },
+  {
+   "check": "Q3_figure_sha",
+   "ok": true,
+   "detail": "Q3_options.png stored=0032fcc353c4 actual=0032fcc353c4"
+  },
+  {
+   "check": "Q3_figure_ink",
+   "ok": true,
+   "detail": "Q3_options.png ink=0.0150"
+  },
+  {
+   "check": "Q3_figure_containment",
+   "ok": true,
+   "detail": "rect=[194.5, 88.1, 359.0, 220.4] []"
+  },
+  {
+   "check": "Q3_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 280.1, 545.0, 651.5] []"
+  },
+  {
+   "check": "Q3_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q3_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q4_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q4_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q4_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q4_figure_order",
+   "ok": true,
+   "detail": "[(4, 99.2), (4, 369.6)]"
+  },
+  {
+   "check": "Q4_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q4_f6.png"
+  },
+  {
+   "check": "Q4_figure_sha",
+   "ok": true,
+   "detail": "Q4_f6.png stored=dec184f62c17 actual=dec184f62c17"
+  },
+  {
+   "check": "Q4_figure_ink",
+   "ok": true,
+   "detail": "Q4_f6.png ink=0.0496"
+  },
+  {
+   "check": "Q4_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q4_options.png"
+  },
+  {
+   "check": "Q4_figure_sha",
+   "ok": true,
+   "detail": "Q4_options.png stored=5dcf3aefb15f actual=5dcf3aefb15f"
+  },
+  {
+   "check": "Q4_figure_ink",
+   "ok": true,
+   "detail": "Q4_options.png ink=0.0386"
+  },
+  {
+   "check": "Q4_figure_containment",
+   "ok": true,
+   "detail": "rect=[233.5, 99.2, 374.7, 298.3] []"
+  },
+  {
+   "check": "Q4_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 369.6, 378.3, 581.7] []"
+  },
+  {
+   "check": "Q4_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q5_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q5_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q5_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q5_figure_order",
+   "ok": true,
+   "detail": "[(5, 122.8)]"
+  },
+  {
+   "check": "Q5_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q5_options.png"
+  },
+  {
+   "check": "Q5_figure_sha",
+   "ok": true,
+   "detail": "Q5_options.png stored=8e46835cb726 actual=8e46835cb726"
+  },
+  {
+   "check": "Q5_figure_ink",
+   "ok": true,
+   "detail": "Q5_options.png ink=0.0612"
+  },
+  {
+   "check": "Q5_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 122.8, 166.9, 260.5] []"
+  },
+  {
+   "check": "Q5_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q6_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q6_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q6_option_texts_distinct",
+   "ok": true,
+   "detail": "['a greater gradient', 'a smaller gradient', 'a variable gradient', 'the same gradient']"
+  },
+  {
+   "check": "Q6_ms_answer",
+   "ok": true,
+   "detail": "correct=B"
+  },
+  {
+   "check": "Q6_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q6_figure_order",
+   "ok": true,
+   "detail": "[(5, 342.9)]"
+  },
+  {
+   "check": "Q6_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q6_f9.png"
+  },
+  {
+   "check": "Q6_figure_sha",
+   "ok": true,
+   "detail": "Q6_f9.png stored=52f6d474a31a actual=52f6d474a31a"
+  },
+  {
+   "check": "Q6_figure_ink",
+   "ok": true,
+   "detail": "Q6_f9.png ink=0.0187"
+  },
+  {
+   "check": "Q6_figure_containment",
+   "ok": true,
+   "detail": "rect=[186.5, 342.9, 358.5, 482.9] []"
+  },
+  {
+   "check": "Q6_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q6_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q7_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q7_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q7_option_texts_distinct",
+   "ok": true,
+   "detail": "['P and R', 'Q and R', 'Q and S', 'P and S']"
+  },
+  {
+   "check": "Q7_ms_answer",
+   "ok": true,
+   "detail": "correct=B"
+  },
+  {
+   "check": "Q7_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q7_figure_order",
+   "ok": true,
+   "detail": "[(6, 135.2)]"
+  },
+  {
+   "check": "Q7_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q7_f10.png"
+  },
+  {
+   "check": "Q7_figure_sha",
+   "ok": true,
+   "detail": "Q7_f10.png stored=da228659e35d actual=da228659e35d"
+  },
+  {
+   "check": "Q7_figure_ink",
+   "ok": true,
+   "detail": "Q7_f10.png ink=0.9849"
+  },
+  {
+   "check": "Q7_figure_containment",
+   "ok": true,
+   "detail": "rect=[189.0, 135.2, 406.2, 279.7] []"
+  },
+  {
+   "check": "Q7_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q8_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q8_ms_answer",
+   "ok": true,
+   "detail": "correct=A"
+  },
+  {
+   "check": "Q8_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q8_figure_order",
+   "ok": true,
+   "detail": "[(6, 550.9)]"
+  },
+  {
+   "check": "Q8_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q8_options.png"
+  },
+  {
+   "check": "Q8_figure_sha",
+   "ok": true,
+   "detail": "Q8_options.png stored=152a5a5f3ac6 actual=152a5a5f3ac6"
+  },
+  {
+   "check": "Q8_figure_ink",
+   "ok": true,
+   "detail": "Q8_options.png ink=0.0419"
+  },
+  {
+   "check": "Q8_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 550.9, 132.5, 671.3] []"
+  },
+  {
+   "check": "Q8_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q9_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q9_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q9_option_texts_distinct",
+   "ok": true,
+   "detail": "['P>Q', 'Q>W', 'Q>P', '(P + Q) >W']"
+  },
+  {
+   "check": "Q9_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q9_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q9_figure_order",
+   "ok": true,
+   "detail": "[(7, 86.2)]"
+  },
+  {
+   "check": "Q9_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q9_f12.png"
+  },
+  {
+   "check": "Q9_figure_sha",
+   "ok": true,
+   "detail": "Q9_f12.png stored=0abdd95ac0a2 actual=0abdd95ac0a2"
+  },
+  {
+   "check": "Q9_figure_ink",
+   "ok": true,
+   "detail": "Q9_f12.png ink=0.0472"
+  },
+  {
+   "check": "Q9_figure_containment",
+   "ok": true,
+   "detail": "rect=[168.5, 86.2, 395.1, 199.3] []"
+  },
+  {
+   "check": "Q9_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q10_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q10_ms_answer",
+   "ok": true,
+   "detail": "correct=B"
+  },
+  {
+   "check": "Q10_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q10_figure_order",
+   "ok": true,
+   "detail": "[(7, 430.3)]"
+  },
+  {
+   "check": "Q10_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q10_options.png"
+  },
+  {
+   "check": "Q10_figure_sha",
+   "ok": true,
+   "detail": "Q10_options.png stored=d107b4290f2d actual=d107b4290f2d"
+  },
+  {
+   "check": "Q10_figure_ink",
+   "ok": true,
+   "detail": "Q10_options.png ink=0.0607"
+  },
+  {
+   "check": "Q10_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 430.3, 321.0, 546.4] []"
+  },
+  {
+   "check": "Q10_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q11_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q11_ms_total",
+   "ok": true,
+   "detail": "ms=7 qp=7"
+  },
+  {
+   "check": "Q11_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=7 total=7"
+  },
+  {
+   "check": "Q11_figure_order",
+   "ok": true,
+   "detail": "[(8, 177.7), (8, 209.5)]"
+  },
+  {
+   "check": "Q11_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q11_f14.png"
+  },
+  {
+   "check": "Q11_figure_sha",
+   "ok": true,
+   "detail": "Q11_f14.png stored=3d4df563a90f actual=3d4df563a90f"
+  },
+  {
+   "check": "Q11_figure_ink",
+   "ok": true,
+   "detail": "Q11_f14.png ink=0.0298"
+  },
+  {
+   "check": "Q11_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q11_f15.png"
+  },
+  {
+   "check": "Q11_figure_sha",
+   "ok": true,
+   "detail": "Q11_f15.png stored=4e06e1debe6e actual=4e06e1debe6e"
+  },
+  {
+   "check": "Q11_figure_ink",
+   "ok": true,
+   "detail": "Q11_f15.png ink=0.1506"
+  },
+  {
+   "check": "Q11_figure_containment",
+   "ok": true,
+   "detail": "rect=[178.5, 177.7, 480.5, 273.4] []"
+  },
+  {
+   "check": "Q11_figure_containment",
+   "ok": true,
+   "detail": "rect=[114.3, 209.5, 168.5, 241.9] []"
+  },
+  {
+   "check": "Q11_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q12_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q12_ms_total",
+   "ok": true,
+   "detail": "ms=8 qp=8"
+  },
+  {
+   "check": "Q12_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=8 total=8"
+  },
+  {
+   "check": "Q12_figure_order",
+   "ok": true,
+   "detail": "[(10, 115.6)]"
+  },
+  {
+   "check": "Q12_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q12_f16.png"
+  },
+  {
+   "check": "Q12_figure_sha",
+   "ok": true,
+   "detail": "Q12_f16.png stored=f214de01315a actual=f214de01315a"
+  },
+  {
+   "check": "Q12_figure_ink",
+   "ok": true,
+   "detail": "Q12_f16.png ink=0.1067"
+  },
+  {
+   "check": "Q12_figure_containment",
+   "ok": true,
+   "detail": "rect=[189.8, 115.6, 325.9, 368.0] []"
+  },
+  {
+   "check": "Q12_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q12_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q13_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q13_ms_total",
+   "ok": true,
+   "detail": "ms=9 qp=9"
+  },
+  {
+   "check": "Q13_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=9 total=9"
+  },
+  {
+   "check": "Q13_figure_order",
+   "ok": true,
+   "detail": "[(12, 115.3), (12, 381.6), (13, 86.0)]"
+  },
+  {
+   "check": "Q13_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q13_f17.png"
+  },
+  {
+   "check": "Q13_figure_sha",
+   "ok": true,
+   "detail": "Q13_f17.png stored=8ccdd4aeb824 actual=8ccdd4aeb824"
+  },
+  {
+   "check": "Q13_figure_ink",
+   "ok": true,
+   "detail": "Q13_f17.png ink=0.9993"
+  },
+  {
+   "check": "Q13_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q13_f18.png"
+  },
+  {
+   "check": "Q13_figure_sha",
+   "ok": true,
+   "detail": "Q13_f18.png stored=9dcf1a1abdca actual=9dcf1a1abdca"
+  },
+  {
+   "check": "Q13_figure_ink",
+   "ok": true,
+   "detail": "Q13_f18.png ink=0.0127"
+  },
+  {
+   "check": "Q13_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q13_f19.png"
+  },
+  {
+   "check": "Q13_figure_sha",
+   "ok": true,
+   "detail": "Q13_f19.png stored=05b508805654 actual=05b508805654"
+  },
+  {
+   "check": "Q13_figure_ink",
+   "ok": true,
+   "detail": "Q13_f19.png ink=0.0504"
+  },
+  {
+   "check": "Q13_figure_containment",
+   "ok": true,
+   "detail": "rect=[155.2, 115.3, 440.1, 305.1] []"
+  },
+  {
+   "check": "Q13_figure_containment",
+   "ok": true,
+   "detail": "rect=[184.8, 381.6, 410.6, 545.1] []"
+  },
+  {
+   "check": "Q13_figure_containment",
+   "ok": true,
+   "detail": "rect=[163.7, 86.0, 431.5, 206.4] []"
+  },
+  {
+   "check": "Q13_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q13_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q14_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q14_ms_total",
+   "ok": true,
+   "detail": "ms=6 qp=6"
+  },
+  {
+   "check": "Q14_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=6 total=6"
+  },
+  {
+   "check": "Q14_figure_order",
+   "ok": true,
+   "detail": "[(14, 101.3)]"
+  },
+  {
+   "check": "Q14_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q14_f20.png"
+  },
+  {
+   "check": "Q14_figure_sha",
+   "ok": true,
+   "detail": "Q14_f20.png stored=b109b57c031b actual=b109b57c031b"
+  },
+  {
+   "check": "Q14_figure_ink",
+   "ok": true,
+   "detail": "Q14_f20.png ink=0.1027"
+  },
+  {
+   "check": "Q14_figure_containment",
+   "ok": true,
+   "detail": "rect=[249.2, 101.3, 441.1, 285.0] []"
+  },
+  {
+   "check": "Q14_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q14_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q15_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q15_ms_total",
+   "ok": true,
+   "detail": "ms=10 qp=10"
+  },
+  {
+   "check": "Q15_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=10 total=10"
+  },
+  {
+   "check": "Q15_figure_order",
+   "ok": true,
+   "detail": "[(16, 110.0)]"
+  },
+  {
+   "check": "Q15_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q15_f21.png"
+  },
+  {
+   "check": "Q15_figure_sha",
+   "ok": true,
+   "detail": "Q15_f21.png stored=84146f746a6e actual=84146f746a6e"
+  },
+  {
+   "check": "Q15_figure_ink",
+   "ok": true,
+   "detail": "Q15_f21.png ink=0.0773"
+  },
+  {
+   "check": "Q15_figure_containment",
+   "ok": true,
+   "detail": "rect=[83.3, 110.0, 511.9, 253.0] []"
+  },
+  {
+   "check": "Q15_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q16_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q16_ms_total",
+   "ok": true,
+   "detail": "ms=10 qp=10"
+  },
+  {
+   "check": "Q16_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=10 total=10"
+  },
+  {
+   "check": "Q16_figure_order",
+   "ok": true,
+   "detail": "[(18, 115.3), (19, 316.8)]"
+  },
+  {
+   "check": "Q16_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q16_f22.png"
+  },
+  {
+   "check": "Q16_figure_sha",
+   "ok": true,
+   "detail": "Q16_f22.png stored=7d1c3e8e78cc actual=7d1c3e8e78cc"
+  },
+  {
+   "check": "Q16_figure_ink",
+   "ok": true,
+   "detail": "Q16_f22.png ink=0.2676"
+  },
+  {
+   "check": "Q16_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q16_f23.png"
+  },
+  {
+   "check": "Q16_figure_sha",
+   "ok": true,
+   "detail": "Q16_f23.png stored=d796f91b3f1d actual=d796f91b3f1d"
+  },
+  {
+   "check": "Q16_figure_ink",
+   "ok": true,
+   "detail": "Q16_f23.png ink=0.0110"
+  },
+  {
+   "check": "Q16_figure_containment",
+   "ok": true,
+   "detail": "rect=[159.4, 115.3, 420.5, 324.1] []"
+  },
+  {
+   "check": "Q16_figure_containment",
+   "ok": true,
+   "detail": "rect=[157.9, 316.8, 478.5, 463.3] []"
+  },
+  {
+   "check": "Q16_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q17_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q17_ms_total",
+   "ok": true,
+   "detail": "ms=11 qp=11"
+  },
+  {
+   "check": "Q17_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=11 total=11"
+  },
+  {
+   "check": "Q17_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q18_ms_linkage",
+   "ok": false,
+   "detail": "qp leaves missing in MS: ['18(c)']"
+  },
+  {
+   "check": "Q18_ms_total",
+   "ok": true,
+   "detail": "ms=9 qp=9"
+  },
+  {
+   "check": "Q18_ms_rowmarks",
+   "ok": false,
+   "detail": "rows=5 total=9"
+  },
+  {
+   "check": "Q18_figure_order",
+   "ok": true,
+   "detail": "[(22, 100.0)]"
+  },
+  {
+   "check": "Q18_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q18_f24.png"
+  },
+  {
+   "check": "Q18_figure_sha",
+   "ok": true,
+   "detail": "Q18_f24.png stored=a31ec7313d5b actual=a31ec7313d5b"
+  },
+  {
+   "check": "Q18_figure_ink",
+   "ok": true,
+   "detail": "Q18_f24.png ink=0.1253"
+  },
+  {
+   "check": "Q18_figure_containment",
+   "ok": false,
+   "detail": "rect=[95.7, 100.0, 461.8, 204.4] ['drawing clipped: Rect(185.2471923828125, 202.54864501953125, 460.63519287109375, 208.21864318847656)']"
+  },
+  {
+   "check": "Q18_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q18_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "text_coverage",
+   "ok": true,
+   "detail": "100.0% (0/243 rows missing)"
+  },
+  {
+   "check": "raster_coverage",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "vector_coverage",
+   "ok": false,
+   "detail": "['p22 vector item 185.2,202.5→460.6,208.2 (33% covered)']"
+  },
+  {
+   "check": "para_breaks_match",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "warnings": [],
+ "failCount": 4
+}

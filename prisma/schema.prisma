@@ -8,12 +8,15 @@ datasource db {
 }
 
 model Question {
-  id            String   @id // "{sessionKey}-Q{n}"
-  session       String   // "January 2025"
-  sessionKey    String   // "2025-jan"
+  id            String   @id // "{sessionKey}-Q{n}" e.g. "wph11-2024-oct-Q14"
+  session       String   // "October 2024"
+  sessionKey    String   // "wph11-2024-oct"
+  qual          String   // "IAL" | "IGCSE"
+  subject       String   // "physics" | "chemistry" | "maths"
+  unit          Int      // 1..6
+  paperCode     String   // "WPH11/01"
   year          Int
   series        String
-  paperCode     String
   number        Int
   type          String   // "mcq" | "written"
   totalMarks    Int
@@ -26,7 +29,7 @@ model Question {
   createdAt     DateTime @default(now())
 
   @@index([sessionKey])
-  @@index([topic])
-  @@index([difficulty])
+  @@index([qual, subject, unit])
+  @@index([subject, topic])
   @@index([type])
 }

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { buildPaper } from "@/lib/pdf";
+import { profileForQuestions } from "@/lib/pdf";
 import type { Question } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -51,7 +52,10 @@ async function buildResponse(ids: string[], mode: "qp" | "ms", inline: boolean):
   }
   const ordered = await loadQuestions(ids);
   const bytes = await buildPaper(ordered, mode);
-  const label = mode === "qp" ? "Quanta-WPH11-Topical-Paper.pdf" : "Quanta-WPH11-Mark-Scheme.pdf";
+  // filename derives from the paper's registry profile (fileLabel), never a
+  // hardcoded unit — physics/chemistry/maths each export under their own label
+  const fileLabel = profileForQuestions(ordered).fileLabel;
+  const label = mode === "qp" ? `Quanta-${fileLabel}-Topical-Paper.pdf` : `Quanta-${fileLabel}-Mark-Scheme.pdf`;
   return new NextResponse(Buffer.from(bytes), {
     headers: {
       "Content-Type": "application/pdf",

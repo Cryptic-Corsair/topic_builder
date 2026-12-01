@@ -1,0 +1,63 @@
+{
+  "subject": "physics",
+  "fallback": "Mechanics (general)",
+  "topics": {
+    "Kinematics": [
+      "velocity", "acceleration", "displacement", "distance", "speed", "suvat",
+      "projectile", "free fall", "deceleration", "gradient of the graph",
+      "time graph", "average speed", "initial velocity", "final velocity",
+      "air track", "light gates", "stopwatch", "strobe", "launched",
+      "time of flight", "horizontal component", "vertical component",
+      "equations of motion", "constant acceleration", "terminal velocity"
+    ],
+    "Forces & Newton's laws": [
+      "newton", "resultant", "equilibrium", "tension", "friction", "weight",
+      "free-body", "vector diagram", "force on", "forces on", "drag",
+      "lift", "thrust", "normal contact", "third law", "scalar",
+      "vector quantity", "resultant force", "free-body force diagram"
+    ],
+    "Moments & equilibrium": [
+      "moment", "principle of moments", "pivot", "centre of gravity",
+      "centre of mass", "couple", "torque", "see-saw", "seesaw", "beam",
+      "hinge", "lever", "clockwise", "anticlockwise", "uniform beam",
+      "balance is formed", "crane", "bridge", "columns", "statistically"
+    ],
+    "Momentum": [
+      "momentum", "collision", "collides", "conservation of momentum",
+      "impulse", "recoil", "stick together", "explosion", "skittle",
+      "newton's cradle", "identical steel spheres", "gliders"
+    ],
+    "Work, energy & power": [
+      "work done", "energy", "power", "efficiency", "kinetic energy",
+      "potential energy", "wasted", "output", "input", "watt", "joule",
+      "gpe", "rate of", "brakes", "regenerative", "hydroelectric",
+      "strain energy", "area under", "escape lane"
+    ],
+    "Materials — solids": [
+      "stress", "strain", "young modulus", "hooke", "spring", "stiffness",
+      "extension", "elastic", "force-extension", "breaking", "yield",
+      "plastic", "wire", "elastic limit", "ultimate tensile", "load",
+      "rubber band", "string", "violin", "silk", "spider", "tension in",
+      "cross-sectional area", "micrometer", "vernier"
+    ],
+    "Materials — fluids": [
+      "viscosity", "viscous", "stokes", "upthrust", "density", "laminar",
+      "turbulent", "flow", "fluid", "volume", "buoyant", "sink", "float",
+      "terminal velocity", "oil", "ball bearing", "water", "seawater",
+      "submarine", "diver", "iceberg", "upthrust", "hydrometer",
+      "cartesian diver", "falls through", "liquid"
+    ]
+  },
+  "specAreas": {
+    "Kinematics": "Mechanics — Motion",
+    "Forces & Newton's laws": "Mechanics — Forces",
+    "Moments & equilibrium": "Mechanics — Moments",
+    "Momentum": "Mechanics — Momentum",
+    "Work, energy & power": "Mechanics — Work, Energy & Power",
+    "Materials — solids": "Materials — Solid materials",
+    "Materials — fluids": "Materials — Fluids",
+    "Mechanics (general)": "Mechanics (general)"
+  },
+  "hardVerbs": ["explain how", "explain why", "deduce", "show that", "determine", "derive", "compare", "discuss", "justify", "assess"],
+  "mediumVerbs": ["calculate", "explain", "describe", "complete", "determine"]
+}

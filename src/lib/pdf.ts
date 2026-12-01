@@ -29,6 +29,88 @@ import {
 import fontkit from "@pdf-lib/fontkit";
 import { isAbsolute, join, resolve } from "path";
 import type { Question, Part, SubPart, Option } from "@/lib/types";
+import registryJson from "@/lib/paper-registry.json";
+
+/* ------------------------------------------------------------ paper profiles
+ * The registry (src/lib/paper-registry.json) is the single source of truth
+ * for every paper Quanta can render — the Python pipeline reads the same
+ * file. Each question record carries qual/subject/unit/paperCode (bank
+ * schema v3); the renderer resolves the profile from those, so physics,
+ * chemistry, maths, IAL and IGCSE all flow through one parameterised code
+ * path. A question set that mixes papers is a build error, never a paper
+ * with a wrong cover. */
+export interface PaperProfile {
+  key: string;
+  qual: string;
+  qualLong: string;
+  subject: string;
+  subjectDisplay: string;
+  unit: number;
+  unitLabel: string;
+  paperCode: string;
+  fileLabel: string;
+  minutesPerMark: number;
+  formulaSheet: string | null;
+  msQualLine: string;
+}
+
+interface RegistryPaper { key: string; qual: string; subject: string; subjectDisplay: string; unit: number; unitLabel: string; fileLabel: string; minutesPerMark: number; formulaSheet: string; msQualLine: string }
+interface Registry { version: number; quals: Record<string, { long: string }>; papers: Record<string, RegistryPaper>; sessions: Record<string, { paper: string }> }
+
+const REGISTRY = registryJson as unknown as Registry;
+
+function profileOf(paperCode: string): PaperProfile {
+  const p = REGISTRY.papers[paperCode];
+  if (!p) {
+    throw new Error(
+      `[render guardrail] paperCode '${paperCode}' is not in the registry — add it to src/lib/paper-registry.json before building papers for it`,
+    );
+  }
+  return {
+    key: p.key,
+    qual: p.qual,
+    qualLong: REGISTRY.quals[p.qual]?.long ?? p.qual,
+    subject: p.subject,
+    subjectDisplay: p.subjectDisplay,
+    unit: p.unit,
+    unitLabel: p.unitLabel,
+    paperCode,
+    fileLabel: p.fileLabel,
+    minutesPerMark: p.minutesPerMark ?? 1.125,
+    formulaSheet: p.formulaSheet ?? null,
+    msQualLine: p.msQualLine ?? "",
+  };
+}
+
+/** Resolve the profile for an export: every question must belong to the SAME
+ * paper — a mixed set (two units, or two subjects) can never silently render
+ * under one cover. */
+export function profileForQuestions(qs: Question[]): PaperProfile {
+  const codes = new Set(qs.map((q) => q.paperCode ?? (q as any).payload?.paperCode).filter(Boolean) as string[]);
+  if (codes.size === 0) {
+    throw new Error("[render guardrail] questions carry no paperCode — the bank must be rebuilt with schema v3");
+  }
+  if (codes.size > 1) {
+    throw new Error(
+      `[render guardrail] mixed paper set: ${[...codes].join(", ")} — a topical paper can only contain questions from one paper`,
+    );
+  }
+  return profileOf([...codes][0]!);
+}
+
+/* ------------------------------------------------- figure audit (render guardrail)
+ * Every figure the payload promises must appear on the produced PDF: the
+ * draw sites record page + rect, and buildPaper asserts planned == drawn.
+ * The strobe-photo defect class (a diagram silently vanishing between the
+ * bank and the rendered page) makes the export fail loudly instead. */
+export interface FigureAuditEntry {
+  questionId: string;
+  path: string;
+  page: number;                       // 1-based page in the produced PDF
+  rect: [number, number, number, number]; // top-based pt: x, y, w, h
+  kind: "fig" | "optsFig" | "vecgrid" | "ms";
+}
+export interface FigureAudit { figures: FigureAuditEntry[]; }
 
 /* ----------------------------------------------------------- geometry (top-based pts) */
 const PAGE_W = 595.28;
@@ -131,6 +213,18 @@ const PROJECT_ROOT = process.env.QUANTA_PROJECT_ROOT
   ? resolve(process.env.QUANTA_PROJECT_ROOT)
   : process.cwd();
 const assetPath = (...parts: string[]) => (isAbsolute(parts[0]) ? join(...parts) : join(PROJECT_ROOT, ...parts));
+
+/** Figure-asset resolver. Figure paths arrive in two shapes: seeded DB
+ *  payloads carry public-relative "/figures/<session>/<file>.png", raw bank
+ *  records carry pipeline-absolute "/home/z/…/pipeline/bank/…". A path that
+ *  is absolute AND inside the project root is used as-is; anything else is
+ *  scoped under public/. Getting this wrong turns every asset into a
+ *  load failure — which the guardrail turns into a hard error, never a
+ *  silently degraded paper. */
+function figureAssetPath(p: string): string {
+  if (isAbsolute(p) && p.startsWith(PROJECT_ROOT + "/")) return p;
+  return join(PROJECT_ROOT, "public", p);
+}
 
 const F = assetPath("assets", "fonts") + "/";          // Liberation (serif/sans) + Carlito
 
@@ -984,6 +1078,17 @@ interface Ctx {
   page: ReturnType<PDFDocument["addPage"]>;
   y: number;                 // current baseline, top-based
   fonts: Fonts;
+  /** render guardrail: collector for every drawn figure (see FigureAudit) */
+  audit?: FigureAudit;
+  /** run id (q1, q2...) → questionId, for audit attribution */
+  runToQid?: Map<string, string>;
+}
+
+/** record a drawn figure into the audit trail (if collecting) */
+function auditFigure(ctx: Ctx, kind: "fig" | "optsFig" | "vecgrid" | "ms", path: string, x: number, y: number, w: number, h: number, run?: string) {
+  if (!ctx.audit) return;
+  const qid = run ? ctx.runToQid?.get(run) ?? run : "ms";
+  ctx.audit.figures.push({ questionId: qid, path, page: ctx.doc.getPageCount(), rect: [x, y, w, h], kind });
 }
 
 function T(
@@ -1345,6 +1450,7 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[], optRows: number[] = []) {
       }
       case "fig": {
         ctx.page.drawImage(b.img, { x: b.x, y: ty(ctx.y + FIG_PAD_TOP + b.dh), width: b.dw, height: b.dh });
+        auditFigure(ctx, "fig", b.path, b.x, ctx.y + FIG_PAD_TOP, b.dw, b.dh, (b as Block).run);
         if (b.credit) {
           // photo credit: 10pt serif, right-aligned at the measured stop, 16.2pt below the image
           T(ctx, b.credit, rightX(ctx, b.credit, 10, ctx.fonts.serif, CREDIT_RIGHT),
@@ -1369,6 +1475,7 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[], optRows: number[] = []) {
           const lw = r === 0 || r === nRows ? g.border : r % g.majorEvery === 0 ? g.major : g.minor;
           ctx.page.drawLine({ start: { x: b.x, y: ty(y) }, end: { x: b.x + g.w, y: ty(y) }, thickness: lw, color: rgb(g.grey, g.grey, g.grey + 0.005) });
         }
+        auditFigure(ctx, "vecgrid", b.path, b.x, top, g.w, g.h, (b as Block).run);
         ctx.y += b.h;
         break;
       }
@@ -1390,6 +1497,7 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[], optRows: number[] = []) {
       }
       case "optsFig": {
         ctx.page.drawImage(b.img, { x: b.x, y: ty(ctx.y + 5 + b.dh), width: b.dw, height: b.dh });
+        auditFigure(ctx, "optsFig", b.path, b.x, ctx.y + 5, b.dw, b.dh, (b as Block).run);
         // scanner bars ride the option rows INSIDE the crop (fractions measured
         // from the crop's checkbox ink); baseline = row bottom + 0.3pt
         for (const fr of b.optFracs ?? []) optRows.push(ctx.y + 5 + fr * b.dh + 0.3);
@@ -1443,8 +1551,8 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[], optRows: number[] = []) {
 
 /* ------------------------------------------------------------- QP cover */
 
-function minutesLabel(totalMarks: number): string {
-  const m = Math.max(10, Math.round((totalMarks * 90 / 80) / 5) * 5);
+function minutesLabel(totalMarks: number, minutesPerMark: number): string {
+  const m = Math.max(10, Math.round((totalMarks * minutesPerMark) / 5) * 5);
   const h = Math.floor(m / 60), rem = m % 60;
   const hh = h > 0 ? `${h} hour${h > 1 ? "s" : ""}` : "";
   return [hh, rem > 0 ? `${rem} minutes` : ""].filter(Boolean).join(" ").trim() || `${m} minutes`;
@@ -1457,13 +1565,16 @@ const COVER_INSTR: string[] = [
   "Answer the questions in the spaces provided \u2013 *there may be more space than you need*.",
   "**Show all your working** in calculations and include units where appropriate.",
 ];
-const COVER_INFO = (total: number): string[] => [
-  `The total mark for this paper is ${total}.`,
-  "The marks for **each** question are shown in brackets \u2013 *use this as a guide as to how much time to spend on each question*.",
-  "Questions marked with an **asterisk** (\\*) award marks for logical structure and sustained lines of reasoning.",
-  "You must have a **scientific calculator**.",
-  "The list of data, formulae and relationships is printed at the end of this booklet.",
-];
+const COVER_INFO = (total: number, formulaSheet: string | null): string[] => {
+  const rows = [
+    `The total mark for this paper is ${total}.`,
+    "The marks for **each** question are shown in brackets \u2013 *use this as a guide as to how much time to spend on each question*.",
+    "Questions marked with an **asterisk** (\\*) award marks for logical structure and sustained lines of reasoning.",
+    "You must have a **scientific calculator**.",
+  ];
+  if (formulaSheet) rows.push("The list of data, formulae and relationships is printed at the end of this booklet.");
+  return rows;
+};
 const COVER_ADVICE: string[] = [
   "Read each question carefully before you start to answer it.",
   "Try to answer every question.",
@@ -1552,7 +1663,7 @@ function coverRuns(text: string): Run[][] {
   return words;
 }
 
-function drawCoverQp(ctx: Ctx, totalMarks: number) {
+function drawCoverQp(ctx: Ctx, profile: PaperProfile, totalMarks: number) {
   cropMark(ctx, "left", "top");
   cropMark(ctx, "left", "bottom");
   for (const yb of BAR_Y) {
@@ -1588,17 +1699,17 @@ function drawCoverQp(ctx: Ctx, totalMarks: number) {
 
   /* ── title block ── */
   ctx.page.drawRectangle({ x: 42.5, y: ty(228), width: 30, height: 4, color: ACCENT });
-  T(ctx, "Physics", 42.5, 262, 32, carB, INK);
-  T(ctx, "International Advanced Subsidiary/Advanced Level", 42.5, 284, 12.5, car, MUTED_C);
-  T(ctx, "Unit 1 \u00b7 Mechanics and Materials", 42.5, 310, 16, carB, ACCENT);
+  T(ctx, profile.subjectDisplay, 42.5, 262, 32, carB, INK);
+  T(ctx, profile.qualLong, 42.5, 284, 12.5, car, MUTED_C);
+  T(ctx, profile.unitLabel, 42.5, 310, 16, carB, ACCENT);
 
   /* ── meta chips: reference / time / total marks ── */
   roundRect(ctx, 42.5, 326, 150, 54, 8, 0, ACCENT, ACCENT);
   T(ctx, "PAPER REFERENCE", 54.5, 342, 7.5, carB, ACCENT_SOFT, 1.5);
-  T(ctx, "WPH11/01", 54.5, 366, 19, carB, WHITE);
+  T(ctx, profile.paperCode, 54.5, 366, 19, carB, WHITE);
   roundRect(ctx, 202.5, 326, 175, 54, 8, 1.1, LINE_SOFT, CHIP_FILL);
   T(ctx, "TIME", 214.5, 342, 7.5, carB, MUTED_C, 1.5);
-  T(ctx, minutesLabel(totalMarks), 214.5, 364, 13.5, carB, INK);
+  T(ctx, minutesLabel(totalMarks, profile.minutesPerMark), 214.5, 364, 13.5, carB, INK);
   roundRect(ctx, 387.5, 326, 552.8 - 387.5, 54, 8, 1.1, LINE_SOFT, CHIP_FILL);
   T(ctx, "TOTAL MARKS", 399.5, 342, 7.5, carB, MUTED_C, 1.5);
   T(ctx, String(totalMarks), 399.5, 364, 13.5, carB, INK);
@@ -1609,7 +1720,7 @@ function drawCoverQp(ctx: Ctx, totalMarks: number) {
   y = coverBullets(ctx, COVER_INSTR, y + 18);
   y += 14;
   coverSection(ctx, "Information", y);
-  y = coverBullets(ctx, COVER_INFO(totalMarks), y + 18);
+  y = coverBullets(ctx, COVER_INFO(totalMarks, profile.formulaSheet), y + 18);
   y += 14;
   coverSection(ctx, "Advice", y);
   y = coverBullets(ctx, COVER_ADVICE, y + 18);
@@ -1783,13 +1894,21 @@ function drawFormulaRow(ctx: Ctx, row: FRow, y: number, fonts: Fonts): number {
   return fRowHeight(row);
 }
 
-function drawFormulaPages(ctx: Ctx): number {
+/** formula sheets are DATA per paper profile — physics Unit 1 now; a future
+ * chemistry/maths sheet is a new entry here plus a registry key, not code. */
+const FORMULA_SHEETS: Record<string, FRow[]> = {
+  "physics-unit1": DATA_ROWS,
+};
+
+function drawFormulaPages(ctx: Ctx, profile: PaperProfile): number {
+  const rows = profile.formulaSheet ? FORMULA_SHEETS[profile.formulaSheet] : null;
+  if (!rows || !rows.length) return 0;   // papers without a formula sheet (e.g. maths) skip cleanly
   const serifB = ctx.fonts.serifBold;
   const TITLE = "List of data, formulae and relationships";
   let first = true;
   let idx = 0;
   let count = 0;
-  while (idx < DATA_ROWS.length || first) {
+  while (idx < rows.length || first) {
     ctx.page = ctx.doc.addPage([PAGE_W, PAGE_H]);
     ctx.y = TOP_FIRST;
     count++;
@@ -1804,22 +1923,22 @@ function drawFormulaPages(ctx: Ctx): number {
     } else {
       ctx.y += 6;
     }
-    while (idx < DATA_ROWS.length) {
-      const row = DATA_ROWS[idx];
+    while (idx < rows.length) {
+      const row = rows[idx];
       const isHead = !!(row.group || row.subgroup);
       const h = fRowHeight(row);
       // keep group/subgroup headers with the following row
       if (ctx.y + h + (isHead ? 62 : 0) > LIMIT - 8) break;
       // keep a named row (e.g. "Power") together with its unnamed formula row(s)
-      if (row.name && idx + 1 < DATA_ROWS.length && !DATA_ROWS[idx + 1].name) {
+      if (row.name && idx + 1 < rows.length && !rows[idx + 1].name) {
         let follow = 0;
-        for (let k = idx + 1; k < DATA_ROWS.length && !DATA_ROWS[k].name; k++) follow += fRowHeight(DATA_ROWS[k]);
+        for (let k = idx + 1; k < rows.length && !rows[k].name; k++) follow += fRowHeight(rows[k]);
         if (ctx.y + h + follow > LIMIT - 8) break;
       }
       ctx.y += drawFormulaRow(ctx, row, ctx.y, ctx.fonts);
       idx++;
     }
-    if (idx >= DATA_ROWS.length) break;
+    if (idx >= rows.length) break;
   }
   return count;
 }
@@ -1831,7 +1950,7 @@ interface MsPtPre {
   guide: Run[][];         // wrapped guidance @11
   guideBold?: boolean;
   exampleHeader: boolean;
-  img?: { img: PDFImage; dw: number; dh: number };
+  img?: { img: PDFImage; dw: number; dh: number; path?: string };
   marks: number | null;
   h: number;
 }
@@ -1851,6 +1970,7 @@ interface MsTr {
   qwc?: QwcPre;
   total?: number | null;
   h: number;
+  qid?: string;           // source question id (render audit)
 }
 
 /* Measured against the real January 2020 WPH11/01 mark scheme
@@ -2181,7 +2301,7 @@ function planMsPoints(pts: Array<{ text: string; marks: number | null; guidance:
         // text x at natural size — the real booklet caps nothing but the column
         const scale = Math.min((MS.c2 - 12 - MS_ANS_X) / nat.w, 240 / nat.h, 1);
         const dw = nat.w * scale, dh = nat.h * scale;
-        out.push({ runs: [], guide: [], exampleHeader: false, img: { img: a.img, dw, dh }, marks: pt.marks, h: dh + 2 + 12.6 + MS_PT_GAP });
+        out.push({ runs: [], guide: [], exampleHeader: false, img: { img: a.img, dw, dh, path: pt.image }, marks: pt.marks, h: dh + 2 + 12.6 + MS_PT_GAP });
         continue;
       }
     }
@@ -2230,7 +2350,7 @@ function buildMsTables(questions: Question[], numById: Map<string, number>, asse
       // measured MCQ row: first baseline +10.4, 12.7 pitch, 4.2 bottom pad
       const nLines = cl.length + 1 + dl.length;
       trs.push({
-        kind: "row", tbl: "mcq", label: String(num), total: 1, h: 10.4 + (nLines - 1) * 12.7 + 4.2,
+        kind: "row", tbl: "mcq", label: String(num), qid: q.questionId, total: 1, h: 10.4 + (nLines - 1) * 12.7 + 4.2,
         pts: [], ...({ mcqPre: [{ cl, dl }] } as any),
       });
     }
@@ -2361,6 +2481,7 @@ function drawMsRow(ctx: Ctx, tr: MsTr, yTop: number) {
     if (pt.img) {
       // measured: MS figures sit at the answer column's text x, natural size
       ctx.page.drawImage(pt.img.img, { x: MS_ANS_X, y: ty(y + 2 + pt.img.dh), width: pt.img.dw, height: pt.img.dh });
+      auditFigure(ctx, "ms", pt.img.path ?? "(ms figure)", MS_ANS_X, y + 2, pt.img.dw, pt.img.dh, tr.qid);
       if (pt.marks != null) {
         const v = `(${pt.marks})`;
         T(ctx, v, rightX(ctx, v, 11, serif, MS_PT_END), y, 11, serif, INK);
@@ -2476,7 +2597,7 @@ function msFlow(ctx: Ctx, items: FlowItem[], startX = 36, w = 523): void {
   }
 }
 
-function drawMsCover(ctx: Ctx, dateLabel: string) {
+function drawMsCover(ctx: Ctx, profile: PaperProfile, dateLabel: string) {
   const sans = ctx.fonts.sans, sansB = ctx.fonts.sansBold, serif = ctx.fonts.serif;
   const WHITE = rgb(1, 1, 1);
   /* header band — same brand language as the question paper cover */
@@ -2497,17 +2618,17 @@ function drawMsCover(ctx: Ctx, dateLabel: string) {
   /* meta chips mirroring the question paper cover */
   roundRect(ctx, 42.5, 326, 150, 54, 8, 0, ACCENT, ACCENT);
   T(ctx, "PAPER REFERENCE", 54.5, 342, 7.5, sansB, ACCENT_SOFT, 1.5);
-  T(ctx, "WPH11/01", 54.5, 366, 19, sansB, WHITE);
+  T(ctx, profile.paperCode, 54.5, 366, 19, sansB, WHITE);
   roundRect(ctx, 202.5, 326, 175, 54, 8, 1.1, LINE_SOFT, CHIP_FILL);
   T(ctx, "SUBJECT", 214.5, 342, 7.5, sansB, MUTED_C, 1.5);
-  T(ctx, "Physics \u2014 Unit 1", 214.5, 364, 13.5, sansB, INK);
+  T(ctx, `${profile.subjectDisplay} \u2014 Unit ${profile.unit}`, 214.5, 364, 13.5, sansB, INK);
   roundRect(ctx, 387.5, 326, 552.8 - 387.5, 54, 8, 1.1, LINE_SOFT, CHIP_FILL);
   T(ctx, "TOPIC", 399.5, 342, 7.5, sansB, MUTED_C, 1.5);
-  T(ctx, "Mechanics & Materials", 399.5, 364, 11.5, sansB, INK);
+  T(ctx, profile.unitLabel.replace(/^Unit \d+ \u00b7 /, ""), 399.5, 364, 11.5, sansB, INK);
 
   /* provenance note */
-  T(ctx, "Pearson Edexcel International Advanced Subsidiary Level in Physics (WPH11)", 42.5, 424, 12, sans, MUTED_C);
-  T(ctx, "Topical Paper: Mechanics and Materials", 42.5, 446, 12, sans, MUTED_C);
+  T(ctx, profile.msQualLine, 42.5, 424, 12, sans, MUTED_C);
+  T(ctx, `Topical Paper: ${profile.unitLabel.replace(/^Unit \d+ \u00b7 /, "")}`, 42.5, 446, 12, sans, MUTED_C);
   T(ctx, "Every mark scheme in this publication is generated from the official Pearson Edexcel", 42.5, 472, 10.5, sans, MUTED_C);
   T(ctx, "mark scheme for the source question.", 42.5, 489, 10.5, sans, MUTED_C);
 
@@ -2625,9 +2746,18 @@ async function inkAgrees(
 }
 
 export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Promise<Uint8Array> {
+  const { bytes } = await buildPaperWithAudit(questions, mode);
+  return bytes;
+}
+
+/** buildPaper, but returns the figure audit trail (what was drawn where) so
+ * the E2E gate can rasterize and verify ink inside every recorded rect. */
+export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "ms"): Promise<{ bytes: Uint8Array; figures: FigureAuditEntry[]; profile: PaperProfile }> {
+  // guardrail: one export = one paper (profile resolves or throws)
+  const profile = profileForQuestions(questions);
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
-  doc.setTitle(mode === "qp" ? "Quanta Topical Paper \u2014 WPH11 Unit 1" : "Quanta Mark Scheme \u2014 WPH11 Unit 1");
+  doc.setTitle(mode === "qp" ? `Quanta Topical Paper \u2014 ${profile.paperCode} (${profile.unitLabel})` : `Quanta Mark Scheme \u2014 ${profile.paperCode} (${profile.unitLabel})`);
   doc.setProducer("Quanta — topical paper engine");
   const fs = await import("fs/promises");
   const readFont = async (name: string) => new Uint8Array(await fs.readFile(name));
@@ -2665,9 +2795,13 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
   }
   const optFracsByPath = new Map<string, number[]>();
   const rawBytes = new Map<string, Uint8Array>();
+  // RENDER GUARDRAIL: a missing figure asset is a hard error, never a silently
+  // degraded paper. The old behaviour (skip + rely on QA) is what let a lost
+  // diagram reach a user unseen — now the export fails with the exact paths.
+  const loadFailures: Array<{ path: string; reason: string }> = [];
   for (const p of paths) {
     try {
-      const bytes = await fs.readFile(assetPath("public", p));
+      const bytes = await fs.readFile(figureAssetPath(p));
       if (optFigPaths.has(p)) {
         const fracs = await optionRowFracs(bytes);
         if (fracs && fracs.length) optFracsByPath.set(p, fracs);
@@ -2678,12 +2812,21 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
       rawBytes.set(p, bytes);
       const img = await doc.embedPng(bytes);
       assets.set(p, { img, w: img.width, h: img.height });
-    } catch { /* missing figure — skip; QA validated presence */ }
+    } catch (e: any) {
+      loadFailures.push({ path: p, reason: e?.message ?? "read/embed failed" });
+    }
+  }
+  if (loadFailures.length) {
+    throw new Error(
+      `[render guardrail] ${loadFailures.length} figure asset(s) failed to load — refusing to emit a silently degraded paper: ` +
+      loadFailures.slice(0, 8).map((f) => f.path).join(", ") + (loadFailures.length > 8 ? " …" : ""),
+    );
   }
 
   // phase 4: a crop fully contained in a sibling crop of the same question is
   // dropped only when the container's pixels agree (kills the duplicated
   // "Not to scale" boxes cut both standalone and inside the diagram)
+  const dedupeDropped: string[] = [];
   if (questions.length > 1) {
     const dropped = new Set<string>();
     for (const q of questions) {
@@ -2701,6 +2844,8 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
       }
     }
     if (dropped.size) {
+      dedupeDropped.push(...dropped);
+      console.warn(`[render] containment dedupe dropped ${dropped.size} duplicate crop(s): ${[...dropped].join(", ")}`);
       const keep = (f: { path: string }) => !dropped.has(f.path);
       for (const q of questions) {
         if (q.stem?.figures) q.stem.figures = q.stem.figures.filter(keep);
@@ -2723,9 +2868,16 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
     ...writtenQs.map((q, i) => [q.questionId, mcqQs.length + i + 1] as [string, number]),
   ]);
   const ctx: Ctx = { doc, page: doc.addPage([PAGE_W, PAGE_H]), y: 0, fonts };
+  // render audit: collect every drawn figure for the emission invariant + gate
+  const audit: FigureAudit = { figures: [] };
+  ctx.audit = audit;
+  ctx.runToQid = new Map(questions.map((q, i) => {
+    const num = numById.get(q.questionId) ?? i + 1;
+    return [`q${num}`, q.questionId] as [string, string];
+  }));
 
   if (mode === "qp") {
-    drawCoverQp(ctx, totalMarks);
+    drawCoverQp(ctx, profile, totalMarks);
 
     const mcqs = mcqQs;
     const written = writtenQs;
@@ -2761,7 +2913,7 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
     }
     // formula pages: content only — decorations applied uniformly below
     const qpPageCount = doc.getPageCount();          // cover + question pages
-    drawFormulaPages(ctx);
+    drawFormulaPages(ctx, profile);
     const total = doc.getPageCount();
     const pagesAll = doc.getPages();
     for (let i = 1; i < total; i++) {
@@ -2774,7 +2926,7 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
   } else {
     const now = new Date();
     const dateLabel = now.toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "Asia/Dhaka" });
-    drawMsCover(ctx, dateLabel);
+    drawMsCover(ctx, profile, dateLabel);
 
     // page 2 — about
     msFlowPage(ctx);
@@ -2870,5 +3022,55 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Prom
     renderMsTables(ctx, trs);
   }
 
-  return await doc.save();
+  // RENDER GUARDRAIL — figure emission invariant, mode-scoped:
+  //   qp mode owes every QP figure (stem / parts / subparts / options);
+  //   ms mode owes every marking-point crop (the mark scheme's own images).
+  // A figure that never reaches the page is the missing-diagram defect class;
+  // this makes it a thrown error listing the exact question + path.
+  const expected = new Map<string, number>(); // path -> expected draw count
+  const byQuestion = new Map<string, Set<string>>();
+  if (mode === "qp") {
+    for (const q of questions) {
+      const figs = collectQuestionFigures(q).map((f) => (f as { path: string }).path);
+      if (q.optionsFigure) figs.push(q.optionsFigure.path);
+      const seen = new Set<string>();
+      for (const fp of figs) {
+        if (dedupeDropped.includes(fp) || seen.has(fp)) continue;
+        seen.add(fp);
+        expected.set(fp, (expected.get(fp) ?? 0) + 1);
+      }
+      byQuestion.set(q.questionId, seen);
+    }
+  } else {
+    for (const q of questions) {
+      const seen = new Set<string>();
+      for (const row of q.ms?.rows ?? []) {
+        for (const mp of row.markingPoints ?? []) {
+          if (!mp.image || seen.has(mp.image)) continue;
+          seen.add(mp.image);
+          expected.set(mp.image, (expected.get(mp.image) ?? 0) + 1);
+        }
+      }
+      if (seen.size) byQuestion.set(q.questionId, seen);
+    }
+  }
+  const drawn = new Map<string, number>();
+  for (const f of audit.figures) drawn.set(f.path, (drawn.get(f.path) ?? 0) + 1);
+  const notDrawn: string[] = [];
+  for (const [fp, want] of expected) {
+    const got = drawn.get(fp) ?? 0;
+    if (got < want) notDrawn.push(fp);
+  }
+  if (notDrawn.length) {
+    const offenders = notDrawn.slice(0, 6).map((fp) => {
+      const qs = [...byQuestion.entries()].filter(([, set]) => set.has(fp)).map(([q]) => q);
+      return `${fp} (${qs.join(", ") || "ms"})`;
+    });
+    throw new Error(
+      `[render guardrail] ${notDrawn.length} payload figure(s) never reached the page — refusing to emit a paper with missing diagrams: ` +
+      offenders.join("; "),
+    );
+  }
+
+  return { bytes: await doc.save(), figures: audit.figures, profile };
 }
