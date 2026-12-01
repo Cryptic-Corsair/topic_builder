@@ -123,12 +123,15 @@ def _is_marks_token(s: Sp, lay: Layout) -> bool:
 def _assign_tokens(tokens: List[Sp], rows: List[Row]):
     """Assign each marks token to the answer row with the largest y-overlap.
     Tokens in a vertical gap (between rows) go to the nearest row ABOVE —
-    the bottom-aligned convention puts them under the point they score."""
+    the bottom-aligned convention puts them under the point they score.
+    The overlap may be strongly negative when the gap is tall (a drawn
+    diagram filling the answer cell, e.g. 2022-jun Q13(a)): the token still
+    belongs to the nearest row, so the scan keeps the max even below zero."""
     for tok in tokens:
-        best, best_ov = None, -1.0
+        best, best_ov = None, None
         for r in rows:
             ov = min(r.y1, tok.y1) - max(r.y0, tok.y0)
-            if ov > best_ov:
+            if best_ov is None or ov > best_ov:
                 best_ov = ov
                 best = r
         if best is not None and best_ov <= 0:
@@ -231,6 +234,68 @@ MP_JUNK_RE = re.compile(r"(\^\{|_\{)[^}]{3,}\}(\^\{|_\{)")
 MP_FUSED_NUM_RE = re.compile(r"\d\.\d+\.\d")  # '0.300.060' from stacked decimals
 
 
+def _tokens_value(tokens: List[Sp]) -> Optional[int]:
+    """Total value of the bare-number tokens in a row's marks cell.
+    Wide totals typeset as separate spans ('1' + '5' = 15, the 2021-jan
+    Q16 total) concatenate in x order."""
+    if not tokens:
+        return None
+    toks = sorted(tokens, key=lambda s: s.x0)
+    digits = "".join(t.text.strip() for t in toks)
+    try:
+        return int(digits)
+    except ValueError:
+        return None
+
+
+def _row_label_text(row: Row) -> str:
+    """Concatenated text of the row's label-cell spans (x < LABEL_END).
+    Digits/paren groups only are label material — answer text that happens
+    to start left of LABEL_END (2020-jan Q14 descriptor prose at x=93.8)
+    must not swallow the label cell."""
+    parts = [s.text.strip() for s in row.spans
+             if s.x0 < LABEL_END and s.text.strip()]
+    return "".join(parts)
+
+
+LABEL_TOK_RE = re.compile(r"^\*?\d{1,2}(?:\([a-h]\))*(?:\([ivx]{1,4}\))*\)?\*?$")
+# the wrap signature: a complete label prefix ending in an UNCLOSED roman
+# group ('13(b)(iii'), whose continuation line's label cell is ')' — plain
+# digit cells ('6' / '5' of an IC-mark table) never satisfy this
+WRAP_LAB_RE = re.compile(r"^\*?\d{1,2}(?:\([a-h]\))*(?:\([ivx]{1,4}\))*\([ivx]{1,4}$")
+
+
+def _merge_wrapped_labels(rows: List[Row]) -> List[Row]:
+    """A label cell that wraps across two lines ('13(b)(iii' / ')') produces
+    two rows whose label fragments only match QCELL_RE when concatenated —
+    merge them into one table row (2021-oct Q13/Q17)."""
+    if len(rows) < 2:
+        return rows
+    out: List[Row] = []
+    i = 0
+    while i < len(rows):
+        r = rows[i]
+        merged = False
+        if i + 1 < len(rows):
+            nxt = rows[i + 1]
+            lab = _row_label_text(r)
+            lab2 = _row_label_text(nxt)
+            if lab and lab2 and r.page == nxt.page \
+                    and WRAP_LAB_RE.match(lab) \
+                    and lab2.strip().startswith(")") \
+                    and QCELL_RE.match((lab + lab2).strip()):
+                out.append(Row(page=r.page,
+                               y0=min(r.y0, nxt.y0), y1=max(r.y1, nxt.y1),
+                               x0=min(r.x0, nxt.x0), x1=max(r.x1, nxt.x1),
+                               spans=r.spans + nxt.spans))
+                i += 2
+                merged = True
+        if not merged:
+            out.append(r)
+            i += 1
+    return out
+
+
 def parse_ms(path: str, figures_dir: str = None):
     doc = fitz.open(path)
 
@@ -306,10 +371,9 @@ def parse_ms(path: str, figures_dir: str = None):
             questions.setdefault(qn, {"rows": [], "total": None, "correct": None})
             questions[qn]["rows"].append(open_row)
             for r in reversed(getattr(open_row, "_rows", [])):
-                for tok in r.row_totals:
-                    open_row.row_marks = int(tok.text.strip())
-                    break
-                if open_row.row_marks is not None:
+                val = _tokens_value(r.row_totals)
+                if val is not None:
+                    open_row.row_marks = val
                     break
         open_row = None
 
@@ -328,11 +392,13 @@ def parse_ms(path: str, figures_dir: str = None):
             continue
         xmax = page.rect.width - 30
         ymax = page.rect.height - 35
+        # band top 30: the '18(c)' class of label sits at y≈33 (2022-jan p13)
         spans = [s for s in page_spans(page, pno)
-                 if 25 <= s.x0 <= xmax and 40 <= (s.y0 + s.y1) / 2 <= ymax]
+                 if 25 <= s.x0 <= xmax and 30 <= (s.y0 + s.y1) / 2 <= ymax]
         tokens = [s for s in spans if _is_marks_token(s, lay)]
         content = [s for s in spans if s not in tokens]
         rows = group_rows(content)
+        rows = _merge_wrapped_labels(rows)
         rows = _fold_standalone_fraction_rows(rows)
         rules = _answer_rules(fraction_rules(page, max_w=160.0))
         rows = _merge_row_fractions(rows, rules)
@@ -357,21 +423,37 @@ def parse_ms(path: str, figures_dir: str = None):
                 questions[qn]["total"] = int(m.group(2))
                 continue
             label_spans = [s for s in r.spans if s.x0 < LABEL_END]
-            label_txt = norm_text(" ".join(s.text for s in label_spans)).strip()
+            label_txt = norm_text("".join(s.text.strip() for s in label_spans)).strip()
             label_clean = BULLET_RE.sub("", label_txt).strip("*").strip()
+            recovered = False
+            if label_clean and not QCELL_RE.match(label_clean):
+                # retry with label-material spans only: an answer span left of
+                # LABEL_END (2020-jan Q14: descriptor prose at x=93.8) must not
+                # swallow the label cell ('*14')
+                cand = "".join(s.text.strip() for s in label_spans
+                               if LABEL_TOK_RE.match(s.text.strip()))
+                cand = BULLET_RE.sub("", cand).strip("*").strip()
+                if cand and QCELL_RE.match(cand):
+                    label_txt = cand
+                    label_clean = cand
+                    recovered = True
             tm = TOTAL_ROW_RE.search(full)
             if tm and not QCELL_RE.match(label_clean):
                 close_row()
                 qn = int(tm.group(1))
                 questions.setdefault(qn, {"rows": [], "total": None, "correct": None})
-                for tok in r.row_totals:
-                    questions[qn]["total"] = int(tok.text.strip())
+                val = _tokens_value(r.row_totals)
+                if val is not None:
+                    questions[qn]["total"] = val
                 continue
             if label_clean and QCELL_RE.match(label_clean):
                 qwc_row = "*" in label_txt
-                ans = _col_answer_text(r, page, lay)
+                ans_x = 92.0 if recovered else None
+                ans = _col_answer_text(r, page, lay, ans_x=ans_x)
                 start_row(label_clean, r)
                 open_row.qwc = qwc_row
+                if recovered:
+                    open_row.ans_x = ans_x
                 if ans:
                     r.text = ans
                     state["chunk"] = [r]
@@ -384,7 +466,7 @@ def parse_ms(path: str, figures_dir: str = None):
                 continue
             open_row._rows.append(r)
             open_row.pages.append(pno + 1)
-            ans = _col_answer_text(r, page, lay)
+            ans = _col_answer_text(r, page, lay, ans_x=getattr(open_row, "ans_x", None))
             if not ans:
                 gd = _col_guidance(r, page, lay)
                 if gd and open_row.marking_points:
@@ -434,14 +516,17 @@ def _top_aligned(r: Row) -> bool:
     return False
 
 
-def _col_answer_text(r: Row, page, lay: Layout) -> str:
+def _col_answer_text(r: Row, page, lay: Layout, ans_x: float = None) -> str:
     """Answer-column text with fraction-group awareness: numerator/denominator
-    groups are never classified as sup/sub and are joined with ' / '."""
+    groups are never classified as sup/sub and are joined with ' / '.
+    ans_x: a widened left edge for recovered label rows whose answer column
+    starts left of LABEL_END (2020-jan Q14: prose at x=93.8)."""
+    cut = ans_x if ans_x is not None else LABEL_END
     groups = fraction_groups(r, getattr(r, "rules", []))
     parts = []
     for name, spans in groups:
         col = [s for s in spans
-               if s.x0 >= LABEL_END
+               if s.x0 >= cut
                and (lay.guidance_x is None or s.x0 < lay.guidance_x)]
         if not col:
             continue

@@ -16,10 +16,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "braking to a stop sign",
   "stem": {
    "lines": [
     "A car is moving towards a stop sign at a speed of 25 m s^{−1}. The driver applies the brakes",
@@ -100,12 +100,12 @@
   "number": 2,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Work, energy & power",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "easy",
+  "difficultyNote": "kinetic energy after falling 25 m",
   "stem": {
    "lines": [
     "An object of mass 8.2 kg, initially at rest, falls a vertical distance of 25 m through the air",
@@ -194,10 +194,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "acceleration-time graph interpretation",
   "stem": {
    "lines": [
     "The graph shows how the acceleration a of an object varies with time t.",
@@ -291,10 +291,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "gradient of s-t2 graph equals g",
   "stem": {
    "lines": [
     "A student measures the time t taken for a ball bearing to fall different measured",
@@ -315,10 +315,10 @@
     60.0,
     142.3,
     335.8,
-    258.4
+    258.9
    ],
    "position": "after",
-   "sha256": "e2d665502ae166e228e7605073288c0110fbc5e17a15530d3026848cd66d2c6a"
+   "sha256": "aee5f04caa9e6f2bda9a35779f0079766010799bdc791e9030710ff98edb5837"
   },
   "parts": [],
   "ms": {
@@ -378,10 +378,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "difficulty": "medium",
+  "difficultyNote": "which wire properties change with length (stiffness)",
   "stem": {
    "lines": [
     "A student is investigating a material in the form of a wire.",
@@ -469,10 +469,10 @@
   "totalMarks": 1,
   "topic": "Momentum",
   "topicMachine": "Momentum",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Momentum",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "total momentum after collision",
   "stem": {
    "lines": [
     "Two objects are travelling directly towards each other and then collide. Object A is",
@@ -562,10 +562,10 @@
   "totalMarks": 1,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "forces on ball bearing at terminal velocity",
   "stem": {
    "lines": [
     "A student determines the terminal velocity of a ball bearing as it falls through oil.",
@@ -665,12 +665,12 @@
   "number": 8,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Work, energy & power",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Work, Energy & Power",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "vector quantity classification",
   "stem": {
    "lines": [
     "Which of the following is a vector quantity?"
@@ -755,10 +755,10 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "Newton's third law statements",
   "stem": {
    "lines": [
     "Which of the following statements is not correct for a Newton’s 3rd Law pair of forces?"
@@ -841,12 +841,12 @@
   "number": 10,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Work, energy & power",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "locomotive power P = Fv",
   "stem": {
    "lines": [
     "A locomotive pulls a train at constant speed against a force of 8 400 kN. The output power",
@@ -928,36 +928,21 @@
   "number": 11,
   "type": "written",
   "totalMarks": 5,
-  "topic": "Forces & Newton's laws",
+  "topic": "Moments & equilibrium",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Forces",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Moments",
+  "difficulty": "medium",
+  "difficultyNote": "plank on pivot, distance x for equilibrium",
   "stem": {
    "lines": [
     "Section B begins on the next page.",
     "11 A uniform plank of length 4.0 m is pivoted 0.90 m from one end. The weight of the plank",
     "is 250 N. A person of weight 950 N stands at one end of the plank. A person of weight",
-    "650 N stands a distance x from the pivot so that the plank is in equilibrium, as shown.",
-    "4.0 m"
+    "650 N stands a distance x from the pivot so that the plank is in equilibrium, as shown."
    ],
    "paraBreaks": [],
-   "figures": [
-    {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2021-jan/figures/Q11_f7.png",
-     "page": 8,
-     "rect": [
-      173.3,
-      172.9,
-      420.9,
-      310.8
-     ],
-     "position": "before",
-     "afterLine": 4,
-     "sha256": "2131a8f86feeede49f514394c0a5d5bf4267675cde8e9d78ef0c398d4362328f"
-    }
-   ]
+   "figures": []
   },
   "options": [],
   "optionsFigure": null,
@@ -970,7 +955,21 @@
      "Add to the diagram to show the forces acting on the plank."
     ],
     "paraBreaks": [],
-    "figures": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2021-jan/figures/Q11_f7.png",
+      "page": 8,
+      "rect": [
+       173.3,
+       172.9,
+       420.9,
+       341.8
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "657bd64bba73dde38ee0a5d157af96b53c982403060041608d3aca7bf98564e4"
+     }
+    ],
     "subparts": [],
     "msLabels": [
      "11(a)"
@@ -1079,10 +1078,10 @@
   "totalMarks": 6,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "moving walkway power and energy",
   "stem": {
    "lines": [
     "Moving walkways are often found in airports. One moving walkway carries passengers",
@@ -1268,10 +1267,10 @@
   "totalMarks": 8,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "rugby ball projectile at 35 degrees, 8 marks",
   "stem": {
    "lines": [
     "A rugby player kicks a ball off the ground at an angle of 35.0° to the horizontal as",
@@ -1443,12 +1442,12 @@
   "number": 14,
   "type": "written",
   "totalMarks": 11,
-  "topic": "Materials — fluids",
+  "topic": "Momentum",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
-  "specArea": "Materials — Fluids",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Momentum",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "fireboat: rate of change of momentum, Newton's third law, boat motion",
   "stem": {
    "lines": [
     "The photograph shows a fireboat used to put out fires on ships at sea. A pump, fixed",
@@ -1695,10 +1694,10 @@
   "totalMarks": 6,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "level question: bungee jump energy stages",
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1710,10 +1709,10 @@
       206.5,
       221.1,
       388.4,
-      592.5
+      617.9
      ],
      "position": "before",
-     "sha256": "40be52bcd8dfe5b09f372d06ccb0fd04a68011acae808a7c1e78ee67a88ebe2c"
+     "sha256": "8a07ff065dd48dbb1c31fe52fda7f94607cd52667336b290c28f858d8bf9a794"
     }
    ]
   },
@@ -1756,7 +1755,7 @@
    "rows": [
     {
      "label": "15",
-     "marks": null,
+     "marks": 6,
      "markingPoints": [
       {
        "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content and lines of reasoning. IC points IC mark Max linkage Max final mark available | mark 6 or more 4 | 2 | 6 5 | 3 | 2 | 5 4 | 3 | 1 | 4 3 | 2 | 1 | 3 2 | 2 | 0 | 2 1 | 1 | 0 | 1 0 | 0 | 0 | 0 Answer shows a coherent and logical structure with linkages and | 2 fully sustained lines of reasoning demonstrated throughout. Answer is partially structured with some linkages and lines of | 1 reasoning Answer has no linkages between points and is unstructured | 0 Indicative content • In stage 1 the kinetic energy of the jumper is increasing • Because work is done by gravitational force • In stage 2 the kinetic energy of the jumper is increasing but at a decreasing rate • Because work is done on the cord (as the cord stretches) (as well as increasing k.e.) • In stage 3 the kinetic energy of the jumper is decreasing • Because work is done on the cord at a greater rate than the gravitational force does work on the jumper Or He comes to rest because the total work done by gravitational forces is equal to work done stretching the bungee",
@@ -1807,10 +1806,10 @@
   "totalMarks": 15,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "stress-strain of a sample, 10 marks",
   "stem": {
    "lines": [
     "A steadily increasing tensile force was applied to a sample of a titanium alloy.",
@@ -1933,7 +1932,7 @@
    }
   ],
   "ms": {
-   "total": 5,
+   "total": 15,
    "correctOption": null,
    "rows": [
     {
@@ -2100,12 +2099,12 @@
   "number": 17,
   "type": "written",
   "totalMarks": 8,
-  "topic": "Materials — solids",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
-  "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "hard",
+  "difficultyNote": "equilibrium of strings with force meter (Hooke's law sub-part)",
   "stem": {
    "lines": [
     "A mass m is held in equilibrium by strings attached to two clamp stands. The force",
@@ -2139,14 +2138,14 @@
       "path": "/home/z/my-project/pipeline/bank/wph11-2021-jan/figures/Q17_f16.png",
       "page": 20,
       "rect": [
-       104.8,
+       101.6,
        115.5,
-       490.9,
+       494.9,
        359.1
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "1b871640e92c9b562ae4c7872a293adb2c0e8283966f73ad8532c4bace471cc9"
+      "sha256": "0feb32aba96b7f293f1784cb60d51c9c05e8c143d9e987b7af98cf755ca5efd6"
      }
     ],
     "subparts": [],
@@ -2274,10 +2273,10 @@
   "totalMarks": 11,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "polystyrene bead terminal velocity in oil, 10 marks",
   "stem": {
    "lines": [
     "A spherical polystyrene bead is immersed in oil. The bead has diameter 4.00 × 10^{−3} m.",

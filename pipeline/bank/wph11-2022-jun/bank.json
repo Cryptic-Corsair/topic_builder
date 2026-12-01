@@ -16,10 +16,10 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "machine power and energy transferred",
   "stem": {
    "lines": [
     "A machine has a power of 750 W and transfers 150 kJ of energy during a time t.",
@@ -101,10 +101,10 @@
   "totalMarks": 1,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "sphere falling through viscous liquid",
   "stem": {
    "lines": [
     "A sphere falls through a viscous liquid as shown.",
@@ -136,10 +136,10 @@
     60.0,
     635.1,
     303.0,
-    751.2
+    751.7
    ],
    "position": "after",
-   "sha256": "ef9a01deb7f5a9873c0d495a42933a6dac647599fcfb04fea678a9936a34f6d4"
+   "sha256": "05af62157364f1286084a317b6afd6415d2e457b62169aed2950188803ebdd6d"
   },
   "parts": [],
   "ms": {
@@ -197,12 +197,12 @@
   "number": 3,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "scalar quantity classification",
   "stem": {
    "lines": [
     "Which of the following is a scalar quantity?"
@@ -287,10 +287,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "stress-strain graph, energy interpretation",
   "stem": {
    "lines": [
     "The graph shows the relationship between tensile stress and tensile strain for a material.",
@@ -302,14 +302,14 @@
      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q4_f4.png",
      "page": 3,
      "rect": [
-      112.9,
+      108.9,
       244.9,
       434.1,
       413.8
      ],
      "position": "before",
      "afterLine": 1,
-     "sha256": "c205cc7fb6f38fbd0b119cf662fd89fd26f1c1cda1b8b852e2d4817c2fde6faa"
+     "sha256": "154d6437d1bb4bcdae3da1585963ee90853fdcd98dc79770de7ab2ddae6c465f"
     }
    ]
   },
@@ -390,10 +390,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "determining g by dropping a sphere",
   "stem": {
    "lines": [
     "A student determined a value for g by dropping a metal sphere from rest. The student",
@@ -485,10 +485,10 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "rocket with constant resultant force",
   "stem": {
    "lines": [
     "A rocket is accelerating horizontally due to a constant resultant force.",
@@ -572,10 +572,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "spring arrangements P and Q",
   "stem": {
    "lines": [
     "Two arrangements, P and Q, of identical springs are subjected to the same tensile",
@@ -611,10 +611,10 @@
     60.0,
     299.1,
     263.4,
-    415.2
+    415.7
    ],
    "position": "after",
-   "sha256": "d119524e4ba36a7467210d98a0b4d0e9f39c45b1eb62ed4c6f2f66899d746910"
+   "sha256": "c5d722377bd2a3f0405207b9bc0ef841281666026dcf37fe33dc286bd4cdd7d6"
   },
   "parts": [],
   "ms": {
@@ -674,10 +674,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "v-t graph, acceleration expression P + Q - R",
   "stem": {
    "lines": [
     "The velocity‑time graph shows the motion of a particle with a constant acceleration.",
@@ -776,12 +776,12 @@
   "number": 9,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Work, energy & power",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "work done by forward force over slope distance",
   "stem": {
    "lines": [
     "A cyclist rode along a slope at a constant speed. The increase in vertical height of the",
@@ -879,10 +879,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "compressed spring length",
   "stem": {
    "lines": [
     "When compressed by a force of 50 N, a spring had a length of 12.0 cm.",
@@ -965,10 +965,10 @@
   "totalMarks": 4,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "difficulty": "medium",
+  "difficultyNote": "disc held by magnetic base, free-body diagram, 4 marks",
   "stem": {
    "lines": [
     "A disc of mass m is held stationary by a force F exerted by a magnetic base, as shown."
@@ -985,13 +985,11 @@
     "qwc": false,
     "lines": [
      "The free‑body force diagram for the disc is shown below.",
-     "F",
-     "mg",
      "The two forces shown are equal in magnitude and opposite in direction.",
      "Give two reasons why these forces are not a Newton’s 3rd law pair."
     ],
     "paraBreaks": [
-     4
+     2
     ],
     "figures": [
      {
@@ -1006,6 +1004,19 @@
       "position": "before",
       "afterLine": 0,
       "sha256": "b09ff7533c6bde486ce6affa1269606434105b2e765404fe2bb178c2ad4dceb9"
+     },
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q11_f13.png",
+      "page": 8,
+      "rect": [
+       290.3,
+       317.8,
+       305.0,
+       406.0
+      ],
+      "position": "before",
+      "afterLine": 1,
+      "sha256": "305bf827283ea99cf32acc58b5edb4c9bdf80dba2b78fd39ad3df7dd436b0163"
      }
     ],
     "subparts": [],
@@ -1019,13 +1030,25 @@
     "qwc": false,
     "lines": [
      "The magnetic base has weight W and rests on a horizontal table.",
-     "Complete the free‑body force diagram below for the magnetic base.",
-     "W"
+     "Complete the free‑body force diagram below for the magnetic base."
     ],
     "paraBreaks": [
      1
     ],
-    "figures": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q11_f14.png",
+      "page": 9,
+      "rect": [
+       292.6,
+       224.5,
+       302.6,
+       293.4
+      ],
+      "position": "after",
+      "sha256": "66ca37be7a3be6c65226441e6a7fb25698b84bbf2c594dc5d1366b3aeb2f6f4d"
+     }
+    ],
     "subparts": [],
     "msLabels": [
      "11(b)"
@@ -1119,10 +1142,10 @@
   "totalMarks": 5,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "difficulty": "medium",
+  "difficultyNote": "steel cable under increasing force, 5 marks",
   "stem": {
    "lines": [
     "When an increasing force is applied to a steel cable it will eventually reach its",
@@ -1291,12 +1314,12 @@
   "number": 13,
   "type": "written",
   "totalMarks": 6,
-  "topic": "Forces & Newton's laws",
+  "topic": "Moments & equilibrium",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Forces",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Moments",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "coat hook on door, principle of moments per mark scheme",
   "stem": {
    "lines": [
     "A coat hook is attached to a smooth door by a screw as shown."
@@ -1320,7 +1343,7 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q13_f13.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q13_f15.png",
       "page": 12,
       "rect": [
        244.5,
@@ -1333,7 +1356,7 @@
       "sha256": "d5ceb66c464132fad350e655973dd8ecc58e0b02f7f3f3f44f75cced7d0b31c1"
      },
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q13_f14.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q13_f16.png",
       "page": 12,
       "rect": [
        151.9,
@@ -1368,7 +1391,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q13_f15.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q13_f17.png",
       "page": 13,
       "rect": [
        200.1,
@@ -1393,7 +1416,7 @@
    "rows": [
     {
      "label": "13(a)",
-     "marks": null,
+     "marks": 2,
      "markingPoints": [
       {
        "text": "Horizontal arrow pointing to the left labelled \"reaction (force from the wall on the hook)\" Arrow drawn below screw and not lower than last point of contact between hook and wall MP2 depends upon MP1",
@@ -1481,10 +1504,10 @@
   "totalMarks": 8,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "regenerative braking energy, 8 marks",
   "stem": {
    "lines": [
     "A regenerative braking system allows an electric car to use its kinetic energy to charge a",
@@ -1538,7 +1561,7 @@
       ],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q14_f16.png",
+        "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q14_f18.png",
         "page": 15,
         "rect": [
          114.0,
@@ -1695,25 +1718,25 @@
   "totalMarks": 6,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "Galilean thermometer, upthrust, 6 marks",
   "stem": {
    "lines": [],
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q15_f17.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q15_f19.png",
      "page": 16,
      "rect": [
-      189.7,
+      185.7,
       115.3,
       419.0,
       360.3
      ],
      "position": "before",
-     "sha256": "74c882f809bc1f2fc85f1f604f7dd6d6168b0d5af33d4618be7009217c9c5944"
+     "sha256": "f4bad2cb4b9ead1602f9c2ba12234df38056c0009a0dfc160782eadd42c43fcd"
     }
    ]
   },
@@ -1833,10 +1856,10 @@
   "totalMarks": 9,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
-  "difficulty": "hard",
-  "difficultyNote": "",
+  "difficulty": "medium",
+  "difficultyNote": "kite held in equilibrium, 7 marks",
   "stem": {
    "lines": [
     "A student is flying a kite. The kite is held in equilibrium by a string as shown.",
@@ -1846,7 +1869,7 @@
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q16_f18.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q16_f20.png",
      "page": 18,
      "rect": [
       222.3,
@@ -1876,7 +1899,7 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q16_f19.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q16_f21.png",
       "page": 18,
       "rect": [
        277.7,
@@ -1910,7 +1933,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q16_f20.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q16_f22.png",
       "page": 19,
       "rect": [
        209.3,
@@ -2049,12 +2072,12 @@
   "number": 17,
   "type": "written",
   "totalMarks": 10,
-  "topic": "Kinematics",
+  "topic": "Momentum",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Momentum",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "bumper car collision: conservation, assumption, force, Newton's laws, 10 marks",
   "stem": {
    "lines": [
     "The diagram shows two bumper cars, P and Q, at an amusement park.",
@@ -2067,7 +2090,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q17_f21.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q17_f23.png",
      "page": 20,
      "rect": [
       162.1,
@@ -2296,10 +2319,10 @@
   "totalMarks": 8,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "golf ball projectile, 8 marks",
   "stem": {
    "lines": [
     "A golfer hit a golf ball into the air at a speed of 52 m s^{–1} and an angle of 41° to the",
@@ -2310,7 +2333,7 @@
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q18_f22.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q18_f24.png",
      "page": 22,
      "rect": [
       109.0,
@@ -2369,7 +2392,7 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q18_f23.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q18_f25.png",
       "page": 23,
       "rect": [
        109.0,
@@ -2537,10 +2560,10 @@
   "totalMarks": 14,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "falling sphere viscometer, 10 marks",
   "stem": {
    "lines": [
     "A falling sphere viscometer is a device used to determine the viscosity of a liquid.",
@@ -2624,7 +2647,7 @@
    },
    {
     "label": "c",
-    "marks": null,
+    "marks": 5,
     "qwc": false,
     "lines": [
      "A scientist used the viscometer to measure the viscosity of blood. The viscosity of",
@@ -2632,8 +2655,7 @@
      "Explain why the scientist should use an aluminium sphere with a much smaller",
      "diameter than the sphere used with the glycerol. Do not include calculations in",
      "your answer.",
-     "viscosity of glycerol = 9.50 × 10^{–1} Pa s",
-     ". | (5)"
+     "viscosity of glycerol = 9.50 × 10^{–1} Pa s"
     ],
     "paraBreaks": [
      2,

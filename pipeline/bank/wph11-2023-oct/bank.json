@@ -16,10 +16,10 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "scalar/vector classification",
   "stem": {
    "lines": [
     "A quantity is either a scalar or a vector.",
@@ -38,10 +38,10 @@
     60.0,
     203.0,
     287.6,
-    319.1
+    319.6
    ],
    "position": "after",
-   "sha256": "3d13bc565616c03250c8ef807dde017b2ddc81fb03447006eb6259192c8a3c45"
+   "sha256": "11aa86c2d9518875aef0277a6777c40d5abc3f80ec47db81c6a0506c6e38af52"
   },
   "parts": [],
   "ms": {
@@ -99,12 +99,12 @@
   "number": 2,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Moments & equilibrium",
+  "topic": "Momentum",
   "topicMachine": "Moments & equilibrium",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Moments",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Momentum",
+  "difficulty": "easy",
+  "difficultyNote": "SI unit of momentum kg m s-1",
   "stem": {
    "lines": [
     "Which of the following is an SI unit for momentum?"
@@ -189,10 +189,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "elastic limit description",
   "stem": {
    "lines": [
     "Which of the following could be used to describe the elastic limit of a material?"
@@ -271,10 +271,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "ball falling through air",
   "stem": {
    "lines": [
     "A ball falls through air from rest.",
@@ -356,10 +356,10 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "helicopter increasing speed, work done",
   "stem": {
    "lines": [
     "A helicopter moves vertically upwards with an increasing speed.",
@@ -448,10 +448,10 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "object moving with velocity v",
   "stem": {
    "lines": [
     "An object moves with a velocity v.",
@@ -535,10 +535,10 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "power station output",
   "stem": {
    "lines": [
     "A power station provides an electrical output power of 2.1 GW. The power station",
@@ -621,10 +621,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "tensile force on wire",
   "stem": {
    "lines": [
     "A student applied a tensile force to a metal wire of length x and diameter d.",
@@ -649,10 +649,10 @@
     60.0,
     623.0,
     287.6,
-    739.1
+    739.6
    ],
    "position": "after",
-   "sha256": "2e08bf5bbb721b1f307897defef9e74c777b70b0ad41bcc27318bf466b1fe865"
+   "sha256": "9270cfe47082752339f9cffe637215da58f03e64c9ec028fab4e1de72ec97870"
   },
   "parts": [],
   "ms": {
@@ -712,10 +712,10 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "suspended box, vector equation of tensions",
   "stem": {
    "lines": [
     "A box of weight W is suspended, in equilibrium, from a support by two ropes.",
@@ -829,12 +829,12 @@
   "number": 10,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Forces & Newton's laws",
+  "topic": "Work, energy & power",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Forces",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "easy",
+  "difficultyNote": "work done by rope at an angle",
   "stem": {
    "lines": [
     "A box is pulled along the ground by a rope inclined at an angle of 40° to the horizontal",
@@ -940,10 +940,10 @@
   "totalMarks": 4,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "difficulty": "medium",
+  "difficultyNote": "rocket launched vertically, 4 marks",
   "stem": {
    "lines": [
     "The photograph shows a rocket. This rocket is launched vertically.",
@@ -1092,10 +1092,10 @@
   "totalMarks": 6,
   "topic": "Momentum",
   "topicMachine": "Momentum",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Momentum",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "difficulty": "medium",
+  "difficultyNote": "trolley collision demonstration, 6 marks",
   "stem": {
    "lines": [
     "A teacher demonstrated the principle of conservation of linear momentum using two",
@@ -1123,14 +1123,14 @@
       "path": "/home/z/my-project/pipeline/bank/wph11-2023-oct/figures/Q12_f11.png",
       "page": 7,
       "rect": [
-       158.8,
+       154.8,
        121.1,
        430.4,
        221.7
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "2d49c04eedd0abea57e8113fcab07dbea411c0298c555b85b9db25d77d9746e0"
+      "sha256": "23e23ac1e9296a34ce596acd66adddc31ec2f1ca3a395a2e8cd67bb7bd14a858"
      }
     ],
     "subparts": [],
@@ -1303,10 +1303,10 @@
   "totalMarks": 7,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "tennis ball machine projectile, 7 marks",
   "stem": {
    "lines": [
     "Tennis players can practise using a tennis ball machine. The machine projects tennis",
@@ -1504,10 +1504,10 @@
   "totalMarks": 7,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "exercise machine: scaled vector diagram for tension, work and power, 7 marks",
   "stem": {
    "lines": [
     "A student exercises by lifting weights attached to a machine. The machine has a cable,",
@@ -1568,12 +1568,12 @@
       "rect": [
        237.6,
        305.2,
-       327.7,
+       331.7,
        406.0
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "e1eab2be3fe2593d2d3354da85a8d07b63a4b0cc608fcd627d36eec6e0194b5f"
+      "sha256": "cde992f2f4529e291f12e16bc84f7aa55da135f606714f713234207a372c1e36"
      }
     ],
     "subparts": [],
@@ -1712,10 +1712,10 @@
   "totalMarks": 8,
   "topic": "Moments & equilibrium",
   "topicMachine": "Moments & equilibrium",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Moments",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "ladder to treehouse, moments, 8 marks",
   "stem": {
    "lines": [
     "The photograph shows a ladder that a person can use to climb into the roof space of",
@@ -1958,10 +1958,10 @@
   "totalMarks": 11,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "electromagnet and steel cable: third law, Young modulus, energy, 11 marks",
   "stem": {
    "lines": [
     "A steel object is held by an electromagnet. The magnetic force prevents the steel",
@@ -2034,7 +2034,6 @@
       "marks": 5,
       "lines": [
        "The force‑extension graph for the steel cable is shown below.",
-       "total weight of electromagnet",
        "When the electromagnet is switched off, the steel object falls.",
        "A student states that “the change in elastic strain energy stored in the cable will",
        "be transferred to the gravitational potential energy of the electromagnet”.",
@@ -2042,8 +2041,8 @@
        "part of your discussion."
       ],
       "paraBreaks": [
-       3,
-       5
+       2,
+       4
       ],
       "figures": [
        {
@@ -2052,12 +2051,12 @@
         "rect": [
          60.1,
          83.1,
-         389.4,
+         393.4,
          276.0
         ],
         "position": "before",
         "afterLine": 1,
-        "sha256": "10312d4e6585f9006dbaa80260134c5e1c152af5e5fe4a9087b24d9a022fd689"
+        "sha256": "e7019cdc7a3fbc558c1e0cfec64fd571a84f9f9c07e9265db2c7fd7a45e5c665"
        }
       ]
      }
@@ -2213,10 +2212,10 @@
   "totalMarks": 14,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "weather balloons in the upper atmosphere, 9 marks",
   "stem": {
    "lines": [
     "Scientists use weather balloons to carry equipment into the upper atmosphere to monitor",
@@ -2286,11 +2285,11 @@
         "rect": [
          93.9,
          83.1,
-         422.0,
+         426.0,
          361.6
         ],
         "position": "before",
-        "sha256": "13fb71a145b225b236f57d03a5f99fbec004cc1d891619a7fab2c0a3441d1411"
+        "sha256": "1044ac03720159b1b1ba2a7b2427325000fc9ba406c16a95e45d984bf4f9c2d0"
        }
       ]
      },
@@ -2487,10 +2486,10 @@
   "totalMarks": 13,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "data-logger motion of ball-bearing through liquid, 13 marks",
   "stem": {
    "lines": [
     "A student carried out an experiment using a data logger to record the motion of a",

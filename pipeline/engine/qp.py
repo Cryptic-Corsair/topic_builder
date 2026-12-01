@@ -17,7 +17,8 @@ from typing import List, Optional
 
 import fitz
 
-from .spans import build_rows, tidy_markers, Row
+from .spans import (build_rows, tidy_markers, Row, fraction_rules,
+                    row_text_with_fractions, spans_text)
 from . import figures as FG
 
 TOTAL_RE = re.compile(r"\(Total for Question (\d+) = (\d+) marks?\)")
@@ -27,6 +28,11 @@ SUB_RE = re.compile(r"^(\*?)\(([ivx]{1,4})\)\s*")
 MARK_TOK_RE = re.compile(r"^\((\d+)\)$")
 OPT_LETTER_RE = re.compile(r"^([A-D])(?:\s+|\s*\|\s*)(.*)$")
 SHARED_RE = re.compile(r"^Questions (\d+) (?:and|to) (\d+) refer to the information below", re.I)
+# marks cell with dot/pipe residue ('. | (5)' — dotted answer line + marks
+# token grouped into one row) and the tail form ('…? | (1)' — marks token
+# sharing the question's baseline, column-joined by the row builder)
+MARKS_ROW_RE = re.compile(r"^[\s.·|]*\((\d+)\)[\s.·|]*$")
+MARKS_TAIL_RE = re.compile(r"[ \t]*\|[ \t]*\((\d+)\)\s*$")
 
 ARTIFACT_PREFIXES = [
     "DO NOT WRITE", "Turn over", "BLANK PAGE", "Pearson Edexcel",
@@ -75,6 +81,98 @@ def is_dotted_row(r: Row) -> bool:
     return bool(DOTS_RE.search(r.text))
 
 
+def merge_qp_fractions(rows, page):
+    """Cross-row stacked fractions in QUESTION PAPER text.
+
+    1. Bar-backed fractions: a short digit-only numerator row above a
+       fraction-bar drawing, denominator row below, merge into one row
+       rendered 'num / den' (2020-oct Q15 viscosity equation).
+    2. Barless inline pairs ('l' over '2' mid-sentence, 2020-jan Q13): a
+       short inline span sitting directly above a digit tail of the next
+       row folds into 'l/2'.
+
+    Constraints keep graph ticks and data tables out: bar-backed merges
+    need an isolated bar and a non-numeric denominator; pair folds need an
+    inline numerator (never a lone cell) and a 1-2 digit tail."""
+    rules = [ru for ru in fraction_rules(page, max_w=160.0)
+             if ru.x0 >= 60 and ru.x1 <= 556]
+    if rules:
+        rules = [ru for ru in rules
+                 if not any(o is not ru and abs(ru.y0 - o.y0) < 45
+                            and abs(ru.x0 - o.x0) < 25 for o in rules)]
+    out = list(rows)
+    for rule in sorted(rules, key=lambda r: r.y0):
+        rs = sorted(out, key=lambda r: (r.page, r.y0))
+        num = None
+        for r in rs:
+            if r.y1 <= rule.y0 + 3 and r.y1 >= rule.y0 - 14 \
+                    and not (r.x1 < rule.x0 - 15 or r.x0 > rule.x1 + 15) \
+                    and re.fullmatch(r"\d{1,2}", r.text.strip()):
+                num = r  # keep the closest above
+        if num is None:
+            continue
+        if rule.y0 < num.y1 - 0.2:
+            continue  # underline inside the row's descent band, not a bar
+        den = None
+        for r in rs:
+            if r is num:
+                continue
+            # tall math spans (π, ρ, sup fragments) lift the row's y0 up to
+            # ~17pt above the bar; the row must still carry ink BELOW it
+            if r.y0 >= rule.y0 - 20 and r.y0 <= rule.y0 + 14 \
+                    and r.y1 > rule.y0 + 1 \
+                    and not (r.x1 < rule.x0 - 15 or r.x0 > rule.x1 + 15) \
+                    and r.text.strip() \
+                    and not re.fullmatch(r"\d{1,2}", r.text.strip()):
+                den = r  # closest below
+                break
+        if den is None or den is num:
+            continue
+        if (num.y1 - num.y0) > 20 or (den.y1 - den.y0) > 32:
+            continue
+        if max(num.y1, den.y1) - min(num.y0, den.y0) > 40:
+            continue
+        merged = Row(page=num.page,
+                     y0=min(num.y0, den.y0), y1=max(num.y1, den.y1),
+                     x0=min(num.x0, den.x0), x1=max(num.x1, den.x1),
+                     spans=num.spans + den.spans)
+        merged.text = row_text_with_fractions(merged, page, rules, table_gap=25.0)
+        out = [r for r in out if r is not num and r is not den] + [merged]
+    out.sort(key=lambda r: (r.page, r.y0))
+
+    # barless inline stacked pairs: 'l' inline in row i, digit tail of row i+1
+    for i in range(len(out) - 1):
+        r1, r2 = out[i], out[i + 1]
+        if r1.page != r2.page or not r1.spans or not r2.spans:
+            continue
+        if r1.text.count("|") > 1 or r2.text.count("|") > 1:
+            continue
+        s2 = r2.spans[-1]
+        t2 = s2.text.strip()
+        if not re.fullmatch(r"\d{1,2}", t2) or len(r2.spans) < 2:
+            continue
+        for s1 in r1.spans[:-1]:
+            t1 = s1.text.strip()
+            # single LETTER numerator only ('l' over '2'): digit or multi-char
+            # fragments belong to stacked fractions and tables — folding those
+            # corrupts them (e.g. '35² / 5²' became '35/5')
+            if not re.fullmatch(r"[A-Za-z]", t1):
+                continue
+            if abs(s1.x0 - s2.x0) > 5 or abs(s1.x1 - s2.x1) > 8:
+                continue
+            if not (-2 <= s2.y0 - s1.y1 <= 8):
+                continue
+            s1.text = t1 + "/" + t2
+            r1.text = spans_text(list(r1.spans), table_gap=25.0,
+                                 dom_size=r1.size)
+            r2.spans = r2.spans[:-1]
+            r2.text = spans_text(list(r2.spans), table_gap=25.0,
+                                 dom_size=r2.size)
+            r2.x1 = max((s.x1 for s in r2.spans), default=r2.x1)
+            break
+    return out
+
+
 @dataclass
 class Part:
     label: Optional[str]
@@ -109,14 +207,19 @@ def parse_qp(path: str, out_dir: str, session_key: str):
 
     # ---------------- collect filtered content rows per page
     all_rows = []
+    dotted_rows_by_page = {}
     for pno in range(len(doc)):
         rows = build_rows(doc[pno], pno, do_ocr=False, x_range=(30, 560),
                           y_range=(42, 800), table_gap=25.0)
+        rows = merge_qp_fractions(rows, doc[pno])
         for r in rows:
             if is_dotted_row(r):
                 rest = strip_dots(r.text)
                 if not rest:
-                    continue  # pure dotted answer line
+                    # pure dotted answer line — marks where the answer area
+                    # begins; sketch frames (empty axes) sit just above it
+                    dotted_rows_by_page.setdefault(pno, []).append(r)
+                    continue
                 r.text = rest  # 'Distance = ...' keeps its label
             all_rows.append(r)
 
@@ -189,14 +292,26 @@ def parse_qp(path: str, out_dir: str, session_key: str):
             seg_p = [r for r in seg if r.page == pno]
             y0 = min(r.y0 for r in seg_p) - 2
             y1 = max(r.y1 for r in seg_p) + 2
+            if q.qtype == "written":
+                # empty sketch frames ('sketch on the axes below') sit between
+                # the last text row and the dotted answer area — include them
+                # in the clustering band (2020-jan Q11, 2021-jun Q12)
+                dots_below = [r.y0 for r in dotted_rows_by_page.get(pno, [])
+                              if r.y0 > y1]
+                if dots_below:
+                    y1 = max(y1, min(dots_below) - 2)
             if q.qtype == "mcq" and opt_y is not None and any(
                     r.page == pno and r.y0 >= opt_y for r in seg_p):
                 y1 = min(y1, opt_y - 3)  # never grab the options table
             regions = []
             for c in FG.clusters_from_drawings(doc[pno], y0, y1):
-                keep, taken, fbb = FG.absorb_rows(seg, c, pno=pno)
-                has_photo = FG.cluster_has_raster(doc[pno], c)
-                if not taken and not has_photo and not (c.width >= 40 and c.height >= 24):
+                keep, taken, fbb = FG.absorb_rows(seg, c.rect, pno=pno)
+                has_photo = FG.cluster_has_raster(doc[pno], c.rect)
+                # arrow-class clusters (shaft + head, no text) are real
+                # diagram ink even without absorbed rows
+                arrowish = c.items >= 2 and max(c.width, c.height) >= 20
+                if not taken and not has_photo and not (c.width >= 40 and c.height >= 24) \
+                        and not arrowish:
                     continue  # noise cluster (photos are always real content)
                 if q.qtype == "mcq" and opt_y is not None and fbb.y1 > opt_y - 6:
                     continue  # touches the options zone — handled separately
@@ -204,13 +319,42 @@ def parse_qp(path: str, out_dir: str, session_key: str):
                 # pull in drawings/rasters that straddle the crop boundary
                 fbb = FG.absorb_boundary_drawings(doc[pno], fbb)
                 fbb = FG.clip_vs_prose(seg_p, taken, fbb, pno, margin=-1.5)
-                if fbb.height < 14 or fbb.width < 24:
+                if (fbb.height < 14 or fbb.width < 24) and not (
+                        arrowish or (fbb.height > 2.6 and fbb.width >= 60)):
                     continue
-                regions.append(fbb)
+                # pipe-joined figure labels ('before | after' under velocity
+                # arrows, 'Position A | Position B' headers) belong inside the
+                # crop: absorb them per-cluster BEFORE regions merge, so a
+                # grown region can swallow its neighbour at merge time
+                for r in seg:
+                    if r.page != pno or " | " not in r.text:
+                        continue
+                    if q.qtype == "mcq" and opt_y is not None \
+                            and r.y0 >= opt_y - 6:
+                        continue  # options zone — never absorb option rows
+                    rr = fitz.Rect(r.x0, r.y0, r.x1, r.y1)
+                    # intersects, or hovers just above/below the diagram.
+                    # Alphabetic label rows hover further (up to 40pt); data
+                    # tables with numeric cells stay at the tight tolerance.
+                    cells = [c.strip() for c in r.text.split("|") if c.strip()]
+                    alpha_row = cells and all(
+                        re.fullmatch(r"[A-Za-z][A-Za-z ./'’-]{0,20}", c)
+                        for c in cells)
+                    tol = -40 if alpha_row else -12
+                    near = (min(rr.y1, fbb.y1) - max(rr.y0, fbb.y0) > tol
+                            and min(rr.x1, fbb.x1) - max(rr.x0, fbb.x0) > 20)
+                    if fbb.intersects(rr) or near:
+                        rr2 = fitz.Rect(max(55, rr.x0 - 4), rr.y0,
+                                        min(556, rr.x1 + 4), rr.y1)
+                        if rr2.get_area() < 0.30 * 520 * 700:
+                            fbb |= rr2
+                            taken.append(r)
                 taken_ids = set(id(r) for r in taken)
                 q.stem_rows = [r for r in q.stem_rows if id(r) not in taken_ids]
                 zone = [r for r in zone if id(r) not in taken_ids]
                 seg = [r for r in seg if id(r) not in taken_ids]
+                seg_p = [r for r in seg_p if id(r) not in taken_ids]
+                regions.append(fbb)
             # merge overlapping/nearby regions (diagrams split by clustering)
             for fbb in FG.merge_regions(regions):
                 # finalize the crop: pull in diagram annotations (rows with
@@ -233,8 +377,16 @@ def parse_qp(path: str, out_dir: str, session_key: str):
                         continue  # options zone — never absorb option rows
                     rr = fitz.Rect(r.x0, r.y0, r.x1, r.y1)
                     # intersects, or hovers just above/below the diagram
-                    # (e.g. a 'Position A | Position B | Position C' header)
-                    near = (min(rr.y1, fbb.y1) - max(rr.y0, fbb.y0) > -12
+                    # (e.g. a 'Position A | Position B | Position C' header).
+                    # Alphabetic label rows ('before | after' under velocity
+                    # arrows) hover further — up to 40pt — data tables with
+                    # numeric cells stay at the tight tolerance.
+                    cells = [c.strip() for c in r.text.split("|") if c.strip()]
+                    alpha_row = cells and all(
+                        re.fullmatch(r"[A-Za-z][A-Za-z ./'’-]{0,20}", c)
+                        for c in cells)
+                    tol = -40 if alpha_row else -12
+                    near = (min(rr.y1, fbb.y1) - max(rr.y0, fbb.y0) > tol
                             and min(rr.x1, fbb.x1) - max(rr.x0, fbb.x0) > 20)
                     if fbb.intersects(rr) or near:
                         rr2 = fitz.Rect(max(55, rr.x0 - 4), rr.y0,
@@ -250,6 +402,18 @@ def parse_qp(path: str, out_dir: str, session_key: str):
                 # the rect may have grown past drawings that now straddle its
                 # boundary (e.g. a 'Not to scale' box) — absorb them
                 fbb = FG.absorb_boundary_drawings(doc[pno], fbb)
+                # short rows already inside the grown rect are figure labels
+                # too (rotated axis-title fragments the cluster grazed) —
+                # leaving them in the text flow duplicates them on the page
+                inside_new = [r for r in seg if r.page == pno
+                              and fbb.contains(fitz.Rect(r.x0, r.y0, r.x1, r.y1))
+                              and len(r.text.strip()) < 40
+                              and not FG.is_credit_text(r.text)]
+                ids = set(id(r) for r in newly + inside_new)
+                if ids:
+                    q.stem_rows = [r for r in q.stem_rows if id(r) not in ids]
+                    zone = [r for r in zone if id(r) not in ids]
+                    seg = [r for r in seg if id(r) not in ids]
                 # photo credit: never baked into the crop pixels — attach it
                 # as data (the renderer prints it under the figure) and trim
                 # the crop bottom above a credit line caught inside the rect
@@ -274,12 +438,28 @@ def parse_qp(path: str, out_dir: str, session_key: str):
             prezone = [r for r in q.stem_rows if opt_y - 20 < r.y0 < opt_y]
             ok, options = _extract_options(zone, prezone=prezone)
             table_opts = ok and any("|" in o["text"] for o in options)
-            if ok and not graph_options and not table_opts:
+            zone_ink = []
+            if ok and zone:
+                zpage = doc[zone[0].page]
+                zy0 = min(r.y0 for r in zone) - 6
+                zy1 = max(r.y1 for r in zone) + 6
+                for d in zpage.get_drawings():
+                    dr = fitz.Rect(d["rect"])
+                    if dr.y0 < zy0 or dr.y1 > zy1 or dr.width < 6 or dr.height < 1:
+                        continue
+                    # radical overbars (√) and option-grid boxes cannot
+                    # survive as text — an options image keeps them faithful
+                    # (2020-oct Q3 radicals, 2023-jun Q8 grid)
+                    if (dr.height <= 2.6 and dr.width <= 160) \
+                            or (8 <= dr.height <= 24 and dr.width >= 20):
+                        zone_ink.append(dr)
+            if ok and not graph_options and not table_opts and not zone_ink:
                 q.options = options
             else:
                 fig_counter += 1
                 fpath = f"{out_dir}/figures/Q{qnum}_options.png"
-                bb = _options_zone_rect(doc, zone, full_width=graph_options)
+                bb = _options_zone_rect(doc, zone, full_width=graph_options,
+                                        opt_y=opt_y)
                 if zone:
                     bb = FG.absorb_boundary_drawings(doc[zone[0].page], bb)
                     FG.crop_figure(doc, [(zone[0].page, bb)], fpath)
@@ -401,9 +581,13 @@ def _extract_options(zone: List[Row], prezone: List[Row] = None):
     return True, options
 
 
-def _options_zone_rect(doc, zone: List[Row], full_width: bool = False) -> fitz.Rect:
+def _options_zone_rect(doc, zone: List[Row], full_width: bool = False,
+                       opt_y: float = None) -> fitz.Rect:
     """Bounding rect for the options image crop, incl. header band above.
-    full_width: graph-options zones span the content width."""
+    full_width: graph-options zones span the content width. opt_y: the y where
+    the options zone begins (the question line) — option graphics can sit
+    between the question line and the A-D letters (2020-jan Q3 velocity
+    arrows), so the cluster search band extends up to it for graph options."""
     if not zone:
         return fitz.Rect(60, 100, 545, 200)
     bb = fitz.Rect()
@@ -428,11 +612,15 @@ def _options_zone_rect(doc, zone: List[Row], full_width: bool = False) -> fitz.R
         ys = [r.y0 for r in zone if r.page == pno2]
         ye = [r.y1 for r in zone if r.page == pno2]
         lo, hi = min(ys) - 2, max(ye) + 2
+        band_top = min(ys)
         if full_width:
             lo, hi = min(ys) - 45, max(ye) + 4
+            if opt_y is not None:
+                lo = min(lo, opt_y + 2)
+                band_top = opt_y
         for c in FG.clusters_from_drawings(doc[pno2], lo, hi):
-            if c.intersects(fitz.Rect(60, min(ys), 545, max(ye))):
-                bb |= c
+            if c.intersects(fitz.Rect(60, band_top, 545, max(ye))):
+                bb |= c.rect
     bb.x0 = min(bb.x0, 60)
     bb.x1 = max(bb.x1, 545 if full_width else bb.x1)
     if not full_width:
@@ -470,6 +658,16 @@ def _para_breaks_from_rows(rows: List[Row], figures: List[dict]) -> List[int]:
             if _is_para_gap(rows[i - 1], rows[i], figures)]
 
 
+def _take_marks_tail(text: str):
+    """Split a trailing '| (N)' marks-cell tail off a row's text (the row
+    builder column-joins the marks token when it shares the question's
+    baseline). Returns (clean_text, marks_or_None)."""
+    m = MARKS_TAIL_RE.search(text)
+    if not m:
+        return text, None
+    return text[:m.start()].rstrip(), int(m.group(1))
+
+
 def _parse_parts(q: Question, seg: List[Row]):
     parts: List[Part] = []
     cur_part: Optional[Part] = None
@@ -487,13 +685,18 @@ def _parse_parts(q: Question, seg: List[Row]):
             target.para_breaks.append(len(target.lines) - 1)
         last_row[key] = r
 
+    def apply_marks(n: int):
+        tgt = cur_sub if cur_sub is not None else cur_part
+        if tgt is not None and tgt.marks is None:
+            tgt.marks = n
+
     for r in seg:
         t = r.text.strip()
         mt = MARK_TOK_RE.match(t)
-        if mt and r.x0 > 440:
-            tgt = cur_sub if cur_sub is not None else cur_part
-            if tgt is not None and tgt.marks is None:
-                tgt.marks = int(mt.group(1))
+        mrow = MARKS_ROW_RE.match(t)
+        if (mt or mrow) and r.x1 > 440:
+            # standalone marks cell (incl. '. | (2)' dotted-line residue)
+            apply_marks(int((mt or mrow).group(1)))
             continue
         t2 = t.lstrip("*")
         if r.x0 < 105:
@@ -514,6 +717,9 @@ def _parse_parts(q: Question, seg: List[Row]):
                     cur_part.subparts.append(cur_sub)
                     last_row[id(cur_sub)] = r
                     rest = rest[sm.end():]
+                rest, tail = _take_marks_tail(rest)
+                if tail is not None:
+                    apply_marks(tail)
                 if rest.strip():
                     append_line(cur_sub or cur_part, tidy_markers(rest.strip()), r)
                 continue
@@ -524,12 +730,22 @@ def _parse_parts(q: Question, seg: List[Row]):
                 cur_part.subparts.append(cur_sub)
                 last_row[id(cur_sub)] = r
                 rest = t2[sm.end():]
+                rest, tail = _take_marks_tail(rest)
+                if tail is not None:
+                    apply_marks(tail)
                 if rest.strip():
                     append_line(cur_sub, tidy_markers(rest.strip()), r)
                 continue
         # plain content row: belongs to the current part/subpart; rows before
         # any part label stay in the stem only
         line = strip_dots(t)
+        line, tail = _take_marks_tail(line)
+        if tail is not None:
+            apply_marks(tail)
+            # residue of the marks row (a stray tick glyph glued to the
+            # dotted line) is junk, never question text
+            if len(line) <= 3 and not re.search(r"[A-Za-z]", line):
+                line = ""
         if not line:
             continue
         line = tidy_markers(line)

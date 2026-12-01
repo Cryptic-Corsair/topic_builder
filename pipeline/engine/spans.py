@@ -387,6 +387,8 @@ def spans_text(spans: List[Sp], page=None, do_ocr: bool = True,
         return ""
     parts: List[str] = []
     prev_x1 = None
+    prev_sp: Sp = None
+    last_text_idx = None   # index in parts of the last plain text part
     spans = _merge_stacked_pairs(spans)
     for sp in spans:
         t = _span_display_text(page, sp, do_ocr)
@@ -394,6 +396,27 @@ def spans_text(spans: List[Sp], page=None, do_ocr: bool = True,
             continue
         if prev_x1 is not None:
             gap = sp.x0 - prev_x1
+            if gap < -1.0 and prev_sp is not None and last_text_idx is not None \
+                    and sp.kind == "norm" and prev_sp.kind == "norm" \
+                    and prev_sp.x0 - 0.5 <= sp.x0 and sp.x1 <= prev_sp.x1 + 2.0 \
+                    and re.fullmatch(r"[.,·]", t.strip()) \
+                    and parts[last_text_idx] and parts[last_text_idx][-1].isdigit():
+                # Decimal-point glyph typeset INSIDE the previous digit run
+                # (Pearson maths runs: '9 81' + '.' -> '9.81'). Splice it into
+                # the previous text at the proportional character slot; a slot
+                # holding the placeholder space is replaced. Punctuation-only
+                # insertions — digit/symbol glyphs that merely overlap a run
+                # (sup fragments, stray table cells) must never be re-ordered.
+                txt = parts[last_text_idx]
+                cw = (prev_sp.x1 - prev_sp.x0) / max(len(txt), 1)
+                idx = int(((sp.x0 + sp.x1) / 2 - prev_sp.x0) / cw)
+                idx = min(max(idx, 0), len(txt))
+                if 0 < idx < len(txt) and txt[idx] == " ":
+                    parts[last_text_idx] = txt[:idx] + t.strip() + txt[idx + 1:]
+                else:
+                    parts[last_text_idx] = txt[:idx] + t.strip() + txt[idx:]
+                prev_x1 = max(prev_x1, sp.x1)
+                continue
             if table_gap and gap >= table_gap:
                 parts.append(" | ")
             elif gap > 0.30 * dom_size:
@@ -407,6 +430,9 @@ def spans_text(spans: List[Sp], page=None, do_ocr: bool = True,
         else:
             parts.append(t)
         prev_x1 = sp.x1
+        prev_sp = sp
+        if sp.kind == "norm":
+            last_text_idx = len(parts) - 1
     txt = "".join(parts)
     txt = re.sub(r"[ ]{2,}", " ", txt)
     txt = txt.replace(" |  ", " | ").replace("  | ", " | ")

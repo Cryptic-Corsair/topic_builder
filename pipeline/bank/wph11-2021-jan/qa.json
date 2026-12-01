@@ -214,17 +214,17 @@
   {
    "check": "Q4_figure_sha",
    "ok": true,
-   "detail": "Q4_options.png stored=e2d665502ae1 actual=e2d665502ae1"
+   "detail": "Q4_options.png stored=aee5f04caa9e actual=aee5f04caa9e"
   },
   {
    "check": "Q4_figure_ink",
    "ok": true,
-   "detail": "Q4_options.png ink=0.0498"
+   "detail": "Q4_options.png ink=0.0546"
   },
   {
    "check": "Q4_figure_containment",
    "ok": true,
-   "detail": "rect=[60.0, 142.3, 335.8, 258.4] []"
+   "detail": "rect=[60.0, 142.3, 335.8, 258.9] []"
   },
   {
    "check": "Q4_no_artifacts",
@@ -534,17 +534,17 @@
   {
    "check": "Q11_figure_sha",
    "ok": true,
-   "detail": "Q11_f7.png stored=2131a8f86fee actual=2131a8f86fee"
+   "detail": "Q11_f7.png stored=657bd64bba73 actual=657bd64bba73"
   },
   {
    "check": "Q11_figure_ink",
    "ok": true,
-   "detail": "Q11_f7.png ink=0.0881"
+   "detail": "Q11_f7.png ink=0.0781"
   },
   {
    "check": "Q11_figure_containment",
    "ok": true,
-   "detail": "rect=[173.3, 172.9, 420.9, 310.8] []"
+   "detail": "rect=[173.3, 172.9, 420.9, 341.8] []"
   },
   {
    "check": "Q11_no_artifacts",
@@ -749,12 +749,17 @@
   {
    "check": "Q15_ms_linkage",
    "ok": true,
-   "detail": "qp leaves missing in MS: []"
+   "detail": "qp unstructured; ms labels ['15']"
   },
   {
    "check": "Q15_ms_total",
    "ok": true,
    "detail": "ms=6 qp=6"
+  },
+  {
+   "check": "Q15_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=6 total=6"
   },
   {
    "check": "Q15_figure_order",
@@ -769,17 +774,17 @@
   {
    "check": "Q15_figure_sha",
    "ok": true,
-   "detail": "Q15_f13.png stored=40be52bcd8df actual=40be52bcd8df"
+   "detail": "Q15_f13.png stored=8a07ff065dd4 actual=8a07ff065dd4"
   },
   {
    "check": "Q15_figure_ink",
    "ok": true,
-   "detail": "Q15_f13.png ink=0.0281"
+   "detail": "Q15_f13.png ink=0.0280"
   },
   {
    "check": "Q15_figure_containment",
    "ok": true,
-   "detail": "rect=[206.5, 221.1, 388.4, 592.5] []"
+   "detail": "rect=[206.5, 221.1, 388.4, 617.9] []"
   },
   {
    "check": "Q15_no_artifacts",
@@ -798,13 +803,13 @@
   },
   {
    "check": "Q16_ms_total",
-   "ok": false,
-   "detail": "ms=5 qp=15"
+   "ok": true,
+   "detail": "ms=15 qp=15"
   },
   {
    "check": "Q16_ms_rowmarks",
    "ok": true,
-   "detail": "rows=15 total=5"
+   "detail": "rows=15 total=15"
   },
   {
    "check": "Q16_figure_order",
@@ -889,17 +894,17 @@
   {
    "check": "Q17_figure_sha",
    "ok": true,
-   "detail": "Q17_f16.png stored=1b871640e92c actual=1b871640e92c"
+   "detail": "Q17_f16.png stored=0feb32aba96b actual=0feb32aba96b"
   },
   {
    "check": "Q17_figure_ink",
    "ok": true,
-   "detail": "Q17_f16.png ink=0.0301"
+   "detail": "Q17_f16.png ink=0.0299"
   },
   {
    "check": "Q17_figure_containment",
    "ok": true,
-   "detail": "rect=[104.8, 115.5, 490.9, 359.1] []"
+   "detail": "rect=[101.6, 115.5, 494.9, 359.1] []"
   },
   {
    "check": "Q17_no_artifacts",
@@ -963,8 +968,8 @@
   },
   {
    "check": "text_coverage",
-   "ok": false,
-   "detail": "98.2% (4/227 rows missing)"
+   "ok": true,
+   "detail": "100.0% (0/224 rows missing)"
   },
   {
    "check": "raster_coverage",
@@ -973,8 +978,8 @@
   },
   {
    "check": "vector_coverage",
-   "ok": false,
-   "detail": "['p8 vector item 180.7,320.3→420.9,326.0 (0% covered)', 'p14 vector item 275.9,592.5→289.1,613.6 (0% covered)']"
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "para_breaks_match",
@@ -983,10 +988,12 @@
   }
  ],
  "warnings": [
-  "uncovered row: p4: a 4 kg m s^{−1} to the left",
-  "uncovered row: p4: b 4 kg m s^{−1} to the right",
-  "uncovered row: p4: c 16 kg m s^{−1} to the left",
-  "uncovered row: p4: d 16 kg m s^{−1} to the right"
+  "Q2: topic drift machine=Kinematics verified=Work, energy & power",
+  "Q8: topic drift machine=Work, energy & power verified=Forces & Newton's laws",
+  "Q10: topic drift machine=Kinematics verified=Work, energy & power",
+  "Q11: topic drift machine=Forces & Newton's laws verified=Moments & equilibrium",
+  "Q14: topic drift machine=Materials — fluids verified=Momentum",
+  "Q17: topic drift machine=Materials — solids verified=Forces & Newton's laws"
  ],
- "failCount": 3
+ "failCount": 0
 }

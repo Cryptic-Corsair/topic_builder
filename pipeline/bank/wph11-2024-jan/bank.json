@@ -121,12 +121,12 @@
    "page": 2,
    "rect": [
     60.0,
-    343.4,
+    342.9,
     364.1,
-    438.4
+    438.9
    ],
    "position": "after",
-   "sha256": "7d0cb064b487eb5a267c92e8782afa371b50b63fa21a2ceddc5cd48098938265"
+   "sha256": "b8e00af2d61700a66b88a274fd3a9ed8a8f5af98325dc4da1c6cbd1cdeef2e21"
   },
   "parts": [],
   "ms": {
@@ -386,10 +386,10 @@
     60.0,
     189.9,
     371.5,
-    305.7
+    306.2
    ],
    "position": "after",
-   "sha256": "d29f645a49e1476943850b1a74ebb69aae5143f17f87b13f6f558f0687701c4d"
+   "sha256": "ef3d912f88b04e6e130b596655a53dc860f41ea2829e62942a4f9dbb965ff6ca"
   },
   "parts": [],
   "ms": {
@@ -572,28 +572,34 @@
      "rect": [
       198.0,
       97.1,
-      397.3,
+      401.3,
       193.6
      ],
      "position": "before",
      "afterLine": 2,
-     "sha256": "9180e9c634d9df9127afbf7d738f78a3ba3d47da01721191c17bd612b86083f4"
+     "sha256": "fda79781533f4e699486bae7dddc53d4a13ff6ae67579533d765ae9148187bcc"
     }
    ]
   },
-  "options": [],
-  "optionsFigure": {
-   "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q7_options.png",
-   "page": 5,
-   "rect": [
-    60.0,
-    238.9,
-    321.9,
-    342.5
-   ],
-   "position": "after",
-   "sha256": "45c80d9e48f35167f71b38736d5cf7b45110b4bfe1a23b70ef97b5b431e93c51"
-  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "the area between the graph and the x-axis"
+   },
+   {
+    "letter": "B",
+    "text": "the area between the graph and the y-axis"
+   },
+   {
+    "letter": "C",
+    "text": "the gradient of the graph"
+   },
+   {
+    "letter": "D",
+    "text": "1 / gradient of the graph"
+   }
+  ],
+  "optionsFigure": null,
   "parts": [],
   "ms": {
    "total": 1,
@@ -753,7 +759,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q9_f9.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q9_f8.png",
      "page": 6,
      "rect": [
       210.3,
@@ -860,7 +866,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q10_f10.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q10_f9.png",
      "page": 7,
      "rect": [
       169.7,
@@ -973,17 +979,17 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q11_f12.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q11_f11.png",
       "page": 8,
       "rect": [
        110.2,
        168.8,
-       449.2,
+       453.2,
        442.5
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "4b88a3852f18eaa9721aecb09472da35a113ba0ee28559d581fb4ad002773ed8"
+      "sha256": "1fd5fe0d5927b0141c3c82f04a754b8878db74abfb2a76f9886eb8b17fdb4b24"
      }
     ],
     "subparts": [],
@@ -1120,7 +1126,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q12_f13.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q12_f12.png",
      "page": 10,
      "rect": [
       167.3,
@@ -1133,7 +1139,7 @@
      "sha256": "40e77c760f3bf6b6543a348a708916d478c5288f1ae8bee78ca8c2ae4aac9764"
     },
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q12_f14.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q12_f13.png",
      "page": 10,
      "rect": [
       140.7,
@@ -1283,16 +1289,16 @@
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q13_f15.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q13_f14.png",
      "page": 12,
      "rect": [
-      142.2,
+      138.2,
       125.6,
       453.1,
       314.1
      ],
      "position": "before",
-     "sha256": "b83344fb379eac562f3392233516b64ce33b86d77031bd3f63a659716c449b86"
+     "sha256": "4440a7e710c05e60e149b32f5247569e529b6dae217fe8e3bb2639df6efd4895"
     }
    ]
   },
@@ -1418,7 +1424,7 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q14_f16.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q14_f15.png",
       "page": 14,
       "rect": [
        200.8,
@@ -1485,17 +1491,17 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q14_f17.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q14_f16.png",
       "page": 15,
       "rect": [
        152.0,
        97.1,
-       444.1,
+       448.1,
        171.6
       ],
       "position": "before",
       "afterLine": 2,
-      "sha256": "ffebac5ee6e582825742051599474b24173ab48cb13797152578ba970f2745d1"
+      "sha256": "83847545fcf27e4cca8ae73ff574b121bb9b7720432e55e083debe9cec5ee97e"
      }
     ],
     "subparts": [],
@@ -1684,11 +1690,23 @@
       "marks": 2,
       "lines": [
        "Complete the free-body force diagram for a ball-bearing when falling at",
-       "terminal velocity.",
-       "drag force"
+       "terminal velocity."
       ],
       "paraBreaks": [],
-      "figures": []
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q15_f17.png",
+        "page": 16,
+        "rect": [
+         230.8,
+         390.4,
+         301.5,
+         446.6
+        ],
+        "position": "before",
+        "sha256": "9816a7ebf204cb7725e8db42d5abae07a6326b17c14f0da56c72124e428b25eb"
+       }
+      ]
      },
      {
       "label": "ii",
@@ -2175,14 +2193,14 @@
         "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q17_f22.png",
         "page": 22,
         "rect": [
-         139.3,
+         135.3,
          424.3,
-         456.0,
+         460.0,
          674.5
         ],
         "position": "before",
         "afterLine": 0,
-        "sha256": "727776c0bc19c7f88d80a49e921226c9cd7e4c58fff8735d9ab17b62688363be"
+        "sha256": "c23425f6421c73ed22a4122fc849e27b187922d287c1bfe1f190c4834340f37b"
        }
       ]
      },
@@ -2226,12 +2244,12 @@
       "rect": [
        112.8,
        101.8,
-       418.3,
+       422.3,
        513.7
       ],
       "position": "before",
       "afterLine": 2,
-      "sha256": "8810de643ab5055b7b16224fe7647d7b4c55d0c0b5107d8e590112baa7d8f7b7"
+      "sha256": "41ee74313ef69515a986e00e0babf9134000ebc8688e5700a65355d5967c8892"
      },
      {
       "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q17_f24.png",

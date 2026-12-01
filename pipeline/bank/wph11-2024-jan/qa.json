@@ -84,7 +84,7 @@
   {
    "check": "Q2_figure_order",
    "ok": true,
-   "detail": "[(2, 343.4)]"
+   "detail": "[(2, 342.9)]"
   },
   {
    "check": "Q2_figure_file",
@@ -94,17 +94,17 @@
   {
    "check": "Q2_figure_sha",
    "ok": true,
-   "detail": "Q2_options.png stored=7d0cb064b487 actual=7d0cb064b487"
+   "detail": "Q2_options.png stored=b8e00af2d617 actual=b8e00af2d617"
   },
   {
    "check": "Q2_figure_ink",
    "ok": true,
-   "detail": "Q2_options.png ink=0.0917"
+   "detail": "Q2_options.png ink=0.0994"
   },
   {
    "check": "Q2_figure_containment",
    "ok": true,
-   "detail": "rect=[60.0, 343.4, 364.1, 438.4] []"
+   "detail": "rect=[60.0, 342.9, 364.1, 438.9] []"
   },
   {
    "check": "Q2_no_artifacts",
@@ -244,17 +244,17 @@
   {
    "check": "Q5_figure_sha",
    "ok": true,
-   "detail": "Q5_options.png stored=d29f645a49e1 actual=d29f645a49e1"
+   "detail": "Q5_options.png stored=ef3d912f88b0 actual=ef3d912f88b0"
   },
   {
    "check": "Q5_figure_ink",
    "ok": true,
-   "detail": "Q5_options.png ink=0.0948"
+   "detail": "Q5_options.png ink=0.0995"
   },
   {
    "check": "Q5_figure_containment",
    "ok": true,
-   "detail": "rect=[60.0, 189.9, 371.5, 305.7] []"
+   "detail": "rect=[60.0, 189.9, 371.5, 306.2] []"
   },
   {
    "check": "Q5_no_artifacts",
@@ -329,7 +329,17 @@
   {
    "check": "Q7_options",
    "ok": true,
-   "detail": "opts=0 fig=True"
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q7_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q7_option_texts_distinct",
+   "ok": true,
+   "detail": "['the area between the graph and the x-axis', 'the area between the graph and the y-axis', 'the gradient of the graph', '1 / gradient of the graph']"
   },
   {
    "check": "Q7_ms_answer",
@@ -344,7 +354,7 @@
   {
    "check": "Q7_figure_order",
    "ok": true,
-   "detail": "[(5, 97.1), (5, 238.9)]"
+   "detail": "[(5, 97.1)]"
   },
   {
    "check": "Q7_figure_file",
@@ -354,37 +364,17 @@
   {
    "check": "Q7_figure_sha",
    "ok": true,
-   "detail": "Q7_f6.png stored=9180e9c634d9 actual=9180e9c634d9"
+   "detail": "Q7_f6.png stored=fda79781533f actual=fda79781533f"
   },
   {
    "check": "Q7_figure_ink",
    "ok": true,
-   "detail": "Q7_f6.png ink=0.0380"
-  },
-  {
-   "check": "Q7_figure_file",
-   "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q7_options.png"
-  },
-  {
-   "check": "Q7_figure_sha",
-   "ok": true,
-   "detail": "Q7_options.png stored=45c80d9e48f3 actual=45c80d9e48f3"
-  },
-  {
-   "check": "Q7_figure_ink",
-   "ok": true,
-   "detail": "Q7_options.png ink=0.0693"
+   "detail": "Q7_f6.png ink=0.0360"
   },
   {
    "check": "Q7_figure_containment",
    "ok": true,
-   "detail": "rect=[198.0, 97.1, 397.3, 193.6] []"
-  },
-  {
-   "check": "Q7_figure_containment",
-   "ok": true,
-   "detail": "rect=[60.0, 238.9, 321.9, 342.5] []"
+   "detail": "rect=[198.0, 97.1, 401.3, 193.6] []"
   },
   {
    "check": "Q7_no_artifacts",
@@ -479,17 +469,17 @@
   {
    "check": "Q9_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q9_f9.png"
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q9_f8.png"
   },
   {
    "check": "Q9_figure_sha",
    "ok": true,
-   "detail": "Q9_f9.png stored=c90f6337cc39 actual=c90f6337cc39"
+   "detail": "Q9_f8.png stored=c90f6337cc39 actual=c90f6337cc39"
   },
   {
    "check": "Q9_figure_ink",
    "ok": true,
-   "detail": "Q9_f9.png ink=0.0306"
+   "detail": "Q9_f8.png ink=0.0306"
   },
   {
    "check": "Q9_figure_containment",
@@ -529,17 +519,17 @@
   {
    "check": "Q10_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q10_f10.png"
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q10_f9.png"
   },
   {
    "check": "Q10_figure_sha",
    "ok": true,
-   "detail": "Q10_f10.png stored=ef924aa464f8 actual=ef924aa464f8"
+   "detail": "Q10_f9.png stored=ef924aa464f8 actual=ef924aa464f8"
   },
   {
    "check": "Q10_figure_ink",
    "ok": true,
-   "detail": "Q10_f10.png ink=0.0196"
+   "detail": "Q10_f9.png ink=0.0196"
   },
   {
    "check": "Q10_figure_file",
@@ -599,22 +589,22 @@
   {
    "check": "Q11_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q11_f12.png"
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q11_f11.png"
   },
   {
    "check": "Q11_figure_sha",
    "ok": true,
-   "detail": "Q11_f12.png stored=4b88a3852f18 actual=4b88a3852f18"
+   "detail": "Q11_f11.png stored=1fd5fe0d5927 actual=1fd5fe0d5927"
   },
   {
    "check": "Q11_figure_ink",
    "ok": true,
-   "detail": "Q11_f12.png ink=0.1194"
+   "detail": "Q11_f11.png ink=0.1169"
   },
   {
    "check": "Q11_figure_containment",
    "ok": true,
-   "detail": "rect=[110.2, 168.8, 449.2, 442.5] []"
+   "detail": "rect=[110.2, 168.8, 453.2, 442.5] []"
   },
   {
    "check": "Q11_no_artifacts",
@@ -649,32 +639,32 @@
   {
    "check": "Q12_figure_file",
    "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q12_f12.png"
+  },
+  {
+   "check": "Q12_figure_sha",
+   "ok": true,
+   "detail": "Q12_f12.png stored=40e77c760f3b actual=40e77c760f3b"
+  },
+  {
+   "check": "Q12_figure_ink",
+   "ok": true,
+   "detail": "Q12_f12.png ink=0.3662"
+  },
+  {
+   "check": "Q12_figure_file",
+   "ok": true,
    "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q12_f13.png"
   },
   {
    "check": "Q12_figure_sha",
    "ok": true,
-   "detail": "Q12_f13.png stored=40e77c760f3b actual=40e77c760f3b"
+   "detail": "Q12_f13.png stored=fb557b95e09c actual=fb557b95e09c"
   },
   {
    "check": "Q12_figure_ink",
    "ok": true,
-   "detail": "Q12_f13.png ink=0.3662"
-  },
-  {
-   "check": "Q12_figure_file",
-   "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q12_f14.png"
-  },
-  {
-   "check": "Q12_figure_sha",
-   "ok": true,
-   "detail": "Q12_f14.png stored=fb557b95e09c actual=fb557b95e09c"
-  },
-  {
-   "check": "Q12_figure_ink",
-   "ok": true,
-   "detail": "Q12_f14.png ink=0.0302"
+   "detail": "Q12_f13.png ink=0.0302"
   },
   {
    "check": "Q12_figure_containment",
@@ -699,7 +689,7 @@
   {
    "check": "Q13_ms_linkage",
    "ok": true,
-   "detail": "qp leaves missing in MS: []"
+   "detail": "qp unstructured; ms labels ['13']"
   },
   {
    "check": "Q13_ms_total",
@@ -719,22 +709,22 @@
   {
    "check": "Q13_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q13_f15.png"
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q13_f14.png"
   },
   {
    "check": "Q13_figure_sha",
    "ok": true,
-   "detail": "Q13_f15.png stored=b83344fb379e actual=b83344fb379e"
+   "detail": "Q13_f14.png stored=4440a7e710c0 actual=4440a7e710c0"
   },
   {
    "check": "Q13_figure_ink",
    "ok": true,
-   "detail": "Q13_f15.png ink=0.0259"
+   "detail": "Q13_f14.png ink=0.0219"
   },
   {
    "check": "Q13_figure_containment",
    "ok": true,
-   "detail": "rect=[142.2, 125.6, 453.1, 314.1] []"
+   "detail": "rect=[138.2, 125.6, 453.1, 314.1] []"
   },
   {
    "check": "Q13_no_artifacts",
@@ -769,32 +759,32 @@
   {
    "check": "Q14_figure_file",
    "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q14_f15.png"
+  },
+  {
+   "check": "Q14_figure_sha",
+   "ok": true,
+   "detail": "Q14_f15.png stored=df86aca94555 actual=df86aca94555"
+  },
+  {
+   "check": "Q14_figure_ink",
+   "ok": true,
+   "detail": "Q14_f15.png ink=0.0659"
+  },
+  {
+   "check": "Q14_figure_file",
+   "ok": true,
    "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q14_f16.png"
   },
   {
    "check": "Q14_figure_sha",
    "ok": true,
-   "detail": "Q14_f16.png stored=df86aca94555 actual=df86aca94555"
+   "detail": "Q14_f16.png stored=83847545fcf2 actual=83847545fcf2"
   },
   {
    "check": "Q14_figure_ink",
    "ok": true,
-   "detail": "Q14_f16.png ink=0.0659"
-  },
-  {
-   "check": "Q14_figure_file",
-   "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q14_f17.png"
-  },
-  {
-   "check": "Q14_figure_sha",
-   "ok": true,
-   "detail": "Q14_f17.png stored=ffebac5ee6e5 actual=ffebac5ee6e5"
-  },
-  {
-   "check": "Q14_figure_ink",
-   "ok": true,
-   "detail": "Q14_f17.png ink=0.0300"
+   "detail": "Q14_f16.png ink=0.0420"
   },
   {
    "check": "Q14_figure_containment",
@@ -804,7 +794,7 @@
   {
    "check": "Q14_figure_containment",
    "ok": true,
-   "detail": "rect=[152.0, 97.1, 444.1, 171.6] []"
+   "detail": "rect=[152.0, 97.1, 448.1, 171.6] []"
   },
   {
    "check": "Q14_no_artifacts",
@@ -834,7 +824,27 @@
   {
    "check": "Q15_figure_order",
    "ok": true,
-   "detail": "[]"
+   "detail": "[(16, 390.4)]"
+  },
+  {
+   "check": "Q15_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q15_f17.png"
+  },
+  {
+   "check": "Q15_figure_sha",
+   "ok": true,
+   "detail": "Q15_f17.png stored=9816a7ebf204 actual=9816a7ebf204"
+  },
+  {
+   "check": "Q15_figure_ink",
+   "ok": true,
+   "detail": "Q15_f17.png ink=0.0505"
+  },
+  {
+   "check": "Q15_figure_containment",
+   "ok": true,
+   "detail": "rect=[230.8, 390.4, 301.5, 446.6] []"
   },
   {
    "check": "Q15_no_artifacts",
@@ -984,12 +994,12 @@
   {
    "check": "Q17_figure_sha",
    "ok": true,
-   "detail": "Q17_f22.png stored=727776c0bc19 actual=727776c0bc19"
+   "detail": "Q17_f22.png stored=c23425f6421c actual=c23425f6421c"
   },
   {
    "check": "Q17_figure_ink",
    "ok": true,
-   "detail": "Q17_f22.png ink=0.0293"
+   "detail": "Q17_f22.png ink=0.0229"
   },
   {
    "check": "Q17_figure_file",
@@ -999,12 +1009,12 @@
   {
    "check": "Q17_figure_sha",
    "ok": true,
-   "detail": "Q17_f23.png stored=8810de643ab5 actual=8810de643ab5"
+   "detail": "Q17_f23.png stored=41ee74313ef6 actual=41ee74313ef6"
   },
   {
    "check": "Q17_figure_ink",
    "ok": true,
-   "detail": "Q17_f23.png ink=0.1064"
+   "detail": "Q17_f23.png ink=0.1038"
   },
   {
    "check": "Q17_figure_file",
@@ -1024,12 +1034,12 @@
   {
    "check": "Q17_figure_containment",
    "ok": true,
-   "detail": "rect=[139.3, 424.3, 456.0, 674.5] []"
+   "detail": "rect=[135.3, 424.3, 460.0, 674.5] []"
   },
   {
    "check": "Q17_figure_containment",
    "ok": true,
-   "detail": "rect=[112.8, 101.8, 418.3, 513.7] []"
+   "detail": "rect=[112.8, 101.8, 422.3, 513.7] []"
   },
   {
    "check": "Q17_figure_containment",
@@ -1159,7 +1169,7 @@
   {
    "check": "text_coverage",
    "ok": true,
-   "detail": "100.0% (0/302 rows missing)"
+   "detail": "100.0% (0/301 rows missing)"
   },
   {
    "check": "raster_coverage",

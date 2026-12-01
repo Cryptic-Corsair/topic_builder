@@ -14,12 +14,12 @@
   "number": 1,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "scalar quantity classification",
   "stem": {
    "lines": [
     "Which of the following is a scalar quantity?"
@@ -104,10 +104,10 @@
   "totalMarks": 1,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "aluminium cylinder weight/volume, upthrust context",
   "stem": {
    "lines": [
     "A cylinder of aluminium has a weight of 35.0 N and a volume of 1.32 × 10^{−3} m^{3} .",
@@ -187,12 +187,12 @@
   "number": 3,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "constant velocity means zero resultant force",
   "stem": {
    "lines": [
     "A van travels along a straight, horizontal road at a constant velocity.",
@@ -274,10 +274,10 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "hydroelectric efficiency",
   "stem": {
    "lines": [
     "A hydroelectric power station has an efficiency of 32%. In one hour the useful energy",
@@ -360,10 +360,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "compressive force on material",
   "stem": {
    "lines": [
     "A compressive force F is applied to an object made of a material with Young modulus E.",
@@ -447,10 +447,10 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "tractor useful power",
   "stem": {
    "lines": [
     "A tractor pulls a trailer a distance s in time t. The useful power output of the tractor is P.",
@@ -532,10 +532,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "dropped vs horizontally launched objects",
   "stem": {
    "lines": [
     "Two objects with the same initial speed fall from the same height in a vacuum chamber,",
@@ -639,10 +639,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "v-t graph for constant forward force",
   "stem": {
    "lines": [
     "A constant forward force acts on a car. The car accelerates along a straight road. After a",
@@ -725,10 +725,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "copper rod stress-strain graph features",
   "stem": {
    "lines": [
     "A copper rod was placed under tensile stress and the tensile strain in the rod was measured.",
@@ -832,10 +832,10 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "resultant of two forces",
   "stem": {
    "lines": [
     "Two forces F_{1} and F_{2} act on an object, as shown.",
@@ -930,10 +930,10 @@
   "totalMarks": 6,
   "topic": "Momentum",
   "topicMachine": "Momentum",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Momentum",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "railway carriage coupling collision, 6 marks",
   "stem": {
    "lines": [
     "A railway carriage of mass 7.15 × 10^{4} kg moving at 4.50 m s^{−1} collides with a second",
@@ -1107,15 +1107,14 @@
   "totalMarks": 7,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "trolley down slope then horizontal track, 7 marks",
   "stem": {
    "lines": [
     "A trolley accelerates from rest at point A, down a straight track to point B. The trolley",
     "then continues along a horizontal track to point C, as shown.",
-    "2.0 m | 1.0 m",
     "The effects of air resistance and friction are negligible."
    ],
    "paraBreaks": [],
@@ -1126,12 +1125,12 @@
      "rect": [
       98.1,
       96.7,
-      492.3,
-      208.8
+      496.3,
+      239.4
      ],
      "position": "before",
      "afterLine": 2,
-     "sha256": "81a50c76f0f8d1af49b60cb1c84aa778d48686322a35756df75fa3dfc244ee8a"
+     "sha256": "e90c8045c04a398f4fb8378b15a03e08476b5a165897f7874925fe6149a4bb74"
     }
    ]
   },
@@ -1301,10 +1300,10 @@
   "totalMarks": 9,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "submarine upthrust and depth, 9 marks",
   "stem": {
    "lines": [
     "The photograph shows a submarine below the surface of the sea.",
@@ -1552,10 +1551,10 @@
   "totalMarks": 8,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "skier projectile off ramp, 8 marks",
   "stem": {
    "lines": [
     "A skier moving at 25 m s^{−1} skis off a ramp. The ramp is angled upwards at 10° to the",
@@ -1791,12 +1790,12 @@
   "number": 15,
   "type": "written",
   "totalMarks": 6,
-  "topic": "Moments & equilibrium",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Moments & equilibrium",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Moments",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "hard",
+  "difficultyNote": "level question: disconnected spacecraft stage falling to Earth",
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1826,8 +1825,6 @@
      "*15 A large spacecraft is made up of several ‘stages’. Each stage consists of a rocket motor",
      "and a fuel tank. Once a stage has used all its fuel, the rocket motor in that stage shuts",
      "down. The stage then disconnects from the spacecraft and falls back to Earth.",
-     "BEFORE SHUT-DOWN",
-     "AFTER SHUT-DOWN",
      "As the rocket is rising due to the upward force of the first stage, an astronaut feels himself",
      "pushed further and further back, compressing the back of his seat.",
      "When the first stage shuts down, the astronaut is suddenly projected forwards by the",
@@ -1836,7 +1833,7 @@
      "provided by the first stage rocket motor is constant until the moment it shuts down."
     ],
     "paraBreaks": [
-     7
+     5
     ],
     "figures": [],
     "subparts": [],
@@ -1923,10 +1920,10 @@
   "totalMarks": 7,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "dragster: reaction forces via moments, F = ma, constant power",
   "stem": {
    "lines": [
     "A dragster is a racing car designed for a very short race along a completely straight",
@@ -2124,12 +2121,12 @@
   "number": 17,
   "type": "written",
   "totalMarks": 12,
-  "topic": "Forces & Newton's laws",
+  "topic": "Materials — solids",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Forces",
+  "topicSource": "verified",
+  "specArea": "Materials — Solid materials",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "pulley rope stiffness k, extension, elastic energy, efficiency, 12 marks",
   "stem": {
    "lines": [
     "A pulley system is used to lift a 5.00 kN load through a height of 1.50 m. The system consists of one",
@@ -2149,14 +2146,14 @@
      "path": "/home/z/my-project/pipeline/bank/wph11-2021-jun/figures/Q17_f16.png",
      "page": 20,
      "rect": [
-      118.0,
+      114.0,
       95.2,
-      476.1,
+      480.1,
       298.2
      ],
      "position": "before",
      "afterLine": 2,
-     "sha256": "e909ed223e693eb2bd4b0128d3bff0d91ddefa3b507a1a5a60a4c1355e7bab14"
+     "sha256": "e36ad8b7952b89b269c30bf2bd1207f914fe2406a2ef0af2d1242d2e68086f20"
     }
    ]
   },
@@ -2413,36 +2410,21 @@
   "totalMarks": 15,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "viscosity experiment, 9 marks",
   "stem": {
    "lines": [
     "A student carried out an experiment to determine the viscosity of a liquid. He measured",
     "the terminal velocities v of several different glass spheres of diameter d, as they fell",
     "through the liquid.",
-    "The student used his measurements to plot the graph of v against d^{2} shown below.",
-    "/ 10 4.0"
+    "The student used his measurements to plot the graph of v against d^{2} shown below."
    ],
    "paraBreaks": [
     3
    ],
-   "figures": [
-    {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2021-jun/figures/Q18_f17.png",
-     "page": 22,
-     "rect": [
-      65.8,
-      140.3,
-      520.6,
-      440.6
-     ],
-     "position": "before",
-     "afterLine": 4,
-     "sha256": "3fcf7eb6f26b2664fd2cc750dcf5be7fa597b8310f24a62f6ac6ac6ca9edcc9e"
-    }
-   ]
+   "figures": []
   },
   "options": [],
   "optionsFigure": null,
@@ -2455,7 +2437,21 @@
      "Explain what is meant by terminal velocity."
     ],
     "paraBreaks": [],
-    "figures": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2021-jun/figures/Q18_f17.png",
+      "page": 22,
+      "rect": [
+       65.8,
+       140.3,
+       520.6,
+       440.6
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "3fcf7eb6f26b2664fd2cc750dcf5be7fa597b8310f24a62f6ac6ac6ca9edcc9e"
+     }
+    ],
     "subparts": [],
     "msLabels": [
      "18(a)"

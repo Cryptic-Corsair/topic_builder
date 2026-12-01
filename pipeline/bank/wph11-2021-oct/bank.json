@@ -16,10 +16,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "motion graph interpretation",
   "stem": {
    "lines": [
     "Graphs can be used to represent the motion of an object.",
@@ -51,10 +51,10 @@
     60.0,
     382.7,
     393.0,
-    498.8
+    499.3
    ],
    "position": "after",
-   "sha256": "780c60306430b6a6d45474c32aefd3a809094c8ca95ccd3309f07733550f1f38"
+   "sha256": "342eb8ae544d3a2f59b35db569a9cfbdbbade8a1f62ccfdb14fbc75f3544cfcc"
   },
   "parts": [],
   "ms": {
@@ -112,12 +112,12 @@
   "number": 2,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Mechanics (general)",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Mechanics (general)",
-  "topicSource": "machine",
-  "specArea": "Mechanics (general)",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "easy",
+  "difficultyNote": "gravitational forces are a Newton's third law pair",
   "stem": {
    "lines": [
     "A massive star exerts a gravitational force F_{star} on a small distant planet. The planet",
@@ -200,10 +200,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "two springs compared",
   "stem": {
    "lines": [
     "Two different springs, S_{1} and S_{2}, are suspended from a fixed support. Masses are",
@@ -217,14 +217,14 @@
      "path": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q3_f4.png",
      "page": 3,
      "rect": [
-      234.9,
+      234.5,
       101.0,
       431.2,
       204.4
      ],
      "position": "before",
      "afterLine": 2,
-     "sha256": "accb701d0f6785a57b1bf43d096d98fd1851113119340c89a04c2977daad29dc"
+     "sha256": "0f2de62105aa1f145f4a8e844a43d398ce03964bbb50f8bd05882f8f8201ec81"
     }
    ]
   },
@@ -299,10 +299,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "tennis ball projectile diagram",
   "stem": {
    "lines": [
     "A tennis ball is moving through the air. The diagram shows the horizontal and vertical",
@@ -397,10 +397,10 @@
   "totalMarks": 1,
   "topic": "Moments & equilibrium",
   "topicMachine": "Moments & equilibrium",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Moments",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "beam on pivot, equilibrium arrangements",
   "stem": {
    "lines": [
     "A beam is supported by a pivot as shown in the diagrams. The centre of gravity of the",
@@ -483,10 +483,10 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "block on frictionless ramp",
   "stem": {
    "lines": [
     "A block of wood is stationary on a frictionless ramp as shown.",
@@ -587,10 +587,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "ball bearing falling from rest, suvat expression",
   "stem": {
    "lines": [
     "A ball bearing falls vertically from rest through a distance of 50 cm in a time of 0.32 s.",
@@ -678,10 +678,10 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "crane lifting container",
   "stem": {
    "lines": [
     "A crane lifts a container of weight 4.0 × 10^{5} N through a height of 25 m.",
@@ -770,10 +770,10 @@
   "totalMarks": 1,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "terminal velocity of objects in fluid",
   "stem": {
    "lines": [
     "A student measured the terminal velocity of different objects as they fell through a",
@@ -861,12 +861,12 @@
   "number": 10,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "easy",
+  "difficultyNote": "rocket accelerating upwards, force equation",
   "stem": {
    "lines": [
     "The diagram shows a rocket of mass m accelerating upwards with acceleration a.",
@@ -980,10 +980,10 @@
   "totalMarks": 4,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "difficulty": "medium",
+  "difficultyNote": "kinetic energy gain and work against friction",
   "stem": {
    "lines": [
     "A toy car is released from rest and rolls down a slope, as shown.",
@@ -1134,10 +1134,10 @@
   "totalMarks": 5,
   "topic": "Momentum",
   "topicMachine": "Momentum",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Momentum",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "difficulty": "medium",
+  "difficultyNote": "aluminium sphere collides with steel sphere",
   "stem": {
    "lines": [
     "An aluminium sphere collides head-on with a stationary steel sphere. The two spheres",
@@ -1170,43 +1170,40 @@
     "lines": [
      "The aluminium sphere has an initial velocity of 10.0 m s^{–1}. Immediately after the",
      "collision the velocity of the steel sphere is 5.0 m s^{–1}.",
-     "10 m s^{–1}",
-     "v | 5.0 m s^{–1}",
      "Calculate the velocity v of the aluminium sphere immediately after the collision.",
      "mass of aluminium sphere = 2.7 kg",
      "mass of steel sphere = 7.9 kg",
      "v ="
     ],
     "paraBreaks": [
-     2,
-     5
+     3
     ],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q12_f14.png",
       "page": 9,
       "rect": [
-       118.6,
-       324.5,
+       114.6,
+       292.9,
        387.6,
        396.9
       ],
       "position": "before",
-      "afterLine": 3,
-      "sha256": "be783cecf5e3e3ce991d209539099fb69e366cff8176d448353ddfafc983769b"
+      "afterLine": 2,
+      "sha256": "5b3f59660875c26550a56969f860168c07822ddf55d4b95845d4f74884659cef"
      },
      {
       "path": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q12_f15.png",
       "page": 9,
       "rect": [
-       125.9,
-       444.4,
+       121.9,
+       411.9,
        387.6,
        517.4
       ],
       "position": "before",
-      "afterLine": 4,
-      "sha256": "36d9deeb3e22ad97fdd53a5f63d98c8c9f514d998c146ff46f34abe9bdfa6ff2"
+      "afterLine": 2,
+      "sha256": "f921f34d51d343e14d794f7f4cbd5332659b6ab4c13920c0b55bd8774a3f61ce"
      }
     ],
     "subparts": [],
@@ -1309,10 +1306,10 @@
   "totalMarks": 8,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "sledge down frictionless slope, 8 marks",
   "stem": {
    "lines": [
     "A sledge accelerates, due to gravity, from rest down a frictionless slope. Air resistance",
@@ -1475,21 +1472,23 @@
        "image": null
       },
       {
-       "text": "Final speed = 12 m s^{−1} (ecf from (i))",
-       "marks": 1,
-       "guidance": [],
-       "example": false,
-       "image": null
-      },
-      {
-       "text": "Example of calculation v^{2} = 0^{2} + 2 × 1.18 m s^{−2} × 60 m v = √(0 + 2 a s ) = √(2 × 1.18 m s^{−2} × 60 m) = 11.9 m s^{−1} Use of v = u + a t or another valid suvat equation",
+       "text": "Final speed = 12 m s^{−1} (ecf from (i)) Example of calculation v^{2} = 0^{2} + 2 × 1.18 m s^{−2} × 60 m v = √(0 + 2 a s ) = √(2 × 1.18 m s^{−2} × 60 m) = 11.9 m s^{−1}",
        "marks": 1,
        "guidance": [],
        "example": true,
        "image": null
-      },
+      }
+     ],
+     "pages": [
+      10
+     ]
+    },
+    {
+     "label": "13(b)(iii)",
+     "marks": 2,
+     "markingPoints": [
       {
-       "text": "Time = 10 s (ecf from (ii)) (ecf from (i)) Example of calculation v = u + a t, u = 0 11.9 = 0 + 1.18 m s^{−2} × t t = 11.9 m s^{−1} ÷ 1.18 m s^{−2} = 10.1 s",
+       "text": "Use of Time = 10 s (ecf from (ii)) (ecf from (i)) v = u + a t or another valid suvat equation Example of calculation v = u + a t, u = 0 11.9 = 0 + 1.18 m s^{−2} × t t = 11.9 m s^{−1} ÷ 1.18 m s^{−2} = 10.1 s",
        "marks": 1,
        "guidance": [],
        "example": true,
@@ -1537,10 +1536,10 @@
   "totalMarks": 9,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "Young modulus experiment, 9 marks",
   "stem": {
    "lines": [
     "A student carried out an experiment to determine the Young modulus of a sample",
@@ -1598,12 +1597,12 @@
         "rect": [
          68.4,
          299.7,
-         447.2,
+         451.2,
          575.4
         ],
         "position": "before",
         "afterLine": 0,
-        "sha256": "0c1e00e9412e69597b5b9f92a522bde0baab1b99cc476c1748893c3c2f64b75d"
+        "sha256": "790c9ffeae83aa1e1542d0824cc322b57973a99f3c4b876632c348423de7b87c"
        }
       ]
      },
@@ -1775,10 +1774,10 @@
   "totalMarks": 6,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "level question: energy stored in compressed spring of toy car",
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1879,10 +1878,10 @@
   "totalMarks": 9,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "rock projected by explosion, 9 marks",
   "stem": {
    "lines": [
     "An explosion projects a rock into the air with a speed of 50 m s^{–1} at an angle to the",
@@ -2158,10 +2157,10 @@
   "totalMarks": 11,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "water droplets in oil, Stokes' law, 10 marks",
   "stem": {
    "lines": [
     "Water is dropped into a container of oil. The water forms small spherical droplets that",
@@ -2333,7 +2332,7 @@
     },
     {
      "label": "17(b)(ii)",
-     "marks": 4,
+     "marks": 2,
      "markingPoints": [
       {
        "text": "Use of upthrust = weight of fluid displaced",
@@ -2343,21 +2342,23 @@
        "image": null
       },
       {
-       "text": "Upthrust = 3.1 × 10^{−4} (N)",
-       "marks": 1,
-       "guidance": [],
-       "example": false,
-       "image": null
-      },
-      {
-       "text": "Example of calculation 0.94 × 10^{3} kg m^{−3} = m ÷ 3.35 × 10^{−8} m^{3} m = 0.94 × 10^{3} kg m^{−3} × 3.35 × 10^{−8} m^{3} = 3.15 × 10^{−5} kg U = m g = 3.15 × 10^{−5} m^{3} × 9.81 N kg^{−1} = 3.09 × 10^{−4} N Uses upthrust and weight to determine the viscous force F",
+       "text": "Upthrust = 3.1 × 10^{−4} (N) Example of calculation 0.94 × 10^{3} kg m^{−3} = m ÷ 3.35 × 10^{−8} m^{3} m = 0.94 × 10^{3} kg m^{−3} × 3.35 × 10^{−8} m^{3} = 3.15 × 10^{−5} kg U = m g = 3.15 × 10^{−5} m^{3} × 9.81 N kg^{−1} = 3.09 × 10^{−4} N",
        "marks": 1,
        "guidance": [],
        "example": true,
        "image": null
-      },
+      }
+     ],
+     "pages": [
+      15
+     ]
+    },
+    {
+     "label": "17(b)(iii)",
+     "marks": 4,
+     "markingPoints": [
       {
-       "text": "Use of V = 4/3 π r^{3} to determine r",
+       "text": "Uses upthrust and weight to determine the viscous force Use of V = 4/3 π r_{3} to determine r | F",
        "marks": 1,
        "guidance": [],
        "example": false,
@@ -2419,10 +2420,10 @@
   "totalMarks": 9,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "stone block moved up ramp, efficiency, 9 marks",
   "stem": {
    "lines": [
     "The diagram shows a system used to move a stone block up a ramp. A team of people",
@@ -2650,12 +2651,12 @@
   "number": 19,
   "type": "written",
   "totalMarks": 9,
-  "topic": "Forces & Newton's laws",
+  "topic": "Moments & equilibrium",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Forces",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Moments",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "parasol toppling, moment calculations, 9 marks",
   "stem": {
    "lines": [
     "A large parasol has been set up on a windy day. The centre of gravity of the parasol is",

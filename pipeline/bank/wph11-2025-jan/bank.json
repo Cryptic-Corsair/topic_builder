@@ -142,10 +142,10 @@
     60.0,
     119.4,
     476.9,
-    235.5
+    236.0
    ],
    "position": "after",
-   "sha256": "d3136ba541a217eca04e137208e958c71a4b5aac0a3323d3e59543d3dcae70eb"
+   "sha256": "f2d35e272a01ee54dc9cbfbe1f7bc6ced6fb277eb847e9a3fe3848dd2de03aa2"
   },
   "parts": [],
   "ms": {
@@ -227,10 +227,10 @@
     60.0,
     346.7,
     349.4,
-    462.8
+    463.3
    ],
    "position": "after",
-   "sha256": "fa58e7c5790dfeb23f2c9ea9d854e3cd0d486a0398ef5020c9fb7ac85d145d9e"
+   "sha256": "e00fc2b30d201f712f4bdc6eac924016cb578140a4eae43dc3d3dde51baf7eda"
   },
   "parts": [],
   "ms": {
@@ -399,12 +399,12 @@
      "rect": [
       132.0,
       280.1,
-      392.4,
+      393.4,
       418.5
      ],
      "position": "before",
      "afterLine": 2,
-     "sha256": "2e949e67d0ac8fb52bc5422e1596f8b3b881e2bea7395f3d1477e2633f5db3e7"
+     "sha256": "fa5dbcf64fc48f876adee2bff90b18c5227e3f415617d8764b60e9696caeee77"
     }
    ]
   },
@@ -599,10 +599,10 @@
     60.0,
     476.2,
     434.4,
-    690.4
+    690.9
    ],
    "position": "after",
-   "sha256": "7a474238f53d89df804733e6d504dee7a6b8719d52499487f27b49af323dfaa5"
+   "sha256": "d69ef909b5c3a5402304516dd093eb32dc4b0b8b8fb88aabf20edafd871a6030"
   },
   "parts": [],
   "ms": {
@@ -679,12 +679,12 @@
      "rect": [
       185.2,
       85.0,
-      367.3,
+      371.3,
       242.0
      ],
      "position": "before",
      "afterLine": 1,
-     "sha256": "4b39edb84c324f5bcdc51f0652410166a1500fda6e8b070301d4f5d125e79f09"
+     "sha256": "f0267b2408e55fc3fdbd755b0a8984a8e257e4c92c4a36c8379ec38724f06fc7"
     }
    ]
   },
@@ -1285,12 +1285,12 @@
       "rect": [
        141.8,
        395.2,
-       453.7,
+       457.7,
        531.5
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "e7bdf520bfd5122cea4f46f33cff4149d1636cc8c93c4d77a1cf8b73a211ea99"
+      "sha256": "0e81c4311468e1b4d19cad406e81537513f489deddf30ce7efc1df50ddf275cd"
      }
     ],
     "subparts": [],
@@ -1822,12 +1822,12 @@
       "rect": [
        120.7,
        137.4,
-       482.4,
+       486.4,
        299.7
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "85a6207135011108d06cd756656016ac81cdffb2182653653bbbacc033b6a785"
+      "sha256": "801d899508947ca4ce9b5ba528b70d114db21c7d2cd3b70e9333ddd98cbe7295"
      }
     ],
     "subparts": [],
@@ -2017,25 +2017,10 @@
     "marks": null,
     "qwc": false,
     "lines": [
-     "The stress-strain graph for the sample is shown.",
-     "Stress / MPa 100"
+     "The stress-strain graph for the sample is shown."
     ],
     "paraBreaks": [],
-    "figures": [
-     {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2025-jan/figures/Q17_f18.png",
-      "page": 20,
-      "rect": [
-       59.8,
-       335.8,
-       449.2,
-       613.2
-      ],
-      "position": "before",
-      "afterLine": 1,
-      "sha256": "332d55057389e6e9ef08a74a62d448320b838a6e5107732668ba6510a9b50b26"
-     }
-    ],
+    "figures": [],
     "subparts": [
      {
       "label": "i",
@@ -2048,7 +2033,21 @@
       "paraBreaks": [
        1
       ],
-      "figures": []
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph11-2025-jan/figures/Q17_f18.png",
+        "page": 20,
+        "rect": [
+         59.8,
+         335.8,
+         453.2,
+         613.2
+        ],
+        "position": "before",
+        "afterLine": 0,
+        "sha256": "c15ff21cc6e7eea77da03b678163fba6a172ddbc4fe678369fa28d8a5e8c9602"
+       }
+      ]
      },
      {
       "label": "ii",
@@ -2284,7 +2283,7 @@
       "path": "/home/z/my-project/pipeline/bank/wph11-2025-jan/figures/Q18_f21.png",
       "page": 23,
       "rect": [
-       138.0,
+       134.0,
        85.9,
        525.3,
        241.9
@@ -2292,7 +2291,7 @@
       "position": "before",
       "afterLine": 1,
       "credit": "(Source: adapted from © PJF Military Collection/Alamy Stock Photo)",
-      "sha256": "aad11e1c7a99a750a8902787d170f788c03fae6d4bdd4bb378a6b34fe7fe9dd3"
+      "sha256": "c2ea1477803b398737ec79ca6ca3bf4333d3b242bffa25b2e5a103b744ccf93f"
      }
     ],
     "subparts": [],

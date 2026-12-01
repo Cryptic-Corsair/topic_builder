@@ -16,10 +16,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "displacement-time graph",
   "stem": {
    "lines": [
     "A student walks for 6 seconds. The displacement-time graph for the student is shown.",
@@ -33,12 +33,12 @@
      "rect": [
       174.0,
       185.8,
-      429.7,
+      433.7,
       362.2
      ],
      "position": "before",
      "afterLine": 1,
-     "sha256": "aa46dffb1231737d4309cc7bf49092168a07915ee7a8aa4019e3bb788a81fdc6"
+     "sha256": "45911139a0225cada40030fb4d6a341711d0fe61e24d8fedddfcf9fc4ead94d7"
     }
    ]
   },
@@ -50,10 +50,10 @@
     60.0,
     418.3,
     344.3,
-    534.4
+    534.9
    ],
    "position": "after",
-   "sha256": "6d4f4a8e49a55967c12ee200dcf6219f0bf90614fc1abdf58dcfd7d327762609"
+   "sha256": "6aaef22486c8552eaaee248da3f06290da9bac8cae4d652d9fe1b82e7f32adfb"
   },
   "parts": [],
   "ms": {
@@ -113,10 +113,10 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "vectors and scalars",
   "stem": {
    "lines": [
     "Physical quantities may be vectors or scalars.",
@@ -135,10 +135,10 @@
     60.0,
     634.3,
     372.6,
-    750.4
+    750.9
    ],
    "position": "after",
-   "sha256": "c091520630ac1934772b2f4a99b2a21945def3bbe1a986dd6ea91217840120f7"
+   "sha256": "93a4ce74f8e83fb8524e28ee6b2cc828fd8f96026b85fdef4d226e07637c365a"
   },
   "parts": [],
   "ms": {
@@ -198,10 +198,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "velocity-time graph",
   "stem": {
    "lines": [
     "The velocity-time graph for a particle is shown.",
@@ -293,12 +293,12 @@
   "number": 4,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "easy",
+  "difficultyNote": "parachutist on a windy day, force diagram",
   "stem": {
    "lines": [
     "The diagram shows a student during a parachute jump on a windy day. The vertical",
@@ -332,10 +332,10 @@
     60.0,
     369.6,
     378.3,
-    581.7
+    582.2
    ],
    "position": "after",
-   "sha256": "5dcf3aefb15fd90595db576fc0277d62dd333c70a5c790cd29bc9b9934dd6fb3"
+   "sha256": "8fc232bcc7ad718f50a8db7afd8d79a57cb8f96118ab19b8b1f68beabbf6b5ba"
   },
   "parts": [],
   "ms": {
@@ -395,10 +395,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "fall on the Moon, suvat",
   "stem": {
    "lines": [
     "An object on the Moon falls a vertical distance of 0.32 m, from rest, in a time of 0.63 s.",
@@ -481,10 +481,10 @@
   "totalMarks": 1,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "terminal velocity against mass graph",
   "stem": {
    "lines": [
     "The graph shows how terminal velocity varies with mass for small spheres of equal",
@@ -586,10 +586,10 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "trolley pushed at constant velocity",
   "stem": {
    "lines": [
     "A person is pushing a trolley at a constant velocity.",
@@ -697,10 +697,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "wire breaking, second wire",
   "stem": {
    "lines": [
     "A wire breaks when a tensile force T is applied. A second wire, made of the same",
@@ -783,10 +783,10 @@
   "totalMarks": 1,
   "topic": "Moments & equilibrium",
   "topicMachine": "Moments & equilibrium",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Moments",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "beam on two supports",
   "stem": {
    "lines": [
     "A beam is balanced on two supports as shown.",
@@ -887,12 +887,12 @@
   "number": 10,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Mechanics (general)",
+  "topic": "Work, energy & power",
   "topicMachine": "Mechanics (general)",
-  "topicSource": "machine",
-  "specArea": "Mechanics (general)",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "easy",
+  "difficultyNote": "unit equivalences involving watt and joule",
   "stem": {
    "lines": [
     "Which row of the table contains two units that are not equivalent?"
@@ -908,10 +908,10 @@
     60.0,
     430.3,
     321.0,
-    546.4
+    546.9
    ],
    "position": "after",
-   "sha256": "d107b4290f2d3d7988c4748fe8bebab641cace3733fbd2bb0e92b12010c637c0"
+   "sha256": "f0df8226bdf9ce75f52054d3594bd7af02addc3469e679252ec23557b7c0f7ce"
   },
   "parts": [],
   "ms": {
@@ -973,19 +973,16 @@
   "totalMarks": 7,
   "topic": "Momentum",
   "topicMachine": "Momentum",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Momentum",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "asteroid collision, 7 marks",
   "stem": {
    "lines": [
     "A slow moving asteroid A was hit by a faster asteroid B. Asteroid B was absorbed by",
-    "asteroid A as shown.",
-    "BEFORE COLLISION | AFTER COLLISION"
+    "asteroid A as shown."
    ],
-   "paraBreaks": [
-    2
-   ],
+   "paraBreaks": [],
    "figures": []
   },
   "options": [],
@@ -1004,27 +1001,14 @@
       "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q11_f14.png",
       "page": 8,
       "rect": [
-       178.5,
-       177.7,
+       114.3,
+       147.8,
        480.5,
        273.4
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "3d4df563a90f15d31f9c370919c4f259b4d2868b169bb61bd7cdd32dc492ca54"
-     },
-     {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q11_f15.png",
-      "page": 8,
-      "rect": [
-       114.3,
-       209.5,
-       168.5,
-       241.9
-      ],
-      "position": "before",
-      "afterLine": 0,
-      "sha256": "4e06e1debe6ea299184054e53a911334a388add9e220e6d145bad2768aa3131e"
+      "sha256": "a8e76bb1114aa36aed4cc1d91eec3f8377eb1aa56de3bd2abd55719093094e3c"
      }
     ],
     "subparts": [],
@@ -1197,10 +1181,10 @@
   "totalMarks": 8,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "lift system energy and power, 8 marks",
   "stem": {
    "lines": [
     "The diagram shows a lift system for moving people up and down a tall building. There",
@@ -1224,7 +1208,7 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q12_f16.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q12_f15.png",
       "page": 10,
       "rect": [
        189.8,
@@ -1433,10 +1417,10 @@
   "totalMarks": 9,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "Tyrolean traverse tensions, 9 marks",
   "stem": {
    "lines": [
     "The Tyrolean traverse is a technique for crossing a deep valley. The photograph shows",
@@ -1461,7 +1445,7 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q13_f17.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q13_f16.png",
       "page": 12,
       "rect": [
        155.2,
@@ -1475,17 +1459,17 @@
       "sha256": "8ccdd4aeb824c5c0b618fd8ef8e06eebdbc6cb8647373b89a05b501d3c7a94ec"
      },
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q13_f18.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q13_f17.png",
       "page": 12,
       "rect": [
-       184.8,
+       180.8,
        381.6,
-       410.6,
+       414.6,
        545.1
       ],
       "position": "before",
       "afterLine": 2,
-      "sha256": "9dcf1a1abdca19e8fb03df2c0818893fce7de72ed7a530a6940c3c37a475110f"
+      "sha256": "f2e25fc91151381f778d43a6e03abd2054f96e951c284874b248a6b7804e7bec"
      }
     ],
     "subparts": [],
@@ -1516,7 +1500,7 @@
       ],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q13_f19.png",
+        "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q13_f18.png",
         "page": 13,
         "rect": [
          163.7,
@@ -1681,16 +1665,16 @@
   "totalMarks": 6,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "weighing scales in a lift, 6 marks",
   "stem": {
    "lines": [],
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q14_f20.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q14_f19.png",
      "page": 14,
      "rect": [
       249.2,
@@ -1784,10 +1768,10 @@
   "totalMarks": 10,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "hollow brass cylinder floating, 9 marks",
   "stem": {
    "lines": [
     "A hollow brass cylinder with closed ends is floating on the surface of water.",
@@ -1800,7 +1784,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q15_f21.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q15_f20.png",
      "page": 16,
      "rect": [
       83.3,
@@ -2023,10 +2007,10 @@
   "totalMarks": 10,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "pinball launcher: Hooke's law, stiffness, elastic energy, 10 marks",
   "stem": {
    "lines": [
     "The photograph shows a toy pinball machine. The launcher is pulled back, compressing",
@@ -2038,7 +2022,7 @@
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q16_f22.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q16_f21.png",
      "page": 18,
      "rect": [
       159.4,
@@ -2117,16 +2101,16 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q16_f23.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q16_f22.png",
       "page": 19,
       "rect": [
        157.9,
        316.8,
-       478.5,
+       482.5,
        463.3
       ],
       "position": "after",
-      "sha256": "d796f91b3f1d221f1fac69c475fd25214cdafeae3664bfa7231b3e889317da41"
+      "sha256": "ba1b9c230d5bf72d26c68c5d680e557d67ae97b4835439f7f7848b6d8d9089df"
      }
     ],
     "subparts": [],
@@ -2275,10 +2259,10 @@
   "totalMarks": 11,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "sphere moving through viscous liquid, 9 marks",
   "stem": {
    "lines": [
     "A small sphere is moving horizontally through a viscous liquid."
@@ -2529,10 +2513,10 @@
   "totalMarks": 9,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "motorcyclist jumping a river, 9 marks",
   "stem": {
    "lines": [
     "A stunt motorcyclist wants to jump across a river to land on the other side. The diagram",
@@ -2544,17 +2528,17 @@
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q18_f24.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2022-jan/figures/Q18_f23.png",
      "page": 22,
      "rect": [
       95.7,
       100.0,
       461.8,
-      204.4
+      208.2
      ],
      "position": "before",
      "afterLine": 2,
-     "sha256": "a31ec7313d5b5543bad911ecee7b445207d1a680b8dc11b18a5bf5d8e6a8c96d"
+     "sha256": "78fed98299c8f50582000a80373d3b57925fb8c857cae99464aec796e9d7141b"
     }
    ]
   },
@@ -2639,7 +2623,7 @@
     },
     {
      "label": "18(b)",
-     "marks": 3,
+     "marks": 4,
      "markingPoints": [
       {
        "text": "Use of s = u_{x}t to find time taken to travel 100 m horizontally",
@@ -2726,10 +2710,26 @@
        "image": null
       },
       {
-       "text": "e.g. 3.15 s < 3.21 s so rider lands on other side of river Example of calculation time taken to travel 100 m = 100 m ÷ 31.7 m s^{−1} = 3.15 s vertical displacent = 14.8 × 3.15 − 0.5 × 9.81 × 3.15^{2} = − 2.12 m 2.1 m < 3.0 m, so rider lands on other side of river Air resistance act to oppose the motion of the motorcyclist",
+       "text": "e.g. 3.15 s < 3.21 s so rider lands on other side of river Example of calculation time taken to travel 100 m = 100 m ÷ 31.7 m s^{−1} = 3.15 s vertical displacent = 14.8 × 3.15 − 0.5 × 9.81 × 3.15^{2} = − 2.12 m 2.1 m < 3.0 m, so rider lands on other side of river",
        "marks": 1,
        "guidance": [],
        "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      12
+     ]
+    },
+    {
+     "label": "18(c)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Air resistance act to oppose the motion of the motorcyclist",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
        "image": null
       },
       {
@@ -2748,7 +2748,6 @@
       }
      ],
      "pages": [
-      12,
       13
      ]
     }
