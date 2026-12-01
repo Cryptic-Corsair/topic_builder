@@ -14,12 +14,12 @@
   "number": 1,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Mechanics (general)",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Mechanics (general)",
-  "topicSource": "machine",
-  "specArea": "Mechanics (general)",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "newton is the vector-only unit",
   "stem": {
    "lines": [
     "Which of the following units is only used with vector quantities?"
@@ -104,10 +104,10 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "forces on a box on a ramp",
   "stem": {
    "lines": [
     "A box was placed at the top of a ramp and released.",
@@ -217,12 +217,12 @@
   "number": 3,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Work, energy & power",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
-  "difficulty": "hard",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "medium",
+  "difficultyNote": "energy conservation for roller-coaster speed at Q",
   "stem": {
    "lines": [
     "The diagram shows a roller coaster. A roller coaster car stops momentarily at P before",
@@ -247,25 +247,19 @@
     }
    ]
   },
-  "options": [
-   {
-    "letter": "A",
-    "text": "75g 30g"
-   },
-   {
-    "letter": "B",
-    "text": "150g 60g"
-   },
-   {
-    "letter": "C",
-    "text": "45g"
-   },
-   {
-    "letter": "D",
-    "text": "90g"
-   }
-  ],
-  "optionsFigure": null,
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q3_options.png",
+   "page": 3,
+   "rect": [
+    60.0,
+    310.8,
+    184.5,
+    399.3
+   ],
+   "position": "after",
+   "sha256": "536ce05c6732f78fce9761672f63d5cad78160c4e7edd3987b8993d430af4a03"
+  },
   "parts": [],
   "ms": {
    "total": 1,
@@ -324,10 +318,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "change of velocity",
   "stem": {
    "lines": [
     "A car travels north with a velocity of +50 m s^{−1}. While still travelling north, the car slows",
@@ -416,10 +410,10 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "resultant of two forces",
   "stem": {
    "lines": [
     "Two forces P and Q act on an object as shown.",
@@ -429,7 +423,7 @@
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q5_f3.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q5_f4.png",
      "page": 4,
      "rect": [
       238.0,
@@ -514,10 +508,10 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "lamp efficiency",
   "stem": {
    "lines": [
     "A lamp with an efficiency of 0.68 usefully transfers 120 J of energy.",
@@ -599,10 +593,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "falling sphere, graph choice for g",
   "stem": {
    "lines": [
     "A student used a falling sphere to determine the acceleration of free-fall g. The sphere",
@@ -692,10 +686,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "stress applied to wire",
   "stem": {
    "lines": [
     "A stress σ is applied across the ends of a wire of cross-sectional area A.",
@@ -779,10 +773,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "shared context: dropped ball",
   "stem": {
    "lines": [
     "Questions 9 and 10 refer to the information below.",
@@ -794,17 +788,17 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q9_f7.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q9_f8.png",
      "page": 6,
      "rect": [
-      217.8,
+      213.8,
       112.1,
-      376.1,
+      380.1,
       189.3
      ],
      "position": "before",
      "afterLine": 2,
-     "sha256": "5595aae849fa2299f65d80da76bac0171c00386faf0ce550c9ffe96af4c9af48"
+     "sha256": "70de33efecf8b29494e1b7cd58cf9ef128ad74504272cceec577dc24fc1add64"
     }
    ]
   },
@@ -885,10 +879,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "shared context: dropped ball",
   "stem": {
    "lines": [
     "Questions 9 and 10 refer to the information below.",
@@ -901,17 +895,17 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q9_f7.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q9_f8.png",
      "page": 6,
      "rect": [
-      217.8,
+      213.8,
       112.1,
-      376.1,
+      380.1,
       189.3
      ],
      "position": "before",
      "afterLine": 2,
-     "sha256": "5595aae849fa2299f65d80da76bac0171c00386faf0ce550c9ffe96af4c9af48"
+     "sha256": "70de33efecf8b29494e1b7cd58cf9ef128ad74504272cceec577dc24fc1add64"
     }
    ]
   },
@@ -986,10 +980,10 @@
   "totalMarks": 7,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "fuel energy and engine power, 7 marks",
   "stem": {
    "lines": [
     "Every litre of fuel used in a car engine releases 32 MJ of energy. During one journey the",
@@ -1167,10 +1161,10 @@
   "totalMarks": 5,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "unicycle: third-law pair assessment and resultant force",
   "stem": {
    "lines": [
     "The photograph shows a person riding a unicycle. The unicycle moves at a constant",
@@ -1180,7 +1174,7 @@
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q12_f9.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q12_f10.png",
      "page": 8,
      "rect": [
       182.9,
@@ -1322,10 +1316,10 @@
   "totalMarks": 6,
   "topic": "Moments & equilibrium",
   "topicMachine": "Moments & equilibrium",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Moments",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "flagpole hinged to wall",
   "stem": {
    "lines": [
     "A uniform, horizontal flagpole is connected by a hinge to a wall at position O.",
@@ -1353,7 +1347,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q13_f10.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q13_f11.png",
       "page": 10,
       "rect": [
        144.5,
@@ -1366,7 +1360,7 @@
       "sha256": "0affeb7aedae058ac3d5f2e30e83f1b293595e568b2c65d8eb2049df1626a1de"
      },
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q13_f11.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q13_f12.png",
       "page": 10,
       "rect": [
        180.3,
@@ -1505,27 +1499,27 @@
   "number": 14,
   "type": "written",
   "totalMarks": 6,
-  "topic": "Kinematics",
+  "topic": "Materials — fluids",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Materials — Fluids",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "skydiver reaching terminal velocity",
   "stem": {
    "lines": [],
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q14_f12.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q14_f13.png",
      "page": 12,
      "rect": [
-      196.5,
+      192.5,
       140.1,
-      392.2,
+      396.2,
       259.1
      ],
      "position": "before",
-     "sha256": "6a2afdf5f6788d55d47c26cbb5fe04abb7d70a837c1a4b428a3350fc0c237059"
+     "sha256": "e5c2c9b0c7f09c63ce3f3a111f5ab3f20a487839e99d852fd5a3acf471c85f09"
     }
    ]
   },
@@ -1611,10 +1605,10 @@
   "totalMarks": 8,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "viscosity of oil experiment, 8 marks",
   "stem": {
    "lines": [
     "A student carried out an experiment to determine the viscosity of a sample of oil",
@@ -1642,7 +1636,7 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q15_f13.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q15_f14.png",
       "page": 14,
       "rect": [
        198.5,
@@ -1691,39 +1685,36 @@
     "qwc": false,
     "lines": [
      "The student used the following equation to determine the viscosity η of the oil.",
-     "4",
-     "3πr^{3}ρ_{s}g = 4/3πr^{3}ρ_{o}g+ 6πrηv",
+     "4 / 3 πr^{3}ρ_{s}g = 4/3πr^{3}ρ_{o}g+ 6πrηv",
      "Where",
      "ρ_{s} = density of the solid sphere",
      "ρ_{o} = density of the oil",
      "r = radius of the sphere",
-     "v = terminal velocity of the sphere",
-     "4"
+     "v = terminal velocity of the sphere"
     ],
     "paraBreaks": [
      1,
+     3,
      4,
      5,
-     6,
-     7
+     6
     ],
     "figures": [],
     "subparts": [
      {
       "label": "i",
-      "marks": null,
+      "marks": 1,
       "lines": [
-       "Which quantity is represented by 3πr^{3}ρ_{s}g? | (1)",
-       "4"
+       "Which quantity is represented by 4 / 3 πr^{3}ρ_{s}g?"
       ],
       "paraBreaks": [],
       "figures": []
      },
      {
       "label": "ii",
-      "marks": null,
+      "marks": 1,
       "lines": [
-       "Which quantity is represented by 3πr^{3}ρ_{o}g? | (1)"
+       "Which quantity is represented by 4 / 3 πr^{3}ρ_{o}g?"
       ],
       "paraBreaks": [],
       "figures": []
@@ -1927,44 +1918,47 @@
   "totalMarks": 9,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "behaviour of a wire under tension, 9 marks",
   "stem": {
    "lines": [
     "A student used the equipment shown to investigate the behaviour of a spring.",
     "The student recorded the position of the spring on the metre rule for increasing loads.",
     "He plotted the graph shown for the loading and unloading of the spring.",
+    "7",
     "extension / cm"
    ],
-   "paraBreaks": [],
+   "paraBreaks": [
+    3
+   ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q16_f14.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q16_f15.png",
      "page": 16,
      "rect": [
-      187.6,
+      186.3,
       87.3,
       407.6,
       237.5
      ],
      "position": "before",
      "afterLine": 1,
-     "sha256": "56f6fa0392531e91e7cc41dbb6e103a73570ac5ecfe4ec388da466d2245fde2b"
+     "sha256": "2934b931dfcf3559564283a6a11632f0c2dd9f1b3de8e4581c3084219c807108"
     },
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q16_f15.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q16_f16.png",
      "page": 16,
      "rect": [
-      55.0,
+      42.0,
       301.0,
       549.0,
       521.4
      ],
      "position": "before",
-     "afterLine": 3,
-     "sha256": "33fb95176a27c9e75447c88673d0a02a336631133ad1bc49515df96aa1e48564"
+     "afterLine": 4,
+     "sha256": "df7e5a6751b00c50582e3b7c213c1a07e593914734eb2439e671e9e3726d0bb9"
     }
    ]
   },
@@ -2054,7 +2048,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q16_f16.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q16_f17.png",
       "page": 17,
       "rect": [
        209.9,
@@ -2065,6 +2059,19 @@
       "position": "before",
       "afterLine": 0,
       "sha256": "9e2673ad1b5d13703f2e3b77d0fd79184303dbf469dce918975582433bd0c66b"
+     },
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q16_f18.png",
+      "page": 18,
+      "rect": [
+       291.3,
+       101.6,
+       318.7,
+       213.3
+      ],
+      "position": "before",
+      "afterLine": 2,
+      "sha256": "09f95f1b4dcb0e658c92c9d0277e2d785c0a758c1cc2fe153e9bc17c3b0d705d"
      }
     ],
     "subparts": [],
@@ -2208,10 +2215,10 @@
   "totalMarks": 9,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "flare projectile motion, 9 marks",
   "stem": {
    "lines": [
     "A distress flare may be launched from a boat, to signal for help."
@@ -2257,7 +2264,7 @@
       ],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q17_f17.png",
+        "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q17_f19.png",
         "page": 20,
         "rect": [
          123.4,
@@ -2448,12 +2455,12 @@
   "number": 18,
   "type": "written",
   "totalMarks": 9,
-  "topic": "Kinematics",
+  "topic": "Momentum",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Momentum",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "mallet-disc collision (p = mv, conservation) then ramp energy",
   "stem": {
    "lines": [
     "A game is played where each player must use a ‘mallet’ to hit a disc across a table into",
@@ -2461,9 +2468,7 @@
     "One player accidentally lets go of a mallet. The mallet travels at a speed of 1.6 m s^{−1} and",
     "collides with a stationary disc.",
     "After the collision, the mallet continues in the same direction at a lower speed of 0.3 m s^{−1}.",
-    "The disc moves in the same direction as the mallet with a velocity v, as shown.",
-    "mallet 1.6 m s_{–1} | disc | mallet 0.3 m s_{–1} disc v",
-    "before collision | after collision"
+    "The disc moves in the same direction as the mallet with a velocity v, as shown."
    ],
    "paraBreaks": [
     2,
@@ -2488,7 +2493,21 @@
     "paraBreaks": [
      2
     ],
-    "figures": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q18_f20.png",
+      "page": 22,
+      "rect": [
+       114.3,
+       180.5,
+       500.7,
+       246.7
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "e1629b3205eb923046e579442e08882f7da6f810385a661cc5930beec5e7dc69"
+     }
+    ],
     "subparts": [],
     "msLabels": [
      "18(a)"
@@ -2512,7 +2531,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q18_f18.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q18_f21.png",
       "page": 22,
       "rect": [
        168.7,
@@ -2646,10 +2665,10 @@
   "totalMarks": 11,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "cable sag/tension then Young modulus and stress in strands (8 of 11 marks)",
   "stem": {
    "lines": [
     "The transmission of electricity over long distances requires a conducting cable that is",
@@ -2676,17 +2695,17 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q19_f19.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q19_f22.png",
       "page": 24,
       "rect": [
-       95.5,
+       91.5,
        160.2,
-       499.7,
+       503.7,
        267.7
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "092fdacc1199bbd1a5bd8201217c82a4097c7406e644705456ce1d0a488d8953"
+      "sha256": "b66f7a9a1ee46fef57817e3c07318d0212ae956c47ea15c820a36eebe942b8d6"
      }
     ],
     "subparts": [
@@ -2725,13 +2744,12 @@
      "A type of conducting cable used in overhead power lines is ACSR. This cable has a",
      "steel core surrounded by strands of aluminium cable of the same diameter.",
      "Stress-strain graphs for samples of steel and aluminium typically used in each strand",
-     "of the cable are shown.",
-     "stress / MPa 300"
+     "of the cable are shown."
     ],
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q19_f20.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q19_f23.png",
       "page": 25,
       "rect": [
        177.5,
@@ -2742,19 +2760,6 @@
       "position": "before",
       "afterLine": 2,
       "sha256": "5e30f9ef7fadf1ee8bc92f4b6751ec8cacc554f4469ef18c1d4528d89ed3a20e"
-     },
-     {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q19_f21.png",
-      "page": 25,
-      "rect": [
-       68.5,
-       221.4,
-       462.5,
-       441.7
-      ],
-      "position": "before",
-      "afterLine": 4,
-      "sha256": "289c43553f2bcb4bfeaade5e876af8595883c1edd58ecb1423c6310862fa2f42"
      }
     ],
     "subparts": [
@@ -2765,7 +2770,21 @@
        "Show that the Young modulus of steel is about 2 × 10^{11} Pa."
       ],
       "paraBreaks": [],
-      "figures": []
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q19_f24.png",
+        "page": 25,
+        "rect": [
+         68.5,
+         221.4,
+         466.5,
+         441.7
+        ],
+        "position": "before",
+        "afterLine": 0,
+        "sha256": "05162bf2a10ceb83c38b580585fa7339a88e95fba1854aba70ef62617d677ed9"
+       }
+      ]
      },
      {
       "label": "ii",

@@ -69,12 +69,12 @@
   {
    "check": "Q1_figure_sha",
    "ok": true,
-   "detail": "Q1_options.png stored=780c60306430 actual=780c60306430"
+   "detail": "Q1_options.png stored=342eb8ae544d actual=342eb8ae544d"
   },
   {
    "check": "Q1_figure_ink",
    "ok": true,
-   "detail": "Q1_options.png ink=0.0885"
+   "detail": "Q1_options.png ink=0.0933"
   },
   {
    "check": "Q1_figure_containment",
@@ -84,7 +84,7 @@
   {
    "check": "Q1_figure_containment",
    "ok": true,
-   "detail": "rect=[60.0, 382.7, 393.0, 498.8] []"
+   "detail": "rect=[60.0, 382.7, 393.0, 499.3] []"
   },
   {
    "check": "Q1_no_artifacts",
@@ -174,12 +174,12 @@
   {
    "check": "Q3_figure_sha",
    "ok": true,
-   "detail": "Q3_f4.png stored=accb701d0f67 actual=accb701d0f67"
+   "detail": "Q3_f4.png stored=0f2de62105aa actual=0f2de62105aa"
   },
   {
    "check": "Q3_figure_ink",
    "ok": true,
-   "detail": "Q3_f4.png ink=0.0670"
+   "detail": "Q3_f4.png ink=0.0660"
   },
   {
    "check": "Q3_figure_file",
@@ -199,7 +199,7 @@
   {
    "check": "Q3_figure_containment",
    "ok": true,
-   "detail": "rect=[234.9, 101.0, 431.2, 204.4] []"
+   "detail": "rect=[234.5, 101.0, 431.2, 204.4] []"
   },
   {
    "check": "Q3_figure_containment",
@@ -674,7 +674,7 @@
   {
    "check": "Q12_figure_order",
    "ok": true,
-   "detail": "[(9, 324.5), (9, 444.4)]"
+   "detail": "[(9, 292.9), (9, 411.9)]"
   },
   {
    "check": "Q12_figure_file",
@@ -684,12 +684,12 @@
   {
    "check": "Q12_figure_sha",
    "ok": true,
-   "detail": "Q12_f14.png stored=be783cecf5e3 actual=be783cecf5e3"
+   "detail": "Q12_f14.png stored=5b3f59660875 actual=5b3f59660875"
   },
   {
    "check": "Q12_figure_ink",
    "ok": true,
-   "detail": "Q12_f14.png ink=0.1649"
+   "detail": "Q12_f14.png ink=0.1170"
   },
   {
    "check": "Q12_figure_file",
@@ -699,22 +699,22 @@
   {
    "check": "Q12_figure_sha",
    "ok": true,
-   "detail": "Q12_f15.png stored=36d9deeb3e22 actual=36d9deeb3e22"
+   "detail": "Q12_f15.png stored=f921f34d51d3 actual=f921f34d51d3"
   },
   {
    "check": "Q12_figure_ink",
    "ok": true,
-   "detail": "Q12_f15.png ink=0.1661"
+   "detail": "Q12_f15.png ink=0.1179"
   },
   {
    "check": "Q12_figure_containment",
    "ok": true,
-   "detail": "rect=[118.6, 324.5, 387.6, 396.9] []"
+   "detail": "rect=[114.6, 292.9, 387.6, 396.9] []"
   },
   {
    "check": "Q12_figure_containment",
    "ok": true,
-   "detail": "rect=[125.9, 444.4, 387.6, 517.4] []"
+   "detail": "rect=[121.9, 411.9, 387.6, 517.4] []"
   },
   {
    "check": "Q12_no_artifacts",
@@ -728,8 +728,8 @@
   },
   {
    "check": "Q13_ms_linkage",
-   "ok": false,
-   "detail": "qp leaves missing in MS: ['13(b)(iii)']"
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
   },
   {
    "check": "Q13_ms_total",
@@ -738,8 +738,8 @@
   },
   {
    "check": "Q13_ms_rowmarks",
-   "ok": false,
-   "detail": "rows=6 total=8"
+   "ok": true,
+   "detail": "rows=8 total=8"
   },
   {
    "check": "Q13_figure_order",
@@ -804,17 +804,17 @@
   {
    "check": "Q14_figure_sha",
    "ok": true,
-   "detail": "Q14_f17.png stored=0c1e00e9412e actual=0c1e00e9412e"
+   "detail": "Q14_f17.png stored=790c9ffeae83 actual=790c9ffeae83"
   },
   {
    "check": "Q14_figure_ink",
    "ok": true,
-   "detail": "Q14_f17.png ink=0.1023"
+   "detail": "Q14_f17.png ink=0.1018"
   },
   {
    "check": "Q14_figure_containment",
    "ok": true,
-   "detail": "rect=[68.4, 299.7, 447.2, 575.4] []"
+   "detail": "rect=[68.4, 299.7, 451.2, 575.4] []"
   },
   {
    "check": "Q14_no_artifacts",
@@ -828,8 +828,8 @@
   },
   {
    "check": "Q15_ms_linkage",
-   "ok": false,
-   "detail": "qp leaves missing in MS: ['15']"
+   "ok": true,
+   "detail": "qp unstructured; ms labels ['15(a)']"
   },
   {
    "check": "Q15_ms_total",
@@ -948,8 +948,8 @@
   },
   {
    "check": "Q17_ms_linkage",
-   "ok": false,
-   "detail": "qp leaves missing in MS: ['17(b)(iii)']"
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
   },
   {
    "check": "Q17_ms_total",
@@ -958,8 +958,8 @@
   },
   {
    "check": "Q17_ms_rowmarks",
-   "ok": false,
-   "detail": "rows=9 total=11"
+   "ok": true,
+   "detail": "rows=11 total=11"
   },
   {
    "check": "Q17_figure_order",
@@ -1137,6 +1137,10 @@
    "detail": "[]"
   }
  ],
- "warnings": [],
- "failCount": 5
+ "warnings": [
+  "Q2: topic drift machine=Mechanics (general) verified=Forces & Newton's laws",
+  "Q10: topic drift machine=Kinematics verified=Forces & Newton's laws",
+  "Q19: topic drift machine=Forces & Newton's laws verified=Moments & equilibrium"
+ ],
+ "failCount": 0
 }

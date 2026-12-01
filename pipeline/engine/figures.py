@@ -37,6 +37,34 @@ class Fig:
     position: str = "after"  # before | after
 
 
+@dataclass
+class Cluster:
+    """A union cluster of vector drawings / raster images.
+
+    items: how many source drawings merged into it. Thin line-diagram
+    elements (force arrows = shaft + head, planks/beams drawn as single
+    thick bars) survive the min-size filter THROUGH this count: a lone
+    table rule or tick mark is 1 item, an arrow is >= 2."""
+    rect: fitz.Rect
+    items: int = 1
+
+    # convenience passthrough so callers can treat it like a Rect
+    @property
+    def x0(self): return self.rect.x0
+    @property
+    def y0(self): return self.rect.y0
+    @property
+    def x1(self): return self.rect.x1
+    @property
+    def y1(self): return self.rect.y1
+    @property
+    def width(self): return self.rect.width
+    @property
+    def height(self): return self.rect.height
+    def intersects(self, other): return self.rect.intersects(other)
+    def contains(self, other): return self.rect.contains(other)
+
+
 def _overlaps(a: fitz.Rect, b: fitz.Rect) -> bool:
     """Inclusive overlap: unlike Rect.intersects this treats zero-area rects
     (pure horizontal/vertical strokes from get_drawings) as participating,
@@ -54,8 +82,9 @@ def _union(a: fitz.Rect, b: fitz.Rect) -> fitz.Rect:
 
 
 def clusters_from_drawings(page, y0: float, y1: float, x_range=(34, 555)):
-    """Union clusters of vector drawings + raster images within a y-span."""
-    rects = []
+    """Union clusters of vector drawings + raster images within a y-span.
+    Returns Cluster objects (rect + source-item count)."""
+    rects = []   # (rect, items)
     for d in page.get_drawings():
         r = d["rect"]
         if r.width <= 0.5 and r.height <= 0.5:
@@ -66,7 +95,7 @@ def clusters_from_drawings(page, y0: float, y1: float, x_range=(34, 555)):
             continue
         if r.y1 < y0 or r.y0 > y1:
             continue
-        rects.append(fitz.Rect(r))
+        rects.append((fitz.Rect(r), 1))
     for im in page.get_image_info():
         bb = fitz.Rect(im["bbox"])
         if bb.x1 < x_range[0] + 10 or bb.x0 > x_range[1]:
@@ -75,7 +104,7 @@ def clusters_from_drawings(page, y0: float, y1: float, x_range=(34, 555)):
             continue
         if bb.y1 < y0 or bb.y0 > y1:
             continue
-        rects.append(bb)
+        rects.append((bb, 1))
     if not rects:
         return []
     # raster bbs seen before clustering: clusters covering one are exempt
@@ -89,17 +118,17 @@ def clusters_from_drawings(page, y0: float, y1: float, x_range=(34, 555)):
     while changed:
         changed = False
         out = []
-        for r in rects:
+        for r, n in rects:
             merged = False
-            for i, o in enumerate(out):
+            for i, (o, on) in enumerate(out):
                 ex = fitz.Rect(o.x0 - gap, o.y0 - gap, o.x1 + gap, o.y1 + gap)
                 if _overlaps(ex, r):
-                    out[i] = _union(o, r)
+                    out[i] = (_union(o, r), on + n)
                     merged = True
                     changed = True
                     break
             if not merged:
-                out.append(fitz.Rect(r))
+                out.append((fitz.Rect(r), n))
         rects = out
 
     def covers_raster(r: fitz.Rect) -> bool:
@@ -110,7 +139,7 @@ def clusters_from_drawings(page, y0: float, y1: float, x_range=(34, 555)):
         return False
 
     result = []
-    for r in rects:
+    for r, n in rects:
         # tall-narrow vector diagrams are real content too: free-body force
         # diagrams draw as a thin vertical arrow stack (2025-jan Q9: 8.5pt
         # wide, 128pt tall) — the min-width rule below dropped the whole
@@ -118,14 +147,22 @@ def clusters_from_drawings(page, y0: float, y1: float, x_range=(34, 555)):
         # exemption in v2.1 (the strobe photo); tall-narrow strokes get it
         # now. Text absorption widens the cluster once it survives.
         tall_narrow = r.height >= 40 and r.width >= 4
-        if (r.width < 24 or r.height < 14) and not covers_raster(r) and not tall_narrow:
+        # arrow class: shaft + head (>= 2 items) spanning >= 20pt in some
+        # dimension — velocity-arrow MCQ options, FBD arrows (2020-jan Q3,
+        # 2022-jun Q11). A lone rule/tick is 1 item and stays excluded.
+        arrow_like = n >= 2 and max(r.width, r.height) >= 20
+        # plank/beam class: a single THICK bar (thicker than any table rule,
+        # longer than a tick) — 2021-jan p8 plank, 2021-jun p12 track.
+        thick_bar = 2.6 < r.height <= 14 and r.width >= 60
+        if (r.width < 24 or r.height < 14) and not covers_raster(r) \
+                and not tall_narrow and not arrow_like and not thick_bar:
             continue
         if r.y0 > 742 and r.x0 > 430:
             continue  # "Turn over" box
         if r.width * r.height > 0.42 * 520 * 750:
             continue
-        result.append(r)
-    result.sort(key=lambda r: (r.y0, r.x0))
+        result.append(Cluster(rect=r, items=n))
+    result.sort(key=lambda c: (c.rect.y0, c.rect.x0))
     return result
 
 
@@ -266,7 +303,12 @@ def clip_vs_prose(rows_p: List[Row], taken: List[Row], bb: fitz.Rect, pno: int,
 def absorb_boundary_drawings(page, rect: fitz.Rect) -> fitz.Rect:
     """Expand a crop to fully contain drawings/rasters that straddle its
     boundary (cluster edges, axis lines, label frames). Page furniture and
-    margin strips are excluded."""
+    margin strips are excluded.
+
+    Touching counts too (overlap down to -2pt): diagram elements abut the
+    crop edge exactly — the river bar under the 2022-jan Q18 jump diagram
+    (1.9pt straddle) and the cord-end box under the 2021-jan Q15 bungee
+    figure (0pt) were both sliced off before this tolerance."""
     bb = fitz.Rect(rect)
     page_area = page.rect.width * page.rect.height
 
@@ -279,7 +321,13 @@ def absorb_boundary_drawings(page, rect: fitz.Rect) -> fitz.Rect:
             return False
         ov_y = min(r.y1, bb.y1) - max(r.y0, bb.y0)
         ov_x = min(r.x1, bb.x1) - max(r.x0, bb.x0)
-        return ov_y >= 2 and ov_x >= 2
+        if ov_y >= 2:
+            return ov_x >= 2          # genuine straddle: absorb as before
+        if ov_y >= -2 and ov_x >= 2:
+            # touching: only pull in real diagram ink, never full-width
+            # divider rules that happen to abut the crop edge
+            return not (r.height <= 2.6 and r.width >= 200)
+        return False
 
     for d in page.get_drawings():
         r = fitz.Rect(d["rect"])

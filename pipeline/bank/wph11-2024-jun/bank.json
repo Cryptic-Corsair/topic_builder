@@ -228,10 +228,10 @@
     60.0,
     131.0,
     403.2,
-    247.1
+    247.6
    ],
    "position": "after",
-   "sha256": "52b3f4f89fbe4d5dc89987433c38b6059131a2fdedd985b04234372f5dada352"
+   "sha256": "d84726ab9a53f34127be413b7a1452fee346f56640b9568c59743cc8a4204694"
   },
   "parts": [],
   "ms": {
@@ -400,12 +400,12 @@
      "rect": [
       159.7,
       125.9,
-      435.6,
+      439.6,
       334.5
      ],
      "position": "before",
      "afterLine": 3,
-     "sha256": "50eddf2533294f5c271ea0ac828c5fb1f3cded42d034a00d63b07ea1e179eba0"
+     "sha256": "cf286c842d87aa570a18714be01f3e97b99c470fda7d2331266ae9fba39421a3"
     }
    ]
   },
@@ -502,12 +502,12 @@
      "rect": [
       159.7,
       125.9,
-      435.6,
+      439.6,
       334.5
      ],
      "position": "before",
      "afterLine": 3,
-     "sha256": "50eddf2533294f5c271ea0ac828c5fb1f3cded42d034a00d63b07ea1e179eba0"
+     "sha256": "cf286c842d87aa570a18714be01f3e97b99c470fda7d2331266ae9fba39421a3"
     }
    ]
   },
@@ -1883,7 +1883,6 @@
      "The student clamped one end of a copper wire to the bench. The wire passed over a",
      "pulley and masses were added to the other end of the wire.",
      "A metre rule was fixed to the bench and a marker fixed to the wire, as shown.",
-     "masses",
      "The student measured the diameter of the copper wire.",
      "Describe the other measurements that need to be made using this apparatus and how",
      "they will be used to determine the Young modulus of copper.",
@@ -1891,8 +1890,8 @@
     ],
     "paraBreaks": [
      2,
-     5,
-     7
+     4,
+     6
     ],
     "figures": [
      {
@@ -1901,12 +1900,12 @@
       "rect": [
        73.3,
        150.0,
-       518.0,
+       522.0,
        301.5
       ],
       "position": "before",
       "afterLine": 3,
-      "sha256": "f549973d7a8c462f3b0eeef87526e785d24cac005f07f336e7a4e0b886a35d61"
+      "sha256": "3b01b334a98150dd8509ab14a3d100bbab12d75f4ba6c812423da6e914be9b9f"
      }
     ],
     "subparts": [],
@@ -2334,14 +2333,14 @@
       "path": "/home/z/my-project/pipeline/bank/wph11-2024-jun/figures/Q18_f17.png",
       "page": 20,
       "rect": [
-       91.0,
+       87.0,
        305.9,
-       504.3,
+       508.3,
        464.0
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "15242909bd7ef1a769d0789366c29e05a26d4860eca7982bf7e797eae98c7e19"
+      "sha256": "1c7ba2194750370c327d8f9b4e2656e816c24d4193f644dc6007c7562188558a"
      }
     ],
     "subparts": [],

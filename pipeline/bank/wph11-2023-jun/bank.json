@@ -14,12 +14,12 @@
   "number": 1,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Work, energy & power",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Work, Energy & Power",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "vector quantity classification",
   "stem": {
    "lines": [
     "Which of the following is a vector quantity?"
@@ -104,10 +104,10 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "work done W = Fs cos(40 degrees)",
   "stem": {
    "lines": [
     "The wind exerts a force of 225 N on a windsurfer. The windsurfer moves a distance of",
@@ -208,10 +208,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "force applied to copper wire",
   "stem": {
    "lines": [
     "A student applies a force to a copper wire.",
@@ -231,10 +231,10 @@
     60.0,
     131.0,
     321.0,
-    247.1
+    247.6
    ],
    "position": "after",
-   "sha256": "1a90dc04c8e5314a2841419efbacd59c6dd641369445b3fab57102b044ab83a7"
+   "sha256": "9d19e6c4cb83a746e6bb60d2850c86bc389201a71126db8fa5d6d2fdb6e85938"
   },
   "parts": [],
   "ms": {
@@ -294,10 +294,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "hard",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "force-extension graph for a spring",
   "stem": {
    "lines": [
     "A force‑extension graph for a spring is shown.",
@@ -312,34 +312,28 @@
      "rect": [
       141.6,
       322.6,
-      453.4,
+      457.4,
       566.1
      ],
      "position": "before",
      "afterLine": 1,
-     "sha256": "96633eac7e39c0d1b676352b25e100046988abdcc5a225560a6c398454dc6b31"
+     "sha256": "0d2ae98f35f4b8ab433f2e4016de3f53b9c31c2fde05105a3422977c2655b9c7"
     }
    ]
   },
-  "options": [
-   {
-    "letter": "A",
-    "text": "0.30 × 2.5"
-   },
-   {
-    "letter": "B",
-    "text": "0.5 × 0.30 × 2.5 2 5."
-   },
-   {
-    "letter": "C",
-    "text": "0 30. 0 30."
-   },
-   {
-    "letter": "D",
-    "text": "2 5."
-   }
-  ],
-  "optionsFigure": null,
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q4_options.png",
+   "page": 3,
+   "rect": [
+    60.0,
+    622.9,
+    197.3,
+    753.2
+   ],
+   "position": "after",
+   "sha256": "e0ad7883ee47b4c4243fa381af007a8903447169d52102e54e514548bcd7c043"
+  },
   "parts": [],
   "ms": {
    "total": 1,
@@ -398,10 +392,10 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "Newton's third law pair",
   "stem": {
    "lines": [
     "Two forces form a Newton’s third law pair.",
@@ -489,10 +483,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "determining g",
   "stem": {
    "lines": [
     "A student determined the acceleration of free fall g.",
@@ -514,10 +508,10 @@
     60.0,
     335.0,
     279.5,
-    451.1
+    451.6
    ],
    "position": "after",
-   "sha256": "2ab5c221b4e84f070c4fd8a5438cd501580490bc0b7cdb5562940d865a7d84fa"
+   "sha256": "299c0934bd6737aed0a5d93f812e621e3d2a6e061a1622d36d3309840520d413"
   },
   "parts": [],
   "ms": {
@@ -577,10 +571,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "car accelerating from 3 m/s",
   "stem": {
    "lines": [
     "A car travels with a velocity of 3 m s^{–1}. The car accelerates uniformly in a straight line",
@@ -663,10 +657,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "final speed down frictionless slope",
   "stem": {
    "lines": [
     "An object accelerates from rest down a frictionless slope. The object moves a distance",
@@ -676,7 +670,7 @@
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q8_f6.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q8_f7.png",
      "page": 5,
      "rect": [
       143.0,
@@ -690,25 +684,19 @@
     }
    ]
   },
-  "options": [
-   {
-    "letter": "A",
-    "text": "2×9 81. ×20×cos23°"
-   },
-   {
-    "letter": "B",
-    "text": "0 5. ×9 81. ×20×cos23°"
-   },
-   {
-    "letter": "C",
-    "text": "2×9 81. ×20×sin23°"
-   },
-   {
-    "letter": "D",
-    "text": "0 5. ×9 81. ×20×sin23°"
-   }
-  ],
-  "optionsFigure": null,
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q8_options.png",
+   "page": 5,
+   "rect": [
+    60.0,
+    238.9,
+    248.2,
+    327.5
+   ],
+   "position": "after",
+   "sha256": "310eb6385755229ad56e6ae6ac585ab6f40eee3cddf9bfe9f9c4176460c622f7"
+  },
   "parts": [],
   "ms": {
    "total": 1,
@@ -767,10 +755,10 @@
   "totalMarks": 1,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "terminal velocity table as temperature increases",
   "stem": {
    "lines": [
     "A ball bearing falls at terminal velocity through a liquid.",
@@ -792,10 +780,10 @@
     60.0,
     467.0,
     405.6,
-    583.1
+    583.6
    ],
    "position": "after",
-   "sha256": "f42bbc9695d652b2c7c9a9943d767bd08b5d80ff236bf5b4d5780f25c472b95b"
+   "sha256": "76d0769192fff6829b84b146e8a44a58556d24433139ca6a77e9f10a82e1ab62"
   },
   "parts": [],
   "ms": {
@@ -855,10 +843,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "springs in series",
   "stem": {
    "lines": [
     "Two identical springs are arranged in series. A force of 45.0 N is applied to the springs,",
@@ -871,7 +859,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q10_f8.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q10_f10.png",
      "page": 6,
      "rect": [
       284.5,
@@ -956,10 +944,10 @@
   "totalMarks": 3,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "difficulty": "medium",
+  "difficultyNote": "rock falls, sound heard after, 3 marks",
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1065,10 +1053,10 @@
   "totalMarks": 5,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "difficulty": "medium",
+  "difficultyNote": "dive from platform into pool, 5 marks",
   "stem": {
    "lines": [
     "A man dives from a platform into a swimming pool. The platform is 12 m above the",
@@ -1079,7 +1067,7 @@
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q12_f10.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q12_f12.png",
      "page": 8,
      "rect": [
       167.3,
@@ -1104,16 +1092,16 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q12_f11.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q12_f13.png",
       "page": 8,
       "rect": [
        113.0,
        373.8,
-       478.3,
+       482.3,
        657.3
       ],
       "position": "before",
-      "sha256": "2e081801293a0cd9961168302e0c806cfe202f6a913049965eb9fd2948f58af6"
+      "sha256": "f2d17e3e18176cae8913ab49b7795010b30f7fa412231460bbaa531f52ebe7d2"
      }
     ],
     "subparts": [
@@ -1156,16 +1144,16 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q12_f12.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q12_f14.png",
       "page": 9,
       "rect": [
        104.2,
        380.0,
-       491.1,
+       495.1,
        668.2
       ],
       "position": "after",
-      "sha256": "2afeb0b047dd3073aa495981e42bfc765259cad970e366679b9ffad6735a80a8"
+      "sha256": "dde8318d9ef3bb7fd29644131443fa69c056185c53f40efd3cb7c5cdde816298"
      }
     ],
     "subparts": [],
@@ -1291,10 +1279,10 @@
   "totalMarks": 4,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "train kinetic energy and input power, 4 marks",
   "stem": {
    "lines": [
     "A high‑speed train accelerates from rest along a straight horizontal track."
@@ -1431,16 +1419,16 @@
   "totalMarks": 4,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "difficulty": "medium",
+  "difficultyNote": "ball hit by bat, projectile components, 4 marks",
   "stem": {
    "lines": [],
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q14_f13.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q14_f15.png",
      "page": 11,
      "rect": [
       138.7,
@@ -1556,10 +1544,10 @@
   "totalMarks": 6,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "tennis ball launch machine projectile, 6 marks",
   "stem": {
    "lines": [
     "The diagram shows a machine used to launch tennis balls in a horizontal direction.",
@@ -1571,7 +1559,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q15_f14.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q15_f16.png",
      "page": 12,
      "rect": [
       183.4,
@@ -1725,10 +1713,10 @@
   "totalMarks": 7,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "air bubble rising in water, 7 marks",
   "stem": {
    "lines": [
     "A small, spherical air bubble moves upwards in a glass of water. The drag force on the",
@@ -1919,10 +1907,10 @@
   "totalMarks": 8,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "buoy on chain, upthrust, 8 marks",
   "stem": {
    "lines": [
     "The photograph shows a floating object called a buoy. A long chain attaches the buoy to",
@@ -1933,7 +1921,7 @@
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q17_f15.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q17_f17.png",
      "page": 16,
      "rect": [
       180.8,
@@ -1959,16 +1947,16 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q17_f16.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q17_f18.png",
       "page": 16,
       "rect": [
-       145.3,
+       141.3,
        338.1,
        450.0,
        549.1
       ],
       "position": "before",
-      "sha256": "f720eae88723e36791fe98d4e317fae0136fb66b266ddb5941a318e9bcd261ec"
+      "sha256": "2b82b794edef781b4a448e2cc959b70255a564d6d86b71672d9559201e4cdd11"
      }
     ],
     "subparts": [
@@ -2013,17 +2001,17 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q17_f17.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q17_f19.png",
       "page": 18,
       "rect": [
-       149.7,
+       145.7,
        97.1,
        445.6,
        308.1
       ],
       "position": "before",
       "afterLine": 2,
-      "sha256": "79305f56045f85d9c177e0f36bffc4e5336b20d2e8d894a238ab8e4a2009c205"
+      "sha256": "be6d0efb4505f4004eb32034eeea3c40e88f74016b36e258ee4ef3dc25e6e0fa"
      }
     ],
     "subparts": [],
@@ -2177,16 +2165,16 @@
   "totalMarks": 6,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "level question: inflated balloon behaviour",
   "stem": {
    "lines": [],
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q18_f18.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q18_f20.png",
      "page": 19,
      "rect": [
       129.9,
@@ -2284,10 +2272,10 @@
   "totalMarks": 13,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "crane lifting load, 10 marks",
   "stem": {
    "lines": [
     "The diagram shows a crane lifting a load. There is a large mass called a counterweight",
@@ -2316,7 +2304,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q19_f19.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q19_f21.png",
       "page": 20,
       "rect": [
        155.5,
@@ -2355,7 +2343,7 @@
       "paraBreaks": [],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q19_f20.png",
+        "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q19_f22.png",
         "page": 21,
         "rect": [
          139.5,
@@ -2551,10 +2539,10 @@
   "totalMarks": 14,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "actor harness cable: yield point, stress, Young modulus, 14 marks",
   "stem": {
    "lines": [
     "An actor is wearing a harness. The harness is connected to a cable and support,",
@@ -2580,7 +2568,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q20_f21.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q20_f23.png",
       "page": 23,
       "rect": [
        207.4,

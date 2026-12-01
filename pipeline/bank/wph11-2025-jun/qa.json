@@ -109,12 +109,12 @@
   {
    "check": "Q2_figure_sha",
    "ok": true,
-   "detail": "Q2_options.png stored=525ad605a743 actual=525ad605a743"
+   "detail": "Q2_options.png stored=5a58c31d578e actual=5a58c31d578e"
   },
   {
    "check": "Q2_figure_ink",
    "ok": true,
-   "detail": "Q2_options.png ink=0.0800"
+   "detail": "Q2_options.png ink=0.0871"
   },
   {
    "check": "Q2_figure_containment",
@@ -124,7 +124,7 @@
   {
    "check": "Q2_figure_containment",
    "ok": true,
-   "detail": "rect=[60.0, 587.0, 338.6, 703.1] []"
+   "detail": "rect=[60.0, 587.0, 338.6, 703.6] []"
   },
   {
    "check": "Q2_no_artifacts",
@@ -619,7 +619,7 @@
   {
    "check": "Q11_ms_linkage",
    "ok": true,
-   "detail": "qp leaves missing in MS: []"
+   "detail": "qp unstructured; ms labels ['11']"
   },
   {
    "check": "Q11_ms_total",
@@ -689,12 +689,12 @@
   {
    "check": "Q12_figure_sha",
    "ok": true,
-   "detail": "Q12_f15.png stored=eb0380c298cf actual=eb0380c298cf"
+   "detail": "Q12_f15.png stored=aab1259e4b81 actual=aab1259e4b81"
   },
   {
    "check": "Q12_figure_ink",
    "ok": true,
-   "detail": "Q12_f15.png ink=0.0938"
+   "detail": "Q12_f15.png ink=0.0944"
   },
   {
    "check": "Q12_figure_containment",
@@ -704,7 +704,7 @@
   {
    "check": "Q12_figure_containment",
    "ok": true,
-   "detail": "rect=[128.6, 87.8, 462.7, 320.1] []"
+   "detail": "rect=[128.6, 87.8, 466.7, 320.1] []"
   },
   {
    "check": "Q12_no_artifacts",
@@ -719,7 +719,7 @@
   {
    "check": "Q13_ms_linkage",
    "ok": true,
-   "detail": "qp leaves missing in MS: []"
+   "detail": "qp unstructured; ms labels ['13']"
   },
   {
    "check": "Q13_ms_total",
@@ -769,7 +769,7 @@
   {
    "check": "Q14_ms_linkage",
    "ok": true,
-   "detail": "qp leaves missing in MS: []"
+   "detail": "qp unstructured; ms labels ['14']"
   },
   {
    "check": "Q14_ms_total",
@@ -844,17 +844,17 @@
   {
    "check": "Q15_figure_sha",
    "ok": true,
-   "detail": "Q15_f18.png stored=78e21560f0c7 actual=78e21560f0c7"
+   "detail": "Q15_f18.png stored=89ad8b5b1033 actual=89ad8b5b1033"
   },
   {
    "check": "Q15_figure_ink",
    "ok": true,
-   "detail": "Q15_f18.png ink=0.0928"
+   "detail": "Q15_f18.png ink=0.0929"
   },
   {
    "check": "Q15_figure_containment",
    "ok": true,
-   "detail": "rect=[162.9, 133.2, 428.4, 320.9] []"
+   "detail": "rect=[162.9, 133.2, 432.4, 320.9] []"
   },
   {
    "check": "Q15_no_artifacts",
@@ -1034,12 +1034,12 @@
   {
    "check": "Q18_figure_sha",
    "ok": true,
-   "detail": "Q18_f23.png stored=be702f76f525 actual=be702f76f525"
+   "detail": "Q18_f23.png stored=a0c0a0fceb51 actual=a0c0a0fceb51"
   },
   {
    "check": "Q18_figure_ink",
    "ok": true,
-   "detail": "Q18_f23.png ink=0.0762"
+   "detail": "Q18_f23.png ink=0.0750"
   },
   {
    "check": "Q18_figure_file",
@@ -1074,7 +1074,7 @@
   {
    "check": "Q18_figure_containment",
    "ok": true,
-   "detail": "rect=[111.6, 81.0, 494.4, 274.9] []"
+   "detail": "rect=[107.6, 81.0, 494.4, 274.9] []"
   },
   {
    "check": "Q18_figure_containment",
@@ -1124,12 +1124,12 @@
   {
    "check": "Q19_figure_sha",
    "ok": true,
-   "detail": "Q19_f26.png stored=fab044c9a932 actual=fab044c9a932"
+   "detail": "Q19_f26.png stored=700d9e2ba1f1 actual=700d9e2ba1f1"
   },
   {
    "check": "Q19_figure_ink",
    "ok": true,
-   "detail": "Q19_f26.png ink=0.0907"
+   "detail": "Q19_f26.png ink=0.0894"
   },
   {
    "check": "Q19_figure_file",
@@ -1149,7 +1149,7 @@
   {
    "check": "Q19_figure_containment",
    "ok": true,
-   "detail": "rect=[71.9, 199.4, 521.5, 318.9] []"
+   "detail": "rect=[71.9, 199.4, 525.5, 318.9] []"
   },
   {
    "check": "Q19_figure_containment",
@@ -1194,12 +1194,12 @@
   {
    "check": "Q20_figure_sha",
    "ok": true,
-   "detail": "Q20_f28.png stored=42d401f93433 actual=42d401f93433"
+   "detail": "Q20_f28.png stored=2ee351135850 actual=2ee351135850"
   },
   {
    "check": "Q20_figure_ink",
    "ok": true,
-   "detail": "Q20_f28.png ink=0.0949"
+   "detail": "Q20_f28.png ink=0.0964"
   },
   {
    "check": "Q20_figure_file",
@@ -1219,7 +1219,7 @@
   {
    "check": "Q20_figure_containment",
    "ok": true,
-   "detail": "rect=[66.2, 99.5, 471.9, 428.0] []"
+   "detail": "rect=[66.2, 99.5, 475.9, 428.0] []"
   },
   {
    "check": "Q20_figure_containment",
@@ -1239,7 +1239,7 @@
   {
    "check": "text_coverage",
    "ok": true,
-   "detail": "100.0% (0/313 rows missing)"
+   "detail": "100.0% (0/312 rows missing)"
   },
   {
    "check": "raster_coverage",

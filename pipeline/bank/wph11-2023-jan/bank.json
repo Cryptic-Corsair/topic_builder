@@ -16,10 +16,10 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "scalar quantity classification",
   "stem": {
    "lines": [
     "Which of the following is a scalar quantity?"
@@ -102,12 +102,12 @@
   "number": 2,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Work, energy & power",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Work, Energy & Power",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "gravitational field strength = weight per unit mass",
   "stem": {
    "lines": [
     "Which of the following describes gravitational field strength?"
@@ -190,12 +190,12 @@
   "number": 3,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Work, energy & power",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "medium",
+  "difficultyNote": "energy transfer equation for spring launching an object",
   "stem": {
    "lines": [
     "An object of mass m is resting on top of a spring. The spring is compressed a further",
@@ -295,10 +295,10 @@
   "totalMarks": 1,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "steel ball bearing falling in fluid, Stokes' law context",
   "stem": {
    "lines": [
     "A student measures the time taken for a steel ball bearing to fall a measured distance in",
@@ -388,10 +388,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "racing car suvat expression between P and Q",
   "stem": {
    "lines": [
     "A racing car passes point P at a speed of 35 m s^{−1}.",
@@ -498,10 +498,10 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "soap bubble free-body diagram",
   "stem": {
    "lines": [
     "A soap bubble is being blown by the wind. The free-body force diagram shows the",
@@ -598,10 +598,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "ball thrown vertically up and caught",
   "stem": {
    "lines": [
     "A person threw a ball vertically up in the air and caught the ball a few seconds later.",
@@ -696,10 +696,10 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "motor lifting 50 000 kg",
   "stem": {
    "lines": [
     "A motor lifts a mass of 50 000 kg through a vertical height of 25 m.",
@@ -783,10 +783,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "Young modulus experiment measurements",
   "stem": {
    "lines": [
     "A student carries out an experiment to determine the Young modulus of copper.",
@@ -877,10 +877,10 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "Newton's third law pair properties",
   "stem": {
    "lines": [
     "Two forces make a Newton’s third law pair.",
@@ -968,10 +968,10 @@
   "totalMarks": 3,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "difficulty": "medium",
+  "difficultyNote": "stone projected horizontally from cliff, 3 marks",
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1087,10 +1087,10 @@
   "totalMarks": 6,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "falling-sphere viscosity determination, 6 marks",
   "stem": {
    "lines": [
     "A student determined the viscosity of a liquid using the falling-ball method."
@@ -1249,12 +1249,12 @@
   "number": 13,
   "type": "written",
   "totalMarks": 8,
-  "topic": "Forces & Newton's laws",
+  "topic": "Moments & equilibrium",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Forces",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Moments",
+  "difficulty": "hard",
+  "difficultyNote": "stone on step held by foot, principle of moments, 8 marks",
   "stem": {
    "lines": [
     "A builder is making a path using uniform rectangular stones. A stone is resting",
@@ -1519,10 +1519,10 @@
   "totalMarks": 7,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "metal part stress calculations, 7 marks",
   "stem": {
    "lines": [
     "An engineer is designing a metal part for a machine. The part is in the form of a",
@@ -1736,10 +1736,10 @@
   "totalMarks": 14,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "gymnast on trampoline: forces, spring stiffness, energy, 14 marks",
   "stem": {
    "lines": [
     "A gymnast bounces on a trampoline.",
@@ -1830,14 +1830,14 @@
         "path": "/home/z/my-project/pipeline/bank/wph11-2023-jan/figures/Q15_f17.png",
         "page": 17,
         "rect": [
-         130.1,
+         126.1,
          178.3,
          428.3,
          313.5
         ],
         "position": "before",
         "afterLine": 0,
-        "sha256": "f9d180860466ee6a38de4147ba41375b9c13db0dd74591d451745050c624cb28"
+        "sha256": "2010a5546d17020f929ff55c140eba1dae00374d71cf5038bf1d8ebc4704801a"
        }
       ]
      },
@@ -2023,12 +2023,12 @@
   "number": 16,
   "type": "written",
   "totalMarks": 10,
-  "topic": "Kinematics",
+  "topic": "Momentum",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Momentum",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "module separation by momentum conservation, rocket motor Newton's third law, 10 marks",
   "stem": {
    "lines": [
     "A spaceship is used to take astronauts and equipment to the International Space Station.",
@@ -2084,14 +2084,14 @@
       "path": "/home/z/my-project/pipeline/bank/wph11-2023-jan/figures/Q16_f19.png",
       "page": 20,
       "rect": [
-       133.0,
+       129.6,
        385.6,
-       462.2,
+       464.3,
        437.3
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "20d7ed4cdecd31a906ecc64ab510c2a0c8e7fd04778fae4f5440a0ceb4d1e098"
+      "sha256": "5045589335f331964e6ee8702edfa6a7ff460bd4d462e1c01516e1e4c0452c93"
      }
     ],
     "subparts": [],
@@ -2284,10 +2284,10 @@
   "totalMarks": 10,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "High Striker game energy transfers, 9 marks",
   "stem": {
    "lines": [
     "In a game called ‘High Striker’ a person hits a button with a hammer. This causes a",
@@ -2316,14 +2316,14 @@
       "path": "/home/z/my-project/pipeline/bank/wph11-2023-jan/figures/Q17_f20.png",
       "page": 22,
       "rect": [
-       203.8,
+       201.5,
        97.1,
-       383.0,
+       387.0,
        323.1
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "0dba66fdc2f53fda017bebaefc7cbe5e53b090fe34ce0a6d64be84e970a6ec2d"
+      "sha256": "29036f89ff0fe5aa75b7845fd7c6360c849fc5b55c725822b55ed9c127e999d5"
      }
     ],
     "subparts": [],
@@ -2512,10 +2512,10 @@
   "totalMarks": 12,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "object falling from boat to seabed, 9 marks",
   "stem": {
    "lines": [
     "An object of mass 35 kg fell from a boat to the seabed."
@@ -2605,14 +2605,14 @@
       "path": "/home/z/my-project/pipeline/bank/wph11-2023-jan/figures/Q18_f21.png",
       "page": 25,
       "rect": [
-       185.2,
+       183.5,
        269.2,
-       402.1,
+       405.1,
        435.2
       ],
       "position": "before",
       "afterLine": 2,
-      "sha256": "e2fbd44a3d3a658f18d573df6a4f36fd35a9397749f343a141e97ec2c053f376"
+      "sha256": "4b79da33a0d0b4343241a6cf321a0e468b7c4fb94b75074f47c92d56f2809101"
      }
     ],
     "subparts": [],

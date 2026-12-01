@@ -294,17 +294,17 @@
   {
    "check": "Q6_figure_sha",
    "ok": true,
-   "detail": "Q6_f3.png stored=4a10259ff351 actual=4a10259ff351"
+   "detail": "Q6_f3.png stored=f64de3837b3d actual=f64de3837b3d"
   },
   {
    "check": "Q6_figure_ink",
    "ok": true,
-   "detail": "Q6_f3.png ink=0.0284"
+   "detail": "Q6_f3.png ink=0.0282"
   },
   {
    "check": "Q6_figure_containment",
    "ok": true,
-   "detail": "rect=[155.4, 330.9, 443.5, 544.8] []"
+   "detail": "rect=[151.4, 330.9, 443.5, 544.8] []"
   },
   {
    "check": "Q6_no_artifacts",
@@ -384,7 +384,7 @@
   {
    "check": "Q8_figure_order",
    "ok": true,
-   "detail": "[(6, 139.7), (6, 334.6)]"
+   "detail": "[(6, 139.7), (6, 327.4)]"
   },
   {
    "check": "Q8_figure_file",
@@ -409,12 +409,12 @@
   {
    "check": "Q8_figure_sha",
    "ok": true,
-   "detail": "Q8_options.png stored=934b6249aa16 actual=934b6249aa16"
+   "detail": "Q8_options.png stored=8e8816bf09fe actual=8e8816bf09fe"
   },
   {
    "check": "Q8_figure_ink",
    "ok": true,
-   "detail": "Q8_options.png ink=0.0367"
+   "detail": "Q8_options.png ink=0.0354"
   },
   {
    "check": "Q8_figure_containment",
@@ -424,7 +424,7 @@
   {
    "check": "Q8_figure_containment",
    "ok": true,
-   "detail": "rect=[60.0, 334.6, 135.4, 483.5] []"
+   "detail": "rect=[60.0, 327.4, 135.4, 483.5] []"
   },
   {
    "check": "Q8_no_artifacts",
@@ -594,17 +594,17 @@
   {
    "check": "Q12_figure_sha",
    "ok": true,
-   "detail": "Q12_f9.png stored=09853b7e83eb actual=09853b7e83eb"
+   "detail": "Q12_f9.png stored=4512bfd5810f actual=4512bfd5810f"
   },
   {
    "check": "Q12_figure_ink",
    "ok": true,
-   "detail": "Q12_f9.png ink=0.1063"
+   "detail": "Q12_f9.png ink=0.1056"
   },
   {
    "check": "Q12_figure_containment",
    "ok": true,
-   "detail": "rect=[80.5, 426.1, 450.0, 755.7] []"
+   "detail": "rect=[80.5, 426.1, 454.0, 755.7] []"
   },
   {
    "check": "Q12_no_artifacts",
@@ -659,7 +659,7 @@
   {
    "check": "Q13_figure_sha",
    "ok": true,
-   "detail": "Q13_f11.png stored=8bb6f847e3c6 actual=8bb6f847e3c6"
+   "detail": "Q13_f11.png stored=f2683a457fdc actual=f2683a457fdc"
   },
   {
    "check": "Q13_figure_ink",
@@ -689,7 +689,7 @@
   {
    "check": "Q13_figure_containment",
    "ok": true,
-   "detail": "rect=[268.6, 131.7, 528.5, 283.4] []"
+   "detail": "rect=[264.6, 131.7, 528.5, 283.4] []"
   },
   {
    "check": "Q13_figure_containment",
@@ -784,17 +784,17 @@
   {
    "check": "Q15_figure_sha",
    "ok": true,
-   "detail": "Q15_f14.png stored=bf586ad8b503 actual=bf586ad8b503"
+   "detail": "Q15_f14.png stored=f467247113ca actual=f467247113ca"
   },
   {
    "check": "Q15_figure_ink",
    "ok": true,
-   "detail": "Q15_f14.png ink=0.0357"
+   "detail": "Q15_f14.png ink=0.0340"
   },
   {
    "check": "Q15_figure_containment",
    "ok": true,
-   "detail": "rect=[85.3, 163.2, 469.8, 335.8] []"
+   "detail": "rect=[85.3, 163.2, 472.7, 335.8] []"
   },
   {
    "check": "Q15_no_artifacts",
@@ -834,17 +834,17 @@
   {
    "check": "Q16_figure_sha",
    "ok": true,
-   "detail": "Q16_f15.png stored=d4f1a35b4bbc actual=d4f1a35b4bbc"
+   "detail": "Q16_f15.png stored=ca13ed6bae1b actual=ca13ed6bae1b"
   },
   {
    "check": "Q16_figure_ink",
    "ok": true,
-   "detail": "Q16_f15.png ink=0.5378"
+   "detail": "Q16_f15.png ink=0.5248"
   },
   {
    "check": "Q16_figure_containment",
    "ok": true,
-   "detail": "rect=[144.4, 261.9, 451.7, 381.0] []"
+   "detail": "rect=[140.4, 261.9, 455.7, 381.0] []"
   },
   {
    "check": "Q16_no_artifacts",
@@ -855,11 +855,6 @@
    "check": "Q16_has_content",
    "ok": true,
    "detail": ""
-  },
-  {
-   "check": "Q17_marks_sum",
-   "ok": false,
-   "detail": "parts=0+3 vs total=9"
   },
   {
    "check": "Q17_ms_linkage",
@@ -1034,7 +1029,7 @@
   {
    "check": "text_coverage",
    "ok": true,
-   "detail": "100.0% (0/255 rows missing)"
+   "detail": "100.0% (0/251 rows missing)"
   },
   {
    "check": "raster_coverage",
@@ -1052,6 +1047,9 @@
    "detail": "[]"
   }
  ],
- "warnings": [],
- "failCount": 1
+ "warnings": [
+  "Q2: topic drift machine=Work, energy & power verified=Forces & Newton's laws",
+  "Q9: topic drift machine=Kinematics verified=Work, energy & power"
+ ],
+ "failCount": 0
 }

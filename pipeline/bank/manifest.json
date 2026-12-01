@@ -2,7 +2,7 @@
  "schemaVersion": 3,
  "engineVersion": "3.0.0",
  "registry": "/home/z/my-project/src/lib/paper-registry.json",
- "builtAt": "2026-12-01T11:24:47.528755+00:00",
+ "builtAt": "2026-12-01T15:53:02.008700+00:00",
  "sessions": {
   "wph11-2020-jan": {
    "label": "January 2020",
@@ -12,10 +12,10 @@
    "unit": 1,
    "questions": 19,
    "totalMarks": 80,
-   "qaFails": 3,
-   "qaWarnings": 0,
-   "bankSha256": "c73cdc22f60aabd6b6b20aa82c793256d371d62cf3d61a5c75a1b087ee2ff829",
-   "figureCount": 23,
+   "qaFails": 0,
+   "qaWarnings": 6,
+   "bankSha256": "81df6c9ed1f290433dd00e478a9581b79523ea0dea6ba368b958f5b3756dfd82",
+   "figureCount": 25,
    "sources": {
     "qp": "d547291c3f4e226c5f9ccbc739853cccad16fd289a09a2b8817297302a9b0717",
     "ms": "ec7155f10c78ab516188fc26d63797a1285268c689efbc097df7c1fd9ed08f7d"
@@ -29,10 +29,10 @@
    "unit": 1,
    "questions": 19,
    "totalMarks": 80,
-   "qaFails": 2,
-   "qaWarnings": 0,
-   "bankSha256": "170225424f9d82e9894a3f9c3614129689da86ac15a02b1b97406270cbad0974",
-   "figureCount": 22,
+   "qaFails": 0,
+   "qaWarnings": 4,
+   "bankSha256": "6de93857f81d0d89fded0cc1b0b99a1edb7aae1d236c5bf5de4081d265d6b461",
+   "figureCount": 25,
    "sources": {
     "qp": "ce857ebe5766c2158c04a2cf039a31d68bdf364883aaf1533fb16d811b32d2d6",
     "ms": "4f6d9e6d0a1b3decb3ec772a289f954273e9f10aff9c4c906822a8f8e618b78a"
@@ -46,9 +46,9 @@
    "unit": 1,
    "questions": 18,
    "totalMarks": 80,
-   "qaFails": 3,
-   "qaWarnings": 4,
-   "bankSha256": "53dddaace4f4bb76d826daefde19ca8a1314b4bf548e4d3a41db5474948952f4",
+   "qaFails": 0,
+   "qaWarnings": 6,
+   "bankSha256": "75569466dd47be1f89455696e71010240a657a5cfc15ef7bd5b5064e94858256",
    "figureCount": 17,
    "sources": {
     "qp": "e2d5604438e650d2ed0086b1562230b7f4ffc87f56f809a530a15a2a1efab71f",
@@ -63,9 +63,9 @@
    "unit": 1,
    "questions": 18,
    "totalMarks": 80,
-   "qaFails": 1,
-   "qaWarnings": 0,
-   "bankSha256": "5e482a399f3169568bf53b1e34aff35e8b6f825d1e941a20fe6376a99069d791",
+   "qaFails": 0,
+   "qaWarnings": 4,
+   "bankSha256": "f311612e70b7a112a4d390428bb6481f36b0e24a76b590c0f49f1ec290f0b095",
    "figureCount": 17,
    "sources": {
     "qp": "dd6a300f8b5c05d6e140ca0df70728cb2160b4d68b761e0f10f9770c3071c48f",
@@ -80,9 +80,9 @@
    "unit": 1,
    "questions": 19,
    "totalMarks": 80,
-   "qaFails": 5,
-   "qaWarnings": 0,
-   "bankSha256": "7ab94dae02971ce5ac871d37486ea6d83991b907ae744358e128477df6aeabd0",
+   "qaFails": 0,
+   "qaWarnings": 3,
+   "bankSha256": "862f0260ce0da910186a3ac17fde48b8164971ffcea688726ec3159f34cec6be",
    "figureCount": 24,
    "sources": {
     "qp": "6b5a4d394216175a7e738b88f950aa24c7febcfc281eb9af717a3b0c897b6a05",
@@ -97,10 +97,10 @@
    "unit": 1,
    "questions": 18,
    "totalMarks": 80,
-   "qaFails": 4,
-   "qaWarnings": 0,
-   "bankSha256": "8e4b4e1168a6693a1178ef76b4933f8c4c924b1baff6ae59baceaf123c8d0fa7",
-   "figureCount": 24,
+   "qaFails": 0,
+   "qaWarnings": 2,
+   "bankSha256": "2a7282ea6763f2b5fda7742fcb4e090870c91d264710f8a9d59c09350e816151",
+   "figureCount": 23,
    "sources": {
     "qp": "e1bb9daf6f74536ce1f25dc1e98f7cd40bc51a4c29112c59c9ad809672037e94",
     "ms": "8b61c7c10795a98bba21453aa5df2a56ccad609842c14f295b8976ae0de3af1c"
@@ -114,10 +114,10 @@
    "unit": 1,
    "questions": 19,
    "totalMarks": 80,
-   "qaFails": 3,
-   "qaWarnings": 0,
-   "bankSha256": "269d3a3d9aa033d1cd85de8d6aee8acc4238bf923b1cc056534bdc2071542fb1",
-   "figureCount": 23,
+   "qaFails": 0,
+   "qaWarnings": 4,
+   "bankSha256": "ea9f7d11a9ac222e3ec1ecb16b71fc67c8ee729c47872e74608c396613307999",
+   "figureCount": 25,
    "sources": {
     "qp": "93488a2e7960a9d62d1fb3f913940cdb7b0efb4883fc378890d95733528a1e66",
     "ms": "86f39d50a5af22c0c5f2e203105527a01ca46ea7c7dd275938b32d6ed01565c8"
@@ -131,9 +131,9 @@
    "unit": 1,
    "questions": 19,
    "totalMarks": 80,
-   "qaFails": 1,
-   "qaWarnings": 0,
-   "bankSha256": "bbd8d773993d88e3b103de9ec4d980de5c3d3a1295c2f269d6875e28c03cae82",
+   "qaFails": 0,
+   "qaWarnings": 2,
+   "bankSha256": "314def2e6b703f569a213ca6d9455799ec84b582798e76f15c07ee6420b80bdd",
    "figureCount": 19,
    "sources": {
     "qp": "4ceab1a342e4b16df852dc0de4337bf4507e87fbe2be23684e1300ae48dc80e0",
@@ -149,8 +149,8 @@
    "questions": 18,
    "totalMarks": 80,
    "qaFails": 0,
-   "qaWarnings": 0,
-   "bankSha256": "2cbac6602a8c478b1d95eabdd4fa1e2eac1af37e79821f984d875357c6cd14be",
+   "qaWarnings": 4,
+   "bankSha256": "7af13f36566274db58a55f9dbf19e73f0fea172467440e16813006d177872332",
    "figureCount": 21,
    "sources": {
     "qp": "20889c0507de8ea98c26a589a2dfd4eecd0ea4baf56abdeb3f19c061d32a2f74",
@@ -165,10 +165,10 @@
    "unit": 1,
    "questions": 20,
    "totalMarks": 80,
-   "qaFails": 2,
-   "qaWarnings": 5,
-   "bankSha256": "88add473897a522ea7d31ce1ef6c1e9188c697b0805b5c2dfd8063fce9b6aa52",
-   "figureCount": 21,
+   "qaFails": 0,
+   "qaWarnings": 1,
+   "bankSha256": "a636edb306c7ae21bb6cd91d5aac7a91e3a2d4d601fa7a0d5eb450ef9dd705d4",
+   "figureCount": 23,
    "sources": {
     "qp": "42c7d5c8ce44b6ca829be081f475200e3b00917565974ed9ad610be4d8d22d8b",
     "ms": "f7e35d6debf4316da9ede1be46eb6306bc2f71fdb4db869b962a9dccfbe9d2a5"
@@ -183,8 +183,8 @@
    "questions": 18,
    "totalMarks": 80,
    "qaFails": 0,
-   "qaWarnings": 0,
-   "bankSha256": "02e5025fba220a4c98cfa1c6adf67f37122406abde77f415d0a96b10597edb53",
+   "qaWarnings": 2,
+   "bankSha256": "2679bb519fde423e8aec426344572dd5689eb5353461d020a9326f5c0a0b89c6",
    "figureCount": 23,
    "sources": {
     "qp": "a6c305809ded99f735f5cecb4ad82ff126b3ba09eeb726cb7faa70b21e811988",
@@ -201,7 +201,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 3,
-   "bankSha256": "c83d43ad1dbd08b3b08cde9d021353e0e4fe46af3ffa0fd87ac21b96af588088",
+   "bankSha256": "33b14e2b180ae52fb51f8a754954587cccc67e7e2eedaf9df3a9909c25dae322",
    "figureCount": 28,
    "sources": {
     "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
@@ -218,7 +218,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 4,
-   "bankSha256": "41c742084e9664dcb3297ba522925072cd2f005022fc729e7f69c08a1aff3b31",
+   "bankSha256": "a1fd12fb311cb1a90064c14fcd931bd55278cd106cbfd6efbf5aab76d2be2cf7",
    "figureCount": 21,
    "sources": {
     "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
@@ -235,7 +235,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 7,
-   "bankSha256": "8a2ec8c05a095eab20364924e3286af2d4d054cb8a20bdeed9be2bccc7904b35",
+   "bankSha256": "1fd24227366b89175e17a178d2a732a5d6ef4aeda6b9a33a34a9a163ff8d4144",
    "figureCount": 23,
    "sources": {
     "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
@@ -252,7 +252,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 4,
-   "bankSha256": "07d06112001d40a138c13180d0473056976439cb308504d0e6a49c301876df4f",
+   "bankSha256": "dbc4d7e34b3e314a81d1c58edfeea9566b144b005d5eee0b55681b56c4e21d40",
    "figureCount": 22,
    "sources": {
     "qp": "dc2aacfb50b5cb1dc50b9cec49c9e170f10189c11f0eab9e60488d9d6c92afcc",
@@ -269,7 +269,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 5,
-   "bankSha256": "c118fba9f585a8e251bdac343441304a27739b2f13aa9bd6012f0277c80f0d12",
+   "bankSha256": "ba00d98457767b18785745aa75a63c8ebe395fe99c24bce66006bc4ef859663e",
    "figureCount": 29,
    "sources": {
     "qp": "6886a27ca576aa25fb31dfdd5822ebdbbaa96fc52c190bd48e0cbd6e5cb06d20",

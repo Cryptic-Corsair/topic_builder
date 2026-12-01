@@ -16,10 +16,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "area under velocity-time graph",
   "stem": {
    "lines": [
     "Which of the following quantities is given by the area under a velocity-time graph?"
@@ -102,12 +102,12 @@
   "number": 2,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Work, energy & power",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Work, Energy & Power",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "vector quantity classification",
   "stem": {
    "lines": [
     "Which of the following quantities is a vector?"
@@ -192,10 +192,10 @@
   "totalMarks": 1,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "conditions for Stokes' law",
   "stem": {
    "lines": [
     "Which of the following best describes the situations in which Stokes’ Law applies for",
@@ -281,10 +281,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "car acceleration graph",
   "stem": {
    "lines": [
     "A car accelerated along a straight road. The graph shows how the acceleration of the car",
@@ -380,10 +380,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "descriptions of wire material properties",
   "stem": {
    "lines": [
     "A sample of a material is in the form of a wire. The material has a large value of the",
@@ -472,10 +472,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "rubber band force-extension graph areas",
   "stem": {
    "lines": [
     "A rubber band is initially stretched by an increasing force. When the force is gradually",
@@ -494,14 +494,14 @@
      "path": "/home/z/my-project/pipeline/bank/wph11-2022-oct/figures/Q6_f3.png",
      "page": 4,
      "rect": [
-      155.4,
+      151.4,
       330.9,
       443.5,
       544.8
      ],
      "position": "before",
      "afterLine": 3,
-     "sha256": "4a10259ff35184d661c3587975432463ed0d7384efc1a6550c67438103793b86"
+     "sha256": "f64de3837b3dd92c5a0071632e3e12276f97c81e7e1f44477500ca8d24183223"
     }
    ]
   },
@@ -582,10 +582,10 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "two forces at a point",
   "stem": {
    "lines": [
     "Two forces, X and Y, act at a point.",
@@ -668,10 +668,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "elastic energy of a spring",
   "stem": {
    "lines": [
     "When a certain spring is stretched by a tensile force F, the elastic energy stored in the",
@@ -706,12 +706,12 @@
    "page": 6,
    "rect": [
     60.0,
-    334.6,
+    327.4,
     135.4,
     483.5
    ],
    "position": "after",
-   "sha256": "934b6249aa163c33941248a0037607aae4ca646149b12258be9994ec05ff9369"
+   "sha256": "8e8816bf09fece417612fb58ff0a973b58497c9bf25c4c004629047c698fe0f8"
   },
   "parts": [],
   "ms": {
@@ -769,12 +769,12 @@
   "number": 9,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Work, energy & power",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "medium",
+  "difficultyNote": "equal kinetic energies, speed ratio from 1/2 mv2",
   "stem": {
    "lines": [
     "A proton and an electron have equal kinetic energies. The speed of the proton is v.",
@@ -858,10 +858,10 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "pump output power and efficiency",
   "stem": {
    "lines": [
     "An electric pump has an output power of 25 kW and an efficiency of 52%.",
@@ -943,10 +943,10 @@
   "totalMarks": 5,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "difficulty": "medium",
+  "difficultyNote": "motor boat with constant horizontal force, 5 marks",
   "stem": {
    "lines": [
     "The engine of a motor boat provides a constant horizontal force. As the velocity of the",
@@ -1118,10 +1118,10 @@
   "totalMarks": 7,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "Young modulus experiment, 7 marks",
   "stem": {
    "lines": [
     "A student carried out an experiment to determine the Young modulus of constantan.",
@@ -1181,12 +1181,12 @@
         "rect": [
          80.5,
          426.1,
-         450.0,
+         454.0,
          755.7
         ],
         "position": "before",
         "afterLine": 0,
-        "sha256": "09853b7e83eb96f22ce1de8233aa8419eecdd285cec5ba8766d25079d697a103"
+        "sha256": "4512bfd5810f04d7a6836658c6c2f065bb8c144091d8190cd08954eba2b20c0a"
        }
       ]
      },
@@ -1332,10 +1332,10 @@
   "totalMarks": 7,
   "topic": "Moments & equilibrium",
   "topicMachine": "Moments & equilibrium",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Moments",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "wheelbarrow equilibrium, 7 marks",
   "stem": {
    "lines": [
     "A woman supports a stationary wheelbarrow by exerting an upward force P on the",
@@ -1377,14 +1377,14 @@
       "path": "/home/z/my-project/pipeline/bank/wph11-2022-oct/figures/Q13_f11.png",
       "page": 12,
       "rect": [
-       268.6,
+       264.6,
        131.7,
        528.5,
        283.4
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "8bb6f847e3c6ea0488d2514896f033265e585151127b0962c3e8d71e27de74d8"
+      "sha256": "f2683a457fdc6d59d7d3549b619e278f457279f5f98b096cfdefbce63ed48a2b"
      }
     ],
     "subparts": [],
@@ -1533,10 +1533,10 @@
   "totalMarks": 10,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "balloon held by string, force reasoning, 7 marks",
   "stem": {
    "lines": [
     "A child is holding a balloon by a string, as shown. The balloon contains helium gas.",
@@ -1701,38 +1701,23 @@
   "totalMarks": 7,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "ball thrown towards wall and rebound, 7 marks",
   "stem": {
    "lines": [
     "A boy was throwing a ball towards a wall. The wall was 5.00 m from the boy. The top of",
     "the wall was 3.00 m above the point where the boy released the ball.",
     "The boy tried to throw the ball over the wall but sometimes the ball hit the wall.",
     "In one attempt, the boy threw the ball with an initial velocity of 9.70 m s^{–1} at an angle to",
-    "the horizontal of 49.0°, as shown.",
-    "NOT TO SCALE"
+    "the horizontal of 49.0°, as shown."
    ],
    "paraBreaks": [
     2,
     3
    ],
-   "figures": [
-    {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2022-oct/figures/Q15_f14.png",
-     "page": 16,
-     "rect": [
-      85.3,
-      163.2,
-      469.8,
-      335.8
-     ],
-     "position": "before",
-     "afterLine": 5,
-     "sha256": "bf586ad8b5039a820faf97b1de7cbf163508df874f146e1c1b079ed81a6f86be"
-    }
-   ]
+   "figures": []
   },
   "options": [],
   "optionsFigure": null,
@@ -1745,7 +1730,21 @@
      "Show that the ball travelled the distance to the wall in about 0.8 s."
     ],
     "paraBreaks": [],
-    "figures": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2022-oct/figures/Q15_f14.png",
+      "page": 16,
+      "rect": [
+       85.3,
+       163.2,
+       472.7,
+       335.8
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "f467247113cada466ef3e9f7443e3493cf0f26c581bc0a8454c55254c9017657"
+     }
+    ],
     "subparts": [],
     "msLabels": [
      "15(a)"
@@ -1881,10 +1880,10 @@
   "totalMarks": 7,
   "topic": "Momentum",
   "topicMachine": "Momentum",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Momentum",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "speed skating collisions, 7 marks",
   "stem": {
    "lines": [
     "Speed skating on ice is an Olympic sport. Collisions between skaters sometimes occur."
@@ -1935,15 +1934,15 @@
       "path": "/home/z/my-project/pipeline/bank/wph11-2022-oct/figures/Q16_f15.png",
       "page": 18,
       "rect": [
-       144.4,
+       140.4,
        261.9,
-       451.7,
+       455.7,
        381.0
       ],
       "position": "before",
       "afterLine": 1,
       "credit": "(Source: © sportpoint/Shutterstock)",
-      "sha256": "d4f1a35b4bbcfbdd6c9c5f0190ff8c02a5ad98af75cbb8fe9eb042b131ee96dc"
+      "sha256": "ca13ed6bae1b8bf003e1748145da6e240bffc0cbc1044ab656fd2926cca00701"
      }
     ],
     "subparts": [],
@@ -2087,10 +2086,10 @@
   "totalMarks": 9,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "foraminifera terminal velocity, Stokes' law, 9 marks",
   "stem": {
    "lines": [
     "Foraminifera, known as ‘forams’, are small sea creatures with shells."
@@ -2143,12 +2142,11 @@
      },
      {
       "label": "ii",
-      "marks": null,
+      "marks": 2,
       "lines": [
        "Calculate the terminal velocity of this foram.",
        "diameter of foram = 9.2 × 10^{–4} m",
        "viscosity of seawater = 1.41 × 10^{–3} Pa s",
-       ". | (2)",
        "Terminal velocity ="
       ],
       "paraBreaks": [
@@ -2164,13 +2162,12 @@
    },
    {
     "label": "b",
-    "marks": null,
+    "marks": 4,
     "qwc": false,
     "lines": [
      "As the forams sink deeper into the sea, the temperature of the water becomes lower.",
      "Discuss how the terminal velocities of forams change as they sink deeper into",
-     "the sea.",
-     ". | (4)"
+     "the sea."
     ],
     "paraBreaks": [
      1
@@ -2313,10 +2310,10 @@
   "totalMarks": 9,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "railway engine free-body diagram, Newton's third law, 9 marks",
   "stem": {
    "lines": [
     "A railway engine is pushing a truck along horizontal rails at a constant velocity,",
@@ -2507,10 +2504,10 @@
   "totalMarks": 9,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "cyclist up slope at constant speed, 9 marks",
   "stem": {
    "lines": [
     "A cyclist is moving up a slope at a constant speed. The angle of the slope to the",

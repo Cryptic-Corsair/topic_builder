@@ -16,10 +16,10 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "SI base units of power (kg m2 s-3)",
   "stem": {
    "lines": [
     "Which of the following quantities has the SI base units kg m^{2} s^{−3}?"
@@ -102,12 +102,12 @@
   "number": 2,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Work, energy & power",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Work, Energy & Power",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "gravitational field strength = force per unit mass",
   "stem": {
    "lines": [
     "Which of the following statements describes the gravitational field strength acting on a",
@@ -193,22 +193,34 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "velocity vectors; direction of change in velocity",
   "stem": {
    "lines": [
     "The diagrams below show the velocity of an object before and after a force is applied.",
     "The magnitude of the velocity did not change.",
-    "before | after",
     "Which of the following arrows represents the direction of the change in velocity?"
    ],
    "paraBreaks": [
-    1,
-    3
+    1
    ],
-   "figures": []
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q3_f1.png",
+     "page": 3,
+     "rect": [
+      226.2,
+      126.5,
+      364.8,
+      211.3
+     ],
+     "position": "before",
+     "afterLine": 2,
+     "sha256": "7cca0821aac4c2cb6e27ff64805cacf56671ecb86989cc8deaa0f4dcb20e52d3"
+    }
+   ]
   },
   "options": [],
   "optionsFigure": {
@@ -216,12 +228,12 @@
    "page": 3,
    "rect": [
     60.0,
-    314.2,
+    275.1,
     545.0,
     434.6
    ],
    "position": "after",
-   "sha256": "6f569232abd0a8b9139741887864e26e0c2a56ea5a47b8c9cc97bb7de770c6bf"
+   "sha256": "dc163ed596650abb9ef09993c800588d14261eb7587d92de4bf50a7a6278b8b8"
   },
   "parts": [],
   "ms": {
@@ -279,12 +291,12 @@
   "number": 4,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Mechanics (general)",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Mechanics (general)",
-  "topicSource": "machine",
-  "specArea": "Mechanics (general)",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "easy",
+  "difficultyNote": "resultant force on vertically projected ball with drag",
   "stem": {
    "lines": [
     "A ball of mass m is projected vertically upwards. An air resistance F acts on the ball at",
@@ -373,10 +385,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "displacement comparison from motion graph",
   "stem": {
    "lines": [
     "Two objects P and Q are at the same position at time t = 0 s. The graphs show how the",
@@ -386,17 +398,17 @@
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q5_f2.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q5_f3.png",
      "page": 4,
      "rect": [
-      130.5,
+      126.5,
       289.5,
-      466.0,
+      470.0,
       418.2
      ],
      "position": "before",
      "afterLine": 2,
-     "sha256": "55c7927595350284cae87f5d2b86d4ffd37ea92a6e5c7e967aad635a8b586816"
+     "sha256": "ded5bdbb88c6360f187b7c3a9d6d68b2403a33476b1fa7efb2948b63112d5973"
     }
    ]
   },
@@ -477,10 +489,10 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "horizontal launch, time to fall",
   "stem": {
    "lines": [
     "A ball is travelling horizontally at a speed of 7.0 m s^{−1}. The ball hits a vertical wall and",
@@ -562,12 +574,12 @@
   "number": 7,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Momentum",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
-  "difficulty": "easy",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Momentum",
+  "difficulty": "medium",
+  "difficultyNote": "collision of trolleys m and 3m; conservation reasoning",
   "stem": {
    "lines": [
     "Trolleys X and Y of masses m and 3m respectively are travelling at the same speed",
@@ -577,7 +589,7 @@
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q7_f4.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q7_f5.png",
      "page": 5,
      "rect": [
       174.0,
@@ -668,10 +680,10 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
-  "difficultyNote": "",
+  "difficultyNote": "motor efficiency raising a load",
   "stem": {
    "lines": [
     "A motor with an efficiency of 68% is used to raise a load of 350 N through a height of 25 m.",
@@ -753,10 +765,10 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "wire under increasing force",
   "stem": {
    "lines": [
     "A length of steel wire is fixed at one end. An increasing force is applied to the other end",
@@ -766,7 +778,7 @@
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q9_f6.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q9_f7.png",
      "page": 6,
      "rect": [
       224.5,
@@ -788,10 +800,10 @@
     60.0,
     538.5,
     497.2,
-    654.6
+    655.1
    ],
    "position": "after",
-   "sha256": "ae95f4db329f13a756e834a24df2228e3252f36268b36201f60ca0d64f4eb6e8"
+   "sha256": "94d40de26d0ab8daf88231c02dc38b37a00520d1ce7a2eb9f9c12bfe0d1483e3"
   },
   "parts": [],
   "ms": {
@@ -849,12 +861,12 @@
   "number": 10,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Materials — fluids",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Materials — Fluids",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "v-t graph of object falling through liquid; drag increases",
   "stem": {
    "lines": [
     "Some students were shown a velocity-time graph for the motion of an object falling",
@@ -867,7 +879,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q10_f8.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q10_f9.png",
      "page": 7,
      "rect": [
       245.7,
@@ -958,16 +970,16 @@
   "totalMarks": 5,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "free-fall measurement of g; sketch of expected graph",
   "stem": {
    "lines": [],
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q11_f9.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q11_f10.png",
      "page": 8,
      "rect": [
       169.5,
@@ -977,6 +989,18 @@
      ],
      "position": "before",
      "sha256": "86cbb15f1d0e9722f24c9ea3dfc0c56e23fdbee643713ed1e15ca65b67eee2e4"
+    },
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q11_f11.png",
+     "page": 8,
+     "rect": [
+      236.9,
+      367.3,
+      357.9,
+      470.0
+     ],
+     "position": "after",
+     "sha256": "66078bbe6b90b2ec8279690f5514119fe732f74aaa9c02c3661316d669d0458c"
     }
    ]
   },
@@ -1037,7 +1061,7 @@
       },
       {
        "text": "Straight line through origin. Correct method to determine g using their graph.",
-       "marks": 1,
+       "marks": 5,
        "guidance": [],
        "example": false,
        "image": null
@@ -1084,10 +1108,10 @@
   "totalMarks": 6,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "Stokes' law viscosity",
   "stem": {
    "lines": [
     "Stokes’ law can be used to determine the magnitude of the viscous drag for small,",
@@ -1199,10 +1223,24 @@
        "image": null
       },
       {
-       "text": "e.g. D = (-) 7.8 x 10^{-3} (N) • Comparison leading to valid conclusion from candidate’s calculation. e.g. F = 2.5 x 10^{-5} N ≠ Dor v = 155 m s^{-1} ≠ 0.5 m s^{-1}et al. Example of calculation W = 9.1 × 10^{−}^{4} kg × 9.81 N kg^{−}^{1} = 9.0 × 10^{−}^{3} N ΣF= 9.0 × 10^{−}^{3} N − 1.1 × 10^{−}^{3} N − drag = 0 Drag = (−) 7.9 × 10^{−}^{3} N F = 6 ×π×3.0 × 10^{−}^{3} m×8.9 × 10^{−}^{4} Pa s×0.50 m s^{−}^{1} F = 2.5 × 10^{−}^{5} N",
+       "text": "e.g. D = (-) 7.8 x 10^{-3} (N) • Comparison leading to valid conclusion from candidate’s calculation. e.g. F = 2.5 x 10^{-5} N ≠ Dor v = 155 m s^{-1} ≠ 0.5 m s^{-1}et al.",
        "marks": 1,
        "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Example of calculation W = 9.1 × 10^{−}^{4} kg × 9.81 N kg^{−}^{1} = 9.0 × 10^{−}^{3} N ΣF= 9.0 × 10^{−}^{3} N − 1.1 × 10^{−}^{3} N − drag = 0 Drag = (−) 7.9 × 10^{−}^{3} N F = 6 ×π×3.0 × 10^{−}^{3} m×8.9 × 10^{−}^{4} Pa s×0.50 m s^{−}^{1}",
+       "marks": null,
+       "guidance": [],
        "example": true,
+       "image": null
+      },
+      {
+       "text": "F = 2.5 × 10^{−}^{5} N",
+       "marks": 5,
+       "guidance": [],
+       "example": false,
        "image": null
       }
      ],
@@ -1245,12 +1283,12 @@
   "number": 13,
   "type": "written",
   "totalMarks": 6,
-  "topic": "Kinematics",
+  "topic": "Moments & equilibrium",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Moments",
   "difficulty": "medium",
-  "difficultyNote": "",
+  "difficultyNote": "centre of gravity, contact forces, toppling of a book on a shelf",
   "stem": {
    "lines": [
     "A book of length l and weight W is positioned on a shelf as shown."
@@ -1271,7 +1309,7 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q13_f10.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q13_f12.png",
       "page": 10,
       "rect": [
        184.0,
@@ -1297,15 +1335,15 @@
      "There are contact forces at the two positions where the book touches the shelf.",
      "The book is moved a distance x to the right as shown.",
      "The magnitude of the contact force R varies with x.",
-     "Sketch on the axes below the variation of R with x between 0 and l . You should",
-     "mark the maximum value of R onto the axes. | 2"
+     "Sketch on the axes below the variation of R with x between 0 and l/2 . You should",
+     "mark the maximum value of R onto the axes."
     ],
     "paraBreaks": [
      1
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q13_f11.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q13_f13.png",
       "page": 10,
       "rect": [
        214.9,
@@ -1325,26 +1363,25 @@
    },
    {
     "label": "c",
-    "marks": null,
+    "marks": 2,
     "qwc": false,
     "lines": [
-     "Explain why the book will not remain on the shelf if x > l .",
-     "2 | (2)"
+     "Explain why the book will not remain on the shelf if x > l ."
     ],
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q13_f12.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q13_f14.png",
       "page": 10,
       "rect": [
        207.3,
        601.9,
-       387.9,
+       391.9,
        784.7
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "6487e1e4de981c8c47e10dc397d46b052cda586606e143d89d480be0697250cb"
+      "sha256": "263b086969a53ed6dd18e87ad2332dc7c8f093a8cdb8184d8de6a0fc1d61bfcd"
      }
     ],
     "subparts": [],
@@ -1430,7 +1467,7 @@
       },
       {
        "text": "Or No anticlockwise moment to balance moment of weight.",
-       "marks": 1,
+       "marks": 2,
        "guidance": [],
        "example": false,
        "image": null
@@ -1477,37 +1514,37 @@
   "totalMarks": 6,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "level question: stress-strain graphs of concrete with glue capsules",
   "stem": {
    "lines": [],
    "paraBreaks": [],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q14_f13.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q14_f15.png",
      "page": 12,
      "rect": [
-      126.5,
+      122.5,
       125.1,
-      469.4,
+      473.4,
       264.3
      ],
      "position": "before",
-     "sha256": "ab908a41e2a2b57aa135080a0915d8faf2fdef23e0ebc70bed1c49944bd3ad3e"
+     "sha256": "cf1c99701d2fb61b53362e67790758eac0074eb4b7909b1b1a75b8b9127facba"
     },
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q14_f14.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q14_f16.png",
      "page": 12,
      "rect": [
-      105.7,
+      101.7,
       345.9,
       485.1,
       502.6
      ],
      "position": "before",
-     "sha256": "cacb8cb2da402e64c705457e0b42e7bc402a4f822b7a5032387cd2e959ed8fc5"
+     "sha256": "8350c86c72ffdee97a6bce71886c6cf689869a94b66d5405b41af0190e377831"
     }
    ]
   },
@@ -1543,14 +1580,40 @@
   "ms": {
    "total": 6,
    "correctOption": null,
-   "rows": []
+   "rows": [
+    {
+     "label": "14",
+     "marks": null,
+     "markingPoints": [
+      {
+       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content and IC points lines of reasoning. / IC mark Max linkage | Max final _{6} | _{4} | mark available _{2} | mark _{6} 5/4 3 / 3 2/1 | 5/4 3/2 2 / 2 1/0 | 3/2 1/0 1 / 0 0/0 | 1/0 Number of marks awarded for structure of answer and sustained line of reasoning Answer shows a coherent and logical structure with | 2 linkages and fully sustained lines of reasoning demonstrated throughout Answer is partially structured with some linkages and | 1 lines of reasoning Answer has no linkages between points and is | 0 unstructured Indicative content • No change in properties at low strain/stress. Or A change in properties after a certain point/stress. • Energy absorbed by capsule concrete can be greater than plain concrete. • Area under graph for capsule concrete greater. • (At greater stress) capsule concrete is stiffer Or (at greater stress) capsule concrete has greater Young Modulus. • Graph is steeper for capsule concrete (at high stress) Or ratio of stress to strain is greater (at high stress). • Maximum stress/force greater for capsule concrete",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Or capsule concrete is stronger.",
+       "marks": 6,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      10
+     ]
+    }
+   ]
   },
   "provenance": {
    "qpPages": [
     12,
     13
    ],
-   "msPages": [],
+   "msPages": [
+    10
+   ],
    "sourceFiles": {
     "qp": "IAL/physics/U1/2020-jan/qp.pdf",
     "ms": "IAL/physics/U1/2020-jan/ms.pdf"
@@ -1578,10 +1641,10 @@
   "totalMarks": 8,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "bouncing ball velocity-time graph, 8 marks",
   "stem": {
    "lines": [
     "A ball falls through a vertical height of 0.60 m before bouncing at point A on a ramp,",
@@ -1603,7 +1666,7 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q15_f15.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q15_f17.png",
       "page": 14,
       "rect": [
        92.4,
@@ -1654,7 +1717,7 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q15_f16.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q15_f18.png",
       "page": 15,
       "rect": [
        92.4,
@@ -1880,12 +1943,12 @@
   "number": 16,
   "type": "written",
   "totalMarks": 9,
-  "topic": "Kinematics",
+  "topic": "Momentum",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Momentum",
+  "difficulty": "hard",
+  "difficultyNote": "popcorn kernel: projectile height/speed then momentum of steam ejection",
   "stem": {
    "lines": [
     "Popcorn kernels contain water. When heated, the water turns to steam. The kernel ‘pops’",
@@ -1908,7 +1971,7 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q16_f17.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q16_f19.png",
       "page": 16,
       "rect": [
        101.5,
@@ -1921,7 +1984,7 @@
       "sha256": "aa64a0706b01781ed04830cd9ff9da013fc6da1dd05e46750dff57390464a11b"
      },
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q16_f18.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q16_f20.png",
       "page": 16,
       "rect": [
        320.3,
@@ -2160,8 +2223,15 @@
        "image": null
       },
       {
-       "text": "• v = (–) 9.2 m s^{-1} × 1.5 m s^{−}^{1}) + (0.0154 g ×v) −0.0946 g × 1.5 m s^{−1} 0.0154 g = −9.21 m s^{−}^{1}",
+       "text": "• v = (–) 9.2 m s^{-1} × 1.5 m s^{−}^{1}) + (0.0154 g ×v) −0.0946 g × 1.5 m s^{−1} 0.0154 g",
        "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "= −9.21 m s^{−}^{1}",
+       "marks": 4,
        "guidance": [],
        "example": false,
        "image": null
@@ -2209,37 +2279,34 @@
   "totalMarks": 9,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "elastic cord force-extension and energy",
   "stem": {
    "lines": [
     "An elastic cord was fixed between the end of an air track and a glider.",
     "The glider was pulled to the right, giving the elastic cord an extension Δ x as shown.",
-    "original length | light gate connected",
-    "elastic cord",
     "The glider was released, and it moved to the left. A light gate was used to measure the",
     "maximum velocity of the glider. This was repeated for different values of Δ x.",
     "A student obtained the following results."
    ],
    "paraBreaks": [
-    2,
-    6
+    4
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q17_f19.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q17_f21.png",
      "page": 18,
      "rect": [
-      54.8,
-      108.9,
-      536.5,
+      55.5,
+      94.9,
+      540.5,
       201.9
      ],
      "position": "before",
-     "afterLine": 3,
-     "sha256": "eb74454a4d2e5788f441304a463870d65d91916665d944f990b1eb1ad3ba1d0c"
+     "afterLine": 2,
+     "sha256": "1e64631213423478ca4b8c1397efdc1f813a82c9f3cd4585c00294e8b4dc3ab9"
     }
    ]
   },
@@ -2257,7 +2324,7 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q17_f20.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q17_f22.png",
       "page": 18,
       "rect": [
        187.3,
@@ -2340,8 +2407,22 @@
        "image": null
       },
       {
-       "text": "• Elastic PE is transferred into kinetic energy Or E_{el} = E_{k} • ½ m v^{2} = ½ k Δx^{2} • States that m and k are constant so v∝ Δx. Or States that = ට k / m ∆x .",
+       "text": "• Elastic PE is transferred into kinetic energy",
        "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Or E_{el} = E_{k} • ½ m v^{2} = ½ k Δx^{2} • States that m and k are constant so v∝ Δx.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Or States that = ට k / m ∆x .",
+       "marks": 4,
        "guidance": [],
        "example": false,
        "image": null
@@ -2377,10 +2458,17 @@
        "image": null
       },
       {
-       "text": "• k in range 22 – 26 N m^{-1} Example of calculation Gradient 4.8 m s^{−1}− 2.2 m s^{−1} / 0.30 m = 8.67 (s^{−}^{1}) k = mass × gradient^{2} k = 3.0 × 10^{−}^{1} kg × (8.67 s^{−}^{1})^{2} k = 22.6 N m^{−}^{1}",
+       "text": "• k in range 22 – 26 N m^{-1} Example of calculation Gradient 4.8 m s^{−1}− 2.2 m s^{−1} / 0.30 m = 8.67 (s^{−}^{1}) k = mass × gradient^{2} k = 3.0 × 10^{−}^{1} kg × (8.67 s^{−}^{1})^{2}",
        "marks": 1,
        "guidance": [],
        "example": true,
+       "image": null
+      },
+      {
+       "text": "k = 22.6 N m^{−}^{1}",
+       "marks": 3,
+       "guidance": [],
+       "example": false,
        "image": null
       }
      ],
@@ -2455,10 +2543,10 @@
   "totalMarks": 9,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
-  "difficultyNote": "",
+  "difficultyNote": "Young modulus experiment",
   "stem": {
    "lines": [
     "A student carried out an experiment to determine the Young modulus of copper.",
@@ -2508,7 +2596,7 @@
       "paraBreaks": [],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q18_f21.png",
+        "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q18_f23.png",
         "page": 20,
         "rect": [
          155.4,
@@ -2667,7 +2755,7 @@
       },
       {
        "text": "Young modulus the same.",
-       "marks": 1,
+       "marks": 2,
        "guidance": [],
        "example": false,
        "image": null
@@ -2714,10 +2802,10 @@
   "totalMarks": 12,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "hard",
+  "difficultyNote": "sphere in water: FBD, upthrust, Newton's third law, density",
   "stem": {
    "lines": [
     "A student used the apparatus shown to investigate the forces acting on a uniform,",
@@ -2739,17 +2827,17 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q19_f22.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q19_f24.png",
       "page": 22,
       "rect": [
-       167.1,
+       163.1,
        101.3,
        428.2,
        248.1
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "662ffc82cc05bc1918140962e0a07fd2d7fc593f983f776d7c31bf97601ffe82"
+      "sha256": "5c86f9f8b906876b65308df7a183f6cfa48b3f76581d7da87752ce2fa4e31bd5"
      }
     ],
     "subparts": [],
@@ -2778,17 +2866,17 @@
       "paraBreaks": [],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q19_f23.png",
+        "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q19_f25.png",
         "page": 22,
         "rect": [
-         103.5,
+         87.6,
          527.4,
-         493.2,
+         507.7,
          637.4
         ],
         "position": "before",
         "afterLine": 0,
-        "sha256": "6754c03b373cbfbaca20e3f7bea3e3a362db79f43616af80f6df32b4f82df3f8"
+        "sha256": "b302e03ec6b66bd7f49ad220a456d6276655e2184086f1d0fdec4317c6b8f395"
        }
       ]
      },
@@ -2887,8 +2975,15 @@
        "image": null
       },
       {
-       "text": "Or Water exerts an upthrust on the sphere. • Sphere exerts a downwards/opposite force on water by Newton’s Third Law. • Extra downward force on water (increases reading on balance).",
+       "text": "Or Water exerts an upthrust on the sphere. • Sphere exerts a downwards/opposite force on water by Newton’s Third Law.",
        "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Extra downward force on water (increases reading on balance).",
+       "marks": 3,
        "guidance": [],
        "example": false,
        "image": null
@@ -2940,8 +3035,15 @@
        "image": null
       },
       {
-       "text": "on oil less • (Therefore increase in) balance reading less (than for water). (MP2 dependent on MP1)",
+       "text": "on oil less • (Therefore increase in) balance reading less (than for water).",
        "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(MP2 dependent on MP1)",
+       "marks": 2,
        "guidance": [],
        "example": false,
        "image": null

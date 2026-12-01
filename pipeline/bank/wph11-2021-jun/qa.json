@@ -614,17 +614,17 @@
   {
    "check": "Q12_figure_sha",
    "ok": true,
-   "detail": "Q12_f11.png stored=81a50c76f0f8 actual=81a50c76f0f8"
+   "detail": "Q12_f11.png stored=e90c8045c04a actual=e90c8045c04a"
   },
   {
    "check": "Q12_figure_ink",
    "ok": true,
-   "detail": "Q12_f11.png ink=0.0265"
+   "detail": "Q12_f11.png ink=0.0300"
   },
   {
    "check": "Q12_figure_containment",
    "ok": true,
-   "detail": "rect=[98.1, 96.7, 492.3, 208.8] []"
+   "detail": "rect=[98.1, 96.7, 496.3, 239.4] []"
   },
   {
    "check": "Q12_no_artifacts",
@@ -739,7 +739,7 @@
   {
    "check": "Q15_ms_linkage",
    "ok": true,
-   "detail": "qp leaves missing in MS: []"
+   "detail": "qp unstructured; ms labels ['15']"
   },
   {
    "check": "Q15_ms_total",
@@ -864,17 +864,17 @@
   {
    "check": "Q17_figure_sha",
    "ok": true,
-   "detail": "Q17_f16.png stored=e909ed223e69 actual=e909ed223e69"
+   "detail": "Q17_f16.png stored=e36ad8b7952b actual=e36ad8b7952b"
   },
   {
    "check": "Q17_figure_ink",
    "ok": true,
-   "detail": "Q17_f16.png ink=0.0515"
+   "detail": "Q17_f16.png ink=0.0542"
   },
   {
    "check": "Q17_figure_containment",
    "ok": true,
-   "detail": "rect=[118.0, 95.2, 476.1, 298.2] []"
+   "detail": "rect=[114.0, 95.2, 480.1, 298.2] []"
   },
   {
    "check": "Q17_no_artifacts",
@@ -948,8 +948,8 @@
   },
   {
    "check": "vector_coverage",
-   "ok": false,
-   "detail": "['p10 vector item 135.2,218.3→377.5,224.0 (0% covered)', 'p10 vector item 379.0,218.3→486.7,224.0 (0% covered)']"
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "para_breaks_match",
@@ -957,6 +957,11 @@
    "detail": "[]"
   }
  ],
- "warnings": [],
- "failCount": 1
+ "warnings": [
+  "Q1: topic drift machine=Kinematics verified=Forces & Newton's laws",
+  "Q3: topic drift machine=Kinematics verified=Forces & Newton's laws",
+  "Q15: topic drift machine=Moments & equilibrium verified=Forces & Newton's laws",
+  "Q17: topic drift machine=Forces & Newton's laws verified=Materials — solids"
+ ],
+ "failCount": 0
 }

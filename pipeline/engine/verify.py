@@ -166,9 +166,25 @@ def run_session(key: str, records: List[dict], doc, reg: dict) -> dict:
                     qp_leaves.append(f"{n}({p['label']})")
             ms_labels = [row["label"] for row in r["ms"]["rows"]]
             if not qp_leaves:
-                qp_leaves = [str(n)]
-            missing = [l for l in qp_leaves if l not in ms_labels]
-            check(f"Q{n}_ms_linkage", not missing, f"qp leaves missing in MS: {missing}")
+                # unstructured QP question (single '*15 Explain …' block): the
+                # MS may label its rows with the bare number or one letter
+                # group ('15(a)') — both cover the whole question. Two or more
+                # letter groups would mean real parts the QP never showed.
+                letters = set()
+                covered = bool(ms_labels)
+                for l in ms_labels:
+                    if l == str(n):
+                        continue
+                    m = re.fullmatch(rf"{n}\(([a-h])\)", l)
+                    if m:
+                        letters.add(m.group(1))
+                    else:
+                        covered = False
+                check(f"Q{n}_ms_linkage", covered and len(letters) <= 1,
+                      f"qp unstructured; ms labels {ms_labels}")
+            else:
+                missing = [l for l in qp_leaves if l not in ms_labels]
+                check(f"Q{n}_ms_linkage", not missing, f"qp leaves missing in MS: {missing}")
         # ---- MS totals reconcile
         if r["ms"]["total"] is not None:
             check(f"Q{n}_ms_total", r["ms"]["total"] == r["totalMarks"],
@@ -184,7 +200,9 @@ def run_session(key: str, records: List[dict], doc, reg: dict) -> dict:
         import hashlib
         for f in figs:
             p = f["path"]
-            ok = os.path.exists(p) and os.path.getsize(p) > 2000
+            # arrow-class crops (a force arrow with its head) are small but
+            # legitimate; blankness is asserted by the ink check below
+            ok = os.path.exists(p) and os.path.getsize(p) > 300
             check(f"Q{n}_figure_file", ok, p)
             if not ok:
                 continue
@@ -390,11 +408,13 @@ def _para_breaks_issues(records: List[dict], doc, qp_path: str) -> List[str]:
     if doc is None:
         return []
     from engine.spans import build_rows
+    from engine.qp import merge_qp_fractions
     rows_by_page = {}
     for pno in range(len(doc)):
-        rows_by_page[pno] = build_rows(doc[pno], pno, do_ocr=False,
-                                      x_range=(30, 560), y_range=(42, 800),
-                                      table_gap=25.0)
+        rows = build_rows(doc[pno], pno, do_ocr=False,
+                          x_range=(30, 560), y_range=(42, 800),
+                          table_gap=25.0)
+        rows_by_page[pno] = merge_qp_fractions(rows, doc[pno])
     issues = []
     for rec in records:
         fig_rects = _fig_rects(rec)
@@ -473,7 +493,8 @@ def _para_breaks_issues(records: List[dict], doc, qp_path: str) -> List[str]:
 def _text_coverage(key: str, records: List[dict], qp_path: str) -> dict:
     """Every content row of the QP (between Q1 and the last anchor) must
     appear in a record's text, be absorbed into a figure, or be an artifact."""
-    from engine.qp import is_artifact_row, is_dotted_row, strip_dots, TOTAL_RE
+    from engine.qp import (is_artifact_row, is_dotted_row, strip_dots,
+                           TOTAL_RE, merge_qp_fractions)
     import fitz
     from engine.spans import build_rows
 
@@ -482,6 +503,7 @@ def _text_coverage(key: str, records: List[dict], qp_path: str) -> dict:
     for pno in range(len(doc)):
         rows = build_rows(doc[pno], pno, do_ocr=False, x_range=(30, 560),
                           y_range=(42, 800), table_gap=25.0)
+        rows = merge_qp_fractions(rows, doc[pno])
         for r in rows:
             if is_dotted_row(r):
                 rest = strip_dots(r.text)
@@ -520,7 +542,11 @@ def _text_coverage(key: str, records: List[dict], qp_path: str) -> dict:
         cand2 = re.sub(r"^\([ivx]{1,4}\)[\t ]+", "", cand2)
         cand2 = re.sub(r"^[a-d][\t ]+(?=[a-z])", "", cand2)
         cand2 = re.sub(r"^[a-d][\t ]*\|[\t ]*", "", cand2)
-        found = any((cand in u or cand2 in u or cand2[:32] in u or cand[:32] in u)
+        # option rows in table style carry a lowercase letter before a digit
+        # or equation ('a 4 kg m s^{−1} to the left')
+        cand3 = re.sub(r"^[a-d][\t ]+", "", cand)
+        found = any((cand in u or cand2 in u or cand3 in u
+                     or cand2[:32] in u or cand[:32] in u)
                     for u in used if len(u) > 8)
         if not found:
             in_fig = any(p == r.page and y0 - 4 <= r.y0 and r.y1 <= y1 + 4
