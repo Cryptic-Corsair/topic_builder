@@ -48,24 +48,18 @@ function targetRange(mode: TargetMode): { min: number; max: number; step: number
 }
 
 function RailSection({
-  index,
   label,
   meta,
   children,
 }: {
-  index: string;
   label: string;
   meta?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
-    <section className="q-rail-step relative border-b border-q-line/75 py-4 pl-7">
-      <span aria-hidden="true" className="q-rail-node" />
+    <section className="q-rail-step border-b border-q-line py-4 pl-4">
       <div className="flex items-baseline justify-between gap-2 mb-2.5">
-        <div className="flex items-baseline gap-2 min-w-0">
-          <span className="q-tag text-q-faint tabular-nums">{index}</span>
-          <h2 className="text-[13px] font-semibold tracking-[0.015em] text-q-ink">{label}</h2>
-        </div>
+        <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-q-ink">{label}</h2>
         {meta}
       </div>
       {children}
@@ -183,10 +177,10 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
   const rangeSelected = (count: number, total: number) => count > 0 ? `${count} selected` : `${total} available`;
 
   return (
-    <aside className="q-rail-grid w-[340px] shrink-0 h-full min-h-0 flex flex-col border-r border-q-line bg-q-panel">
+    <aside className="q-rail-grid w-[360px] shrink-0 h-full min-h-0 flex flex-col border-r border-q-line bg-q-panel">
       <header className="shrink-0 h-[72px] px-5 flex items-center justify-between gap-3 border-b border-q-line">
         <div className="min-w-0">
-          <div className="text-[13px] font-semibold tracking-[-0.02em] text-q-ink">Paper builder</div>
+          <div className="text-[15px] font-semibold tracking-[-0.02em] text-q-ink">Paper builder</div>
           <div className="q-tag text-q-faint mt-0.5">{activePaper.fileLabel}</div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -207,8 +201,8 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
       </header>
 
       <div className="q-rail-scroll flex-1 min-h-0 overflow-y-auto q-scroll">
-        <div className="q-rail-track relative px-4">
-          <RailSection index="01" label="Paper source">
+        <div className="q-rail-track relative px-3">
+          <RailSection label="Paper source">
             {papers.length > 1 && (
               <div className="flex flex-wrap gap-x-3 gap-y-1 mb-2">
                 {papers.map((code) => {
@@ -231,7 +225,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
             <div className="text-[13px] font-medium text-q-ink leading-relaxed">
               Edexcel {activePaper.qual} <span className="text-q-faint">/</span> {activePaper.subjectDisplay}
             </div>
-            <div className="text-[12.5px] text-q-muted mt-1">{activePaper.unitLabel}</div>
+            <div className="text-[13px] text-q-muted mt-1">{activePaper.unitLabel}</div>
           </RailSection>
 
           <RailSection
@@ -435,7 +429,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
             )}
           </RailSection>
 
-          <RailSection index="04" label="Paper appearance" meta={<span className="q-tag text-q-faint">Optional</span>}>
+          <RailSection label="Paper appearance" meta={<span className="q-tag text-q-faint">Optional</span>}>
             <details className="q-rail-appearance">
               <summary className="list-none flex items-center justify-between gap-3 cursor-pointer">
                 <span className="text-[11.5px] text-q-muted">Institution name and watermark</span>
@@ -470,7 +464,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
         <button
           onClick={shuffle}
           disabled={!pool.length}
-          className="q-rail-build w-full h-10 flex items-center justify-center gap-2 text-[12px] font-semibold transition-colors disabled:opacity-35 disabled:cursor-default"
+          className="q-rail-build w-full h-10 flex items-center justify-center gap-2 text-[13px] font-semibold transition-colors disabled:opacity-35 disabled:cursor-default"
         >
           <Shuffle size={14} />
           Shuffle &amp; build
