@@ -262,7 +262,7 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
                   q.ms.correctOption === o.letter ? "bg-q-accentsoft" : ""
                 }`}
               >
-                <span className="q-numchip !min-w-[22px] !h-[20px] !text-[10.5px] border border-q-line bg-white text-q-muted shrink-0">{o.letter}</span>
+                <span className="q-numchip !min-w-[22px] !h-[20px] !text-[10.5px] border border-q-line bg-q-panel2 text-q-muted shrink-0">{o.letter}</span>
                 <span className="text-[13.5px] text-q-ink" style={{ fontFamily: "var(--font-source-serif)" }}>
                   <RichText text={o.text} />
                 </span>

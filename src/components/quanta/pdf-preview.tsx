@@ -157,9 +157,46 @@ interface PdfPreviewProps {
   /** true while the preview tab is visible — fetches only run then, and the
    *  component keeps its loaded doc otherwise (no rebuild on tab switch). */
   active: boolean;
+  /** Customize your paper values — part of the cache identity, sent to the
+   *  engine so the preview shows the exact customized paper. */
+  org: string;
+  wm: string;
 }
 
-export function PdfPreview({ ids, mode, onModeChange, active }: PdfPreviewProps) {
+const brandingKey = (mode: string, idsKey: string, org: string, wm: string) =>
+  `${mode}:${idsKey}:${org}:${wm}`;
+
+/** Fetch-and-cache a preview's PDF bytes without rendering anything. Called
+ *  from the Build tab the moment the draft settles — by the time the user
+ *  opens Preview the bytes are already local, so it appears instantly. QP is
+ *  warmed first (the primary document), MS right after; both are best-effort
+ *  and deduplicated per key. */
+const inflightWarm = new Map<string, Promise<void>>();
+export function warmPreviews(ids: string[], org: string, wm: string): void {
+  if (!ids.length) return;
+  const idsKey = ids.join(",");
+  for (const mode of ["qp", "ms"] as const) {
+    const key = brandingKey(mode, idsKey, org, wm);
+    if (bytesCache.has(key) || inflightWarm.has(key)) continue;
+    const p = (async () => {
+      try {
+        const qs = new URLSearchParams({ ids: idsKey, mode });
+        if (org) qs.set("org", org);
+        if (wm) qs.set("wm", wm);
+        const res = await fetch(`/api/export?${qs.toString()}`);
+        if (!res.ok) return;
+        cacheBytes(key, await res.arrayBuffer());
+      } catch {
+        /* warm-up is best-effort — the real fetch retries when Preview opens */
+      } finally {
+        inflightWarm.delete(key);
+      }
+    })();
+    inflightWarm.set(key, p);
+  }
+}
+
+export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPreviewProps) {
   const [doc, setDoc] = useState<PdfDoc | null>(null);
   const [numPages, setNumPages] = useState(0);
   const [status, setStatus] = useState<"idle" | "fetching" | "ready" | "error">("idle");
@@ -178,10 +215,13 @@ export function PdfPreview({ ids, mode, onModeChange, active }: PdfPreviewProps)
   const freshRef = useRef(false);
 
   const idsKey = useMemo(() => ids.join(","), [ids]);
-  const url = useMemo(
-    () => (idsKey ? `/api/export?ids=${encodeURIComponent(idsKey)}&mode=${mode}` : null),
-    [idsKey, mode],
-  );
+  const url = useMemo(() => {
+    if (!idsKey) return null;
+    const qs = new URLSearchParams({ ids: idsKey, mode });
+    if (org) qs.set("org", org);
+    if (wm) qs.set("wm", wm);
+    return `/api/export?${qs.toString()}`;
+  }, [idsKey, mode, org, wm]);
 
   /* measure the container so "Fit" tracks the real width */
   useEffect(() => {
@@ -216,13 +256,14 @@ export function PdfPreview({ ids, mode, onModeChange, active }: PdfPreviewProps)
       try {
         /* pdf.js TRANSFERS the buffer to its worker, detaching it — always
          * hand it a fresh copy and keep the cached master bytes alive. */
-        const master = fresh ? undefined : bytesCache.get(`${mode}:${idsKey}`);
+        const cacheKey = brandingKey(mode, idsKey, org, wm);
+        const master = fresh ? undefined : bytesCache.get(cacheKey);
         let buf = master ? master.slice(0) : undefined;
         if (!buf) {
           const res = await fetch(fresh ? `${url}&fresh=1` : url, { signal: ac.signal });
           if (!res.ok) throw new Error(`server returned ${res.status}`);
           buf = await res.arrayBuffer();
-          cacheBytes(`${mode}:${idsKey}`, buf);
+          cacheBytes(cacheKey, buf);
         }
         const pdfjs = await getPdfjs();
         const task = pdfjs.getDocument({
@@ -254,7 +295,7 @@ export function PdfPreview({ ids, mode, onModeChange, active }: PdfPreviewProps)
       clearTimeout(timer);
       ac.abort();
     };
-  }, [url, idsKey, mode, active, reloadKey]);
+  }, [url, idsKey, mode, active, org, wm, reloadKey]);
 
   /* teardown the worker when the preview unmounts */
   useEffect(

@@ -18,14 +18,15 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { useQuanta, matches } from "@/lib/store";
 import { activePaperMeta, type PaperMeta } from "@/lib/paper-meta";
-import { QuantaMark, QuantaWordmark } from "@/components/quanta/logo";
+import { useBranding } from "@/lib/branding-store";
+import { Wordmark } from "@/components/quanta/logo";
 import { FilterRail, RailMini } from "@/components/quanta/rail";
 import { QuestionBank, BankStrip } from "@/components/quanta/bank";
 import { SlotCard } from "@/components/quanta/slot-card";
-import { PdfPreview, type PreviewMode } from "@/components/quanta/pdf-preview";
+import { PdfPreview, warmPreviews, type PreviewMode } from "@/components/quanta/pdf-preview";
 import { STRATEGIES, paperNumbering } from "@/lib/assemble";
 import type { Question } from "@/lib/types";
-import { Shuffle, FileDown, FileText, CircleHelp, SlidersHorizontal, X, PencilRuler, Eye, Moon, Sun } from "lucide-react";
+import { Shuffle, FileDown, FileText, CircleHelp, SlidersHorizontal, X, PencilRuler, Eye, Moon, Sun, Library } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 
@@ -90,11 +91,23 @@ export default function Page() {
   const [railOpen, setRailOpen] = useState(false);
   const [railMin, setRailMin] = useState(false);
   const [bankOpen, setBankOpen] = useState(true);
-  const [dim, setDim] = useState(false);
+  const [bankDrawer, setBankDrawer] = useState(false);
+  const [dark, setDark] = useState(false);
+
+  const { orgName, watermark } = useBranding();
 
   useEffect(() => {
     load();
+    // theme + paper customisation persist in localStorage; hydrate after mount
+    // so the first client render matches the server markup
+    setDark(localStorage.getItem("tb-theme") === "dark");
+    useBranding.persist.rehydrate();
   }, [load]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("theme-dark", dark);
+    localStorage.setItem("tb-theme", dark ? "dark" : "light");
+  }, [dark]);
 
   const byId = useMemo(() => {
     const m = new Map<string, Question>();
@@ -111,6 +124,16 @@ export default function Page() {
     () => slots.map((s) => s.qid).filter(Boolean) as string[],
     [slots],
   );
+
+  /** Warm both PDFs while the user works on the Build tab — the engine has
+   *  already built them by the time Preview opens, so it shows instantly. */
+  const draftIdsKey = draftIds.join(",");
+  useEffect(() => {
+    if (view !== "build" || !draftIdsKey) return;
+    const t = setTimeout(() => warmPreviews(draftIds, orgName, watermark), 400);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view, draftIdsKey, orgName, watermark]);
 
   /** Paper numbering exactly as buildPaper computes it — Section A (MCQ) first. */
   const numbering = useMemo(() => paperNumbering(draftQuestions), [draftQuestions]);
@@ -164,7 +187,7 @@ export default function Page() {
     const m = cd.match(/filename="([^"]+)"/);
     if (m) return m[1];
     const label = mode === "qp" ? "Topical-Paper" : "Mark-Scheme";
-    return `Quanta-${paper.fileLabel}-${label}.pdf`;
+    return `${paper.fileLabel}-${label}.pdf`;
   };
 
   const doExport = useCallback(
@@ -179,7 +202,7 @@ export default function Page() {
         const res = await fetch("/api/export", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ids, mode }),
+          body: JSON.stringify({ ids, mode, org: orgName, wm: watermark }),
         });
         if (!res.ok) throw new Error((await res.json()).error ?? "export failed");
         const blob = await res.blob();
@@ -232,11 +255,9 @@ export default function Page() {
 
   return (
     <div className="h-screen flex flex-col">
-      {dim && <div className="fixed inset-0 z-[60] bg-black/40 pointer-events-none" />}
-
       {/* top bar */}
       <header className="h-14 shrink-0 flex items-center gap-3 px-4 sm:px-5 border-b border-q-line bg-q-panel/90 backdrop-blur z-30">
-        <QuantaWordmark />
+        <Wordmark />
         <div className="hidden md:flex items-center gap-2 q-tag text-q-faint pl-4 border-l border-q-line">
           <span className="text-q-muted">Edexcel {paper.qual}</span>
           <span className="text-q-linestrong">/</span>
@@ -246,11 +267,11 @@ export default function Page() {
         </div>
         <div className="flex-1" />
         <button
-          onClick={() => setDim((v) => !v)}
-          className={dim ? "text-q-accent bg-q-accentsoft" : iconBtn}
-          title={dim ? "Restore brightness" : "Dim screen"}
+          onClick={() => setDark((v) => !v)}
+          className={dark ? "text-q-accent bg-q-accentsoft" : iconBtn}
+          title={dark ? "Switch to light theme" : "Switch to dark theme"}
         >
-          {dim ? <Sun size={16} /> : <Moon size={16} />}
+          {dark ? <Sun size={16} /> : <Moon size={16} />}
         </button>
         <button
           onClick={() => setShowHelp((v) => !v)}
@@ -317,6 +338,14 @@ export default function Page() {
           </div>
         )}
 
+        {/* question bank drawer — small screens, build mode only */}
+        {view === "build" && bankDrawer && (
+          <div className="fixed inset-0 z-40 lg:hidden">
+            <div className="absolute inset-0 bg-q-ink/30" onClick={() => setBankDrawer(false)} />
+            <QuestionBank variant="drawer" onClose={() => setBankDrawer(false)} />
+          </div>
+        )}
+
         {/* question bank — build mode only */}
         {view === "build" &&
           (bankOpen ? (
@@ -336,6 +365,15 @@ export default function Page() {
               >
                 <SlidersHorizontal size={15} />
               </button>
+              {view === "build" && (
+                <button
+                  onClick={() => setBankDrawer(true)}
+                  className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
+                  title="Question bank"
+                >
+                  <Library size={15} />
+                </button>
+              )}
               <div className="min-w-0">
                 <h1 className="text-[16.5px] font-semibold text-q-ink tracking-tight leading-tight">Draft paper</h1>
                 <p className="q-tag text-q-faint mt-0.5 truncate">
@@ -387,7 +425,6 @@ export default function Page() {
 
               {loaded && !loading && slots.length === 0 && (
                 <div className="q-panel rounded-xl px-6 py-12 text-center mt-4 q-shadow-sm">
-                  <QuantaMark size={34} />
                   <div className="mt-3 text-q-ink font-medium">Your draft is empty</div>
                   <div className="q-tag text-q-faint mt-2">Adjust the filters and hit “Shuffle”</div>
                 </div>
@@ -432,6 +469,8 @@ export default function Page() {
                 mode={previewMode}
                 onModeChange={setPreviewMode}
                 active={view === "preview"}
+                org={orgName}
+                wm={watermark}
               />
             </div>
           </div>

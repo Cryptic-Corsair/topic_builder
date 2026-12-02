@@ -22,7 +22,7 @@
  * the next block's first baseline.
  */
 import {
-  PDFDocument, rgb, PDFFont, PDFImage,
+  PDFDocument, rgb, PDFFont, PDFImage, degrees,
   beginText, endText, setFontAndSize, setCharacterSpacing, setFillingRgbColor, moveText, showText,
   pushGraphicsState, popGraphicsState,
 } from "pdf-lib";
@@ -202,7 +202,7 @@ const C39_N = 1.0;                  // Code 39 narrow module (pt)
 const C39_W = 3.1;                  // Code 39 wide module (pt)
 const BARS_Y = 806.5, BARS_H = 20.4, BARS_DIGIT_BASE = 834.6, BARS_DIGIT_SIZE = 9.5;
 const COVER_BARS_Y = 756.2, COVER_BARS_H = 41.3, COVER_DIGIT_BASE = 805.0, COVER_DIGIT_SIZE = 10;
-const PUB_CODE = "Q66393A";         // Quanta publication code in the real format
+const PUB_CODE = "Q66393A";         // publication code in the real format
 const paperCode = (page: number) => `${PUB_CODE}0${page}28`;
 
 /* Font + figure loading (Vercel-portable): everything resolves from the
@@ -1663,7 +1663,7 @@ function coverRuns(text: string): Run[][] {
   return words;
 }
 
-function drawCoverQp(ctx: Ctx, profile: PaperProfile, totalMarks: number) {
+function drawCoverQp(ctx: Ctx, profile: PaperProfile, totalMarks: number, orgName: string) {
   cropMark(ctx, "left", "top");
   cropMark(ctx, "left", "bottom");
   for (const yb of BAR_Y) {
@@ -1672,11 +1672,14 @@ function drawCoverQp(ctx: Ctx, profile: PaperProfile, totalMarks: number) {
   const car = ctx.fonts.carlito, carB = ctx.fonts.carlitoBold, carBI = ctx.fonts.carlitoBoldItalic;
   const WHITE = rgb(1, 1, 1);
 
-  /* ── header band: brand mark + wordmark left, publication code right ── */
-  roundRect(ctx, 42.5, 40, 24, 24, 6, 0, BLACK, BLACK);
-  T(ctx, "Q", centerX(ctx, "Q", 15, carB, 54.5), 58.2, 15, carB, WHITE);
-  T(ctx, "QUANTA", 75, 52.5, 16, carB, INK, 2.6);
-  T(ctx, "TOPICAL PAPER ENGINE", 76, 64, 7.5, carB, MUTED_C, 1.9);
+  /* ── header band: institution name left (blank unless the user sets one —
+     no branding of our own on the paper), publication code right ── */
+  if (orgName) {
+    const orgW = (s: number) => carB.widthOfTextAtSize(orgName, s) + 2.6 * Math.max(0, orgName.length - 1);
+    let os = 16;
+    while (orgW(os) > 320 && os > 8) os -= 0.5;
+    T(ctx, orgName, 42.5, 52.5, os, carB, INK, 2.6);
+  }
   T(ctx, "TOPICAL PRACTICE PAPER", 552.8 - carB.widthOfTextAtSize("TOPICAL PRACTICE PAPER", 7.5) + 1.5, 39.5, 7.5, carB, MUTED_C, 1.6);
   T(ctx, PUB_CODE, rightX(ctx, PUB_CODE, 11, car, 552.8), 53.5, 11, car, MUTED_C);
   // two-tone rule closing the header
@@ -1730,20 +1733,15 @@ function drawCoverQp(ctx: Ctx, profile: PaperProfile, totalMarks: number) {
   ctx.page.drawRectangle({ x: 30.4, y: ty(810.4), width: 121.6 - 30.4, height: 810.4 - 764.4, borderColor: BLACK, borderWidth: 0.7, borderDashArray: [0.4, 3], borderDashPhase: 1.5 } as any);
   T(ctx, PUB_CODE, 36, 784, 20, car, INK);
   T(ctx, "Questions \u00a9 Pearson Education Ltd", 36, 793.8, 5.5, car, INK);
-  T(ctx, "\u00a9 2026 Quanta Topical Papers", 36, 800.2, 5.5, car, INK);
+  if (orgName) T(ctx, `\u00a9 ${new Date().getFullYear()} ${orgName}`, 36, 800.2, 5.5, car, INK);
   T(ctx, "1/1/1/1/", 36, 806.4, 7, car, INK);
   // bottom-centre: the same Code 39 barcode the interior pages carry, taller
   drawCode39(ctx, paperCode(1), PAGE_W / 2, COVER_BARS_Y, COVER_BARS_H, COVER_DIGIT_BASE, COVER_DIGIT_SIZE);
-  // bottom-right: turn over + single brand mark (logo tile + wordmark)
+  // bottom-right: turn over only — no logo block on the paper
   const t = "Turn over";
   const tx = rightX(ctx, t, 12, carBI, 545.5);
   T(ctx, t, tx, 741.4, 12, carBI, INK);
   ctx.page.drawSvgPath("M 0 0 L 0 8.2 L 7 4.1 Z", { x: 547, y: ty(733.2), color: FRAME_C } as any);
-  roundRect(ctx, 502.8, 754.3, 32, 35.7, 4, 0, BLACK, BLACK);
-  T(ctx, "Q", centerX(ctx, "Q", 26, carB, 518.8), 783.4, 26, carB, WHITE);
-  let qs = 20;
-  while (carB.widthOfTextAtSize("QUANTA", qs) > 71 && qs > 12) qs -= 0.5;
-  T(ctx, "QUANTA", centerX(ctx, "QUANTA", qs, carB, 518.8), 806.1, qs, carB, INK);
 }
 
 /* ------------------------------------------- list of data, formulae and relationships */
@@ -2597,14 +2595,16 @@ function msFlow(ctx: Ctx, items: FlowItem[], startX = 36, w = 523): void {
   }
 }
 
-function drawMsCover(ctx: Ctx, profile: PaperProfile, dateLabel: string) {
+function drawMsCover(ctx: Ctx, profile: PaperProfile, dateLabel: string, orgName: string) {
   const sans = ctx.fonts.sans, sansB = ctx.fonts.sansBold, serif = ctx.fonts.serif;
   const WHITE = rgb(1, 1, 1);
-  /* header band — same brand language as the question paper cover */
-  roundRect(ctx, 42.5, 40, 24, 24, 6, 0, BLACK, BLACK);
-  T(ctx, "Q", centerX(ctx, "Q", 15, sansB, 54.5), 58.2, 15, sansB, WHITE);
-  T(ctx, "QUANTA", 75, 52.5, 16, sansB, INK, 2.6);
-  T(ctx, "TOPICAL PAPER ENGINE", 76, 64, 7.5, sansB, MUTED_C, 1.9);
+  /* header band — institution name left (blank unless the user sets one), label right */
+  if (orgName) {
+    const orgW = (s: number) => sansB.widthOfTextAtSize(orgName, s) + 2.6 * Math.max(0, orgName.length - 1);
+    let os = 16;
+    while (orgW(os) > 320 && os > 8) os -= 0.5;
+    T(ctx, orgName, 42.5, 52.5, os, sansB, INK, 2.6);
+  }
   T(ctx, "MARK SCHEME", 552.8 - sansB.widthOfTextAtSize("MARK SCHEME", 7.5) + 1.2, 39.5, 7.5, sansB, MUTED_C, 1.6);
   ctx.page.drawRectangle({ x: 42.5, y: ty(76.6), width: 108, height: 2.6, color: ACCENT });
   ctx.page.drawRectangle({ x: 154.5, y: ty(76.1), width: 552.8 - 154.5, height: 0.7, color: LINE_SOFT });
@@ -2632,12 +2632,6 @@ function drawMsCover(ctx: Ctx, profile: PaperProfile, dateLabel: string) {
   T(ctx, "Every mark scheme in this publication is generated from the official Pearson Edexcel", 42.5, 472, 10.5, sans, MUTED_C);
   T(ctx, "mark scheme for the source question.", 42.5, 489, 10.5, sans, MUTED_C);
 
-  /* bottom-right brand block */
-  roundRect(ctx, 502.8, 754.3, 32, 35.7, 4, 0, BLACK, BLACK);
-  T(ctx, "Q", centerX(ctx, "Q", 26, sansB, 518.8), 783.4, 26, sansB, WHITE);
-  let qs = 20;
-  while (sansB.widthOfTextAtSize("QUANTA", qs) > 71 && qs > 12) qs -= 0.5;
-  T(ctx, "QUANTA", centerX(ctx, "QUANTA", qs, sansB, 518.8), 806.1, qs, sansB, INK);
 }
 
 /* --------------------------------------------- option-row detection (phase 3)
@@ -2745,20 +2739,29 @@ async function inkAgrees(
   }
 }
 
-export async function buildPaper(questions: Question[], mode: "qp" | "ms"): Promise<Uint8Array> {
-  const { bytes } = await buildPaperWithAudit(questions, mode);
+export interface PaperBranding {
+  /** Institution name printed on the covers + copyright line; blank = nothing prints. */
+  orgName?: string;
+  /** Text stamped diagonally across every page; blank = no watermark. */
+  watermark?: string;
+}
+
+export async function buildPaper(questions: Question[], mode: "qp" | "ms", branding?: PaperBranding): Promise<Uint8Array> {
+  const { bytes } = await buildPaperWithAudit(questions, mode, branding);
   return bytes;
 }
 
 /** buildPaper, but returns the figure audit trail (what was drawn where) so
  * the E2E gate can rasterize and verify ink inside every recorded rect. */
-export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "ms"): Promise<{ bytes: Uint8Array; figures: FigureAuditEntry[]; profile: PaperProfile }> {
+export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "ms", branding?: PaperBranding): Promise<{ bytes: Uint8Array; figures: FigureAuditEntry[]; profile: PaperProfile }> {
   // guardrail: one export = one paper (profile resolves or throws)
   const profile = profileForQuestions(questions);
+  const orgName = (branding?.orgName ?? "").trim().slice(0, 80);
+  const watermark = (branding?.watermark ?? "").trim().slice(0, 60);
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
-  doc.setTitle(mode === "qp" ? `Quanta Topical Paper \u2014 ${profile.paperCode} (${profile.unitLabel})` : `Quanta Mark Scheme \u2014 ${profile.paperCode} (${profile.unitLabel})`);
-  doc.setProducer("Quanta — topical paper engine");
+  doc.setTitle(mode === "qp" ? `Topical Paper \u2014 ${profile.paperCode} (${profile.unitLabel})` : `Mark Scheme \u2014 ${profile.paperCode} (${profile.unitLabel})`);
+  doc.setProducer("Topical Builder");
   const fs = await import("fs/promises");
   const readFont = async (name: string) => new Uint8Array(await fs.readFile(name));
   const fonts: Fonts = {
@@ -2877,7 +2880,7 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
   }));
 
   if (mode === "qp") {
-    drawCoverQp(ctx, profile, totalMarks);
+    drawCoverQp(ctx, profile, totalMarks, orgName);
 
     const mcqs = mcqQs;
     const written = writtenQs;
@@ -2926,19 +2929,16 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
   } else {
     const now = new Date();
     const dateLabel = now.toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "Asia/Dhaka" });
-    drawMsCover(ctx, profile, dateLabel);
+    drawMsCover(ctx, profile, dateLabel, orgName);
 
     // page 2 — about
     msFlowPage(ctx);
     msFlow(ctx, [
-      { kind: "h1", text: "Quanta topical papers" },
-      { kind: "p", text: "Quanta topical papers are compiled from publicly available Pearson Edexcel International Advanced Level question papers and mark schemes. Questions are selected by topic so that a single paper targets one area of the specification, and every question keeps its original wording, figures and mark allocation." },
-      { kind: "gap", gapAfter: 14 },
-      { kind: "h2", text: "Quanta \u2014 helping teachers build better practice papers" },
-      { kind: "p", text: "Quanta aspires to make past-paper practice effortless: filter the question bank by topic, difficulty and question type, assemble a draft with a live mark scheme, and export a print-ready PDF that follows the original Pearson Edexcel layout. Every mark scheme in this publication is generated from the official Pearson Edexcel mark scheme for the source question." },
+      { kind: "h1", text: "About this paper" },
+      { kind: "p", text: "This topical paper is compiled from publicly available Pearson Edexcel International Advanced Level question papers and mark schemes. Questions are selected by topic so that a single paper targets one area of the specification, and every question keeps its original wording, figures and mark allocation. Every mark scheme in this publication is generated from the official Pearson Edexcel mark scheme for the source question." },
       { kind: "gap", gapAfter: 60 },
       { kind: "p", text: dateLabel },
-      { kind: "p", text: "Engine: Quanta Topical Paper Engine" },
+      ...(orgName ? [{ kind: "p" as const, text: orgName }] : []),
       { kind: "p", text: "All the material in this publication is copyright" },
       { kind: "p", text: "Questions \u00a9 Pearson Education Ltd" },
     ]);
@@ -3070,6 +3070,28 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
       `[render guardrail] ${notDrawn.length} payload figure(s) never reached the page — refusing to emit a paper with missing diagrams: ` +
       offenders.join("; "),
     );
+  }
+
+  // custom watermark — light diagonal text stamped on every page (drawn last)
+  if (watermark) {
+    const wmFont = fonts.carlitoBold;
+    const wmLen = wmFont.widthOfTextAtSize(watermark, 1);
+    if (wmLen > 0) {
+      const wmSize = Math.min(110, 640 / wmLen);
+      const wmW = wmFont.widthOfTextAtSize(watermark, wmSize);
+      const cosA = Math.SQRT1_2, sinA = Math.SQRT1_2;   // 45°
+      for (const page of doc.getPages()) {
+        page.drawText(watermark, {
+          x: PAGE_W / 2 - (wmW / 2) * cosA,
+          y: PAGE_H / 2 - (wmW / 2) * sinA,
+          size: wmSize,
+          font: wmFont,
+          color: rgb(0.55, 0.55, 0.55),
+          opacity: 0.15,
+          rotate: degrees(45),
+        });
+      }
+    }
   }
 
   return { bytes: await doc.save(), figures: audit.figures, profile };

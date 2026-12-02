@@ -74,7 +74,7 @@ function BankRow({
   );
 }
 
-export function QuestionBank({ onClose }: { onClose: () => void }) {
+export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => void; variant?: "docked" | "drawer" }) {
   const { questions, filters, slots, addToDraft, removeQuestion } = useQuanta();
   const [query, setQuery] = useState("");
 
@@ -99,8 +99,8 @@ export function QuestionBank({ onClose }: { onClose: () => void }) {
     else addToDraft(qid);
   };
 
-  return (
-    <aside className="hidden xl:flex flex-col w-[300px] shrink-0 border-r border-q-line bg-q-panel">
+  const body = (
+    <>
       {/* header */}
       <div className="shrink-0 px-4 pt-4 pb-3 border-b border-q-line">
         <div className="flex items-center gap-2">
@@ -124,7 +124,7 @@ export function QuestionBank({ onClose }: { onClose: () => void }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search topic, session, number…"
-            className="w-full h-8 pl-8 pr-2.5 rounded-lg border border-q-line bg-white text-[12.5px] text-q-ink placeholder:text-q-faint/80 focus:outline-none focus:border-q-accent/50 transition-colors"
+            className="w-full h-8 pl-8 pr-2.5 rounded-lg border border-q-line bg-q-panel2 text-[12.5px] text-q-ink placeholder:text-q-faint/80 focus:outline-none focus:border-q-accent/50 transition-colors"
           />
         </div>
       </div>
@@ -141,8 +141,17 @@ export function QuestionBank({ onClose }: { onClose: () => void }) {
           </div>
         )}
       </div>
-    </aside>
+    </>
   );
+
+  if (variant === "drawer") {
+    // small screens: full-height overlay panel, rendered by the page inside a
+    // backdrop — the bank must be reachable at every viewport, build mode only
+    return <aside className="absolute left-0 top-0 bottom-0 w-[320px] max-w-[88vw] flex flex-col bg-q-panel shadow-2xl">{body}</aside>;
+  }
+
+  // ≥lg screens: docked panel between the sidebar and the draft
+  return <aside className="hidden lg:flex flex-col w-[260px] xl:w-[300px] shrink-0 border-r border-q-line bg-q-panel">{body}</aside>;
 }
 
 /** Slim strip shown in place of the bank when it is closed. */
@@ -150,7 +159,7 @@ export function BankStrip({ onOpen }: { onOpen: () => void }) {
   const { questions, filters } = useQuanta();
   const pool = useMemo(() => questions.filter((q) => matches(q, filters)).length, [questions, filters]);
   return (
-    <div className="hidden xl:flex flex-col w-[46px] shrink-0 border-r border-q-line bg-q-panel items-center pt-3">
+    <div className="hidden lg:flex flex-col w-[46px] shrink-0 border-r border-q-line bg-q-panel items-center pt-3">
       <button
         onClick={onOpen}
         title="Open question bank"

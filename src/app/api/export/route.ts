@@ -11,13 +11,19 @@ export const maxDuration = 60;
 /**
  * One engine, one endpoint.
  *
- *   POST /api/export  { ids, mode }         → attachment download
- *   GET  /api/export?ids=a,b&mode=qp|ms     → inline PDF (site preview + open-in-tab)
+ *   POST /api/export  { ids, mode, org?, wm? }  → attachment download
+ *   GET  /api/export?ids=a,b&mode=qp|ms&org=&wm= → inline PDF (site preview + open-in-tab)
  *
  * Both verbs run through the exact same loadQuestions → buildPaper path, so the
  * on-screen preview is byte-for-byte the paper the download button produces —
  * there is no second layout implementation anywhere.
+ *
+ * org / wm are the user's paper customisation: institution name on the covers
+ * (blank = nothing prints) and a diagonal watermark on every page.
  */
+
+const cleanParam = (v: string | null | undefined, max: number): string =>
+  (v ?? "").toString().trim().slice(0, max);
 
 async function loadQuestions(ids: string[]): Promise<Question[]> {
   const rows = await db.question.findMany({ where: { id: { in: ids } } });
@@ -67,11 +73,13 @@ function cacheSet(key: string, value: { bytes: Uint8Array<ArrayBuffer>; label: s
   }
 }
 
-async function buildResponse(ids: string[], mode: "qp" | "ms", inline: boolean, fresh = false): Promise<NextResponse> {
+async function buildResponse(ids: string[], mode: "qp" | "ms", inline: boolean, fresh = false, org = "", wm = ""): Promise<NextResponse> {
   if (!ids.length) {
     return NextResponse.json({ error: "no questions selected" }, { status: 400 });
   }
-  const key = `${mode}:${ids.join(",")}`;
+  // branding is part of the cache identity — a renamed institution or edited
+  // watermark rebuilds instead of serving stale bytes
+  const key = `${mode}:${ids.join(",")}:${org}:${wm}`;
   if (!fresh) {
     const hit = cacheGet(key);
     if (hit) {
@@ -85,11 +93,11 @@ async function buildResponse(ids: string[], mode: "qp" | "ms", inline: boolean, 
     }
   }
   const ordered = await loadQuestions(ids);
-  const bytes = await buildPaper(ordered, mode);
+  const bytes = await buildPaper(ordered, mode, { orgName: org, watermark: wm });
   // filename derives from the paper's registry profile (fileLabel), never a
   // hardcoded unit — physics/chemistry/maths each export under their own label
   const fileLabel = profileForQuestions(ordered).fileLabel;
-  const label = mode === "qp" ? `Quanta-${fileLabel}-Topical-Paper.pdf` : `Quanta-${fileLabel}-Mark-Scheme.pdf`;
+  const label = mode === "qp" ? `${fileLabel}-Topical-Paper.pdf` : `${fileLabel}-Mark-Scheme.pdf`;
   cacheSet(key, { bytes: new Uint8Array(bytes), label });
   return new NextResponse(Buffer.from(bytes), {
     headers: {
@@ -105,7 +113,9 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const ids: string[] = body.ids ?? [];
     const mode: "qp" | "ms" = body.mode === "ms" ? "ms" : "qp";
-    return await buildResponse(ids, mode, false);
+    const org = cleanParam(body.org, 80);
+    const wm = cleanParam(body.wm, 60);
+    return await buildResponse(ids, mode, false, false, org, wm);
   } catch (e: any) {
     console.error("export error:", e);
     return NextResponse.json({ error: e?.message ?? "export failed" }, { status: 500 });
@@ -121,7 +131,9 @@ export async function GET(req: NextRequest) {
       .filter(Boolean);
     const mode: "qp" | "ms" = searchParams.get("mode") === "ms" ? "ms" : "qp";
     const fresh = searchParams.get("fresh") === "1";
-    return await buildResponse(ids, mode, true, fresh);
+    const org = cleanParam(searchParams.get("org"), 80);
+    const wm = cleanParam(searchParams.get("wm"), 60);
+    return await buildResponse(ids, mode, true, fresh, org, wm);
   } catch (e: any) {
     console.error("export error:", e);
     return NextResponse.json({ error: e?.message ?? "export failed" }, { status: 500 });

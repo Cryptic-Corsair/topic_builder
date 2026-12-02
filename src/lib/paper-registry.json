@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "comment": "Quanta paper registry — the single source of truth for every paper we can build. The Python pipeline and the TS render engine both read this file. Adding a future subject/qual/unit (IAL & IGCSE, physics/chemistry/maths, 2015-2025) = adding entries here plus a taxonomy file; no code changes. Expected values drive the QA gates, so a mismatched paper fails the build instead of shipping wrong.",
+  "comment": "Topical Builder paper registry — the single source of truth for every paper we can build. The Python pipeline and the TS render engine both read this file. Adding a future subject/qual/unit (IAL & IGCSE, physics/chemistry/maths, 2015-2025) = adding entries here plus a taxonomy file; no code changes. Expected values drive the QA gates, so a mismatched paper fails the build instead of shipping wrong.",
   "quals": {
     "IAL": { "long": "International Advanced Subsidiary/Advanced Level" },
     "IGCSE": { "long": "International GCSE" }
