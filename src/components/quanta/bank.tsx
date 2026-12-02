@@ -197,35 +197,37 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
         {groups.length === 0 ? (
           <div className="q-tag text-q-faint text-center py-8">No questions match</div>
         ) : (
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col">
             {groups.map((group) => {
               const isExpanded = expanded.has(group.key);
               const visibleLimit = limits[group.key] ?? BANK_PAGE;
               const visibleQuestions = group.questions.slice(0, visibleLimit);
+              const sectionId = `session-${group.key.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
               return (
-                <section key={group.key} className="rounded-xl border border-q-line bg-q-panel">
+                <section key={group.key} className="relative border-b border-q-line">
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.key)}
                     aria-expanded={isExpanded}
-                    className="sticky top-0 z-20 w-full min-h-[76px] flex items-center gap-3 px-3.5 sm:px-4 text-left bg-q-panel hover:bg-q-panel2 transition-colors rounded-t-xl"
+                    aria-controls={sectionId}
+                    className="sticky top-0 z-20 w-full min-h-[56px] flex items-center gap-3 px-2.5 text-left bg-q-panel border-y border-q-line/80 hover:bg-q-panel2 transition-colors"
                   >
                     {isExpanded ? (
-                      <ChevronDown size={18} className="shrink-0 text-q-muted" />
+                      <ChevronDown size={16} className="shrink-0 text-q-muted" />
                     ) : (
-                      <ChevronRight size={18} className="shrink-0 text-q-muted" />
+                      <ChevronRight size={16} className="shrink-0 text-q-muted" />
                     )}
-                    <Folder size={24} className="shrink-0 text-q-muted" fill="currentColor" strokeWidth={1.5} />
-                    <span className="min-w-0 flex-1 text-[14px] sm:text-[15px] font-semibold tracking-[0.04em] text-q-ink">
+                    <Folder size={19} className="shrink-0 text-q-muted" strokeWidth={1.7} />
+                    <span className="min-w-0 flex-1 text-[14px] font-medium text-q-ink">
                       {group.label}
                     </span>
-                    <span className="shrink-0 rounded-full border border-q-line bg-q-panel2 px-3 py-1.5 q-tag text-q-muted">
-                      {group.questions.length} {group.questions.length === 1 ? "QUESTION" : "QUESTIONS"}
+                    <span className="shrink-0 q-tag text-q-muted tabular-nums">
+                      {group.questions.length} {group.questions.length === 1 ? "question" : "questions"}
                     </span>
                   </button>
 
                   {isExpanded && (
-                    <div className="border-t border-q-line bg-q-bg/35 p-0.5 flex flex-col gap-2">
+                    <div id={sectionId} className="flex flex-col gap-2 py-2">
                       {visibleQuestions.map((q) => (
                         <BankCard key={q.questionId} q={q} used={used.has(q.questionId)} onToggle={onToggle} />
                       ))}
