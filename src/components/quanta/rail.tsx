@@ -57,7 +57,7 @@ function RailSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="q-rail-step border-b border-q-line py-4 pl-4">
+    <section className="q-rail-step border-b border-q-line py-4 px-1">
       <div className="flex items-baseline justify-between gap-2 mb-2.5">
         <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-q-ink">{label}</h2>
         {meta}
@@ -77,16 +77,13 @@ function FilterDisclosure({
   children: React.ReactNode;
 }) {
   return (
-    <details className="q-rail-disclosure group">
-      <summary className="list-none flex items-center justify-between gap-3 py-2 cursor-pointer select-none">
-        <span className="text-[12.5px] text-q-muted group-hover:text-q-ink transition-colors">{label}</span>
-        <span className="flex items-center gap-2">
-          <span className="q-tag text-q-faint">{detail}</span>
-          <span aria-hidden="true" className="q-rail-chevron" />
-        </span>
-      </summary>
-      <div className="pb-2">{children}</div>
-    </details>
+    <div className="q-rail-filter-group">
+      <div className="flex items-center justify-between gap-2 mb-2.5">
+        <h3 className="text-[12px] font-medium text-q-muted">{label}</h3>
+        <span className="q-tag text-q-faint">{detail}</span>
+      </div>
+      {children}
+    </div>
   );
 }
 
@@ -177,8 +174,8 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
   const rangeSelected = (count: number, total: number) => count > 0 ? `${count} selected` : `${total} available`;
 
   return (
-    <aside className="q-rail-grid w-[360px] shrink-0 h-full min-h-0 flex flex-col border-r border-q-line bg-q-panel">
-      <header className="shrink-0 h-[72px] px-5 flex items-center justify-between gap-3 border-b border-q-line">
+    <aside className="q-rail-grid w-[304px] shrink-0 h-full min-h-0 flex flex-col border-r border-q-line bg-q-panel">
+      <header className="shrink-0 h-[68px] px-4 flex items-center justify-between gap-3 border-b border-q-line">
         <div className="min-w-0">
           <div className="text-[15px] font-semibold tracking-[-0.02em] text-q-ink">Paper builder</div>
           <div className="q-tag text-q-faint mt-0.5">{activePaper.fileLabel}</div>
@@ -245,7 +242,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
             }
           >
             <FilterDisclosure label="Exam sessions" detail={rangeSelected(filters.sessions.length, sessions.length)}>
-              <div className="grid grid-cols-2 gap-x-3">
+              <div className="grid grid-cols-2 gap-2">
                 {sessions.map(([key, session]) => {
                   const on = filters.sessions.includes(key);
                   return (
@@ -284,7 +281,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
 
             <div className="q-rail-inline-filter">
               <span className="q-rail-filter-label">Difficulty</span>
-              <div className="flex items-center gap-1.5">
+              <div className="grid grid-cols-3 gap-2">
                 {DIFFS.map((difficulty) => {
                   const on = filters.difficulty.includes(difficulty.key);
                   return (
@@ -329,7 +326,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
             label="Composition"
             meta={<span className="q-tag text-q-faint">{STRATEGIES.find((item) => item.key === strategy)?.label}</span>}
           >
-            <div className="grid grid-cols-2 gap-px bg-q-line border border-q-line">
+            <div className="grid grid-cols-2 gap-2">
               {STRATEGIES.map((item: { key: Strategy; label: string; hint: string }) => {
                 const on = strategy === item.key;
                 return (
@@ -430,12 +427,9 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
           </RailSection>
 
           <RailSection label="Paper appearance" meta={<span className="q-tag text-q-faint">Optional</span>}>
-            <details className="q-rail-appearance">
-              <summary className="list-none flex items-center justify-between gap-3 cursor-pointer">
-                <span className="text-[11.5px] text-q-muted">Institution name and watermark</span>
-                <span aria-hidden="true" className="q-rail-chevron" />
-              </summary>
-              <div className="pt-3 flex flex-col gap-3">
+            <div className="q-rail-appearance">
+              <div className="text-[12px] text-q-muted mb-3">Institution name and watermark</div>
+              <div className="flex flex-col gap-3">
                 <label className="block">
                   <span className="q-rail-filter-label block mb-1">Institution name</span>
                   <input
@@ -455,7 +449,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                   />
                 </label>
               </div>
-            </details>
+            </div>
           </RailSection>
         </div>
       </div>
