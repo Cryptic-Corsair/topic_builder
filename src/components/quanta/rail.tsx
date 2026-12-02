@@ -11,8 +11,6 @@ import {
   estimateDraft,
   type Strategy,
   type TargetMode,
-  type RampShape,
-  type Spread,
 } from "@/lib/assemble";
 import { Slider } from "@/components/ui/slider";
 import { RotateCcw, Shuffle, PanelLeftClose, PanelLeftOpen } from "lucide-react";
@@ -247,8 +245,8 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                       aria-pressed={on}
                       className={"flex items-center justify-between gap-2 px-2.5 py-2 rounded-md border text-[11.5px] transition-colors " + (
                         on
-                          ? "bg-q-accentsoft border-q-accent/30 text-q-ink"
-                          : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong"
+                          ? "bg-q-accentsoft border-q-accent/40 text-q-ink"
+                          : "border-transparent bg-q-panel2 text-q-muted hover:text-q-ink hover:bg-q-line/45"
                       )}
                     >
                       <span className="truncate">{shortSession(s.label)}</span>
@@ -310,7 +308,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                       onClick={() => toggleDifficulty(d.key)}
                       aria-pressed={on}
                       className={"flex flex-col items-center justify-center gap-1 py-2 rounded-md border transition-colors " + (
-                        on ? "border-q-accent/30 bg-q-accentsoft" : "border-q-line bg-q-panel hover:border-q-linestrong"
+                        on ? "border-q-accent/30 bg-q-accentsoft" : "border-transparent bg-q-panel2 hover:bg-q-line/45"
                       )}
                     >
                       <span className="flex items-center gap-1.5">
@@ -438,7 +436,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                 <>
                   <SectionLabel>Difficulty progression</SectionLabel>
                   <div className="grid grid-cols-3 gap-1.5">
-                    {RAMP_SHAPES.map((r: { key: RampShape; label: string }) => {
+                    {RAMP_SHAPES.map((r) => {
                       const on = ramp === r.key;
                       return (
                         <button
@@ -459,7 +457,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                 <>
                   <SectionLabel>Question distribution</SectionLabel>
                   <div className="grid grid-cols-3 gap-1.5">
-                    {SPREADS.map((s: { key: Spread; label: string }) => {
+                    {SPREADS.map((s) => {
                       const on = spread === s.key;
                       return (
                         <button

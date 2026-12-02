@@ -101,7 +101,7 @@ body {
 
 .q-tag {
   font-family: var(--font-qmono), monospace;
-  font-size: 10px;
+  font-size: 10.5px;
   letter-spacing: 0.02em;
 }
 
@@ -172,7 +172,7 @@ body {
 
 /* elevation helpers */
 .q-shadow-sm {
-  box-shadow: 0 1px 2px rgba(19, 26, 36, 0.05), 0 1px 1px rgba(19, 26, 36, 0.03);
+  box-shadow: 0 1px 2px rgba(19, 26, 36, 0.05), 0 2px 8px -2px rgba(19, 26, 36, 0.07);
 }
 .q-shadow-md {
   box-shadow: 0 1px 2px rgba(19, 26, 36, 0.05), 0 10px 26px -14px rgba(19, 26, 36, 0.18);

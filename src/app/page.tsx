@@ -416,9 +416,16 @@ export default function Page() {
               )}
 
               {loaded && !loading && slots.length === 0 && (
-                <div className="q-panel rounded-xl px-6 py-12 text-center mt-4 q-shadow-sm">
-                  <div className="mt-3 text-q-ink font-medium">Your draft is empty</div>
-                  <div className="q-tag text-q-faint mt-2">Choose your filters, then select “Shuffle & build” in the sidebar</div>
+                <div className="q-panel rounded-xl px-6 py-12 text-center mt-4 q-shadow-sm q-fade-in">
+                  <div className="mx-auto w-11 h-11 rounded-full bg-q-accentsoft border border-q-accent/20 flex items-center justify-center mb-3.5">
+                    <PencilRuler size={18} className="text-q-accent" />
+                  </div>
+                  <div className="text-[15px] font-medium text-q-ink">Your draft is empty</div>
+                  <div className="q-tag text-q-faint mt-2 leading-relaxed">
+                    Choose your filters, then select “Shuffle &amp; build” in the sidebar
+                    <br />
+                    — or pick questions from the bank
+                  </div>
                 </div>
               )}
 
