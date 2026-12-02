@@ -153,12 +153,12 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
   const anyActive = sessionActive || diffActive || typeActive || topicsActive;
 
   return (
-    <aside className="w-[304px] shrink-0 h-full min-h-0 overflow-y-auto q-scroll border-r border-q-line bg-q-panel2">
+    <aside className="q-rail-grid w-[304px] shrink-0 h-full min-h-0 overflow-y-auto q-scroll border-r border-q-line bg-q-panel2">
       <div className="min-h-full flex flex-col">
-        <div className="sticky top-0 z-20 px-4 pt-4 pb-3 border-b border-q-line/80 bg-q-panel2/95 backdrop-blur-sm">
+        <div className="sticky top-0 z-20 px-4 py-3 border-b border-q-line/80 bg-q-panel2/95 backdrop-blur-sm">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <div className="text-[15px] font-semibold tracking-[-0.025em] text-q-ink">Paper builder</div>
+              <div className="text-[14px] font-semibold tracking-[-0.025em] text-q-ink">Paper builder</div>
               <div className="q-tag text-q-faint mt-1 truncate">{activePaper.fileLabel}</div>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
@@ -182,7 +182,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
         </div>
 
         <div className="flex-1 px-4">
-          <section className="py-4 border-b border-q-line/80">
+          <section className="q-rail-section py-3 border-b border-q-line/80">
             <SectionLabel>Paper source</SectionLabel>
             {papers.length > 1 && (
               <div className="flex flex-wrap gap-1.5 mb-3">
@@ -216,7 +216,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
             </div>
           </section>
 
-          <section className="py-4 border-b border-q-line/80">
+          <section className="q-rail-section py-3 border-b border-q-line/80">
             <div className="flex items-center justify-between mb-3">
               <div>
                 <div className="text-[13px] font-semibold tracking-[-0.015em] text-q-ink">Question pool</div>
@@ -481,7 +481,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
             </div>
           </section>
 
-          <details className="group py-3.5 border-b border-q-line/80">
+          <details className="q-rail-section group py-3 border-b border-q-line/80">
             <summary className="cursor-pointer list-none flex items-center justify-between gap-3">
               <span>
                 <span className="block text-[12.5px] font-semibold text-q-ink">Paper appearance</span>
