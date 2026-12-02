@@ -64,7 +64,7 @@ function BankCard({
       <div className="flex items-center gap-2">
         <span
           className={`q-tag px-1.5 py-0.5 rounded-md shrink-0 ${
-            used ? "bg-q-accent text-white" : "bg-q-panel2 border border-q-line text-q-muted"
+            used ? "bg-q-accent text-q-accentfg" : "bg-q-panel2 border border-q-line text-q-muted"
           }`}
         >
           Q{q.number}
@@ -74,7 +74,7 @@ function BankCard({
         <span className="q-tag text-q-muted shrink-0">{q.totalMarks} mk</span>
         {used ? (
           <span className="shrink-0 w-4 h-4 rounded-full bg-q-accent flex items-center justify-center">
-            <Check size={10} className="text-white" />
+            <Check size={10} className="text-q-accentfg" />
           </span>
         ) : (
           <span className="shrink-0 text-q-faint/0 group-hover:text-q-faint transition-colors">

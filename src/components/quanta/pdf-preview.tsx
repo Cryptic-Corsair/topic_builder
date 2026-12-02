@@ -329,7 +329,7 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
                 key={m}
                 onClick={() => onModeChange(m)}
                 className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
-                  mode === m ? "bg-q-accent text-white shadow-sm" : "text-q-muted hover:text-q-ink"
+                  mode === m ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
                 }`}
               >
                 {m === "qp" ? "Question paper" : "Mark scheme"}

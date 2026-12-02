@@ -3,19 +3,23 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Light theme — pure monochrome: shades of white and black (zinc scale).
+   The accent IS black: primary buttons, selected cells and active toggles
+   render near-black, the way Vercel's console does. */
 :root {
-  --q-bg: #eef0f3;
-  --q-bg-2: #e8eaee;
+  --q-bg: #fafafa;
+  --q-bg-2: #f4f4f5;
   --q-panel: #ffffff;
-  --q-panel-2: #f6f7f9;
-  --q-line: #e2e5ea;
-  --q-line-strong: #c9cfd8;
-  --q-ink: #131a24;
-  --q-muted: #4b5563;
-  --q-faint: #8b95a3;
-  --q-accent: #1d3a5f;
-  --q-accent-strong: #14293f;
-  --q-accent-soft: #edf1f6;
+  --q-panel-2: #f4f4f5;
+  --q-line: #e4e4e7;
+  --q-line-strong: #d4d4d8;
+  --q-ink: #09090b;
+  --q-muted: #52525b;
+  --q-faint: #8e8e96;
+  --q-accent: #09090b;
+  --q-accent-strong: #27272a;
+  --q-accent-soft: #f4f4f5;
+  --q-accent-fg: #ffffff;
   --q-amber: #92610a;
   --q-amber-soft: #fdf6e7;
   --q-amber-line: #ecdfc0;
@@ -23,20 +27,21 @@
   --q-rose: #b42318;
 }
 
-/* ── dark theme — the theme toggle swaps these tokens on <html> ── */
+/* ── dark theme — neutral black, no blue cast: the accent inverts to white ── */
 .theme-dark {
-  --q-bg: #0d1220;
-  --q-bg-2: #0a0f1a;
-  --q-panel: #151c2c;
-  --q-panel-2: #1b2436;
-  --q-line: #263042;
-  --q-line-strong: #37435a;
-  --q-ink: #e6ebf4;
-  --q-muted: #9fabc0;
-  --q-faint: #66738a;
-  --q-accent: #4d7db3;
-  --q-accent-strong: #5d8fc7;
-  --q-accent-soft: #1d2a3d;
+  --q-bg: #0a0a0a;
+  --q-bg-2: #050505;
+  --q-panel: #121213;
+  --q-panel-2: #1b1b1d;
+  --q-line: #262629;
+  --q-line-strong: #36363a;
+  --q-ink: #ececee;
+  --q-muted: #9d9da6;
+  --q-faint: #6e6e78;
+  --q-accent: #ececee;
+  --q-accent-strong: #ffffff;
+  --q-accent-soft: #232326;
+  --q-accent-fg: #0a0a0a;
   --q-amber: #d3a04a;
   --q-amber-soft: #2a2416;
   --q-amber-line: #4a3d20;
@@ -57,6 +62,7 @@
   --color-q-accent: var(--q-accent);
   --color-q-accentstrong: var(--q-accent-strong);
   --color-q-accentsoft: var(--q-accent-soft);
+  --color-q-accentfg: var(--q-accent-fg);
   --color-q-amber: var(--q-amber);
   --color-q-ambersoft: var(--q-amber-soft);
   --color-q-amberline: var(--q-amber-line);
@@ -118,7 +124,7 @@ body {
   }
 }
 .q-scroll::-webkit-scrollbar-thumb {
-  background: rgba(19, 26, 36, 0.14);
+  background: rgba(9, 9, 11, 0.15);
   border-radius: 8px;
   border: 2.5px solid transparent;
   background-clip: content-box;
@@ -153,11 +159,11 @@ body {
 
 /* ── UI refresh (v2) ───────────────────────────────────────────── */
 
-/* soft workspace backdrop: cool wash with a faint accent glow up top */
+/* soft workspace backdrop: a whisper of neutral depth, monochrome */
 body {
   background:
-    radial-gradient(1100px 320px at 18% -8%, rgba(29, 58, 95, 0.055), transparent 62%),
-    radial-gradient(900px 300px at 96% -6%, rgba(29, 58, 95, 0.04), transparent 60%),
+    radial-gradient(1100px 320px at 18% -8%, rgba(9, 9, 11, 0.035), transparent 62%),
+    radial-gradient(900px 300px at 96% -6%, rgba(9, 9, 11, 0.025), transparent 60%),
     var(--q-bg);
   background-attachment: fixed;
 }
@@ -172,10 +178,10 @@ body {
 
 /* elevation helpers */
 .q-shadow-sm {
-  box-shadow: 0 1px 2px rgba(19, 26, 36, 0.05), 0 2px 8px -2px rgba(19, 26, 36, 0.07);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 8px -2px rgba(0, 0, 0, 0.07);
 }
 .q-shadow-md {
-  box-shadow: 0 1px 2px rgba(19, 26, 36, 0.05), 0 10px 26px -14px rgba(19, 26, 36, 0.18);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 10px 26px -14px rgba(0, 0, 0, 0.18);
 }
 
 /* cards lift gently on hover */
@@ -183,15 +189,19 @@ body {
   transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 .q-lift:hover {
-  box-shadow: 0 1px 2px rgba(19, 26, 36, 0.05), 0 12px 30px -16px rgba(19, 26, 36, 0.22);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 12px 30px -16px rgba(0, 0, 0, 0.22);
 }
 
 /* buttons and interactive rows: consistent focus ring */
 button:focus-visible,
 [role="button"]:focus-visible {
-  outline: 2px solid rgba(29, 58, 95, 0.45);
+  outline: 2px solid rgba(9, 9, 11, 0.5);
   outline-offset: 1.5px;
   border-radius: 8px;
+}
+.theme-dark button:focus-visible,
+.theme-dark [role="button"]:focus-visible {
+  outline-color: rgba(255, 255, 255, 0.55);
 }
 
 /* primary accent button sheen */
@@ -220,13 +230,13 @@ button:focus-visible,
   height: 9px;
 }
 .q-scroll::-webkit-scrollbar-thumb {
-  background: rgba(19, 26, 36, 0.16);
+  background: rgba(9, 9, 11, 0.16);
   border-radius: 8px;
   border: 2.5px solid transparent;
   background-clip: content-box;
 }
 .q-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(19, 26, 36, 0.28);
+  background: rgba(9, 9, 11, 0.28);
   background-clip: content-box;
   border: 2.5px solid transparent;
 }
@@ -244,20 +254,20 @@ button:focus-visible,
 
 .theme-dark body {
   background:
-    radial-gradient(1100px 320px at 18% -8%, rgba(93, 143, 199, 0.08), transparent 62%),
-    radial-gradient(900px 300px at 96% -6%, rgba(93, 143, 199, 0.05), transparent 60%),
+    radial-gradient(1100px 320px at 18% -8%, rgba(255, 255, 255, 0.05), transparent 62%),
+    radial-gradient(900px 300px at 96% -6%, rgba(255, 255, 255, 0.03), transparent 60%),
     var(--q-bg);
   background-attachment: fixed;
 }
 
 .theme-dark .q-scroll::-webkit-scrollbar-thumb {
-  background: rgba(230, 235, 244, 0.14);
+  background: rgba(236, 236, 238, 0.14);
   border-radius: 8px;
   border: 2.5px solid transparent;
   background-clip: content-box;
 }
 .theme-dark .q-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(230, 235, 244, 0.26);
+  background: rgba(236, 236, 238, 0.26);
   background-clip: content-box;
   border: 2.5px solid transparent;
 }
@@ -270,42 +280,4 @@ button:focus-visible,
 }
 .theme-dark .q-lift:hover {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -16px rgba(0, 0, 0, 0.55);
-}
-
-
-/* Continuous-line rail: a quiet architectural grid rather than stacked cards. */
-.q-rail-grid {
-  background-image:
-    linear-gradient(to right, transparent 19px, color-mix(in srgb, var(--q-line) 54%, transparent) 20px, transparent 21px),
-    linear-gradient(to right, transparent calc(100% - 20px), color-mix(in srgb, var(--q-line) 38%, transparent) calc(100% - 19px), transparent calc(100% - 18px));
-  background-repeat: no-repeat;
-}
-.q-rail-grid > div > .flex-1 {
-  padding-left: 16px;
-  padding-right: 16px;
-}
-.q-rail-grid .q-rail-section {
-  position: relative;
-}
-.q-rail-grid .q-rail-section::before {
-  content: "";
-  position: absolute;
-  left: -16px;
-  right: -16px;
-  top: -1px;
-  height: 1px;
-  background: color-mix(in srgb, var(--q-line) 78%, transparent);
-  pointer-events: none;
-}
-.q-rail-grid .q-source-line {
-  border-top: 1px solid var(--q-line);
-  border-bottom: 1px solid var(--q-line);
-}
-.theme-dark .q-rail-grid {
-  background-image:
-    linear-gradient(to right, transparent 19px, rgba(215, 197, 155, 0.13) 20px, transparent 21px),
-    linear-gradient(to right, transparent calc(100% - 20px), rgba(215, 197, 155, 0.10) calc(100% - 19px), transparent calc(100% - 18px));
-}
-.theme-dark .q-rail-grid .q-rail-section::before {
-  background: rgba(215, 197, 155, 0.14);
 }

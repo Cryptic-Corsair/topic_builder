@@ -248,7 +248,7 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
           </div>
         )}
         <span
-          className="q-numchip bg-q-accent text-white"
+          className="q-numchip bg-q-accent text-q-accentfg"
           title="Position in the paper"
         >
           {displayNum}
