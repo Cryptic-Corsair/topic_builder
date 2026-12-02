@@ -153,9 +153,9 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
   const anyActive = sessionActive || diffActive || typeActive || topicsActive;
 
   return (
-    <aside className="q-rail-grid w-[304px] shrink-0 h-full min-h-0 overflow-y-auto q-scroll border-r border-q-line bg-q-panel2">
+    <aside className="q-rail-grid w-[304px] shrink-0 h-full min-h-0 overflow-y-auto q-scroll border-r border-q-line bg-q-panel">
       <div className="min-h-full flex flex-col">
-        <div className="sticky top-0 z-20 px-4 py-3 border-b border-q-line/80 bg-q-panel2/95 backdrop-blur-sm">
+        <div className="sticky top-0 z-20 px-4 py-3 border-b border-q-line/80 bg-q-panel/95 backdrop-blur-sm">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="text-[14px] font-semibold tracking-[-0.025em] text-q-ink">Paper builder</div>
