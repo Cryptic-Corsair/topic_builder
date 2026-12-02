@@ -226,7 +226,6 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
           </RailSection>
 
           <RailSection
-            index="02"
             label="Question pool"
             meta={
               <div className="flex items-center gap-2">
@@ -322,7 +321,6 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
           </RailSection>
 
           <RailSection
-            index="03"
             label="Composition"
             meta={<span className="q-tag text-q-faint">{STRATEGIES.find((item) => item.key === strategy)?.label}</span>}
           >
