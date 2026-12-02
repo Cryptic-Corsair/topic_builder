@@ -55,7 +55,7 @@ function BankCard({
     <button
       onClick={() => onToggle(q.questionId)}
       title={used ? "In draft — click to remove" : "Add to draft"}
-      className={`group w-full text-left px-3 py-2.5 rounded-xl border transition-all duration-150 ${
+      className={`group w-full text-left px-3 py-3 rounded-md border transition-colors duration-150 ${
         used
           ? "border-q-accent/30 bg-q-accentsoft"
           : "border-q-line bg-q-panel hover:border-q-linestrong hover:q-shadow-sm"
@@ -83,7 +83,7 @@ function BankCard({
         )}
       </div>
       <div className={`q-tag mt-1 truncate ${used ? "text-q-ink" : "text-q-muted"}`}>{q.topic}</div>
-      <div className="mt-2 pt-2 border-t border-q-line/70">
+      <div className="mt-2 pt-2 border-t border-q-line/50">
         <QuestionBody q={q} alt={alt} compact />
       </div>
     </button>
@@ -209,14 +209,14 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
               return (
                 <section
                   key={group.key}
-                  className="relative mb-2 w-full rounded-xl border border-q-line bg-q-panel"
+                  className="relative w-full border-b border-q-line"
                 >
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.key)}
                     aria-expanded={isExpanded}
                     aria-controls={sectionId}
-                    className="sticky top-0 z-30 self-start w-full min-h-[48px] flex items-center gap-3 px-3.5 sm:px-4 text-left rounded-xl bg-q-panel hover:bg-q-panel2/70 transition-colors duration-200 ease-out"
+                    className="sticky top-0 z-30 self-start w-full min-h-[54px] flex items-center gap-3 px-4 text-left bg-q-panel hover:bg-q-panel2 transition-colors duration-150"
                   >
                     {isExpanded ? (
                       <ChevronDown size={18} className="shrink-0 text-q-muted transition-transform duration-300 ease-out" />
@@ -224,12 +224,12 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
                       <ChevronRight size={18} className="shrink-0 text-q-muted transition-transform duration-300 ease-out" />
                     )}
                     <Folder
-                      size={23}
+                      size={20}
                       className="shrink-0 text-q-muted"
                       fill="currentColor"
                       strokeWidth={1.5}
                     />
-                    <span className="min-w-0 flex-1 text-[14px] sm:text-[15px] font-semibold tracking-[0.025em] text-q-ink">
+                    <span className="min-w-0 flex-1 text-[14px] sm:text-[15px] font-medium tracking-normal text-q-ink">
                       {group.label}
                     </span>
                     <span className="shrink-0 rounded-full border border-q-line bg-q-panel2 px-3 py-1 q-tag font-medium text-q-muted">
@@ -248,7 +248,7 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
                     }}
                   >
                     <div className="min-h-0 overflow-hidden">
-                      <div className="bg-q-bg/35 p-1 flex flex-col gap-2">
+                      <div className="bg-q-bg/25 px-2 py-2 flex flex-col gap-2">
                         {visibleQuestions.map((q) => (
                           <BankCard key={q.questionId} q={q} used={used.has(q.questionId)} onToggle={onToggle} />
                         ))}
