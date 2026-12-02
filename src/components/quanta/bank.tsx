@@ -194,7 +194,7 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
       </div>
 
       <div
-        className="flex-1 min-h-0 overflow-y-auto q-scroll px-3 pb-3"
+        className="flex-1 min-h-0 overflow-y-auto q-scroll px-2 pb-3"
         style={{ overscrollBehaviorY: "contain" }}
       >
         {groups.length === 0 ? (
@@ -209,14 +209,14 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
               return (
                 <section
                   key={group.key}
-                  className="relative mb-2.5 rounded-xl border border-q-line bg-q-panel"
+                  className="relative mb-2 rounded-xl border border-q-line bg-q-panel"
                 >
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.key)}
                     aria-expanded={isExpanded}
                     aria-controls={sectionId}
-                    className="sticky top-0 z-30 self-start w-full min-h-[68px] flex items-center gap-3 px-3.5 sm:px-4 text-left rounded-xl bg-q-panel hover:bg-q-panel2/70 transition-colors duration-200 ease-out"
+                    className="sticky top-0 z-30 self-start w-full min-h-[58px] flex items-center gap-3 px-3.5 sm:px-4 text-left rounded-xl bg-q-panel hover:bg-q-panel2/70 transition-colors duration-200 ease-out"
                   >
                     {isExpanded ? (
                       <ChevronDown size={18} className="shrink-0 text-q-muted transition-transform duration-300 ease-out" />
@@ -232,7 +232,7 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
                     <span className="min-w-0 flex-1 text-[14px] sm:text-[15px] font-semibold tracking-[0.025em] text-q-ink">
                       {group.label}
                     </span>
-                    <span className="shrink-0 rounded-full border border-q-line bg-q-panel2 px-3 py-1.5 q-tag text-q-muted">
+                    <span className="shrink-0 rounded-full border border-q-line bg-q-panel2 px-3 py-1 q-tag font-medium text-q-muted">
                       {group.questions.length} {group.questions.length === 1 ? "QUESTION" : "QUESTIONS"}
                     </span>
                   </button>
