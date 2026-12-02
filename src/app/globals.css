@@ -280,8 +280,7 @@ button:focus-visible,
 .q-rail-track::before {
   content: "";
   position: absolute;
-  z-index: 0;
-  left: 20px;
+  left: 8px;
   top: 0;
   bottom: 0;
   width: 1px;
@@ -289,18 +288,6 @@ button:focus-visible,
 }
 .q-rail-step {
   background: transparent;
-}
-.q-rail-node {
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  top: 19px;
-  width: 9px;
-  height: 9px;
-  border: 1px solid var(--q-line-strong);
-  border-radius: 50%;
-  background: var(--q-panel);
-  box-shadow: 0 0 0 3px var(--q-panel);
 }
 .q-rail-icon {
   width: 30px;
@@ -380,8 +367,8 @@ button:focus-visible,
 .q-rail-filter-label {
   color: var(--q-faint);
   font-family: var(--font-qmono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.09em;
+  font-size: 10px;
+  letter-spacing: 0.06em;
 }
 .q-rail-pill {
   min-height: 30px;
@@ -392,7 +379,7 @@ button:focus-visible,
   border: 1px solid transparent;
   border-radius: 4px;
   color: var(--q-muted);
-  font-size: 10.5px;
+  font-size: 11.5px;
   white-space: nowrap;
   transition: color 130ms ease, background 130ms ease, border-color 130ms ease;
 }
@@ -410,7 +397,7 @@ button:focus-visible,
   padding: 6px 8px;
   background: var(--q-panel);
   color: var(--q-muted);
-  font-size: 10px;
+  font-size: 11.5px;
   text-align: left;
   transition: background 130ms ease, color 130ms ease;
 }
@@ -462,7 +449,4 @@ button:focus-visible,
 .q-rail-build:hover {
   background: var(--q-accent-strong);
   border-color: var(--q-accent-strong);
-}
-.theme-dark .q-rail-node {
-  box-shadow: 0 0 0 3px var(--q-panel);
 }
