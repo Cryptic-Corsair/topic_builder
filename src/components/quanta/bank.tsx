@@ -193,7 +193,10 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
         </div>
       </div>
 
-      <div className="flex-1 min-h-0 overflow-y-auto q-scroll px-3 py-3">
+      <div
+        className="flex-1 min-h-0 overflow-y-auto q-scroll px-3 py-3"
+        style={{ overscrollBehavior: "contain", overflowAnchor: "none" }}
+      >
         {groups.length === 0 ? (
           <div className="q-tag text-q-faint text-center py-8">No questions match</div>
         ) : (
@@ -206,14 +209,16 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
               return (
                 <section
                   key={group.key}
-                  className="relative rounded-xl border border-q-line bg-q-panel mb-2.5"
+                  className="relative mb-2.5 rounded-xl border border-q-line bg-q-panel"
+                  style={{ overflow: "visible" }}
                 >
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.key)}
                     aria-expanded={isExpanded}
                     aria-controls={sectionId}
-                    className="sticky top-0 z-20 w-full min-h-[68px] flex items-center gap-3 px-3.5 sm:px-4 text-left rounded-xl bg-q-panel hover:bg-q-panel2/70 transition-colors duration-200 ease-out"
+                    className="sticky top-0 z-30 isolate w-full min-h-[68px] flex items-center gap-3 px-3.5 sm:px-4 text-left rounded-xl bg-q-panel hover:bg-q-panel2/70 transition-colors duration-200 ease-out"
+                    style={{ position: "sticky", top: 0, alignSelf: "flex-start", backfaceVisibility: "hidden" }}
                   >
                     {isExpanded ? (
                       <ChevronDown size={18} className="shrink-0 text-q-muted transition-transform duration-300 ease-out" />
