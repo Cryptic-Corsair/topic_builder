@@ -4,44 +4,44 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --q-bg: #eef0f3;
-  --q-bg-2: #e8eaee;
+  --q-bg: #e9edf3;
+  --q-bg-2: #dfe6ee;
   --q-panel: #ffffff;
-  --q-panel-2: #f6f7f9;
-  --q-line: #e2e5ea;
-  --q-line-strong: #c9cfd8;
-  --q-ink: #131a24;
-  --q-muted: #4b5563;
-  --q-faint: #8b95a3;
-  --q-accent: #1d3a5f;
-  --q-accent-strong: #14293f;
-  --q-accent-soft: #edf1f6;
-  --q-amber: #92610a;
-  --q-amber-soft: #fdf6e7;
-  --q-amber-line: #ecdfc0;
-  --q-green: #1a7f4e;
-  --q-rose: #b42318;
+  --q-panel-2: #f1f4f8;
+  --q-line: #d7e0e9;
+  --q-line-strong: #b7c4d2;
+  --q-ink: #172638;
+  --q-muted: #506176;
+  --q-faint: #718196;
+  --q-accent: #28547e;
+  --q-accent-strong: #1b4167;
+  --q-accent-soft: #e4edf7;
+  --q-amber: #94600a;
+  --q-amber-soft: #fbf2df;
+  --q-amber-line: #e7d3a7;
+  --q-green: #16734b;
+  --q-rose: #b13b32;
 }
 
 /* ── dark theme — the theme toggle swaps these tokens on <html> ── */
 .theme-dark {
-  --q-bg: #0d1220;
-  --q-bg-2: #0a0f1a;
-  --q-panel: #151c2c;
-  --q-panel-2: #1b2436;
-  --q-line: #263042;
-  --q-line-strong: #37435a;
-  --q-ink: #e6ebf4;
-  --q-muted: #9fabc0;
-  --q-faint: #66738a;
-  --q-accent: #4d7db3;
-  --q-accent-strong: #5d8fc7;
-  --q-accent-soft: #1d2a3d;
-  --q-amber: #d3a04a;
-  --q-amber-soft: #2a2416;
-  --q-amber-line: #4a3d20;
-  --q-green: #35b57a;
-  --q-rose: #e5604d;
+  --q-bg: #0b111b;
+  --q-bg-2: #080e17;
+  --q-panel: #121c2a;
+  --q-panel-2: #182638;
+  --q-line: #2b3a4d;
+  --q-line-strong: #40546b;
+  --q-ink: #edf2f8;
+  --q-muted: #b1bfd0;
+  --q-faint: #8799ad;
+  --q-accent: #83b2df;
+  --q-accent-strong: #a2c8ed;
+  --q-accent-soft: #20364c;
+  --q-amber: #e4b75d;
+  --q-amber-soft: #332918;
+  --q-amber-line: #5a4724;
+  --q-green: #4bc58a;
+  --q-rose: #f07868;
 }
 
 @theme inline {
@@ -96,7 +96,7 @@ body {
   font-size: 9.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--q-faint);
+  color: var(--q-muted);
 }
 
 .q-tag {
@@ -156,8 +156,8 @@ body {
 /* soft workspace backdrop: cool wash with a faint accent glow up top */
 body {
   background:
-    radial-gradient(1100px 320px at 18% -8%, rgba(29, 58, 95, 0.055), transparent 62%),
-    radial-gradient(900px 300px at 96% -6%, rgba(29, 58, 95, 0.04), transparent 60%),
+    radial-gradient(1100px 320px at 18% -8%, rgba(40, 84, 126, 0.075), transparent 62%),
+    radial-gradient(900px 300px at 96% -6%, rgba(40, 84, 126, 0.055), transparent 60%),
     var(--q-bg);
   background-attachment: fixed;
 }
@@ -189,7 +189,7 @@ body {
 /* buttons and interactive rows: consistent focus ring */
 button:focus-visible,
 [role="button"]:focus-visible {
-  outline: 2px solid rgba(29, 58, 95, 0.45);
+  outline: 2px solid rgba(40, 84, 126, 0.62);
   outline-offset: 1.5px;
   border-radius: 8px;
 }
@@ -244,8 +244,8 @@ button:focus-visible,
 
 .theme-dark body {
   background:
-    radial-gradient(1100px 320px at 18% -8%, rgba(93, 143, 199, 0.08), transparent 62%),
-    radial-gradient(900px 300px at 96% -6%, rgba(93, 143, 199, 0.05), transparent 60%),
+    radial-gradient(1100px 320px at 18% -8%, rgba(131, 178, 223, 0.11), transparent 62%),
+    radial-gradient(900px 300px at 96% -6%, rgba(131, 178, 223, 0.075), transparent 60%),
     var(--q-bg);
   background-attachment: fixed;
 }
