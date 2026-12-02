@@ -4,44 +4,44 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --q-bg: #e9edf3;
-  --q-bg-2: #dfe6ee;
-  --q-panel: #ffffff;
-  --q-panel-2: #f1f4f8;
-  --q-line: #d7e0e9;
-  --q-line-strong: #b7c4d2;
-  --q-ink: #172638;
-  --q-muted: #506176;
-  --q-faint: #718196;
-  --q-accent: #28547e;
-  --q-accent-strong: #1b4167;
-  --q-accent-soft: #e4edf7;
-  --q-amber: #94600a;
-  --q-amber-soft: #fbf2df;
-  --q-amber-line: #e7d3a7;
-  --q-green: #16734b;
-  --q-rose: #b13b32;
+  --q-bg: #f3eee6;
+  --q-bg-2: #e9dfd2;
+  --q-panel: #fffdf9;
+  --q-panel-2: #f7f1e9;
+  --q-line: #e7dbcf;
+  --q-line-strong: #cdb9a8;
+  --q-ink: #342a25;
+  --q-muted: #716157;
+  --q-faint: #938174;
+  --q-accent: #b96d52;
+  --q-accent-strong: #96523e;
+  --q-accent-soft: #f6e6dc;
+  --q-amber: #9a681f;
+  --q-amber-soft: #f8eedb;
+  --q-amber-line: #e8d5b3;
+  --q-green: #28734f;
+  --q-rose: #b34d43;
 }
 
 /* ── dark theme — the theme toggle swaps these tokens on <html> ── */
 .theme-dark {
-  --q-bg: #0b111b;
-  --q-bg-2: #080e17;
-  --q-panel: #121c2a;
-  --q-panel-2: #182638;
-  --q-line: #2b3a4d;
-  --q-line-strong: #40546b;
-  --q-ink: #edf2f8;
-  --q-muted: #b1bfd0;
-  --q-faint: #8799ad;
-  --q-accent: #83b2df;
-  --q-accent-strong: #a2c8ed;
-  --q-accent-soft: #20364c;
-  --q-amber: #e4b75d;
-  --q-amber-soft: #332918;
-  --q-amber-line: #5a4724;
-  --q-green: #4bc58a;
-  --q-rose: #f07868;
+  --q-bg: #191513;
+  --q-bg-2: #14110f;
+  --q-panel: #211c19;
+  --q-panel-2: #2a231f;
+  --q-line: #40342e;
+  --q-line-strong: #59483e;
+  --q-ink: #f3eae1;
+  --q-muted: #c3b2a5;
+  --q-faint: #a38f80;
+  --q-accent: #e3a184;
+  --q-accent-strong: #f0b99e;
+  --q-accent-soft: #3b2a24;
+  --q-amber: #e4b76f;
+  --q-amber-soft: #382b1c;
+  --q-amber-line: #5b452e;
+  --q-green: #65bd8c;
+  --q-rose: #ee8b7c;
 }
 
 @theme inline {
@@ -118,7 +118,7 @@ body {
   }
 }
 .q-scroll::-webkit-scrollbar-thumb {
-  background: rgba(19, 26, 36, 0.14);
+  background: rgba(65, 45, 34, 0.14);
   border-radius: 8px;
   border: 2.5px solid transparent;
   background-clip: content-box;
@@ -156,8 +156,8 @@ body {
 /* soft workspace backdrop: cool wash with a faint accent glow up top */
 body {
   background:
-    radial-gradient(1100px 320px at 18% -8%, rgba(40, 84, 126, 0.075), transparent 62%),
-    radial-gradient(900px 300px at 96% -6%, rgba(40, 84, 126, 0.055), transparent 60%),
+    radial-gradient(1100px 320px at 18% -8%, rgba(185, 109, 82, 0.105), transparent 62%),
+    radial-gradient(900px 300px at 96% -6%, rgba(185, 109, 82, 0.07), transparent 60%),
     var(--q-bg);
   background-attachment: fixed;
 }
@@ -172,10 +172,10 @@ body {
 
 /* elevation helpers */
 .q-shadow-sm {
-  box-shadow: 0 1px 2px rgba(19, 26, 36, 0.05), 0 1px 1px rgba(19, 26, 36, 0.03);
+  box-shadow: 0 1px 2px rgba(65, 45, 34, 0.055), 0 1px 1px rgba(65, 45, 34, 0.035);
 }
 .q-shadow-md {
-  box-shadow: 0 1px 2px rgba(19, 26, 36, 0.05), 0 10px 26px -14px rgba(19, 26, 36, 0.18);
+  box-shadow: 0 1px 2px rgba(19, 26, 36, 0.05), 0 10px 26px -14px rgba(65, 45, 34, 0.16);
 }
 
 /* cards lift gently on hover */
@@ -183,13 +183,13 @@ body {
   transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 .q-lift:hover {
-  box-shadow: 0 1px 2px rgba(19, 26, 36, 0.05), 0 12px 30px -16px rgba(19, 26, 36, 0.22);
+  box-shadow: 0 1px 2px rgba(19, 26, 36, 0.05), 0 12px 30px -16px rgba(65, 45, 34, 0.19);
 }
 
 /* buttons and interactive rows: consistent focus ring */
 button:focus-visible,
 [role="button"]:focus-visible {
-  outline: 2px solid rgba(40, 84, 126, 0.62);
+  outline: 2px solid rgba(185, 109, 82, 0.68);
   outline-offset: 1.5px;
   border-radius: 8px;
 }
@@ -220,13 +220,13 @@ button:focus-visible,
   height: 9px;
 }
 .q-scroll::-webkit-scrollbar-thumb {
-  background: rgba(19, 26, 36, 0.16);
+  background: rgba(65, 45, 34, 0.16);
   border-radius: 8px;
   border: 2.5px solid transparent;
   background-clip: content-box;
 }
 .q-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(19, 26, 36, 0.28);
+  background: rgba(65, 45, 34, 0.27);
   background-clip: content-box;
   border: 2.5px solid transparent;
 }
@@ -244,8 +244,8 @@ button:focus-visible,
 
 .theme-dark body {
   background:
-    radial-gradient(1100px 320px at 18% -8%, rgba(131, 178, 223, 0.11), transparent 62%),
-    radial-gradient(900px 300px at 96% -6%, rgba(131, 178, 223, 0.075), transparent 60%),
+    radial-gradient(1100px 320px at 18% -8%, rgba(227, 161, 132, 0.12), transparent 62%),
+    radial-gradient(900px 300px at 96% -6%, rgba(227, 161, 132, 0.08), transparent 60%),
     var(--q-bg);
   background-attachment: fixed;
 }
