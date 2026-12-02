@@ -204,44 +204,63 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
               const visibleQuestions = group.questions.slice(0, visibleLimit);
               const sectionId = `session-${group.key.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
               return (
-                <section key={group.key} className="relative border-b border-q-line">
+                <section
+                  key={group.key}
+                  className="relative rounded-xl border border-q-line bg-q-panel mb-2.5"
+                >
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.key)}
                     aria-expanded={isExpanded}
                     aria-controls={sectionId}
-                    className="sticky top-0 z-20 w-full min-h-[56px] flex items-center gap-3 px-2.5 text-left bg-q-panel border-y border-q-line/80 hover:bg-q-panel2 transition-colors"
+                    className="sticky top-0 z-20 w-full min-h-[68px] flex items-center gap-3 px-3.5 sm:px-4 text-left rounded-xl bg-q-panel hover:bg-q-panel2/70 transition-colors duration-200 ease-out"
                   >
                     {isExpanded ? (
-                      <ChevronDown size={16} className="shrink-0 text-q-muted" />
+                      <ChevronDown size={18} className="shrink-0 text-q-muted transition-transform duration-300 ease-out" />
                     ) : (
-                      <ChevronRight size={16} className="shrink-0 text-q-muted" />
+                      <ChevronRight size={18} className="shrink-0 text-q-muted transition-transform duration-300 ease-out" />
                     )}
-                    <Folder size={19} className="shrink-0 text-q-muted" strokeWidth={1.7} />
-                    <span className="min-w-0 flex-1 text-[14px] font-medium text-q-ink">
+                    <Folder
+                      size={23}
+                      className="shrink-0 text-q-muted"
+                      fill="currentColor"
+                      strokeWidth={1.5}
+                    />
+                    <span className="min-w-0 flex-1 text-[14px] sm:text-[15px] font-semibold tracking-[0.025em] text-q-ink">
                       {group.label}
                     </span>
-                    <span className="shrink-0 q-tag text-q-muted tabular-nums">
-                      {group.questions.length} {group.questions.length === 1 ? "question" : "questions"}
+                    <span className="shrink-0 rounded-full border border-q-line bg-q-panel2 px-3 py-1.5 q-tag text-q-muted">
+                      {group.questions.length} {group.questions.length === 1 ? "QUESTION" : "QUESTIONS"}
                     </span>
                   </button>
 
-                  {isExpanded && (
-                    <div id={sectionId} className="flex flex-col gap-2 py-2">
-                      {visibleQuestions.map((q) => (
-                        <BankCard key={q.questionId} q={q} used={used.has(q.questionId)} onToggle={onToggle} />
-                      ))}
-                      {group.questions.length > visibleLimit && (
-                        <button
-                          onClick={() => setLimits((current) => ({ ...current, [group.key]: visibleLimit + BANK_PAGE }))}
-                          className="flex items-center justify-center gap-1.5 py-2.5 rounded-lg border border-dashed border-q-line text-q-muted hover:text-q-ink hover:border-q-linestrong text-[12px] transition-colors"
-                        >
-                          <ChevronDown size={13} />
-                          Show {Math.min(BANK_PAGE, group.questions.length - visibleLimit)} more · {group.questions.length - visibleLimit} left
-                        </button>
-                      )}
+                  <div
+                    id={sectionId}
+                    aria-hidden={!isExpanded}
+                    className="grid"
+                    style={{
+                      gridTemplateRows: isExpanded ? "1fr" : "0fr",
+                      opacity: isExpanded ? 1 : 0,
+                      transition: "grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease",
+                    }}
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <div className="bg-q-bg/35 p-2.5 flex flex-col gap-2">
+                        {visibleQuestions.map((q) => (
+                          <BankCard key={q.questionId} q={q} used={used.has(q.questionId)} onToggle={onToggle} />
+                        ))}
+                        {group.questions.length > visibleLimit && (
+                          <button
+                            onClick={() => setLimits((current) => ({ ...current, [group.key]: visibleLimit + BANK_PAGE }))}
+                            className="flex items-center justify-center gap-1.5 py-2.5 rounded-lg border border-dashed border-q-line text-q-muted hover:text-q-ink hover:border-q-linestrong text-[12px] transition-colors"
+                          >
+                            <ChevronDown size={13} />
+                            Show {Math.min(BANK_PAGE, group.questions.length - visibleLimit)} more · {group.questions.length - visibleLimit} left
+                          </button>
+                        )}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </section>
               );
             })}
