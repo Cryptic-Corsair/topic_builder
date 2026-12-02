@@ -59,12 +59,12 @@ function RailSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="q-rail-step relative border-b border-q-line/75 py-3.5 pl-6">
+    <section className="q-rail-step relative border-b border-q-line/75 py-4 pl-7">
       <span aria-hidden="true" className="q-rail-node" />
       <div className="flex items-baseline justify-between gap-2 mb-2.5">
         <div className="flex items-baseline gap-2 min-w-0">
           <span className="q-tag text-q-faint tabular-nums">{index}</span>
-          <h2 className="text-[12px] font-semibold tracking-[0.015em] text-q-ink">{label}</h2>
+          <h2 className="text-[13px] font-semibold tracking-[0.015em] text-q-ink">{label}</h2>
         </div>
         {meta}
       </div>
@@ -85,7 +85,7 @@ function FilterDisclosure({
   return (
     <details className="q-rail-disclosure group">
       <summary className="list-none flex items-center justify-between gap-3 py-2 cursor-pointer select-none">
-        <span className="text-[11.5px] text-q-muted group-hover:text-q-ink transition-colors">{label}</span>
+        <span className="text-[12.5px] text-q-muted group-hover:text-q-ink transition-colors">{label}</span>
         <span className="flex items-center gap-2">
           <span className="q-tag text-q-faint">{detail}</span>
           <span aria-hidden="true" className="q-rail-chevron" />
@@ -183,8 +183,8 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
   const rangeSelected = (count: number, total: number) => count > 0 ? `${count} selected` : `${total} available`;
 
   return (
-    <aside className="q-rail-grid w-[304px] shrink-0 h-full min-h-0 flex flex-col border-r border-q-line bg-q-panel">
-      <header className="shrink-0 h-[62px] px-4 flex items-center justify-between gap-3 border-b border-q-line">
+    <aside className="q-rail-grid w-[340px] shrink-0 h-full min-h-0 flex flex-col border-r border-q-line bg-q-panel">
+      <header className="shrink-0 h-[72px] px-5 flex items-center justify-between gap-3 border-b border-q-line">
         <div className="min-w-0">
           <div className="text-[13px] font-semibold tracking-[-0.02em] text-q-ink">Paper builder</div>
           <div className="q-tag text-q-faint mt-0.5">{activePaper.fileLabel}</div>
@@ -228,10 +228,10 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                 })}
               </div>
             )}
-            <div className="text-[12px] font-medium text-q-ink leading-relaxed">
+            <div className="text-[13px] font-medium text-q-ink leading-relaxed">
               Edexcel {activePaper.qual} <span className="text-q-faint">/</span> {activePaper.subjectDisplay}
             </div>
-            <div className="text-[11.5px] text-q-muted mt-0.5">{activePaper.unitLabel}</div>
+            <div className="text-[12.5px] text-q-muted mt-1">{activePaper.unitLabel}</div>
           </RailSection>
 
           <RailSection
@@ -466,7 +466,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
         </div>
       </div>
 
-      <footer className="shrink-0 border-t border-q-line px-4 py-3 bg-q-panel">
+      <footer className="shrink-0 border-t border-q-line px-5 py-4 bg-q-panel">
         <button
           onClick={shuffle}
           disabled={!pool.length}
