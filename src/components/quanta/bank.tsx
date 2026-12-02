@@ -2,23 +2,16 @@
 
 /**
  * QuestionBank — the pickable list of every question matching the current
- * filters. Build-mode only, docked between the filter rail and the draft.
- *
- * Each row shows the question itself — text, sub-parts, MCQ options and any
- * diagrams — rendered exactly like a draft slot (via the shared QuestionBody),
- * just compact. Click a question to drop it into the draft (first empty slot,
- * or a new slot at the end); click it again to take it out. A search box and
- * the same session/topic/marks data keep the list scannable.
- *
- * The list renders progressively (25 at a time) so a 300-question bank stays
- * smooth; images lazy-load as they scroll into view.
+ * filters. Questions are grouped by exam session so the bank stays scannable.
+ * The question renderer and draft-selection handlers remain shared with the
+ * existing workspace.
  */
 
 import { useEffect, useMemo, useState } from "react";
 import { useQuanta, matches } from "@/lib/store";
 import type { Question } from "@/lib/types";
 import { QuestionBody } from "@/components/quanta/slot-card";
-import { Check, Library, ListChecks, PenLine, Search, X, ChevronDown } from "lucide-react";
+import { Check, Library, ListChecks, PenLine, Search, X, ChevronDown, ChevronRight, Folder } from "lucide-react";
 
 const MONTH_ABBR: Record<string, string> = {
   January: "Jan",
@@ -30,7 +23,17 @@ const MONTH_ABBR: Record<string, string> = {
   November: "Nov",
 };
 
-/** How many bank cards render before the "show more" divider appears. */
+const MONTH_ORDER: Record<string, number> = {
+  January: 1,
+  February: 2,
+  March: 3,
+  May: 5,
+  June: 6,
+  October: 10,
+  November: 11,
+};
+
+/** How many questions to reveal within an expanded session at a time. */
 const BANK_PAGE = 25;
 
 export function shortSession(session: string): string {
@@ -87,13 +90,44 @@ function BankCard({
   );
 }
 
+type SessionGroup = {
+  key: string;
+  label: string;
+  year: number;
+  monthOrder: number;
+  questions: Question[];
+};
+
+function sessionGroups(questions: Question[]): SessionGroup[] {
+  const groups = new Map<string, SessionGroup>();
+  for (const q of questions) {
+    const key = q.sessionKey || q.session;
+    const existing = groups.get(key);
+    if (existing) {
+      existing.questions.push(q);
+    } else {
+      const month = q.session.split(" ")[0];
+      groups.set(key, {
+        key,
+        label: q.session,
+        year: q.year,
+        monthOrder: MONTH_ORDER[month] ?? 0,
+        questions: [q],
+      });
+    }
+  }
+  return [...groups.values()].sort(
+    (a, b) => b.year - a.year || b.monthOrder - a.monthOrder || b.label.localeCompare(a.label),
+  );
+}
+
 export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => void; variant?: "docked" | "drawer" }) {
   const { questions, filters, slots, addToDraft, removeQuestion } = useQuanta();
   const [query, setQuery] = useState("");
-  const [limit, setLimit] = useState(BANK_PAGE);
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
+  const [limits, setLimits] = useState<Record<string, number>>({});
 
   const pool = useMemo(() => questions.filter((q) => matches(q, filters)), [questions, filters]);
-
   const used = useMemo(() => new Set(slots.map((s) => s.qid).filter(Boolean) as string[]), [slots]);
 
   const list = useMemo(() => {
@@ -108,24 +142,36 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
     );
   }, [pool, query]);
 
-  // a new pool / search resets the progressive window
-  useEffect(() => setLimit(BANK_PAGE), [pool, query]);
+  const groups = useMemo(() => sessionGroups(list), [list]);
+
+  // Search results should be immediately visible; clear the search to restore
+  // the user's manually expanded/collapsed session state.
+  useEffect(() => {
+    if (query.trim()) setExpanded(new Set(groups.map((group) => group.key)));
+    setLimits({});
+  }, [query, pool, groups]);
 
   const onToggle = (qid: string) => {
     if (used.has(qid)) removeQuestion(qid);
     else addToDraft(qid);
   };
 
+  const toggleGroup = (key: string) => {
+    setExpanded((current) => {
+      const next = new Set(current);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
+
   const body = (
     <>
-      {/* header */}
       <div className="shrink-0 px-4 pt-4 pb-3 border-b border-q-line">
         <div className="flex items-center gap-2">
           <Library size={14} className="text-q-muted" />
           <span className="q-label">Question bank</span>
-          <span className="q-tag text-q-faint">
-            {used.size}/{pool.length} used
-          </span>
+          <span className="q-tag text-q-faint">{used.size}/{pool.length} used</span>
           <span className="flex-1" />
           <button
             onClick={onClose}
@@ -146,24 +192,56 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
         </div>
       </div>
 
-      {/* list */}
-      <div className="flex-1 min-h-0 overflow-y-auto q-scroll px-2.5 py-2.5">
-        {list.length === 0 ? (
+      <div className="flex-1 min-h-0 overflow-y-auto q-scroll px-3 py-3">
+        {groups.length === 0 ? (
           <div className="q-tag text-q-faint text-center py-8">No questions match</div>
         ) : (
-          <div className="flex flex-col gap-1.5">
-            {list.slice(0, limit).map((q) => (
-              <BankCard key={q.questionId} q={q} used={used.has(q.questionId)} onToggle={onToggle} />
-            ))}
-            {list.length > limit && (
-              <button
-                onClick={() => setLimit((l) => l + BANK_PAGE)}
-                className="flex items-center justify-center gap-1.5 py-2.5 rounded-lg border border-dashed border-q-line text-q-muted hover:text-q-ink hover:border-q-linestrong text-[12px] transition-colors"
-              >
-                <ChevronDown size={13} />
-                Show {Math.min(BANK_PAGE, list.length - limit)} more · {list.length - limit} left
-              </button>
-            )}
+          <div className="flex flex-col gap-2">
+            {groups.map((group) => {
+              const isExpanded = expanded.has(group.key);
+              const visibleLimit = limits[group.key] ?? BANK_PAGE;
+              const visibleQuestions = group.questions.slice(0, visibleLimit);
+              return (
+                <section key={group.key} className="overflow-hidden rounded-xl border border-q-line bg-q-panel">
+                  <button
+                    type="button"
+                    onClick={() => toggleGroup(group.key)}
+                    aria-expanded={isExpanded}
+                    className="w-full min-h-[76px] flex items-center gap-3 px-3.5 sm:px-4 text-left hover:bg-q-panel2/70 transition-colors"
+                  >
+                    {isExpanded ? (
+                      <ChevronDown size={18} className="shrink-0 text-q-muted" />
+                    ) : (
+                      <ChevronRight size={18} className="shrink-0 text-q-muted" />
+                    )}
+                    <Folder size={24} className="shrink-0 text-q-muted" fill="currentColor" strokeWidth={1.5} />
+                    <span className="min-w-0 flex-1 text-[14px] sm:text-[15px] font-semibold tracking-[0.04em] text-q-ink">
+                      {group.label}
+                    </span>
+                    <span className="shrink-0 rounded-full border border-q-line bg-q-panel2 px-3 py-1.5 q-tag text-q-muted">
+                      {group.questions.length} {group.questions.length === 1 ? "QUESTION" : "QUESTIONS"}
+                    </span>
+                  </button>
+
+                  {isExpanded && (
+                    <div className="border-t border-q-line bg-q-bg/35 p-2.5 flex flex-col gap-2">
+                      {visibleQuestions.map((q) => (
+                        <BankCard key={q.questionId} q={q} used={used.has(q.questionId)} onToggle={onToggle} />
+                      ))}
+                      {group.questions.length > visibleLimit && (
+                        <button
+                          onClick={() => setLimits((current) => ({ ...current, [group.key]: visibleLimit + BANK_PAGE }))}
+                          className="flex items-center justify-center gap-1.5 py-2.5 rounded-lg border border-dashed border-q-line text-q-muted hover:text-q-ink hover:border-q-linestrong text-[12px] transition-colors"
+                        >
+                          <ChevronDown size={13} />
+                          Show {Math.min(BANK_PAGE, group.questions.length - visibleLimit)} more · {group.questions.length - visibleLimit} left
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </section>
+              );
+            })}
           </div>
         )}
       </div>
@@ -171,13 +249,9 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
   );
 
   if (variant === "drawer") {
-    // small screens: full-height overlay panel, rendered by the page inside a
-    // backdrop — the bank must be reachable at every viewport, build mode only
     return <aside className="absolute left-0 top-0 bottom-0 w-[360px] max-w-[92vw] flex flex-col bg-q-panel shadow-2xl">{body}</aside>;
   }
 
-  // ≥lg screens: docked panel between the sidebar and the draft — wide enough
-  // for question text and diagrams to read comfortably
   return <aside className="hidden lg:flex flex-col w-[320px] xl:w-[400px] shrink-0 border-r border-q-line bg-q-panel">{body}</aside>;
 }
 
