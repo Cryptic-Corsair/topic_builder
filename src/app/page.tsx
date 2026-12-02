@@ -374,7 +374,7 @@ export default function Page() {
                   <Library size={15} />
                 </button>
               )}
-              <div className="min-w-0">
+              <div className="min-w-0 hidden sm:block">
                 <h1 className="text-[16.5px] font-semibold text-q-ink tracking-tight leading-tight">Draft paper</h1>
                 <p className="q-tag text-q-faint mt-0.5 truncate">
                   {pool} in pool · {slots.length} slots · {strategyLabel}

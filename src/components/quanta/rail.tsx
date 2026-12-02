@@ -15,7 +15,7 @@ import {
   type Spread,
 } from "@/lib/assemble";
 import { Slider } from "@/components/ui/slider";
-import { RotateCcw, Shuffle, PanelLeftClose, PanelLeftOpen, SlidersHorizontal } from "lucide-react";
+import { RotateCcw, Shuffle, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { shortSession } from "@/components/quanta/bank";
 import { useBranding } from "@/lib/branding-store";
 
@@ -506,7 +506,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
   );
 }
 
-/** Minimized sidebar — a slim strip with the expand affordance. */
+/** Minimized sidebar — one slim expand affordance (with an active-filter dot). */
 export function RailMini({ onExpand }: { onExpand: () => void }) {
   const { filters } = useQuanta();
   const activeCount = filters.topics.length + filters.difficulty.length + filters.types.length + filters.sessions.length;
@@ -515,16 +515,9 @@ export function RailMini({ onExpand }: { onExpand: () => void }) {
       <button
         onClick={onExpand}
         title="Expand sidebar"
-        className="p-2 rounded-lg text-q-faint hover:text-q-ink hover:bg-q-panel2 transition-colors"
-      >
-        <PanelLeftOpen size={16} />
-      </button>
-      <button
-        onClick={onExpand}
-        title="Expand sidebar"
         className="relative p-2 rounded-lg text-q-faint hover:text-q-ink hover:bg-q-panel2 transition-colors"
       >
-        <SlidersHorizontal size={15} />
+        <PanelLeftOpen size={16} />
         {activeCount > 0 && (
           <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-q-accent" />
         )}

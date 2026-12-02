@@ -29,7 +29,7 @@ export function RichText({ text, className }: { text: string; className?: string
   return <span className={className}>{parts}</span>;
 }
 
-function FigureBlock({ figs, alt }: { figs: Figure[]; alt: string }) {
+function FigureBlock({ figs, alt, compact = false }: { figs: Figure[]; alt: string; compact?: boolean }) {
   if (!figs?.length) return null;
   return (
     <>
@@ -38,11 +38,124 @@ function FigureBlock({ figs, alt }: { figs: Figure[]; alt: string }) {
           key={i}
           src={f.path}
           alt={`${alt} (figure ${i + 1})`}
-          className="q-fig my-2.5 mx-auto max-h-48 w-auto max-w-full rounded-[3px]"
+          className={`q-fig ${compact ? "my-1.5 max-h-32" : "my-2.5 max-h-48"} mx-auto w-auto max-w-full rounded-[3px]`}
           loading="lazy"
         />
       ))}
     </>
+  );
+}
+
+/** Full question content — stem with figures interleaved at their anchored
+ *  positions, parts with subparts, MCQ options. Shared verbatim by the draft
+ *  slots and the question bank (compact) so both show the question exactly
+ *  as it reads, diagrams included. No outer padding — callers own that. */
+export function QuestionBody({ q, alt, compact = false }: { q: Question; alt: string; compact?: boolean }) {
+  const t = compact ? "text-[12px]" : "text-[13.5px]";
+  const indent = compact ? "ml-4" : "ml-5";
+  const serif = { fontFamily: "var(--font-source-serif)" };
+
+  return (
+    <div>
+      {/* stem lines with figures interleaved at their anchored positions */}
+      {q.stem.lines.map((line, i) => (
+        <Fragment key={`sl${i}`}>
+          <FigureBlock figs={q.stem.figures?.filter((f) => f.afterLine === i)} alt={alt} compact={compact} />
+          <p className={`${t} leading-relaxed text-q-ink mb-0.5`} style={serif}>
+            <RichText text={line} />
+          </p>
+        </Fragment>
+      ))}
+      <FigureBlock figs={q.stem.figures?.filter((f) => f.afterLine == null)} alt={alt} compact={compact} />
+
+      {/* parts */}
+      {q.parts.map((p, i) => (
+        <div key={i} className={p.label ? "mt-2.5" : ""}>
+          {p.label && (
+            <div className="flex items-baseline gap-2">
+              <span className={`${t} font-semibold text-q-ink`} style={serif}>
+                ({p.label}){p.qwc && "*"}
+                {p.marks != null && (
+                  <span className="text-q-faint font-normal text-[11px] ml-1.5">{p.marks}</span>
+                )}
+              </span>
+            </div>
+          )}
+          {p.figures?.filter((f) => f.position === "before"
+            && (f.afterLine == null || f.afterLine === 0)).length ? (
+            <FigureBlock figs={p.figures.filter((f) => f.position === "before"
+              && (f.afterLine == null || f.afterLine === 0))} alt={alt} compact={compact} />
+          ) : null}
+          {p.lines.map((line, j) => (
+            <Fragment key={`pl${i}-${j}`}>
+              <FigureBlock figs={p.figures?.filter((f) => f.afterLine === j && j > 0)} alt={alt} compact={compact} />
+              {line.includes(" | ") && !/[.?]$/.test(line.trim()) ? (
+                <div className={`flex flex-wrap gap-x-8 mb-1 ${indent}`}>
+                  {line.split(" | ").map((cell, ci) => (
+                    <span key={ci} className={`${t} text-q-ink`} style={serif}>
+                      <RichText text={cell.trim()} />
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <p className={`${t} leading-relaxed text-q-ink mb-0.5 ${indent}`} style={serif}>
+                  <RichText text={line} />
+                </p>
+              )}
+            </Fragment>
+          ))}
+          {p.figures?.filter((f) => f.position !== "before" && f.afterLine == null).length ? (
+            <FigureBlock figs={p.figures.filter((f) => f.position !== "before" && f.afterLine == null)} alt={alt} compact={compact} />
+          ) : null}
+          {p.subparts.map((sp, j) => (
+            <div key={j} className={indent}>
+              <div className="flex items-baseline gap-2 mt-1">
+                <span className={`${t} text-q-ink/90`} style={serif}>
+                  ({sp.label})
+                  {sp.marks != null && (
+                    <span className="text-q-faint text-[11px] ml-1.5">{sp.marks}</span>
+                  )}
+                </span>
+              </div>
+              <FigureBlock figs={sp.figures?.filter((f) => f.afterLine == null || f.afterLine === 0)} alt={alt} compact={compact} />
+              {sp.lines.map((line, k2) => (
+                <Fragment key={`sp${i}-${j}-${k2}`}>
+                  <FigureBlock figs={sp.figures?.filter((f) => f.afterLine === k2 && k2 > 0)} alt={alt} compact={compact} />
+                  <p className={`${t} leading-relaxed text-q-ink mb-0.5 ${indent}`} style={serif}>
+                    <RichText text={line} />
+                  </p>
+                </Fragment>
+              ))}
+            </div>
+          ))}
+        </div>
+      ))}
+
+      {/* MCQ options */}
+      {q.type === "mcq" && q.options.length === 4 && (
+        <div className={`mt-3 grid ${compact ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"} gap-x-8 gap-y-1.5`}>
+          {q.options.map((o) => (
+            <div
+              key={o.letter}
+              className={`flex items-baseline gap-2.5 rounded-md px-2 py-1 -mx-2 ${
+                q.ms.correctOption === o.letter ? "bg-q-accentsoft" : ""
+              }`}
+            >
+              <span className="q-numchip !min-w-[22px] !h-[20px] !text-[10.5px] border border-q-line bg-q-panel2 text-q-muted shrink-0">{o.letter}</span>
+              <span className={`${t} text-q-ink`} style={serif}>
+                <RichText text={o.text} />
+              </span>
+              {q.ms.correctOption === o.letter && (
+                <span className="q-tag text-q-green ml-auto shrink-0" title="Mark-scheme answer">✓</span>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+      {q.type === "mcq" && q.optionsFigure && (
+        <img src={q.optionsFigure.path} alt={`Options for question ${q.number}, ${q.session}`} className={`q-fig mt-2.5 mx-auto ${compact ? "max-h-32" : "max-h-48"} w-auto max-w-full rounded-[3px]`} loading="lazy" />
+      )}
+    </div>
   );
 }
 
@@ -178,104 +291,7 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
 
       {/* question body */}
       <div className="px-5 py-4">
-        {/* stem lines with figures interleaved at their anchored positions */}
-        {q.stem.lines.map((line, i) => (
-          <Fragment key={`sl${i}`}>
-            <FigureBlock figs={q.stem.figures?.filter((f) => f.afterLine === i)} alt={alt} />
-            <p className="text-[13.5px] leading-relaxed text-q-ink mb-0.5" style={{ fontFamily: "var(--font-source-serif)" }}>
-              <RichText text={line} />
-            </p>
-          </Fragment>
-        ))}
-        <FigureBlock figs={q.stem.figures?.filter((f) => f.afterLine == null)} alt={alt} />
-
-        {/* parts */}
-        {q.parts.map((p, i) => (
-          <div key={i} className={p.label ? "mt-2.5" : ""}>
-            {p.label && (
-              <div className="flex items-baseline gap-2">
-                <span className="text-[13.5px] font-semibold text-q-ink" style={{ fontFamily: "var(--font-source-serif)" }}>
-                  ({p.label}){p.qwc && "*"}
-                  {p.marks != null && (
-                    <span className="text-q-faint font-normal text-[11px] ml-1.5">{p.marks}</span>
-                  )}
-                </span>
-              </div>
-            )}
-            {p.figures?.filter((f) => f.position === "before"
-              && (f.afterLine == null || f.afterLine === 0)).length ? (
-              <FigureBlock figs={p.figures.filter((f) => f.position === "before"
-                && (f.afterLine == null || f.afterLine === 0))} alt={alt} />
-            ) : null}
-            {p.lines.map((line, j) => (
-              <Fragment key={`pl${i}-${j}`}>
-                <FigureBlock figs={p.figures?.filter((f) => f.afterLine === j && j > 0)} alt={alt} />
-                {line.includes(" | ") && !/[.?]$/.test(line.trim()) ? (
-                  <div className="flex flex-wrap gap-x-8 mb-1 ml-5">
-                    {line.split(" | ").map((cell, ci) => (
-                      <span key={ci} className="text-[13.5px] text-q-ink" style={{ fontFamily: "var(--font-source-serif)" }}>
-                        <RichText text={cell.trim()} />
-                      </span>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-[13.5px] leading-relaxed text-q-ink mb-0.5 ml-5" style={{ fontFamily: "var(--font-source-serif)" }}>
-                    <RichText text={line} />
-                  </p>
-                )}
-              </Fragment>
-            ))}
-            {p.figures?.filter((f) => f.position !== "before" && f.afterLine == null).length ? (
-              <FigureBlock figs={p.figures.filter((f) => f.position !== "before" && f.afterLine == null)} alt={alt} />
-            ) : null}
-            {p.subparts.map((sp, j) => (
-              <div key={j} className="ml-5">
-                <div className="flex items-baseline gap-2 mt-1">
-                  <span className="text-[13px] text-q-ink/90" style={{ fontFamily: "var(--font-source-serif)" }}>
-                    ({sp.label})
-                    {sp.marks != null && (
-                      <span className="text-q-faint text-[11px] ml-1.5">{sp.marks}</span>
-                    )}
-                  </span>
-                </div>
-                <FigureBlock figs={sp.figures?.filter((f) => f.afterLine == null || f.afterLine === 0)} alt={alt} />
-                {sp.lines.map((line, k2) => (
-                  <Fragment key={`sp${i}-${j}-${k2}`}>
-                    <FigureBlock figs={sp.figures?.filter((f) => f.afterLine === k2 && k2 > 0)} alt={alt} />
-                    <p className="text-[13.5px] leading-relaxed text-q-ink mb-0.5 ml-5" style={{ fontFamily: "var(--font-source-serif)" }}>
-                      <RichText text={line} />
-                    </p>
-                  </Fragment>
-                ))}
-              </div>
-            ))}
-          </div>
-        ))}
-
-        {/* MCQ options */}
-        {q.type === "mcq" && q.options.length === 4 && (
-          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5">
-            {q.options.map((o) => (
-              <div
-                key={o.letter}
-                className={`flex items-baseline gap-2.5 rounded-md px-2 py-1 -mx-2 ${
-                  q.ms.correctOption === o.letter ? "bg-q-accentsoft" : ""
-                }`}
-              >
-                <span className="q-numchip !min-w-[22px] !h-[20px] !text-[10.5px] border border-q-line bg-q-panel2 text-q-muted shrink-0">{o.letter}</span>
-                <span className="text-[13.5px] text-q-ink" style={{ fontFamily: "var(--font-source-serif)" }}>
-                  <RichText text={o.text} />
-                </span>
-                {q.ms.correctOption === o.letter && (
-                  <span className="q-tag text-q-green ml-auto shrink-0" title="Mark-scheme answer">✓</span>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
-        {q.type === "mcq" && q.optionsFigure && (
-          <img src={q.optionsFigure.path} alt={`Options for question ${q.number}, ${q.session}`} className="q-fig mt-2.5 mx-auto max-h-48 w-auto max-w-full rounded-[3px]" loading="lazy" />
-        )}
+        <QuestionBody q={q} alt={alt} />
       </div>
 
       {/* mark scheme reveal */}

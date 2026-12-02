@@ -4,15 +4,21 @@
  * QuestionBank — the pickable list of every question matching the current
  * filters. Build-mode only, docked between the filter rail and the draft.
  *
- * Click an unused question to drop it into the draft (first empty slot, or a
- * new slot at the end); click it again to take it out. A search box and the
- * same session/topic/marks data keep the list scannable — no fluff.
+ * Each row shows the question itself — text, sub-parts, MCQ options and any
+ * diagrams — rendered exactly like a draft slot (via the shared QuestionBody),
+ * just compact. Click a question to drop it into the draft (first empty slot,
+ * or a new slot at the end); click it again to take it out. A search box and
+ * the same session/topic/marks data keep the list scannable.
+ *
+ * The list renders progressively (25 at a time) so a 300-question bank stays
+ * smooth; images lazy-load as they scroll into view.
  */
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuanta, matches } from "@/lib/store";
 import type { Question } from "@/lib/types";
-import { Check, Library, ListChecks, PenLine, Search, X } from "lucide-react";
+import { QuestionBody } from "@/components/quanta/slot-card";
+import { Check, Library, ListChecks, PenLine, Search, X, ChevronDown } from "lucide-react";
 
 const MONTH_ABBR: Record<string, string> = {
   January: "Jan",
@@ -24,12 +30,15 @@ const MONTH_ABBR: Record<string, string> = {
   November: "Nov",
 };
 
+/** How many bank cards render before the "show more" divider appears. */
+const BANK_PAGE = 25;
+
 export function shortSession(session: string): string {
   const [month, year] = session.split(" ");
   return `${MONTH_ABBR[month] ?? month} ${year ?? ""}`.trim();
 }
 
-function BankRow({
+function BankCard({
   q,
   used,
   onToggle,
@@ -38,14 +47,15 @@ function BankRow({
   used: boolean;
   onToggle: (qid: string) => void;
 }) {
+  const alt = `Question ${q.number}, ${q.session}`;
   return (
     <button
       onClick={() => onToggle(q.questionId)}
       title={used ? "In draft — click to remove" : "Add to draft"}
-      className={`group w-full text-left px-3 py-2 rounded-lg border transition-all duration-150 ${
+      className={`group w-full text-left px-3 py-2.5 rounded-xl border transition-all duration-150 ${
         used
-          ? "border-q-accent/25 bg-q-accentsoft"
-          : "border-transparent hover:border-q-line hover:bg-q-panel2 bg-transparent"
+          ? "border-q-accent/30 bg-q-accentsoft"
+          : "border-q-line bg-q-panel hover:border-q-linestrong hover:q-shadow-sm"
       }`}
     >
       <div className="flex items-center gap-2">
@@ -69,7 +79,10 @@ function BankRow({
           </span>
         )}
       </div>
-      <div className={`text-[12px] mt-1 truncate ${used ? "text-q-ink" : "text-q-muted"}`}>{q.topic}</div>
+      <div className={`q-tag mt-1 truncate ${used ? "text-q-ink" : "text-q-muted"}`}>{q.topic}</div>
+      <div className="mt-2 pt-2 border-t border-q-line/70">
+        <QuestionBody q={q} alt={alt} compact />
+      </div>
     </button>
   );
 }
@@ -77,6 +90,7 @@ function BankRow({
 export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => void; variant?: "docked" | "drawer" }) {
   const { questions, filters, slots, addToDraft, removeQuestion } = useQuanta();
   const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(BANK_PAGE);
 
   const pool = useMemo(() => questions.filter((q) => matches(q, filters)), [questions, filters]);
 
@@ -93,6 +107,9 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
         String(q.totalMarks).includes(needle),
     );
   }, [pool, query]);
+
+  // a new pool / search resets the progressive window
+  useEffect(() => setLimit(BANK_PAGE), [pool, query]);
 
   const onToggle = (qid: string) => {
     if (used.has(qid)) removeQuestion(qid);
@@ -134,10 +151,19 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
         {list.length === 0 ? (
           <div className="q-tag text-q-faint text-center py-8">No questions match</div>
         ) : (
-          <div className="flex flex-col gap-1">
-            {list.map((q) => (
-              <BankRow key={q.questionId} q={q} used={used.has(q.questionId)} onToggle={onToggle} />
+          <div className="flex flex-col gap-1.5">
+            {list.slice(0, limit).map((q) => (
+              <BankCard key={q.questionId} q={q} used={used.has(q.questionId)} onToggle={onToggle} />
             ))}
+            {list.length > limit && (
+              <button
+                onClick={() => setLimit((l) => l + BANK_PAGE)}
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-lg border border-dashed border-q-line text-q-muted hover:text-q-ink hover:border-q-linestrong text-[12px] transition-colors"
+              >
+                <ChevronDown size={13} />
+                Show {Math.min(BANK_PAGE, list.length - limit)} more · {list.length - limit} left
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -147,11 +173,12 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
   if (variant === "drawer") {
     // small screens: full-height overlay panel, rendered by the page inside a
     // backdrop — the bank must be reachable at every viewport, build mode only
-    return <aside className="absolute left-0 top-0 bottom-0 w-[320px] max-w-[88vw] flex flex-col bg-q-panel shadow-2xl">{body}</aside>;
+    return <aside className="absolute left-0 top-0 bottom-0 w-[360px] max-w-[92vw] flex flex-col bg-q-panel shadow-2xl">{body}</aside>;
   }
 
-  // ≥lg screens: docked panel between the sidebar and the draft
-  return <aside className="hidden lg:flex flex-col w-[260px] xl:w-[300px] shrink-0 border-r border-q-line bg-q-panel">{body}</aside>;
+  // ≥lg screens: docked panel between the sidebar and the draft — wide enough
+  // for question text and diagrams to read comfortably
+  return <aside className="hidden lg:flex flex-col w-[320px] xl:w-[400px] shrink-0 border-r border-q-line bg-q-panel">{body}</aside>;
 }
 
 /** Slim strip shown in place of the bank when it is closed. */
