@@ -194,8 +194,8 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
       </div>
 
       <div
-        className="flex-1 min-h-0 overflow-y-auto q-scroll px-3 py-3"
-        style={{ overscrollBehavior: "contain", overflowAnchor: "none" }}
+        className="flex-1 min-h-0 overflow-y-auto q-scroll px-3 pb-3"
+        style={{ overscrollBehaviorY: "contain" }}
       >
         {groups.length === 0 ? (
           <div className="q-tag text-q-faint text-center py-8">No questions match</div>
@@ -216,7 +216,7 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
                     onClick={() => toggleGroup(group.key)}
                     aria-expanded={isExpanded}
                     aria-controls={sectionId}
-                    className="sticky top-0 z-30 w-full min-h-[68px] flex items-center gap-3 px-3.5 sm:px-4 text-left rounded-xl bg-q-panel hover:bg-q-panel2/70 transition-colors duration-200 ease-out"
+                    className="sticky top-0 z-30 self-start w-full min-h-[68px] flex items-center gap-3 px-3.5 sm:px-4 text-left rounded-xl bg-q-panel hover:bg-q-panel2/70 transition-colors duration-200 ease-out"
                   >
                     {isExpanded ? (
                       <ChevronDown size={18} className="shrink-0 text-q-muted transition-transform duration-300 ease-out" />
@@ -274,10 +274,10 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
   );
 
   if (variant === "drawer") {
-    return <aside className="absolute left-0 top-0 bottom-0 w-[360px] max-w-[92vw] flex flex-col bg-q-panel shadow-2xl">{body}</aside>;
+    return <aside className="absolute left-0 top-0 bottom-0 w-[360px] max-w-[92vw] min-h-0 flex flex-col bg-q-panel shadow-2xl">{body}</aside>;
   }
 
-  return <aside className="hidden lg:flex flex-col w-[360px] xl:w-[440px] shrink-0 border-r border-q-line bg-q-panel">{body}</aside>;
+  return <aside className="hidden lg:flex h-full min-h-0 flex-col w-[360px] xl:w-[440px] shrink-0 border-r border-q-line bg-q-panel">{body}</aside>;
 }
 
 /** Slim strip shown in place of the bank when it is closed. */
