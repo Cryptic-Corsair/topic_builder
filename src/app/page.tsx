@@ -26,7 +26,7 @@ import { SlotCard } from "@/components/quanta/slot-card";
 import { PdfPreview, warmPreviews, type PreviewMode } from "@/components/quanta/pdf-preview";
 import { STRATEGIES, paperNumbering } from "@/lib/assemble";
 import type { Question } from "@/lib/types";
-import { Shuffle, FileDown, FileText, CircleHelp, SlidersHorizontal, X, PencilRuler, Eye, Moon, Sun, Library } from "lucide-react";
+import { FileDown, FileText, CircleHelp, SlidersHorizontal, X, PencilRuler, Eye, Moon, Sun, Library } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 
@@ -401,14 +401,6 @@ export default function Page() {
                   );
                 })}
               </div>
-              <Button
-                onClick={shuffle}
-                variant="outline"
-                className="border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong gap-1.5 h-9 q-shadow-sm"
-              >
-                <Shuffle size={13} />
-                <span className="hidden sm:inline">Shuffle</span>
-              </Button>
             </div>
           </div>
 
@@ -426,7 +418,7 @@ export default function Page() {
               {loaded && !loading && slots.length === 0 && (
                 <div className="q-panel rounded-xl px-6 py-12 text-center mt-4 q-shadow-sm">
                   <div className="mt-3 text-q-ink font-medium">Your draft is empty</div>
-                  <div className="q-tag text-q-faint mt-2">Adjust the filters and hit “Shuffle”</div>
+                  <div className="q-tag text-q-faint mt-2">Choose your filters, then select “Shuffle & build” in the sidebar</div>
                 </div>
               )}
 
