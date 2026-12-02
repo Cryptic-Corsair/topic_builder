@@ -4,44 +4,44 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --q-bg: #f3eee6;
-  --q-bg-2: #e9dfd2;
-  --q-panel: #fffdf9;
-  --q-panel-2: #f7f1e9;
-  --q-line: #e7dbcf;
-  --q-line-strong: #cdb9a8;
-  --q-ink: #342a25;
-  --q-muted: #716157;
-  --q-faint: #938174;
-  --q-accent: #b96d52;
-  --q-accent-strong: #96523e;
-  --q-accent-soft: #f6e6dc;
-  --q-amber: #9a681f;
-  --q-amber-soft: #f8eedb;
-  --q-amber-line: #e8d5b3;
-  --q-green: #28734f;
-  --q-rose: #b34d43;
+  --q-bg: #eef0f3;
+  --q-bg-2: #e8eaee;
+  --q-panel: #ffffff;
+  --q-panel-2: #f6f7f9;
+  --q-line: #e2e5ea;
+  --q-line-strong: #c9cfd8;
+  --q-ink: #131a24;
+  --q-muted: #4b5563;
+  --q-faint: #8b95a3;
+  --q-accent: #1d3a5f;
+  --q-accent-strong: #14293f;
+  --q-accent-soft: #edf1f6;
+  --q-amber: #92610a;
+  --q-amber-soft: #fdf6e7;
+  --q-amber-line: #ecdfc0;
+  --q-green: #1a7f4e;
+  --q-rose: #b42318;
 }
 
 /* ── dark theme — the theme toggle swaps these tokens on <html> ── */
 .theme-dark {
-  --q-bg: #191513;
-  --q-bg-2: #14110f;
-  --q-panel: #211c19;
-  --q-panel-2: #2a231f;
-  --q-line: #40342e;
-  --q-line-strong: #59483e;
-  --q-ink: #f3eae1;
-  --q-muted: #c3b2a5;
-  --q-faint: #a38f80;
-  --q-accent: #e3a184;
-  --q-accent-strong: #f0b99e;
-  --q-accent-soft: #3b2a24;
-  --q-amber: #e4b76f;
-  --q-amber-soft: #382b1c;
-  --q-amber-line: #5b452e;
-  --q-green: #65bd8c;
-  --q-rose: #ee8b7c;
+  --q-bg: #0d1220;
+  --q-bg-2: #0a0f1a;
+  --q-panel: #151c2c;
+  --q-panel-2: #1b2436;
+  --q-line: #263042;
+  --q-line-strong: #37435a;
+  --q-ink: #e6ebf4;
+  --q-muted: #9fabc0;
+  --q-faint: #66738a;
+  --q-accent: #4d7db3;
+  --q-accent-strong: #5d8fc7;
+  --q-accent-soft: #1d2a3d;
+  --q-amber: #d3a04a;
+  --q-amber-soft: #2a2416;
+  --q-amber-line: #4a3d20;
+  --q-green: #35b57a;
+  --q-rose: #e5604d;
 }
 
 @theme inline {
@@ -80,16 +80,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Dune surfaces: light comes from the surface itself, not louder borders. */
+/* hairline panel */
 .q-panel {
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.54) 0%, rgba(255, 255, 255, 0.12) 38%, transparent 72%),
-    linear-gradient(325deg, rgba(226, 169, 139, 0.075), transparent 58%),
-    var(--q-panel);
+  background: var(--q-panel);
   border: 1px solid var(--q-line);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    0 10px 30px -24px rgba(91, 58, 42, 0.22);
 }
 
 .q-hairline {
@@ -99,10 +93,10 @@ body {
 /* tiny caps section label */
 .q-label {
   font-family: var(--font-qmono), monospace;
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--q-muted);
+  color: var(--q-faint);
 }
 
 .q-tag {
@@ -124,7 +118,7 @@ body {
   }
 }
 .q-scroll::-webkit-scrollbar-thumb {
-  background: rgba(65, 45, 34, 0.14);
+  background: rgba(19, 26, 36, 0.14);
   border-radius: 8px;
   border: 2.5px solid transparent;
   background-clip: content-box;
@@ -159,20 +153,18 @@ body {
 
 /* ── UI refresh (v2) ───────────────────────────────────────────── */
 
-/* Dune light: broad, diffused peach illumination with a quiet warm horizon. */
+/* soft workspace backdrop: cool wash with a faint accent glow up top */
 body {
   background:
-    radial-gradient(900px 560px at 8% -12%, rgba(220, 158, 125, 0.19), transparent 66%),
-    radial-gradient(760px 480px at 96% 4%, rgba(239, 202, 169, 0.25), transparent 68%),
-    radial-gradient(900px 520px at 52% 108%, rgba(190, 132, 102, 0.075), transparent 70%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 42%),
+    radial-gradient(1100px 320px at 18% -8%, rgba(29, 58, 95, 0.055), transparent 62%),
+    radial-gradient(900px 300px at 96% -6%, rgba(29, 58, 95, 0.04), transparent 60%),
     var(--q-bg);
   background-attachment: fixed;
 }
 
 /* refined micro-typography */
 .q-label {
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.17em;
   font-weight: 500;
 }
@@ -180,16 +172,10 @@ body {
 
 /* elevation helpers */
 .q-shadow-sm {
-  box-shadow:
-    0 1px 2px rgba(75, 48, 35, 0.045),
-    0 5px 16px -12px rgba(111, 69, 48, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.52);
+  box-shadow: 0 1px 2px rgba(19, 26, 36, 0.05), 0 1px 1px rgba(19, 26, 36, 0.03);
 }
 .q-shadow-md {
-  box-shadow:
-    0 1px 2px rgba(75, 48, 35, 0.045),
-    0 14px 34px -22px rgba(111, 69, 48, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.58);
+  box-shadow: 0 1px 2px rgba(19, 26, 36, 0.05), 0 10px 26px -14px rgba(19, 26, 36, 0.18);
 }
 
 /* cards lift gently on hover */
@@ -197,28 +183,20 @@ body {
   transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 .q-lift:hover {
-  box-shadow:
-    0 2px 5px rgba(75, 48, 35, 0.055),
-    0 16px 34px -20px rgba(153, 91, 62, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  box-shadow: 0 1px 2px rgba(19, 26, 36, 0.05), 0 12px 30px -16px rgba(19, 26, 36, 0.22);
 }
 
 /* buttons and interactive rows: consistent focus ring */
 button:focus-visible,
 [role="button"]:focus-visible {
-  outline: 2px solid rgba(185, 109, 82, 0.68);
+  outline: 2px solid rgba(29, 58, 95, 0.45);
   outline-offset: 1.5px;
   border-radius: 8px;
 }
 
 /* primary accent button sheen */
 .q-btn-primary {
-  background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.035) 54%, transparent),
-    linear-gradient(115deg, rgba(255, 226, 208, 0.10), transparent 62%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 5px 14px -9px rgba(130, 70, 48, 0.38);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 55%);
 }
 
 /* number chip used on slot cards */
@@ -242,13 +220,13 @@ button:focus-visible,
   height: 9px;
 }
 .q-scroll::-webkit-scrollbar-thumb {
-  background: rgba(65, 45, 34, 0.16);
+  background: rgba(19, 26, 36, 0.16);
   border-radius: 8px;
   border: 2.5px solid transparent;
   background-clip: content-box;
 }
 .q-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(65, 45, 34, 0.27);
+  background: rgba(19, 26, 36, 0.28);
   background-clip: content-box;
   border: 2.5px solid transparent;
 }
@@ -266,22 +244,10 @@ button:focus-visible,
 
 .theme-dark body {
   background:
-    radial-gradient(900px 560px at 8% -12%, rgba(227, 145, 111, 0.16), transparent 66%),
-    radial-gradient(760px 480px at 96% 4%, rgba(174, 112, 82, 0.13), transparent 68%),
-    radial-gradient(900px 520px at 52% 108%, rgba(130, 83, 62, 0.09), transparent 70%),
-    linear-gradient(135deg, rgba(255, 224, 204, 0.025), transparent 42%),
+    radial-gradient(1100px 320px at 18% -8%, rgba(93, 143, 199, 0.08), transparent 62%),
+    radial-gradient(900px 300px at 96% -6%, rgba(93, 143, 199, 0.05), transparent 60%),
     var(--q-bg);
   background-attachment: fixed;
-}
-
-.theme-dark .q-panel {
-  background:
-    linear-gradient(145deg, rgba(255, 224, 204, 0.055) 0%, rgba(255, 224, 204, 0.018) 38%, transparent 72%),
-    linear-gradient(325deg, rgba(227, 145, 111, 0.075), transparent 58%),
-    var(--q-panel);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 224, 204, 0.075),
-    0 12px 34px -24px rgba(0, 0, 0, 0.62);
 }
 
 .theme-dark .q-scroll::-webkit-scrollbar-thumb {
@@ -304,44 +270,6 @@ button:focus-visible,
 }
 .theme-dark .q-lift:hover {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -16px rgba(0, 0, 0, 0.55);
-}
-
-
-/* Continuous-line rail: a quiet architectural grid rather than stacked cards. */
-.q-rail-grid {
-  background-image:
-    linear-gradient(to right, transparent 19px, color-mix(in srgb, var(--q-line) 54%, transparent) 20px, transparent 21px),
-    linear-gradient(to right, transparent calc(100% - 20px), color-mix(in srgb, var(--q-line) 38%, transparent) calc(100% - 19px), transparent calc(100% - 18px));
-  background-repeat: no-repeat;
-}
-.q-rail-grid > div > .flex-1 {
-  padding-left: 16px;
-  padding-right: 16px;
-}
-.q-rail-grid .q-rail-section {
-  position: relative;
-}
-.q-rail-grid .q-rail-section::before {
-  content: "";
-  position: absolute;
-  left: -16px;
-  right: -16px;
-  top: -1px;
-  height: 1px;
-  background: color-mix(in srgb, var(--q-line) 78%, transparent);
-  pointer-events: none;
-}
-.q-rail-grid .q-source-line {
-  border-top: 1px solid var(--q-line);
-  border-bottom: 1px solid var(--q-line);
-}
-.theme-dark .q-rail-grid {
-  background-image:
-    linear-gradient(to right, transparent 19px, rgba(215, 197, 155, 0.13) 20px, transparent 21px),
-    linear-gradient(to right, transparent calc(100% - 20px), rgba(215, 197, 155, 0.10) calc(100% - 19px), transparent calc(100% - 18px));
-}
-.theme-dark .q-rail-grid .q-rail-section::before {
-  background: rgba(215, 197, 155, 0.14);
 }
 
 
@@ -422,15 +350,15 @@ button:focus-visible,
 }
 .q-rail-option {
   min-width: 0;
-  min-height: 28px;
+  min-height: 34px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 7px;
-  padding: 4px 5px;
+  padding: 8px 10px;
   border-bottom: 1px solid color-mix(in srgb, var(--q-line) 48%, transparent);
   color: var(--q-muted);
-  font-size: 10.5px;
+  font-size: 12px;
   text-align: left;
   transition: color 130ms ease, background 130ms ease;
 }
@@ -456,15 +384,15 @@ button:focus-visible,
   letter-spacing: 0.09em;
 }
 .q-rail-pill {
-  min-height: 25px;
+  min-height: 30px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 6px;
+  padding: 5px 8px;
   border: 1px solid transparent;
   border-radius: 4px;
   color: var(--q-muted);
-  font-size: 9.5px;
+  font-size: 10.5px;
   white-space: nowrap;
   transition: color 130ms ease, background 130ms ease, border-color 130ms ease;
 }
@@ -478,7 +406,7 @@ button:focus-visible,
   border-color: color-mix(in srgb, var(--q-accent) 20%, transparent);
 }
 .q-rail-strategy {
-  min-height: 31px;
+  min-height: 36px;
   padding: 6px 8px;
   background: var(--q-panel);
   color: var(--q-muted);
