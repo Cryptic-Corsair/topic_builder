@@ -153,8 +153,8 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
   const anyActive = sessionActive || diffActive || typeActive || topicsActive;
 
   return (
-    <aside className="w-[290px] shrink-0 h-full overflow-y-auto q-scroll border-r border-q-line bg-q-panel">
-      <div className="px-5 py-4 flex flex-col gap-5">
+    <aside className="q-filter-rail w-[304px] shrink-0 h-full overflow-y-auto q-scroll border-r border-q-line bg-q-panel">
+      <div className="q-filter-content px-4 py-5 flex flex-col gap-6">
         {/* collapse handle (desktop only — the page passes onCollapse) */}
         {onCollapse && (
           <div className="flex items-center justify-between -mb-2">
@@ -219,7 +219,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                 <button
                   key={key}
                   onClick={() => toggleSession(key)}
-                  className={`flex items-center justify-between px-2 py-1.5 rounded-md border text-[11.5px] transition-all duration-150 ${
+                  className={`flex items-center justify-between px-2.5 py-2 rounded-lg border text-[12px] transition-all duration-150 ${
                     on
                       ? "bg-q-accentsoft border-q-accent/25 text-q-ink"
                       : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong"
@@ -252,7 +252,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                 <button
                   key={t}
                   onClick={() => toggleTopic(t)}
-                  className={`group flex items-center justify-between px-3 py-[7px] rounded-md text-left transition-all duration-150 border ${
+                  className={`group flex items-center justify-between px-3 py-2 rounded-lg text-left transition-all duration-150 border ${
                     on
                       ? "bg-q-accentsoft border-q-accent/25 text-q-ink"
                       : "border-transparent text-q-muted hover:text-q-ink hover:bg-q-panel2"
@@ -491,7 +491,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
         </button>
 
         {/* shuffle & build CTA */}
-        <div className="sticky bottom-0 -mx-5 px-5 pb-1 pt-3 bg-gradient-to-t from-q-panel via-q-panel/95 to-transparent">
+        <div className="q-rail-build-cta sticky bottom-0 -mx-4 px-4 pb-4 pt-3 bg-q-panel border-t border-q-line/70">
           <button
             onClick={shuffle}
             disabled={!pool.length}
@@ -511,7 +511,7 @@ export function RailMini({ onExpand }: { onExpand: () => void }) {
   const { filters } = useQuanta();
   const activeCount = filters.topics.length + filters.difficulty.length + filters.types.length + filters.sessions.length;
   return (
-    <div className="w-[46px] shrink-0 h-full border-r border-q-line bg-q-panel flex flex-col items-center pt-3 gap-1">
+    <div className="q-rail-mini w-[46px] shrink-0 h-full border-r border-q-line bg-q-panel flex flex-col items-center pt-3 gap-1">
       <button
         onClick={onExpand}
         title="Expand sidebar"

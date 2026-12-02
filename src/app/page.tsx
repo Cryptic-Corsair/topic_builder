@@ -254,9 +254,9 @@ export default function Page() {
     "p-2 rounded-md transition-colors text-q-faint hover:text-q-ink hover:bg-q-panel2";
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-[100dvh] min-h-0 flex flex-col overflow-hidden bg-q-bg">
       {/* top bar */}
-      <header className="h-14 shrink-0 flex items-center gap-3 px-4 sm:px-5 border-b border-q-line bg-q-panel/90 backdrop-blur z-30">
+      <header className="q-app-header h-16 shrink-0 flex items-center gap-4 px-5 sm:px-6 border-b border-q-line bg-q-panel z-30">
         <Wordmark />
         <div className="hidden md:flex items-center gap-2 q-tag text-q-faint pl-4 border-l border-q-line">
           <span className="text-q-muted">Edexcel {paper.qual}</span>
@@ -357,7 +357,7 @@ export default function Page() {
         <main className="flex-1 min-w-0 overflow-y-auto q-scroll relative">
           {/* canvas header */}
           <div className="sticky top-0 z-10 bg-q-bg/85 backdrop-blur-md border-b border-q-line/70">
-            <div className="max-w-[880px] mx-auto px-6 py-3 flex items-center gap-4">
+            <div className="max-w-[1120px] mx-auto px-6 2xl:px-10 py-4 flex items-center gap-4">
               <button
                 onClick={() => setRailOpen(true)}
                 className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
@@ -412,7 +412,7 @@ export default function Page() {
             </div>
           </div>
 
-          <div className="max-w-[880px] mx-auto px-6 pt-5 pb-40">
+          <div className="max-w-[1120px] mx-auto w-full px-6 2xl:px-10 pt-6 pb-40">
             {/* build view — stays mounted so Preview keeps its state */}
             <div className={view === "build" ? "" : "hidden"}>
               {loading && (
@@ -424,10 +424,25 @@ export default function Page() {
               )}
 
               {loaded && !loading && slots.length === 0 && (
-                <div className="q-panel rounded-xl px-6 py-12 text-center mt-4 q-shadow-sm">
-                  <div className="mt-3 text-q-ink font-medium">Your draft is empty</div>
-                  <div className="q-tag text-q-faint mt-2">Adjust the filters and hit “Shuffle”</div>
-                </div>
+                <section className="q-empty-state mt-5 rounded-2xl px-7 py-12 sm:px-10 sm:py-16 text-center">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-q-accentsoft text-q-accent">
+                    <PencilRuler size={21} strokeWidth={1.7} />
+                  </div>
+                  <div className="q-label mt-6">Paper workspace</div>
+                  <h2 className="mt-2 text-[22px] sm:text-[25px] font-semibold tracking-tight text-q-ink">Start with a blank draft</h2>
+                  <p className="mx-auto mt-2 max-w-[390px] text-[13px] leading-6 text-q-muted">
+                    Choose topics and sessions, then build a paper from the questions in your bank. You can refine every question afterwards.
+                  </p>
+                  <button
+                    onClick={shuffle}
+                    disabled={!pool}
+                    className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-q-accent px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-q-accentstrong disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <Shuffle size={14} />
+                    Build a paper
+                  </button>
+                  <div className="q-tag mt-4 text-q-faint">{pool} questions available in this pool</div>
+                </section>
               )}
 
               {loaded && !loading && slots.length > 0 && (
@@ -478,8 +493,8 @@ export default function Page() {
       </div>
 
       {/* status bar */}
-      <footer className="border-t border-q-line bg-q-panel/95 backdrop-blur z-30">
-        <div className="min-h-[52px] px-4 sm:px-5 py-2.5 flex flex-wrap items-center gap-x-6 gap-y-2">
+      <footer className="q-statusbar border-t border-q-line bg-q-panel z-30">
+        <div className="min-h-[60px] px-5 sm:px-6 py-3 flex flex-wrap items-center gap-x-7 gap-y-2">
           <div className="flex items-center gap-6">
             <div>
               <div className="q-label">Draft</div>

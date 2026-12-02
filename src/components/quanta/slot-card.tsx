@@ -239,7 +239,7 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
   const alt = `Question ${q.number}, ${q.session}`;
 
   return (
-    <div className="q-swap-in group relative rounded-xl bg-q-panel border border-q-line hover:border-q-linestrong q-shadow-sm q-lift transition-colors">
+    <div className="q-slot-card q-swap-in group relative rounded-xl bg-q-panel border border-q-line hover:border-q-linestrong q-shadow-sm q-lift transition-colors">
       {/* header row */}
       <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap px-4 pt-3 pb-2.5 border-b border-q-line/80">
         {dragHandle && (
@@ -290,7 +290,7 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
       </div>
 
       {/* question body */}
-      <div className="px-5 py-4">
+      <div className="q-slot-body px-6 py-5">
         <QuestionBody q={q} alt={alt} />
       </div>
 

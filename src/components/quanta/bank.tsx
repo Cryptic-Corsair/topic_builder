@@ -52,7 +52,7 @@ function BankCard({
     <button
       onClick={() => onToggle(q.questionId)}
       title={used ? "In draft — click to remove" : "Add to draft"}
-      className={`group w-full text-left px-3 py-2.5 rounded-xl border transition-all duration-150 ${
+      className={`q-bank-card group w-full text-left px-3 py-3 rounded-xl border transition-all duration-150 ${
         used
           ? "border-q-accent/30 bg-q-accentsoft"
           : "border-q-line bg-q-panel hover:border-q-linestrong hover:q-shadow-sm"
@@ -119,7 +119,7 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
   const body = (
     <>
       {/* header */}
-      <div className="shrink-0 px-4 pt-4 pb-3 border-b border-q-line">
+      <div className="q-bank-header shrink-0 px-4 pt-5 pb-4 border-b border-q-line">
         <div className="flex items-center gap-2">
           <Library size={14} className="text-q-muted" />
           <span className="q-label">Question bank</span>
@@ -141,17 +141,17 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search topic, session, number…"
-            className="w-full h-8 pl-8 pr-2.5 rounded-lg border border-q-line bg-q-panel2 text-[12.5px] text-q-ink placeholder:text-q-faint/80 focus:outline-none focus:border-q-accent/50 transition-colors"
+            className="w-full h-9 pl-9 pr-3 rounded-lg border border-q-line bg-q-bg text-[12.5px] text-q-ink placeholder:text-q-faint focus:outline-none focus:border-q-accent/60 focus:ring-2 focus:ring-q-accent/10 transition-colors"
           />
         </div>
       </div>
 
       {/* list */}
-      <div className="flex-1 min-h-0 overflow-y-auto q-scroll px-2.5 py-2.5">
+      <div className="q-bank-list flex-1 min-h-0 overflow-y-auto q-scroll px-3 py-3">
         {list.length === 0 ? (
           <div className="q-tag text-q-faint text-center py-8">No questions match</div>
         ) : (
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2.5">
             {list.slice(0, limit).map((q) => (
               <BankCard key={q.questionId} q={q} used={used.has(q.questionId)} onToggle={onToggle} />
             ))}
@@ -178,7 +178,7 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
 
   // ≥lg screens: docked panel between the sidebar and the draft — wide enough
   // for question text and diagrams to read comfortably
-  return <aside className="hidden lg:flex flex-col w-[320px] xl:w-[400px] shrink-0 border-r border-q-line bg-q-panel">{body}</aside>;
+  return <aside className="q-question-bank hidden lg:flex flex-col w-[clamp(320px,28vw,430px)] shrink-0 border-r border-q-line bg-q-panel">{body}</aside>;
 }
 
 /** Slim strip shown in place of the bank when it is closed. */
