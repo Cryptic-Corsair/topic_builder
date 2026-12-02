@@ -305,3 +305,41 @@ button:focus-visible,
 .theme-dark .q-lift:hover {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -16px rgba(0, 0, 0, 0.55);
 }
+
+
+/* Continuous-line rail: a quiet architectural grid rather than stacked cards. */
+.q-rail-grid {
+  background-image:
+    linear-gradient(to right, transparent 19px, color-mix(in srgb, var(--q-line) 54%, transparent) 20px, transparent 21px),
+    linear-gradient(to right, transparent calc(100% - 20px), color-mix(in srgb, var(--q-line) 38%, transparent) calc(100% - 19px), transparent calc(100% - 18px));
+  background-repeat: no-repeat;
+}
+.q-rail-grid > div > .flex-1 {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.q-rail-grid .q-rail-section {
+  position: relative;
+}
+.q-rail-grid .q-rail-section::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  right: -16px;
+  top: -1px;
+  height: 1px;
+  background: color-mix(in srgb, var(--q-line) 78%, transparent);
+  pointer-events: none;
+}
+.q-rail-grid .q-source-line {
+  border-top: 1px solid var(--q-line);
+  border-bottom: 1px solid var(--q-line);
+}
+.theme-dark .q-rail-grid {
+  background-image:
+    linear-gradient(to right, transparent 19px, rgba(215, 197, 155, 0.13) 20px, transparent 21px),
+    linear-gradient(to right, transparent calc(100% - 20px), rgba(215, 197, 155, 0.10) calc(100% - 19px), transparent calc(100% - 18px));
+}
+.theme-dark .q-rail-grid .q-rail-section::before {
+  background: rgba(215, 197, 155, 0.14);
+}
