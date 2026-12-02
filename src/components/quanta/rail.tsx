@@ -251,8 +251,8 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                       aria-pressed={on}
                       className={`q-rail-option ${on ? "is-selected" : ""}`}
                     >
-                      <span className="truncate">{shortSession(session.label)}</span>
-                      <span className="q-tag text-q-faint tabular-nums">{session.n}</span>
+                      <span className="q-rail-option-title truncate">{shortSession(session.label)}</span>
+                      <span className="q-rail-option-meta"><span className="q-rail-count">{session.n}</span> questions</span>
                     </button>
                   );
                 })}
@@ -270,8 +270,8 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                       aria-pressed={on}
                       className={`q-rail-option ${on ? "is-selected" : ""}`}
                     >
-                      <span className="truncate">{topic}</span>
-                      <span className="q-tag text-q-faint tabular-nums">{topicCounts.get(topic) ?? 0}</span>
+                      <span className="q-rail-option-title truncate">{topic}</span>
+                      <span className="q-rail-option-meta">{topicCounts.get(topic) ?? 0} questions</span>
                     </button>
                   );
                 })}
@@ -290,9 +290,8 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                       aria-pressed={on}
                       className={`q-rail-pill ${on ? "is-selected" : ""}`}
                     >
-                      <span className={`q-dot ${difficulty.dot} ${on ? "" : "opacity-50"}`} />
-                      {difficulty.label}
-                      <span className="q-tag text-q-faint tabular-nums">{diffCounts.get(difficulty.key) ?? 0}</span>
+                      <span className="q-rail-choice-row"><span className={`q-dot ${difficulty.dot} ${on ? "" : "opacity-70"}`} />{difficulty.label}</span>
+                      <span className="q-rail-option-meta">{diffCounts.get(difficulty.key) ?? 0} questions</span>
                     </button>
                   );
                 })}
@@ -311,8 +310,8 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                       aria-pressed={on}
                       className={`q-rail-pill ${on ? "is-selected" : ""}`}
                     >
-                      {type.label}
-                      <span className="q-tag text-q-faint tabular-nums">{typeCounts.get(type.key) ?? 0}</span>
+                      <span className="q-rail-option-title">{type.label}</span>
+                      <span className="q-rail-option-meta">{typeCounts.get(type.key) ?? 0} questions</span>
                     </button>
                   );
                 })}
@@ -335,7 +334,8 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                     title={item.hint}
                     className={`q-rail-strategy ${on ? "is-active" : ""}`}
                   >
-                    {item.label}
+                    <span className="q-rail-option-title">{item.label}</span>
+                    <span className="q-rail-strategy-hint">{item.hint}</span>
                   </button>
                 );
               })}
