@@ -203,12 +203,12 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
               const visibleLimit = limits[group.key] ?? BANK_PAGE;
               const visibleQuestions = group.questions.slice(0, visibleLimit);
               return (
-                <section key={group.key} className="overflow-hidden rounded-xl border border-q-line bg-q-panel">
+                <section key={group.key} className="rounded-xl border border-q-line bg-q-panel">
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.key)}
                     aria-expanded={isExpanded}
-                    className="w-full min-h-[76px] flex items-center gap-3 px-3.5 sm:px-4 text-left hover:bg-q-panel2/70 transition-colors"
+                    className="sticky top-0 z-20 w-full min-h-[76px] flex items-center gap-3 px-3.5 sm:px-4 text-left bg-q-panel hover:bg-q-panel2 transition-colors rounded-t-xl"
                   >
                     {isExpanded ? (
                       <ChevronDown size={18} className="shrink-0 text-q-muted" />
@@ -225,7 +225,7 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
                   </button>
 
                   {isExpanded && (
-                    <div className="border-t border-q-line bg-q-bg/35 p-2.5 flex flex-col gap-2">
+                    <div className="border-t border-q-line bg-q-bg/35 p-0.5 flex flex-col gap-2">
                       {visibleQuestions.map((q) => (
                         <BankCard key={q.questionId} q={q} used={used.has(q.questionId)} onToggle={onToggle} />
                       ))}
@@ -253,7 +253,7 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
     return <aside className="absolute left-0 top-0 bottom-0 w-[360px] max-w-[92vw] flex flex-col bg-q-panel shadow-2xl">{body}</aside>;
   }
 
-  return <aside className="hidden lg:flex flex-col w-[320px] xl:w-[400px] shrink-0 border-r border-q-line bg-q-panel">{body}</aside>;
+  return <aside className="hidden lg:flex flex-col w-[360px] xl:w-[440px] shrink-0 border-r border-q-line bg-q-panel">{body}</aside>;
 }
 
 /** Slim strip shown in place of the bank when it is closed. */
