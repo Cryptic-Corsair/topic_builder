@@ -32,6 +32,21 @@ async function getPdfjs(): Promise<PdfjsModule> {
 const PT_W = 595.28;
 const PT_H = 841.89;
 
+/** Rendered PDF bytes, cached per ids+mode. Switching Build→Preview (or
+ *  leaving and coming back) reuses these bytes instantly instead of making
+ *  the server rebuild the whole paper — the cache only misses when the draft
+ *  itself changes. Small LRU so long sessions don't accumulate memory. */
+const bytesCache = new Map<string, ArrayBuffer>();
+const BYTES_CACHE_MAX = 8;
+function cacheBytes(key: string, buf: ArrayBuffer) {
+  if (bytesCache.has(key)) bytesCache.delete(key);
+  bytesCache.set(key, buf);
+  if (bytesCache.size > BYTES_CACHE_MAX) {
+    const oldest = bytesCache.keys().next().value;
+    if (oldest !== undefined) bytesCache.delete(oldest);
+  }
+}
+
 type Zoom = "fit" | 1 | 1.5 | 2;
 
 const ZOOMS: { key: Zoom; label: string }[] = [
@@ -139,9 +154,12 @@ interface PdfPreviewProps {
   ids: string[];
   mode: PreviewMode;
   onModeChange: (m: PreviewMode) => void;
+  /** true while the preview tab is visible — fetches only run then, and the
+   *  component keeps its loaded doc otherwise (no rebuild on tab switch). */
+  active: boolean;
 }
 
-export function PdfPreview({ ids, mode, onModeChange }: PdfPreviewProps) {
+export function PdfPreview({ ids, mode, onModeChange, active }: PdfPreviewProps) {
   const [doc, setDoc] = useState<PdfDoc | null>(null);
   const [numPages, setNumPages] = useState(0);
   const [status, setStatus] = useState<"idle" | "fetching" | "ready" | "error">("idle");
@@ -156,6 +174,8 @@ export function PdfPreview({ ids, mode, onModeChange }: PdfPreviewProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   /** current PDFDocumentLoadingTask — pdf.js v6: destroy() lives here, not on the doc */
   const taskRef = useRef<{ destroy: () => Promise<void> } | null>(null);
+  /** set by the rebuild button — next load skips both client and server caches */
+  const freshRef = useRef(false);
 
   const idsKey = useMemo(() => ids.join(","), [ids]);
   const url = useMemo(
@@ -182,24 +202,31 @@ export function PdfPreview({ ids, mode, onModeChange }: PdfPreviewProps) {
     }
   }, []);
 
-  /* fetch + load the PDF (debounced, abortable, stale doc kept until replaced) */
+  /* fetch + load the PDF (debounced, abortable, stale doc kept until replaced).
+   * Runs only while the preview is the active view; bytes are served from the
+   * client cache when this exact paper was already built. */
   useEffect(() => {
-    if (!url) {
-      setDoc(null);
-      setNumPages(0);
-      setStatus("idle");
-      return;
-    }
+    if (!url || !active) return;
     let cancelled = false;
     const ac = new AbortController();
+    const fresh = freshRef.current;
+    freshRef.current = false;
     const timer = setTimeout(async () => {
       setStatus("fetching");
       try {
-        const [pdfjs, res] = await Promise.all([getPdfjs(), fetch(url, { signal: ac.signal })]);
-        if (!res.ok) throw new Error(`server returned ${res.status}`);
-        const buf = await res.arrayBuffer();
+        /* pdf.js TRANSFERS the buffer to its worker, detaching it — always
+         * hand it a fresh copy and keep the cached master bytes alive. */
+        const master = fresh ? undefined : bytesCache.get(`${mode}:${idsKey}`);
+        let buf = master ? master.slice(0) : undefined;
+        if (!buf) {
+          const res = await fetch(fresh ? `${url}&fresh=1` : url, { signal: ac.signal });
+          if (!res.ok) throw new Error(`server returned ${res.status}`);
+          buf = await res.arrayBuffer();
+          cacheBytes(`${mode}:${idsKey}`, buf);
+        }
+        const pdfjs = await getPdfjs();
         const task = pdfjs.getDocument({
-          data: new Uint8Array(buf),
+          data: new Uint8Array(buf.slice(0)),
         });
         const loaded = await task.promise;
         if (cancelled) {
@@ -221,13 +248,13 @@ export function PdfPreview({ ids, mode, onModeChange }: PdfPreviewProps) {
         setStatus("error");
         setError(err?.message ?? "preview failed");
       }
-    }, 450);
+    }, 350);
     return () => {
       cancelled = true;
       clearTimeout(timer);
       ac.abort();
     };
-  }, [url, reloadKey]);
+  }, [url, idsKey, mode, active, reloadKey]);
 
   /* teardown the worker when the preview unmounts */
   useEffect(
@@ -300,7 +327,10 @@ export function PdfPreview({ ids, mode, onModeChange }: PdfPreviewProps) {
           </div>
 
           <button
-            onClick={() => setReloadKey((k) => k + 1)}
+            onClick={() => {
+              freshRef.current = true;
+              setReloadKey((k) => k + 1);
+            }}
             title="Rebuild this preview"
             className="p-2 rounded-lg border border-q-line bg-q-panel text-q-muted hover:text-q-ink transition-colors"
           >

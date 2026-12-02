@@ -67,6 +67,10 @@ interface QuantaState {
   toggleLock: (idx: number) => void;
   clearSlot: (idx: number) => void;
   moveSlot: (from: number, to: number) => void;
+  /** Question bank picker: fill the first empty slot, else grow the draft. */
+  addToDraft: (qid: string) => void;
+  /** Remove every slot holding this question (used = click again in the bank). */
+  removeQuestion: (qid: string) => void;
 }
 
 /** The spec the assembly engine consumes (kept in sync with the state). */
@@ -237,6 +241,21 @@ export const useQuanta = create<QuantaState>((set, get) => ({
     const [item] = slots.splice(from, 1);
     slots.splice(to, 0, item);
     set({ slots });
+  },
+
+  addToDraft: (qid) => {
+    const slots = [...get().slots];
+    const i = slots.findIndex((s) => !s.qid);
+    if (i >= 0) {
+      slots[i] = { qid, locked: false };
+    } else {
+      slots.push({ qid, locked: false });
+    }
+    set({ slots });
+  },
+
+  removeQuestion: (qid) => {
+    set({ slots: get().slots.map((s) => (s.qid === qid ? { qid: null, locked: false } : s)) });
   },
 }));
 
