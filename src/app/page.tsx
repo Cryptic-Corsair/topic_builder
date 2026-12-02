@@ -319,9 +319,9 @@ export default function Page() {
         {/* desktop rail */}
         <div className="hidden lg:flex h-full">
           {railMin ? (
-            <RailMini onExpand={() => setRailMin(false)} />
+            <RailMini onExpand={() => setRailMin(false)} locked={view === "preview"} />
           ) : (
-            <FilterRail onCollapse={() => setRailMin(true)} />
+            <FilterRail onCollapse={() => setRailMin(true)} locked={view === "preview"} />
           )}
         </div>
         {/* mobile/tablet rail drawer */}
@@ -335,7 +335,7 @@ export default function Page() {
                   <X size={16} />
                 </button>
               </div>
-              <FilterRail />
+              <FilterRail locked={view === "preview"} />
             </div>
           </div>
         )}
@@ -348,13 +348,12 @@ export default function Page() {
           </div>
         )}
 
-        {/* question bank — build mode only */}
-        {view === "build" &&
-          (bankOpen ? (
-            <QuestionBank onClose={() => setBankOpen(false)} />
-          ) : (
-            <BankStrip onOpen={() => setBankOpen(true)} />
-          ))}
+        {/* question bank — visible in both modes; inert while previewing */}
+        {bankOpen ? (
+          <QuestionBank locked={view === "preview"} onClose={() => setBankOpen(false)} />
+        ) : (
+          <BankStrip locked={view === "preview"} onOpen={() => setBankOpen(true)} />
+        )}
 
         <main className="flex-1 min-w-0 overflow-y-auto q-scroll relative">
           {/* canvas header */}

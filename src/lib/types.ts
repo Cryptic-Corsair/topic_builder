@@ -109,6 +109,10 @@ export interface Filters {
   papers: string[];        // paperCodes in the pool — MUST be exactly one
                             // paper for a draft to be exportable as one PDF
                             // (the render guardrail enforces the same rule)
+  /** Inclusive exam-year window (nulls = open-ended). Narrows the build
+   *  pool on its own, independent of the session checkboxes. */
+  yearFrom: number | null;
+  yearTo: number | null;
   count: number;
 }
 

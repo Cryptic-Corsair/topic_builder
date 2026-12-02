@@ -16,6 +16,7 @@ import { Slider } from "@/components/ui/slider";
 import { RotateCcw, Shuffle, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { shortSession } from "@/components/quanta/bank";
 import { useBranding } from "@/lib/branding-store";
+import { lockGuards } from "@/lib/lock";
 
 const DIFFS: { key: Difficulty; label: string; dot: string }[] = [
   { key: "easy", label: "Easy", dot: "bg-q-green" },
@@ -43,6 +44,12 @@ function targetRange(mode: TargetMode): { min: number; max: number; step: number
     case "time":
       return { min: 10, max: 240, step: 5, quick: [25, 45, 90, 120], unit: "min" };
   }
+}
+
+/** Exam year of a session label like "January 2020". */
+function sessionYear(label: string): number {
+  const y = parseInt(label.trim().split(/\s+/).pop() ?? "", 10);
+  return Number.isNaN(y) ? 0 : y;
 }
 
 function SectionLabel({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
@@ -73,7 +80,7 @@ function cellState(on: boolean): string {
     : "bg-q-panel text-q-muted hover:bg-q-panel2 hover:text-q-ink";
 }
 
-export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
+export function FilterRail({ onCollapse, locked = false }: { onCollapse?: () => void; locked?: boolean }) {
   const {
     questions,
     papers,
@@ -81,8 +88,12 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
     setPaper,
     toggleTopic,
     toggleDifficulty,
-    toggleType,
     toggleSession,
+    clearSessions,
+    clearTopics,
+    setTypes,
+    clearTypes,
+    setYearRange,
     resetFilters,
     strategy,
     setStrategy,
@@ -169,8 +180,31 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
   const topicsActive = filters.topics.length > 0;
   const anyActive = sessionActive || diffActive || typeActive || topicsActive;
 
+  /** Year window over the active paper's sessions; nulls = open-ended. */
+  const years = useMemo(
+    () => [...new Set(sessions.map(([, s]) => sessionYear(s.label)))].sort((a, b) => a - b),
+    [sessions],
+  );
+  const fromYear = filters.yearFrom ?? years[0] ?? 0;
+  const toYear = filters.yearTo ?? years[years.length - 1] ?? 0;
+  const shownSessions = useMemo(
+    () => sessions.filter(([, s]) => {
+      const y = sessionYear(s.label);
+      return y >= fromYear && y <= toYear;
+    }),
+    [sessions, fromYear, toYear],
+  );
+  const shownTotal = shownSessions.reduce((a, [, s]) => a + s.n, 0);
+  const allTopicsTotal = useMemo(
+    () => [...topicCounts.values()].reduce((a, n) => a + n, 0),
+    [topicCounts],
+  );
+
   return (
-    <aside className="w-[304px] shrink-0 h-full min-h-0 overflow-y-auto q-scroll border-r border-q-line bg-q-panel">
+    <aside
+      {...(locked ? lockGuards() : {})}
+      className="w-[304px] shrink-0 h-full min-h-0 overflow-y-auto q-scroll border-r border-q-line bg-q-panel"
+    >
       <div className="min-h-full flex flex-col">
         <div className="sticky top-0 z-20 px-4 py-3 border-b border-q-line bg-q-panel/95 backdrop-blur-sm">
           <div className="flex items-center justify-between gap-3">
@@ -182,6 +216,14 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
               {anyActive && (
                 <span className="q-tag text-q-accent bg-q-accentsoft rounded-full px-2 py-1">
                   {filters.sessions.length + filters.topics.length + filters.difficulty.length + filters.types.length} on
+                </span>
+              )}
+              {locked && (
+                <span
+                  className="q-tag text-q-muted bg-q-panel2 border border-q-line rounded-full px-2 py-1"
+                  title="Preview is read-only — switch to Build to make changes"
+                >
+                  Read-only
                 </span>
               )}
               {onCollapse && (
@@ -254,23 +296,69 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
               >
                 Exam sessions
               </SectionLabel>
-              <div className="grid grid-cols-2 rounded-md border border-q-line overflow-hidden">
-                {sessions.map(([key, s], i) => {
-                  const on = filters.sessions.includes(key);
-                  return (
+              {sessions.length > 0 && (
+                <>
+                  <div className="grid grid-cols-2 rounded-md border border-q-line overflow-hidden">
+                    {/* "All" — active while no specific session is picked; makes the
+                        default (every session in the year window) evident. */}
                     <button
-                      key={key}
-                      onClick={() => toggleSession(key)}
-                      aria-pressed={on}
-                      className={"flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] transition-colors " +
-                        cellBorders(i, 2, sessions.length) + " border-q-line " + cellState(on)}
+                      onClick={clearSessions}
+                      aria-pressed={!sessionActive}
+                      className={"col-span-2 flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] font-medium transition-colors border-b border-q-line " + cellState(!sessionActive)}
                     >
-                      <span className="truncate">{shortSession(s.label)}</span>
-                      <span className={"q-tag tabular-nums " + (on ? "text-q-accentfg/70" : "text-q-faint")}>{s.n}</span>
+                      <span>All</span>
+                      <span className={"q-tag tabular-nums " + (!sessionActive ? "text-q-accentfg/70" : "text-q-faint")}>{shownTotal}</span>
                     </button>
-                  );
-                })}
-              </div>
+                    {shownSessions.map(([key, s], i) => {
+                      const on = filters.sessions.includes(key);
+                      return (
+                        <button
+                          key={key}
+                          onClick={() => toggleSession(key)}
+                          aria-pressed={on}
+                          className={"flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] transition-colors " +
+                            cellBorders(i, 2, shownSessions.length) + " border-q-line " + cellState(on)}
+                        >
+                          <span className="truncate">{shortSession(s.label)}</span>
+                          <span className={"q-tag tabular-nums " + (on ? "text-q-accentfg/70" : "text-q-faint")}>{s.n}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {years.length > 1 && (
+                    <div className="flex items-center gap-1.5 mt-2">
+                      <span className="q-tag text-q-faint shrink-0">Years</span>
+                      <select
+                        value={fromYear}
+                        aria-label="First exam year"
+                        onChange={(e) => {
+                          const from = Number(e.target.value);
+                          setYearRange(from, Math.max(from, toYear));
+                        }}
+                        className="h-7 min-w-0 flex-1 rounded-md border border-q-line bg-q-panel px-1.5 text-[11px] text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
+                      >
+                        {years.map((y) => (
+                          <option key={y} value={y}>{y}</option>
+                        ))}
+                      </select>
+                      <span className="q-tag text-q-faint">–</span>
+                      <select
+                        value={toYear}
+                        aria-label="Last exam year"
+                        onChange={(e) => {
+                          const to = Number(e.target.value);
+                          setYearRange(Math.min(fromYear, to), to);
+                        }}
+                        className="h-7 min-w-0 flex-1 rounded-md border border-q-line bg-q-panel px-1.5 text-[11px] text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
+                      >
+                        {years.map((y) => (
+                          <option key={y} value={y}>{y}</option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+                </>
+              )}
             </div>
 
             <div className="mb-4">
@@ -279,6 +367,14 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
               >
                 Topics
               </SectionLabel>
+              <button
+                onClick={clearTopics}
+                aria-pressed={!topicsActive}
+                className={"w-full flex items-center justify-between gap-1.5 px-2.5 h-[28px] rounded-md border text-[11.5px] font-medium transition-colors mb-1.5 border-q-line " + cellState(!topicsActive)}
+              >
+                <span>All topics</span>
+                <span className={"q-tag tabular-nums " + (!topicsActive ? "text-q-accentfg/70" : "text-q-faint")}>{allTopicsTotal}</span>
+              </button>
               <div className="flex flex-col">
                 {topics.map((t) => {
                   const on = filters.topics.includes(t);
@@ -343,11 +439,11 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
               </SectionLabel>
               <div className="flex rounded-md border border-q-line overflow-hidden divide-x divide-q-line">
                 {TYPES.map((t) => {
-                  const on = filters.types.includes(t.key);
+                  const on = filters.types.length === 1 && filters.types[0] === t.key;
                   return (
                     <button
                       key={t.key}
-                      onClick={() => toggleType(t.key)}
+                      onClick={() => (on ? clearTypes() : setTypes([t.key]))}
                       aria-pressed={on}
                       className={"flex-1 flex items-center justify-center gap-2 h-[30px] text-[11.5px] font-medium transition-colors " + cellState(on)}
                     >
@@ -356,6 +452,17 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                     </button>
                   );
                 })}
+                {/* "Both" — the default (every type); mirrors the sessions "All". */}
+                <button
+                  onClick={clearTypes}
+                  aria-pressed={!typeActive}
+                  className={"flex-1 flex items-center justify-center gap-2 h-[30px] text-[11.5px] font-medium transition-colors " + cellState(!typeActive)}
+                >
+                  Both
+                  <span className={"q-tag font-normal " + (!typeActive ? "text-q-accentfg/70" : "text-q-faint")}>
+                    {(typeCounts.get("mcq") ?? 0) + (typeCounts.get("written") ?? 0)}
+                  </span>
+                </button>
               </div>
             </div>
           </section>
@@ -531,15 +638,16 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
 }
 
 /** Minimized sidebar — one slim expand affordance (with an active-filter dot). */
-export function RailMini({ onExpand }: { onExpand: () => void }) {
+export function RailMini({ onExpand, locked = false }: { onExpand: () => void; locked?: boolean }) {
   const { filters } = useQuanta();
   const activeCount = filters.topics.length + filters.difficulty.length + filters.types.length + filters.sessions.length;
   return (
     <div className="w-[46px] shrink-0 h-full border-r border-q-line bg-q-panel flex flex-col items-center pt-3 gap-1">
       <button
-        onClick={onExpand}
-        title="Expand sidebar"
-        className="relative p-2 rounded-lg text-q-faint hover:text-q-ink hover:bg-q-panel2 transition-colors"
+        onClick={locked ? undefined : onExpand}
+        title={locked ? "Read-only in preview" : "Expand sidebar"}
+        aria-label="Expand sidebar"
+        className={"relative p-2 rounded-lg text-q-faint hover:text-q-ink hover:bg-q-panel2 transition-colors " + (locked ? "opacity-50 cursor-default hover:text-q-faint hover:bg-transparent" : "")}
       >
         <PanelLeftOpen size={16} />
         {activeCount > 0 && (

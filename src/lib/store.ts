@@ -29,6 +29,8 @@ export function matches(q: Question, f: Filters): boolean {
   // as a single PDF (the render guardrail throws on it) — the builder keeps
   // the pool scoped to the selected paperCode(s).
   if (f.papers.length && !f.papers.includes(q.paperCode)) return false;
+  if (f.yearFrom != null && q.year < f.yearFrom) return false;
+  if (f.yearTo != null && q.year > f.yearTo) return false;
   return true;
 }
 
@@ -60,6 +62,12 @@ interface QuantaState {
   toggleDifficulty: (d: Difficulty) => void;
   toggleType: (t: QType) => void;
   toggleSession: (s: string) => void;
+  /** Group-level selectors behind the "Both" / "All" affordances. */
+  setTypes: (ts: QType[]) => void;
+  clearTypes: () => void;
+  clearTopics: () => void;
+  clearSessions: () => void;
+  setYearRange: (from: number | null, to: number | null) => void;
   resetFilters: () => void;
   shuffle: () => void;
   redraftUnlocked: () => void;
@@ -112,7 +120,16 @@ export const useQuanta = create<QuantaState>((set, get) => ({
   loading: false,
   loaded: false,
   papers: [],
-  filters: { topics: [], difficulty: [], types: [], sessions: [], papers: [], count: DEFAULT_COUNT },
+  filters: {
+    topics: [],
+    difficulty: [],
+    types: [],
+    sessions: [],
+    papers: [],
+    yearFrom: null,
+    yearTo: null,
+    count: DEFAULT_COUNT,
+  },
   slots: [],
   drafting: false,
 
@@ -138,13 +155,16 @@ export const useQuanta = create<QuantaState>((set, get) => ({
   setPaper: (code: string) => {
     const f = get().filters;
     if (!code || f.papers[0] === code) return;
-    set({ filters: { ...f, papers: [code], sessions: [], topics: [] } });
-    get().shuffle();
+    // Switching source resets the session/topic/year scope but never builds:
+    // papers appear in the draft only via "Shuffle & build" or picked questions.
+    set({ filters: { ...f, papers: [code], sessions: [], topics: [], yearFrom: null, yearTo: null } });
   },
 
   setStrategy: (s) => {
     set({ strategy: s });
-    get().shuffle();
+    // Composition inputs shape an existing draft; an empty draft stays empty
+    // until the user presses "Shuffle & build".
+    get().redraftUnlocked();
   },
   setTargetMode: (m) => {
     const { targetMode, targetValue, filters } = get();
@@ -156,7 +176,7 @@ export const useQuanta = create<QuantaState>((set, get) => ({
     if (m === "marks") value = Math.max(10, Math.min(200, est.marks || targetValue));
     if (m === "time") value = Math.max(10, Math.min(240, Math.round(est.minutes) || targetValue));
     set({ targetMode: m, targetValue: value, filters: { ...filters, count: m === "count" ? value : filters.count } });
-    get().shuffle();
+    get().redraftUnlocked();
   },
   setTargetValue: (v) => {
     const { targetMode, filters } = get();
@@ -168,7 +188,7 @@ export const useQuanta = create<QuantaState>((set, get) => ({
   },
   setRamp: (r) => {
     set({ ramp: r });
-    get().shuffle();
+    get().redraftUnlocked();
   },
   setSpread: (s) => {
     set({ spread: s });
@@ -178,31 +198,54 @@ export const useQuanta = create<QuantaState>((set, get) => ({
   toggleTopic: (t) => {
     const f = get().filters;
     const topics = f.topics.includes(t) ? f.topics.filter((x) => x !== t) : [...f.topics, t];
+    // Filters only scope the pool — they never touch the draft. Questions
+    // enter the draft via "Shuffle & build" or an explicit bank pick.
     set({ filters: { ...f, topics } });
-    get().redraftUnlocked();
   },
   toggleDifficulty: (d) => {
     const f = get().filters;
     const difficulty = f.difficulty.includes(d) ? f.difficulty.filter((x) => x !== d) : [...f.difficulty, d];
     set({ filters: { ...f, difficulty } });
-    get().redraftUnlocked();
   },
   toggleType: (t) => {
     const f = get().filters;
     const types = f.types.includes(t) ? f.types.filter((x) => x !== t) : [...f.types, t];
     set({ filters: { ...f, types } });
-    get().redraftUnlocked();
   },
   toggleSession: (s) => {
     const f = get().filters;
     const sessions = f.sessions.includes(s) ? f.sessions.filter((x) => x !== s) : [...f.sessions, s];
     set({ filters: { ...f, sessions } });
-    get().redraftUnlocked();
+  },
+  setTypes: (ts) => {
+    set({ filters: { ...get().filters, types: ts } });
+  },
+  clearTypes: () => {
+    set({ filters: { ...get().filters, types: [] } });
+  },
+  clearTopics: () => {
+    set({ filters: { ...get().filters, topics: [] } });
+  },
+  clearSessions: () => {
+    set({ filters: { ...get().filters, sessions: [] } });
+  },
+  setYearRange: (from, to) => {
+    set({ filters: { ...get().filters, yearFrom: from, yearTo: to } });
   },
   resetFilters: () => {
     const f = get().filters;
-    set({ filters: { topics: [], difficulty: [], types: [], sessions: [], papers: f.papers, count: f.count } });
-    get().redraftUnlocked();
+    set({
+      filters: {
+        topics: [],
+        difficulty: [],
+        types: [],
+        sessions: [],
+        papers: f.papers,
+        yearFrom: null,
+        yearTo: null,
+        count: f.count,
+      },
+    });
   },
 
   shuffle: () => {
