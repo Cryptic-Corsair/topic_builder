@@ -194,7 +194,7 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
       </div>
 
       <div
-        className="flex-1 min-h-0 overflow-y-auto q-scroll px-2 pb-3"
+        className="flex-1 min-h-0 overflow-y-auto q-scroll px-0 pb-3"
         style={{ overscrollBehaviorY: "contain" }}
       >
         {groups.length === 0 ? (
@@ -209,14 +209,14 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
               return (
                 <section
                   key={group.key}
-                  className="relative mb-2 rounded-xl border border-q-line bg-q-panel"
+                  className="relative mb-2 w-full rounded-xl border border-q-line bg-q-panel"
                 >
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.key)}
                     aria-expanded={isExpanded}
                     aria-controls={sectionId}
-                    className="sticky top-0 z-30 self-start w-full min-h-[58px] flex items-center gap-3 px-3.5 sm:px-4 text-left rounded-xl bg-q-panel hover:bg-q-panel2/70 transition-colors duration-200 ease-out"
+                    className="sticky top-0 z-30 self-start w-full min-h-[48px] flex items-center gap-3 px-3.5 sm:px-4 text-left rounded-xl bg-q-panel hover:bg-q-panel2/70 transition-colors duration-200 ease-out"
                   >
                     {isExpanded ? (
                       <ChevronDown size={18} className="shrink-0 text-q-muted transition-transform duration-300 ease-out" />
@@ -248,7 +248,7 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
                     }}
                   >
                     <div className="min-h-0 overflow-hidden">
-                      <div className="bg-q-bg/35 p-2.5 flex flex-col gap-2">
+                      <div className="bg-q-bg/35 p-1 flex flex-col gap-2">
                         {visibleQuestions.map((q) => (
                           <BankCard key={q.questionId} q={q} used={used.has(q.questionId)} onToggle={onToggle} />
                         ))}
