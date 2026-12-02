@@ -159,7 +159,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="text-[15px] font-semibold tracking-[-0.025em] text-q-ink">Paper builder</div>
-              <div className="q-tag text-q-faint mt-1 truncate">{activePaper.fileLabel} · {pool.length} available</div>
+              <div className="q-tag text-q-faint mt-1 truncate">{activePaper.fileLabel}</div>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
               {anyActive && (
@@ -515,10 +515,6 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
         </div>
 
         <div className="sticky bottom-0 z-20 mt-auto px-4 pt-3 pb-4 border-t border-q-line bg-q-panel2/95 backdrop-blur-sm">
-          <div className="flex items-center justify-between gap-2 mb-2.5">
-            <span className="q-tag text-q-faint">{pool.length} available</span>
-            <span className="q-tag text-q-muted tabular-nums">{est.count} questions · {est.marks} marks</span>
-          </div>
           <button
             onClick={shuffle}
             disabled={!pool.length}
