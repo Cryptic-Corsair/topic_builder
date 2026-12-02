@@ -168,7 +168,7 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
 
   const body = (
     <>
-      <div className="shrink-0 px-4 pt-4 pb-3 border-b border-q-line">
+      <div className="shrink-0 px-5 pt-5 pb-4 border-b border-q-line/70">
         <div className="flex items-center gap-2">
           <Library size={14} className="text-q-muted" />
           <span className="q-label">Question bank</span>
@@ -182,25 +182,25 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
             <X size={14} />
           </button>
         </div>
-        <div className="relative mt-2.5">
-          <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-q-faint" />
+        <div className="relative mt-4">
+          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-q-faint" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search topic, session, number…"
-            className="w-full h-8 pl-8 pr-2.5 rounded-lg border border-q-line bg-q-panel2 text-[12.5px] text-q-ink placeholder:text-q-faint/80 focus:outline-none focus:border-q-accent/50 transition-colors"
+            className="w-full h-10 pl-9 pr-3 rounded-xl border border-q-line bg-q-panel text-[13px] text-q-ink placeholder:text-q-faint/80 focus:outline-none focus:border-q-accent/50 transition-colors"
           />
         </div>
       </div>
 
       <div
-        className="flex-1 min-h-0 overflow-y-auto q-scroll px-0 pb-3"
+        className="flex-1 min-h-0 overflow-y-auto q-scroll px-1 pb-4"
         style={{ overscrollBehaviorY: "contain" }}
       >
         {groups.length === 0 ? (
           <div className="q-tag text-q-faint text-center py-8">No questions match</div>
         ) : (
-          <div className="flex flex-col">
+          <div className="flex flex-col py-2">
             {groups.map((group) => {
               const isExpanded = expanded.has(group.key);
               const visibleLimit = limits[group.key] ?? BANK_PAGE;
@@ -209,14 +209,14 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
               return (
                 <section
                   key={group.key}
-                  className="relative w-full border-b border-q-line"
+                  className="relative w-full px-2"
                 >
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.key)}
                     aria-expanded={isExpanded}
                     aria-controls={sectionId}
-                    className="sticky top-0 z-30 self-start w-full min-h-[54px] flex items-center gap-3 px-4 text-left bg-q-panel hover:bg-q-panel2 transition-colors duration-150"
+                    className="sticky top-0 z-30 self-start w-full min-h-[66px] flex items-center gap-3 px-4 text-left rounded-xl bg-q-panel hover:bg-q-panel2 transition-colors duration-150"
                   >
                     {isExpanded ? (
                       <ChevronDown size={18} className="shrink-0 text-q-muted transition-transform duration-300 ease-out" />
@@ -232,7 +232,7 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
                     <span className="min-w-0 flex-1 text-[14px] sm:text-[15px] font-medium tracking-normal text-q-ink">
                       {group.label}
                     </span>
-                    <span className="shrink-0 rounded-full border border-q-line bg-q-panel2 px-3 py-1 q-tag font-medium text-q-muted">
+                    <span className="shrink-0 min-w-8 text-center px-2 py-1 q-tag font-medium text-q-faint">
                       {group.questions.length} {group.questions.length === 1 ? "QUESTION" : "QUESTIONS"}
                     </span>
                   </button>
@@ -248,7 +248,7 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
                     }}
                   >
                     <div className="min-h-0 overflow-hidden">
-                      <div className="bg-q-bg/25 px-2 py-2 flex flex-col gap-2">
+                      <div className="bg-q-panel2/45 rounded-xl mx-1 px-3 py-3 flex flex-col gap-3">
                         {visibleQuestions.map((q) => (
                           <BankCard key={q.questionId} q={q} used={used.has(q.questionId)} onToggle={onToggle} />
                         ))}
