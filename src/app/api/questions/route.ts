@@ -3,6 +3,8 @@ import { db } from "@/lib/db";
 import type { Question } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+export const maxDuration = 30;
 
 export async function GET() {
   const rows = await db.question.findMany({

@@ -22,10 +22,10 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: "Quanta — Topical Past-Paper Engine",
+  title: "Topical Builder — Edexcel topical paper builder",
   description:
-    "Build topical practice papers from Edexcel IAL Physics past papers. Filter by topic, difficulty and question type; export exam-style papers and mark schemes.",
-  icons: { icon: "/quanta-mark.svg" },
+    "Build topical practice papers from Edexcel past-paper question banks. Filter by topic, difficulty and question type; export exam-style papers and mark schemes under your own institution name.",
+  icons: { icon: "/icon.svg" },
 };
 
 export default function RootLayout({

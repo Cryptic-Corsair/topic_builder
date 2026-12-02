@@ -23,6 +23,27 @@
   --q-rose: #b42318;
 }
 
+/* ── dark theme — the theme toggle swaps these tokens on <html> ── */
+.theme-dark {
+  --q-bg: #0d1220;
+  --q-bg-2: #0a0f1a;
+  --q-panel: #151c2c;
+  --q-panel-2: #1b2436;
+  --q-line: #263042;
+  --q-line-strong: #37435a;
+  --q-ink: #e6ebf4;
+  --q-muted: #9fabc0;
+  --q-faint: #66738a;
+  --q-accent: #4d7db3;
+  --q-accent-strong: #5d8fc7;
+  --q-accent-soft: #1d2a3d;
+  --q-amber: #d3a04a;
+  --q-amber-soft: #2a2416;
+  --q-amber-line: #4a3d20;
+  --q-green: #35b57a;
+  --q-rose: #e5604d;
+}
+
 @theme inline {
   --color-q-bg: var(--q-bg);
   --color-q-bg2: var(--q-bg-2);
@@ -217,4 +238,36 @@ button:focus-visible,
 }
 .q-fade-in {
   animation: q-fade 0.22s ease;
+}
+
+/* ── dark theme adjustments ─────────────────────────────────────── */
+
+.theme-dark body {
+  background:
+    radial-gradient(1100px 320px at 18% -8%, rgba(93, 143, 199, 0.08), transparent 62%),
+    radial-gradient(900px 300px at 96% -6%, rgba(93, 143, 199, 0.05), transparent 60%),
+    var(--q-bg);
+  background-attachment: fixed;
+}
+
+.theme-dark .q-scroll::-webkit-scrollbar-thumb {
+  background: rgba(230, 235, 244, 0.14);
+  border-radius: 8px;
+  border: 2.5px solid transparent;
+  background-clip: content-box;
+}
+.theme-dark .q-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 235, 244, 0.26);
+  background-clip: content-box;
+  border: 2.5px solid transparent;
+}
+
+.theme-dark .q-shadow-sm {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+.theme-dark .q-shadow-md {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 26px -14px rgba(0, 0, 0, 0.5);
+}
+.theme-dark .q-lift:hover {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -16px rgba(0, 0, 0, 0.55);
 }
