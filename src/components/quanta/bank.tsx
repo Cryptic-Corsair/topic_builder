@@ -11,7 +11,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useQuanta, matches } from "@/lib/store";
 import type { Question } from "@/lib/types";
 import { QuestionBody } from "@/components/quanta/slot-card";
-import { Check, Library, ListChecks, PenLine, Search, X, ChevronDown, ChevronRight, Folder } from "lucide-react";
+import { Check, Library, ListChecks, PenLine, Search, X, ChevronDown, ChevronRight } from "lucide-react";
 
 const MONTH_ABBR: Record<string, string> = {
   January: "Jan",
@@ -69,7 +69,7 @@ function BankCard({
         >
           Q{q.number}
         </span>
-        <span className="q-tag text-q-faint truncate">{shortSession(q.session)}</span>
+        <span className={`text-[11.5px] truncate ${used ? "text-q-ink" : "text-q-muted"}`}>{q.topic}</span>
         <span className="flex-1" />
         <span className="q-tag text-q-muted shrink-0">{q.totalMarks} mk</span>
         {used ? (
@@ -82,7 +82,6 @@ function BankCard({
           </span>
         )}
       </div>
-      <div className={`q-tag mt-1 truncate ${used ? "text-q-ink" : "text-q-muted"}`}>{q.topic}</div>
       <div className="mt-2 pt-2 border-t border-q-line/50">
         <QuestionBody q={q} alt={alt} compact />
       </div>
@@ -216,24 +215,18 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
                     onClick={() => toggleGroup(group.key)}
                     aria-expanded={isExpanded}
                     aria-controls={sectionId}
-                    className="sticky top-0 z-30 self-start w-full min-h-[66px] flex items-center gap-3 px-4 text-left rounded-xl bg-q-panel hover:bg-q-panel2 transition-colors duration-150"
+                    className="sticky top-0 z-30 self-start w-full h-11 flex items-center gap-2.5 px-3 text-left rounded-lg bg-q-panel/90 hover:bg-q-panel2 transition-colors duration-150 backdrop-blur-sm"
                   >
                     {isExpanded ? (
-                      <ChevronDown size={18} className="shrink-0 text-q-muted transition-transform duration-300 ease-out" />
+                      <ChevronDown size={15} className="shrink-0 text-q-faint transition-transform duration-300 ease-out" />
                     ) : (
-                      <ChevronRight size={18} className="shrink-0 text-q-muted transition-transform duration-300 ease-out" />
+                      <ChevronRight size={15} className="shrink-0 text-q-faint transition-transform duration-300 ease-out" />
                     )}
-                    <Folder
-                      size={20}
-                      className="shrink-0 text-q-muted"
-                      fill="currentColor"
-                      strokeWidth={1.5}
-                    />
-                    <span className="min-w-0 flex-1 text-[14px] sm:text-[15px] font-medium tracking-normal text-q-ink">
+                    <span className="min-w-0 flex-1 text-[13px] font-semibold tracking-[-0.01em] text-q-ink truncate">
                       {group.label}
                     </span>
-                    <span className="shrink-0 min-w-8 text-center px-2 py-1 q-tag font-medium text-q-faint">
-                      {group.questions.length} {group.questions.length === 1 ? "QUESTION" : "QUESTIONS"}
+                    <span className="shrink-0 q-tag tabular-nums text-q-faint">
+                      {group.questions.length} questions
                     </span>
                   </button>
 
