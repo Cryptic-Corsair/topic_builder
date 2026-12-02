@@ -7,7 +7,7 @@
  * existing workspace.
  */
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuanta, matches } from "@/lib/store";
 import type { Question } from "@/lib/types";
 import { QuestionBody } from "@/components/quanta/slot-card";
@@ -126,6 +126,8 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const [limits, setLimits] = useState<Record<string, number>>({});
+  const [pinnedGroupKey, setPinnedGroupKey] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   const pool = useMemo(() => questions.filter((q) => matches(q, filters)), [questions, filters]);
   const used = useMemo(() => new Set(slots.map((s) => s.qid).filter(Boolean) as string[]), [slots]);
@@ -166,6 +168,21 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
     });
   };
 
+  // Track the session whose section currently crosses the top of the bank
+  // viewport. A single pinned header avoids sticky elements being trapped
+  // inside each individual session card.
+  const updatePinnedGroup = () => {
+    const root = scrollRef.current;
+    if (!root) return;
+    const rootTop = root.getBoundingClientRect().top;
+    const sections = Array.from(root.querySelectorAll<HTMLElement>("[data-session-key]"));
+    const active = sections.find((section) => {
+      const rect = section.getBoundingClientRect();
+      return rect.top < rootTop + 1 && rect.bottom > rootTop + 1;
+    });
+    setPinnedGroupKey(active?.dataset.sessionKey ?? null);
+  };
+
   const body = (
     <>
       <div className="shrink-0 px-4 pt-4 pb-3 border-b border-q-line">
@@ -194,9 +211,33 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
       </div>
 
       <div
-        className="flex-1 min-h-0 overflow-y-auto q-scroll px-3 py-3"
+        ref={scrollRef}
+        onScroll={updatePinnedGroup}
+        className="relative flex-1 min-h-0 overflow-y-auto q-scroll px-3 py-3"
         style={{ overscrollBehavior: "contain", overflowAnchor: "none" }}
       >
+        <div className="sticky top-0 z-40 h-0" aria-live="polite">
+          {pinnedGroupKey && (() => {
+            const pinned = groups.find((group) => group.key === pinnedGroupKey);
+            if (!pinned) return null;
+            const isExpanded = expanded.has(pinned.key);
+            return (
+              <div className="absolute inset-x-0 top-0 -mx-0.5">
+                <button
+                  type="button"
+                  onClick={() => toggleGroup(pinned.key)}
+                  aria-expanded={isExpanded}
+                  className="w-full min-h-[58px] flex items-center gap-3 px-3.5 sm:px-4 text-left rounded-xl bg-q-panel border border-q-line q-shadow-sm"
+                >
+                  {isExpanded ? <ChevronDown size={18} className="shrink-0 text-q-muted" /> : <ChevronRight size={18} className="shrink-0 text-q-muted" />}
+                  <Folder size={22} className="shrink-0 text-q-muted" fill="currentColor" strokeWidth={1.5} />
+                  <span className="min-w-0 flex-1 text-[14px] font-semibold text-q-ink">{pinned.label}</span>
+                  <span className="q-tag text-q-muted">{pinned.questions.length} questions</span>
+                </button>
+              </div>
+            );
+          })()}
+        </div>
         {groups.length === 0 ? (
           <div className="q-tag text-q-faint text-center py-8">No questions match</div>
         ) : (
@@ -209,16 +250,15 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
               return (
                 <section
                   key={group.key}
+                  data-session-key={group.key}
                   className="relative mb-2.5 rounded-xl border border-q-line bg-q-panel"
-                  style={{ overflow: "visible" }}
                 >
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.key)}
                     aria-expanded={isExpanded}
                     aria-controls={sectionId}
-                    className="sticky top-0 z-30 isolate w-full min-h-[68px] flex items-center gap-3 px-3.5 sm:px-4 text-left rounded-xl bg-q-panel hover:bg-q-panel2/70 transition-colors duration-200 ease-out"
-                    style={{ position: "sticky", top: 0, alignSelf: "flex-start", backfaceVisibility: "hidden" }}
+                    className="w-full min-h-[68px] flex items-center gap-3 px-3.5 sm:px-4 text-left rounded-xl bg-q-panel hover:bg-q-panel2/70 transition-colors duration-200 ease-out"
                   >
                     {isExpanded ? (
                       <ChevronDown size={18} className="shrink-0 text-q-muted transition-transform duration-300 ease-out" />
