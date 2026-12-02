@@ -528,7 +528,6 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
     </aside>
   );
 }
-}
 
 /** Minimized sidebar — one slim expand affordance (with an active-filter dot). */
 export function RailMini({ onExpand }: { onExpand: () => void }) {
