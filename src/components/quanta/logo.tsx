@@ -10,7 +10,7 @@ export function Wordmark() {
     <div className="flex items-center select-none">
       <div className="leading-none">
         <div
-          className="text-[15px] font-semibold tracking-[0.14em] text-q-ink whitespace-nowrap"
+          className="text-[15px] font-semibold tracking-[0.14em] text-zinc-50 whitespace-nowrap"
           style={{ fontFamily: "var(--font-qmono)" }}
         >
           TOPICAL BUILDER

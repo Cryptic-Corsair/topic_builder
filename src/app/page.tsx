@@ -250,32 +250,34 @@ export default function Page() {
     [slots, questions, filters, setSlotQuestion],
   );
 
+  /* The top navbar is black in both themes (Vercel-console style), so its
+     controls use fixed light-on-dark classes rather than theme tokens. */
   const iconBtn =
-    "p-2 rounded-md transition-colors text-q-faint hover:text-q-ink hover:bg-q-panel2";
+    "p-2 rounded-md transition-colors text-zinc-400 hover:text-white hover:bg-white/10";
 
   return (
     <div className="h-screen flex flex-col">
-      {/* top bar */}
-      <header className="h-14 shrink-0 flex items-center gap-3 px-4 sm:px-5 border-b border-q-line bg-q-panel/90 backdrop-blur z-30">
+      {/* top bar — black in both themes; content below stays on theme tokens */}
+      <header className="h-14 shrink-0 flex items-center gap-3 px-4 sm:px-5 border-b border-white/10 bg-[#09090b] z-30">
         <Wordmark />
-        <div className="hidden md:flex items-center gap-2 q-tag text-q-faint pl-4 border-l border-q-line">
-          <span className="text-q-muted">Edexcel {paper.qual}</span>
-          <span className="text-q-linestrong">/</span>
-          <span className="text-q-muted">{paper.subjectDisplay}</span>
-          <span className="text-q-linestrong">/</span>
-          <span className="text-q-accent font-medium">Unit {paper.unit} · {paper.fileLabel}</span>
+        <div className="hidden md:flex items-center gap-2 q-tag pl-4 border-l border-white/15">
+          <span className="text-zinc-400">Edexcel {paper.qual}</span>
+          <span className="text-zinc-600">/</span>
+          <span className="text-zinc-400">{paper.subjectDisplay}</span>
+          <span className="text-zinc-600">/</span>
+          <span className="text-white font-medium">Unit {paper.unit} · {paper.fileLabel}</span>
         </div>
         <div className="flex-1" />
         <button
           onClick={() => setDark((v) => !v)}
-          className={dark ? "text-q-accent bg-q-accentsoft" : iconBtn}
+          className={dark ? "bg-white/10 text-white" : iconBtn}
           title={dark ? "Switch to light theme" : "Switch to dark theme"}
         >
           {dark ? <Sun size={16} /> : <Moon size={16} />}
         </button>
         <button
           onClick={() => setShowHelp((v) => !v)}
-          className={showHelp ? "text-q-accent bg-q-accentsoft" : iconBtn}
+          className={showHelp ? "bg-white/10 text-white" : iconBtn}
           title="How drafting works"
         >
           <CircleHelp size={16} />
@@ -284,7 +286,7 @@ export default function Page() {
           onClick={() => doExport("ms")}
           disabled={exporting !== null || stats.filled === 0}
           variant="outline"
-          className="border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong gap-1.5 h-8 px-2.5 sm:px-3 q-shadow-sm"
+          className="border-white/20 bg-transparent text-zinc-300 hover:text-white hover:bg-white/5 hover:border-white/30 gap-1.5 h-8 px-2.5 sm:px-3"
         >
           <FileText size={13} />
           <span className="hidden sm:inline">{exporting === "ms" ? "Building…" : "Mark scheme"}</span>
@@ -292,15 +294,15 @@ export default function Page() {
         <Button
           onClick={() => doExport("qp")}
           disabled={exporting !== null || stats.filled === 0}
-          className="bg-q-accent hover:bg-q-accentstrong q-btn-primary text-white font-medium gap-1.5 h-8 px-2.5 sm:px-3 q-shadow-sm"
+          className="bg-white hover:bg-zinc-200 text-[#09090b] font-medium gap-1.5 h-8 px-2.5 sm:px-3"
         >
           <FileDown size={13} />
           <span className="hidden sm:inline">{exporting === "qp" ? "Building…" : "Export paper"}</span>
         </Button>
-        <div className="hidden sm:flex items-center gap-2 rounded-full border border-q-line bg-q-panel2 pl-2.5 pr-3 py-[7px]">
+        <div className="hidden sm:flex items-center gap-2 rounded-full border border-white/15 bg-white/5 pl-2.5 pr-3 py-[7px]">
           <span className="w-1.5 h-1.5 rounded-full bg-q-green" />
-          <span className="q-tag text-q-muted">
-            <span className="text-q-ink font-semibold">{questions.length}</span> in bank
+          <span className="q-tag text-zinc-400">
+            <span className="text-white font-semibold">{questions.length}</span> in bank
           </span>
         </div>
       </header>
@@ -392,7 +394,7 @@ export default function Page() {
                       key={key}
                       onClick={() => setView(key)}
                       className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-all ${
-                        view === key ? "bg-q-accent text-white shadow-sm" : "text-q-muted hover:text-q-ink"
+                        view === key ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
                       }`}
                     >
                       <Icon size={13} />
