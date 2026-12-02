@@ -121,12 +121,9 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
       {/* header */}
       <div className="q-bank-header shrink-0 px-4 pt-5 pb-4 border-b border-q-line">
         <div className="flex items-center gap-2">
-          <Library size={14} className="text-q-muted" />
-          <span className="q-label">Question bank</span>
-          <span className="q-tag text-q-faint">
-            {used.size}/{pool.length} used
-          </span>
+          <div className="flex flex-col gap-1"><span className="q-label">Browse source material</span><span className="text-[15px] font-semibold tracking-tight text-q-ink">Question bank</span></div>
           <span className="flex-1" />
+          <span className="q-bank-count q-tag text-q-muted border border-q-line rounded-full px-2.5 py-1">{used.size}/{pool.length} used</span>
           <button
             onClick={onClose}
             title="Close question bank"

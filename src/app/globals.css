@@ -461,3 +461,28 @@ body,
     transition: none !important;
   }
 }
+
+
+/* Quanta workspace redesign */
+:root{--q-bg:#f4f5f3;--q-bg-2:#ecefeb;--q-panel:#fff;--q-panel-2:#f7f8f6;--q-line:#e3e7e2;--q-line-strong:#c9d1ca;--q-ink:#1d2925;--q-muted:#65716b;--q-faint:#929c95;--q-accent:#365b4b;--q-accent-strong:#29483b;--q-accent-soft:#edf3ef}
+.theme-dark{--q-bg:#151b18;--q-bg-2:#101512;--q-panel:#1d2621;--q-panel-2:#242f29;--q-line:#303d35;--q-line-strong:#4b5b50;--q-ink:#e8eee9;--q-muted:#aebbb1;--q-faint:#7d8d81;--q-accent:#9bb9a5;--q-accent-strong:#b2cbb9;--q-accent-soft:#293a30}
+.q-app-header{box-shadow:0 1px 0 rgba(26,40,31,.025)}
+.q-filter-rail{width:286px;border-right:1px solid var(--q-line);background:var(--q-panel)}
+.q-question-bank{width:clamp(330px,27vw,390px);border-right:1px solid var(--q-line);background:var(--q-panel)}
+.q-filter-content{gap:1.35rem}.q-source-card{border-radius:11px;background:var(--q-panel-2)}
+.q-bank-header{padding:20px 16px 16px;background:var(--q-panel)}
+.q-bank-list{padding:12px;background:var(--q-bg)}
+.q-bank-card{border-radius:10px;background:var(--q-panel);padding:13px;box-shadow:0 1px 2px rgba(25,40,30,.035)}
+.q-bank-card:hover{transform:translateY(-1px);border-color:var(--q-line-strong);box-shadow:0 7px 18px -15px rgba(25,40,30,.32)}
+.q-bank-count{background:var(--q-panel-2)}.q-canvas-toolbar{background:var(--q-panel);box-shadow:0 1px 0 rgba(25,40,30,.02)}
+.q-draft-canvas{max-width:1440px}.q-draft-list{max-width:980px;margin-inline:auto}
+.q-slot-card{border-radius:12px;border-color:var(--q-line);background:var(--q-panel);box-shadow:0 2px 5px rgba(25,40,30,.025),0 14px 34px -30px rgba(25,40,30,.28)}
+.q-slot-card:hover{border-color:var(--q-line-strong);box-shadow:0 5px 16px -13px rgba(25,40,30,.25)}
+.q-slot-heading{background:var(--q-panel-2);border-radius:11px 11px 0 0}
+.q-slot-body{font-size:14px;line-height:1.75}.q-statusbar{background:var(--q-panel);border-color:var(--q-line)}
+.q-empty-state{max-width:980px;margin:28px auto 0;background:var(--q-panel);border:1px solid var(--q-line);border-radius:18px;box-shadow:0 12px 36px -32px rgba(25,40,30,.32)}
+.q-rail-build-cta{background:var(--q-panel)}
+@media(max-width:1279px){.q-filter-rail{width:260px}.q-question-bank{width:330px}}
+@media(max-width:1023px){.q-draft-list{max-width:100%}.q-draft-canvas{padding-inline:18px}}
+@media(max-width:640px){.q-app-header{height:62px;min-height:62px;padding-inline:12px;gap:8px}.q-draft-canvas{padding:18px 12px 120px}.q-slot-body{padding:17px 16px}.q-slot-heading{padding:12px 13px}}
+.theme-dark .q-bank-list{background:var(--q-bg)}.theme-dark .q-slot-heading{background:var(--q-panel-2)}

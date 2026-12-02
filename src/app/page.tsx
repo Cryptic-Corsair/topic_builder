@@ -256,7 +256,7 @@ export default function Page() {
   return (
     <div className="h-[100dvh] min-h-0 flex flex-col overflow-hidden bg-q-bg">
       {/* top bar */}
-      <header className="q-app-header h-16 shrink-0 flex items-center gap-4 px-5 sm:px-6 border-b border-q-line bg-q-panel z-30">
+      <header className="q-app-header h-[76px] shrink-0 flex items-center gap-5 px-6 lg:px-8 border-b border-q-line bg-q-panel z-30">
         <Wordmark />
         <div className="hidden md:flex items-center gap-2 q-tag text-q-faint pl-4 border-l border-q-line">
           <span className="text-q-muted">Edexcel {paper.qual}</span>
@@ -266,6 +266,7 @@ export default function Page() {
           <span className="text-q-accent font-medium">Unit {paper.unit} · {paper.fileLabel}</span>
         </div>
         <div className="flex-1" />
+        <div className="hidden xl:flex flex-col items-end leading-tight mr-2"><span className="q-label">Question workspace</span><span className="text-[11px] text-q-muted mt-1">{stats.filled} selected · {stats.marks} marks</span></div>
         <button
           onClick={() => setDark((v) => !v)}
           className={dark ? "text-q-accent bg-q-accentsoft" : iconBtn}
@@ -354,9 +355,9 @@ export default function Page() {
             <BankStrip onOpen={() => setBankOpen(true)} />
           ))}
 
-        <main className="flex-1 min-w-0 overflow-y-auto q-scroll relative">
+        <main className="q-workspace-main flex-1 min-w-0 overflow-y-auto q-scroll relative">
           {/* canvas header */}
-          <div className="sticky top-0 z-10 bg-q-bg/85 backdrop-blur-md border-b border-q-line/70">
+          <div className="q-canvas-toolbar sticky top-0 z-10 bg-q-bg border-b border-q-line">
             <div className="max-w-[1120px] mx-auto px-6 2xl:px-10 py-4 flex items-center gap-4">
               <button
                 onClick={() => setRailOpen(true)}
@@ -375,7 +376,7 @@ export default function Page() {
                 </button>
               )}
               <div className="min-w-0 hidden sm:block">
-                <h1 className="text-[16.5px] font-semibold text-q-ink tracking-tight leading-tight">Draft paper</h1>
+                <h1 className="text-[16.5px] font-semibold text-q-ink tracking-tight leading-tight">Paper builder</h1>
                 <p className="q-tag text-q-faint mt-0.5 truncate">
                   {pool} in pool · {slots.length} slots · {strategyLabel}
                   {strategy === "progressive" ? ` · ${ramp}` : ""}
@@ -412,7 +413,7 @@ export default function Page() {
             </div>
           </div>
 
-          <div className="max-w-[1120px] mx-auto w-full px-6 2xl:px-10 pt-6 pb-40">
+          <div className="q-draft-canvas max-w-[1440px] mx-auto w-full px-6 2xl:px-9 pt-7 pb-40">
             {/* build view — stays mounted so Preview keeps its state */}
             <div className={view === "build" ? "" : "hidden"}>
               {loading && (
@@ -448,7 +449,7 @@ export default function Page() {
               {loaded && !loading && slots.length > 0 && (
                 <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
                   <SortableContext items={slots.map((_, i) => `slot-${i}`)} strategy={verticalListSortingStrategy}>
-                    <div className="space-y-3">
+                    <div className="q-draft-list space-y-4">
                       {slots.map((slot, i) => {
                         const q = slot.qid ? byId.get(slot.qid) ?? null : null;
                         return (
@@ -494,7 +495,7 @@ export default function Page() {
 
       {/* status bar */}
       <footer className="q-statusbar border-t border-q-line bg-q-panel z-30">
-        <div className="min-h-[60px] px-5 sm:px-6 py-3 flex flex-wrap items-center gap-x-7 gap-y-2">
+        <div className="min-h-[68px] px-6 sm:px-8 py-3.5 flex flex-wrap items-center gap-x-8 gap-y-2">
           <div className="flex items-center gap-6">
             <div>
               <div className="q-label">Draft</div>

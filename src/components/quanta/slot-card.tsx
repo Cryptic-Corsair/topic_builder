@@ -241,7 +241,7 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
   return (
     <div className="q-slot-card q-swap-in group relative rounded-xl bg-q-panel border border-q-line hover:border-q-linestrong q-shadow-sm q-lift transition-colors">
       {/* header row */}
-      <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap px-4 pt-3 pb-2.5 border-b border-q-line/80">
+      <div className="q-slot-heading flex items-center gap-2 sm:gap-2.5 flex-wrap px-5 pt-3.5 pb-3 border-b border-q-line">
         {dragHandle && (
           <div className="text-q-faint/70 hover:text-q-muted cursor-grab active:cursor-grabbing touch-none" {...((dragHandle as any).props ?? {})}>
             <GripVertical size={14} />
@@ -290,7 +290,7 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
       </div>
 
       {/* question body */}
-      <div className="q-slot-body px-6 py-5">
+      <div className="q-slot-body px-7 py-6">
         <QuestionBody q={q} alt={alt} />
       </div>
 

@@ -158,7 +158,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
         {/* collapse handle (desktop only — the page passes onCollapse) */}
         {onCollapse && (
           <div className="flex items-center justify-between -mb-2">
-            <span className="q-label text-q-faint">Filters</span>
+            <div className="flex flex-col gap-1"><span className="q-label text-q-faint">Paper setup</span><span className="text-[15px] font-semibold tracking-tight text-q-ink">Build criteria</span></div>
             <button
               onClick={onCollapse}
               title="Minimize sidebar"
@@ -194,7 +194,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
               })}
             </div>
           )}
-          <div className="rounded-xl px-3.5 py-3 bg-q-panel2 border border-q-line q-shadow-sm">
+          <div className="q-source-card rounded-xl px-3.5 py-3.5 bg-q-panel2 border border-q-line">
             <div className="flex items-center gap-2">
               <span className="w-1 h-4 rounded-full bg-q-accent" />
               <div className="text-[13px] font-medium text-q-ink">

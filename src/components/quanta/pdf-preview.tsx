@@ -318,7 +318,7 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
   const onVisible = useCallback((n: number) => setCurrentPage(n), []);
 
   return (
-    <div ref={containerRef} className="q-pdf-preview flex flex-col min-h-0">
+    <div ref={containerRef} className="flex flex-col min-h-0">
       {/* toolbar */}
       <div className="sticky top-0 z-10 bg-q-bg/90 backdrop-blur-md border-b border-q-line/70 -mx-1 px-1">
         <div className="py-2.5 flex items-center gap-2 flex-wrap">
