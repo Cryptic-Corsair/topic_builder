@@ -15,7 +15,7 @@ import {
   type Spread,
 } from "@/lib/assemble";
 import { Slider } from "@/components/ui/slider";
-import { RotateCcw, Shuffle, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Shuffle, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { shortSession } from "@/components/quanta/bank";
 import { useBranding } from "@/lib/branding-store";
 
@@ -47,12 +47,52 @@ function targetRange(mode: TargetMode): { min: number; max: number; step: number
   }
 }
 
-function SectionLabel({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
+function RailSection({
+  index,
+  label,
+  meta,
+  children,
+}: {
+  index: string;
+  label: string;
+  meta?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="flex items-center justify-between mb-2">
-      <div className="text-[11.5px] font-semibold tracking-[0.01em] text-q-muted">{children}</div>
-      {right}
-    </div>
+    <section className="q-rail-step relative border-b border-q-line/75 py-3.5 pl-6">
+      <span aria-hidden="true" className="q-rail-node" />
+      <div className="flex items-baseline justify-between gap-2 mb-2.5">
+        <div className="flex items-baseline gap-2 min-w-0">
+          <span className="q-tag text-q-faint tabular-nums">{index}</span>
+          <h2 className="text-[12px] font-semibold tracking-[0.015em] text-q-ink">{label}</h2>
+        </div>
+        {meta}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function FilterDisclosure({
+  label,
+  detail,
+  children,
+}: {
+  label: string;
+  detail: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <details className="q-rail-disclosure group">
+      <summary className="list-none flex items-center justify-between gap-3 py-2 cursor-pointer select-none">
+        <span className="text-[11.5px] text-q-muted group-hover:text-q-ink transition-colors">{label}</span>
+        <span className="flex items-center gap-2">
+          <span className="q-tag text-q-faint">{detail}</span>
+          <span aria-hidden="true" className="q-rail-chevron" />
+        </span>
+      </summary>
+      <div className="pb-2">{children}</div>
+    </details>
   );
 }
 
@@ -80,18 +120,11 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
     shuffle,
   } = useQuanta();
 
-  /** Customize your paper — institution name + watermark, both flow straight
-   *  into the exported / previewed PDF. Blank by default: the paper then
-   *  carries no name at all. */
   const orgName = useBranding((s) => s.orgName);
   const watermark = useBranding((s) => s.watermark);
   const setOrgName = useBranding((s) => s.setOrgName);
   const setWatermark = useBranding((s) => s.setWatermark);
 
-  /** Active paper (the pool is scoped to one paperCode by the store). All
-   *  rail metadata — source card, sessions, topic order — derives from it via
-   *  the registry, so more units / subjects appear here the moment they are
-   *  seeded, with zero UI changes. */
   const activePaper: PaperMeta = useMemo(
     () => paperMetaOf(filters.papers[0] ?? papers[0] ?? Object.keys(allPapers())[0]),
     [filters.papers, papers],
@@ -111,9 +144,9 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
   const sessions = useMemo(() => {
     const m = new Map<string, { label: string; n: number }>();
     for (const q of paperQuestions) {
-      const e = m.get(q.sessionKey) ?? { label: q.session, n: 0 };
-      e.n++;
-      m.set(q.sessionKey, e);
+      const entry = m.get(q.sessionKey) ?? { label: q.session, n: 0 };
+      entry.n++;
+      m.set(q.sessionKey, entry);
     }
     return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, [paperQuestions]);
@@ -134,8 +167,8 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
 
   const topics = useMemo(() => {
     const order = TOPIC_ORDER[activePaper.subject] ?? [];
-    const known = order.filter((t) => (topicCounts.get(t) ?? 0) > 0);
-    const extra = [...topicCounts.keys()].filter((t) => !known.includes(t));
+    const known = order.filter((topic) => (topicCounts.get(topic) ?? 0) > 0);
+    const extra = [...topicCounts.keys()].filter((topic) => !known.includes(topic));
     return [...known, ...extra.sort()];
   }, [topicCounts, activePaper]);
 
@@ -146,46 +179,38 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
     return m;
   }, [paperQuestions, filters]);
 
-  const sessionActive = filters.sessions.length > 0;
-  const diffActive = filters.difficulty.length > 0;
-  const typeActive = filters.types.length > 0;
-  const topicsActive = filters.topics.length > 0;
-  const anyActive = sessionActive || diffActive || typeActive || topicsActive;
+  const activeCount = filters.sessions.length + filters.topics.length + filters.difficulty.length + filters.types.length;
+  const rangeSelected = (count: number, total: number) => count > 0 ? `${count} selected` : `${total} available`;
 
   return (
-    <aside className="q-rail-grid w-[304px] shrink-0 h-full min-h-0 overflow-y-auto q-scroll border-r border-q-line bg-q-panel2">
-      <div className="min-h-full flex flex-col">
-        <div className="sticky top-0 z-20 px-4 py-3 border-b border-q-line/80 bg-q-panel2/95 backdrop-blur-sm">
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <div className="text-[14px] font-semibold tracking-[-0.025em] text-q-ink">Paper builder</div>
-              <div className="q-tag text-q-faint mt-1 truncate">{activePaper.fileLabel}</div>
-            </div>
-            <div className="flex items-center gap-1.5 shrink-0">
-              {anyActive && (
-                <span className="q-tag text-q-accent bg-q-accentsoft rounded-full px-2 py-1">
-                  {filters.sessions.length + filters.topics.length + filters.difficulty.length + filters.types.length} on
-                </span>
-              )}
-              {onCollapse && (
-                <button
-                  onClick={onCollapse}
-                  title="Minimize sidebar"
-                  aria-label="Minimize sidebar"
-                  className="p-2 -mr-1 rounded-lg text-q-faint hover:text-q-ink hover:bg-q-panel transition-colors"
-                >
-                  <PanelLeftClose size={15} />
-                </button>
-              )}
-            </div>
-          </div>
+    <aside className="q-rail-grid w-[304px] shrink-0 h-full min-h-0 flex flex-col border-r border-q-line bg-q-panel">
+      <header className="shrink-0 h-[62px] px-4 flex items-center justify-between gap-3 border-b border-q-line">
+        <div className="min-w-0">
+          <div className="text-[13px] font-semibold tracking-[-0.02em] text-q-ink">Paper builder</div>
+          <div className="q-tag text-q-faint mt-0.5">{activePaper.fileLabel}</div>
         </div>
+        <div className="flex items-center gap-2 shrink-0">
+          {activeCount > 0 && (
+            <span className="q-tag tabular-nums text-q-accent">{activeCount} active</span>
+          )}
+          {onCollapse && (
+            <button
+              onClick={onCollapse}
+              title="Minimize sidebar"
+              aria-label="Minimize sidebar"
+              className="q-rail-icon"
+            >
+              <PanelLeftClose size={15} />
+            </button>
+          )}
+        </div>
+      </header>
 
-        <div className="flex-1 px-4">
-          <section className="q-rail-section py-3 border-b border-q-line/80">
-            <SectionLabel>Paper source</SectionLabel>
+      <div className="q-rail-scroll flex-1 min-h-0 overflow-y-auto q-scroll">
+        <div className="q-rail-track relative px-4">
+          <RailSection index="01" label="Paper source">
             {papers.length > 1 && (
-              <div className="flex flex-wrap gap-1.5 mb-3">
+              <div className="flex flex-wrap gap-x-3 gap-y-1 mb-2">
                 {papers.map((code) => {
                   const on = code === activePaper.paperCode;
                   const meta = paperMetaOf(code);
@@ -194,11 +219,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                       key={code}
                       onClick={() => setPaper(code)}
                       aria-pressed={on}
-                      className={"px-2.5 py-1.5 rounded-md border text-[11px] font-medium transition-colors " + (
-                        on
-                          ? "bg-q-accent text-white border-q-accent"
-                          : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong"
-                      )}
+                      className={`q-rail-text-control ${on ? "is-active" : ""}`}
                       title={meta.qual + " · " + meta.subjectDisplay + " · " + meta.unitLabel}
                     >
                       {meta.fileLabel}
@@ -207,324 +228,254 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
                 })}
               </div>
             )}
-            <div className="pl-3 border-l-2 border-q-accent">
-              <div className="text-[12.5px] font-semibold tracking-[-0.015em] text-q-ink">
-                Edexcel {activePaper.qual} · {activePaper.subjectDisplay}
-              </div>
-              <div className="text-[11.5px] text-q-muted mt-1">{activePaper.unitLabel}</div>
-              <div className="q-tag text-q-faint mt-1">{activePaper.fileLabel}</div>
+            <div className="text-[12px] font-medium text-q-ink leading-relaxed">
+              Edexcel {activePaper.qual} <span className="text-q-faint">/</span> {activePaper.subjectDisplay}
             </div>
-          </section>
+            <div className="text-[11.5px] text-q-muted mt-0.5">{activePaper.unitLabel}</div>
+          </RailSection>
 
-          <section className="q-rail-section py-3 border-b border-q-line/80">
-            <div className="flex items-center justify-between mb-3">
-              <div>
-                <div className="text-[13px] font-semibold tracking-[-0.015em] text-q-ink">Question pool</div>
-                <div className="q-tag text-q-faint mt-0.5">{pool.length} questions match</div>
+          <RailSection
+            index="02"
+            label="Question pool"
+            meta={
+              <div className="flex items-center gap-2">
+                <span className="q-tag text-q-faint tabular-nums">{pool.length} match</span>
+                <button
+                  onClick={resetFilters}
+                  disabled={activeCount === 0}
+                  className="q-rail-reset disabled:opacity-30 disabled:cursor-default"
+                >
+                  Reset
+                </button>
               </div>
-              <button
-                onClick={resetFilters}
-                disabled={!anyActive}
-                className="text-[11px] font-medium text-q-muted hover:text-q-ink disabled:opacity-35 disabled:cursor-default transition-colors"
-              >
-                Reset
-              </button>
-            </div>
-
-            <div className="mb-4">
-              <SectionLabel
-                right={sessionActive ? <span className="q-tag text-q-accent">{filters.sessions.length}/{sessions.length}</span> : undefined}
-              >
-                Exam sessions
-              </SectionLabel>
-              <div className="grid grid-cols-2 gap-1.5">
-                {sessions.map(([key, s]) => {
+            }
+          >
+            <FilterDisclosure label="Exam sessions" detail={rangeSelected(filters.sessions.length, sessions.length)}>
+              <div className="grid grid-cols-2 gap-x-3">
+                {sessions.map(([key, session]) => {
                   const on = filters.sessions.includes(key);
                   return (
                     <button
                       key={key}
                       onClick={() => toggleSession(key)}
                       aria-pressed={on}
-                      className={"flex items-center justify-between gap-2 px-2.5 py-2 rounded-md border text-[11.5px] transition-colors " + (
-                        on
-                          ? "bg-q-accentsoft border-q-accent/30 text-q-ink"
-                          : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong"
-                      )}
+                      className={`q-rail-option ${on ? "is-selected" : ""}`}
                     >
-                      <span className="truncate">{shortSession(s.label)}</span>
-                      <span className={"q-tag tabular-nums " + (on ? "text-q-accent" : "text-q-faint")}>{s.n}</span>
+                      <span className="truncate">{shortSession(session.label)}</span>
+                      <span className="q-tag text-q-faint tabular-nums">{session.n}</span>
                     </button>
                   );
                 })}
               </div>
-            </div>
+            </FilterDisclosure>
 
-            <div className="mb-4">
-              <SectionLabel
-                right={topicsActive ? <span className="q-tag text-q-accent">{filters.topics.length} selected</span> : undefined}
-              >
-                Topics
-              </SectionLabel>
-              <div className="flex flex-col gap-px">
-                {topics.map((t) => {
-                  const on = filters.topics.includes(t);
-                  const n = topicCounts.get(t) ?? 0;
+            <FilterDisclosure label="Topics" detail={rangeSelected(filters.topics.length, topics.length)}>
+              <div className="grid grid-cols-2 gap-x-3">
+                {topics.map((topic) => {
+                  const on = filters.topics.includes(topic);
                   return (
                     <button
-                      key={t}
-                      onClick={() => toggleTopic(t)}
+                      key={topic}
+                      onClick={() => toggleTopic(topic)}
                       aria-pressed={on}
-                      className={"group flex items-center justify-between gap-3 px-2 py-1.5 rounded-md text-left transition-colors " + (
-                        on ? "bg-q-accentsoft/80 text-q-ink" : "text-q-muted hover:text-q-ink hover:bg-q-panel"
-                      )}
+                      className={`q-rail-option ${on ? "is-selected" : ""}`}
                     >
-                      <span className="flex items-center gap-2.5 min-w-0">
-                        <span className={"w-[15px] h-[15px] shrink-0 rounded-[4px] border flex items-center justify-center transition-colors " + (
-                          on ? "bg-q-accent border-q-accent" : "border-q-line-strong bg-q-panel group-hover:border-q-muted"
-                        )}>
-                          {on && (
-                            <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-                              <path d="M1.5 4.2L3.2 5.9L6.6 2.2" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" />
-                            </svg>
-                          )}
-                        </span>
-                        <span className="text-[12px] truncate">{t}</span>
-                      </span>
-                      <span className={"q-tag tabular-nums shrink-0 " + (on ? "text-q-accent" : "text-q-faint")}>{n}</span>
+                      <span className="truncate">{topic}</span>
+                      <span className="q-tag text-q-faint tabular-nums">{topicCounts.get(topic) ?? 0}</span>
                     </button>
                   );
                 })}
               </div>
-            </div>
+            </FilterDisclosure>
 
-            <div className="mb-4">
-              <SectionLabel right={diffActive ? <span className="q-tag text-q-accent">filtered</span> : undefined}>
-                Difficulty
-              </SectionLabel>
-              <div className="grid grid-cols-3 gap-1.5">
-                {DIFFS.map((d) => {
-                  const on = filters.difficulty.includes(d.key);
+            <div className="q-rail-inline-filter">
+              <span className="q-rail-filter-label">Difficulty</span>
+              <div className="flex items-center gap-1.5">
+                {DIFFS.map((difficulty) => {
+                  const on = filters.difficulty.includes(difficulty.key);
                   return (
                     <button
-                      key={d.key}
-                      onClick={() => toggleDifficulty(d.key)}
+                      key={difficulty.key}
+                      onClick={() => toggleDifficulty(difficulty.key)}
                       aria-pressed={on}
-                      className={"flex flex-col items-center justify-center gap-1 py-2 rounded-md border transition-colors " + (
-                        on ? "border-q-accent/30 bg-q-accentsoft" : "border-q-line bg-q-panel hover:border-q-linestrong"
-                      )}
+                      className={`q-rail-pill ${on ? "is-selected" : ""}`}
                     >
-                      <span className="flex items-center gap-1.5">
-                        <span className={"q-dot " + d.dot + (on ? "" : " opacity-50")} />
-                        <span className={"text-[11px] font-medium " + (on ? "text-q-ink" : "text-q-muted")}>{d.label}</span>
-                      </span>
-                      <span className={"q-tag " + (on ? "text-q-accent" : "text-q-faint")}>{diffCounts.get(d.key) ?? 0}</span>
+                      <span className={`q-dot ${difficulty.dot} ${on ? "" : "opacity-50"}`} />
+                      {difficulty.label}
+                      <span className="q-tag text-q-faint tabular-nums">{diffCounts.get(difficulty.key) ?? 0}</span>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            <div>
-              <SectionLabel right={typeActive ? <span className="q-tag text-q-accent">filtered</span> : undefined}>
-                Question type
-              </SectionLabel>
-              <div className="flex rounded-md border border-q-line bg-q-panel p-1 gap-1">
-                {TYPES.map((t) => {
-                  const on = filters.types.includes(t.key);
+            <div className="q-rail-inline-filter">
+              <span className="q-rail-filter-label">Question type</span>
+              <div className="flex items-center gap-1.5">
+                {TYPES.map((type) => {
+                  const on = filters.types.includes(type.key);
                   return (
                     <button
-                      key={t.key}
-                      onClick={() => toggleType(t.key)}
+                      key={type.key}
+                      onClick={() => toggleType(type.key)}
                       aria-pressed={on}
-                      className={"flex-1 flex items-center justify-center gap-2 py-1.5 rounded text-[11.5px] font-medium transition-colors " + (
-                        on ? "bg-q-accentsoft text-q-ink" : "text-q-muted hover:text-q-ink hover:bg-q-panel2"
-                      )}
+                      className={`q-rail-pill ${on ? "is-selected" : ""}`}
                     >
-                      {t.label}
-                      <span className={"q-tag font-normal " + (on ? "text-q-accent" : "text-q-faint")}>{typeCounts.get(t.key) ?? 0}</span>
+                      {type.label}
+                      <span className="q-tag text-q-faint tabular-nums">{typeCounts.get(type.key) ?? 0}</span>
                     </button>
                   );
                 })}
               </div>
             </div>
-          </section>
+          </RailSection>
 
-          <section className="py-4 border-b border-q-line/80">
-            <div className="flex items-center justify-between mb-3">
-              <div>
-                <div className="text-[13px] font-semibold tracking-[-0.015em] text-q-ink">Paper composition</div>
-                <div className="q-tag text-q-faint mt-0.5">How questions are selected</div>
-              </div>
-              <span className="q-tag text-q-muted">{STRATEGIES.find((s) => s.key === strategy)?.label}</span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-1.5">
-              {STRATEGIES.map((s: { key: Strategy; label: string; hint: string }) => {
-                const on = strategy === s.key;
+          <RailSection
+            index="03"
+            label="Composition"
+            meta={<span className="q-tag text-q-faint">{STRATEGIES.find((item) => item.key === strategy)?.label}</span>}
+          >
+            <div className="grid grid-cols-2 gap-px bg-q-line border border-q-line">
+              {STRATEGIES.map((item: { key: Strategy; label: string; hint: string }) => {
+                const on = strategy === item.key;
                 return (
                   <button
-                    key={s.key}
-                    onClick={() => setStrategy(s.key)}
+                    key={item.key}
+                    onClick={() => setStrategy(item.key)}
                     aria-pressed={on}
-                    className={"min-h-[46px] flex items-center text-left px-2.5 py-2 rounded-md border transition-colors " + (
-                      on
-                        ? "border-q-accent/35 bg-q-panel text-q-ink q-shadow-sm"
-                        : "border-q-line bg-q-panel/55 text-q-muted hover:border-q-linestrong hover:bg-q-panel"
-                    )}
+                    title={item.hint}
+                    className={`q-rail-strategy ${on ? "is-active" : ""}`}
                   >
-                    <span className="text-[11px] leading-[1.3] font-medium">{s.label}</span>
+                    {item.label}
                   </button>
                 );
               })}
             </div>
-            <div className="q-tag text-q-faint leading-relaxed mt-2">
-              {STRATEGIES.find((s) => s.key === strategy)?.hint}
-            </div>
-
-            <div className="mt-4">
-              <div className="flex items-center justify-between mb-2.5">
-                <div className="text-[11.5px] font-semibold text-q-muted">Paper target</div>
-                <div className="text-[13px] font-semibold tabular-nums text-q-ink">
-                  {targetValue} <span className="text-[10.5px] font-normal text-q-muted">{range.unit}</span>
-                </div>
+            <div className="q-rail-target">
+              <div className="flex items-baseline justify-between gap-2 mb-2">
+                <span className="q-rail-filter-label">Target</span>
+                <span className="text-[12px] font-semibold text-q-ink tabular-nums">
+                  {targetValue} <span className="text-[10px] font-normal text-q-muted">{range.unit}</span>
+                </span>
               </div>
-              <div className="flex rounded-md border border-q-line bg-q-panel p-1 gap-1 mb-3">
-                {TARGET_MODES.map((m) => (
+              <div className="flex items-center gap-3 mb-3">
+                {TARGET_MODES.map((mode) => (
                   <button
-                    key={m.key}
-                    onClick={() => setTargetMode(m.key)}
-                    aria-pressed={targetMode === m.key}
-                    className={"flex-1 py-1.5 rounded text-[11px] font-medium transition-colors " + (
-                      targetMode === m.key ? "bg-q-accent text-white shadow-sm" : "text-q-muted hover:text-q-ink hover:bg-q-panel2"
-                    )}
+                    key={mode.key}
+                    onClick={() => setTargetMode(mode.key)}
+                    aria-pressed={targetMode === mode.key}
+                    className={`q-rail-text-control ${targetMode === mode.key ? "is-active" : ""}`}
                   >
-                    {m.label}
+                    {mode.label}
                   </button>
                 ))}
               </div>
-              <div className="px-1 pt-1">
+              <div className="px-1">
                 <Slider
                   value={[targetValue]}
                   min={range.min}
                   max={range.max}
                   step={range.step}
-                  onValueChange={(v) => setTargetValue(v[0])}
-                  className="[&_[data-slot=slider-track]]:bg-q-line [&_[data-slot=slider-range]]:bg-q-accent [&_[data-slot=slider-thumb]]:border-q-accent [&_[data-slot=slider-thumb]]:bg-white"
+                  onValueChange={(value) => setTargetValue(value[0])}
+                  className="[&_[data-slot=slider-track]]:bg-q-line [&_[data-slot=slider-range]]:bg-q-accent [&_[data-slot=slider-thumb]]:border-q-accent [&_[data-slot=slider-thumb]]:bg-q-panel"
                 />
                 <div className="flex justify-between mt-2">
-                  {range.quick.map((n) => (
+                  {range.quick.map((value) => (
                     <button
-                      key={n}
-                      onClick={() => setTargetValue(n)}
-                      className={"q-tag px-1.5 py-0.5 rounded transition-colors " + (
-                        targetValue === n ? "text-q-accent bg-q-accentsoft" : "text-q-faint hover:text-q-muted"
-                      )}
+                      key={value}
+                      onClick={() => setTargetValue(value)}
+                      className={`q-tag px-1 py-0.5 transition-colors ${targetValue === value ? "text-q-accent" : "text-q-faint hover:text-q-muted"}`}
                     >
-                      {n}
+                      {value}
                     </button>
                   ))}
                 </div>
               </div>
-              <div className="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-q-line/70">
-                <span className="q-tag text-q-faint">Estimated paper</span>
+              <div className="flex items-center justify-between gap-2 pt-2.5 mt-2 border-t border-q-line/70">
+                <span className="q-tag text-q-faint">Estimate</span>
                 <span className="q-tag text-q-muted tabular-nums text-right">
                   {est.count} questions · {est.marks} marks · {est.minutes} min
                 </span>
               </div>
             </div>
 
-            <div className="mt-4">
-              {strategy === "progressive" ? (
-                <>
-                  <SectionLabel>Difficulty progression</SectionLabel>
-                  <div className="grid grid-cols-3 gap-1.5">
-                    {RAMP_SHAPES.map((r: { key: RampShape; label: string }) => {
-                      const on = ramp === r.key;
-                      return (
-                        <button
-                          key={r.key}
-                          onClick={() => setRamp(r.key)}
-                          aria-pressed={on}
-                          className={"py-2 rounded-md border text-[11px] font-medium transition-colors " + (
-                            on ? "border-q-accent/35 bg-q-accentsoft text-q-ink" : "border-q-line bg-q-panel text-q-muted hover:border-q-linestrong"
-                          )}
-                        >
-                          {r.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </>
-              ) : (
-                <>
-                  <SectionLabel>Question distribution</SectionLabel>
-                  <div className="grid grid-cols-3 gap-1.5">
-                    {SPREADS.map((s: { key: Spread; label: string }) => {
-                      const on = spread === s.key;
-                      return (
-                        <button
-                          key={s.key}
-                          onClick={() => setSpread(s.key)}
-                          aria-pressed={on}
-                          className={"py-2 rounded-md border text-[10.5px] font-medium leading-tight transition-colors " + (
-                            on ? "border-q-accent/35 bg-q-accentsoft text-q-ink" : "border-q-line bg-q-panel text-q-muted hover:border-q-linestrong"
-                          )}
-                          title={s.hint}
-                        >
-                          {s.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </>
-              )}
-            </div>
-          </section>
-
-          <details className="q-rail-section group py-3 border-b border-q-line/80">
-            <summary className="cursor-pointer list-none flex items-center justify-between gap-3">
-              <span>
-                <span className="block text-[12.5px] font-semibold text-q-ink">Paper appearance</span>
-                <span className="block q-tag text-q-faint mt-0.5">Institution name and watermark</span>
-              </span>
-              <span className="text-q-muted text-lg leading-none transition-transform duration-200 group-open:rotate-45">+</span>
-            </summary>
-            <div className="pt-3 flex flex-col gap-3">
-              <div>
-                <div className="q-tag text-q-muted mb-1.5">Institution name</div>
-                <input
-                  value={orgName}
-                  onChange={(e) => setOrgName(e.target.value)}
-                  maxLength={80}
-                  className="w-full h-9 px-3 rounded-md border border-q-line bg-q-panel text-[12px] text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
-                />
-                <div className="q-tag text-q-faint mt-1.5 leading-relaxed">Printed on the paper. Leave blank to omit it.</div>
+            {strategy === "progressive" ? (
+              <div className="q-rail-extra">
+                <span className="q-rail-filter-label">Difficulty progression</span>
+                <div className="flex gap-2 mt-1.5">
+                  {RAMP_SHAPES.map((item: { key: RampShape; label: string }) => (
+                    <button
+                      key={item.key}
+                      onClick={() => setRamp(item.key)}
+                      aria-pressed={ramp === item.key}
+                      className={`q-rail-text-control ${ramp === item.key ? "is-active" : ""}`}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
               </div>
-              <div>
-                <div className="q-tag text-q-muted mb-1.5">Watermark</div>
-                <input
-                  value={watermark}
-                  onChange={(e) => setWatermark(e.target.value)}
-                  maxLength={60}
-                  className="w-full h-9 px-3 rounded-md border border-q-line bg-q-panel text-[12px] text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
-                />
-                <div className="q-tag text-q-faint mt-1.5 leading-relaxed">Stamped diagonally on every page.</div>
+            ) : (
+              <div className="q-rail-extra">
+                <span className="q-rail-filter-label">Question distribution</span>
+                <div className="flex gap-2 mt-1.5">
+                  {SPREADS.map((item: { key: Spread; label: string; hint: string }) => (
+                    <button
+                      key={item.key}
+                      onClick={() => setSpread(item.key)}
+                      aria-pressed={spread === item.key}
+                      title={item.hint}
+                      className={`q-rail-text-control ${spread === item.key ? "is-active" : ""}`}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
-          </details>
-        </div>
+            )}
+          </RailSection>
 
-        <div className="sticky bottom-0 z-20 mt-auto px-4 pt-3 pb-4 border-t border-q-line bg-q-panel2/95 backdrop-blur-sm">
-          <button
-            onClick={shuffle}
-            disabled={!pool.length}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-q-accent hover:bg-q-accentstrong q-btn-primary text-white font-semibold text-[12.5px] transition-all duration-200 disabled:opacity-40 disabled:cursor-default q-shadow-sm"
-          >
-            <Shuffle size={14} />
-            Shuffle &amp; build
-          </button>
+          <RailSection index="04" label="Paper appearance" meta={<span className="q-tag text-q-faint">Optional</span>}>
+            <details className="q-rail-appearance">
+              <summary className="list-none flex items-center justify-between gap-3 cursor-pointer">
+                <span className="text-[11.5px] text-q-muted">Institution name and watermark</span>
+                <span aria-hidden="true" className="q-rail-chevron" />
+              </summary>
+              <div className="pt-3 flex flex-col gap-3">
+                <label className="block">
+                  <span className="q-rail-filter-label block mb-1">Institution name</span>
+                  <input
+                    value={orgName}
+                    onChange={(event) => setOrgName(event.target.value)}
+                    maxLength={80}
+                    className="q-rail-input"
+                  />
+                </label>
+                <label className="block">
+                  <span className="q-rail-filter-label block mb-1">Watermark</span>
+                  <input
+                    value={watermark}
+                    onChange={(event) => setWatermark(event.target.value)}
+                    maxLength={60}
+                    className="q-rail-input"
+                  />
+                </label>
+              </div>
+            </details>
+          </RailSection>
         </div>
       </div>
+
+      <footer className="shrink-0 border-t border-q-line px-4 py-3 bg-q-panel">
+        <button
+          onClick={shuffle}
+          disabled={!pool.length}
+          className="q-rail-build w-full h-10 flex items-center justify-center gap-2 text-[12px] font-semibold transition-colors disabled:opacity-35 disabled:cursor-default"
+        >
+          <Shuffle size={14} />
+          Shuffle &amp; build
+        </button>
+      </footer>
     </aside>
   );
 }
@@ -538,7 +489,8 @@ export function RailMini({ onExpand }: { onExpand: () => void }) {
       <button
         onClick={onExpand}
         title="Expand sidebar"
-        className="relative p-2 rounded-lg text-q-faint hover:text-q-ink hover:bg-q-panel2 transition-colors"
+        aria-label="Expand sidebar"
+        className="q-rail-icon relative"
       >
         <PanelLeftOpen size={16} />
         {activeCount > 0 && (
