@@ -301,7 +301,7 @@ export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
 
             <div className="q-rail-inline-filter">
               <span className="q-rail-filter-label">Question type</span>
-              <div className="flex items-center gap-1.5">
+              <div className="grid grid-cols-2 gap-2">
                 {TYPES.map((type) => {
                   const on = filters.types.includes(type.key);
                   return (
