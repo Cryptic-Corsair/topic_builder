@@ -130,7 +130,9 @@ export const useQuanta = create<QuantaState>((set, get) => ({
     const papers = [...new Set((data.questions as Question[]).map((q) => q.paperCode))].sort();
     const filters = { ...get().filters, papers: papers.slice(0, 1) };
     set({ questions: data.questions, papers, filters, loading: false, loaded: true });
-    get().shuffle();
+    // No paper is built by default — the draft starts empty and the user
+    // builds one explicitly via "Shuffle & build" or by picking questions
+    // from the question bank.
   },
 
   setPaper: (code: string) => {
@@ -215,6 +217,9 @@ export const useQuanta = create<QuantaState>((set, get) => ({
 
   redraftUnlocked: () => {
     const { filters, questions, slots, strategy, targetMode, targetValue, ramp, spread } = get();
+    // An empty draft stays empty — filters narrow the bank but never build a
+    // paper on their own; the user builds explicitly via Shuffle & build.
+    if (!slots.some((s) => s.qid)) return;
     const pool = questions.filter((q) => matches(q, filters));
     const lockedQids = slots.filter((s) => s.locked && s.qid).map((s) => s.qid as string);
     const picks = assembleDraft(pool, { strategy, targetMode, targetValue, ramp, spread }, lockedQids);
