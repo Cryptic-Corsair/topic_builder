@@ -144,10 +144,11 @@ export function QuestionBank({ onClose, variant = "docked" }: { onClose: () => v
 
   const groups = useMemo(() => sessionGroups(list), [list]);
 
-  // Search results should be immediately visible; clear the search to restore
-  // the user's manually expanded/collapsed session state.
+  // Search results should be immediately visible. Clearing the search returns
+  // the bank to its compact, all-collapsed session overview.
   useEffect(() => {
     if (query.trim()) setExpanded(new Set(groups.map((group) => group.key)));
+    else setExpanded(new Set());
     setLimits({});
   }, [query, pool, groups]);
 
