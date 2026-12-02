@@ -15,7 +15,8 @@ import {
   type Spread,
 } from "@/lib/assemble";
 import { Slider } from "@/components/ui/slider";
-import { RotateCcw, Shuffle } from "lucide-react";
+import { RotateCcw, Shuffle, PanelLeftClose, PanelLeftOpen, SlidersHorizontal } from "lucide-react";
+import { shortSession } from "@/components/quanta/bank";
 
 const DIFFS: { key: Difficulty; label: string; dot: string }[] = [
   { key: "easy", label: "Easy", dot: "bg-q-green" },
@@ -23,9 +24,9 @@ const DIFFS: { key: Difficulty; label: string; dot: string }[] = [
   { key: "hard", label: "Hard", dot: "bg-q-rose" },
 ];
 
-const TYPES: { key: QType; label: string; hint: string }[] = [
-  { key: "mcq", label: "MCQ", hint: "Section A style" },
-  { key: "written", label: "Written", hint: "Section B style" },
+const TYPES: { key: QType; label: string }[] = [
+  { key: "mcq", label: "MCQ" },
+  { key: "written", label: "Written" },
 ];
 
 const TARGET_MODES: { key: TargetMode; label: string }[] = [
@@ -54,7 +55,7 @@ function SectionLabel({ children, right }: { children: React.ReactNode; right?: 
   );
 }
 
-export function FilterRail() {
+export function FilterRail({ onCollapse }: { onCollapse?: () => void }) {
   const {
     questions,
     papers,
@@ -144,7 +145,21 @@ export function FilterRail() {
 
   return (
     <aside className="w-[290px] shrink-0 h-full overflow-y-auto q-scroll border-r border-q-line bg-q-panel">
-      <div className="px-5 py-5 flex flex-col gap-6">
+      <div className="px-5 py-4 flex flex-col gap-5">
+        {/* collapse handle (desktop only — the page passes onCollapse) */}
+        {onCollapse && (
+          <div className="flex items-center justify-between -mb-2">
+            <span className="q-label text-q-faint">Filters</span>
+            <button
+              onClick={onCollapse}
+              title="Minimize sidebar"
+              className="p-1.5 rounded-md text-q-faint hover:text-q-ink hover:bg-q-panel2 transition-colors"
+            >
+              <PanelLeftClose size={14} />
+            </button>
+          </div>
+        )}
+
         {/* source */}
         <div>
           <SectionLabel>Source</SectionLabel>
@@ -178,133 +193,36 @@ export function FilterRail() {
               </div>
             </div>
             <div className="q-tag text-q-muted mt-1.5">{activePaper.unitLabel} · {activePaper.fileLabel}</div>
-            <div className="q-tag text-q-faint mt-2">{pool.length} match · {paperQuestions.length} verified</div>
           </div>
         </div>
 
-        {/* strategy */}
+        {/* sessions */}
         <div>
           <SectionLabel
-            right={
-              <span className="q-tag text-q-faint">
-                {STRATEGIES.find((s) => s.key === strategy)?.label.split(" ")[0]}
-              </span>
-            }
+            right={sessionActive ? <span className="q-tag text-q-accent">{filters.sessions.length} of {sessions.length}</span> : undefined}
           >
-            Build strategy
+            Sessions
           </SectionLabel>
-          <div className="flex flex-col gap-1.5">
-            {STRATEGIES.map((s: { key: Strategy; label: string; hint: string }) => {
-              const on = strategy === s.key;
+          <div className="grid grid-cols-2 gap-1">
+            {sessions.map(([key, s]) => {
+              const on = filters.sessions.includes(key);
               return (
                 <button
-                  key={s.key}
-                  onClick={() => setStrategy(s.key)}
-                  className={`text-left px-3 py-2 rounded-lg border transition-all duration-150 relative ${
-                    on ? "border-q-accent/30 bg-q-accentsoft q-shadow-sm" : "border-q-line bg-white hover:border-q-linestrong"
+                  key={key}
+                  onClick={() => toggleSession(key)}
+                  className={`flex items-center justify-between px-2 py-1.5 rounded-md border text-[11.5px] transition-all duration-150 ${
+                    on
+                      ? "bg-q-accentsoft border-q-accent/25 text-q-ink"
+                      : "border-q-line bg-white text-q-muted hover:text-q-ink hover:border-q-linestrong"
                   }`}
                 >
-                  {on && <span className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r bg-q-accent" />}
-                  <div className={`text-[12.5px] font-medium ${on ? "text-q-ink" : "text-q-muted"}`}>{s.label}</div>
-                  <div className={`q-tag mt-0.5 leading-snug ${on ? "text-q-accent" : "text-q-faint"}`}>{s.hint}</div>
+                  <span className="truncate">{shortSession(s.label)}</span>
+                  <span className={`q-tag ml-1 ${on ? "text-q-accent" : "text-q-faint"}`}>{s.n}</span>
                 </button>
               );
             })}
           </div>
         </div>
-
-        {/* target */}
-        <div>
-          <SectionLabel
-            right={<span className="q-tag text-q-ink">{targetValue} {range.unit}</span>}
-          >
-            Target
-          </SectionLabel>
-          <div className="flex items-center rounded-lg border border-q-line bg-q-panel2 p-0.5 mb-3">
-            {TARGET_MODES.map((m) => (
-              <button
-                key={m.key}
-                onClick={() => setTargetMode(m.key)}
-                className={`flex-1 py-1.5 rounded-md text-[12px] font-medium transition-all ${
-                  targetMode === m.key ? "bg-q-accent text-white shadow-sm" : "text-q-muted hover:text-q-ink"
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
-          <div className="px-1 pt-1">
-            <Slider
-              value={[targetValue]}
-              min={range.min}
-              max={range.max}
-              step={range.step}
-              onValueChange={(v) => setTargetValue(v[0])}
-              className="[&_[data-slot=slider-track]]:bg-q-line [&_[data-slot=slider-range]]:bg-q-accent [&_[data-slot=slider-thumb]]:border-q-accent [&_[data-slot=slider-thumb]]:bg-white"
-            />
-            <div className="flex justify-between mt-2">
-              {range.quick.map((n) => (
-                <button
-                  key={n}
-                  onClick={() => setTargetValue(n)}
-                  className={`q-tag px-1.5 py-0.5 rounded transition-colors ${
-                    targetValue === n ? "text-q-accent bg-q-accentsoft" : "text-q-faint hover:text-q-muted"
-                  }`}
-                >
-                  {n}
-                </button>
-              ))}
-            </div>
-            <div className="q-tag text-q-muted mt-2.5 leading-relaxed">
-              ≈ {est.count} questions · {est.marks} marks · {est.minutes} min
-            </div>
-          </div>
-        </div>
-
-        {/* ramp (progressive only) */}
-        {strategy === "progressive" ? (
-          <div>
-            <SectionLabel right={<span className="q-tag text-q-faint">{ramp}</span>}>Ramp shape</SectionLabel>
-            <div className="flex flex-col gap-1.5">
-              {RAMP_SHAPES.map((r: { key: RampShape; label: string; hint: string }) => {
-                const on = ramp === r.key;
-                return (
-                  <button
-                    key={r.key}
-                    onClick={() => setRamp(r.key)}
-                    className={`text-left px-3 py-2 rounded-lg border transition-all duration-150 ${
-                      on ? "border-q-accent/30 bg-q-accentsoft" : "border-q-line bg-white hover:border-q-linestrong"
-                    }`}
-                  >
-                    <div className={`text-[12.5px] font-medium ${on ? "text-q-ink" : "text-q-muted"}`}>{r.label}</div>
-                    <div className={`q-tag mt-0.5 ${on ? "text-q-accent" : "text-q-faint"}`}>{r.hint}</div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ) : (
-          <div>
-            <SectionLabel>Spread</SectionLabel>
-            <div className="flex flex-col gap-1.5">
-              {SPREADS.map((s: { key: Spread; label: string; hint: string }) => {
-                const on = spread === s.key;
-                return (
-                  <button
-                    key={s.key}
-                    onClick={() => setSpread(s.key)}
-                    className={`text-left px-3 py-2 rounded-lg border transition-all duration-150 ${
-                      on ? "border-q-accent/30 bg-q-accentsoft" : "border-q-line bg-white hover:border-q-linestrong"
-                    }`}
-                  >
-                    <div className={`text-[12.5px] font-medium ${on ? "text-q-ink" : "text-q-muted"}`}>{s.label}</div>
-                    <div className={`q-tag mt-0.5 ${on ? "text-q-accent" : "text-q-faint"}`}>{s.hint}</div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
 
         {/* topics */}
         <div>
@@ -389,41 +307,140 @@ export function FilterRail() {
                 <button
                   key={t.key}
                   onClick={() => toggleType(t.key)}
-                  className={`py-2.5 rounded-lg border transition-all duration-150 text-left px-3 ${
-                    on ? "border-q-accent/30 bg-q-accentsoft" : "border-q-line bg-white hover:border-q-linestrong"
+                  className={`py-2 rounded-lg border transition-all duration-150 text-[12.5px] font-medium ${
+                    on ? "border-q-accent/30 bg-q-accentsoft text-q-ink" : "border-q-line bg-white text-q-muted hover:border-q-linestrong hover:text-q-ink"
                   }`}
                 >
-                  <div className={`text-[12.5px] font-medium ${on ? "text-q-ink" : "text-q-muted"}`}>{t.label}</div>
-                  <div className="q-tag text-q-faint mt-0.5">{typeCounts.get(t.key) ?? 0} in bank</div>
+                  {t.label}
+                  <span className={`q-tag ml-1.5 font-normal ${on ? "text-q-accent" : "text-q-faint"}`}>
+                    {typeCounts.get(t.key) ?? 0}
+                  </span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* sessions */}
+        {/* build strategy */}
         <div>
-          <SectionLabel right={sessionActive ? <span className="q-tag text-q-accent">{filters.sessions.length} of {sessions.length}</span> : undefined}>
-            Sessions
+          <SectionLabel
+            right={
+              <span className="q-tag text-q-faint">
+                {STRATEGIES.find((s) => s.key === strategy)?.label.split(" ")[0]}
+              </span>
+            }
+          >
+            Build strategy
           </SectionLabel>
-          <div className="flex flex-col gap-0.5">
-            {sessions.map(([key, s]) => {
-              const on = filters.sessions.includes(key);
+          <div className="flex flex-col gap-1">
+            {STRATEGIES.map((s: { key: Strategy; label: string }) => {
+              const on = strategy === s.key;
               return (
                 <button
-                  key={key}
-                  onClick={() => toggleSession(key)}
-                  className={`group flex items-center justify-between px-3 py-[7px] rounded-md text-left transition-all duration-150 border ${
-                    on ? "bg-q-accentsoft border-q-accent/25" : "border-transparent hover:bg-q-panel2"
+                  key={s.key}
+                  onClick={() => setStrategy(s.key)}
+                  className={`text-left px-3 py-2 rounded-lg border transition-all duration-150 relative ${
+                    on ? "border-q-accent/30 bg-q-accentsoft q-shadow-sm" : "border-q-line bg-white hover:border-q-linestrong"
                   }`}
                 >
-                  <span className={`text-[12.5px] ${on ? "text-q-ink" : "text-q-muted group-hover:text-q-ink"}`}>{s.label}</span>
-                  <span className={`q-tag ${on ? "text-q-accent" : "text-q-faint"}`}>{s.n}</span>
+                  {on && <span className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r bg-q-accent" />}
+                  <div className={`text-[12.5px] font-medium ${on ? "text-q-ink" : "text-q-muted"}`}>{s.label}</div>
                 </button>
               );
             })}
           </div>
         </div>
+
+        {/* target */}
+        <div>
+          <SectionLabel
+            right={<span className="q-tag text-q-ink">{targetValue} {range.unit}</span>}
+          >
+            Target
+          </SectionLabel>
+          <div className="flex items-center rounded-lg border border-q-line bg-q-panel2 p-0.5 mb-3">
+            {TARGET_MODES.map((m) => (
+              <button
+                key={m.key}
+                onClick={() => setTargetMode(m.key)}
+                className={`flex-1 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                  targetMode === m.key ? "bg-q-accent text-white shadow-sm" : "text-q-muted hover:text-q-ink"
+                }`}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+          <div className="px-1 pt-1">
+            <Slider
+              value={[targetValue]}
+              min={range.min}
+              max={range.max}
+              step={range.step}
+              onValueChange={(v) => setTargetValue(v[0])}
+              className="[&_[data-slot=slider-track]]:bg-q-line [&_[data-slot=slider-range]]:bg-q-accent [&_[data-slot=slider-thumb]]:border-q-accent [&_[data-slot=slider-thumb]]:bg-white"
+            />
+            <div className="flex justify-between mt-2">
+              {range.quick.map((n) => (
+                <button
+                  key={n}
+                  onClick={() => setTargetValue(n)}
+                  className={`q-tag px-1.5 py-0.5 rounded transition-colors ${
+                    targetValue === n ? "text-q-accent bg-q-accentsoft" : "text-q-faint hover:text-q-muted"
+                  }`}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+            <div className="q-tag text-q-muted mt-2.5 leading-relaxed">
+              ≈ {est.count} questions · {est.marks} marks · {est.minutes} min
+            </div>
+          </div>
+        </div>
+
+        {/* ramp (progressive only) */}
+        {strategy === "progressive" ? (
+          <div>
+            <SectionLabel right={<span className="q-tag text-q-faint">{ramp}</span>}>Ramp shape</SectionLabel>
+            <div className="grid grid-cols-3 gap-1.5">
+              {RAMP_SHAPES.map((r: { key: RampShape; label: string }) => {
+                const on = ramp === r.key;
+                return (
+                  <button
+                    key={r.key}
+                    onClick={() => setRamp(r.key)}
+                    className={`py-2 rounded-lg border text-[11.5px] font-medium transition-all duration-150 ${
+                      on ? "border-q-accent/30 bg-q-accentsoft text-q-ink" : "border-q-line bg-white text-q-muted hover:border-q-linestrong hover:text-q-ink"
+                    }`}
+                  >
+                    {r.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          <div>
+            <SectionLabel>Spread</SectionLabel>
+            <div className="grid grid-cols-3 gap-1.5">
+              {SPREADS.map((s: { key: Spread; label: string }) => {
+                const on = spread === s.key;
+                return (
+                  <button
+                    key={s.key}
+                    onClick={() => setSpread(s.key)}
+                    className={`py-2 rounded-lg border text-[11.5px] font-medium transition-all duration-150 ${
+                      on ? "border-q-accent/30 bg-q-accentsoft text-q-ink" : "border-q-line bg-white text-q-muted hover:border-q-linestrong hover:text-q-ink"
+                    }`}
+                  >
+                    {s.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         <button
           onClick={resetFilters}
@@ -447,11 +464,35 @@ export function FilterRail() {
             <Shuffle size={14} />
             Shuffle &amp; build
           </button>
-          <div className="q-tag text-q-faint text-center mt-1.5">
-            {pool.length ? `~${est.marks} marks · ~${est.minutes} min` : "no questions match the filters"}
-          </div>
         </div>
       </div>
     </aside>
+  );
+}
+
+/** Minimized sidebar — a slim strip with the expand affordance. */
+export function RailMini({ onExpand }: { onExpand: () => void }) {
+  const { filters } = useQuanta();
+  const activeCount = filters.topics.length + filters.difficulty.length + filters.types.length + filters.sessions.length;
+  return (
+    <div className="w-[46px] shrink-0 h-full border-r border-q-line bg-q-panel flex flex-col items-center pt-3 gap-1">
+      <button
+        onClick={onExpand}
+        title="Expand sidebar"
+        className="p-2 rounded-lg text-q-faint hover:text-q-ink hover:bg-q-panel2 transition-colors"
+      >
+        <PanelLeftOpen size={16} />
+      </button>
+      <button
+        onClick={onExpand}
+        title="Expand sidebar"
+        className="relative p-2 rounded-lg text-q-faint hover:text-q-ink hover:bg-q-panel2 transition-colors"
+      >
+        <SlidersHorizontal size={15} />
+        {activeCount > 0 && (
+          <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-q-accent" />
+        )}
+      </button>
+    </div>
   );
 }

@@ -19,12 +19,13 @@ import { CSS } from "@dnd-kit/utilities";
 import { useQuanta, matches } from "@/lib/store";
 import { activePaperMeta, type PaperMeta } from "@/lib/paper-meta";
 import { QuantaMark, QuantaWordmark } from "@/components/quanta/logo";
-import { FilterRail } from "@/components/quanta/rail";
+import { FilterRail, RailMini } from "@/components/quanta/rail";
+import { QuestionBank, BankStrip } from "@/components/quanta/bank";
 import { SlotCard } from "@/components/quanta/slot-card";
 import { PdfPreview, type PreviewMode } from "@/components/quanta/pdf-preview";
 import { STRATEGIES, paperNumbering } from "@/lib/assemble";
 import type { Question } from "@/lib/types";
-import { Shuffle, FileDown, FileText, CircleHelp, SlidersHorizontal, X, PencilRuler, Eye } from "lucide-react";
+import { Shuffle, FileDown, FileText, CircleHelp, SlidersHorizontal, X, PencilRuler, Eye, Moon, Sun } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 
@@ -87,6 +88,9 @@ export default function Page() {
   const [previewMode, setPreviewMode] = useState<PreviewMode>("qp");
   const [showHelp, setShowHelp] = useState(false);
   const [railOpen, setRailOpen] = useState(false);
+  const [railMin, setRailMin] = useState(false);
+  const [bankOpen, setBankOpen] = useState(true);
+  const [dim, setDim] = useState(false);
 
   useEffect(() => {
     load();
@@ -223,10 +227,15 @@ export default function Page() {
     [slots, questions, filters, setSlotQuestion],
   );
 
+  const iconBtn =
+    "p-2 rounded-md transition-colors text-q-faint hover:text-q-ink hover:bg-q-panel2";
+
   return (
     <div className="h-screen flex flex-col">
+      {dim && <div className="fixed inset-0 z-[60] bg-black/40 pointer-events-none" />}
+
       {/* top bar */}
-      <header className="h-14 shrink-0 flex items-center gap-4 px-4 sm:px-5 border-b border-q-line bg-q-panel/90 backdrop-blur z-30">
+      <header className="h-14 shrink-0 flex items-center gap-3 px-4 sm:px-5 border-b border-q-line bg-q-panel/90 backdrop-blur z-30">
         <QuantaWordmark />
         <div className="hidden md:flex items-center gap-2 q-tag text-q-faint pl-4 border-l border-q-line">
           <span className="text-q-muted">Edexcel {paper.qual}</span>
@@ -237,13 +246,37 @@ export default function Page() {
         </div>
         <div className="flex-1" />
         <button
+          onClick={() => setDim((v) => !v)}
+          className={dim ? "text-q-accent bg-q-accentsoft" : iconBtn}
+          title={dim ? "Restore brightness" : "Dim screen"}
+        >
+          {dim ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+        <button
           onClick={() => setShowHelp((v) => !v)}
-          className={`p-2 rounded-md transition-colors ${showHelp ? "text-q-accent bg-q-accentsoft" : "text-q-faint hover:text-q-ink hover:bg-q-panel2"}`}
+          className={showHelp ? "text-q-accent bg-q-accentsoft" : iconBtn}
           title="How drafting works"
         >
           <CircleHelp size={16} />
         </button>
-        <div className="flex items-center gap-2 rounded-full border border-q-line bg-q-panel2 pl-2.5 pr-3 py-[7px]">
+        <Button
+          onClick={() => doExport("ms")}
+          disabled={exporting !== null || stats.filled === 0}
+          variant="outline"
+          className="border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong gap-1.5 h-8 px-2.5 sm:px-3 q-shadow-sm"
+        >
+          <FileText size={13} />
+          <span className="hidden sm:inline">{exporting === "ms" ? "Building…" : "Mark scheme"}</span>
+        </Button>
+        <Button
+          onClick={() => doExport("qp")}
+          disabled={exporting !== null || stats.filled === 0}
+          className="bg-q-accent hover:bg-q-accentstrong q-btn-primary text-white font-medium gap-1.5 h-8 px-2.5 sm:px-3 q-shadow-sm"
+        >
+          <FileDown size={13} />
+          <span className="hidden sm:inline">{exporting === "qp" ? "Building…" : "Export paper"}</span>
+        </Button>
+        <div className="hidden sm:flex items-center gap-2 rounded-full border border-q-line bg-q-panel2 pl-2.5 pr-3 py-[7px]">
           <span className="w-1.5 h-1.5 rounded-full bg-q-green" />
           <span className="q-tag text-q-muted">
             <span className="text-q-ink font-semibold">{questions.length}</span> in bank
@@ -252,21 +285,21 @@ export default function Page() {
       </header>
 
       {showHelp && (
-        <div className="px-5 py-3 border-b border-q-line bg-q-accentsoft text-[12.5px] text-q-muted leading-relaxed q-fade-in">
-          <span className="text-q-ink font-medium">How it works — </span>
-          pick a <span className="text-q-accent">build strategy</span> and set your target by questions, marks or
-          minutes; the draft re-assembles automatically as filters change. Hover any question to
-          <span className="text-q-accent"> swap</span> or <span className="text-q-accent">pin</span> it, drag to
-          reorder, and use the <span className="text-q-accent">Preview</span> tab to see the actual exported PDF —
-          what you see is what prints.
+        <div className="px-5 py-2.5 border-b border-q-line bg-q-accentsoft text-[12.5px] text-q-muted leading-relaxed q-fade-in">
+          Pick a strategy, set a target, hover a question to swap or pin it, drag to reorder —
+          <span className="text-q-accent"> Preview</span> shows the exact exported PDF.
         </div>
       )}
 
       {/* body */}
       <div className="flex-1 flex min-h-0">
         {/* desktop rail */}
-        <div className="hidden lg:block">
-          <FilterRail />
+        <div className="hidden lg:flex h-full">
+          {railMin ? (
+            <RailMini onExpand={() => setRailMin(false)} />
+          ) : (
+            <FilterRail onCollapse={() => setRailMin(true)} />
+          )}
         </div>
         {/* mobile/tablet rail drawer */}
         {railOpen && (
@@ -283,6 +316,14 @@ export default function Page() {
             </div>
           </div>
         )}
+
+        {/* question bank — build mode only */}
+        {view === "build" &&
+          (bankOpen ? (
+            <QuestionBank onClose={() => setBankOpen(false)} />
+          ) : (
+            <BankStrip onOpen={() => setBankOpen(true)} />
+          ))}
 
         <main className="flex-1 min-w-0 overflow-y-auto q-scroll relative">
           {/* canvas header */}
@@ -334,63 +375,72 @@ export default function Page() {
           </div>
 
           <div className="max-w-[880px] mx-auto px-6 pt-5 pb-40">
-            {loading && (
-              <div className="space-y-3">
-                {Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} className="q-pulse rounded-lg border border-q-line bg-q-panel h-32" />
-                ))}
-              </div>
-            )}
+            {/* build view — stays mounted so Preview keeps its state */}
+            <div className={view === "build" ? "" : "hidden"}>
+              {loading && (
+                <div className="space-y-3">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <div key={i} className="q-pulse rounded-lg border border-q-line bg-q-panel h-32" />
+                  ))}
+                </div>
+              )}
 
-            {loaded && !loading && slots.length === 0 && (
-              <div className="q-panel rounded-xl px-6 py-12 text-center mt-4 q-shadow-sm">
-                <QuantaMark size={34} />
-                <div className="mt-3 text-q-ink font-medium">Your draft is empty</div>
-                <div className="q-tag text-q-faint mt-2">Adjust the filters and hit “Shuffle”</div>
-              </div>
-            )}
+              {loaded && !loading && slots.length === 0 && (
+                <div className="q-panel rounded-xl px-6 py-12 text-center mt-4 q-shadow-sm">
+                  <QuantaMark size={34} />
+                  <div className="mt-3 text-q-ink font-medium">Your draft is empty</div>
+                  <div className="q-tag text-q-faint mt-2">Adjust the filters and hit “Shuffle”</div>
+                </div>
+              )}
 
-            {loaded && !loading && view === "build" && slots.length > 0 && (
-              <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
-                <SortableContext items={slots.map((_, i) => `slot-${i}`)} strategy={verticalListSortingStrategy}>
-                  <div className="space-y-3">
-                    {slots.map((slot, i) => {
-                      const q = slot.qid ? byId.get(slot.qid) ?? null : null;
-                      return (
-                        <SortableSlot key={`slot-${i}`} id={`slot-${i}`} index={i}>
-                          {(handle) => (
-                            <div className="relative">
-                              <div className="absolute -left-1 top-3 z-10">{handle}</div>
-                              <SlotCard
-                                displayNum={q ? numbering.get(q.questionId) ?? i + 1 : i + 1}
-                                q={q}
-                                slot={slot}
-                                swappable={pool > stats.filled}
-                                onSwap={() => swapSlot(i)}
-                                onLock={() => toggleLock(i)}
-                                onRemove={() => clearSlot(i)}
-                                onFill={() => fillSlot(i)}
-                              />
-                            </div>
-                          )}
-                        </SortableSlot>
-                      );
-                    })}
-                  </div>
-                </SortableContext>
-              </DndContext>
-            )}
+              {loaded && !loading && slots.length > 0 && (
+                <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
+                  <SortableContext items={slots.map((_, i) => `slot-${i}`)} strategy={verticalListSortingStrategy}>
+                    <div className="space-y-3">
+                      {slots.map((slot, i) => {
+                        const q = slot.qid ? byId.get(slot.qid) ?? null : null;
+                        return (
+                          <SortableSlot key={`slot-${i}`} id={`slot-${i}`} index={i}>
+                            {(handle) => (
+                              <div className="relative">
+                                <div className="absolute -left-1 top-3 z-10">{handle}</div>
+                                <SlotCard
+                                  displayNum={q ? numbering.get(q.questionId) ?? i + 1 : i + 1}
+                                  q={q}
+                                  slot={slot}
+                                  swappable={pool > stats.filled}
+                                  onSwap={() => swapSlot(i)}
+                                  onLock={() => toggleLock(i)}
+                                  onRemove={() => clearSlot(i)}
+                                  onFill={() => fillSlot(i)}
+                                />
+                              </div>
+                            )}
+                          </SortableSlot>
+                        );
+                      })}
+                    </div>
+                  </SortableContext>
+                </DndContext>
+              )}
+            </div>
 
-            {loaded && !loading && view === "preview" && (
-              <PdfPreview ids={draftIds} mode={previewMode} onModeChange={setPreviewMode} />
-            )}
+            {/* preview view — stays mounted so nothing rebuilds on tab switch */}
+            <div className={view === "preview" ? "" : "hidden"}>
+              <PdfPreview
+                ids={draftIds}
+                mode={previewMode}
+                onModeChange={setPreviewMode}
+                active={view === "preview"}
+              />
+            </div>
           </div>
         </main>
       </div>
 
       {/* status bar */}
       <footer className="border-t border-q-line bg-q-panel/95 backdrop-blur z-30">
-        <div className="min-h-[68px] px-4 sm:px-5 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <div className="min-h-[52px] px-4 sm:px-5 py-2.5 flex flex-wrap items-center gap-x-6 gap-y-2">
           <div className="flex items-center gap-6">
             <div>
               <div className="q-label">Draft</div>
@@ -432,28 +482,6 @@ export default function Page() {
               )}
               {stats.topics.size === 0 && <span className="q-tag text-q-faint">—</span>}
             </div>
-          </div>
-
-          <div className="flex-1" />
-
-          <div className="flex items-center gap-2 w-full sm:w-auto sm:gap-2">
-            <Button
-              onClick={() => doExport("ms")}
-              disabled={exporting !== null || stats.filled === 0}
-              variant="outline"
-              className="border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong gap-2 flex-1 sm:flex-none h-10 sm:h-9"
-            >
-              <FileText size={14} />
-              <span className="hidden sm:inline">{exporting === "ms" ? "Building…" : "Mark scheme"}</span>
-            </Button>
-            <Button
-              onClick={() => doExport("qp")}
-              disabled={exporting !== null || stats.filled === 0}
-              className="bg-q-accent hover:bg-q-accentstrong q-btn-primary text-white font-medium gap-2 flex-1 sm:flex-none h-10 sm:h-9 q-shadow-sm"
-            >
-              <FileDown size={14} />
-              <span className="hidden sm:inline">{exporting === "qp" ? "Building…" : "Export paper"}</span>
-            </Button>
           </div>
         </div>
       </footer>
