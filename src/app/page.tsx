@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useCallback, useState } from "react";
+import { useEffect, useMemo, useCallback, useRef, useState } from "react";
 import {
   DndContext,
   closestCenter,
@@ -23,7 +23,7 @@ import { Wordmark } from "@/components/quanta/logo";
 import { FilterRail, RailMini } from "@/components/quanta/rail";
 import { QuestionBank, BankStrip } from "@/components/quanta/bank";
 import { SlotCard } from "@/components/quanta/slot-card";
-import { PdfPreview, warmPreviews, type PreviewMode } from "@/components/quanta/pdf-preview";
+import { PdfPreview, warmPreviews, usePreviewWarmStatus, type PreviewMode } from "@/components/quanta/pdf-preview";
 import { STRATEGIES, paperNumbering } from "@/lib/assemble";
 import type { Question } from "@/lib/types";
 import { FileDown, FileText, CircleHelp, SlidersHorizontal, X, PencilRuler, Eye, Moon, Sun, Library } from "lucide-react";
@@ -93,6 +93,9 @@ export default function Page() {
   const [bankOpen, setBankOpen] = useState(true);
   const [bankDrawer, setBankDrawer] = useState(false);
   const [dark, setDark] = useState(false);
+  /** main scroll host — reset when the view switches so a mid-page scroll in
+   *  Build never lands the user mid-page under the Preview toolbar */
+  const mainRef = useRef<HTMLElement>(null);
 
   const { orgName, watermark } = useBranding();
 
@@ -130,10 +133,22 @@ export default function Page() {
   const draftIdsKey = draftIds.join(",");
   useEffect(() => {
     if (view !== "build" || !draftIdsKey) return;
-    const t = setTimeout(() => warmPreviews(draftIds, orgName, watermark), 400);
+    const t = setTimeout(() => warmPreviews(draftIds, orgName, watermark), 300);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view, draftIdsKey, orgName, watermark]);
+
+  /** Live status of the background preview build — drives the quiet dot on
+   *  the Preview switch so users can SEE the paper being pre-built while
+   *  they stay in Build mode. */
+  const previewWarm = usePreviewWarmStatus(previewMode, draftIdsKey, orgName, watermark);
+
+  /** View switches start from the top: the Preview toolbar then always sits
+   *  below the canvas header instead of sliding over it, and returning to
+   *  Build opens at the top of the draft. */
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [view]);
 
   /** Paper numbering exactly as buildPaper computes it — Section A (MCQ) first. */
   const numbering = useMemo(() => paperNumbering(draftQuestions), [draftQuestions]);
@@ -258,7 +273,7 @@ export default function Page() {
   return (
     <div className="h-screen flex flex-col">
       {/* top bar — black in both themes; content below stays on theme tokens */}
-      <header className="h-14 shrink-0 flex items-center gap-3 px-4 sm:px-5 border-b border-white/10 bg-[#09090b] z-30">
+      <header className="h-14 shrink-0 flex items-center gap-3 px-4 sm:px-5 border-b border-white/10 q-navbar z-30">
         <Wordmark />
         <div className="hidden md:flex items-center gap-2 q-tag pl-4 border-l border-white/15">
           <span className="text-zinc-400">Edexcel {paper.qual}</span>
@@ -355,7 +370,7 @@ export default function Page() {
           <BankStrip locked={view === "preview"} onOpen={() => setBankOpen(true)} />
         )}
 
-        <main className="flex-1 min-w-0 overflow-y-auto q-scroll relative">
+        <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto q-scroll relative">
           {/* canvas header */}
           <div className="sticky top-0 z-10 bg-q-bg/85 backdrop-blur-md border-b border-q-line/70">
             <div className="max-w-[880px] mx-auto px-6 py-3 flex items-center gap-4">
@@ -392,12 +407,30 @@ export default function Page() {
                     <button
                       key={key}
                       onClick={() => setView(key)}
+                      title={
+                        key === "preview"
+                          ? previewWarm === "ready"
+                            ? "Preview is pre-built — switches instantly"
+                            : previewWarm === "warming"
+                              ? "Pre-building the preview in the background…"
+                              : undefined
+                          : undefined
+                      }
                       className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-all ${
                         view === key ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
                       }`}
                     >
                       <Icon size={13} />
                       {label}
+                      {key === "preview" && previewWarm !== "none" && (
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                            previewWarm === "ready"
+                              ? "bg-q-green"
+                              : "bg-q-amber q-warm-pulse"
+                          }`}
+                        />
+                      )}
                     </button>
                   );
                 })}

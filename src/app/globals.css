@@ -27,26 +27,28 @@
   --q-rose: #b42318;
 }
 
-/* ── dark theme — neutral black, no blue cast: the accent inverts to white ── */
+/* ── dark theme — "midnight slate": a comfortable blue-graded dark with
+   ambient light instead of flat black. The accent inverts to a cool white. ── */
 .theme-dark {
-  --q-bg: #0a0a0a;
-  --q-bg-2: #050505;
-  --q-panel: #121213;
-  --q-panel-2: #1b1b1d;
-  --q-line: #262629;
-  --q-line-strong: #36363a;
-  --q-ink: #ececee;
-  --q-muted: #9d9da6;
-  --q-faint: #6e6e78;
-  --q-accent: #ececee;
-  --q-accent-strong: #ffffff;
-  --q-accent-soft: #232326;
-  --q-accent-fg: #0a0a0a;
-  --q-amber: #d3a04a;
-  --q-amber-soft: #2a2416;
-  --q-amber-line: #4a3d20;
-  --q-green: #35b57a;
-  --q-rose: #e5604d;
+  color-scheme: dark;
+  --q-bg: #0b0e15;
+  --q-bg-2: #070910;
+  --q-panel: #121623;
+  --q-panel-2: #1a2030;
+  --q-line: #252c3d;
+  --q-line-strong: #37405a;
+  --q-ink: #e9ecf6;
+  --q-muted: #9aa2b8;
+  --q-faint: #6c7490;
+  --q-accent: #e9ecf6;
+  --q-accent-strong: #f8faff;
+  --q-accent-soft: #1f2637;
+  --q-accent-fg: #0b0e15;
+  --q-amber: #d9a45c;
+  --q-amber-soft: #2c2718;
+  --q-amber-line: #4e4224;
+  --q-green: #43c68d;
+  --q-rose: #ea6a5c;
 }
 
 @theme inline {
@@ -252,22 +254,50 @@ button:focus-visible,
 
 /* ── dark theme adjustments ─────────────────────────────────────── */
 
+/* ambient lighting: a quiet aurora — one cool key light above, faint teal
+   and violet fills at the edges, a soft floor bounce. All alphas stay low
+   enough that text contrast is untouched. */
 .theme-dark body {
   background:
-    radial-gradient(1100px 320px at 18% -8%, rgba(255, 255, 255, 0.05), transparent 62%),
-    radial-gradient(900px 300px at 96% -6%, rgba(255, 255, 255, 0.03), transparent 60%),
+    radial-gradient(1100px 460px at 24% -12%, rgba(110, 132, 255, 0.11), transparent 62%),
+    radial-gradient(900px 420px at 88% -4%, rgba(64, 170, 170, 0.055), transparent 58%),
+    radial-gradient(760px 520px at -8% 42%, rgba(150, 104, 235, 0.06), transparent 60%),
+    radial-gradient(1200px 620px at 55% 118%, rgba(96, 122, 235, 0.05), transparent 64%),
     var(--q-bg);
   background-attachment: fixed;
 }
 
+/* lighting from above: every panel surface catches a whisper of the key
+   light, so the dark UI reads as lit space rather than flat black. Applied
+   as background-image only — it never fights background-color utilities. */
+.theme-dark .q-panel,
+.theme-dark .bg-q-panel {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.032),
+    rgba(255, 255, 255, 0.012) 28%,
+    rgba(255, 255, 255, 0) 58%
+  );
+}
+
+/* top navbar — black in light; in dark it joins the graded space with a
+   faint navy sheen instead of sitting as a hole of pure black */
+.q-navbar {
+  background: #09090b;
+}
+.theme-dark .q-navbar {
+  background: linear-gradient(180deg, #151a29, #0d1119 82%, #0b0e15);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
 .theme-dark .q-scroll::-webkit-scrollbar-thumb {
-  background: rgba(236, 236, 238, 0.14);
+  background: rgba(233, 236, 246, 0.13);
   border-radius: 8px;
   border: 2.5px solid transparent;
   background-clip: content-box;
 }
 .theme-dark .q-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(236, 236, 238, 0.26);
+  background: rgba(233, 236, 246, 0.26);
   background-clip: content-box;
   border: 2.5px solid transparent;
 }
@@ -280,4 +310,50 @@ button:focus-visible,
 }
 .theme-dark .q-lift:hover {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -16px rgba(0, 0, 0, 0.55);
+}
+
+/* ── preview skeleton + warm indicator ──────────────────────────── */
+
+@keyframes q-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.q-skeleton {
+  background-image: linear-gradient(
+    100deg,
+    var(--q-panel-2) 35%,
+    var(--q-panel) 50%,
+    var(--q-panel-2) 65%
+  );
+  background-size: 200% 100%;
+  animation: q-shimmer 1.6s linear infinite;
+}
+/* dark: the skeleton brightens toward "a page materializing" instead of a void */
+.theme-dark .q-skeleton {
+  background-image: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0.04) 30%,
+    rgba(255, 255, 255, 0.13) 50%,
+    rgba(255, 255, 255, 0.04) 70%
+  );
+}
+
+/* amber dot while the background build runs — a soft breathing pulse,
+   calmer than a spinner and readable at 6px */
+@keyframes q-warm {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1); }
+}
+.q-warm-pulse {
+  animation: q-warm 1.4s ease-in-out infinite;
+}
+
+/* selection follows the grade: ink-on-light in light, cool white in dark */
+::selection {
+  background: rgba(9, 9, 11, 0.86);
+  color: #ffffff;
+}
+.theme-dark ::selection {
+  background: rgba(233, 236, 246, 0.24);
+  color: inherit;
 }
