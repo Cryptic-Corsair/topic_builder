@@ -1,0 +1,320 @@
+/**
+ * qp-plan.ts — port of pdf.ts's planQuestion/planPart for the live HTML paper.
+ *
+ * Produces the same Block sequence as the export engine (C3 stem scrub, C4
+ * stem/part merge, F3 figure anchoring, partFirst paragraph rhythm, MCQ
+ * shared-stem rebuild, tail answer-label stripping). Text heights are left
+ * for the DOM measuring pass; static heights (figures, answer rows, marks,
+ * totals) use the engine's exact formulas.
+ */
+import type { Part, Question, SubPart, Figure, Option } from "@/lib/types";
+import {
+  DOT_X0, DOT_X1, RIGHT, TEXT_RIGHT, STEM_TEXT_X, CONTEXT_RIGHT, NUM_X,
+  BODY, PARA_GAP, ROW, ANS_PAD_TOP, FIG_PAD_TOP, FIG_PAD_BOTTOM, CREDIT_RISE,
+  answerH,
+} from "@/lib/paper-layout";
+import { sanitize, scrubStem, tokenizeBold, tokenizeWithBoxes, isLabelLine, type Run } from "@/lib/paper-text";
+import type { AnsLabel, Block } from "./paper-blocks";
+
+/* the vector-grid figure (scaled-drawing lattice) redrawn as hairlines */
+interface GridSpec { x0: number; w: number; h: number; pitch: number; border: number; major: number; majorEvery: number; minor: number }
+const VECTOR_GRIDS: Record<string, GridSpec> = {
+  "/figures/2024-oct/Q11_f12.png": { x0: 155.9, w: 283.5, h: 396.9, pitch: 5.67, border: 1.5, major: 1.0, majorEvery: 5, minor: 0.5 },
+};
+
+function figureSize(f: { path: string; rect?: number[] | null }, maxW: number, maxH: number): { dw: number; dh: number; x: number; vec?: GridSpec } {
+  const vec = VECTOR_GRIDS[f.path];
+  if (vec) {
+    const scale = Math.min(1, 420 / vec.h, (DOT_X1 - DOT_X0) / vec.w);
+    const w = vec.w * scale, h = vec.h * scale;
+    let x = vec.x0;
+    x = Math.min(Math.max(x, DOT_X0), DOT_X1 - w);
+    return { dw: w, dh: h, x, vec: { ...vec, w, h, pitch: vec.pitch * scale } };
+  }
+  const rect = f.rect;
+  const n = rect && rect.length === 4 && rect[2] > rect[0] && rect[3] > rect[1]
+    ? { w: rect[2] - rect[0], h: rect[3] - rect[1] }
+    : null;
+  if (!n) return { dw: Math.min(maxW, 300), dh: 0, x: DOT_X0 }; // rect-less: DOM-measured fallback
+  const scale = Math.min(maxW / n.w, maxH / n.h, 1);
+  const dw = n.w * scale, dh = n.h * scale;
+  let x = DOT_X0;
+  if (rect && rect.length === 4) x = rect[0];
+  x = Math.min(Math.max(x, DOT_X0), DOT_X1 - dw);
+  return { dw, dh, x };
+}
+
+function figBlock(f: Figure, maxW: number, maxH: number): Block | null {
+  const { dw, dh, x, vec } = figureSize(f, maxW, maxH);
+  if (vec) return { kind: "fig", path: f.path, dw, dh, x, h: FIG_PAD_TOP + dh + FIG_PAD_BOTTOM };
+  const credit = (f as Figure).credit;
+  const creditH = credit ? CREDIT_RISE - 2 + 6 : 0;
+  return { kind: "fig", path: f.path, dw, dh, x, credit, h: FIG_PAD_TOP + dh + creditH + FIG_PAD_BOTTOM };
+}
+
+function paraBlock(text: string, x: number, w: number, opts: Partial<{ paraPad: number }> = {}): Block {
+  return {
+    kind: "para", words: tokenizeBold(text, false), x, w,
+    size: BODY, lh: 14, font: "serif", paraPad: opts.paraPad ?? 0,
+  };
+}
+
+function planPart(part: Part | SubPart, level: number, unitId: string): Block[] {
+  const blocks: Block[] = [];
+  const labelX = level === 0 ? 60.2 : level === 1 ? 77.5 : 95;
+  const textX = level === 0 ? 79.4 : level === 1 ? 97.8 : 116.2;
+  const maxFigH = level === 0 ? 430 : 380;
+  const figW = DOT_X1 - DOT_X0;
+  const label = "label" in part && part.label ? `(${part.label})` : null;
+  const figs = part.figures ?? [];
+  const paraAt = (i: number) => ((part as Part).paraBreaks ?? []).includes(i) ? PARA_GAP : 0;
+
+  const raw = (part.lines ?? []).map((l) => scrubStem(sanitize(l)));
+  const tailLabels: AnsLabel[] = [];
+  let end = raw.length;
+  while (end > 1 && tailLabels.length < 4) {
+    const cand = isLabelLine(raw[end - 1]);
+    if (!cand) break;
+    tailLabels.unshift(cand);
+    end--;
+  }
+  const body = raw.slice(0, end);
+
+  const leading = figs.filter((f) => f.position === "before" && (f.afterLine == null || f.afterLine === 0));
+  const anchored = (i: number) => figs.filter((f) => f.afterLine === i && !leading.includes(f));
+  const trailing = figs.filter((f) => {
+    if (leading.includes(f)) return false;
+    if (f.afterLine == null) return f.position !== "before";
+    return f.afterLine >= end;
+  });
+
+  if (label) {
+    for (const f of leading) {
+      const b = figBlock(f, figW, maxFigH);
+      if (b) blocks.push({ ...b, run: unitId });
+    }
+    const firstW = Math.max(40, TEXT_RIGHT - textX);
+    blocks.push({
+      kind: "partFirst", label, labelX, words: tokenizeBold(body[0] ?? "", false), x: textX, w: firstW,
+      run: unitId,
+    });
+    for (let i = 1; i < body.length; i++) {
+      for (const f of anchored(i)) { const b = figBlock(f, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
+      blocks.push({ ...paraBlock(body[i], textX, TEXT_RIGHT - textX, { paraPad: paraAt(i) }), run: unitId });
+    }
+  } else {
+    for (let i = 0; i < body.length; i++) {
+      for (const f of anchored(i)) { const b = figBlock(f, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
+      blocks.push({ ...paraBlock(body[i], labelX, TEXT_RIGHT - labelX, { paraPad: i > 0 ? paraAt(i) : 0 }), run: unitId });
+    }
+  }
+  for (const f of trailing) {
+    const b = figBlock(f, figW, maxFigH);
+    if (b) blocks.push({ ...b, run: unitId });
+  }
+
+  const marks = part.marks ?? 0;
+  const hasSubs = "subparts" in part ? (part as Part).subparts.length > 0 : false;
+  if (marks > 0 && !hasSubs) {
+    if (label) blocks.push({ kind: "marks", n: marks, h: 14, run: unitId });
+    const rows = Math.min(16, Math.max(3, marks * 2)) + tailLabels.length;
+    blocks.push({
+      kind: "answer", labels: tailLabels, extra: rows - tailLabels.length, x: labelX,
+      h: answerH(rows), splittable: true,
+    });
+  } else if (tailLabels.length) {
+    blocks.push({
+      kind: "answer", labels: tailLabels, extra: 0, x: labelX,
+      h: answerH(tailLabels.length), splittable: false,
+    });
+  }
+
+  if ("subparts" in part) {
+    (part as Part).subparts.forEach((sp, si) => {
+      blocks.push(...planPart(sp, level + 1, `${unitId}-${si}`));
+    });
+  }
+  return blocks;
+}
+
+export function planQuestion(q: Question, num: number): Block[] {
+  const blocks: Block[] = [];
+  const qwc = (q as any).qwc || q.parts.some((p) => (p as Part).qwc);
+  const numStr = qwc ? `*${num}` : String(num);
+  const textX = STEM_TEXT_X;
+  const stemX = textX, stemW = TEXT_RIGHT - textX, stemWrap = 60.9;
+  const qId = `q${num}`;
+  const figW = DOT_X1 - DOT_X0;
+
+  let stemLines = (q.stem?.lines ?? []).map((l) => scrubStem(sanitize(l)));
+  let stemFigs: Figure[] = q.stem?.figures ?? [];
+  let paraBreaks: number[] = q.stem?.paraBreaks ?? [];
+  let stemParaAt = (i: number) => (paraBreaks.includes(i) ? PARA_GAP : 0);
+
+  // C4: empty stem + single unlabeled part → the part text becomes the stem
+  const first = q.parts[0];
+  const merge = stemLines.length === 0 && q.parts.length === 1 && first && !("label" in first && first.label);
+  let mergedTail: AnsLabel[] = [];
+  let mergedMarks = 0;
+  if (merge) {
+    const raw = (first.lines ?? []).map((l) => scrubStem(sanitize(l)));
+    let end = raw.length;
+    while (end > 1 && mergedTail.length < 4) {
+      const cand = isLabelLine(raw[end - 1]);
+      if (!cand) break;
+      mergedTail.unshift(cand);
+      end--;
+    }
+    stemLines = raw.slice(0, end);
+    mergedMarks = first.marks ?? 0;
+    stemFigs = [...stemFigs, ...((first as Part).figures ?? [])];
+    paraBreaks = (first as Part).paraBreaks ?? [];
+    stemParaAt = (i: number) => (paraBreaks.includes(i) ? PARA_GAP : 0);
+  }
+
+  const stemWords = tokenizeBold(stemLines[0] ?? "", false);
+  const atomic = q.type === "mcq" || merge;
+
+  /* shared-stem MCQs: centered bold header, context paragraphs, question line */
+  const INTRO_RE = /^The information below is for use in this question\.$/;
+  const QLINE_RE = /^\*?\d{1,2}\s+(.+)$/;
+  let qLine: string | null = null;
+  let qLineIdx = -1;
+  if (q.type === "mcq" && !merge && stemLines.length > 1) {
+    const m = stemLines[stemLines.length - 1].match(QLINE_RE);
+    if (m) { qLine = m[1]; qLineIdx = stemLines.length - 1; }
+  }
+
+  if (qLine != null) {
+    const hasIntro = INTRO_RE.test(stemLines[0]);
+    if (hasIntro) {
+      blocks.push({ kind: "intro", words: tokenizeBold(`**${stemLines[0]}**`, true), h: 14 });
+    }
+    for (let i = hasIntro ? 1 : 0; i < qLineIdx; i++) {
+      for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
+        const b = figBlock(f, figW, 430);
+        if (b) blocks.push({ ...b, glueNext: true });
+      }
+      blocks.push(paraBlock(stemLines[i], NUM_X, CONTEXT_RIGHT - NUM_X, { paraPad: stemParaAt(i) }));
+    }
+    for (const f of stemFigs.filter((ff) => ff.afterLine === qLineIdx)) {
+      const b = figBlock(f, figW, 430);
+      if (b) blocks.push({ ...b, glueNext: true });
+    }
+    blocks.push({ kind: "qstem", num: numStr, numBold: true, words: tokenizeBold(qLine, false), x: stemX, wrapX: stemWrap, w: stemW });
+    for (const f of stemFigs) {
+      if (f.afterLine == null && f.position !== "before") {
+        const b = figBlock(f, figW, 430);
+        if (b) blocks.push({ ...b, glueNext: true });
+      }
+    }
+  } else {
+    blocks.push({
+      kind: "qstem", num: numStr, numBold: true, words: stemWords,
+      x: stemX, wrapX: stemWrap, w: stemW, glueNext: !atomic,
+    });
+    for (const f of stemFigs) {
+      if (f.position === "before" && (f.afterLine === 0 || (f.afterLine == null && stemLines.length <= 1))) {
+        const b = figBlock(f, figW, 430);
+        if (b) blocks.unshift({ ...b, glueNext: !atomic });
+      }
+    }
+    for (let i = 1; i < stemLines.length; i++) {
+      for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
+        const b = figBlock(f, figW, 430);
+        if (b) blocks.push({ ...b, glueNext: !atomic });
+      }
+      blocks.push(paraBlock(stemLines[i], stemWrap, TEXT_RIGHT - stemWrap, { paraPad: stemParaAt(i) }));
+    }
+    for (const f of stemFigs) {
+      if (f.afterLine == null && !(f.position === "before" && stemLines.length <= 1)) {
+        const b = figBlock(f, figW, 430);
+        if (b) blocks.push({ ...b, glueNext: !atomic });
+      }
+    }
+  }
+
+  if (q.type === "mcq") {
+    if (q.options.length === 4) {
+      blocks.push({ kind: "opts", options: q.options as Option[], x: 60.6 });
+    } else if (q.optionsFigure) {
+      const orect = q.optionsFigure.rect ?? null;
+      const n = orect && orect.length === 4 ? { w: orect[2] - orect[0], h: orect[3] - orect[1] } : { w: 300, h: 200 };
+      const scale = Math.min((RIGHT - 57.5) / n.w, 300 / n.h, 1);
+      let ox = 57.5;
+      if (orect && orect.length === 4) ox = orect[0];
+      ox = Math.min(Math.max(ox, 42.5), TEXT_RIGHT - n.w * scale);
+      blocks.push({
+        kind: "optsFig", path: q.optionsFigure.path,
+        dw: n.w * scale, dh: n.h * scale, x: ox, h: 5 + n.h * scale + 20,
+      });
+    }
+    blocks.push({
+      kind: "qtotal", text: `(Total for Question ${num} = ${q.totalMarks} mark${q.totalMarks > 1 ? "s" : ""})`,
+      rule: true, h: 34,
+    });
+    return blocks.map((b) => ({ ...b, run: qId }));
+  }
+
+  if (merge) {
+    const stemCount = blocks.length;
+    if (mergedMarks > 0) {
+      const rows = Math.min(16, Math.max(3, mergedMarks * 2)) + mergedTail.length;
+      blocks.push({
+        kind: "answer", labels: mergedTail, extra: rows - mergedTail.length, x: 60.9,
+        h: answerH(rows), splittable: true,
+      });
+    } else if (mergedTail.length) {
+      blocks.push({ kind: "answer", labels: mergedTail, extra: 0, x: 60.9, h: answerH(mergedTail.length), splittable: false });
+    }
+    blocks.push({
+      kind: "qtotal", text: `(Total for Question ${num} = ${q.totalMarks} mark${q.totalMarks > 1 ? "s" : ""})`,
+      rule: false, h: 32,
+    });
+    return blocks.map((b, idx) => (idx < stemCount ? { ...b, run: qId } : b));
+  }
+
+  for (const p of q.parts) {
+    blocks.push(...planPart(p, 0, `${qId}-p${q.parts.indexOf(p)}`));
+  }
+  blocks.push({
+    kind: "qtotal", text: `(Total for Question ${num} = ${q.totalMarks} mark${q.totalMarks > 1 ? "s" : ""})`,
+    rule: false, h: 32,
+  });
+
+  /* Edexcel paragraph rhythm: part-label line sits one paragraph gap below
+   * preceding stem/part text or figure (pdf.ts measured rule) */
+  for (let i = 1; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (b.kind !== "partFirst") continue;
+    const prev = blocks[i - 1].kind;
+    if (prev === "qstem" || prev === "para" || prev === "partFirst" || prev === "intro"
+      || prev === "fig" || prev === "optsFig") {
+      b.padTop = (b.padTop ?? 0) + PARA_GAP;
+    }
+  }
+  return blocks;
+}
+
+/** Section scaffolding exactly as buildPaper builds it (C2 numbering applied by caller). */
+export function planQpSections(questions: Question[]): { blocks: Block[]; totalMarks: number } {
+  const mcqs = questions.filter((q) => q.type === "mcq");
+  const written = questions.filter((q) => q.type !== "mcq");
+  const blocks: Block[] = [];
+  if (mcqs.length) {
+    blocks.push({ kind: "secHead", title: "SECTION A", sub: "Answer ALL questions.", h: 44, run: "secA" });
+    const instrText = `For questions 1\u2013${mcqs.length}, in Section A, select one answer from A to D and put a cross in the box \u2610. If you change your mind, put a line through the box \u2610 and then mark your new answer with a cross \u2610.`;
+    blocks.push({ kind: "instr", words: tokenizeWithBoxes(instrText, true), h: 0, run: "secA" });
+    mcqs.forEach((q, i) => blocks.push(...planQuestion(q, i + 1)));
+    blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 32 });
+    if (written.length) blocks.push({ kind: "brk", h: 0 });
+  }
+  if (written.length) {
+    blocks.push({ kind: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 44, run: "secB" });
+    written.forEach((q, i) => blocks.push(...planQuestion(q, mcqs.length + i + 1)));
+    blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 32 });
+  }
+  const totalMarks = questions.reduce((a, q) => a + q.totalMarks, 0);
+  blocks.push({ kind: "secTotal", text: `TOTAL FOR PAPER = ${totalMarks} MARKS`, h: 16 });
+  return { blocks, totalMarks };
+}

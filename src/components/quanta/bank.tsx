@@ -7,7 +7,7 @@
  * existing workspace.
  */
 
-import { useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuanta, matches } from "@/lib/store";
 import type { Filters, Question } from "@/lib/types";
 import { QuestionBody } from "@/components/quanta/slot-card";
@@ -42,7 +42,7 @@ export function shortSession(session: string): string {
   return `${MONTH_ABBR[month] ?? month} ${year ?? ""}`.trim();
 }
 
-function BankCard({
+const BankCard = memo(function BankCard({
   q,
   used,
   onToggle,
@@ -91,7 +91,7 @@ function BankCard({
       </div>
     </button>
   );
-}
+});
 
 type SessionGroup = {
   key: string;
@@ -187,10 +187,17 @@ export function QuestionBank({
     setLimits({});
   }, [folderList, flatList]);
 
-  const onToggle = (qid: string) => {
-    if (used.has(qid)) removeQuestion(qid);
-    else addToDraft(qid);
-  };
+  /* stable identity for BankCard's memo: the used-set is read through a
+   * ref so toggling one card re-renders only that card, not the whole bank */
+  const usedRef = useRef(used);
+  usedRef.current = used;
+  const onToggle = useCallback(
+    (qid: string) => {
+      if (usedRef.current.has(qid)) removeQuestion(qid);
+      else addToDraft(qid);
+    },
+    [removeQuestion, addToDraft],
+  );
 
   const toggleGroup = (key: string) => {
     setExpanded((current) => {

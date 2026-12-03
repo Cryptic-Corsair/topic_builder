@@ -23,7 +23,8 @@ import { Wordmark } from "@/components/quanta/logo";
 import { FilterRail, RailMini } from "@/components/quanta/rail";
 import { QuestionBank, BankStrip } from "@/components/quanta/bank";
 import { SlotCard } from "@/components/quanta/slot-card";
-import { PdfPreview, warmPreviews, usePreviewWarmStatus, type PreviewMode } from "@/components/quanta/pdf-preview";
+import { warmPreviews, usePreviewWarmStatus, type PreviewMode } from "@/components/quanta/pdf-preview";
+import { PaperCanvas } from "@/components/quanta/paper/paper-canvas";
 import { STRATEGIES, paperNumbering } from "@/lib/assemble";
 import type { Question } from "@/lib/types";
 import { FileDown, FileText, CircleHelp, SlidersHorizontal, X, PencilRuler, Eye, Moon, Sun, Library } from "lucide-react";
@@ -128,15 +129,17 @@ export default function Page() {
     [slots],
   );
 
-  /** Warm both PDFs while the user works on the Build tab — the engine has
-   *  already built them by the time Preview opens, so it shows instantly. */
+  /** Warm both PDFs while the user works — in EITHER mode now: the live
+   *  paper needs no server, but the export does, and a previewing user
+   *  should still land an instant download. Build mode keeps its settle
+   *  debounce; preview edits re-warm on the same schedule. */
   const draftIdsKey = draftIds.join(",");
   useEffect(() => {
-    if (view !== "build" || !draftIdsKey) return;
+    if (!draftIdsKey) return;
     const t = setTimeout(() => warmPreviews(draftIds, orgName, watermark), 300);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view, draftIdsKey, orgName, watermark]);
+  }, [draftIdsKey, orgName, watermark]);
 
   /** Live status of the background preview build — drives the quiet dot on
    *  the Preview switch so users can SEE the paper being pre-built while
@@ -331,12 +334,13 @@ export default function Page() {
 
       {/* body */}
       <div className="flex-1 flex min-h-0">
-        {/* desktop rail */}
+        {/* desktop rail — interactive in BOTH modes: the live paper updates
+            instantly, so preview is no longer read-only (phase 1) */}
         <div className="hidden lg:flex h-full">
           {railMin ? (
-            <RailMini onExpand={() => setRailMin(false)} locked={view === "preview"} />
+            <RailMini onExpand={() => setRailMin(false)} />
           ) : (
-            <FilterRail onCollapse={() => setRailMin(true)} locked={view === "preview"} />
+            <FilterRail onCollapse={() => setRailMin(true)} />
           )}
         </div>
         {/* mobile/tablet rail drawer */}
@@ -350,24 +354,24 @@ export default function Page() {
                   <X size={16} />
                 </button>
               </div>
-              <FilterRail locked={view === "preview"} />
+              <FilterRail />
             </div>
           </div>
         )}
 
-        {/* question bank drawer — small screens, build mode only */}
-        {view === "build" && bankDrawer && (
+        {/* question bank drawer — small screens, both modes */}
+        {bankDrawer && (
           <div className="fixed inset-0 z-40 lg:hidden">
             <div className="absolute inset-0 bg-q-ink/30" onClick={() => setBankDrawer(false)} />
             <QuestionBank variant="drawer" onClose={() => setBankDrawer(false)} />
           </div>
         )}
 
-        {/* question bank — visible in both modes; inert while previewing */}
+        {/* question bank — interactive in both modes */}
         {bankOpen ? (
-          <QuestionBank locked={view === "preview"} onClose={() => setBankOpen(false)} />
+          <QuestionBank onClose={() => setBankOpen(false)} />
         ) : (
-          <BankStrip locked={view === "preview"} onOpen={() => setBankOpen(true)} />
+          <BankStrip onOpen={() => setBankOpen(true)} />
         )}
 
         <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto q-scroll relative">
@@ -381,15 +385,13 @@ export default function Page() {
               >
                 <SlidersHorizontal size={15} />
               </button>
-              {view === "build" && (
-                <button
-                  onClick={() => setBankDrawer(true)}
-                  className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
-                  title="Question bank"
-                >
-                  <Library size={15} />
-                </button>
-              )}
+              <button
+                onClick={() => setBankDrawer(true)}
+                className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
+                title="Question bank"
+              >
+                <Library size={15} />
+              </button>
               <div className="min-w-0 hidden sm:block">
                 <h1 className="text-[16.5px] font-semibold text-q-ink tracking-tight leading-tight">Draft paper</h1>
                 <p className="q-tag text-q-faint mt-0.5 truncate">
@@ -495,10 +497,13 @@ export default function Page() {
               )}
             </div>
 
-            {/* preview view — stays mounted so nothing rebuilds on tab switch */}
+            {/* preview view — the LIVE paper: rendered from the draft in the
+                same frame, no server round trip. The true PDF stays one click
+                away inside the canvas ("PDF" view, still pre-built in the
+                background). */}
             <div className={view === "preview" ? "" : "hidden"}>
-              <PdfPreview
-                ids={draftIds}
+              <PaperCanvas
+                questions={draftQuestions}
                 mode={previewMode}
                 onModeChange={setPreviewMode}
                 active={view === "preview"}
