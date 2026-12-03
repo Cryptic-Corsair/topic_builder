@@ -79,6 +79,15 @@ interface QuantaState {
   addToDraft: (qid: string) => void;
   /** Remove every slot holding this question (used = click again in the bank). */
   removeQuestion: (qid: string) => void;
+  /** Phase 2 "Memory" — draft history. Every draft mutation moves the previous
+   *  slots onto `past` (one entry per user action — a drag ends once, so it
+   *  counts once) and clears `future`; undo/redo walk the tape in both modes.
+   *  Filters and composition knobs stay OUTSIDE history (v1 scope): undoing a
+   *  rebuild restores the draft, not the strategy/target choices. */
+  past: Slot[][];
+  future: Slot[][];
+  undo: () => void;
+  redo: () => void;
 }
 
 /** The spec the assembly engine consumes (kept in sync with the state). */
@@ -115,7 +124,30 @@ function placeAroundLocked(picks: string[], slots: Slot[], lockedQids: string[])
   return newSlots;
 }
 
-export const useQuanta = create<QuantaState>((set, get) => ({
+/** Draft history keeps a bounded tape — a long working session must never
+ *  grow memory without limit. */
+const HISTORY_LIMIT = 100;
+
+/** Identity comparison for the tape: edits that change nothing (re-shuffling
+ *  an empty draft, clearing an already-empty slot) must not create dead undo
+ *  steps — the user would have to press undo twice for one visible change. */
+function sameSlots(a: Slot[], b: Slot[]): boolean {
+  return a === b || (a.length === b.length && a.every((s, i) => s.qid === b[i].qid && s.locked === b[i].locked));
+}
+
+export const useQuanta = create<QuantaState>((set, get) => {
+  /** The single choke point for every draft mutation. Real edits push exactly
+   *  one undo step (previous slots → past, redo tail discarded); no-op edits
+   *  are dropped. Actions below never `set({ slots })` directly. */
+  const commitSlots = (next: Slot[]) => {
+    const cur = get().slots;
+    if (sameSlots(cur, next)) return;
+    const past = [...get().past, cur];
+    if (past.length > HISTORY_LIMIT) past.shift();
+    set({ past, future: [], slots: next });
+  };
+
+  return {
   questions: [],
   loading: false,
   loaded: false,
@@ -132,6 +164,8 @@ export const useQuanta = create<QuantaState>((set, get) => ({
   },
   slots: [],
   drafting: false,
+  past: [],
+  future: [],
 
   strategy: "coverage",
   targetMode: "count",
@@ -252,10 +286,8 @@ export const useQuanta = create<QuantaState>((set, get) => ({
     const { filters, questions, strategy, targetMode, targetValue, ramp, spread } = get();
     const pool = questions.filter((q) => matches(q, filters));
     const picks = assembleDraft(pool, { strategy, targetMode, targetValue, ramp, spread }, []);
-    set({
-      slots: picks.map((qid) => ({ qid, locked: false })),
-      drafting: false,
-    });
+    commitSlots(picks.map((qid) => ({ qid, locked: false })));
+    set({ drafting: false });
   },
 
   redraftUnlocked: () => {
@@ -266,29 +298,32 @@ export const useQuanta = create<QuantaState>((set, get) => ({
     const pool = questions.filter((q) => matches(q, filters));
     const lockedQids = slots.filter((s) => s.locked && s.qid).map((s) => s.qid as string);
     const picks = assembleDraft(pool, { strategy, targetMode, targetValue, ramp, spread }, lockedQids);
-    set({ slots: placeAroundLocked(picks, slots, lockedQids) });
+    commitSlots(placeAroundLocked(picks, slots, lockedQids));
   },
 
   setSlotQuestion: (idx, qid) => {
     const slots = [...get().slots];
     slots[idx] = { ...slots[idx], qid };
-    set({ slots });
+    commitSlots(slots);
   },
   toggleLock: (idx) => {
     const slots = [...get().slots];
     slots[idx] = { ...slots[idx], locked: !slots[idx].locked };
-    set({ slots });
+    commitSlots(slots);
   },
   clearSlot: (idx) => {
     const slots = [...get().slots];
     slots[idx] = { qid: null, locked: false };
-    set({ slots });
+    commitSlots(slots);
   },
   moveSlot: (from, to) => {
+    if (from === to) return;
     const slots = [...get().slots];
     const [item] = slots.splice(from, 1);
     slots.splice(to, 0, item);
-    set({ slots });
+    // dnd-kit fires onDragEnd once per gesture, so one drag lands here once —
+    // the whole reorder is a single undo step, never a trail of micro-moves.
+    commitSlots(slots);
   },
 
   addToDraft: (qid) => {
@@ -299,13 +334,26 @@ export const useQuanta = create<QuantaState>((set, get) => ({
     } else {
       slots.push({ qid, locked: false });
     }
-    set({ slots });
+    commitSlots(slots);
   },
 
   removeQuestion: (qid) => {
-    set({ slots: get().slots.map((s) => (s.qid === qid ? { qid: null, locked: false } : s)) });
+    commitSlots(get().slots.map((s) => (s.qid === qid ? { qid: null, locked: false } : s)));
   },
-}));
+
+  undo: () => {
+    const { past, future, slots } = get();
+    if (!past.length) return;
+    set({ slots: past[past.length - 1], past: past.slice(0, -1), future: [...future, slots] });
+  },
+
+  redo: () => {
+    const { past, future, slots } = get();
+    if (!future.length) return;
+    set({ slots: future[future.length - 1], future: future.slice(0, -1), past: [...past, slots] });
+  },
+  };
+});
 
 export function poolStats(questions: Question[], f: Filters) {
   const pool = questions.filter((q) => matches(q, f));

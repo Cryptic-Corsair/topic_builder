@@ -27,7 +27,7 @@ import { warmPreviews, usePreviewWarmStatus, type PreviewMode } from "@/componen
 import { PaperCanvas } from "@/components/quanta/paper/paper-canvas";
 import { STRATEGIES, paperNumbering } from "@/lib/assemble";
 import type { Question } from "@/lib/types";
-import { FileDown, FileText, CircleHelp, SlidersHorizontal, X, PencilRuler, Eye, Moon, Sun, Library } from "lucide-react";
+import { FileDown, FileText, CircleHelp, SlidersHorizontal, X, PencilRuler, Eye, Moon, Sun, Library, Undo2, Redo2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 
@@ -81,6 +81,10 @@ export default function Page() {
     toggleLock,
     clearSlot,
     moveSlot,
+    undo,
+    redo,
+    past,
+    future,
     strategy,
     ramp,
   } = useQuanta();
@@ -152,6 +156,28 @@ export default function Page() {
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
   }, [view]);
+
+  const canUndo = past.length > 0;
+  const canRedo = future.length > 0;
+
+  /** Phase 2 "Memory": ⌘Z / ⌘⇧Z walk the draft tape (Ctrl on Windows/Linux,
+   *  Ctrl+Y as the classic redo). Typing targets keep the browser's native
+   *  text undo — the shortcut only owns the draft. Works in BOTH modes: the
+   *  live paper in Preview re-renders the instant the tape moves. */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.metaKey || e.ctrlKey)) return;
+      const key = e.key.toLowerCase();
+      if (key !== "z" && key !== "y") return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      e.preventDefault();
+      if (key === "y" || e.shiftKey) redo();
+      else undo();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [undo, redo]);
 
   /** Paper numbering exactly as buildPaper computes it — Section A (MCQ) first. */
   const numbering = useMemo(() => paperNumbering(draftQuestions), [draftQuestions]);
@@ -286,6 +312,26 @@ export default function Page() {
           <span className="text-white font-medium">Unit {paper.unit} · {paper.fileLabel}</span>
         </div>
         <div className="flex-1" />
+        {/* draft memory — undo/redo from any mode; dimmed when the tape is empty */}
+        <div className="flex items-center rounded-md border border-white/10 overflow-hidden">
+          <button
+            onClick={undo}
+            disabled={!canUndo}
+            title={canUndo ? "Undo (⌘Z)" : "Nothing to undo"}
+            className="p-2 transition-colors text-zinc-400 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none"
+          >
+            <Undo2 size={15} />
+          </button>
+          <span className="w-px h-4 bg-white/10" />
+          <button
+            onClick={redo}
+            disabled={!canRedo}
+            title={canRedo ? "Redo (⇧⌘Z)" : "Nothing to redo"}
+            className="p-2 transition-colors text-zinc-400 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none"
+          >
+            <Redo2 size={15} />
+          </button>
+        </div>
         <button
           onClick={() => setDark((v) => !v)}
           className={dark ? "bg-white/10 text-white" : iconBtn}
@@ -328,7 +374,7 @@ export default function Page() {
       {showHelp && (
         <div className="px-5 py-2.5 border-b border-q-line bg-q-accentsoft text-[12.5px] text-q-muted leading-relaxed q-fade-in">
           Pick a strategy, set a target, hover a question to swap or pin it, drag to reorder —
-          <span className="text-q-accent"> Preview</span> shows the exact exported PDF.
+          <span className="text-q-accent"> Preview</span> shows the exact exported PDF. Wrong move? <span className="text-q-accent">⌘Z</span> takes the draft back.
         </div>
       )}
 
