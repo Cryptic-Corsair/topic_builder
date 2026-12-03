@@ -1354,6 +1354,19 @@
       "position": "before",
       "afterLine": 2,
       "sha256": "f76ccec80e0379e272b253f85461bba0b95bc3a0fd0f05599bef02f6ea19cfc4"
+     },
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q13_f14.png",
+      "page": 10,
+      "rect": [
+       207.3,
+       601.9,
+       391.9,
+       784.7
+      ],
+      "position": "after",
+      "answerArea": true,
+      "sha256": "263b086969a53ed6dd18e87ad2332dc7c8f093a8cdb8184d8de6a0fc1d61bfcd"
      }
     ],
     "subparts": [],
@@ -1369,21 +1382,7 @@
      "Explain why the book will not remain on the shelf if x > l ."
     ],
     "paraBreaks": [],
-    "figures": [
-     {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q13_f14.png",
-      "page": 10,
-      "rect": [
-       207.3,
-       601.9,
-       391.9,
-       784.7
-      ],
-      "position": "before",
-      "afterLine": 0,
-      "sha256": "263b086969a53ed6dd18e87ad2332dc7c8f093a8cdb8184d8de6a0fc1d61bfcd"
-     }
-    ],
+    "figures": [],
     "subparts": [],
     "msLabels": [
      "13(c)"

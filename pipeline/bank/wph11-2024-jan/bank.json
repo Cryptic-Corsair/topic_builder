@@ -1694,7 +1694,21 @@
        "terminal velocity."
       ],
       "paraBreaks": [],
-      "figures": []
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q15_f17.png",
+        "page": 16,
+        "rect": [
+         230.8,
+         390.4,
+         301.5,
+         446.6
+        ],
+        "position": "after",
+        "answerArea": true,
+        "sha256": "9816a7ebf204cb7725e8db42d5abae07a6326b17c14f0da56c72124e428b25eb"
+       }
+      ]
      },
      {
       "label": "ii",
@@ -1714,21 +1728,7 @@
        3,
        4
       ],
-      "figures": [
-       {
-        "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q15_f17.png",
-        "page": 16,
-        "rect": [
-         230.8,
-         390.4,
-         301.5,
-         446.6
-        ],
-        "position": "before",
-        "afterLine": 0,
-        "sha256": "9816a7ebf204cb7725e8db42d5abae07a6326b17c14f0da56c72124e428b25eb"
-       }
-      ]
+      "figures": []
      }
     ],
     "msLabels": [

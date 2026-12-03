@@ -2336,7 +2336,21 @@
      "Complete the free-body force diagram to show all the forces acting on the engine."
     ],
     "paraBreaks": [],
-    "figures": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2022-oct/figures/Q18_f17.png",
+      "page": 22,
+      "rect": [
+       237.3,
+       322.1,
+       356.4,
+       486.5
+      ],
+      "position": "after",
+      "answerArea": true,
+      "sha256": "ab89346afab9af607a61890f89a351fab6f2a44ed28f4c07ae2438b9b77581e2"
+     }
+    ],
     "subparts": [],
     "msLabels": [
      "18(a)"
@@ -2355,21 +2369,7 @@
     "paraBreaks": [
      2
     ],
-    "figures": [
-     {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2022-oct/figures/Q18_f17.png",
-      "page": 22,
-      "rect": [
-       237.3,
-       322.1,
-       356.4,
-       486.5
-      ],
-      "position": "before",
-      "afterLine": 0,
-      "sha256": "ab89346afab9af607a61890f89a351fab6f2a44ed28f4c07ae2438b9b77581e2"
-     }
-    ],
+    "figures": [],
     "subparts": [],
     "msLabels": [
      "18(b)"

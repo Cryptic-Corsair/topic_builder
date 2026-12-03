@@ -46,10 +46,10 @@ function figureSize(f: { path: string; rect?: number[] | null }, maxW: number, m
 
 function figBlock(f: Figure, maxW: number, maxH: number): Block | null {
   const { dw, dh, x, vec } = figureSize(f, maxW, maxH);
-  if (vec) return { kind: "fig", path: f.path, dw, dh, x, h: FIG_PAD_TOP + dh + FIG_PAD_BOTTOM };
+  if (vec) return { kind: "fig", path: f.path, dw, dh, x, vec: true, answerArea: (f as Figure).answerArea, h: FIG_PAD_TOP + dh + FIG_PAD_BOTTOM };
   const credit = (f as Figure).credit;
   const creditH = credit ? CREDIT_RISE - 2 + 6 : 0;
-  return { kind: "fig", path: f.path, dw, dh, x, credit, h: FIG_PAD_TOP + dh + creditH + FIG_PAD_BOTTOM };
+  return { kind: "fig", path: f.path, dw, dh, x, credit, answerArea: (f as Figure).answerArea, h: FIG_PAD_TOP + dh + creditH + FIG_PAD_BOTTOM };
 }
 
 /** A stored line that is exactly '(n)' is marks metadata that slipped past
@@ -94,6 +94,15 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
     return f.afterLine >= end;
   });
 
+  // answer-area figures ("Sketch on the axes below", "Complete the free-body
+  // diagram") ARE the part's answer space: the real booklet prints them after
+  // the (N) marks line and omits the dotted rows for that part (pdf.ts twin)
+  const marks = part.marks ?? 0;
+  const hasSubs = "subparts" in part ? (part as Part).subparts.length > 0 : false;
+  const aaFigs = trailing.filter((f) => f.answerArea);
+  const aaHere = aaFigs.length > 0 && marks > 0 && !hasSubs && !!label;
+  const flowTrailing = aaHere ? trailing.filter((f) => !f.answerArea) : trailing;
+
   if (label) {
     for (const f of leading) {
       const b = figBlock(f, figW, maxFigH);
@@ -114,20 +123,32 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
       blocks.push({ ...paraBlock(body[i], labelX, TEXT_RIGHT - labelX, { paraPad: i > 0 ? paraAt(i) : 0 }), run: unitId });
     }
   }
-  for (const f of trailing) {
+  for (const f of flowTrailing) {
     const b = figBlock(f, figW, maxFigH);
     if (b) blocks.push({ ...b, run: unitId });
   }
 
-  const marks = part.marks ?? 0;
-  const hasSubs = "subparts" in part ? (part as Part).subparts.length > 0 : false;
   if (marks > 0 && !hasSubs) {
     if (label) blocks.push({ kind: "marks", n: marks, h: 14, run: unitId });
-    const rows = Math.min(16, Math.max(3, marks * 2)) + tailLabels.length;
-    blocks.push({
-      kind: "answer", labels: tailLabels, extra: rows - tailLabels.length, x: labelX,
-      h: answerH(rows), splittable: true,
-    });
+    if (aaHere) {
+      // (N) then the answer-space figure(s); no dotted rows (real booklet)
+      for (const f of aaFigs) {
+        const b = figBlock(f, figW, maxFigH);
+        if (b) blocks.push({ ...b, run: unitId });
+      }
+      if (tailLabels.length) {
+        blocks.push({
+          kind: "answer", labels: tailLabels, extra: 0, x: labelX,
+          h: answerH(tailLabels.length), splittable: false,
+        });
+      }
+    } else {
+      const rows = Math.min(16, Math.max(3, marks * 2)) + tailLabels.length;
+      blocks.push({
+        kind: "answer", labels: tailLabels, extra: rows - tailLabels.length, x: labelX,
+        h: answerH(rows), splittable: true,
+      });
+    }
   } else if (tailLabels.length) {
     blocks.push({
       kind: "answer", labels: tailLabels, extra: 0, x: labelX,
@@ -180,6 +201,7 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
 
   const stemWords = tokenizeBold(stemLines[0] ?? "", false);
   const atomic = q.type === "mcq" || merge;
+  const placedFigs = new Set<object>();
 
   /* shared-stem MCQs: centered bold header, context paragraphs, question line */
   const INTRO_RE = /^The information below is for use in this question\.$/;
@@ -221,16 +243,32 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
     });
     for (const f of stemFigs) {
       if (f.position === "before" && (f.afterLine === 0 || (f.afterLine == null && stemLines.length <= 1))) {
+        placedFigs.add(f);
         const b = figBlock(f, figW, 430);
         if (b) blocks.unshift({ ...b, glueNext: !atomic });
       }
     }
     for (let i = 1; i < stemLines.length; i++) {
       for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
+        placedFigs.add(f);
         const b = figBlock(f, figW, 430);
         if (b) blocks.push({ ...b, glueNext: !atomic });
       }
       blocks.push(paraBlock(stemLines[i], stemWrap, TEXT_RIGHT - stemWrap, { paraPad: stemParaAt(i) }));
+    }
+    // figures anchored past the body — their anchor line was a stripped tail
+    // label (2024-oct Q11's scaled-drawing grid) — print after the body text,
+    // before the marks line. Strict: only a TRUE merge with a stripped label
+    // row, at exactly the first-stripped index — deeper beyond-body anchors
+    // stay unplaced so the guardrails keep throwing on vanished figures.
+    if (merge && mergedTail.length > 0) {
+      for (const f of stemFigs) {
+        if (!placedFigs.has(f) && f.afterLine != null && f.afterLine === stemLines.length) {
+          placedFigs.add(f);
+          const b = figBlock(f, figW, 430);
+          if (b) blocks.push({ ...b, glueNext: !atomic });
+        }
+      }
     }
     // merged unlabeled questions print the right-set '(N)' marks line after
     // the last text line, exactly like the real booklet and pdf.ts (2020-jan
@@ -240,6 +278,7 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
     }
     for (const f of stemFigs) {
       if (f.afterLine == null && !(f.position === "before" && stemLines.length <= 1)) {
+        placedFigs.add(f);
         const b = figBlock(f, figW, 430);
         if (b) blocks.push({ ...b, glueNext: !atomic });
       }

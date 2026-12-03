@@ -25,6 +25,19 @@ TOTAL_RE = re.compile(r"\(Total for Question (\d+) = (\d+) marks?\)")
 DOTS_RE = re.compile(r"\.{6,}")
 PART_RE = re.compile(r"^(\*?)\(([a-h])\)\s*")
 SUB_RE = re.compile(r"^(\*?)\(([ivx]{1,4})\)\s*")
+
+# "Sketch on the axes below", "Complete the free-body diagram", "Plot a
+# graph" — the part whose answer space is a FIGURE the student draws on.
+# The real booklet prints that figure after the (N) marks line INSTEAD of
+# dotted answer rows (2020-jan Q13b, 2021-jan Q18a, 2025-jun Q20b ...).
+# IMPERATIVE only: the instruction starts its sentence. Declarative
+# descriptions ("The student used his measurements to plot the graph of
+# v against d2 shown below.") are CONTENT figures — never answer areas.
+SKETCH_RE = re.compile(
+    r"(?:^|(?<=[.!?])\s+)sketch\b[^.!?]{0,90}\b(axes|diagram|graph|grid)\b"
+    r"|(?:^|(?<=[.!?])\s+)complete\b[^.!?]{0,90}\b(axes|diagram|graph|grid)\b"
+    r"|(?:^|(?<=[.!?])\s+)(?:plot|draw)\b[^.!?]{0,90}\b(axes|diagram|graph|grid)\b",
+    re.I)
 MARK_TOK_RE = re.compile(r"^\((\d+)\)$")
 OPT_LETTER_RE = re.compile(r"^([A-D])(?:\s+|\s*\|\s*)(.*)$")
 SHARED_RE = re.compile(r"^Questions (\d+) (?:and|to) (\d+) refer to the information below", re.I)
@@ -845,6 +858,7 @@ def _anchor_figures(q: Question, seg: List[Row]):
     if not q.stem_figures:
         return
     owner_of_row = {}
+    label_rows = set()
     for r in seg:
         owner_of_row[id(r)] = None
     cur = "stem"
@@ -858,6 +872,7 @@ def _anchor_figures(q: Question, seg: List[Row]):
                 part_ix += 1
                 sub_ix = -1
                 cur = f"part#{part_ix}"
+                label_rows.add(id(r))
                 # _parse_parts also creates a subpart when the label is
                 # EMBEDDED in the part row ('(a) (i) State what is meant
                 # by equilibrium.') — mirror it or every owner after this
@@ -870,6 +885,7 @@ def _anchor_figures(q: Question, seg: List[Row]):
             elif sm and part_ix >= 0:
                 sub_ix += 1
                 cur = f"part#{part_ix}sub#{sub_ix}"
+                label_rows.add(id(r))
         owner_of_row[id(r)] = cur
 
     q.figures = list(q.stem_figures)
@@ -882,6 +898,29 @@ def _anchor_figures(q: Question, seg: List[Row]):
                 break
         if after_row is not None:
             owner = owner_of_row.get(id(after_row), "stem")
+            # answer-area rule: a figure sitting immediately above a NEW
+            # part/subpart label belongs to the PREVIOUS owner when that
+            # owner's text instructs sketching/completing ("sketch on the
+            # axes below", "complete the free-body diagram") — the real
+            # booklet prints the figure after the (N) marks line INSTEAD
+            # of dotted answer rows. Without this the axes/graph drifts
+            # into the next part (2020-jan Q13 f14 → (c), 2021-jan Q18
+            # f16 → (b), 2025-jun Q20 f29 → (c) ...).
+            if id(after_row) in label_rows:
+                prev_owner = None
+                for r in seg:
+                    if (r.page, r.y0) > (fp, fy):
+                        break
+                    prev_owner = owner_of_row.get(id(r), prev_owner)
+                if prev_owner and prev_owner != owner:
+                    plines = _owner_lines(q, prev_owner) or []
+                    joined = " ".join(_norm_line(l) for l in plines)
+                    if SKETCH_RE.search(joined):
+                        f["owner"] = prev_owner
+                        f["position"] = "after"
+                        f["answerArea"] = True
+                        f.pop("afterLine", None)
+                        continue
             f["owner"] = owner
             f["position"] = "before"
             lines = _owner_lines(q, owner)

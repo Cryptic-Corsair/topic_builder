@@ -17,6 +17,10 @@ export interface Figure {
    *  renderer and E2E gate can all prove the served file is byte-identical
    *  to the one the pipeline extracted. */
   sha256?: string;
+  /** the figure IS the part's answer space ("sketch on the axes below",
+   *  "complete the free-body diagram") — real papers print it after the
+   *  (N) marks line INSTEAD of dotted answer rows. */
+  answerArea?: boolean;
 }
 
 export interface MarkingPoint {
