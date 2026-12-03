@@ -538,7 +538,7 @@ const CREDIT_RIGHT = 490.4;  // photo credit right-align stop (measured, all sou
  *    one column; the crops already carry it) drawn at their source x. */
 type GridSpec = { x0: number; w: number; h: number; pitch: number; border: number; major: number; majorEvery: number; minor: number; grey: number };
 const VECTOR_GRIDS: Record<string, GridSpec> = {
-  "/figures/2024-oct/Q11_f12.png": { x0: 155.9, w: 283.5, h: 396.9, pitch: 5.67, border: 1.5, major: 1.0, majorEvery: 5, minor: 0.5, grey: 0.74 },
+  "/figures/2024-oct/Q11_f11.png": { x0: 155.9, w: 283.5, h: 396.9, pitch: 5.67, border: 1.5, major: 1.0, majorEvery: 5, minor: 0.5, grey: 0.74 },
 };
 /** legacy fallback for records built before pipeline v2.1 captured credits
  *  as data — the bank now carries `credit` on every photo figure */
@@ -547,7 +547,7 @@ const CREDIT_TEXTS: Record<string, string> = {
   "/figures/2024-jun/Q12_f8.png": "(Source: © Doug Allan / Science Photo Library)",
   "/figures/2024-oct/Q4_f3.png": "(Source: © zefart/Getty Images)",
   "/figures/2025-jan/Q13_f12.png": "(Source: adapted from © Presse03)",
-  "/figures/2025-jan/Q18_f20.png": "(Source: adapted from © PJF Military Collection/Alamy Stock Photo)",
+  "/figures/2025-jan/Q18_f19.png": "(Source: adapted from © PJF Military Collection/Alamy Stock Photo)",
   "/figures/2025-jun/Q18_f23.png": "(Source: © f9photos/Getty Images)",
 };
 
@@ -598,6 +598,13 @@ function figureBlock(f: { path: string; credit?: string }, assets: Map<string, A
   return figBlock(f, assets, rects, maxW, maxH);
 }
 
+/** A stored line that is exactly '(n)' is marks metadata that slipped past
+ *  the pipeline's marks-cell rule — drop it defensively (the QA gate keeps
+ *  the bank clean; this guards renders of stale payloads). */
+const MARKS_LINE_RE = /^\*?\(\d+\)$/;
+const dropMarksLines = (lines: string[]): string[] =>
+  lines.filter((l) => !MARKS_LINE_RE.test(l.trim()));
+
 function paraBlock(text: string, x: number, w: number, fonts: Fonts, opts: Partial<{ size: number; font: FKey; lh: number; paraPad: number }> = {}): Block {
   const size = opts.size ?? BODY;
   const lh = opts.lh ?? LH;
@@ -643,7 +650,7 @@ function planPart(
   const figs = part.figures ?? [];
   const paraAt = (i: number) => ((part as Part).paraBreaks ?? []).includes(i) ? PARA_GAP : 0;
 
-  const raw = (part.lines ?? []).map((l) => scrubStem(sanitize(l)));
+  const raw = dropMarksLines((part.lines ?? []).map((l) => scrubStem(sanitize(l))));
   const tailLabels: AnsLabel[] = [];
   let end = raw.length;
   while (end > 1 && tailLabels.length < 4) {
@@ -730,7 +737,7 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
   const qId = `q${num}`;
   const figW = DOT_X1 - DOT_X0;
 
-  let stemLines = (q.stem?.lines ?? []).map((l) => scrubStem(sanitize(l)));
+  let stemLines = dropMarksLines((q.stem?.lines ?? []).map((l) => scrubStem(sanitize(l))));
   let stemFigs: Array<{ path: string; rect?: number[] | null; position?: string; afterLine?: number | null; credit?: string }> = q.stem?.figures ?? [];
   // paragraph breaks: stem lines carry them directly; merged unlabeled parts
   // carry them on the part (line indices survive the tail-label strip)
@@ -746,7 +753,7 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
   let mergedTail: AnsLabel[] = [];
   let mergedMarks = 0;
   if (merge) {
-    const raw = (first.lines ?? []).map((l) => scrubStem(sanitize(l)));
+    const raw = dropMarksLines((first.lines ?? []).map((l) => scrubStem(sanitize(l))));
     let end = raw.length;
     while (end > 1 && mergedTail.length < 4) {
       const cand = isLabelLine(raw[end - 1]);
@@ -835,6 +842,13 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
         if (b) blocks.push({ ...b, glueNext: !atomic });
       }
       blocks.push(paraBlock(stemLines[i], stemWrap, TEXT_RIGHT - stemWrap, fonts, { paraPad: stemParaAt(i) }));
+    }
+    // merged unlabeled questions print the right-set '(N)' marks line after
+    // the last text line, exactly like the real booklet (2020-jan Q11: the
+    // (5) sits between '...would expect to obtain.' and the answer axes) —
+    // labelled parts push theirs inside planPart
+    if (merge && mergedMarks > 0) {
+      blocks.push({ kind: "marks", n: mergedMarks, h: 14 });
     }
     // unanchored stem figures print after the stem text (C4 order rule)
     for (const f of stemFigs) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useState } from "react";
-import type { Question, Figure, Slot, MsRow } from "@/lib/types";
+import type { Question, Figure, Part, SubPart, Slot, MsRow } from "@/lib/types";
 import { Pin, PinOff, RefreshCw, X, Eye, EyeOff, GripVertical, Plus } from "lucide-react";
 
 const DIFF_DOT: Record<string, string> = {
@@ -11,6 +11,115 @@ const DIFF_DOT: Record<string, string> = {
 };
 
 const DIFF_LABEL: Record<string, string> = { easy: "Easy", medium: "Medium", hard: "Hard" };
+
+/* ── portion model ──────────────────────────────────────────────────────
+ * Real Edexcel papers typeset questions as PORTIONS: sentence groups set
+ * 24pt baseline-to-baseline instead of 14pt, figures interleaved between
+ * them. The pipeline stores wrapped source lines + paraBreaks + figure
+ * anchors; this module rebuilds the portion structure so cards render the
+ * same rhythm the paper engines (pdf.ts / qp-plan.ts) do — one flowing
+ * paragraph per portion, figures at their anchored reading position, and
+ * the paragraph gap between portions. */
+
+interface Portion {
+  /** joined flowing text of the portion ("" for figure-only cuts) */
+  text: string;
+  /** source line index this portion starts at (for anchors) */
+  start: number;
+  /** pipe-joined figure-label row (rendered as a flex row, never joined) */
+  pipe: boolean;
+  /** anchored figures rendering immediately before this portion */
+  figsBefore: Figure[];
+}
+
+interface PortionFlow {
+  leading: Figure[];
+  portions: Portion[];
+  trailing: Figure[];
+}
+
+const MARKS_LINE = /^\*?\(\d+\)$/;
+
+function buildFlow(lines: string[], paraBreaks: number[] | undefined, figures: Figure[] | undefined): PortionFlow {
+  const ls = (lines ?? []).filter((l) => !MARKS_LINE.test(l.trim()));
+  const figs = figures ?? [];
+  const n = ls.length;
+  const leading: Figure[] = [];
+  const trailing: Figure[] = [];
+  const anchors = new Map<number, Figure[]>();
+  for (const f of figs) {
+    const al = f.afterLine;
+    if (f.position === "before" && (al == null || al === 0)) {
+      leading.push(f); // introduces the container — never leaves the first line
+    } else if (al == null || al >= n) {
+      trailing.push(f); // after everything the container says
+    } else if (al <= 0) {
+      leading.push(f);
+    } else {
+      const bucket = anchors.get(al) ?? [];
+      bucket.push(f);
+      anchors.set(al, bucket);
+    }
+  }
+  // portion starts: 0, every paraBreak, every anchor line (a mid-portion
+  // anchor splits the portion — the source put a figure there)
+  const starts = new Set<number>([0]);
+  for (const i of paraBreaks ?? []) if (i > 0 && i < n) starts.add(i);
+  for (const i of anchors.keys()) starts.add(i);
+  const ordered = [...starts].sort((a, b) => a - b);
+  const portions: Portion[] = [];
+  for (let k = 0; k < ordered.length; k++) {
+    const s = ordered[k];
+    const e = k + 1 < ordered.length ? ordered[k + 1] : n;
+    const slice = ls.slice(s, e);
+    const pipe = slice.length === 1 && slice[0].includes(" | ") && !/[.?]$/.test(slice[0].trim());
+    portions.push({
+      text: pipe ? slice[0] : slice.join(" ").trim(),
+      start: s,
+      pipe,
+      figsBefore: anchors.get(s) ?? [],
+    });
+  }
+  return { leading, portions, trailing };
+}
+
+/* ── figure rendering — faithful mini-paper geometry ────────────────────
+ * The crop's source rect is the exact placement the real booklet used:
+ * width proportional to the paper's text column, left offset proportional
+ * to the source x. Cards render the same composition at card scale, so a
+ * composite band (two photos + labels) stays ONE figure at true scale. */
+
+const PAPER_COLUMN_W = 510.3; // DOT_X0..DOT_X1, paper-layout contract
+const PAPER_COLUMN_X0 = 42.5;
+
+function CardFigure({ f, alt, compact }: { f: Figure; alt: string; compact?: boolean }) {
+  const rect = f.rect;
+  const hasRect = Array.isArray(rect) && rect.length === 4 && rect[2] > rect[0] && rect[3] > rect[1];
+  const style: React.CSSProperties = {};
+  if (hasRect) {
+    const dw = rect![2] - rect![0];
+    const wPct = Math.min(100, (dw / PAPER_COLUMN_W) * 100);
+    const lPct = Math.max(0, Math.min(100 - wPct, ((rect![0] - PAPER_COLUMN_X0) / PAPER_COLUMN_W) * 100));
+    style.width = `${wPct.toFixed(2)}%`;
+    if (lPct > 0.5) style.marginLeft = `${lPct.toFixed(2)}%`;
+  }
+  return (
+    <div className={`flex flex-col ${compact ? "my-2" : "my-2.5"}`}>
+      <img
+        src={f.path}
+        alt={alt}
+        style={style}
+        className={`q-fig h-auto max-w-full ${compact ? "max-h-44" : "max-h-64"} rounded-[3px] self-start`}
+        loading="lazy"
+      />
+      {f.credit && (
+        <div className="text-[10px] italic text-q-faint mt-1" style={{ fontFamily: "var(--font-source-serif)" }}>
+          <RichText text={f.credit} />
+        </div>
+      )}
+    </div>
+  );
+}
 
 /** Renders extracted text with ^{sup} and _{sub} markers. */
 export function RichText({ text, className }: { text: string; className?: string }) {
@@ -29,107 +138,148 @@ export function RichText({ text, className }: { text: string; className?: string
   return <span className={className}>{parts}</span>;
 }
 
-function FigureBlock({ figs, alt, compact = false }: { figs: Figure[]; alt: string; compact?: boolean }) {
-  if (!figs?.length) return null;
+/** Portion flow rendered as faithful mini-paper text: one <p> per portion,
+ * paragraph gap between portions, figures at their anchored positions. */
+function FlowText({ flow, alt, compact, indent }: { flow: PortionFlow; alt: string; compact?: boolean; indent?: string }) {
+  const t = compact ? "text-[12px]" : "text-[13.5px]";
+  const serif = { fontFamily: "var(--font-source-serif)" };
   return (
     <>
-      {figs.map((f, i) => (
-        <img
-          key={i}
-          src={f.path}
-          alt={`${alt} (figure ${i + 1})`}
-          className={`q-fig ${compact ? "my-1.5 max-h-32" : "my-2.5 max-h-48"} mx-auto w-auto max-w-full rounded-[3px]`}
-          loading="lazy"
-        />
+      {flow.leading.map((f, i) => (
+        <CardFigure key={`ld${i}`} f={f} alt={alt} compact={compact} />
+      ))}
+      {flow.portions.map((p, i) => (
+        <Fragment key={`p${i}`}>
+          {p.figsBefore.map((f, j) => (
+            <CardFigure key={`a${i}-${j}`} f={f} alt={alt} compact={compact} />
+          ))}
+          {p.text && (
+            p.pipe ? (
+              <div className={`flex flex-wrap gap-x-6 ${i > 0 ? "mt-1.5" : ""} mb-1 ${indent ?? ""}`}>
+                {p.text.split(" | ").map((cell, ci) => (
+                  <span key={ci} className={`${t} text-q-ink`} style={serif}>
+                    <RichText text={cell.trim()} />
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p
+                className={`${t} text-q-ink leading-relaxed ${i > 0 ? "mt-[0.65em]" : ""} mb-0 ${indent ?? ""}`}
+                style={serif}
+              >
+                <RichText text={p.text} />
+              </p>
+            )
+          )}
+        </Fragment>
+      ))}
+      {flow.trailing.map((f, i) => (
+        <CardFigure key={`tl${i}`} f={f} alt={alt} compact={compact} />
       ))}
     </>
   );
 }
 
-/** Full question content — stem with figures interleaved at their anchored
- *  positions, parts with subparts, MCQ options. Shared verbatim by the draft
- *  slots and the question bank (compact) so both show the question exactly
- *  as it reads, diagrams included. No outer padding — callers own that. */
+/** Right-aligned marks tag — the '(N)' cell the real paper sets at the right
+ * margin under the question/part text it belongs to. */
+function MarksTag({ n, t, serif }: { n: number; t: string; serif: React.CSSProperties }) {
+  return (
+    <span className={`${t} text-q-ink/80 shrink-0`} style={serif}>
+      ({n})
+    </span>
+  );
+}
+
+/** Full question content — portion-structured like the real paper: stem
+ * portions with figures at their anchored reading positions, part label rows
+ * with right-aligned marks, MCQ options grid. Shared verbatim by the draft
+ * slots and the question bank (compact) so both show the question exactly
+ * as it reads, diagrams included. No outer padding — callers own that. */
 export function QuestionBody({ q, alt, compact = false }: { q: Question; alt: string; compact?: boolean }) {
   const t = compact ? "text-[12px]" : "text-[13.5px]";
   const indent = compact ? "ml-4" : "ml-5";
   const serif = { fontFamily: "var(--font-source-serif)" };
 
+  // merged unlabeled questions (2020-jan Q11 class): the single part IS the
+  // stem — its flow renders at stem position and its marks ride the end
+  const first = q.parts[0];
+  const merged = (q.stem?.lines ?? []).length === 0 && q.parts.length === 1 && first && !first.label;
+  const stemFlow = merged
+    ? buildFlow(first.lines, first.paraBreaks, [
+        ...(q.stem?.figures ?? []),
+        ...(first.figures ?? []),
+      ])
+    : buildFlow(q.stem?.lines, q.stem?.paraBreaks, q.stem?.figures);
+
   return (
     <div>
-      {/* stem lines with figures interleaved at their anchored positions */}
-      {q.stem.lines.map((line, i) => (
-        <Fragment key={`sl${i}`}>
-          <FigureBlock figs={q.stem.figures?.filter((f) => f.afterLine === i)} alt={alt} compact={compact} />
-          <p className={`${t} leading-relaxed text-q-ink mb-0.5`} style={serif}>
-            <RichText text={line} />
-          </p>
-        </Fragment>
-      ))}
-      <FigureBlock figs={q.stem.figures?.filter((f) => f.afterLine == null)} alt={alt} compact={compact} />
+      <FlowText
+        flow={merged ? { leading: stemFlow.leading, portions: stemFlow.portions, trailing: [] } : stemFlow}
+        alt={alt}
+        compact={compact}
+      />
 
-      {/* parts */}
-      {q.parts.map((p, i) => (
-        <div key={i} className={p.label ? "mt-2.5" : ""}>
-          {p.label && (
-            <div className="flex items-baseline gap-2">
-              <span className={`${t} font-semibold text-q-ink`} style={serif}>
-                ({p.label}){p.qwc && "*"}
-                {p.marks != null && (
-                  <span className="text-q-faint font-normal text-[11px] ml-1.5">{p.marks}</span>
-                )}
-              </span>
-            </div>
-          )}
-          {p.figures?.filter((f) => f.position === "before"
-            && (f.afterLine == null || f.afterLine === 0)).length ? (
-            <FigureBlock figs={p.figures.filter((f) => f.position === "before"
-              && (f.afterLine == null || f.afterLine === 0))} alt={alt} compact={compact} />
-          ) : null}
-          {p.lines.map((line, j) => (
-            <Fragment key={`pl${i}-${j}`}>
-              <FigureBlock figs={p.figures?.filter((f) => f.afterLine === j && j > 0)} alt={alt} compact={compact} />
-              {line.includes(" | ") && !/[.?]$/.test(line.trim()) ? (
-                <div className={`flex flex-wrap gap-x-8 mb-1 ${indent}`}>
-                  {line.split(" | ").map((cell, ci) => (
-                    <span key={ci} className={`${t} text-q-ink`} style={serif}>
-                      <RichText text={cell.trim()} />
-                    </span>
-                  ))}
-                </div>
-              ) : (
-                <p className={`${t} leading-relaxed text-q-ink mb-0.5 ${indent}`} style={serif}>
-                  <RichText text={line} />
-                </p>
-              )}
-            </Fragment>
-          ))}
-          {p.figures?.filter((f) => f.position !== "before" && f.afterLine == null).length ? (
-            <FigureBlock figs={p.figures.filter((f) => f.position !== "before" && f.afterLine == null)} alt={alt} compact={compact} />
-          ) : null}
-          {p.subparts.map((sp, j) => (
-            <div key={j} className={indent}>
-              <div className="flex items-baseline gap-2 mt-1">
-                <span className={`${t} text-q-ink/90`} style={serif}>
-                  ({sp.label})
-                  {sp.marks != null && (
-                    <span className="text-q-faint text-[11px] ml-1.5">{sp.marks}</span>
-                  )}
-                </span>
-              </div>
-              <FigureBlock figs={sp.figures?.filter((f) => f.afterLine == null || f.afterLine === 0)} alt={alt} compact={compact} />
-              {sp.lines.map((line, k2) => (
-                <Fragment key={`sp${i}-${j}-${k2}`}>
-                  <FigureBlock figs={sp.figures?.filter((f) => f.afterLine === k2 && k2 > 0)} alt={alt} compact={compact} />
-                  <p className={`${t} leading-relaxed text-q-ink mb-0.5 ${indent}`} style={serif}>
-                    <RichText text={line} />
-                  </p>
-                </Fragment>
-              ))}
-            </div>
-          ))}
+      {/* merged question marks — right-set like the paper's (5), which sits
+       * between the last text line and the trailing answer-area figure */}
+      {merged && first.marks != null && first.marks > 0 && (
+        <div className="flex justify-end mt-1.5">
+          <MarksTag n={first.marks} t={t} serif={serif} />
         </div>
+      )}
+
+      {/* merged trailing figures (answer-area axes/graphs) follow the marks */}
+      {merged && stemFlow.trailing.map((f, i) => (
+        <CardFigure key={`mt${i}`} f={f} alt={alt} compact={compact} />
       ))}
+
+      {/* parts (merged questions already rendered their only part as stem).
+       * Leading figures render BEFORE the label row — the paper prints
+       * 'photographs above' cases with the figure above the '(a)' line. */}
+      {(merged ? [] : q.parts).map((p, i) => {
+        const flow = buildFlow(p.lines, p.paraBreaks, p.figures);
+        return (
+          <div key={i} className={i > 0 || p.label ? "mt-3" : ""}>
+            {flow.leading.map((f, j) => (
+              <CardFigure key={`pl${i}-${j}`} f={f} alt={alt} compact={compact} />
+            ))}
+            {p.label && (
+              <div className="flex items-baseline gap-2">
+                <span className={`${t} font-semibold text-q-ink`} style={serif}>
+                  {p.qwc ? "*" : ""}({p.label})
+                </span>
+                <span className="flex-1" />
+                {p.marks != null && !p.subparts.length && (
+                  <MarksTag n={p.marks} t={t} serif={serif} />
+                )}
+              </div>
+            )}
+            <FlowText flow={{ leading: [], portions: flow.portions, trailing: flow.trailing }} alt={alt} compact={compact} />
+            {!p.label && p.marks != null && p.marks > 0 && !p.subparts.length && (
+              <div className="flex justify-end mt-1.5">
+                <MarksTag n={p.marks} t={t} serif={serif} />
+              </div>
+            )}
+            {p.subparts.map((sp, j) => {
+              const sflow = buildFlow(sp.lines, sp.paraBreaks, sp.figures);
+              return (
+                <div key={j} className={`${indent} ${j > 0 ? "mt-2.5" : "mt-2"}`}>
+                  {sflow.leading.map((f, k) => (
+                    <CardFigure key={`sl${i}-${j}-${k}`} f={f} alt={alt} compact={compact} />
+                  ))}
+                  <div className="flex items-baseline gap-2">
+                    <span className={`${t} text-q-ink/90`} style={serif}>
+                      ({sp.label})
+                    </span>
+                    <span className="flex-1" />
+                    {sp.marks != null && <MarksTag n={sp.marks} t={t} serif={serif} />}
+                  </div>
+                  <FlowText flow={{ leading: [], portions: sflow.portions, trailing: sflow.trailing }} alt={alt} compact={compact} />
+                </div>
+              );
+            })}
+          </div>
+        );
+      })}
 
       {/* MCQ options */}
       {q.type === "mcq" && q.options.length === 4 && (
@@ -153,7 +303,9 @@ export function QuestionBody({ q, alt, compact = false }: { q: Question; alt: st
         </div>
       )}
       {q.type === "mcq" && q.optionsFigure && (
-        <img src={q.optionsFigure.path} alt={`Options for question ${q.number}, ${q.session}`} className={`q-fig mt-2.5 mx-auto ${compact ? "max-h-32" : "max-h-48"} w-auto max-w-full rounded-[3px]`} loading="lazy" />
+        <div className={compact ? "my-2" : "my-2.5"}>
+          <CardFigure f={q.optionsFigure} alt={`Options for question ${q.number}, ${q.session}`} compact={compact} />
+        </div>
       )}
     </div>
   );

@@ -19,7 +19,7 @@ import type { AnsLabel, Block } from "./paper-blocks";
 /* the vector-grid figure (scaled-drawing lattice) redrawn as hairlines */
 interface GridSpec { x0: number; w: number; h: number; pitch: number; border: number; major: number; majorEvery: number; minor: number }
 const VECTOR_GRIDS: Record<string, GridSpec> = {
-  "/figures/2024-oct/Q11_f12.png": { x0: 155.9, w: 283.5, h: 396.9, pitch: 5.67, border: 1.5, major: 1.0, majorEvery: 5, minor: 0.5 },
+  "/figures/2024-oct/Q11_f11.png": { x0: 155.9, w: 283.5, h: 396.9, pitch: 5.67, border: 1.5, major: 1.0, majorEvery: 5, minor: 0.5 },
 };
 
 function figureSize(f: { path: string; rect?: number[] | null }, maxW: number, maxH: number): { dw: number; dh: number; x: number; vec?: GridSpec } {
@@ -52,6 +52,12 @@ function figBlock(f: Figure, maxW: number, maxH: number): Block | null {
   return { kind: "fig", path: f.path, dw, dh, x, credit, h: FIG_PAD_TOP + dh + creditH + FIG_PAD_BOTTOM };
 }
 
+/** A stored line that is exactly '(n)' is marks metadata that slipped past
+ *  the pipeline's marks-cell rule — drop it defensively (mirrors pdf.ts). */
+const MARKS_LINE_RE = /^\*?\(\d+\)$/;
+const dropMarksLines = (lines: string[]): string[] =>
+  lines.filter((l) => !MARKS_LINE_RE.test(l.trim()));
+
 function paraBlock(text: string, x: number, w: number, opts: Partial<{ paraPad: number }> = {}): Block {
   return {
     kind: "para", words: tokenizeBold(text, false), x, w,
@@ -69,7 +75,7 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
   const figs = part.figures ?? [];
   const paraAt = (i: number) => ((part as Part).paraBreaks ?? []).includes(i) ? PARA_GAP : 0;
 
-  const raw = (part.lines ?? []).map((l) => scrubStem(sanitize(l)));
+  const raw = dropMarksLines((part.lines ?? []).map((l) => scrubStem(sanitize(l))));
   const tailLabels: AnsLabel[] = [];
   let end = raw.length;
   while (end > 1 && tailLabels.length < 4) {
@@ -146,7 +152,7 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
   const qId = `q${num}`;
   const figW = DOT_X1 - DOT_X0;
 
-  let stemLines = (q.stem?.lines ?? []).map((l) => scrubStem(sanitize(l)));
+  let stemLines = dropMarksLines((q.stem?.lines ?? []).map((l) => scrubStem(sanitize(l))));
   let stemFigs: Figure[] = q.stem?.figures ?? [];
   let paraBreaks: number[] = q.stem?.paraBreaks ?? [];
   let stemParaAt = (i: number) => (paraBreaks.includes(i) ? PARA_GAP : 0);
@@ -157,7 +163,7 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
   let mergedTail: AnsLabel[] = [];
   let mergedMarks = 0;
   if (merge) {
-    const raw = (first.lines ?? []).map((l) => scrubStem(sanitize(l)));
+    const raw = dropMarksLines((first.lines ?? []).map((l) => scrubStem(sanitize(l))));
     let end = raw.length;
     while (end > 1 && mergedTail.length < 4) {
       const cand = isLabelLine(raw[end - 1]);
@@ -225,6 +231,12 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
         if (b) blocks.push({ ...b, glueNext: !atomic });
       }
       blocks.push(paraBlock(stemLines[i], stemWrap, TEXT_RIGHT - stemWrap, { paraPad: stemParaAt(i) }));
+    }
+    // merged unlabeled questions print the right-set '(N)' marks line after
+    // the last text line, exactly like the real booklet and pdf.ts (2020-jan
+    // Q11: the (5) sits between '...would expect to obtain.' and the axes)
+    if (merge && mergedMarks > 0) {
+      blocks.push({ kind: "marks", n: mergedMarks, h: 14 });
     }
     for (const f of stemFigs) {
       if (f.afterLine == null && !(f.position === "before" && stemLines.length <= 1)) {
