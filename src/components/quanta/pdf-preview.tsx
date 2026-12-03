@@ -11,7 +11,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FileDown, Loader2, Maximize2, RefreshCw } from "lucide-react";
+import { Eye, Loader2, Maximize2, RefreshCw } from "lucide-react";
 
 export type PreviewMode = "qp" | "ms";
 
@@ -38,6 +38,14 @@ const PT_H = 841.89;
  *  itself changes. Small LRU so long sessions don't accumulate memory. */
 const bytesCache = new Map<string, ArrayBuffer>();
 const BYTES_CACHE_MAX = 8;
+
+/** Cache-change listeners — power the usePreviewWarmStatus hook so the Build
+ *  tab can show the "preview ready" dot the moment background bytes land. */
+const cacheListeners = new Set<() => void>();
+function notifyCacheChanged() {
+  for (const l of cacheListeners) l();
+}
+
 function cacheBytes(key: string, buf: ArrayBuffer) {
   if (bytesCache.has(key)) bytesCache.delete(key);
   bytesCache.set(key, buf);
@@ -45,6 +53,7 @@ function cacheBytes(key: string, buf: ArrayBuffer) {
     const oldest = bytesCache.keys().next().value;
     if (oldest !== undefined) bytesCache.delete(oldest);
   }
+  notifyCacheChanged();
 }
 
 type Zoom = "fit" | 1 | 1.5 | 2;
@@ -170,11 +179,23 @@ const brandingKey = (mode: string, idsKey: string, org: string, wm: string) =>
  *  from the Build tab the moment the draft settles — by the time the user
  *  opens Preview the bytes are already local, so it appears instantly. QP is
  *  warmed first (the primary document), MS right after; both are best-effort
- *  and deduplicated per key. */
+ *  and deduplicated per key. Warm fetches for an OLDER draft are aborted the
+ *  moment a newer draft settles, so the server never finishes obsolete
+ *  papers on our behalf. */
 const inflightWarm = new Map<string, Promise<void>>();
+let warmAbort: AbortController | null = null;
+let lastWarmRound = "";
 export function warmPreviews(ids: string[], org: string, wm: string): void {
   if (!ids.length) return;
   const idsKey = ids.join(",");
+  const round = `${idsKey}:${org}:${wm}`;
+  if (round !== lastWarmRound) {
+    warmAbort?.abort();
+    warmAbort = new AbortController();
+    lastWarmRound = round;
+  }
+  const signal = warmAbort!.signal;
+  let started = false;
   for (const mode of ["qp", "ms"] as const) {
     const key = brandingKey(mode, idsKey, org, wm);
     if (bytesCache.has(key) || inflightWarm.has(key)) continue;
@@ -183,17 +204,47 @@ export function warmPreviews(ids: string[], org: string, wm: string): void {
         const qs = new URLSearchParams({ ids: idsKey, mode });
         if (org) qs.set("org", org);
         if (wm) qs.set("wm", wm);
-        const res = await fetch(`/api/export?${qs.toString()}`);
+        const res = await fetch(`/api/export?${qs.toString()}`, { signal });
         if (!res.ok) return;
         cacheBytes(key, await res.arrayBuffer());
       } catch {
-        /* warm-up is best-effort — the real fetch retries when Preview opens */
+        /* aborted or failed — best-effort; the real fetch retries when Preview opens */
       } finally {
         inflightWarm.delete(key);
       }
     })();
     inflightWarm.set(key, p);
+    started = true;
   }
+  // announce the warm start so the "warming" dot appears immediately
+  // (it ends when the bytes land — cacheBytes notifies again)
+  if (started) notifyCacheChanged();
+}
+
+export type PreviewWarmStatus = "none" | "warming" | "ready";
+
+/** Live warm-up status for one preview identity — lets the Build tab show a
+ *  quiet dot on the Preview switch: amber while the paper is being built in
+ *  the background, green once the bytes are local and the switch is instant. */
+export function usePreviewWarmStatus(
+  mode: PreviewMode,
+  idsKey: string,
+  org: string,
+  wm: string,
+): PreviewWarmStatus {
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    const l = () => setTick((t) => t + 1);
+    cacheListeners.add(l);
+    return () => {
+      cacheListeners.delete(l);
+    };
+  }, []);
+  if (!idsKey) return "none";
+  const key = brandingKey(mode, idsKey, org, wm);
+  if (bytesCache.has(key)) return "ready";
+  if (inflightWarm.has(key)) return "warming";
+  return "none";
 }
 
 export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPreviewProps) {
@@ -257,14 +308,31 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
         /* pdf.js TRANSFERS the buffer to its worker, detaching it — always
          * hand it a fresh copy and keep the cached master bytes alive. */
         const cacheKey = brandingKey(mode, idsKey, org, wm);
-        const master = fresh ? undefined : bytesCache.get(cacheKey);
-        let buf = master ? master.slice(0) : undefined;
+        const master0 = fresh ? undefined : bytesCache.get(cacheKey);
+        let buf = master0 ? master0.slice(0) : undefined;
+        if (!buf && !fresh) {
+          /* A warm-up for this exact paper may still be running (it started
+           * on the Build tab) — await it instead of racing it with a second
+           * request; the server dedups regardless, this saves the round trip. */
+          const warm = inflightWarm.get(cacheKey);
+          if (warm) {
+            try {
+              await warm;
+            } catch {
+              /* fall through to a direct fetch */
+            }
+          }
+          if (cancelled) return;
+          const master = bytesCache.get(cacheKey);
+          buf = master ? master.slice(0) : undefined;
+        }
         if (!buf) {
           const res = await fetch(fresh ? `${url}&fresh=1` : url, { signal: ac.signal });
           if (!res.ok) throw new Error(`server returned ${res.status}`);
           buf = await res.arrayBuffer();
           cacheBytes(cacheKey, buf);
         }
+        if (cancelled) return;
         const pdfjs = await getPdfjs();
         const task = pdfjs.getDocument({
           data: new Uint8Array(buf.slice(0)),
@@ -391,11 +459,34 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
 
       {/* pages */}
       <div ref={scrollRef} className="flex-1 min-h-0 pt-4 pb-10 flex justify-center">
-        {status === "idle" || !doc ? (
-          <div className="q-panel rounded-xl px-6 py-10 text-center mt-4 self-start q-shadow-sm">
-            <div className="text-q-ink font-medium">{status === "error" ? "Preview failed" : "Nothing to preview yet"}</div>
-            <div className="q-tag text-q-faint mt-2">
-              {status === "error" ? error : "Fill the draft on the Build tab, then come back"}
+        {status === "fetching" && !doc ? (
+          /* page-shaped shimmer while the engine builds — reads as "the paper
+             is coming", not as a stalled spinner */
+          <div className="flex flex-col items-center gap-6 pt-2 w-full">
+            {[0, 1].map((i) => (
+              <div
+                key={i}
+                className="q-skeleton rounded-[4px] border border-q-line/60 shrink-0"
+                style={{ width: "min(100%, 620px)", aspectRatio: "595.28 / 841.89" }}
+              />
+            ))}
+            <div className="q-tag text-q-faint flex items-center gap-2 -mt-3">
+              <Loader2 size={12} className="animate-spin text-q-muted" />
+              building paper — rendered once, then cached
+            </div>
+          </div>
+        ) : status === "idle" || !doc ? (
+          <div className="q-panel rounded-xl px-6 py-12 text-center mt-4 self-start q-shadow-sm q-fade-in w-full max-w-[420px]">
+            <div className="mx-auto w-11 h-11 rounded-full bg-q-accentsoft border border-q-accent/20 flex items-center justify-center mb-3.5">
+              <Eye size={18} className="text-q-accent" />
+            </div>
+            <div className="text-[15px] font-medium text-q-ink">
+              {status === "error" ? "Preview failed" : "Nothing to preview yet"}
+            </div>
+            <div className="q-tag text-q-faint mt-2 leading-relaxed">
+              {status === "error"
+                ? error
+                : "Fill the draft on the Build tab, then come back —\nthe preview is pre-built while you work"}
             </div>
           </div>
         ) : (

@@ -73,32 +73,43 @@ function cacheSet(key: string, value: { bytes: Uint8Array<ArrayBuffer>; label: s
   }
 }
 
-async function buildResponse(ids: string[], mode: "qp" | "ms", inline: boolean, fresh = false, org = "", wm = ""): Promise<NextResponse> {
-  if (!ids.length) {
-    return NextResponse.json({ error: "no questions selected" }, { status: 400 });
-  }
-  // branding is part of the cache identity — a renamed institution or edited
-  // watermark rebuilds instead of serving stale bytes
+/** Identical concurrent requests share ONE build: the Build tab's warm-up and
+ *  the Preview tab's own fetch both land here, and without dedup a quick
+ *  Build→Preview switch would lay the same paper out twice. fresh=1 bypasses
+ *  cache and dedup (the preview's explicit rebuild button). */
+const inflight = new Map<string, Promise<{ bytes: Uint8Array<ArrayBuffer>; label: string }>>();
+
+async function getOrBuild(ids: string[], mode: "qp" | "ms", org: string, wm: string, fresh: boolean) {
   const key = `${mode}:${ids.join(",")}:${org}:${wm}`;
   if (!fresh) {
     const hit = cacheGet(key);
-    if (hit) {
-      return new NextResponse(hit.bytes, {
-        headers: {
-          "Content-Type": "application/pdf",
-          "Content-Disposition": `${inline ? "inline" : "attachment"}; filename="${hit.label}"`,
-          "Cache-Control": "no-store",
-        },
-      });
-    }
+    if (hit) return hit;
+    const pending = inflight.get(key);
+    if (pending) return pending;
   }
-  const ordered = await loadQuestions(ids);
-  const bytes = await buildPaper(ordered, mode, { orgName: org, watermark: wm });
-  // filename derives from the paper's registry profile (fileLabel), never a
-  // hardcoded unit — physics/chemistry/maths each export under their own label
-  const fileLabel = profileForQuestions(ordered).fileLabel;
-  const label = mode === "qp" ? `${fileLabel}-Topical-Paper.pdf` : `${fileLabel}-Mark-Scheme.pdf`;
-  cacheSet(key, { bytes: new Uint8Array(bytes), label });
+  const build = (async () => {
+    const ordered = await loadQuestions(ids);
+    const bytes = await buildPaper(ordered, mode, { orgName: org, watermark: wm });
+    // filename derives from the paper's registry profile (fileLabel), never a
+    // hardcoded unit — physics/chemistry/maths each export under their own label
+    const fileLabel = profileForQuestions(ordered).fileLabel;
+    const label = mode === "qp" ? `${fileLabel}-Topical-Paper.pdf` : `${fileLabel}-Mark-Scheme.pdf`;
+    const value = { bytes: new Uint8Array(bytes), label };
+    cacheSet(key, value);
+    return value;
+  })();
+  if (!fresh) {
+    inflight.set(key, build);
+    build.finally(() => inflight.delete(key)).catch(() => {});
+  }
+  return build;
+}
+
+async function buildResponse(ids: string[], mode: "qp" | "ms", inline: boolean, fresh = false, org = "", wm: string = ""): Promise<NextResponse> {
+  if (!ids.length) {
+    return NextResponse.json({ error: "no questions selected" }, { status: 400 });
+  }
+  const { bytes, label } = await getOrBuild(ids, mode, org, wm, fresh);
   return new NextResponse(Buffer.from(bytes), {
     headers: {
       "Content-Type": "application/pdf",
