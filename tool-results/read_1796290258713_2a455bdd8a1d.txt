@@ -1,0 +1,660 @@
+     1→"use client";
+     2→
+     3→import { useMemo } from "react";
+     4→import { useQuanta, matches } from "@/lib/store";
+     5→import { allPapers, paperMetaOf, TOPIC_ORDER, type PaperMeta } from "@/lib/paper-meta";
+     6→import type { Difficulty, QType } from "@/lib/types";
+     7→import {
+     8→  STRATEGIES,
+     9→  SPREADS,
+    10→  RAMP_SHAPES,
+    11→  estimateDraft,
+    12→  type Strategy,
+    13→  type TargetMode,
+    14→} from "@/lib/assemble";
+    15→import { Slider } from "@/components/ui/slider";
+    16→import { RotateCcw, Shuffle, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+    17→import { shortSession } from "@/components/quanta/bank";
+    18→import { useBranding } from "@/lib/branding-store";
+    19→import { lockGuards } from "@/lib/lock";
+    20→
+    21→const DIFFS: { key: Difficulty; label: string; dot: string }[] = [
+    22→  { key: "easy", label: "Easy", dot: "bg-q-green" },
+    23→  { key: "medium", label: "Medium", dot: "bg-q-amber" },
+    24→  { key: "hard", label: "Hard", dot: "bg-q-rose" },
+    25→];
+    26→
+    27→const TYPES: { key: QType; label: string }[] = [
+    28→  { key: "mcq", label: "MCQ" },
+    29→  { key: "written", label: "Written" },
+    30→];
+    31→
+    32→const TARGET_MODES: { key: TargetMode; label: string }[] = [
+    33→  { key: "count", label: "Questions" },
+    34→  { key: "marks", label: "Marks" },
+    35→  { key: "time", label: "Time" },
+    36→];
+    37→
+    38→function targetRange(mode: TargetMode): { min: number; max: number; step: number; quick: number[]; unit: string } {
+    39→  switch (mode) {
+    40→    case "count":
+    41→      return { min: 3, max: 30, step: 1, quick: [6, 10, 15, 20, 30], unit: "questions" };
+    42→    case "marks":
+    43→      return { min: 10, max: 200, step: 5, quick: [20, 40, 60, 80], unit: "marks" };
+    44→    case "time":
+    45→      return { min: 10, max: 240, step: 5, quick: [25, 45, 90, 120], unit: "min" };
+    46→  }
+    47→}
+    48→
+    49→/** Exam year of a session label like "January 2020". */
+    50→function sessionYear(label: string): number {
+    51→  const y = parseInt(label.trim().split(/\s+/).pop() ?? "", 10);
+    52→  return Number.isNaN(y) ? 0 : y;
+    53→}
+    54→
+    55→function SectionLabel({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
+    56→  return (
+    57→    <div className="flex items-center justify-between mb-2">
+    58→      <div className="q-label">{children}</div>
+    59→      {right}
+    60→    </div>
+    61→  );
+    62→}
+    63→
+    64→/** Border set for cells of a joined (gap-free) grid block: hairlines between
+    65→ *  neighbours, none on the outer edge — the block reads as one solid panel. */
+    66→function cellBorders(i: number, cols: number, total: number): string {
+    67→  const parts: string[] = [];
+    68→  const lastRowStart = total - (total % cols === 0 ? cols : total % cols);
+    69→  const isLastRow = i >= lastRowStart;
+    70→  if (i % cols !== cols - 1 && i !== total - 1) parts.push("border-r");
+    71→  if (!isLastRow) parts.push("border-b");
+    72→  return parts.join(" ");
+    73→}
+    74→
+    75→/** Shared classes for every cell inside a joined block — flat by default,
+    76→ *  ink-black when selected. */
+    77→function cellState(on: boolean): string {
+    78→  return on
+    79→    ? "bg-q-accent text-q-accentfg"
+    80→    : "bg-q-panel text-q-muted hover:bg-q-panel2 hover:text-q-ink";
+    81→}
+    82→
+    83→export function FilterRail({ onCollapse, locked = false }: { onCollapse?: () => void; locked?: boolean }) {
+    84→  const {
+    85→    questions,
+    86→    papers,
+    87→    filters,
+    88→    setPaper,
+    89→    toggleTopic,
+    90→    toggleDifficulty,
+    91→    toggleSession,
+    92→    clearSessions,
+    93→    clearTopics,
+    94→    setTypes,
+    95→    clearTypes,
+    96→    setYearRange,
+    97→    resetFilters,
+    98→    strategy,
+    99→    setStrategy,
+   100→    targetMode,
+   101→    setTargetMode,
+   102→    targetValue,
+   103→    setTargetValue,
+   104→    ramp,
+   105→    setRamp,
+   106→    spread,
+   107→    setSpread,
+   108→    shuffle,
+   109→  } = useQuanta();
+   110→
+   111→  /** Customize your paper — institution name + watermark, both flow straight
+   112→   *  into the exported / previewed PDF. Blank by default: the paper then
+   113→   *  carries no name at all. */
+   114→  const orgName = useBranding((s) => s.orgName);
+   115→  const watermark = useBranding((s) => s.watermark);
+   116→  const setOrgName = useBranding((s) => s.setOrgName);
+   117→  const setWatermark = useBranding((s) => s.setWatermark);
+   118→
+   119→  /** Active paper (the pool is scoped to one paperCode by the store). All
+   120→   *  rail metadata — source card, sessions, topic order — derives from it via
+   121→   *  the registry, so more units / subjects appear here the moment they are
+   122→   *  seeded, with zero UI changes. */
+   123→  const activePaper: PaperMeta = useMemo(
+   124→    () => paperMetaOf(filters.papers[0] ?? papers[0] ?? Object.keys(allPapers())[0]),
+   125→    [filters.papers, papers],
+   126→  );
+   127→  const paperQuestions = useMemo(
+   128→    () => questions.filter((q) => q.paperCode === activePaper.paperCode),
+   129→    [questions, activePaper],
+   130→  );
+   131→
+   132→  const pool = useMemo(() => questions.filter((q) => matches(q, filters)), [questions, filters]);
+   133→  const est = useMemo(
+   134→    () => estimateDraft(pool, { strategy, targetMode, targetValue, ramp, spread }),
+   135→    [pool, strategy, targetMode, targetValue, ramp, spread],
+   136→  );
+   137→  const range = targetRange(targetMode);
+   138→
+   139→  const sessions = useMemo(() => {
+   140→    const m = new Map<string, { label: string; n: number }>();
+   141→    for (const q of paperQuestions) {
+   142→      const e = m.get(q.sessionKey) ?? { label: q.session, n: 0 };
+   143→      e.n++;
+   144→      m.set(q.sessionKey, e);
+   145→    }
+   146→    return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+   147→  }, [paperQuestions]);
+   148→
+   149→  const topicCounts = useMemo(() => {
+   150→    const active = { ...filters, topics: [] as string[] };
+   151→    const m = new Map<string, number>();
+   152→    for (const q of paperQuestions) if (matches(q, active)) m.set(q.topic, (m.get(q.topic) ?? 0) + 1);
+   153→    return m;
+   154→  }, [paperQuestions, filters]);
+   155→
+   156→  const typeCounts = useMemo(() => {
+   157→    const active = { ...filters, types: [] as QType[] };
+   158→    const m = new Map<string, number>();
+   159→    for (const q of paperQuestions) if (matches(q, active)) m.set(q.type, (m.get(q.type) ?? 0) + 1);
+   160→    return m;
+   161→  }, [paperQuestions, filters]);
+   162→
+   163→  const topics = useMemo(() => {
+   164→    const order = TOPIC_ORDER[activePaper.subject] ?? [];
+   165→    const known = order.filter((t) => (topicCounts.get(t) ?? 0) > 0);
+   166→    const extra = [...topicCounts.keys()].filter((t) => !known.includes(t));
+   167→    return [...known, ...extra.sort()];
+   168→  }, [topicCounts, activePaper]);
+   169→
+   170→  const diffCounts = useMemo(() => {
+   171→    const active = { ...filters, difficulty: [] as Difficulty[] };
+   172→    const m = new Map<string, number>();
+   173→    for (const q of paperQuestions) if (matches(q, active)) m.set(q.difficulty, (m.get(q.difficulty) ?? 0) + 1);
+   174→    return m;
+   175→  }, [paperQuestions, filters]);
+   176→
+   177→  const sessionActive = filters.sessions.length > 0;
+   178→  const diffActive = filters.difficulty.length > 0;
+   179→  const typeActive = filters.types.length > 0;
+   180→  const topicsActive = filters.topics.length > 0;
+   181→  const anyActive = sessionActive || diffActive || typeActive || topicsActive;
+   182→
+   183→  /** Year window over the active paper's sessions; nulls = open-ended. */
+   184→  const years = useMemo(
+   185→    () => [...new Set(sessions.map(([, s]) => sessionYear(s.label)))].sort((a, b) => a - b),
+   186→    [sessions],
+   187→  );
+   188→  const fromYear = filters.yearFrom ?? years[0] ?? 0;
+   189→  const toYear = filters.yearTo ?? years[years.length - 1] ?? 0;
+   190→  const shownSessions = useMemo(
+   191→    () => sessions.filter(([, s]) => {
+   192→      const y = sessionYear(s.label);
+   193→      return y >= fromYear && y <= toYear;
+   194→    }),
+   195→    [sessions, fromYear, toYear],
+   196→  );
+   197→  const shownTotal = shownSessions.reduce((a, [, s]) => a + s.n, 0);
+   198→  const allTopicsTotal = useMemo(
+   199→    () => [...topicCounts.values()].reduce((a, n) => a + n, 0),
+   200→    [topicCounts],
+   201→  );
+   202→
+   203→  return (
+   204→    <aside
+   205→      {...(locked ? lockGuards() : {})}
+   206→      className="w-[304px] shrink-0 h-full min-h-0 overflow-y-auto q-scroll border-r border-q-line bg-q-panel"
+   207→    >
+   208→      <div className="min-h-full flex flex-col">
+   209→        <div className="sticky top-0 z-20 px-4 py-3 border-b border-q-line bg-q-panel/95 backdrop-blur-sm">
+   210→          <div className="flex items-center justify-between gap-3">
+   211→            <div className="min-w-0">
+   212→              <div className="text-[14px] font-semibold tracking-[-0.025em] text-q-ink">Paper builder</div>
+   213→              <div className="q-tag text-q-faint mt-1 truncate">{activePaper.fileLabel}</div>
+   214→            </div>
+   215→            <div className="flex items-center gap-1.5 shrink-0">
+   216→              {anyActive && (
+   217→                <span className="q-tag text-q-accent bg-q-accentsoft rounded-full px-2 py-1">
+   218→                  {filters.sessions.length + filters.topics.length + filters.difficulty.length + filters.types.length} on
+   219→                </span>
+   220→              )}
+   221→              {locked && (
+   222→                <span
+   223→                  className="q-tag text-q-muted bg-q-panel2 border border-q-line rounded-full px-2 py-1"
+   224→                  title="Preview is read-only — switch to Build to make changes"
+   225→                >
+   226→                  Read-only
+   227→                </span>
+   228→              )}
+   229→              {onCollapse && (
+   230→                <button
+   231→                  onClick={onCollapse}
+   232→                  title="Minimize sidebar"
+   233→                  aria-label="Minimize sidebar"
+   234→                  className="p-2 -mr-1 rounded-lg text-q-faint hover:text-q-ink hover:bg-q-panel transition-colors"
+   235→                >
+   236→                  <PanelLeftClose size={15} />
+   237→                </button>
+   238→              )}
+   239→            </div>
+   240→          </div>
+   241→        </div>
+   242→
+   243→        <div className="flex-1 px-4">
+   244→          <section className="py-3.5 border-b border-q-line">
+   245→            <SectionLabel>Paper source</SectionLabel>
+   246→            {papers.length > 1 && (
+   247→              <div className="flex flex-wrap gap-1.5 mb-3">
+   248→                {papers.map((code) => {
+   249→                  const on = code === activePaper.paperCode;
+   250→                  const meta = paperMetaOf(code);
+   251→                  return (
+   252→                    <button
+   253→                      key={code}
+   254→                      onClick={() => setPaper(code)}
+   255→                      aria-pressed={on}
+   256→                      className={"px-2.5 py-1.5 rounded-md border text-[11px] font-medium transition-colors " + (
+   257→                        on
+   258→                          ? "bg-q-accent text-q-accentfg border-q-accent"
+   259→                          : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong"
+   260→                      )}
+   261→                      title={meta.qual + " · " + meta.subjectDisplay + " · " + meta.unitLabel}
+   262→                    >
+   263→                      {meta.fileLabel}
+   264→                    </button>
+   265→                  );
+   266→                })}
+   267→              </div>
+   268→            )}
+   269→            <div className="pl-3 border-l-2 border-q-accent">
+   270→              <div className="text-[12.5px] font-semibold tracking-[-0.015em] text-q-ink">
+   271→                Edexcel {activePaper.qual} · {activePaper.subjectDisplay}
+   272→              </div>
+   273→              <div className="text-[11.5px] text-q-muted mt-1">{activePaper.unitLabel}</div>
+   274→              <div className="q-tag text-q-faint mt-1">{activePaper.fileLabel}</div>
+   275→            </div>
+   276→          </section>
+   277→
+   278→          <section className="py-3.5 border-b border-q-line">
+   279→            <div className="flex items-center justify-between mb-3">
+   280→              <div className="q-label">Question pool</div>
+   281→              <div className="flex items-center gap-2.5">
+   282→                <span className="q-tag text-q-faint">{pool.length} match</span>
+   283→                <button
+   284→                  onClick={resetFilters}
+   285→                  disabled={!anyActive}
+   286→                  className="text-[11px] font-medium text-q-muted hover:text-q-ink disabled:opacity-35 disabled:cursor-default transition-colors"
+   287→                >
+   288→                  Reset
+   289→                </button>
+   290→              </div>
+   291→            </div>
+   292→
+   293→            <div className="mb-4">
+   294→              <SectionLabel
+   295→                right={sessionActive ? <span className="q-tag text-q-accent">{filters.sessions.length}/{sessions.length}</span> : undefined}
+   296→              >
+   297→                Exam sessions
+   298→              </SectionLabel>
+   299→              {sessions.length > 0 && (
+   300→                <>
+   301→                  <div className="grid grid-cols-2 rounded-md border border-q-line overflow-hidden">
+   302→                    {/* "All" — active while no specific session is picked; makes the
+   303→                        default (every session in the year window) evident. */}
+   304→                    <button
+   305→                      onClick={clearSessions}
+   306→                      aria-pressed={!sessionActive}
+   307→                      className={"col-span-2 flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] font-medium transition-colors border-b border-q-line " + cellState(!sessionActive)}
+   308→                    >
+   309→                      <span>All</span>
+   310→                      <span className={"q-tag tabular-nums " + (!sessionActive ? "text-q-accentfg/70" : "text-q-faint")}>{shownTotal}</span>
+   311→                    </button>
+   312→                    {shownSessions.map(([key, s], i) => {
+   313→                      const on = filters.sessions.includes(key);
+   314→                      return (
+   315→                        <button
+   316→                          key={key}
+   317→                          onClick={() => toggleSession(key)}
+   318→                          aria-pressed={on}
+   319→                          className={"flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] transition-colors " +
+   320→                            cellBorders(i, 2, shownSessions.length) + " border-q-line " + cellState(on)}
+   321→                        >
+   322→                          <span className="truncate">{shortSession(s.label)}</span>
+   323→                          <span className={"q-tag tabular-nums " + (on ? "text-q-accentfg/70" : "text-q-faint")}>{s.n}</span>
+   324→                        </button>
+   325→                      );
+   326→                    })}
+   327→                  </div>
+   328→                  {years.length > 1 && (
+   329→                    <div className="flex items-center gap-1.5 mt-2">
+   330→                      <span className="q-tag text-q-faint shrink-0">Years</span>
+   331→                      <select
+   332→                        value={fromYear}
+   333→                        aria-label="First exam year"
+   334→                        onChange={(e) => {
+   335→                          const from = Number(e.target.value);
+   336→                          setYearRange(from, Math.max(from, toYear));
+   337→                        }}
+   338→                        className="h-7 min-w-0 flex-1 rounded-md border border-q-line bg-q-panel px-1.5 text-[11px] text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
+   339→                      >
+   340→                        {years.map((y) => (
+   341→                          <option key={y} value={y}>{y}</option>
+   342→                        ))}
+   343→                      </select>
+   344→                      <span className="q-tag text-q-faint">–</span>
+   345→                      <select
+   346→                        value={toYear}
+   347→                        aria-label="Last exam year"
+   348→                        onChange={(e) => {
+   349→                          const to = Number(e.target.value);
+   350→                          setYearRange(Math.min(fromYear, to), to);
+   351→                        }}
+   352→                        className="h-7 min-w-0 flex-1 rounded-md border border-q-line bg-q-panel px-1.5 text-[11px] text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
+   353→                      >
+   354→                        {years.map((y) => (
+   355→                          <option key={y} value={y}>{y}</option>
+   356→                        ))}
+   357→                      </select>
+   358→                    </div>
+   359→                  )}
+   360→                </>
+   361→              )}
+   362→            </div>
+   363→
+   364→            <div className="mb-4">
+   365→              <SectionLabel
+   366→                right={topicsActive ? <span className="q-tag text-q-accent">{filters.topics.length} selected</span> : undefined}
+   367→              >
+   368→                Topics
+   369→              </SectionLabel>
+   370→              <button
+   371→                onClick={clearTopics}
+   372→                aria-pressed={!topicsActive}
+   373→                className={"w-full flex items-center justify-between gap-1.5 px-2.5 h-[28px] rounded-md border text-[11.5px] font-medium transition-colors mb-1.5 border-q-line " + cellState(!topicsActive)}
+   374→              >
+   375→                <span>All topics</span>
+   376→                <span className={"q-tag tabular-nums " + (!topicsActive ? "text-q-accentfg/70" : "text-q-faint")}>{allTopicsTotal}</span>
+   377→              </button>
+   378→              <div className="flex flex-col">
+   379→                {topics.map((t) => {
+   380→                  const on = filters.topics.includes(t);
+   381→                  const n = topicCounts.get(t) ?? 0;
+   382→                  return (
+   383→                    <button
+   384→                      key={t}
+   385→                      onClick={() => toggleTopic(t)}
+   386→                      aria-pressed={on}
+   387→                      className={"group flex items-center justify-between gap-3 px-2 py-[5px] rounded-md text-left transition-colors " + (
+   388→                        on ? "bg-q-accentsoft text-q-ink" : "text-q-muted hover:text-q-ink hover:bg-q-panel2"
+   389→                      )}
+   390→                    >
+   391→                      <span className="flex items-center gap-2.5 min-w-0">
+   392→                        <span className={"w-[15px] h-[15px] shrink-0 rounded-[4px] border flex items-center justify-center transition-colors " + (
+   393→                          on ? "bg-q-accent border-q-accent text-q-accentfg" : "border-q-line-strong bg-q-panel group-hover:border-q-muted"
+   394→                        )}>
+   395→                          {on && (
+   396→                            <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+   397→                              <path d="M1.5 4.2L3.2 5.9L6.6 2.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+   398→                            </svg>
+   399→                          )}
+   400→                        </span>
+   401→                        <span className="text-[12px] truncate">{t}</span>
+   402→                      </span>
+   403→                      <span className={"q-tag tabular-nums shrink-0 " + (on ? "text-q-ink" : "text-q-faint")}>{n}</span>
+   404→                    </button>
+   405→                  );
+   406→                })}
+   407→              </div>
+   408→            </div>
+   409→
+   410→            <div className="mb-4">
+   411→              <SectionLabel right={diffActive ? <span className="q-tag text-q-accent">filtered</span> : undefined}>
+   412→                Difficulty
+   413→              </SectionLabel>
+   414→              <div className="grid grid-cols-3 rounded-md border border-q-line overflow-hidden">
+   415→                {DIFFS.map((d, i) => {
+   416→                  const on = filters.difficulty.includes(d.key);
+   417→                  return (
+   418→                    <button
+   419→                      key={d.key}
+   420→                      onClick={() => toggleDifficulty(d.key)}
+   421→                      aria-pressed={on}
+   422→                      className={"flex flex-col items-center justify-center gap-1 h-[44px] transition-colors " +
+   423→                        cellBorders(i, 3, DIFFS.length) + " border-q-line " + cellState(on)}
+   424→                    >
+   425→                      <span className="flex items-center gap-1.5">
+   426→                        <span className={"q-dot " + d.dot + (on ? "" : " opacity-50")} />
+   427→                        <span className="text-[11px] font-medium">{d.label}</span>
+   428→                      </span>
+   429→                      <span className={"q-tag " + (on ? "text-q-accentfg/70" : "text-q-faint")}>{diffCounts.get(d.key) ?? 0}</span>
+   430→                    </button>
+   431→                  );
+   432→                })}
+   433→              </div>
+   434→            </div>
+   435→
+   436→            <div>
+   437→              <SectionLabel right={typeActive ? <span className="q-tag text-q-accent">filtered</span> : undefined}>
+   438→                Question type
+   439→              </SectionLabel>
+   440→              <div className="flex rounded-md border border-q-line overflow-hidden divide-x divide-q-line">
+   441→                {TYPES.map((t) => {
+   442→                  const on = filters.types.length === 1 && filters.types[0] === t.key;
+   443→                  return (
+   444→                    <button
+   445→                      key={t.key}
+   446→                      onClick={() => (on ? clearTypes() : setTypes([t.key]))}
+   447→                      aria-pressed={on}
+   448→                      className={"flex-1 flex items-center justify-center gap-2 h-[30px] text-[11.5px] font-medium transition-colors " + cellState(on)}
+   449→                    >
+   450→                      {t.label}
+   451→                      <span className={"q-tag font-normal " + (on ? "text-q-accentfg/70" : "text-q-faint")}>{typeCounts.get(t.key) ?? 0}</span>
+   452→                    </button>
+   453→                  );
+   454→                })}
+   455→                {/* "Both" — the default (every type); mirrors the sessions "All". */}
+   456→                <button
+   457→                  onClick={clearTypes}
+   458→                  aria-pressed={!typeActive}
+   459→                  className={"flex-1 flex items-center justify-center gap-2 h-[30px] text-[11.5px] font-medium transition-colors " + cellState(!typeActive)}
+   460→                >
+   461→                  Both
+   462→                  <span className={"q-tag font-normal " + (!typeActive ? "text-q-accentfg/70" : "text-q-faint")}>
+   463→                    {(typeCounts.get("mcq") ?? 0) + (typeCounts.get("written") ?? 0)}
+   464→                  </span>
+   465→                </button>
+   466→              </div>
+   467→            </div>
+   468→          </section>
+   469→
+   470→          <section className="py-3.5 border-b border-q-line">
+   471→            <div className="flex items-center justify-between mb-3">
+   472→              <div className="q-label">Paper composition</div>
+   473→              <span className="q-tag text-q-faint">{STRATEGIES.find((s) => s.key === strategy)?.label}</span>
+   474→            </div>
+   475→
+   476→            <div className="grid grid-cols-2 rounded-md border border-q-line overflow-hidden">
+   477→              {STRATEGIES.map((s: { key: Strategy; label: string; hint: string }, i) => {
+   478→                const on = strategy === s.key;
+   479→                return (
+   480→                  <button
+   481→                    key={s.key}
+   482→                    onClick={() => setStrategy(s.key)}
+   483→                    aria-pressed={on}
+   484→                    className={"min-h-[40px] flex items-center text-left px-2.5 py-2 transition-colors " +
+   485→                      cellBorders(i, 2, STRATEGIES.length) + " border-q-line " + cellState(on)}
+   486→                  >
+   487→                    <span className="text-[11px] leading-[1.3] font-medium">{s.label}</span>
+   488→                  </button>
+   489→                );
+   490→              })}
+   491→            </div>
+   492→            <div className="q-tag text-q-faint leading-relaxed mt-2">
+   493→              {STRATEGIES.find((s) => s.key === strategy)?.hint}
+   494→            </div>
+   495→
+   496→            <div className="mt-4">
+   497→              <div className="flex items-center justify-between mb-2.5">
+   498→                <div className="q-label">Paper target</div>
+   499→                <div className="text-[13px] font-semibold tabular-nums text-q-ink">
+   500→                  {targetValue} <span className="text-[10.5px] font-normal text-q-muted">{range.unit}</span>
+   501→                </div>
+   502→              </div>
+   503→              <div className="flex rounded-md border border-q-line overflow-hidden divide-x divide-q-line mb-3">
+   504→                {TARGET_MODES.map((m) => (
+   505→                  <button
+   506→                    key={m.key}
+   507→                    onClick={() => setTargetMode(m.key)}
+   508→                    aria-pressed={targetMode === m.key}
+   509→                    className={"flex-1 h-[28px] text-[11px] font-medium transition-colors " + cellState(targetMode === m.key)}
+   510→                  >
+   511→                    {m.label}
+   512→                  </button>
+   513→                ))}
+   514→              </div>
+   515→              <div className="px-1 pt-1">
+   516→                <Slider
+   517→                  value={[targetValue]}
+   518→                  min={range.min}
+   519→                  max={range.max}
+   520→                  step={range.step}
+   521→                  onValueChange={(v) => setTargetValue(v[0])}
+   522→                  className="[&_[data-slot=slider-track]]:bg-q-line [&_[data-slot=slider-range]]:bg-q-accent [&_[data-slot=slider-thumb]]:border-q-accent [&_[data-slot=slider-thumb]]:bg-white"
+   523→                />
+   524→                <div className="flex justify-between mt-2">
+   525→                  {range.quick.map((n) => (
+   526→                    <button
+   527→                      key={n}
+   528→                      onClick={() => setTargetValue(n)}
+   529→                      className={"q-tag px-1.5 py-0.5 rounded transition-colors " + (
+   530→                        targetValue === n ? "text-q-accent bg-q-accentsoft" : "text-q-faint hover:text-q-muted"
+   531→                      )}
+   532→                    >
+   533→                      {n}
+   534→                    </button>
+   535→                  ))}
+   536→                </div>
+   537→              </div>
+   538→              <div className="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-q-line/70">
+   539→                <span className="q-tag text-q-faint">Estimated paper</span>
+   540→                <span className="q-tag text-q-muted tabular-nums text-right">
+   541→                  {est.count} questions · {est.marks} marks · {est.minutes} min
+   542→                </span>
+   543→              </div>
+   544→            </div>
+   545→
+   546→            <div className="mt-4">
+   547→              {strategy === "progressive" ? (
+   548→                <>
+   549→                  <SectionLabel>Difficulty progression</SectionLabel>
+   550→                  <div className="grid grid-cols-3 rounded-md border border-q-line overflow-hidden">
+   551→                    {RAMP_SHAPES.map((r, i) => {
+   552→                      const on = ramp === r.key;
+   553→                      return (
+   554→                        <button
+   555→                          key={r.key}
+   556→                          onClick={() => setRamp(r.key)}
+   557→                          aria-pressed={on}
+   558→                          className={"h-[32px] text-[11px] font-medium transition-colors " +
+   559→                            cellBorders(i, 3, RAMP_SHAPES.length) + " border-q-line " + cellState(on)}
+   560→                        >
+   561→                          {r.label}
+   562→                        </button>
+   563→                      );
+   564→                    })}
+   565→                  </div>
+   566→                </>
+   567→              ) : (
+   568→                <>
+   569→                  <SectionLabel>Question distribution</SectionLabel>
+   570→                  <div className="grid grid-cols-3 rounded-md border border-q-line overflow-hidden">
+   571→                    {SPREADS.map((s, i) => {
+   572→                      const on = spread === s.key;
+   573→                      return (
+   574→                        <button
+   575→                          key={s.key}
+   576→                          onClick={() => setSpread(s.key)}
+   577→                          aria-pressed={on}
+   578→                          className={"min-h-[36px] flex items-center justify-center px-1 text-[10.5px] font-medium leading-tight transition-colors " +
+   579→                            cellBorders(i, 3, SPREADS.length) + " border-q-line " + cellState(on)}
+   580→                          title={s.hint}
+   581→                        >
+   582→                          {s.label}
+   583→                        </button>
+   584→                      );
+   585→                    })}
+   586→                  </div>
+   587→                </>
+   588→              )}
+   589→            </div>
+   590→          </section>
+   591→
+   592→          <details className="group py-3.5 border-b border-q-line">
+   593→            <summary className="cursor-pointer list-none flex items-center justify-between gap-3">
+   594→              <span>
+   595→                <span className="block text-[12.5px] font-semibold text-q-ink">Paper appearance</span>
+   596→                <span className="block q-tag text-q-faint mt-0.5">Institution name and watermark</span>
+   597→              </span>
+   598→              <span className="text-q-muted text-lg leading-none transition-transform duration-200 group-open:rotate-45">+</span>
+   599→            </summary>
+   600→            <div className="pt-3 flex flex-col gap-3">
+   601→              <div>
+   602→                <div className="q-tag text-q-muted mb-1.5">Institution name</div>
+   603→                <input
+   604→                  value={orgName}
+   605→                  onChange={(e) => setOrgName(e.target.value)}
+   606→                  maxLength={80}
+   607→                  className="w-full h-9 px-3 rounded-md border border-q-line bg-q-panel text-[12px] text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
+   608→                />
+   609→                <div className="q-tag text-q-faint mt-1.5 leading-relaxed">Printed on the paper. Leave blank to omit it.</div>
+   610→              </div>
+   611→              <div>
+   612→                <div className="q-tag text-q-muted mb-1.5">Watermark</div>
+   613→                <input
+   614→                  value={watermark}
+   615→                  onChange={(e) => setWatermark(e.target.value)}
+   616→                  maxLength={60}
+   617→                  className="w-full h-9 px-3 rounded-md border border-q-line bg-q-panel text-[12px] text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
+   618→                />
+   619→                <div className="q-tag text-q-faint mt-1.5 leading-relaxed">Stamped diagonally on every page.</div>
+   620→              </div>
+   621→            </div>
+   622→          </details>
+   623→        </div>
+   624→
+   625→        <div className="sticky bottom-0 z-20 mt-auto px-3.5 pt-3 pb-3.5 border-t border-q-line bg-q-panel/95 backdrop-blur-sm">
+   626→          <button
+   627→            onClick={shuffle}
+   628→            disabled={!pool.length}
+   629→            className="w-full flex items-center justify-center gap-2 h-9 rounded-md bg-q-accent hover:bg-q-accentstrong text-q-accentfg font-medium text-[12.5px] transition-all duration-200 disabled:opacity-40 disabled:cursor-default q-shadow-sm"
+   630→          >
+   631→            <Shuffle size={14} />
+   632→            Shuffle &amp; build
+   633→          </button>
+   634→        </div>
+   635→      </div>
+   636→    </aside>
+   637→  );
+   638→}
+   639→
+   640→/** Minimized sidebar — one slim expand affordance (with an active-filter dot). */
+   641→export function RailMini({ onExpand, locked = false }: { onExpand: () => void; locked?: boolean }) {
+   642→  const { filters } = useQuanta();
+   643→  const activeCount = filters.topics.length + filters.difficulty.length + filters.types.length + filters.sessions.length;
+   644→  return (
+   645→    <div className="w-[46px] shrink-0 h-full border-r border-q-line bg-q-panel flex flex-col items-center pt-3 gap-1">
+   646→      <button
+   647→        onClick={locked ? undefined : onExpand}
+   648→        title={locked ? "Read-only in preview" : "Expand sidebar"}
+   649→        aria-label="Expand sidebar"
+   650→        className={"relative p-2 rounded-lg text-q-faint hover:text-q-ink hover:bg-q-panel2 transition-colors " + (locked ? "opacity-50 cursor-default hover:text-q-faint hover:bg-transparent" : "")}
+   651→      >
+   652→        <PanelLeftOpen size={16} />
+   653→        {activeCount > 0 && (
+   654→          <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-q-accent" />
+   655→        )}
+   656→      </button>
+   657→    </div>
+   658→  );
+   659→}
+   660→
