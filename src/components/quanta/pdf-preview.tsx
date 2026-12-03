@@ -32,11 +32,14 @@ async function getPdfjs(): Promise<PdfjsModule> {
 const PT_W = 595.28;
 const PT_H = 841.89;
 
-/** Rendered PDF bytes, cached per ids+mode. Switching Build→Preview (or
- *  leaving and coming back) reuses these bytes instantly instead of making
- *  the server rebuild the whole paper — the cache only misses when the draft
- *  itself changes. Small LRU so long sessions don't accumulate memory. */
-const bytesCache = new Map<string, ArrayBuffer>();
+/** Rendered PDF bytes (+ the server's download filename), cached per
+ *  ids+mode+branding. Switching Build→Preview (or leaving and coming back)
+ *  reuses these bytes instantly instead of making the server rebuild the whole
+ *  paper — the cache only misses when the draft itself changes. Small LRU so
+ *  long sessions don't accumulate memory. The export button also downloads
+ *  straight from here when the exact paper is warm (phase 3). */
+interface WarmBytes { buf: ArrayBuffer; filename?: string }
+const bytesCache = new Map<string, WarmBytes>();
 const BYTES_CACHE_MAX = 8;
 
 /** Cache-change listeners — power the usePreviewWarmStatus hook so the Build
@@ -46,9 +49,9 @@ function notifyCacheChanged() {
   for (const l of cacheListeners) l();
 }
 
-function cacheBytes(key: string, buf: ArrayBuffer) {
+function cacheBytes(key: string, buf: ArrayBuffer, filename?: string) {
   if (bytesCache.has(key)) bytesCache.delete(key);
-  bytesCache.set(key, buf);
+  bytesCache.set(key, { buf, filename });
   if (bytesCache.size > BYTES_CACHE_MAX) {
     const oldest = bytesCache.keys().next().value;
     if (oldest !== undefined) bytesCache.delete(oldest);
@@ -206,7 +209,8 @@ export function warmPreviews(ids: string[], org: string, wm: string): void {
         if (wm) qs.set("wm", wm);
         const res = await fetch(`/api/export?${qs.toString()}`, { signal });
         if (!res.ok) return;
-        cacheBytes(key, await res.arrayBuffer());
+        const cd = res.headers.get("content-disposition") ?? "";
+        cacheBytes(key, await res.arrayBuffer(), cd.match(/filename="([^"]+)"/)?.[1]);
       } catch {
         /* aborted or failed — best-effort; the real fetch retries when Preview opens */
       } finally {
@@ -222,6 +226,16 @@ export function warmPreviews(ids: string[], org: string, wm: string): void {
 }
 
 export type PreviewWarmStatus = "none" | "warming" | "ready";
+
+/** Phase 3 "Service": the export button downloads straight from the warm
+ *  cache when this exact paper (mode + ids + branding) is already built —
+ *  zero network, zero wait, byte-for-byte the same PDF the server would
+ *  return. Returns a COPY of the master bytes so the cache stays usable. */
+export function peekWarmBytes(mode: PreviewMode, idsKey: string, org: string, wm: string): WarmBytes | null {
+  const hit = bytesCache.get(brandingKey(mode, idsKey, org, wm));
+  if (!hit) return null;
+  return { buf: hit.buf.slice(0), filename: hit.filename };
+}
 
 /** Live warm-up status for one preview identity — lets the Build tab show a
  *  quiet dot on the Preview switch: amber while the paper is being built in
@@ -309,7 +323,7 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
          * hand it a fresh copy and keep the cached master bytes alive. */
         const cacheKey = brandingKey(mode, idsKey, org, wm);
         const master0 = fresh ? undefined : bytesCache.get(cacheKey);
-        let buf = master0 ? master0.slice(0) : undefined;
+        let buf = master0 ? master0.buf.slice(0) : undefined;
         if (!buf && !fresh) {
           /* A warm-up for this exact paper may still be running (it started
            * on the Build tab) — await it instead of racing it with a second
@@ -324,13 +338,14 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
           }
           if (cancelled) return;
           const master = bytesCache.get(cacheKey);
-          buf = master ? master.slice(0) : undefined;
+          buf = master ? master.buf.slice(0) : undefined;
         }
         if (!buf) {
           const res = await fetch(fresh ? `${url}&fresh=1` : url, { signal: ac.signal });
           if (!res.ok) throw new Error(`server returned ${res.status}`);
+          const cd = res.headers.get("content-disposition") ?? "";
           buf = await res.arrayBuffer();
-          cacheBytes(cacheKey, buf);
+          cacheBytes(cacheKey, buf, cd.match(/filename="([^"]+)"/)?.[1]);
         }
         if (cancelled) return;
         const pdfjs = await getPdfjs();
