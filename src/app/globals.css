@@ -372,6 +372,17 @@ button:focus-visible,
   color: #241f21;
   -webkit-font-smoothing: antialiased;
 }
+
+/* Engine-exact glyph placement: pdf-lib draws text by raw advance widths —
+ * no kerning, no ligatures. Chrome enables kern/liga by default, which
+ * shifts word ink a fraction of a point inside every line. Turning the
+ * features off makes the browser's advances equal the engine's. */
+.qpp-page,
+.qpp-typography {
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-feature-settings: "kern" 0, "liga" 0, "clig" 0, "calt" 0;
+}
 /* paper text run styles (rich.tsx): **bold** / *italic* markers */
 .pr-b { font-weight: 700; }
 .pr-i { font-style: italic; }
@@ -381,36 +392,87 @@ button:focus-visible,
   image-rendering: auto;
 }
 
-/* Carlito, bundled: the cover/furniture face the PDF engine embeds. Shipping
- * it as a web font means every browser typesets the cover with the engine's
- * exact metrics (no Calibri/Arial fallback drift → no cover overflow). */
+/* The paper faces, bundled: every font the PDF engine embeds ships here as a
+ * subset woff2 (Carlito from the engine's GSUB-stripped copies), so EVERY
+ * browser — desktop or phone — typesets the live paper with the engine's
+ * exact metrics. Without this, devices without Liberation fonts fall back
+ * and every line wraps differently from the exported PDF. */
 @font-face {
-  font-family: "Carlito";
-  src: url("/fonts/Carlito-Regular.ttf") format("truetype");
+  font-family: "Liberation Serif";
+  src: url("/fonts/LiberationSerif-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
-  font-family: "Carlito";
-  src: url("/fonts/Carlito-Bold.ttf") format("truetype");
+  font-family: "Liberation Serif";
+  src: url("/fonts/LiberationSerif-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
-  font-family: "Carlito";
-  src: url("/fonts/Carlito-Italic.ttf") format("truetype");
+  font-family: "Liberation Serif";
+  src: url("/fonts/LiberationSerif-Italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
-  font-display: swap;
+  font-display: block;
+}
+@font-face {
+  font-family: "Liberation Serif";
+  src: url("/fonts/LiberationSerif-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: "Liberation Sans";
+  src: url("/fonts/LiberationSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Liberation Sans";
+  src: url("/fonts/LiberationSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Liberation Sans";
+  src: url("/fonts/LiberationSans-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: block;
 }
 @font-face {
   font-family: "Carlito";
-  src: url("/fonts/Carlito-BoldItalic.ttf") format("truetype");
+  src: url("/fonts/Carlito-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Carlito";
+  src: url("/fonts/Carlito-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Carlito";
+  src: url("/fonts/Carlito-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: "Carlito";
+  src: url("/fonts/Carlito-BoldItalic.woff2") format("woff2");
   font-weight: 700;
   font-style: italic;
-  font-display: swap;
+  font-display: block;
 }
 
 /* Phase 3: inactive views stay LAID OUT but off-screen (not display:none) —
