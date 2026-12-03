@@ -1,0 +1,749 @@
+     1→"use client";
+     2→
+     3→/**
+     4→ * PaperCanvas — the live HTML paper. Phase 1 of the instant-paper roadmap.
+     5→ *
+     6→ * The paper is data, not a document: questions already sit fully parsed in
+     7→ * the client, so this component plans the same block sequence the export
+     8→ * engine plans (qp-plan / MS plan), measures the flowing content once in a
+     9→ * hidden layer, paginates with the engine's F1–F5 rules, and renders A4
+    10→ * pages with the booklet furniture. Picking a question re-renders the paper
+    11→ * in the same frame — no server round trip, no PDF wait. The real PDF stays
+    12→ * one click away ("PDF" view), still pre-built in the background by the
+    13→ * warm-up machinery for instant export.
+    14→ */
+    15→
+    16→import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+    17→import { Eye, FileText, Loader2, Maximize2 } from "lucide-react";
+    18→import type { Question } from "@/lib/types";
+    19→import { paperNumbering } from "@/lib/assemble";
+    20→import { activePaperMeta } from "@/lib/paper-meta";
+    21→import registryJson from "@/lib/paper-registry.json";
+    22→import { PAGE_W, PAGE_H, TOP_FIRST, LIMIT, MS_MCQ, MS_W } from "@/lib/paper-layout";
+    23→import { FORMULA_SHEETS } from "@/lib/formulae-data";
+    24→import { PdfPreview, type PreviewMode } from "@/components/quanta/pdf-preview";
+    25→import { blockGeom, BlockContent, CoverQP, QPPageChrome, FormulaPageContent, planFormulaPages } from "./qp-render";
+    26→import { planQpSections } from "./qp-plan";
+    27→import { paginateBlocks, type ResolvedBlock } from "./paginate";
+    28→import { MEASURED_KINDS, type Block } from "./paper-blocks";
+    29→import {
+    30→  CoverMS, FlowItemView, MsRowView, planMsRows, ABOUT_ITEMS, GUIDANCE_ITEMS,
+    31→  type FlowItem, type MsRow,
+    32→} from "./ms-render";
+    33→
+    34→const REG = registryJson as unknown as { papers: Record<string, { formulaSheet?: string }> };
+    35→const PT_FROM_PX = 0.75; // browser px → CSS pt (96dpi assumption)
+    36→
+    37→/* measured heights persist across drafts keyed by block content — picking a
+    38→ * question only measures ITS blocks; everything else is a cache hit. Only
+    39→ * POSITIVE heights are trusted: a zero read (a subtree without layout — e.g.
+    40→ * display:none) is evicted instead of stored, so it can never poison the
+    41→ * pagination cursor (the phase-3 overlapping-block bug). */
+    42→const heightCache = new Map<string, number>();
+    43→function cachedHeight(b: Block): number | undefined {
+    44→  const ck = blockCacheKey(b);
+    45→  if (!ck) return undefined;
+    46→  const h = heightCache.get(ck);
+    47→  return h && h > 0 ? h : undefined;
+    48→}
+    49→const runsText = (words: Array<Array<{ text: string }>>) =>
+    50→  words.map((w) => w.map((r) => r.text).join("")).join("");
+    51→function blockCacheKey(b: Block): string {
+    52→  switch (b.kind) {
+    53→    case "qstem": return `q|${b.x}|${b.w}|${b.num}|${runsText(b.words)}`;
+    54→    case "partFirst": return `p|${b.x}|${b.w}|${b.label}|${runsText(b.words)}`;
+    55→    case "para": return `a|${b.x}|${b.w}|${b.size}|${b.paraPad ?? 0}|${runsText(b.words)}`;
+    56→    case "opts": return `o|${b.options.map((o) => o.letter + o.text).join("~")}`;
+    57→    case "intro": return `i|${runsText(b.words)}`;
+    58→    case "instr": return `n|${runsText(b.words)}`;
+    59→    default: return "";
+    60→  }
+    61→}
+    62→
+    63→type Zoom = "fit" | 1 | 1.5 | 2;
+    64→const ZOOMS: { key: Zoom; label: string }[] = [
+    65→  { key: "fit", label: "Fit" },
+    66→  { key: 1, label: "100%" },
+    67→  { key: 1.5, label: "150%" },
+    68→  { key: 2, label: "200%" },
+    69→];
+    70→
+    71→/* ------------------------------------------------------------ measurement */
+    72→
+    73→/** hidden measuring layer: every flowing item at its true width, stacked at
+    74→ *  top 0 so each height is read independently in ONE layout pass. Runs in
+    75→ *  useLayoutEffect — reading offsetHeight forces the synchronous layout the
+    76→ *  render needs anyway, so heights land in the same commit (no rAF hop, no
+    77→ *  extra paint); web fonts are awaited only the first time. */
+    78→function MeasureLayer({
+    79→  items,
+    80→  onHeights,
+    81→}: {
+    82→  items: Array<{ key: string; node: React.ReactNode }>;
+    83→  onHeights: (hs: number[]) => void;
+    84→}) {
+    85→  const els = useRef<Array<HTMLDivElement | null>>([]);
+    86→  useLayoutEffect(() => {
+    87→    let cancelled = false;
+    88→    let frames = 0;
+    89→    const read = () => {
+    90→      if (cancelled) return;
+    91→      const hs = els.current.map((el) => (el ? el.offsetHeight * PT_FROM_PX : 0));
+    92→      /* A zero height means the subtree had no layout (display:none ancestor).
+    93→       * Never report zeros — retry a few frames; if the environment truly
+    94→       * cannot lay out, reporting beats hanging, and the consumer evicts. */
+    95→      if (hs.length && hs.some((h) => h <= 0) && frames < 90) {
+    96→        frames += 1;
+    97→        requestAnimationFrame(read);
+    98→        return;
+    99→      }
+   100→      onHeights(hs);
+   101→    };
+   102→    if (document.fonts && document.fonts.status !== "loaded") {
+   103→      document.fonts.ready.then(read).catch(read);
+   104→    } else {
+   105→      read();
+   106→    }
+   107→    return () => { cancelled = true; };
+   108→    // eslint-disable-next-line react-hooks/exhaustive-deps
+   109→  }, [items]);
+   110→  return (
+   111→    <div aria-hidden style={{ position: "fixed", left: "-20000pt", top: 0, width: `${PAGE_W}pt`, visibility: "hidden", pointerEvents: "none", zIndex: -1 }}>
+   112→      {items.map((it, i) => (
+   113→        <div
+   114→          key={it.key}
+   115→          ref={(el) => { els.current[i] = el; }}
+   116→          style={{ position: "absolute", left: 0, top: 0 }}
+   117→        >
+   118→          {it.node}
+   119→        </div>
+   120→      ))}
+   121→    </div>
+   122→  );
+   123→}
+   124→
+   125→/** page y-cursor pass: attach __y to each block so renderers just place them */
+   126→type YBlock = ResolvedBlock & { __y: number };
+   127→function withY(pages: ResolvedBlock[][]): YBlock[][] {
+   128→  return pages.map((page) => {
+   129→    let y = TOP_FIRST;
+   130→    return page.map((b) => {
+   131→      const out = { ...b, __y: y } as YBlock;
+   132→      y += b.h;
+   133→      return out;
+   134→    });
+   135→  });
+   136→}
+   137→
+   138→/* -------------------------------------------------------------- watermark */
+   139→
+   140→function Watermark({ text }: { text: string }) {
+   141→  if (!text) return null;
+   142→  const size = Math.min(110, 640 / Math.max(4, text.length * 0.52));
+   143→  return (
+   144→    <div aria-hidden style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
+   145→      <div
+   146→        style={{
+   147→          position: "absolute", left: "50%", top: "50%",
+   148→          transform: "translate(-50%, -50%) rotate(-45deg)",
+   149→          fontFamily: '"Carlito",Calibri,"Liberation Sans",Arial,sans-serif',
+   150→          fontWeight: 700, fontSize: `${size}pt`, color: "#8c8c8c", opacity: 0.15, whiteSpace: "nowrap",
+   151→        }}
+   152→      >
+   153→        {text}
+   154→      </div>
+   155→    </div>
+   156→  );
+   157→}
+   158→
+   159→/* ------------------------------------------------------------- page shell */
+   160→
+   161→function PageShell({
+   162→  pageNum,
+   163→  scale,
+   164→  onVisible,
+   165→  children,
+   166→}: {
+   167→  pageNum: number;
+   168→  scale: number;
+   169→  onVisible: (n: number) => void;
+   170→  children: React.ReactNode;
+   171→}) {
+   172→  const wrapRef = useRef<HTMLDivElement>(null);
+   173→  useEffect(() => {
+   174→    const el = wrapRef.current;
+   175→    if (!el) return;
+   176→    /* the pages live inside nested flex + a scrollable <main>; observing
+   177→     * against the viewport makes ancestors' scrollport clipping swallow
+   178→     * the margin — observe the real scroll host instead. HTML pages are
+   179→     * cheap (pure CSS), so every page renders up front; the IO only
+   180→     * tracks the current page for the toolbar counter. */
+   181→    let node: HTMLElement | null = el.parentElement;
+   182→    let root: HTMLElement | null = null;
+   183→    while (node) {
+   184→      const style = getComputedStyle(node);
+   185→      if (/(auto|scroll|overlay)/.test(style.overflowY) && node.scrollHeight > node.clientHeight + 4) {
+   186→        root = node;
+   187→        break;
+   188→      }
+   189→      node = node.parentElement;
+   190→    }
+   191→    const io = new IntersectionObserver(
+   192→      (entries) => {
+   193→        for (const e of entries) {
+   194→          if (e.isIntersecting && e.intersectionRatio > 0.5) onVisible(pageNum);
+   195→        }
+   196→      },
+   197→      { root, rootMargin: "0px 0px", threshold: [0, 0.5] },
+   198→    );
+   199→    io.observe(el);
+   200→    return () => io.disconnect();
+   201→  }, [pageNum, onVisible]);
+   202→  return (
+   203→    <div
+   204→      ref={wrapRef}
+   205→      style={{
+   206→        width: `${PAGE_W * scale}pt`,
+   207→        height: `${PAGE_H * scale}pt`,
+   208→        overflow: "hidden",
+   209→        position: "relative",
+   210→        boxShadow: "0 0 0 1px rgba(19,26,36,0.10), 0 6px 22px -10px rgba(19,26,36,0.30)",
+   211→        background: "#fff",
+   212→        flexShrink: 0,
+   213→      }}
+   214→    >
+   215→      <div className="qpp-page" style={{ transform: `scale(${scale})`, transformOrigin: "0 0", contentVisibility: "auto" }}>
+   216→        {children}
+   217→      </div>
+   218→    </div>
+   219→  );
+   220→}
+   221→
+   222→/* ------------------------------------------------------------ the canvas */
+   223→
+   224→interface PaperCanvasProps {
+   225→  questions: Question[];
+   226→  mode: PreviewMode;
+   227→  onModeChange: (m: PreviewMode) => void;
+   228→  active: boolean;
+   229→  org: string;
+   230→  wm: string;
+   231→}
+   232→
+   233→export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: PaperCanvasProps) {
+   234→  const [subView, setSubView] = useState<"live" | "pdf">("live");
+   235→  const [zoom, setZoom] = useState<Zoom>("fit");
+   236→  const [containerW, setContainerW] = useState(0);
+   237→  const [currentPage, setCurrentPage] = useState(1);
+   238→  const [totalPages, setTotalPages] = useState(0);
+   239→  /* measurements are KEYED to the plan they measured — stale heights are
+   240→   * ignored (never nulled), which removes the reset/measure race entirely:
+   241→   * the layout-effect's setMeasured can never be overwritten */
+   242→  const [qpMeasured, setQpMeasured] = useState<{ key: string; hs: number[] } | null>(null);
+   243→  const [flowMeasured, setFlowMeasured] = useState<{ key: string; hs: number[] } | null>(null);
+   244→  const [rowMeasured, setRowMeasured] = useState<{ key: string; hs: number[] } | null>(null);
+   245→  const [figDims, setFigDims] = useState<Map<string, { w: number; h: number }>>(new Map());
+   246→  const containerRef = useRef<HTMLDivElement>(null);
+   247→
+   248→  const ids = useMemo(() => questions.map((q) => q.questionId), [questions]);
+   249→  const idsKey = ids.join(",");
+   250→
+   251→  /* phones start at 150% for readability; desktop fits the column */
+   252→  useEffect(() => {
+   253→    if (typeof window !== "undefined" && window.matchMedia("(max-width: 640px)").matches) setZoom(1.5);
+   254→  }, []);
+   255→
+   256→  useEffect(() => {
+   257→    const el = containerRef.current;
+   258→    if (!el) return;
+   259→    const ro = new ResizeObserver((entries) => {
+   260→      for (const e of entries) setContainerW(e.contentRect.width);
+   261→    });
+   262→    ro.observe(el);
+   263→    setContainerW(el.getBoundingClientRect().width);
+   264→    return () => ro.disconnect();
+   265→  }, []);
+   266→
+   267→  /* reset measurement whenever the paper content changes — replaced by the
+   268→   * keyed measurements above: no reset effect, no race. */
+   269→
+   270→  /* probe MS figure natural sizes (a handful of crops in the whole bank) */
+   271→  const msImagePaths = useMemo(() => {
+   272→    const paths: string[] = [];
+   273→    if (mode !== "ms") return paths;
+   274→    for (const q of questions) {
+   275→      for (const row of q.ms?.rows ?? []) {
+   276→        for (const mp of row.markingPoints ?? []) if (mp.image) paths.push(mp.image);
+   277→      }
+   278→    }
+   279→    return [...new Set(paths)];
+   280→  }, [mode, questions]);
+   281→
+   282→  useEffect(() => {
+   283→    if (!msImagePaths.length) return;
+   284→    let cancelled = false;
+   285→    (async () => {
+   286→      const entries = await Promise.all(
+   287→        msImagePaths.map((p) => new Promise<[string, { w: number; h: number }] | null>((res) => {
+   288→          const img = new Image();
+   289→          img.onload = () => res([p, { w: img.naturalWidth, h: img.naturalHeight }]);
+   290→          img.onerror = () => res(null);
+   291→          img.src = p;
+   292→        })),
+   293→      );
+   294→      if (cancelled) return;
+   295→      const map = new Map<string, { w: number; h: number }>();
+   296→      for (const e of entries) if (e) map.set(e[0], e[1]);
+   297→      setFigDims(map);
+   298→    })();
+   299→    return () => { cancelled = true; };
+   300→  }, [msImagePaths]);
+   301→
+   302→  /* QP plan + measure items — only blocks WITHOUT a cached height are
+   303→     * measured (each item carries its BLOCK index for the mapping back) */
+   304→  const qpPlan = useMemo(() => {
+   305→    if (mode !== "qp" || !questions.length) return null;
+   306→    const { blocks } = planQpSections(questions);
+   307→    const items = blocks
+   308→      .map((b, i) => ({ b, i }))
+   309→      .filter(({ b }) => MEASURED_KINDS.has(b.kind) && cachedHeight(b) === undefined)
+   310→      .map(({ b, i }) => {
+   311→        const geom = blockGeom(b);
+   312→        return {
+   313→          key: `b-${i}`,
+   314→          bi: i,
+   315→          node: (
+   316→            <div style={{ position: "relative", left: `${geom.left}pt`, width: `${geom.width}pt` }}>
+   317→              <BlockContent b={b} />
+   318→            </div>
+   319→          ),
+   320→        };
+   321→      });
+   322→    return { blocks, items };
+   323→  }, [mode, questions]);
+   324→
+   325→  /* MS plan (rows + flow items) — the engine's front matter is THREE flow
+   326→   * sections, each starting a fresh page: About (+date/copyright) stands
+   327→   * alone, then guidance + notes flow together. Mirroring the section starts
+   328→   * keeps the live paper's page breaks identical to the exported PDF. */
+   329→  const msPlan = useMemo(() => {
+   330→    if (mode !== "ms" || !questions.length) return null;
+   331→    const numbering = paperNumbering(questions);
+   332→    const rows = planMsRows(questions, numbering, figDims);
+   333→    const dateLabel = new Date().toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "Asia/Dhaka" });
+   334→    const aboutFlow: FlowItem[] = [
+   335→      ...ABOUT_ITEMS,
+   336→      { kind: "p", text: dateLabel },
+   337→      ...(org ? [{ kind: "p" as const, text: org }] : []),
+   338→      { kind: "p", text: "All the material in this publication is copyright" },
+   339→      { kind: "p", text: "Questions \u00a9 Pearson Education Ltd" },
+   340→    ];
+   341→    const flowSections = [aboutFlow, GUIDANCE_ITEMS];
+   342→    const flowItems = flowSections.flat();
+   343→    return { rows, flowItems, flowSections };
+   344→  }, [mode, questions, figDims, org]);
+   345→
+   346→  /* measurement identity: plan content + branding + (for MS) probed figure
+   347→   * dims — measurements made for one key are simply ignored under another */
+   348→  const figStamp = useMemo(() => [...figDims.keys()].sort().join("."), [figDims]);
+   349→  const planKey = `${idsKey}|${mode}|${org}|${wm}|${figStamp}`;
+   350→
+   351→  const onQpHeights = useCallback(
+   352→    (hs: number[]) => {
+   353→      if (!qpPlan) return;
+   354→      /* store into the persistent cache; pagination reads cached heights
+   355→       * directly, so picking a question only measures ITS blocks. Zeros are
+   356→       * evicted (never cached) — a no-layout read must not poison the tape. */
+   357→      qpPlan.items.forEach((it, idx) => {
+   358→        const b = qpPlan.blocks[it.bi];
+   359→        const ck = blockCacheKey(b);
+   360→        if (!ck) return;
+   361→        const h = hs[idx] ?? 0;
+   362→        if (h > 0) heightCache.set(ck, h);
+   363→        else heightCache.delete(ck);
+   364→      });
+   365→      setQpMeasured({ key: planKey, hs: [] });
+   366→    },
+   367→    [qpPlan, planKey],
+   368→  );
+   369→
+   370→  /* QP pages: resolve heights (cache first), paginate, cursor the y positions.
+   371→   * When every block is cached (a re-pick of known questions) no measure
+   372→   * pass is needed — the paper composes straight from the cache. */
+   373→  const qpPages = useMemo(() => {
+   374→    if (mode !== "qp" || !qpPlan) return null;
+   375→    if (qpPlan.items.length > 0 && (!qpMeasured || qpMeasured.key !== planKey)) return null;
+   376→    const resolved = qpPlan.blocks.map((b) => {
+   377→      if (!MEASURED_KINDS.has(b.kind)) return { ...b, h: (b as Block & { h: number }).h } as ResolvedBlock;
+   378→      const h = cachedHeight(b) ?? 14;
+   379→      return { ...b, h } as ResolvedBlock;
+   380→    });
+   381→    return withY(paginateBlocks(resolved, LIMIT - TOP_FIRST));
+   382→  }, [mode, qpPlan, qpMeasured, planKey]);
+   383→
+   384→  /* MS flow chunking (mirrors msFlow: each SECTION starts a fresh page;
+   385→   * within a section, break at 788 like the engine) */
+   386→  const msFlowPages = useMemo(() => {
+   387→    if (mode !== "ms" || !msPlan || !flowMeasured || flowMeasured.key !== planKey) return null;
+   388→    const flowHeights = flowMeasured.hs;
+   389→    const pages: Array<Array<{ item: FlowItem; h: number }>> = [];
+   390→    const budget = 788 - 75;
+   391→    let idx = 0;
+   392→    for (const section of msPlan.flowSections) {
+   393→      let cur: Array<{ item: FlowItem; h: number }> = [];
+   394→      let used = 0;
+   395→      for (const item of section) {
+   396→        const h = flowHeights[idx] && flowHeights[idx] > 0 ? flowHeights[idx] : 14;
+   397→        idx++;
+   398→        if (used + h > budget && cur.length) { pages.push(cur); cur = []; used = 0; }
+   399→        cur.push({ item, h });
+   400→        used += h;
+   401→      }
+   402→      if (cur.length) pages.push(cur); // section end → the next one starts fresh
+   403→    }
+   404→    return pages;
+   405→  }, [mode, msPlan, flowMeasured, planKey]);
+   406→
+   407→  /* MS table pagination (mirrors renderMsTables: header keeps with its first row) */
+   408→  const msTablePages = useMemo(() => {
+   409→    if (mode !== "ms" || !msPlan || !rowMeasured || rowMeasured.key !== planKey) return null;
+   410→    const rowHeights = rowMeasured.hs;
+   411→    const resolved = msPlan.rows.map((r, i) => ({
+   412→      ...r,
+   413→      h: r.kind === "header" || r.kind === "totalRow"
+   414→        ? (r as MsRow & { h: number }).h
+   415→        : rowHeights[i] && rowHeights[i] > 0 ? rowHeights[i] : 30,
+   416→    })) as Array<MsRow & { h: number }>;
+   417→    const pages: Array<Array<MsRow & { h: number }>> = [];
+   418→    let cur: Array<MsRow & { h: number }> = [];
+   419→    let y = MS_W.top;
+   420→    for (let i = 0; i < resolved.length; i++) {
+   421→      const row = resolved[i];
+   422→      const g = row.tbl === "mcq" ? MS_MCQ : MS_W;
+   423→      if (row.kind === "header") {
+   424→        const nextRow = resolved[i + 1];
+   425→        const lookahead = (nextRow?.h ?? 0) + g.hdrH + 60;
+   426→        if (y + row.h + lookahead > g.limit) { pages.push(cur); cur = []; y = MS_W.top; }
+   427→      } else if (y + row.h > MS_W.limit) {
+   428→        pages.push(cur); cur = []; y = MS_W.top;
+   429→      }
+   430→      cur.push(row);
+   431→      y += row.h;
+   432→    }
+   433→    if (cur.length) pages.push(cur);
+   434→    return pages;
+   435→  }, [mode, msPlan, rowMeasured, planKey]);
+   436→
+   437→  const meta = useMemo(
+   438→    () => activePaperMeta(questions.map((q) => q.paperCode).filter(Boolean) as string[]),
+   439→    [questions],
+   440→  );
+   441→  const formulaSheet = REG.papers[meta.paperCode]?.formulaSheet ?? null;
+   442→  const fxPages = useMemo(
+   443→    () => (formulaSheet ? planFormulaPages(FORMULA_SHEETS[formulaSheet]) : []),
+   444→    [formulaSheet],
+   445→  );
+   446→
+   447→  const computedTotal = mode === "qp"
+   448→    ? qpPages ? 1 + qpPages.length + (formulaSheet ? planFormulaPages(FORMULA_SHEETS[formulaSheet]).length : 0) : 0
+   449→    : msFlowPages && msTablePages ? 1 + msFlowPages.length + msTablePages.length : 0;
+   450→  useEffect(() => { setTotalPages(computedTotal); }, [computedTotal]);
+   451→
+   452→  /* CSS 1pt = 4/3px (96dpi): the page box is styled in pt, so "fit" must
+   453→   * divide the container's px width by the page's CSS-px width */
+   454→  const scale = useMemo(
+   455→    () => (zoom === "fit" ? Math.max(0.3, containerW / (PAGE_W * (4 / 3))) : zoom),
+   456→    [zoom, containerW],
+   457→  );
+   458→
+   459→  const url = useMemo(() => {
+   460→    if (!idsKey) return null;
+   461→    const qs = new URLSearchParams({ ids: idsKey, mode });
+   462→    if (org) qs.set("org", org);
+   463→    if (wm) qs.set("wm", wm);
+   464→    return `/api/export?${qs.toString()}`;
+   465→  }, [idsKey, mode, org, wm]);
+   466→
+   467→  const ready = mode === "qp" ? !!qpPages : !!(msFlowPages && msTablePages);
+   468→
+   469→  /* ---------------------------------------------------------------- render */
+   470→
+   471→  if (subView === "pdf") {
+   472→    return (
+   473→      <div className="flex flex-col min-h-0">
+   474→        <div className="px-1 py-2.5 flex items-center gap-2 flex-wrap">
+   475→          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+   476→            {(["live", "pdf"] as const).map((k) => (
+   477→              <button
+   478→                key={k}
+   479→                onClick={() => setSubView(k)}
+   480→                className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+   481→                  subView === k ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+   482→                }`}
+   483→              >
+   484→                {k === "live" ? "Live paper" : "True PDF"}
+   485→              </button>
+   486→            ))}
+   487→          </div>
+   488→          <span className="q-tag text-q-faint">the exported PDF, rendered by the engine</span>
+   489→        </div>
+   490→        <PdfPreview ids={ids} mode={mode} onModeChange={onModeChange} active={active} org={org} wm={wm} />
+   491→      </div>
+   492→    );
+   493→  }
+   494→
+   495→  return (
+   496→    <div ref={containerRef} className="flex flex-col min-h-0">
+   497→      {/* the measuring layer — one hidden layout pass per paper change */}
+   498→      {mode === "qp" && qpPlan && qpPlan.items.length > 0 && qpMeasured?.key !== planKey && (
+   499→        <MeasureLayer items={qpPlan.items} onHeights={onQpHeights} />
+   500→      )}
+   501→      {mode === "ms" && msPlan && flowMeasured?.key !== planKey && (
+   502→        <MeasureLayer
+   503→          items={msPlan.flowItems.map((item, i) => ({
+   504→            key: `f-${i}`,
+   505→            node: <div style={{ width: "523pt" }}><FlowItemView item={item} /></div>,
+   506→          }))}
+   507→          onHeights={(hs: number[]) => setFlowMeasured({ key: planKey, hs })}
+   508→        />
+   509→      )}
+   510→      {mode === "ms" && msPlan && flowMeasured?.key === planKey && rowMeasured?.key !== planKey && (
+   511→        <MeasureLayer
+   512→          items={msPlan.rows.map((r, i) => ({
+   513→            key: `r-${i}`,
+   514→            node: <div style={{ width: `${MS_W.x1 - MS_W.x0}pt` }}><MsRowView row={r} /></div>,
+   515→          }))}
+   516→          onHeights={(hs: number[]) => setRowMeasured({ key: planKey, hs })}
+   517→        />
+   518→      )}
+   519→
+   520→      {/* toolbar */}
+   521→      <div className="sticky top-0 z-10 bg-q-bg/90 backdrop-blur-md border-b border-q-line/70 -mx-1 px-1">
+   522→        <div className="py-2.5 flex items-center gap-2 flex-wrap">
+   523→          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+   524→            {(["qp", "ms"] as const).map((m) => (
+   525→              <button
+   526→                key={m}
+   527→                onClick={() => onModeChange(m)}
+   528→                className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+   529→                  mode === m ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+   530→                }`}
+   531→              >
+   532→                {m === "qp" ? "Question paper" : "Mark scheme"}
+   533→              </button>
+   534→            ))}
+   535→          </div>
+   536→
+   537→          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+   538→            {(["live", "pdf"] as const).map((k) => (
+   539→              <button
+   540→                key={k}
+   541→                onClick={() => setSubView(k)}
+   542→                title={k === "live" ? "The paper, rendered instantly from your draft" : "The exported PDF, byte-for-byte"}
+   543→                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+   544→                  subView === k ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+   545→                }`}
+   546→              >
+   547→                {k === "live" ? "Live" : "PDF"}
+   548→                {k === "live" ? <Eye size={12} /> : <FileText size={12} />}
+   549→              </button>
+   550→            ))}
+   551→          </div>
+   552→
+   553→          <div className="flex-1" />
+   554→
+   555→          {ready && questions.length > 0 && (
+   556→            <span className="q-tag text-q-muted border border-q-line bg-q-panel rounded-full px-2.5 py-1">
+   557→              {currentPage} <span className="text-q-faint">/ {totalPages || 1} pages</span>
+   558→            </span>
+   559→          )}
+   560→          {!ready && questions.length > 0 && (
+   561→            <span className="q-tag flex items-center gap-1.5 text-q-accent">
+   562→              <Loader2 size={12} className="animate-spin" /> composing…
+   563→            </span>
+   564→          )}
+   565→
+   566→          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5">
+   567→            {ZOOMS.map((z) => (
+   568→              <button
+   569→                key={String(z.key)}
+   570→                onClick={() => setZoom(z.key)}
+   571→                className={`px-2.5 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+   572→                  zoom === z.key ? "bg-q-accentsoft text-q-accent" : "text-q-muted hover:text-q-ink"
+   573→                }`}
+   574→              >
+   575→                {z.label}
+   576→              </button>
+   577→            ))}
+   578→          </div>
+   579→
+   580→          {url && (
+   581→            <button
+   582→              onClick={() => window.open(url, "_blank")}
+   583→              title="Open the exported PDF in a new tab"
+   584→              className="p-2 rounded-lg border border-q-line bg-q-panel text-q-muted hover:text-q-ink transition-colors"
+   585→            >
+   586→              <Maximize2 size={13} />
+   587→            </button>
+   588→          )}
+   589→        </div>
+   590→      </div>
+   591→
+   592→      {/* pages */}
+   593→      <div className="flex-1 min-h-0 pt-4 pb-10 flex justify-center overflow-y-auto q-scroll">
+   594→        {!questions.length ? (
+   595→          <div className="q-panel rounded-xl px-6 py-12 text-center mt-4 self-start q-shadow-sm q-fade-in w-full max-w-[420px]">
+   596→            <div className="mx-auto w-11 h-11 rounded-full bg-q-accentsoft border border-q-accent/20 flex items-center justify-center mb-3.5">
+   597→              <Eye size={18} className="text-q-accent" />
+   598→            </div>
+   599→            <div className="text-[15px] font-medium text-q-ink">Nothing to preview yet</div>
+   600→            <div className="q-tag text-q-faint mt-2 leading-relaxed">
+   601→              Pick questions from the bank — they appear here instantly.
+   602→            </div>
+   603→          </div>
+   604→        ) : !ready ? (
+   605→          <div className="q-tag text-q-faint flex items-center gap-2 pt-8">
+   606→            <Loader2 size={12} className="animate-spin text-q-muted" /> composing the paper…
+   607→          </div>
+   608→        ) : (
+   609→          <div className={zoom === "fit" ? "flex flex-col items-center gap-5" : "flex flex-col items-start gap-5 q-scroll px-1"}>
+   610→            {mode === "qp" && qpPages && (
+   611→              <QpLivePages
+   612→                questions={questions}
+   613→                org={org}
+   614→                wm={wm}
+   615→                pages={qpPages}
+   616→                formulaSheet={formulaSheet}
+   617→                scale={scale}
+   618→                onVisible={setCurrentPage}
+   619→              />
+   620→            )}
+   621→            {mode === "ms" && msFlowPages && msTablePages && msPlan && (
+   622→              <MsLivePages
+   623→                questions={questions}
+   624→                org={org}
+   625→                wm={wm}
+   626→                flowPages={msFlowPages}
+   627→                tablePages={msTablePages}
+   628→                scale={scale}
+   629→                onVisible={setCurrentPage}
+   630→              />
+   631→            )}
+   632→          </div>
+   633→        )}
+   634→      </div>
+   635→    </div>
+   636→  );
+   637→}
+   638→
+   639→/* ------------------------------------------------------ live page renderers */
+   640→
+   641→function QpLivePages({
+   642→  questions,
+   643→  org,
+   644→  wm,
+   645→  pages,
+   646→  formulaSheet,
+   647→  scale,
+   648→  onVisible,
+   649→}: {
+   650→  questions: Question[];
+   651→  org: string;
+   652→  wm: string;
+   653→  pages: YBlock[][];
+   654→  formulaSheet: string | null;
+   655→  scale: number;
+   656→  onVisible: (n: number) => void;
+   657→}) {
+   658→  const meta = useMemo(() => activePaperMeta(questions.map((q) => q.paperCode).filter(Boolean) as string[]), [questions]);
+   659→  const fxPages = useMemo(
+   660→    () => (formulaSheet ? planFormulaPages(FORMULA_SHEETS[formulaSheet]) : []),
+   661→    [formulaSheet],
+   662→  );
+   663→  const totalMarks = useMemo(() => questions.reduce((a, q) => a + q.totalMarks, 0), [questions]);
+   664→  const totalPages = 1 + pages.length + fxPages.length;
+   665→
+   666→  return (
+   667→    <>
+   668→      <PageShell pageNum={1} scale={scale} onVisible={onVisible}>
+   669→        <CoverQP meta={meta} totalMarks={totalMarks} orgName={org} />
+   670→        <Watermark text={wm} />
+   671→      </PageShell>
+   672→      {pages.map((page, pi) => (
+   673→        <PageShell key={`qp-${pi}`} pageNum={2 + pi} scale={scale} onVisible={onVisible}>
+   674→          <QPPageChrome pageNum={2 + pi} totalPages={totalPages} isFormula={false} />
+   675→          {page.map((b, bi) => {
+   676→            const geom = blockGeom(b as Block);
+   677→            return (
+   678→              <div key={bi} style={{ position: "absolute", left: `${geom.left}pt`, top: `${b.__y}pt`, width: `${geom.width}pt` }}>
+   679→                <BlockContent b={b as Block} />
+   680→              </div>
+   681→            );
+   682→          })}
+   683→          <Watermark text={wm} />
+   684→        </PageShell>
+   685→      ))}
+   686→      {fxPages.map((idxs, pi) => (
+   687→        <PageShell key={`fx-${pi}`} pageNum={2 + pages.length + pi} scale={scale} onVisible={onVisible}>
+   688→          <QPPageChrome pageNum={2 + pages.length + pi} totalPages={totalPages} isFormula />
+   689→          <FormulaPageContent rows={FORMULA_SHEETS[formulaSheet!]} idxs={idxs} isFirst={pi === 0} />
+   690→          <Watermark text={wm} />
+   691→        </PageShell>
+   692→      ))}
+   693→    </>
+   694→  );
+   695→}
+   696→
+   697→function MsLivePages({
+   698→  questions,
+   699→  org,
+   700→  wm,
+   701→  flowPages,
+   702→  tablePages,
+   703→  scale,
+   704→  onVisible,
+   705→}: {
+   706→  questions: Question[];
+   707→  org: string;
+   708→  wm: string;
+   709→  flowPages: Array<Array<{ item: FlowItem; h: number }>>;
+   710→  tablePages: Array<Array<MsRow & { h: number }>>;
+   711→  scale: number;
+   712→  onVisible: (n: number) => void;
+   713→}) {
+   714→  const meta = useMemo(() => activePaperMeta(questions.map((q) => q.paperCode).filter(Boolean) as string[]), [questions]);
+   715→  const dateLabel = useMemo(
+   716→    () => new Date().toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "Asia/Dhaka" }),
+   717→    [],
+   718→  );
+   719→
+   720→  return (
+   721→    <>
+   722→      <PageShell pageNum={1} scale={scale} onVisible={onVisible}>
+   723→        <CoverMS meta={meta} dateLabel={dateLabel} orgName={org} />
+   724→        <Watermark text={wm} />
+   725→      </PageShell>
+   726→      {flowPages.map((items, pi) => (
+   727→        <PageShell key={`msf-${pi}`} pageNum={2 + pi} scale={scale} onVisible={onVisible}>
+   728→          <div style={{ position: "absolute", left: "36pt", top: "75pt", width: "523pt" }}>
+   729→            {items.map(({ item }, i) => <FlowItemView key={i} item={item} />)}
+   730→          </div>
+   731→          <Watermark text={wm} />
+   732→        </PageShell>
+   733→      ))}
+   734→      {tablePages.map((page, pi) => (
+   735→        <PageShell key={`mst-${pi}`} pageNum={2 + flowPages.length + pi} scale={scale} onVisible={onVisible}>
+   736→          <div style={{ position: "absolute", left: `${MS_W.x0}pt`, top: `${MS_W.top}pt`, width: `${MS_W.x1 - MS_W.x0}pt` }}>
+   737→            {page.map((r, ri) => (
+   738→              <div key={ri}>
+   739→                <MsRowView row={r} />
+   740→              </div>
+   741→            ))}
+   742→          </div>
+   743→          <Watermark text={wm} />
+   744→        </PageShell>
+   745→      ))}
+   746→    </>
+   747→  );
+   748→}
+   749→

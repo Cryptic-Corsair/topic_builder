@@ -19,7 +19,7 @@ import type { Question } from "@/lib/types";
 import { paperNumbering } from "@/lib/assemble";
 import { activePaperMeta } from "@/lib/paper-meta";
 import registryJson from "@/lib/paper-registry.json";
-import { PAGE_W, PAGE_H, TOP_FIRST, LIMIT, MS_MCQ, MS_W } from "@/lib/paper-layout";
+import { PAGE_W, PAGE_H, TOP_FIRST, LIMIT, MS_MCQ, MS_W, OPT_PITCH } from "@/lib/paper-layout";
 import { FORMULA_SHEETS } from "@/lib/formulae-data";
 import { PdfPreview, type PreviewMode } from "@/components/quanta/pdf-preview";
 import { blockGeom, BlockContent, CoverQP, QPPageChrome, FormulaPageContent, planFormulaPages } from "./qp-render";
@@ -33,6 +33,53 @@ import {
 
 const REG = registryJson as unknown as { papers: Record<string, { formulaSheet?: string }> };
 const PT_FROM_PX = 0.75; // browser px → CSS pt (96dpi assumption)
+
+/** checkbox-row fractions of an option-figure crop, read client-side — port
+ *  of pdf.ts optionRowFracs (dark bands in the leftmost 40px column, clusters
+ *  merged below a 25px gap, frac = band bottom + 1 over crop height). */
+function optionRowFracsCanvas(img: HTMLImageElement): number[] | null {
+  const w = img.naturalWidth, h = img.naturalHeight;
+  if (!w || !h) return null;
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return null;
+  ctx.drawImage(img, 0, 0);
+  let data: Uint8ClampedArray;
+  try {
+    data = ctx.getImageData(0, 0, w, h).data;
+  } catch {
+    return null; // tainted canvas — never possible for same-origin figures
+  }
+  const winW = Math.min(40, w);
+  const dark: boolean[] = [];
+  for (let y = 0; y < h; y++) {
+    let cnt = 0;
+    for (let x = 0; x < winW; x++) {
+      const i = (y * w + x) * 4;
+      const lum = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+      if (lum < 140) cnt++;
+    }
+    dark.push(cnt > 0);
+  }
+  const bands: Array<[number, number]> = [];
+  let s = -1;
+  for (let y = 0; y < h; y++) {
+    if (dark[y] && s < 0) s = y;
+    if (!dark[y] && s >= 0) { bands.push([s, y - 1]); s = -1; }
+  }
+  if (s >= 0) bands.push([s, h - 1]);
+  if (!bands.length) return null;
+  const clusters: Array<[number, number]> = [];
+  let cs = bands[0][0], ce = bands[0][1];
+  for (let i = 1; i < bands.length; i++) {
+    if (bands[i][0] - ce < 25) ce = bands[i][1];
+    else { clusters.push([cs, ce]); cs = bands[i][0]; ce = bands[i][1]; }
+  }
+  clusters.push([cs, ce]);
+  return clusters.map(([, b]) => (b + 1) / h);
+}
 
 /* measured heights persist across drafts keyed by block content — picking a
  * question only measures ITS blocks; everything else is a cache hit. Only
@@ -88,7 +135,9 @@ function MeasureLayer({
     let frames = 0;
     const read = () => {
       if (cancelled) return;
-      const hs = els.current.map((el) => (el ? el.offsetHeight * PT_FROM_PX : 0));
+      /* getBoundingClientRect (not offsetHeight) — subpixel heights kill the
+       * 0.75pt rounding drift that used to accumulate down the page */
+      const hs = els.current.map((el) => (el ? el.getBoundingClientRect().height * PT_FROM_PX : 0));
       /* A zero height means the subtree had no layout (display:none ancestor).
        * Never report zeros — retry a few frames; if the environment truly
        * cannot lay out, reporting beats hanging, and the consumer evicts. */
@@ -108,7 +157,7 @@ function MeasureLayer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items]);
   return (
-    <div aria-hidden style={{ position: "fixed", left: "-20000pt", top: 0, width: `${PAGE_W}pt`, visibility: "hidden", pointerEvents: "none", zIndex: -1 }}>
+    <div aria-hidden className="qpp-typography" style={{ position: "fixed", left: "-20000pt", top: 0, width: `${PAGE_W}pt`, visibility: "hidden", pointerEvents: "none", zIndex: -1 }}>
       {items.map((it, i) => (
         <div
           key={it.key}
@@ -299,11 +348,47 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
     return () => { cancelled = true; };
   }, [msImagePaths]);
 
+  /* probe option-figure checkbox rows (scanner bars) — same clusters the
+   * engine's sharp-based optionRowFracs finds, read client-side via canvas */
+  const qpOptFigPaths = useMemo(() => {
+    if (mode !== "qp") return [];
+    const paths: string[] = [];
+    for (const q of questions) {
+      if (q.optionsFigure && (q.options?.length ?? 4) !== 4) paths.push(q.optionsFigure.path);
+    }
+    return [...new Set(paths)];
+  }, [mode, questions]);
+  const [optFracs, setOptFracs] = useState<Map<string, number[]>>(new Map());
+
+  useEffect(() => {
+    if (!qpOptFigPaths.length) {
+      setOptFracs((m) => (m.size ? new Map() : m));
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      const entries = await Promise.all(qpOptFigPaths.map((p) => new Promise<[string, number[]] | null>((res) => {
+        const img = new Image();
+        img.onload = () => {
+          const fr = optionRowFracsCanvas(img);
+          res(fr ? [p, fr] : null);
+        };
+        img.onerror = () => res(null);
+        img.src = p;
+      })));
+      if (cancelled) return;
+      const map = new Map<string, number[]>();
+      for (const e of entries) if (e && e[1]) map.set(e[0], e[1]);
+      setOptFracs(map);
+    })();
+    return () => { cancelled = true; };
+  }, [qpOptFigPaths]);
+
   /* QP plan + measure items — only blocks WITHOUT a cached height are
      * measured (each item carries its BLOCK index for the mapping back) */
   const qpPlan = useMemo(() => {
     if (mode !== "qp" || !questions.length) return null;
-    const { blocks } = planQpSections(questions);
+    const { blocks } = planQpSections(questions, optFracs);
     const items = blocks
       .map((b, i) => ({ b, i }))
       .filter(({ b }) => MEASURED_KINDS.has(b.kind) && cachedHeight(b) === undefined)
@@ -344,9 +429,11 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
   }, [mode, questions, figDims, org]);
 
   /* measurement identity: plan content + branding + (for MS) probed figure
-   * dims — measurements made for one key are simply ignored under another */
+   * dims + (for QP) probed option-figure rows — measurements made for one
+   * key are simply ignored under another */
   const figStamp = useMemo(() => [...figDims.keys()].sort().join("."), [figDims]);
-  const planKey = `${idsKey}|${mode}|${org}|${wm}|${figStamp}`;
+  const optFigStamp = useMemo(() => [...optFracs.keys()].sort().join("."), [optFracs]);
+  const planKey = `${idsKey}|${mode}|${org}|${wm}|${figStamp}|${optFigStamp}`;
 
   const onQpHeights = useCallback(
     (hs: number[]) => {
@@ -669,20 +756,33 @@ function QpLivePages({
         <CoverQP meta={meta} totalMarks={totalMarks} orgName={org} />
         <Watermark text={wm} />
       </PageShell>
-      {pages.map((page, pi) => (
-        <PageShell key={`qp-${pi}`} pageNum={2 + pi} scale={scale} onVisible={onVisible}>
-          <QPPageChrome pageNum={2 + pi} totalPages={totalPages} isFormula={false} />
-          {page.map((b, bi) => {
-            const geom = blockGeom(b as Block);
-            return (
-              <div key={bi} style={{ position: "absolute", left: `${geom.left}pt`, top: `${b.__y}pt`, width: `${geom.width}pt` }}>
-                <BlockContent b={b as Block} />
-              </div>
-            );
-          })}
-          <Watermark text={wm} />
-        </PageShell>
-      ))}
+      {pages.map((page, pi) => {
+        /* scanner bars ride every MCQ option baseline on THIS page (engine
+         * decorateQPPage): option k of an opts block at __y+19+k·OPT_PITCH,
+         * figure-option rows via the probed fracs of the crop */
+        const optRows: number[] = [];
+        for (const b of page) {
+          if (b.kind === "opts") {
+            for (let k = 0; k < b.options.length; k++) optRows.push(b.__y + 19 + k * OPT_PITCH);
+          } else if (b.kind === "optsFig") {
+            for (const fr of b.optFracs ?? []) optRows.push(b.__y + 5 + fr * b.dh + 0.3);
+          }
+        }
+        return (
+          <PageShell key={`qp-${pi}`} pageNum={2 + pi} scale={scale} onVisible={onVisible}>
+            <QPPageChrome pageNum={2 + pi} totalPages={totalPages} isFormula={false} optRows={optRows} />
+            {page.map((b, bi) => {
+              const geom = blockGeom(b as Block);
+              return (
+                <div key={bi} style={{ position: "absolute", left: `${geom.left}pt`, top: `${b.__y}pt`, width: `${geom.width}pt` }}>
+                  <BlockContent b={b as Block} />
+                </div>
+              );
+            })}
+            <Watermark text={wm} />
+          </PageShell>
+        );
+      })}
       {fxPages.map((idxs, pi) => (
         <PageShell key={`fx-${pi}`} pageNum={2 + pages.length + pi} scale={scale} onVisible={onVisible}>
           <QPPageChrome pageNum={2 + pages.length + pi} totalPages={totalPages} isFormula />

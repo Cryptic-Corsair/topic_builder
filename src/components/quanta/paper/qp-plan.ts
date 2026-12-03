@@ -137,7 +137,7 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
   return blocks;
 }
 
-export function planQuestion(q: Question, num: number): Block[] {
+export function planQuestion(q: Question, num: number, optFracs?: Map<string, number[]>): Block[] {
   const blocks: Block[] = [];
   const qwc = (q as any).qwc || q.parts.some((p) => (p as Part).qwc);
   const numStr = qwc ? `*${num}` : String(num);
@@ -247,6 +247,7 @@ export function planQuestion(q: Question, num: number): Block[] {
       blocks.push({
         kind: "optsFig", path: q.optionsFigure.path,
         dw: n.w * scale, dh: n.h * scale, x: ox, h: 5 + n.h * scale + 20,
+        optFracs: optFracs?.get(q.optionsFigure.path),
       });
     }
     blocks.push({
@@ -297,7 +298,7 @@ export function planQuestion(q: Question, num: number): Block[] {
 }
 
 /** Section scaffolding exactly as buildPaper builds it (C2 numbering applied by caller). */
-export function planQpSections(questions: Question[]): { blocks: Block[]; totalMarks: number } {
+export function planQpSections(questions: Question[], optFracs?: Map<string, number[]>): { blocks: Block[]; totalMarks: number } {
   const mcqs = questions.filter((q) => q.type === "mcq");
   const written = questions.filter((q) => q.type !== "mcq");
   const blocks: Block[] = [];
@@ -305,13 +306,13 @@ export function planQpSections(questions: Question[]): { blocks: Block[]; totalM
     blocks.push({ kind: "secHead", title: "SECTION A", sub: "Answer ALL questions.", h: 44, run: "secA" });
     const instrText = `For questions 1\u2013${mcqs.length}, in Section A, select one answer from A to D and put a cross in the box \u2610. If you change your mind, put a line through the box \u2610 and then mark your new answer with a cross \u2610.`;
     blocks.push({ kind: "instr", words: tokenizeWithBoxes(instrText, true), h: 0, run: "secA" });
-    mcqs.forEach((q, i) => blocks.push(...planQuestion(q, i + 1)));
+    mcqs.forEach((q, i) => blocks.push(...planQuestion(q, i + 1, optFracs)));
     blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(mcqs.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
     if (written.length) blocks.push({ kind: "brk", h: 0 });
   }
   if (written.length) {
     blocks.push({ kind: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 44, run: "secB" });
-    written.forEach((q, i) => blocks.push(...planQuestion(q, mcqs.length + i + 1)));
+    written.forEach((q, i) => blocks.push(...planQuestion(q, mcqs.length + i + 1, optFracs)));
     blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(written.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
   }
   const totalMarks = questions.reduce((a, q) => a + q.totalMarks, 0);

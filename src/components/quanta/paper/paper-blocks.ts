@@ -20,7 +20,7 @@ export type HBlock =
   | { kind: "para"; words: Run[][]; x: number; w: number; size: number; lh: number; font: "serif" | "serifItalic"; paraPad?: number; h?: number }
   | { kind: "fig"; path: string; dw: number; dh: number; x: number; credit?: string; h: number }
   | { kind: "opts"; options: Array<{ letter: string; text: string }>; x: number; h?: number }
-  | { kind: "optsFig"; path: string; dw: number; dh: number; x: number; h: number }
+  | { kind: "optsFig"; path: string; dw: number; dh: number; x: number; h: number; optFracs?: number[] }
   | { kind: "marks"; n: number; h: number }
   | { kind: "answer"; labels: AnsLabel[]; extra: number; x: number; h: number; splittable: boolean; padTop?: number }
   | { kind: "qtotal"; text: string; rule: boolean; h: number }

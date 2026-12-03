@@ -1,0 +1,515 @@
+     1→"use client";
+     2→
+     3→/**
+     4→ * ms-render.tsx — the live HTML mark scheme.
+     5→ *
+     6→ * Mirrors pdf.ts's MS engine: the Quanta MS cover (drawMsCover), the flow
+     7→ * pages ("About this paper", General Marking Guidance + notes — same text),
+     8→ * and the three-column tables (Question Number / Answer / Mark) with the
+     9→ * measured grey header, MCQ rows, written rows (bullets, per-point marks,
+    10→ * guidance, examples, images, QWC award tables + indicative content) and
+    11→ * grey "Total for question" rows. Geometry from paper-layout.ts.
+    12→ */
+    13→
+    14→import {
+    15→  PAGE_W, PAGE_H, HEADFILL, INK, ACCENT, ACCENT_SOFT, LINE_SOFT, MUTED_C, CHIP_FILL,
+    16→  MS_MCQ, MS_W, MS_PT_END, MS_BULLET_X, MS_TEXT_X, MS_ANS_X, MS_EX_X, MS_EX_HDR_X,
+    17→  MS_PT_GAP, MS_TOTAL_H, IC_GRID_H, IC_ROWS, IC_COL_W, STRUCT_TEXTS, STRUCT_HDR, STRUCT_COLS,
+    18→  ZOOM,
+    19→} from "@/lib/paper-layout";
+    20→import { msTokenize, cleanMsText, splitMcqBlob, planQwcHtml, type Run } from "@/lib/paper-text";
+    21→import type { PaperMeta } from "@/lib/paper-meta";
+    22→import type { Question } from "@/lib/types";
+    23→import registryJson from "@/lib/paper-registry.json";
+    24→import { Runs } from "./rich";
+    25→import { PP_CAR, PP_SERIF, PP_SANS } from "./qp-render";
+    26→
+    27→const REG = registryJson as unknown as {
+    28→  papers: Record<string, { msQualLine?: string }>;
+    29→};
+    30→function msQualLine(meta: PaperMeta): string {
+    31→  return REG.papers[meta.paperCode]?.msQualLine ?? "";
+    32→}
+    33→
+    34→/* -------------------------------------------------------------- front matter */
+    35→
+    36→export interface FlowItem {
+    37→  kind: "h1" | "h2" | "p" | "bullet" | "num" | "gap" | "indent";
+    38→  text?: string;
+    39→  gapAfter?: number;
+    40→}
+    41→
+    42→export const ABOUT_ITEMS: FlowItem[] = [
+    43→  { kind: "h1", text: "About this paper" },
+    44→  { kind: "p", text: "This topical paper is compiled from publicly available Pearson Edexcel International Advanced Level question papers and mark schemes. Questions are selected by topic so that a single paper targets one area of the specification, and every question keeps its original wording, figures and mark allocation. Every mark scheme in this publication is generated from the official Pearson Edexcel mark scheme for the source question." },
+    45→  { kind: "gap", gapAfter: 60 },
+    46→];
+    47→
+    48→export const GUIDANCE_ITEMS: FlowItem[] = [
+    49→  { kind: "h1", text: "General Marking Guidance" },
+    50→  { kind: "gap", gapAfter: 8 },
+    51→  { kind: "bullet", text: "All candidates must receive the same treatment. Examiners must mark the first candidate in exactly the same way as they mark the last." },
+    52→  { kind: "bullet", text: "Mark schemes should be applied positively. Candidates must be rewarded for what they have shown they can do rather than penalised for omissions." },
+    53→  { kind: "bullet", text: "Examiners should mark according to the mark scheme not according to their perception of where the grade boundaries may lie." },
+    54→  { kind: "bullet", text: "There is no ceiling on achievement. All marks on the mark scheme should be used appropriately." },
+    55→  { kind: "bullet", text: "All the marks on the mark scheme are designed to be awarded. Examiners should always award full marks if deserved, i.e. if the answer matches the mark scheme. Examiners should also be prepared to award zero marks if the candidate\u2019s response is not worthy of credit according to the mark scheme." },
+    56→  { kind: "bullet", text: "Where some judgement is required, mark schemes will provide the principles by which marks will be awarded and exemplification may be limited." },
+    57→  { kind: "bullet", text: "When examiners are in doubt regarding the application of the mark scheme to a candidate\u2019s response, the team leader must be consulted." },
+    58→  { kind: "bullet", text: "Crossed out work should be marked UNLESS the candidate has replaced it with an alternative response." },
+    59→  { kind: "gap", gapAfter: 16 },
+    60→  { kind: "h1", text: "Mark scheme notes" },
+    61→  { kind: "gap", gapAfter: 6 },
+    62→  { kind: "h2", text: "Underlying principle" },
+    63→  { kind: "p", text: "The mark scheme will clearly indicate the concept that is being rewarded, backed up by examples. It is not a set of model answers." },
+    64→  { kind: "gap", gapAfter: 10 },
+    65→  { kind: "num", text: "1. Mark scheme format" },
+    66→  { kind: "num", text: "1.1 You will not see \u2018wtte\u2019 (words to that effect). Alternative correct wording should be credited in every answer unless the ms has specified specific words that must be present. Such words will be indicated by underlining e.g. \u2018resonance\u2019" },
+    67→  { kind: "num", text: "1.2 Bold lower case will be used for emphasis." },
+    68→  { kind: "num", text: "1.3 Round brackets ( ) indicate words that are not essential e.g. \u201c(hence) distance is increased\u201d." },
+    69→  { kind: "num", text: "1.4 Square brackets [ ] indicate advice to examiners or examples e.g. [Do not accept gravity] [ecf]." },
+    70→  { kind: "gap", gapAfter: 8 },
+    71→  { kind: "num", text: "2. Unit error penalties" },
+    72→  { kind: "num", text: "2.1 A separate mark is not usually given for a unit but a missing or incorrect unit will normally mean that the final calculation mark will not be awarded." },
+    73→  { kind: "num", text: "2.2 Incorrect use of case e.g. \u2018Watt\u2019 or \u2018w\u2019 will not be penalised." },
+    74→  { kind: "num", text: "2.3 There will be no unit penalty applied in \u2018show that\u2019 questions or in any other question where the units to be used have been given, for example in a spreadsheet." },
+    75→  { kind: "num", text: "2.4 The same missing or incorrect unit will not be penalised more than once within one question (one clip in epen)." },
+    76→  { kind: "num", text: "2.5 Occasionally, it may be decided not to penalise a missing or incorrect unit e.g. the candidate may be calculating the gradient of a graph, resulting in a unit that is not one that should be known and is complex." },
+    77→  { kind: "num", text: "2.6 The mark scheme will indicate if no unit error penalty is to be applied by means of [no ue]." },
+    78→  { kind: "gap", gapAfter: 8 },
+    79→  { kind: "num", text: "3. Significant figures" },
+    80→  { kind: "num", text: "3.1 Use of an inappropriate number of significant figures in the theory papers will normally only be penalised in \u2018show that\u2019 questions where use of too few significant figures has resulted in the candidate not demonstrating the validity of the given answer." },
+    81→  { kind: "num", text: "3.2 The use of g = 10 m s^{-2} or 10 N kg^{-1} instead of 9.81 m s^{-2} or 9.81 N kg^{-1} will be penalised by one mark (but not more than once per clip). Accept 9.8 m s^{-2} or 9.8 N kg^{-1}" },
+    82→  { kind: "gap", gapAfter: 8 },
+    83→  { kind: "num", text: "4. Calculations" },
+    84→  { kind: "num", text: "4.1 Bald (i.e. no working shown) correct answers score full marks unless in a \u2018show that\u2019 question." },
+    85→  { kind: "num", text: "4.2 If a \u2018show that\u2019 question is worth 2 marks then both marks will be available for a reverse working; if it is worth 3 marks then only 2 will be available." },
+    86→  { kind: "num", text: "4.3 Use of the formula means that the candidate demonstrates substitution of physically correct values, although there may be conversion errors e.g. power of 10 error." },
+    87→  { kind: "num", text: "4.4 Recall of the correct formula will be awarded when the formula is seen or implied by substitution." },
+    88→  { kind: "num", text: "4.5 The mark scheme will show a correctly worked answer for illustration only." },
+    89→  { kind: "num", text: "4.6 Example of mark scheme for a calculation:" },
+    90→  { kind: "indent", text: "\u2018Show that\u2019 calculation of weight" },
+    91→  { kind: "indent", text: "Use of L \u00d7 W \u00d7 H" },
+    92→  { kind: "indent", text: "Substitution into density equation with a volume and density" },
+    93→  { kind: "indent", text: "Correct answer [49.4 (N)] to at least 3 sig fig. [No ue]" },
+    94→  { kind: "indent", text: "[If 5040 g rounded to 5000 g or 5 kg, do not give 3rd mark; if conversion to kg is omitted and then answer fudged, do not give 3rd mark]" },
+    95→  { kind: "indent", text: "[Bald answer scores 0, reverse calculation 2/3]" },
+    96→  { kind: "indent", text: "Example of answer:" },
+    97→  { kind: "indent", text: "80 cm \u00d7 50 cm \u00d7 1.8 cm = 7200 cm^{3}" },
+    98→  { kind: "indent", text: "7200 cm^{3} \u00d7 0.70 g cm^{-3} = 5040 g" },
+    99→  { kind: "indent", text: "5040 \u00d7 10^{-3} kg \u00d7 9.81 N/kg" },
+   100→  { kind: "indent", text: "= 49.4 N" },
+   101→  { kind: "gap", gapAfter: 8 },
+   102→  { kind: "num", text: "5. Quality of Written Communication" },
+   103→  { kind: "num", text: "5.1 Indicated by QoWC in mark scheme. QWC \u2013 Work must be clear and organised in a logical manner using technical wording where appropriate." },
+   104→  { kind: "num", text: "5.2 Usually it is part of a max mark, the final mark not being awarded unless the QoWC condition has been satisfied." },
+   105→  { kind: "gap", gapAfter: 8 },
+   106→  { kind: "num", text: "6. Graphs" },
+   107→  { kind: "num", text: "6.1 A mark given for axes requires both axes to be labelled with quantities and units, and drawn the correct way round." },
+   108→  { kind: "num", text: "6.2 Sometimes a separate mark will be given for units or for each axis if the units are complex. This will be indicated on the mark scheme." },
+   109→  { kind: "num", text: "6.3 A mark given for choosing a scale requires that the chosen scale allows all points to be plotted, spreads plotted points over more than half of each axis and is not an awkward scale e.g. multiples of 3, 7 etc." },
+   110→  { kind: "num", text: "6.4 Points should be plotted to within 1 mm:" },
+   111→  { kind: "indent", text: "\u2022 Check the two points furthest from the best line. If both OK award mark." },
+   112→  { kind: "indent", text: "\u2022 If either is 2 mm out do not award mark." },
+   113→  { kind: "indent", text: "\u2022 If both are 1 mm out do not award mark." },
+   114→  { kind: "indent", text: "\u2022 If either is 1 mm out then check another two and award mark if both of these OK, otherwise no mark." },
+   115→  { kind: "indent", text: "\u2022 For a line mark there must be a thin continuous line which is the best-fit line for the candidate\u2019s results." },
+   116→];
+   117→
+   118→/* ------------------------------------------------------------------ planning */
+   119→
+   120→export interface MsPt {
+   121→  kind: "point" | "example";
+   122→  text: string;
+   123→  guidance: string[];
+   124→  marks: number | null;
+   125→  image?: { path: string; dw: number; dh: number };
+   126→}
+   127→
+   128→export type MsRow =
+   129→  | { kind: "header"; tbl: "mcq" | "w"; h: number }
+   130→  | { kind: "mcqRow"; tbl: "mcq"; label: string; correct: string; note: string; distractors: string[] }
+   131→  | { kind: "wRow"; tbl: "w"; label: string; pts: MsPt[]; total: number | null }
+   132→  | { kind: "qwcRow"; tbl: "w"; label: string; intro: string; ics: Array<{ num: string; main: string; ors: string[] }>; total: number | null }
+   133→  | { kind: "totalRow"; tbl: "w"; label: string; total: number; h: number };
+   134→
+   135→/** natural MS-figure size from probed pixel dims (px / ZOOM = pt, pdf.ts) */
+   136→export function msImageSize(path: string, dims: Map<string, { w: number; h: number }>): { dw: number; dh: number } | null {
+   137→  const d = dims.get(path);
+   138→  if (!d) return null;
+   139→  const nat = { w: d.w / ZOOM, h: d.h / ZOOM };
+   140→  const scale = Math.min((MS_W.c2 - 12 - MS_ANS_X) / nat.w, 240 / nat.h, 1);
+   141→  return { dw: nat.w * scale, dh: nat.h * scale };
+   142→}
+   143→
+   144→/** buildMsTables port: rows in paper numbering, source labels remapped (C2) */
+   145→export function planMsRows(
+   146→  questions: Question[],
+   147→  numById: Map<string, number>,
+   148→  figDims: Map<string, { w: number; h: number }>,
+   149→): MsRow[] {
+   150→  const rows: MsRow[] = [];
+   151→  const mcqs = questions.filter((q) => q.type === "mcq");
+   152→  const written = questions.filter((q) => q.type !== "mcq");
+   153→
+   154→  if (mcqs.length) {
+   155→    rows.push({ kind: "header", tbl: "mcq", h: MS_MCQ.hdrH });
+   156→    for (const q of mcqs) {
+   157→      const num = numById.get(q.questionId) ?? 0;
+   158→      const blob = (q.ms.rows ?? []).flatMap((r) => r.markingPoints).map((p) => p.text).join(" ");
+   159→      const { correct, note, distractors } = blob
+   160→        ? splitMcqBlob(blob)
+   161→        : { correct: `${q.ms.correctOption ?? ""} is the correct answer`, note: "", distractors: [] as string[] };
+   162→      rows.push({ kind: "mcqRow", tbl: "mcq", label: String(num), correct, note, distractors });
+   163→    }
+   164→  }
+   165→
+   166→  for (const q of written) {
+   167→    rows.push({ kind: "header", tbl: "w", h: MS_W.hdrH });
+   168→    const newNum = numById.get(q.questionId) ?? q.number;
+   169→    const remapLabel = (label: string | null | undefined): string => {
+   170→      const t = (label ?? "").trim();
+   171→      const m = t.match(/^(\d+)(.*)$/);
+   172→      if (m && Number(m[1]) === q.number) return `${newNum}${m[2]}`;
+   173→      return t || String(newNum);
+   174→    };
+   175→    const qrows = q.ms.rows ?? [];
+   176→    let sum = 0;
+   177→    for (const row of qrows) {
+   178→      const blob = (row.markingPoints ?? []).map((p) => p.text).join(" ");
+   179→      const isQwc = /^This question assesses/i.test(blob.trim());
+   180→      const rowTotal = row.marks ?? null;
+   181→      sum += rowTotal ?? 0;
+   182→      if (isQwc) {
+   183→        const { intro, ics } = planQwcHtml(blob);
+   184→        rows.push({ kind: "qwcRow", tbl: "w", label: remapLabel(row.label), intro, ics, total: rowTotal });
+   185→      } else {
+   186→        const pts: MsPt[] = [];
+   187→        for (const pt of row.markingPoints ?? []) {
+   188→          if (pt.image) {
+   189→            const size = msImageSize(pt.image, figDims);
+   190→            if (size) {
+   191→              pts.push({ kind: "point", text: "", guidance: [], marks: pt.marks, image: { path: pt.image, ...size } });
+   192→              continue;
+   193→            }
+   194→          }
+   195→          const cleaned = cleanMsText(pt.text);
+   196→          const exSplit = cleaned.split(/Example (?:of )?calculation[:\s]*/i);
+   197→          const pre = (exSplit[0] ?? "").replace(/\s+$/g, "");
+   198→          const exBody = exSplit.length > 1 ? exSplit.slice(1).join(" ").trim() : "";
+   199→          if (pre) {
+   200→            const guidance = (pt.guidance ?? []).map(cleanMsText).filter(Boolean);
+   201→            pts.push({ kind: "point", text: pre, guidance, marks: pt.marks });
+   202→          }
+   203→          if (exBody) {
+   204→            pts.push({ kind: "example", text: exBody, guidance: [], marks: null });
+   205→          }
+   206→        }
+   207→        rows.push({ kind: "wRow", tbl: "w", label: remapLabel(row.label), pts, total: rowTotal });
+   208→      }
+   209→    }
+   210→    rows.push({ kind: "totalRow", tbl: "w", label: `Total for question ${newNum}`, total: q.ms.total ?? sum, h: MS_TOTAL_H });
+   211→  }
+   212→  return rows;
+   213→}
+   214→
+   215→/* ------------------------------------------------------------------ render */
+   216→
+   217→function MsHeaderRow({ tbl }: { tbl: "mcq" | "w" }) {
+   218→  const g = tbl === "mcq" ? MS_MCQ : MS_W;
+   219→  return (
+   220→    <div style={{ position: "relative", height: `${g.hdrH}pt`, background: HEADFILL, border: `0.6pt solid ${INK}`, ...PP_SERIF }}>
+   221→      <div style={{ position: "absolute", left: `${g.c1 - g.x0}pt`, top: 0, bottom: 0, width: 0, borderLeft: `0.6pt solid ${INK}` }} />
+   222→      <div style={{ position: "absolute", left: `${g.c2 - g.x0}pt`, top: 0, bottom: 0, width: 0, borderLeft: `0.6pt solid ${INK}` }} />
+   223→      <div style={{ position: "absolute", left: "5.6pt", top: `${tbl === "mcq" ? 5.4 : 3.4}pt`, fontSize: "11pt" }}>Question</div>
+   224→      <div style={{ position: "absolute", left: "5.6pt", top: `${tbl === "mcq" ? 19 : 27.1}pt`, fontSize: "11pt" }}>Number</div>
+   225→      <div style={{ position: "absolute", left: `${(tbl === "mcq" ? 95.4 : 96.6) - g.x0}pt`, top: "5.4pt", fontSize: "11pt" }}>Answer</div>
+   226→      <div style={{ position: "absolute", left: `${g.c2 - g.x0 + 5.5}pt`, top: "5.4pt", fontSize: "11pt" }}>Mark</div>
+   227→    </div>
+   228→  );
+   229→}
+   230→
+   231→function MarkCell({ value, bold = true, bottom = 12 }: { value: string; bold?: boolean; bottom?: number }) {
+   232→  const g = value === "(1)" ? MS_MCQ : MS_W;
+   233→  return (
+   234→    <div style={{ position: "absolute", left: `${g.c2 - g.x0}pt`, right: 0, top: 0, bottom: 0 }}>
+   235→      <div style={{ ...PP_SERIF, position: "absolute", left: 0, right: 0, bottom: `${bottom}pt`, textAlign: "center", fontSize: "11pt", fontWeight: bold ? 700 : 400 }}>
+   236→        {value}
+   237→      </div>
+   238→    </div>
+   239→  );
+   240→}
+   241→
+   242→function PointMark({ marks }: { marks: number }) {
+   243→  return (
+   244→    <span style={{ position: "absolute", right: "-1.4pt", top: 0, ...PP_SERIF, fontSize: "11pt" }}>
+   245→      ({marks})
+   246→    </span>
+   247→  );
+   248→}
+   249→
+   250→function MsWrittenRow({ row }: { row: Extract<MsRow, { kind: "wRow" }> }) {
+   251→  const g = MS_W;
+   252→  const answerW = g.c2 - MS_TEXT_X - 8;
+   253→  return (
+   254→    <div style={{ position: "relative", border: `0.6pt solid ${INK}`, ...PP_SERIF }}>
+   255→      <div style={{ position: "absolute", left: `${g.c1 - g.x0}pt`, top: 0, bottom: 0, width: 0, borderLeft: `0.6pt solid ${INK}` }} />
+   256→      <div style={{ position: "absolute", left: `${g.c2 - g.x0}pt`, top: 0, bottom: 0, width: 0, borderLeft: `0.6pt solid ${INK}` }} />
+   257→      <div style={{ ...PP_SERIF, position: "absolute", left: "5.6pt", top: "6.8pt", fontSize: "11pt", fontWeight: 700, width: `${g.c1 - g.x0 - 8}pt` }}>
+   258→        {row.label}
+   259→      </div>
+   260→      <div style={{ marginLeft: `${MS_ANS_X - g.x0}pt`, marginRight: `${g.x1 - g.c2}pt`, paddingTop: "7.2pt", paddingBottom: "1.3pt", position: "relative" }}>
+   261→        {row.pts.map((pt, i) => {
+   262→          if (pt.image) {
+   263→            return (
+   264→              <div key={i} style={{ position: "relative", marginTop: "2pt", marginBottom: `${MS_PT_GAP}pt` }}>
+   265→                <img src={pt.image.path} alt="" style={{ display: "block", width: `${pt.image.dw}pt`, height: `${pt.image.dh}pt` }} draggable={false} />
+   266→                {pt.marks != null && <PointMark marks={pt.marks} />}
+   267→              </div>
+   268→            );
+   269→          }
+   270→          if (pt.kind === "example") {
+   271→            return (
+   272→              <div key={i} style={{ position: "relative", marginTop: "4pt", marginBottom: `${MS_PT_GAP}pt` }}>
+   273→                <div style={{ ...PP_SERIF, fontSize: "12pt", textDecoration: "underline", position: "relative", width: `${g.c2 - MS_EX_HDR_X - 8}pt`, marginLeft: `${MS_EX_HDR_X - MS_ANS_X}pt` }}>
+   274→                  Example of calculation
+   275→                </div>
+   276→                <div style={{ fontSize: "11pt", lineHeight: "13.8pt", position: "relative", width: `${g.c2 - MS_EX_X - 8}pt`, marginLeft: `${MS_EX_X - MS_ANS_X}pt` }}>
+   277→                  <Runs words={msTokenize(pt.text, false)} />
+   278→                </div>
+   279→              </div>
+   280→            );
+   281→          }
+   282→          return (
+   283→            <div key={i} style={{ position: "relative", marginBottom: `${MS_PT_GAP}pt` }}>
+   284→              <div style={{ position: "relative", fontSize: "11pt", lineHeight: "12.6pt", width: `${answerW}pt`, marginLeft: `${MS_TEXT_X - MS_ANS_X}pt` }}>
+   285→                <span style={{ position: "absolute", left: `${MS_BULLET_X - MS_TEXT_X}pt`, top: 0 }}>{"\u2022"}</span>
+   286→                <Runs words={msTokenize(pt.text, false)} />
+   287→                {pt.marks != null && <PointMark marks={pt.marks} />}
+   288→              </div>
+   289→              {pt.guidance.map((gd, gi) => (
+   290→                <div key={gi} style={{ position: "relative", fontSize: "11pt", lineHeight: "12.6pt", width: `${answerW}pt`, marginLeft: `${MS_TEXT_X - MS_ANS_X}pt` }}>
+   291→                  <Runs words={/^or\b/i.test(gd) ? msTokenize(`**${gd.slice(0, 2)}**${gd.slice(2)}`, true) : msTokenize(gd, false)} />
+   292→                </div>
+   293→              ))}
+   294→            </div>
+   295→          );
+   296→        })}
+   297→        {row.total != null && row.total > 0 && <MarkCell value={`(${row.total})`} />}
+   298→      </div>
+   299→    </div>
+   300→  );
+   301→}
+   302→
+   303→/** QWC boilerplate: IC award grid + structure table (fixed content, measured) */
+   304→function IcGrid() {
+   305→  const hdrs: Array<[string, string]> = [["IC points", ""], ["IC mark", ""], ["Max linkage", "mark available"], ["Max final", "mark"]];
+   306→  return (
+   307→    <div style={{ position: "relative", width: `${IC_COL_W.reduce((a, b) => a + b, 0)}pt`, height: `${IC_GRID_H}pt`, border: `0.6pt solid ${INK}`, ...PP_SERIF }}>
+   308→      <div style={{ position: "absolute", left: 0, right: 0, top: "36.4pt", height: 0, borderTop: `0.6pt solid ${INK}` }} />
+   309→      {IC_COL_W.map((w, c) => c > 0 ? (
+   310→        <div key={c} style={{ position: "absolute", left: `${IC_COL_W.slice(0, c).reduce((a, b) => a + b, 0)}pt`, top: 0, bottom: 0, width: 0, borderLeft: `0.6pt solid ${INK}` }} />
+   311→      ) : null)}
+   312→      {hdrs.map(([l1, l2], c) => {
+   313→        const left = IC_COL_W.slice(0, c).reduce((a, b) => a + b, 0);
+   314→        return (
+   315→          <div key={c} style={{ position: "absolute", left: `${left}pt`, top: 0, width: `${IC_COL_W[c]}pt`, textAlign: "center" }}>
+   316→            <div style={{ fontSize: "10pt", marginTop: "2.4pt" }}>{l1}</div>
+   317→            {l2 ? <div style={{ fontSize: "10pt", marginTop: "6.3pt" }}>{l2}</div> : null}
+   318→          </div>
+   319→        );
+   320→      })}
+   321→      {IC_ROWS.map((r, ri) => {
+   322→        const top = 36.4 + ri * 18.4;
+   323→        return (
+   324→          <div key={ri}>
+   325→            {ri > 0 ? <div style={{ position: "absolute", left: 0, right: 0, top: `${top}pt`, height: 0, borderTop: `0.6pt solid ${INK}` }} /> : null}
+   326→            {r.map((v, c) => (
+   327→              <div key={c} style={{ position: "absolute", left: `${IC_COL_W.slice(0, c).reduce((a, b) => a + b, 0)}pt`, top: `${top}pt`, width: `${IC_COL_W[c]}pt`, textAlign: "center", fontSize: "8pt", marginTop: "5.6pt", fontWeight: c === 0 || c === 3 ? 700 : 400 }}>
+   328→                {v}
+   329→              </div>
+   330→            ))}
+   331→          </div>
+   332→        );
+   333→      })}
+   334→    </div>
+   335→  );
+   336→}
+   337→
+   338→function StructureTable() {
+   339→  return (
+   340→    <div style={{ width: `${STRUCT_COLS[0] + STRUCT_COLS[1]}pt`, ...PP_SERIF }}>
+   341→      <div style={{ display: "flex", border: `0.6pt solid ${INK}`, position: "relative" }}>
+   342→        <div style={{ width: `${STRUCT_COLS[0]}pt`, borderRight: `0.6pt solid ${INK}` }} />
+   343→        <div style={{ width: `${STRUCT_COLS[1]}pt`, fontSize: "9pt", lineHeight: "12.1pt", padding: "3.4pt 5.5pt 0" }}>
+   344→          <Runs words={msTokenize(STRUCT_HDR, false)} />
+   345→        </div>
+   346→      </div>
+   347→      {STRUCT_TEXTS.map((t, r) => (
+   348→        <div key={r} style={{ display: "flex", border: `0.6pt solid ${INK}`, borderTop: 0, position: "relative" }}>
+   349→          <div style={{ width: `${STRUCT_COLS[0]}pt`, borderRight: `0.6pt solid ${INK}`, fontSize: "9pt", lineHeight: "12.1pt", padding: "3.2pt 5.5pt 0" }}>
+   350→            <Runs words={msTokenize(t, false)} />
+   351→          </div>
+   352→          <div style={{ width: `${STRUCT_COLS[1]}pt`, textAlign: "center", fontSize: "9pt", paddingTop: "3.2pt" }}>{String(2 - r)}</div>
+   353→        </div>
+   354→      ))}
+   355→    </div>
+   356→  );
+   357→}
+   358→
+   359→function MsQwcRow({ row }: { row: Extract<MsRow, { kind: "qwcRow" }> }) {
+   360→  const g = MS_W;
+   361→  return (
+   362→    <div style={{ position: "relative", border: `0.6pt solid ${INK}`, ...PP_SERIF }}>
+   363→      <div style={{ position: "absolute", left: `${g.c1 - g.x0}pt`, top: 0, bottom: 0, width: 0, borderLeft: `0.6pt solid ${INK}` }} />
+   364→      <div style={{ position: "absolute", left: `${g.c2 - g.x0}pt`, top: 0, bottom: 0, width: 0, borderLeft: `0.6pt solid ${INK}` }} />
+   365→      <div style={{ ...PP_SERIF, position: "absolute", left: "5.6pt", top: "6.8pt", fontSize: "11pt", fontWeight: 700, width: `${g.c1 - g.x0 - 8}pt` }}>
+   366→        {row.label}
+   367→      </div>
+   368→      <div style={{ marginLeft: `${MS_ANS_X - g.x0}pt`, marginRight: `${g.x1 - g.c2}pt`, paddingTop: "7.2pt", paddingBottom: "1.3pt", position: "relative" }}>
+   369→        <div style={{ fontSize: "11pt", lineHeight: "13.65pt", width: `${g.c2 - MS_ANS_X - 8}pt` }}>
+   370→          <Runs words={msTokenize(row.intro, false)} />
+   371→        </div>
+   372→        <div style={{ height: "13pt" }} />
+   373→        <IcGrid />
+   374→        <div style={{ height: "12.1pt" }} />
+   375→        <StructureTable />
+   376→        <div style={{ height: "32.4pt" }} />
+   377→        <div style={{ fontSize: "11pt", fontWeight: 700 }}>Indicative content</div>
+   378→        <div style={{ height: "14.1pt" }} />
+   379→        {row.ics.map((ic, i) => (
+   380→          <div key={i} style={{ marginBottom: "3.2pt" }}>
+   381→            <div style={{ position: "relative", fontSize: "11pt", lineHeight: "12.6pt", width: `${g.c2 - 124 - 8}pt` }}>
+   382→              <span style={{ position: "absolute", left: "-27.2pt" }}>{ic.num}</span>
+   383→              <Runs words={msTokenize(ic.main, false)} />
+   384→            </div>
+   385→            {ic.ors.map((o, oi) => (
+   386→              <div key={oi} style={{ fontSize: "11pt", lineHeight: "12.6pt", width: `${g.c2 - MS_TEXT_X - 8}pt`, marginLeft: `${MS_TEXT_X - MS_ANS_X}pt`, marginTop: "1.6pt" }}>
+   387→                <Runs words={msTokenize(o, false)} />
+   388→              </div>
+   389→            ))}
+   390→          </div>
+   391→        ))}
+   392→        {row.total != null && row.total > 0 && <MarkCell value={`(${row.total})`} />}
+   393→      </div>
+   394→    </div>
+   395→  );
+   396→}
+   397→
+   398→function MsMcqRow({ row }: { row: Extract<MsRow, { kind: "mcqRow" }> }) {
+   399→  const g = MS_MCQ;
+   400→  const width = g.c2 - MS_ANS_X - 10;
+   401→  return (
+   402→    <div style={{ position: "relative", border: `0.6pt solid ${INK}`, ...PP_SERIF }}>
+   403→      <div style={{ position: "absolute", left: `${g.c1 - g.x0}pt`, top: 0, bottom: 0, width: 0, borderLeft: `0.6pt solid ${INK}` }} />
+   404→      <div style={{ position: "absolute", left: `${g.c2 - g.x0}pt`, top: 0, bottom: 0, width: 0, borderLeft: `0.6pt solid ${INK}` }} />
+   405→      <div style={{ ...PP_SERIF, position: "absolute", left: "5.6pt", top: "5.4pt", fontSize: "11pt", fontWeight: 700, width: `${g.c1 - g.x0 - 8}pt` }}>
+   406→        {row.label}
+   407→      </div>
+   408→      <div style={{ marginLeft: `${MS_ANS_X - g.x0}pt`, marginRight: `${g.x1 - g.c2}pt`, paddingTop: "5.4pt", paddingBottom: "6.2pt", position: "relative" }}>
+   409→        {row.correct && (
+   410→          <div style={{ fontSize: "11pt", lineHeight: "12.7pt", width: `${width}pt` }}>
+   411→            <Runs words={msTokenize(row.note ? `**${row.correct}** ${row.note}` : `**${row.correct}**`, true)} />
+   412→          </div>
+   413→        )}
+   414→        <div style={{ height: "12.7pt" }} />
+   415→        {row.distractors.map((d, i) => (
+   416→          <div key={i} style={{ fontSize: "11pt", lineHeight: "12.7pt", width: `${width}pt` }}>
+   417→            <Runs words={msTokenize(d, false)} />
+   418→          </div>
+   419→        ))}
+   420→        <MarkCell value="(1)" bottom={11.4} />
+   421→      </div>
+   422→    </div>
+   423→  );
+   424→}
+   425→
+   426→function MsTotalRow({ row }: { row: Extract<MsRow, { kind: "totalRow" }> }) {
+   427→  const g = MS_W;
+   428→  return (
+   429→    <div style={{ position: "relative", height: `${row.h}pt`, background: HEADFILL, border: `0.6pt solid ${INK}`, ...PP_SERIF }}>
+   430→      <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${g.c1 - g.x0}pt`, borderRight: `0.6pt solid ${INK}`, background: HEADFILL }} />
+   431→      <div style={{ ...PP_SERIF, position: "absolute", left: `${MS_ANS_X - g.x0}pt`, top: "5.5pt", fontSize: "11pt", fontWeight: 700 }}>
+   432→        {row.label}
+   433→      </div>
+   434→      <div style={{ ...PP_SERIF, position: "absolute", left: `${g.c2 - g.x0}pt`, right: 0, top: "5.5pt", textAlign: "center", fontSize: "11pt", fontWeight: 700 }}>
+   435→        {row.total}
+   436→      </div>
+   437→    </div>
+   438→  );
+   439→}
+   440→
+   441→export function MsRowView({ row }: { row: MsRow }) {
+   442→  switch (row.kind) {
+   443→    case "header": return <MsHeaderRow tbl={row.tbl} />;
+   444→    case "mcqRow": return <MsMcqRow row={row} />;
+   445→    case "wRow": return <MsWrittenRow row={row} />;
+   446→    case "qwcRow": return <MsQwcRow row={row} />;
+   447→    case "totalRow": return <MsTotalRow row={row} />;
+   448→  }
+   449→}
+   450→
+   451→/* --------------------------------------------------------------- MS cover */
+   452→
+   453→export function CoverMS({ meta, dateLabel, orgName }: { meta: PaperMeta; dateLabel: string; orgName: string }) {
+   454→  return (
+   455→    <div style={{ position: "absolute", inset: 0 }}>
+   456→      {orgName ? (
+   457→        <div style={{ ...PP_SANS, position: "absolute", left: "42.5pt", top: "40.5pt", fontSize: "16pt", fontWeight: 700, color: INK, letterSpacing: "2.6pt", maxWidth: "340pt", overflow: "hidden", whiteSpace: "nowrap" }}>
+   458→          {orgName}
+   459→        </div>
+   460→      ) : null}
+   461→      <div style={{ ...PP_SANS, position: "absolute", right: "43.4pt", top: "30.5pt", fontSize: "7.5pt", fontWeight: 700, letterSpacing: "1.6pt", color: MUTED_C }}>MARK SCHEME</div>
+   462→      <div style={{ position: "absolute", left: "42.5pt", top: "74pt", width: "108pt", height: "2.6pt", background: ACCENT }} />
+   463→      <div style={{ position: "absolute", left: "154.5pt", top: "75.7pt", right: "42.5pt", height: "0.7pt", background: LINE_SOFT }} />
+   464→
+   465→      <div style={{ position: "absolute", left: "42.5pt", top: "224pt", width: "30pt", height: "4pt", background: ACCENT }} />
+   466→      <div style={{ ...PP_SANS, position: "absolute", left: "42.5pt", top: "239pt", fontSize: "32pt", fontWeight: 700, color: INK }}>Mark Scheme</div>
+   467→      <div style={{ ...PP_SANS, position: "absolute", left: "42.5pt", top: "273.5pt", fontSize: "12.5pt", color: MUTED_C }}>Guidance for marking the accompanying topical question paper</div>
+   468→      <div style={{ ...PP_SERIF, position: "absolute", left: "42.5pt", top: "297.5pt", fontSize: "16pt" }}>{dateLabel}</div>
+   469→
+   470→      <div style={{ position: "absolute", left: "42.5pt", top: "326pt", width: "150pt", height: "54pt", borderRadius: "8pt", background: ACCENT }}>
+   471→        <div style={{ ...PP_SANS, position: "absolute", left: "12pt", top: "7.5pt", fontSize: "7.5pt", fontWeight: 700, letterSpacing: "1.5pt", color: ACCENT_SOFT }}>PAPER REFERENCE</div>
+   472→        <div style={{ ...PP_SANS, position: "absolute", left: "12pt", top: "25pt", fontSize: "19pt", fontWeight: 700, color: "#fff" }}>{meta.paperCode}</div>
+   473→      </div>
+   474→      <div style={{ position: "absolute", left: "202.5pt", top: "326pt", width: "175pt", height: "54pt", borderRadius: "8pt", border: `1.1pt solid ${LINE_SOFT}`, background: CHIP_FILL }}>
+   475→        <div style={{ ...PP_SANS, position: "absolute", left: "12pt", top: "7.5pt", fontSize: "7.5pt", fontWeight: 700, letterSpacing: "1.5pt", color: MUTED_C }}>SUBJECT</div>
+   476→        <div style={{ ...PP_SANS, position: "absolute", left: "12pt", top: "27pt", fontSize: "13.5pt", fontWeight: 700, color: INK }}>{meta.subjectDisplay} — Unit {meta.unit}</div>
+   477→      </div>
+   478→      <div style={{ position: "absolute", left: "387.5pt", top: "326pt", right: "42.5pt", height: "54pt", borderRadius: "8pt", border: `1.1pt solid ${LINE_SOFT}`, background: CHIP_FILL }}>
+   479→        <div style={{ ...PP_SANS, position: "absolute", left: "12pt", top: "7.5pt", fontSize: "7.5pt", fontWeight: 700, letterSpacing: "1.5pt", color: MUTED_C }}>TOPIC</div>
+   480→        <div style={{ ...PP_SANS, position: "absolute", left: "12pt", top: "27pt", fontSize: "11.5pt", fontWeight: 700, color: INK }}>{meta.unitLabel.replace(/^Unit \d+ \u00b7 /, "")}</div>
+   481→      </div>
+   482→
+   483→      <div style={{ ...PP_SANS, position: "absolute", left: "42.5pt", top: "415.5pt", fontSize: "12pt", color: MUTED_C, width: "500pt" }}>
+   484→        {msQualLine(meta)}
+   485→      </div>
+   486→      <div style={{ ...PP_SANS, position: "absolute", left: "42.5pt", top: "437.5pt", fontSize: "12pt", color: MUTED_C }}>
+   487→        Topical Paper: {meta.unitLabel.replace(/^Unit \d+ \u00b7 /, "")}
+   488→      </div>
+   489→      <div style={{ ...PP_SANS, position: "absolute", left: "42.5pt", top: "463.5pt", fontSize: "10.5pt", color: MUTED_C, lineHeight: "17pt" }}>
+   490→        Every mark scheme in this publication is generated from the official Pearson Edexcel<br />
+   491→        mark scheme for the source question.
+   492→      </div>
+   493→    </div>
+   494→  );
+   495→}
+   496→
+   497→/* --------------------------------------------------------- flow page render */
+   498→
+   499→export function FlowItemView({ item }: { item: FlowItem }) {
+   500→  if (item.kind === "gap") return <div style={{ height: `${item.gapAfter ?? 10}pt` }} />;
+   501→  const size = item.kind === "h1" ? 11.5 : item.kind === "h2" ? 10.8 : 10.6;
+   502→  const lh = item.kind === "h1" ? 16 : item.kind === "h2" ? 14 : 12.9;
+   503→  const indent = item.kind === "bullet" ? 14 : item.kind === "num" ? 24 : item.kind === "indent" ? 24 : 0;
+   504→  const bold = item.kind === "h1" || item.kind === "h2";
+   505→  const words: Run[][] = msTokenize(item.text ?? "", item.kind !== "num");
+   506→  return (
+   507→    <div style={{ ...PP_CAR, position: "relative", paddingLeft: `${indent}pt`, fontSize: `${size}pt`, lineHeight: `${lh}pt`, fontWeight: bold ? 700 : 400, color: INK, marginBottom: "2pt" }}>
+   508→      {item.kind === "bullet" && <span style={{ position: "absolute", left: 0 }}>{"\u2022"}</span>}
+   509→      {item.kind === "indent" && <span style={{ position: "absolute", left: "10pt", fontSize: "9.5pt", top: "1.7pt" }}>{"\u2022"}</span>}
+   510→      {item.kind === "num" && <span style={{ position: "absolute", left: 0, fontWeight: 700 }}>{(item.text ?? "").split(" ")[0]}</span>}
+   511→      <Runs words={item.kind === "num" ? words.map((w) => w.filter((r) => r.text !== (item.text ?? "").split(" ")[0])) : words} />
+   512→    </div>
+   513→  );
+   514→}
+   515→

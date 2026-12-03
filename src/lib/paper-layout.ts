@@ -51,6 +51,7 @@ export const STRIP_BAND = {
   y0: 92.1,
   y1: 737.3,
   pitch: 3.84,
+  phase: 1.05, // ↗ family intercept offset (measured pattern fill, pdf.ts)
 };
 export const BAR_H = 3.5;
 export const BAR_Y = [29.4, 809];
@@ -158,6 +159,33 @@ export const MUTED_C = "#6b7380";
 
 /** height of the answer space for a slot count (pdf.ts answerH) */
 export const answerH = (slots: number, pad = ANS_PAD_TOP) => pad + slots * ROW;
+
+/* ── baseline calibration (phase 3) ────────────────────────────────────────
+ * The engine draws text with its BASELINE at ctx.y; a CSS line box puts the
+ * baseline (half-leading + ascent) BELOW the box top. Both offsets come from
+ * the font's hhea metrics (units/em 2048), verified against the browser's
+ * line boxes. These helpers convert between the two so the live paper and
+ * the exported PDF share every coordinate. */
+export const SERIF_METRICS = { asc: 1825 / 2048, desc: 443 / 2048 };        // Liberation Serif
+export const CARLITO_METRICS = { asc: 1950 / 2048, desc: 550 / 2048 };      // Carlito
+export const SANS_METRICS = { asc: 1854 / 2048, desc: 434 / 2048 };         // Liberation Sans
+export type FontMetrics = { asc: number; desc: number };
+
+/** baseline offset from the TOP of a line box with line-height L, size S */
+export const baselineOffset = (L: number, S: number, f: FontMetrics = SERIF_METRICS) =>
+  (L - (f.asc + f.desc) * S) / 2 + f.asc * S;
+
+/** with line-height 0 the baseline sits (asc−desc)/2 below the box top */
+export const baselineZero = (S: number, f: FontMetrics = SERIF_METRICS) =>
+  ((f.asc - f.desc) / 2) * S;
+
+/* flowing body text (12pt serif on 14pt leading) — the offset used everywhere */
+export const BODY_BASELINE = baselineOffset(LH, BODY);
+
+/** period-glyph advance at the engine's dot size (Liberation Serif, 230/2048 em)
+ *  — drawDots letter-spaces so the PITCH is DOT_ADV; CSS letter-spacing needs
+ *  the glyph advance to subtract. */
+export const DOT_GLYPH_ADV = (230 / 2048) * 5.4;
 
 /** minutes label exactly as the cover prints it (pdf.ts minutesLabel) */
 export function minutesLabel(totalMarks: number, minutesPerMark: number): string {
