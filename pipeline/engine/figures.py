@@ -364,6 +364,72 @@ def merge_regions(regions, gap: float = 10.0):
     return sorted(rects, key=lambda r: (r.y0, r.x0))
 
 
+def merge_bands(items, v_overlap: float = 0.6, max_gap: float = 60.0,
+                contain: float = 0.9):
+    """Composite-band and containment merge of FINALIZED figure regions.
+
+    Real papers typeset side-by-side composites (two photographs + leader
+    labels + a 'Scale' box) as ONE band; per-cluster extraction cuts them
+    as separate crops which renderers then stack vertically — the 'split
+    and much bigger' defect (2020-jan Q16 popcorn). Two rules:
+
+      * containment — a rect >= `contain` of its area inside another is the
+        same ink cropped twice: keep only the containing rect (2022-oct
+        Q13, 2024-oct Q11 nested duplicates);
+      * side-by-side band — vertical overlap >= v_overlap of the shorter
+        rect and a horizontal gap in [0, max_gap]: union into one band crop
+        whose pixels are exactly the source region, so every member keeps
+        its true size and position.
+
+    items: list of (rect, credit). Returns list of (rect, credit), sorted
+    by reading order."""
+    from typing import Optional
+
+    def area(r):
+        return max(0.0, r.width) * max(0.0, r.height)
+
+    def inter_area(a, b):
+        return area(a & b) if not (a & b).is_empty else 0.0
+
+    def v_ov(a, b):
+        return min(a.y1, b.y1) - max(a.y0, b.y0)
+
+    def h_gap(a, b):
+        # positive = horizontally separated (side-by-side)
+        return max(a.x0, b.x0) - min(a.x1, b.x1)
+
+    out: List[Tuple[fitz.Rect, Optional[str]]] = \
+        [(fitz.Rect(r), c) for r, c in items]
+    changed = True
+    while changed:
+        changed = False
+        n = len(out)
+        for i in range(n):
+            for j in range(i + 1, n):
+                a, ca = out[i]
+                b, cb = out[j]
+                inter = inter_area(a, b)
+                keep = None
+                if inter >= contain * min(area(a), area(b)) and inter > 0:
+                    # containment: keep the containing rect
+                    keep = (a if area(a) >= area(b) else b, ca or cb)
+                else:
+                    ov = v_ov(a, b)
+                    shorter_h = min(a.height, b.height)
+                    gap = h_gap(a, b)
+                    if shorter_h > 0 and ov >= v_overlap * shorter_h \
+                            and 0 <= gap <= max_gap:
+                        keep = (_union(a, b), ca or cb)
+                if keep is not None:
+                    out[i] = keep
+                    del out[j]
+                    changed = True
+                    break
+            if changed:
+                break
+    return sorted(out, key=lambda rc: (rc[0].y0, rc[0].x0))
+
+
 CHECKBOX_FONTS = re.compile(r"wingdings", re.I)
 
 

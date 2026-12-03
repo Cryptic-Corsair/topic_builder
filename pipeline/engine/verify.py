@@ -75,6 +75,15 @@ def _figs(rec):
     return figs
 
 
+def _containers(rec):
+    """All line-bearing containers of a record: stem, parts, subparts."""
+    yield "stem", rec["stem"]
+    for i, p in enumerate(rec["parts"]):
+        yield f"part{i}", p
+        for j, s in enumerate(p.get("subparts", [])):
+            yield f"part{i}sub{j}", s
+
+
 def _fig_rects(rec):
     out = []
     for f in _figs(rec):
@@ -224,10 +233,45 @@ def run_session(key: str, records: List[dict], doc, reg: dict) -> dict:
                                        fitz.Rect(f["rect"]).normalize() + (-0.6, -0.6, 0.6, 0.6))
                 check(f"Q{n}_figure_containment", not issues,
                       f"rect={f['rect']} {issues[:2]}")
+        # ---- figure anchors: a positioned ('before') figure must carry
+        # afterLine — otherwise renderers lump it after all the owner's text
+        unanchored = [os.path.basename(f["path"]) for f in figs
+                      if f.get("position") == "before" and f.get("afterLine") is None]
+        check(f"Q{n}_figure_anchors", not unanchored, f"{unanchored}")
+        # ---- composite bands: no two figures in one container may be
+        # side-by-side band members (v-overlap >= 60% of shorter, horizontal
+        # gap 0-60pt) or nested duplicates (>= 90% contained) — merge_bands
+        # must have consumed them into one crop
+        split = []
+        for name, c in _containers(r):
+            cf = c.get("figures") or []
+            for i in range(len(cf)):
+                for j in range(i + 1, len(cf)):
+                    a, b = cf[i]["rect"], cf[j]["rect"]
+                    if cf[i].get("page") != cf[j].get("page"):
+                        continue
+                    inter = fitz.Rect(a) & fitz.Rect(b)
+                    iarea = 0.0 if inter.is_empty else inter.get_area()
+                    if iarea >= 0.9 * min(fitz.Rect(a).get_area(),
+                                          fitz.Rect(b).get_area()) and iarea > 0:
+                        split.append(f"{name}: nested {os.path.basename(cf[i]['path'])}/{os.path.basename(cf[j]['path'])}")
+                        continue
+                    ov = min(a[3], b[3]) - max(a[1], b[1])
+                    if ov >= 0.6 * min(a[3] - a[1], b[3] - b[1]):
+                        gap = max(a[0], b[0]) - min(a[2], b[2])
+                        if 0 <= gap <= 60:
+                            split.append(f"{name}: band {os.path.basename(cf[i]['path'])}/{os.path.basename(cf[j]['path'])} gap={gap:.0f}pt")
+        check(f"Q{n}_figure_bands", not split, f"{split[:3]}")
         # ---- artifact scan + content presence
         all_lines = (r["stem"]["lines"] + [l for p in r["parts"] for l in p["lines"] +
                      [x for s in p["subparts"] for x in s["lines"]]] +
                      [o["text"] for o in r["options"]])
+        # marks-token lines: a bare '(n)' row is metadata, never text - it
+        # renders as a stray paragraph where the real paper shows a
+        # right-aligned marks tag (2020-jan Q11 '(5)' class)
+        marks_lines = [l for l in all_lines
+                       if re.fullmatch(r"\*?\(\d+\)", l.strip())]
+        check(f"Q{n}_no_marks_lines", not marks_lines, f"{marks_lines[:3]}")
         bad = []
         for line in all_lines:
             for pat, name in ARTIFACT_PATTERNS:

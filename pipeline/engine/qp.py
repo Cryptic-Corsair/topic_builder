@@ -356,6 +356,7 @@ def parse_qp(path: str, out_dir: str, session_key: str):
                 seg_p = [r for r in seg_p if id(r) not in taken_ids]
                 regions.append(fbb)
             # merge overlapping/nearby regions (diagrams split by clustering)
+            finalized = []   # (rect, credit) — banded after finalize
             for fbb in FG.merge_regions(regions):
                 # finalize the crop: pull in diagram annotations (rows with
                 # table-pipe separators are figure labels, never prose),
@@ -423,6 +424,14 @@ def parse_qp(path: str, out_dir: str, session_key: str):
                                         min(fbb.y1, credit_bb.y0 - 3))
                     if trimmed.height >= 14 and trimmed.width >= 24:
                         fbb = trimmed
+                finalized.append((fbb, credit))
+            # composite-band + containment merge: finalized rects may still
+            # be side-by-side members of ONE source band (2020-jan Q16
+            # popcorn photographs + labels + scale box) or nested duplicate
+            # crops (2022-oct Q13). One crop per band, cropped from the exact
+            # union region — members keep their true size and position, and
+            # renderers can never stack or duplicate them again.
+            for fbb, credit in FG.merge_bands(finalized):
                 fig_counter += 1
                 fpath = f"{out_dir}/figures/Q{qnum}_f{fig_counter}.png"
                 FG.crop_figure(doc, [(pno, fbb)], fpath)
@@ -758,8 +767,18 @@ def _parse_parts(q: Question, seg: List[Row]):
         # no labeled parts at all -> single unlabeled part holds the body
         body = Part(label=None, marks=q.total_marks, qwc=False)
         for r in seg:
+            t = r.text.strip()
+            mt = MARK_TOK_RE.match(t)
+            mrow = MARKS_ROW_RE.match(t)
+            if (mt or mrow) and r.x1 > 440:
+                # standalone marks cell ('(5)', right-set) is metadata, never
+                # question text — the labeled-part path already drops these
+                continue
             text = tidy_markers(strip_dots(r.text))
-            if text:
+            text, tail = _take_marks_tail(text)
+            if tail is not None and body.marks is None:
+                body.marks = tail
+            if text and not re.fullmatch(r"[.\s|]*", text):
                 append_line(body, text, r)
         q.parts = [body]
         q.stem_rows = []
@@ -777,7 +796,13 @@ def _parse_parts(q: Question, seg: List[Row]):
 def _owner_lines(q: Question, owner: str):
     """The lines array owned by an owner tag ('stem', 'part#i', 'part#isub#j')."""
     if owner == "stem":
-        return [r.text.strip() for r in q.stem_rows if r.text.strip()]
+        lines = [r.text.strip() for r in q.stem_rows if r.text.strip()]
+        # unlabeled-part questions (2020-jan Q11 class) carry ALL text in
+        # part 0 with stem_rows empty — the stem IS that part, so anchors
+        # must resolve against its lines (renderers merge them 1:1)
+        if not lines and len(q.parts) == 1 and not q.parts[0].label:
+            lines = [l for l in q.parts[0].lines if l.strip()]
+        return lines
     m = re.match(r"part#(\d+)(?:sub#(\d+))?$", owner)
     if not m or not q.parts:
         return None
@@ -793,10 +818,19 @@ def _owner_lines(q: Question, owner: str):
 
 def _norm_line(t: str) -> str:
     """Normalise a row/line for anchor matching: strip question/part label
-    prefixes ('(b)', '(ii)', '*(c)', '12 '), whitespace."""
+    prefixes ('(b)', '(ii)', '*(c)', '12 ', including the combined
+    '(a) (i) ...' form), whitespace, linearise sup/sub markers
+    ('m s^{−2}' == 'm s−2') and unify minus glyphs."""
     t = t.strip().lstrip("*").strip()
-    t = re.sub(r"^\((?:[a-h]|\d+|[ivx]+)\)\s*", "", t)
-    t = re.sub(r"^\d{1,2}[\t ]+", "", t)
+    for _ in range(3):
+        t2 = re.sub(r"^\((?:[a-h]|\d+|[ivx]+)\)\s*", "", t)
+        t2 = re.sub(r"^\d{1,2}[\t ]+", "", t2)
+        if t2 == t:
+            break
+        t = t2
+    t = re.sub(r"[\^_]\{([^{}]*)\}", r"\1", t)
+    t = t.replace("\u2212", "-").replace("\u2013", "-")
+    t = re.sub(r"\s+", " ", t)
     return t.strip()
 
 
@@ -824,6 +858,15 @@ def _anchor_figures(q: Question, seg: List[Row]):
                 part_ix += 1
                 sub_ix = -1
                 cur = f"part#{part_ix}"
+                # _parse_parts also creates a subpart when the label is
+                # EMBEDDED in the part row ('(a) (i) State what is meant
+                # by equilibrium.') — mirror it or every owner after this
+                # row drifts by one subpart and the anchor match fails
+                rest = t[pm.end():]
+                sm2 = SUB_RE.match(rest)
+                if sm2:
+                    sub_ix += 1
+                    cur = f"part#{part_ix}sub#{sub_ix}"
             elif sm and part_ix >= 0:
                 sub_ix += 1
                 cur = f"part#{part_ix}sub#{sub_ix}"

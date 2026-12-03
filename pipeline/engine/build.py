@@ -230,6 +230,26 @@ def build_session(key: str, reg: dict):
         json.dump(records, f, indent=1, ensure_ascii=False)
     with open(f"{out_dir}/qa.json", "w") as f:
         json.dump(qa, f, indent=1, ensure_ascii=False)
+    # crop hygiene: renumbering on rebuild (band/containment merges change
+    # figure counts) leaves stale crops on disk; the seed copies the whole
+    # directory, so unreferenced files would ship as dead payload. Keep only
+    # what the bank references (figures + MS example images).
+    figs_dir = os.path.join(out_dir, "figures")
+    if os.path.isdir(figs_dir):
+        referenced = set()
+        for r in records:
+            for f in verify._figs(r):
+                referenced.add(os.path.basename(f["path"]))
+            for row in r["ms"].get("rows", []):
+                for mp in row.get("markingPoints", []):
+                    if mp.get("image"):
+                        referenced.add(os.path.basename(mp["image"]))
+        stale = [fn for fn in os.listdir(figs_dir)
+                 if fn.endswith(".png") and fn not in referenced]
+        for fn in stale:
+            os.remove(os.path.join(figs_dir, fn))
+        if stale:
+            print(f"   hygiene: removed {len(stale)} unreferenced crop(s)")
     return records, qa
 
 

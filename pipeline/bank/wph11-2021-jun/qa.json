@@ -57,6 +57,21 @@
    "detail": "[]"
   },
   {
+   "check": "Q1_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "check": "Q1_no_artifacts",
    "ok": true,
    "detail": "[]"
@@ -105,6 +120,21 @@
    "check": "Q2_figure_containment",
    "ok": true,
    "detail": "rect=[60.0, 375.1, 203.6, 551.6] []"
+  },
+  {
+   "check": "Q2_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q2_no_artifacts",
@@ -157,6 +187,21 @@
    "detail": "rect=[60.0, 106.9, 496.7, 233.3] []"
   },
   {
+   "check": "Q3_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q3_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q3_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "check": "Q3_no_artifacts",
    "ok": true,
    "detail": "[]"
@@ -205,6 +250,21 @@
    "check": "Q4_figure_containment",
    "ok": true,
    "detail": "rect=[60.0, 346.9, 203.6, 500.3] []"
+  },
+  {
+   "check": "Q4_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q4_no_artifacts",
@@ -257,6 +317,21 @@
    "detail": "rect=[60.0, 134.9, 151.7, 311.8] []"
   },
   {
+   "check": "Q5_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "check": "Q5_no_artifacts",
    "ok": true,
    "detail": "[]"
@@ -305,6 +380,21 @@
    "check": "Q6_figure_containment",
    "ok": true,
    "detail": "rect=[60.0, 406.9, 152.6, 575.8] []"
+  },
+  {
+   "check": "Q6_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q6_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q6_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q6_no_artifacts",
@@ -367,6 +457,21 @@
    "detail": "rect=[103.2, 122.9, 492.0, 444.2] []"
   },
   {
+   "check": "Q7_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "check": "Q7_no_artifacts",
    "ok": true,
    "detail": "[]"
@@ -415,6 +520,21 @@
    "check": "Q8_figure_containment",
    "ok": true,
    "detail": "rect=[60.0, 135.2, 545.0, 555.5] []"
+  },
+  {
+   "check": "Q8_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q8_no_artifacts",
@@ -475,6 +595,21 @@
    "check": "Q9_figure_containment",
    "ok": true,
    "detail": "rect=[159.8, 121.1, 435.5, 331.3] []"
+  },
+  {
+   "check": "Q9_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q9_no_artifacts",
@@ -547,6 +682,21 @@
    "detail": "rect=[60.0, 211.2, 545.0, 475.0] []"
   },
   {
+   "check": "Q10_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "check": "Q10_no_artifacts",
    "ok": true,
    "detail": "[]"
@@ -573,6 +723,21 @@
   },
   {
    "check": "Q11_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_no_marks_lines",
    "ok": true,
    "detail": "[]"
   },
@@ -627,6 +792,21 @@
    "detail": "rect=[98.1, 96.7, 496.3, 239.4] []"
   },
   {
+   "check": "Q12_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q12_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q12_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "check": "Q12_no_artifacts",
    "ok": true,
    "detail": "[]"
@@ -675,6 +855,21 @@
    "check": "Q13_figure_containment",
    "ok": true,
    "detail": "rect=[127.6, 87.3, 467.7, 291.3] []"
+  },
+  {
+   "check": "Q13_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q13_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q13_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q13_no_artifacts",
@@ -727,6 +922,21 @@
    "detail": "rect=[71.6, 135.1, 523.7, 294.5] []"
   },
   {
+   "check": "Q14_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q14_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q14_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "check": "Q14_no_artifacts",
    "ok": true,
    "detail": "[]"
@@ -775,6 +985,21 @@
    "check": "Q15_figure_containment",
    "ok": true,
    "detail": "rect=[117.8, 115.3, 473.2, 477.9] []"
+  },
+  {
+   "check": "Q15_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q15_no_artifacts",
@@ -827,6 +1052,21 @@
    "detail": "rect=[105.3, 129.8, 498.9, 315.5] []"
   },
   {
+   "check": "Q16_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "check": "Q16_no_artifacts",
    "ok": true,
    "detail": "[]"
@@ -877,6 +1117,21 @@
    "detail": "rect=[114.0, 95.2, 480.1, 298.2] []"
   },
   {
+   "check": "Q17_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "check": "Q17_no_artifacts",
    "ok": true,
    "detail": "[]"
@@ -925,6 +1180,21 @@
    "check": "Q18_figure_containment",
    "ok": true,
    "detail": "rect=[65.8, 140.3, 520.6, 440.6] []"
+  },
+  {
+   "check": "Q18_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q18_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q18_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q18_no_artifacts",

@@ -1298,6 +1298,7 @@
       314.1
      ],
      "position": "before",
+     "afterLine": 3,
      "sha256": "4440a7e710c05e60e149b32f5247569e529b6dae217fe8e3bb2639df6efd4895"
     }
    ]
@@ -1693,20 +1694,7 @@
        "terminal velocity."
       ],
       "paraBreaks": [],
-      "figures": [
-       {
-        "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q15_f17.png",
-        "page": 16,
-        "rect": [
-         230.8,
-         390.4,
-         301.5,
-         446.6
-        ],
-        "position": "before",
-        "sha256": "9816a7ebf204cb7725e8db42d5abae07a6326b17c14f0da56c72124e428b25eb"
-       }
-      ]
+      "figures": []
      },
      {
       "label": "ii",
@@ -1726,7 +1714,21 @@
        3,
        4
       ],
-      "figures": []
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q15_f17.png",
+        "page": 16,
+        "rect": [
+         230.8,
+         390.4,
+         301.5,
+         446.6
+        ],
+        "position": "before",
+        "afterLine": 0,
+        "sha256": "9816a7ebf204cb7725e8db42d5abae07a6326b17c14f0da56c72124e428b25eb"
+       }
+      ]
      }
     ],
     "msLabels": [
@@ -1924,28 +1926,15 @@
       "rect": [
        166.0,
        312.1,
-       273.0,
-       395.8
-      ],
-      "position": "before",
-      "afterLine": 0,
-      "sha256": "f2e508745f682a4c42b0b49e82c12c47c6c31b14aa5f4b4c4d469c3fc390fb19"
-     },
-     {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q16_f20.png",
-      "page": 18,
-      "rect": [
-       292.5,
-       341.6,
        429.3,
        395.8
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "e1d2037860748053137af0e7992ece3c48ba0692da4b4f6a9f8f5777e258d8f6"
+      "sha256": "dc8d5430b940cae39d0e77abbb3ce0c0ed5ad73dcd1fd3453c39bcf275178b1e"
      },
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q16_f21.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q16_f20.png",
       "page": 18,
       "rect": [
        130.9,
@@ -2190,7 +2179,7 @@
       ],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q17_f22.png",
+        "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q17_f21.png",
         "page": 22,
         "rect": [
          135.3,
@@ -2239,7 +2228,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q17_f23.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q17_f22.png",
       "page": 24,
       "rect": [
        112.8,
@@ -2252,7 +2241,7 @@
       "sha256": "41ee74313ef69515a986e00e0babf9134000ebc8688e5700a65355d5967c8892"
      },
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q17_f24.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q17_f23.png",
       "page": 25,
       "rect": [
        190.6,
@@ -2487,7 +2476,7 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q18_f25.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q18_f24.png",
       "page": 26,
       "rect": [
        205.4,
@@ -2533,7 +2522,7 @@
     ],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q18_f26.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q18_f25.png",
       "page": 27,
       "rect": [
        207.9,
@@ -2546,7 +2535,7 @@
       "sha256": "0c080f32747190c20223c3a80bdd96049b4b097a30297a12e39ac06b9fceccbf"
      },
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q18_f27.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q18_f26.png",
       "page": 27,
       "rect": [
        414.6,
@@ -2589,7 +2578,7 @@
       ],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q18_f28.png",
+        "path": "/home/z/my-project/pipeline/bank/wph11-2024-jan/figures/Q18_f27.png",
         "page": 28,
         "rect": [
          206.8,

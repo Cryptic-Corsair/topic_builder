@@ -986,6 +986,7 @@
       360.0
      ],
      "position": "before",
+     "afterLine": 3,
      "sha256": "f0578b6df96b0830ce655077189b003a8f1c5562d1a9830eb69328181266f2df"
     }
    ]
@@ -1275,20 +1276,7 @@
     "qwc": false,
     "lines": [],
     "paraBreaks": [],
-    "figures": [
-     {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2023-jan/figures/Q13_f10.png",
-      "page": 12,
-      "rect": [
-       185.5,
-       124.9,
-       410.2,
-       302.4
-      ],
-      "position": "before",
-      "sha256": "deaad3f6ce28785589d48871d061e45f13a900ebbe8686fc339a83ea69e008dd"
-     }
-    ],
+    "figures": [],
     "subparts": [
      {
       "label": "i",
@@ -1297,7 +1285,21 @@
        "State what is meant by equilibrium."
       ],
       "paraBreaks": [],
-      "figures": []
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph11-2023-jan/figures/Q13_f10.png",
+        "page": 12,
+        "rect": [
+         185.5,
+         124.9,
+         410.2,
+         302.4
+        ],
+        "position": "before",
+        "afterLine": 0,
+        "sha256": "deaad3f6ce28785589d48871d061e45f13a900ebbe8686fc339a83ea69e008dd"
+       }
+      ]
      },
      {
       "label": "ii",

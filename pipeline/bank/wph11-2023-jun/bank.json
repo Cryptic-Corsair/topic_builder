@@ -1090,20 +1090,7 @@
     "qwc": false,
     "lines": [],
     "paraBreaks": [],
-    "figures": [
-     {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q12_f13.png",
-      "page": 8,
-      "rect": [
-       113.0,
-       373.8,
-       482.3,
-       657.3
-      ],
-      "position": "before",
-      "sha256": "f2d17e3e18176cae8913ab49b7795010b30f7fa412231460bbaa531f52ebe7d2"
-     }
-    ],
+    "figures": [],
     "subparts": [
      {
       "label": "i",
@@ -1112,7 +1099,21 @@
        "State how the graph shows that the man’s initial vertical velocity is zero."
       ],
       "paraBreaks": [],
-      "figures": []
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q12_f13.png",
+        "page": 8,
+        "rect": [
+         113.0,
+         373.8,
+         482.3,
+         657.3
+        ],
+        "position": "before",
+        "afterLine": 0,
+        "sha256": "f2d17e3e18176cae8913ab49b7795010b30f7fa412231460bbaa531f52ebe7d2"
+       }
+      ]
      },
      {
       "label": "ii",
@@ -1437,6 +1438,7 @@
       267.3
      ],
      "position": "before",
+     "afterLine": 3,
      "sha256": "642e24f83edf53f583ca54fa4fdd3f7807c39ed0d0f3a24b8468a89ef8432f75"
     }
    ]
@@ -1945,20 +1947,7 @@
     "qwc": false,
     "lines": [],
     "paraBreaks": [],
-    "figures": [
-     {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q17_f18.png",
-      "page": 16,
-      "rect": [
-       141.3,
-       338.1,
-       450.0,
-       549.1
-      ],
-      "position": "before",
-      "sha256": "2b82b794edef781b4a448e2cc959b70255a564d6d86b71672d9559201e4cdd11"
-     }
-    ],
+    "figures": [],
     "subparts": [
      {
       "label": "i",
@@ -1967,7 +1956,21 @@
        "Show that F is about 500 N."
       ],
       "paraBreaks": [],
-      "figures": []
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph11-2023-jun/figures/Q17_f18.png",
+        "page": 16,
+        "rect": [
+         141.3,
+         338.1,
+         450.0,
+         549.1
+        ],
+        "position": "before",
+        "afterLine": 0,
+        "sha256": "2b82b794edef781b4a448e2cc959b70255a564d6d86b71672d9559201e4cdd11"
+       }
+      ]
      },
      {
       "label": "ii",
@@ -2183,6 +2186,7 @@
       278.0
      ],
      "position": "before",
+     "afterLine": 3,
      "sha256": "524b2382d7992b26cc230528948a5ceecc0814fe91be2a847ef2744b3c1ef941"
     }
    ]

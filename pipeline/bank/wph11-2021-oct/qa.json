@@ -87,6 +87,21 @@
    "detail": "rect=[60.0, 382.7, 393.0, 499.3] []"
   },
   {
+   "check": "Q1_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "check": "Q1_no_artifacts",
    "ok": true,
    "detail": "[]"
@@ -135,6 +150,21 @@
    "check": "Q2_figure_containment",
    "ok": true,
    "detail": "rect=[60.0, 622.7, 393.0, 739.3] []"
+  },
+  {
+   "check": "Q2_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q2_no_artifacts",
@@ -207,6 +237,21 @@
    "detail": "rect=[60.0, 286.9, 138.2, 420.5] []"
   },
   {
+   "check": "Q3_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q3_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q3_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "check": "Q3_no_artifacts",
    "ok": true,
    "detail": "[]"
@@ -277,6 +322,21 @@
    "detail": "rect=[60.0, 615.4, 198.3, 747.5] []"
   },
   {
+   "check": "Q4_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "check": "Q4_no_artifacts",
    "ok": true,
    "detail": "[]"
@@ -325,6 +385,21 @@
    "check": "Q5_figure_containment",
    "ok": true,
    "detail": "rect=[60.0, 123.7, 545.0, 387.5] []"
+  },
+  {
+   "check": "Q5_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q5_no_artifacts",
@@ -397,6 +472,21 @@
    "detail": "rect=[60.0, 294.3, 545.0, 579.5] []"
   },
   {
+   "check": "Q6_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q6_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q6_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "check": "Q6_no_artifacts",
    "ok": true,
    "detail": "[]"
@@ -433,6 +523,21 @@
   },
   {
    "check": "Q7_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_no_marks_lines",
    "ok": true,
    "detail": "[]"
   },
@@ -477,6 +582,21 @@
    "detail": "[]"
   },
   {
+   "check": "Q8_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "check": "Q8_no_artifacts",
    "ok": true,
    "detail": "[]"
@@ -513,6 +633,21 @@
   },
   {
    "check": "Q9_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_no_marks_lines",
    "ok": true,
    "detail": "[]"
   },
@@ -554,7 +689,7 @@
   {
    "check": "Q10_figure_order",
    "ok": true,
-   "detail": "[(7, 103.1), (7, 168.6)]"
+   "detail": "[(7, 103.1)]"
   },
   {
    "check": "Q10_figure_file",
@@ -572,29 +707,24 @@
    "detail": "Q10_f11.png ink=0.0258"
   },
   {
-   "check": "Q10_figure_file",
-   "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q10_f12.png"
-  },
-  {
-   "check": "Q10_figure_sha",
-   "ok": true,
-   "detail": "Q10_f12.png stored=a4df689ce7e2 actual=a4df689ce7e2"
-  },
-  {
-   "check": "Q10_figure_ink",
-   "ok": true,
-   "detail": "Q10_f12.png ink=0.1670"
-  },
-  {
    "check": "Q10_figure_containment",
    "ok": true,
    "detail": "rect=[180.9, 103.1, 315.4, 264.6] []"
   },
   {
-   "check": "Q10_figure_containment",
+   "check": "Q10_figure_anchors",
    "ok": true,
-   "detail": "rect=[180.9, 168.6, 251.2, 198.8] []"
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q10_no_artifacts",
@@ -629,22 +759,37 @@
   {
    "check": "Q11_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q11_f13.png"
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q11_f12.png"
   },
   {
    "check": "Q11_figure_sha",
    "ok": true,
-   "detail": "Q11_f13.png stored=7d273b0f3ef0 actual=7d273b0f3ef0"
+   "detail": "Q11_f12.png stored=7d273b0f3ef0 actual=7d273b0f3ef0"
   },
   {
    "check": "Q11_figure_ink",
    "ok": true,
-   "detail": "Q11_f13.png ink=0.9881"
+   "detail": "Q11_f12.png ink=0.9881"
   },
   {
    "check": "Q11_figure_containment",
    "ok": true,
    "detail": "rect=[185.4, 143.8, 409.8, 265.7] []"
+  },
+  {
+   "check": "Q11_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q11_no_artifacts",
@@ -679,32 +824,32 @@
   {
    "check": "Q12_figure_file",
    "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q12_f13.png"
+  },
+  {
+   "check": "Q12_figure_sha",
+   "ok": true,
+   "detail": "Q12_f13.png stored=5b3f59660875 actual=5b3f59660875"
+  },
+  {
+   "check": "Q12_figure_ink",
+   "ok": true,
+   "detail": "Q12_f13.png ink=0.1170"
+  },
+  {
+   "check": "Q12_figure_file",
+   "ok": true,
    "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q12_f14.png"
   },
   {
    "check": "Q12_figure_sha",
    "ok": true,
-   "detail": "Q12_f14.png stored=5b3f59660875 actual=5b3f59660875"
+   "detail": "Q12_f14.png stored=f921f34d51d3 actual=f921f34d51d3"
   },
   {
    "check": "Q12_figure_ink",
    "ok": true,
-   "detail": "Q12_f14.png ink=0.1170"
-  },
-  {
-   "check": "Q12_figure_file",
-   "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q12_f15.png"
-  },
-  {
-   "check": "Q12_figure_sha",
-   "ok": true,
-   "detail": "Q12_f15.png stored=f921f34d51d3 actual=f921f34d51d3"
-  },
-  {
-   "check": "Q12_figure_ink",
-   "ok": true,
-   "detail": "Q12_f15.png ink=0.1179"
+   "detail": "Q12_f14.png ink=0.1179"
   },
   {
    "check": "Q12_figure_containment",
@@ -715,6 +860,21 @@
    "check": "Q12_figure_containment",
    "ok": true,
    "detail": "rect=[121.9, 411.9, 387.6, 517.4] []"
+  },
+  {
+   "check": "Q12_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q12_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q12_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q12_no_artifacts",
@@ -749,22 +909,37 @@
   {
    "check": "Q13_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q13_f16.png"
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q13_f15.png"
   },
   {
    "check": "Q13_figure_sha",
    "ok": true,
-   "detail": "Q13_f16.png stored=616be0c1c841 actual=616be0c1c841"
+   "detail": "Q13_f15.png stored=616be0c1c841 actual=616be0c1c841"
   },
   {
    "check": "Q13_figure_ink",
    "ok": true,
-   "detail": "Q13_f16.png ink=0.0326"
+   "detail": "Q13_f15.png ink=0.0326"
   },
   {
    "check": "Q13_figure_containment",
    "ok": true,
    "detail": "rect=[171.8, 100.0, 423.4, 201.2] []"
+  },
+  {
+   "check": "Q13_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q13_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q13_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q13_no_artifacts",
@@ -799,22 +974,37 @@
   {
    "check": "Q14_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q14_f17.png"
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q14_f16.png"
   },
   {
    "check": "Q14_figure_sha",
    "ok": true,
-   "detail": "Q14_f17.png stored=790c9ffeae83 actual=790c9ffeae83"
+   "detail": "Q14_f16.png stored=790c9ffeae83 actual=790c9ffeae83"
   },
   {
    "check": "Q14_figure_ink",
    "ok": true,
-   "detail": "Q14_f17.png ink=0.1018"
+   "detail": "Q14_f16.png ink=0.1018"
   },
   {
    "check": "Q14_figure_containment",
    "ok": true,
    "detail": "rect=[68.4, 299.7, 451.2, 575.4] []"
+  },
+  {
+   "check": "Q14_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q14_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q14_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q14_no_artifacts",
@@ -849,22 +1039,37 @@
   {
    "check": "Q15_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q15_f18.png"
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q15_f17.png"
   },
   {
    "check": "Q15_figure_sha",
    "ok": true,
-   "detail": "Q15_f18.png stored=f23b88168aa2 actual=f23b88168aa2"
+   "detail": "Q15_f17.png stored=f23b88168aa2 actual=f23b88168aa2"
   },
   {
    "check": "Q15_figure_ink",
    "ok": true,
-   "detail": "Q15_f18.png ink=0.5773"
+   "detail": "Q15_f17.png ink=0.5773"
   },
   {
    "check": "Q15_figure_containment",
    "ok": true,
    "detail": "rect=[231.4, 100.2, 363.9, 178.4] []"
+  },
+  {
+   "check": "Q15_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q15_no_artifacts",
@@ -899,32 +1104,32 @@
   {
    "check": "Q16_figure_file",
    "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q16_f18.png"
+  },
+  {
+   "check": "Q16_figure_sha",
+   "ok": true,
+   "detail": "Q16_f18.png stored=aeafa352cadb actual=aeafa352cadb"
+  },
+  {
+   "check": "Q16_figure_ink",
+   "ok": true,
+   "detail": "Q16_f18.png ink=0.0285"
+  },
+  {
+   "check": "Q16_figure_file",
+   "ok": true,
    "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q16_f19.png"
   },
   {
    "check": "Q16_figure_sha",
    "ok": true,
-   "detail": "Q16_f19.png stored=aeafa352cadb actual=aeafa352cadb"
+   "detail": "Q16_f19.png stored=4b3d251f4311 actual=4b3d251f4311"
   },
   {
    "check": "Q16_figure_ink",
    "ok": true,
-   "detail": "Q16_f19.png ink=0.0285"
-  },
-  {
-   "check": "Q16_figure_file",
-   "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q16_f20.png"
-  },
-  {
-   "check": "Q16_figure_sha",
-   "ok": true,
-   "detail": "Q16_f20.png stored=4b3d251f4311 actual=4b3d251f4311"
-  },
-  {
-   "check": "Q16_figure_ink",
-   "ok": true,
-   "detail": "Q16_f20.png ink=0.0362"
+   "detail": "Q16_f19.png ink=0.0362"
   },
   {
    "check": "Q16_figure_containment",
@@ -935,6 +1140,21 @@
    "check": "Q16_figure_containment",
    "ok": true,
    "detail": "rect=[132.0, 100.0, 463.2, 271.6] []"
+  },
+  {
+   "check": "Q16_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q16_no_artifacts",
@@ -963,6 +1183,21 @@
   },
   {
    "check": "Q17_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_no_marks_lines",
    "ok": true,
    "detail": "[]"
   },
@@ -999,22 +1234,37 @@
   {
    "check": "Q18_figure_file",
    "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q18_f21.png"
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q18_f20.png"
   },
   {
    "check": "Q18_figure_sha",
    "ok": true,
-   "detail": "Q18_f21.png stored=1cb1afd368cc actual=1cb1afd368cc"
+   "detail": "Q18_f20.png stored=1cb1afd368cc actual=1cb1afd368cc"
   },
   {
    "check": "Q18_figure_ink",
    "ok": true,
-   "detail": "Q18_f21.png ink=0.1205"
+   "detail": "Q18_f20.png ink=0.1205"
   },
   {
    "check": "Q18_figure_containment",
    "ok": true,
    "detail": "rect=[77.0, 100.0, 482.3, 198.3] []"
+  },
+  {
+   "check": "Q18_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q18_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q18_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q18_no_artifacts",
@@ -1049,17 +1299,32 @@
   {
    "check": "Q19_figure_file",
    "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q19_f21.png"
+  },
+  {
+   "check": "Q19_figure_sha",
+   "ok": true,
+   "detail": "Q19_f21.png stored=df3a070473f9 actual=df3a070473f9"
+  },
+  {
+   "check": "Q19_figure_ink",
+   "ok": true,
+   "detail": "Q19_f21.png ink=0.1345"
+  },
+  {
+   "check": "Q19_figure_file",
+   "ok": true,
    "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q19_f22.png"
   },
   {
    "check": "Q19_figure_sha",
    "ok": true,
-   "detail": "Q19_f22.png stored=df3a070473f9 actual=df3a070473f9"
+   "detail": "Q19_f22.png stored=89723cc81d2b actual=89723cc81d2b"
   },
   {
    "check": "Q19_figure_ink",
    "ok": true,
-   "detail": "Q19_f22.png ink=0.1345"
+   "detail": "Q19_f22.png ink=0.0733"
   },
   {
    "check": "Q19_figure_file",
@@ -1069,27 +1334,12 @@
   {
    "check": "Q19_figure_sha",
    "ok": true,
-   "detail": "Q19_f23.png stored=89723cc81d2b actual=89723cc81d2b"
+   "detail": "Q19_f23.png stored=7c011bebbfda actual=7c011bebbfda"
   },
   {
    "check": "Q19_figure_ink",
    "ok": true,
-   "detail": "Q19_f23.png ink=0.0733"
-  },
-  {
-   "check": "Q19_figure_file",
-   "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2021-oct/figures/Q19_f24.png"
-  },
-  {
-   "check": "Q19_figure_sha",
-   "ok": true,
-   "detail": "Q19_f24.png stored=7c011bebbfda actual=7c011bebbfda"
-  },
-  {
-   "check": "Q19_figure_ink",
-   "ok": true,
-   "detail": "Q19_f24.png ink=0.0861"
+   "detail": "Q19_f23.png ink=0.0861"
   },
   {
    "check": "Q19_figure_containment",
@@ -1105,6 +1355,21 @@
    "check": "Q19_figure_containment",
    "ok": true,
    "detail": "rect=[182.9, 100.0, 412.3, 277.1] []"
+  },
+  {
+   "check": "Q19_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q19_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q19_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "check": "Q19_no_artifacts",

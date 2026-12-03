@@ -1559,20 +1559,7 @@
       "paraBreaks": [
        1
       ],
-      "figures": [
-       {
-        "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q14_f18.png",
-        "page": 15,
-        "rect": [
-         114.0,
-         234.9,
-         432.4,
-         428.2
-        ],
-        "position": "before",
-        "sha256": "13f6b0e81d4647f879903c53311d683f689ceb8923f8fc87d7bab95b779f8c15"
-       }
-      ]
+      "figures": []
      },
      {
       "label": "ii",
@@ -1585,7 +1572,21 @@
        "in the graph."
       ],
       "paraBreaks": [],
-      "figures": []
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph11-2022-jun/figures/Q14_f18.png",
+        "page": 15,
+        "rect": [
+         114.0,
+         234.9,
+         432.4,
+         428.2
+        ],
+        "position": "before",
+        "afterLine": 3,
+        "sha256": "13f6b0e81d4647f879903c53311d683f689ceb8923f8fc87d7bab95b779f8c15"
+       }
+      ]
      }
     ],
     "msLabels": [
@@ -1736,6 +1737,7 @@
       360.3
      ],
      "position": "before",
+     "afterLine": 3,
      "sha256": "f4bad2cb4b9ead1602f9c2ba12234df38056c0009a0dfc160782eadd42c43fcd"
     }
    ]

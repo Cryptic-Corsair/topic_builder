@@ -988,6 +988,7 @@
       280.7
      ],
      "position": "before",
+     "afterLine": 3,
      "sha256": "86cbb15f1d0e9722f24c9ea3dfc0c56e23fdbee643713ed1e15ca65b67eee2e4"
     },
     {
@@ -1017,8 +1018,7 @@
      "distance l was measured. This was repeated for decreasing values of l.",
      "Explain how the measurements obtained can be used to determine a value for g in m s^{−2}.",
      "Your answer should include a sketch on the axes below of the graph that the student",
-     "would expect to obtain.",
-     "(5)"
+     "would expect to obtain."
     ],
     "paraBreaks": [
      1
@@ -1532,6 +1532,7 @@
       264.3
      ],
      "position": "before",
+     "afterLine": 4,
      "sha256": "cf1c99701d2fb61b53362e67790758eac0074eb4b7909b1b1a75b8b9127facba"
     },
     {
@@ -1544,6 +1545,7 @@
       502.6
      ],
      "position": "before",
+     "afterLine": 7,
      "sha256": "8350c86c72ffdee97a6bce71886c6cf689869a94b66d5405b41af0190e377831"
     }
    ]
@@ -1564,8 +1566,7 @@
      "of concrete only, Sample B consisted of concrete with capsules containing glue.",
      "The stress-strain graphs for the samples up to the maximum stress before fracture are shown.",
      "Strain",
-     "Explain how adding capsules containing glue changes the properties of the concrete.",
-     "(6)"
+     "Explain how adding capsules containing glue changes the properties of the concrete."
     ],
     "paraBreaks": [
      6
@@ -1976,25 +1977,12 @@
       "rect": [
        101.5,
        101.3,
-       274.1,
-       376.3
-      ],
-      "position": "before",
-      "afterLine": 0,
-      "sha256": "aa64a0706b01781ed04830cd9ff9da013fc6da1dd05e46750dff57390464a11b"
-     },
-     {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q16_f20.png",
-      "page": 16,
-      "rect": [
-       320.3,
-       101.3,
        493.8,
        376.3
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "8ffe265d85249042e37184117bcbdaac16f2e7476da81c8551a083f5f80be3ca"
+      "sha256": "82060c91649cc4e3a9f71d1d2edb8fc09141ef0bd5e95faa23ea937aaf1f1463"
      }
     ],
     "subparts": [
@@ -2296,7 +2284,7 @@
    ],
    "figures": [
     {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q17_f21.png",
+     "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q17_f20.png",
      "page": 18,
      "rect": [
       55.5,
@@ -2324,7 +2312,7 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q17_f22.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q17_f21.png",
       "page": 18,
       "rect": [
        187.3,
@@ -2596,7 +2584,7 @@
       "paraBreaks": [],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q18_f23.png",
+        "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q18_f22.png",
         "page": 20,
         "rect": [
          155.4,
@@ -2827,7 +2815,7 @@
     "paraBreaks": [],
     "figures": [
      {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q19_f24.png",
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q19_f23.png",
       "page": 22,
       "rect": [
        163.1,
@@ -2866,7 +2854,7 @@
       "paraBreaks": [],
       "figures": [
        {
-        "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q19_f25.png",
+        "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q19_f24.png",
         "page": 22,
         "rect": [
          87.6,

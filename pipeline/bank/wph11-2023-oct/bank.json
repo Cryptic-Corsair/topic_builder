@@ -1324,20 +1324,7 @@
     "qwc": false,
     "lines": [],
     "paraBreaks": [],
-    "figures": [
-     {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2023-oct/figures/Q13_f12.png",
-      "page": 8,
-      "rect": [
-       142.4,
-       97.1,
-       452.8,
-       234.1
-      ],
-      "position": "before",
-      "sha256": "bd7662be2de226ff107bba49b78f40535f28d3e6981f1d7f858b44e444548945"
-     }
-    ],
+    "figures": [],
     "subparts": [
      {
       "label": "i",
@@ -1346,7 +1333,21 @@
        "Show that the time taken for a ball to reach the ground is about 0.7 s."
       ],
       "paraBreaks": [],
-      "figures": []
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph11-2023-oct/figures/Q13_f12.png",
+        "page": 8,
+        "rect": [
+         142.4,
+         97.1,
+         452.8,
+         234.1
+        ],
+        "position": "before",
+        "afterLine": 0,
+        "sha256": "bd7662be2de226ff107bba49b78f40535f28d3e6981f1d7f858b44e444548945"
+       }
+      ]
      },
      {
       "label": "ii",
@@ -2278,20 +2279,7 @@
        1,
        2
       ],
-      "figures": [
-       {
-        "path": "/home/z/my-project/pipeline/bank/wph11-2023-oct/figures/Q17_f22.png",
-        "page": 19,
-        "rect": [
-         93.9,
-         83.1,
-         426.0,
-         361.6
-        ],
-        "position": "before",
-        "sha256": "1044ac03720159b1b1ba2a7b2427325000fc9ba406c16a95e45d984bf4f9c2d0"
-       }
-      ]
+      "figures": []
      },
      {
       "label": "ii",
@@ -2308,7 +2296,21 @@
        3,
        4
       ],
-      "figures": []
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph11-2023-oct/figures/Q17_f22.png",
+        "page": 19,
+        "rect": [
+         93.9,
+         83.1,
+         426.0,
+         361.6
+        ],
+        "position": "before",
+        "afterLine": 1,
+        "sha256": "1044ac03720159b1b1ba2a7b2427325000fc9ba406c16a95e45d984bf4f9c2d0"
+       }
+      ]
      }
     ],
     "msLabels": [
