@@ -68,6 +68,9 @@ export function paginateBlocks(blocks: ResolvedBlock[], usableH: number): Resolv
             let blkNeed = blk.h;
             if (blk.kind === "marks" && nxt && nxt.kind === "answer") {
               blkNeed = blk.h + (nxt.splittable ? ANS_PAD_TOP + 2 * ROW : Math.min(nxt.h, ANS_PAD_TOP + 2 * ROW));
+            } else if (blk.kind === "marks" && nxt && nxt.kind === "fig" && nxt.answerArea) {
+              // F1 for sketch parts: the (N) line keeps its answer-space figure below
+              blkNeed = blk.h + nxt.h;
             } else if (blk.kind === "fig" || blk.glueNext) {
               blkNeed = blk.h + (nxt && nxt.kind !== "answer" ? nxt.h : 0);
             }
@@ -140,7 +143,7 @@ export function paginateBlocks(blocks: ResolvedBlock[], usableH: number): Resolv
     /* F4 fallback: a closure line never starts a page */
     if ((b.kind === "qtotal" || b.kind === "secTotal") && y < b.h && cur.length) {
       const tail = cur.pop()!;
-      pages.push(cur);
+      if (cur.length) pages.push(cur);
       cur = [tail];
       y = usableH - tail.h;
     }

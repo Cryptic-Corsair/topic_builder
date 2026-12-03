@@ -72,6 +72,8 @@ def _figure_entry(f):
          "position": f.get("position", "after")}
     if f.get("afterLine") is not None:
         e["afterLine"] = int(f["afterLine"])
+    if f.get("answerArea"):
+        e["answerArea"] = True
     if f.get("credit"):
         e["credit"] = f["credit"]
     # asset fingerprint: every later stage (seed, render, gate) can prove the

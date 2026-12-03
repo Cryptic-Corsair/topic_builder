@@ -2026,7 +2026,21 @@
     "paraBreaks": [
      2
     ],
-    "figures": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q16_f17.png",
+      "page": 17,
+      "rect": [
+       209.9,
+       423.0,
+       383.3,
+       584.7
+      ],
+      "position": "after",
+      "answerArea": true,
+      "sha256": "9e2673ad1b5d13703f2e3b77d0fd79184303dbf469dce918975582433bd0c66b"
+     }
+    ],
     "subparts": [],
     "msLabels": [
      "16(b)"
@@ -2047,19 +2061,6 @@
      3
     ],
     "figures": [
-     {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q16_f17.png",
-      "page": 17,
-      "rect": [
-       209.9,
-       423.0,
-       383.3,
-       584.7
-      ],
-      "position": "before",
-      "afterLine": 0,
-      "sha256": "9e2673ad1b5d13703f2e3b77d0fd79184303dbf469dce918975582433bd0c66b"
-     },
      {
       "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q16_f18.png",
       "page": 18,
@@ -2250,7 +2251,21 @@
       "paraBreaks": [
        2
       ],
-      "figures": []
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q17_f19.png",
+        "page": 20,
+        "rect": [
+         123.4,
+         221.3,
+         471.9,
+         302.4
+        ],
+        "position": "after",
+        "answerArea": true,
+        "sha256": "014dd360907f14a476eea42c5b3ce70352afa0e591992ce28f2b0e499f9fdd2e"
+       }
+      ]
      },
      {
       "label": "ii",
@@ -2262,21 +2277,7 @@
       "paraBreaks": [
        1
       ],
-      "figures": [
-       {
-        "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q17_f19.png",
-        "page": 20,
-        "rect": [
-         123.4,
-         221.3,
-         471.9,
-         302.4
-        ],
-        "position": "before",
-        "afterLine": 0,
-        "sha256": "014dd360907f14a476eea42c5b3ce70352afa0e591992ce28f2b0e499f9fdd2e"
-       }
-      ]
+      "figures": []
      },
      {
       "label": "iii",

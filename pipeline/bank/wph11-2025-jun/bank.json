@@ -2696,6 +2696,19 @@
       "position": "before",
       "afterLine": 2,
       "sha256": "2ee351135850cd7d44bbe04ef52bbe428fcf43aba1564e88b5f039c76ab38113"
+     },
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2025-jun/figures/Q20_f29.png",
+      "page": 29,
+      "rect": [
+       120.5,
+       505.2,
+       485.2,
+       733.6
+      ],
+      "position": "after",
+      "answerArea": true,
+      "sha256": "3b69fb02565ca4dc6aa237c41b79a64cade4251f02b7819d0fa8b7e52039ae9f"
      }
     ],
     "subparts": [],
@@ -2716,21 +2729,7 @@
     "paraBreaks": [
      2
     ],
-    "figures": [
-     {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2025-jun/figures/Q20_f29.png",
-      "page": 29,
-      "rect": [
-       120.5,
-       505.2,
-       485.2,
-       733.6
-      ],
-      "position": "before",
-      "afterLine": 0,
-      "sha256": "3b69fb02565ca4dc6aa237c41b79a64cade4251f02b7819d0fa8b7e52039ae9f"
-     }
-    ],
+    "figures": [],
     "subparts": [],
     "msLabels": [
      "20(c)"

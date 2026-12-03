@@ -18,7 +18,7 @@ export type HBlock =
   | { kind: "qstem"; num: string; numBold: boolean; words: Run[][]; x: number; wrapX: number; w: number; h?: number }
   | { kind: "partFirst"; label: string; labelX: number; words: Run[][]; x: number; w: number; h?: number; padTop?: number }
   | { kind: "para"; words: Run[][]; x: number; w: number; size: number; lh: number; font: "serif" | "serifItalic"; paraPad?: number; h?: number }
-  | { kind: "fig"; path: string; dw: number; dh: number; x: number; credit?: string; h: number }
+  | { kind: "fig"; path: string; dw: number; dh: number; x: number; credit?: string; vec?: boolean; answerArea?: boolean; h: number }
   | { kind: "opts"; options: Array<{ letter: string; text: string }>; x: number; h?: number }
   | { kind: "optsFig"; path: string; dw: number; dh: number; x: number; h: number; optFracs?: number[] }
   | { kind: "marks"; n: number; h: number }

@@ -269,7 +269,7 @@ export function BlockContent({ b }: { b: Block }) {
     case "fig":
       return (
         <div style={{ paddingTop: "13pt" }}>
-          <FigImg path={b.path} dw={b.dw} dh={b.dh} credit={b.credit} vec={b.path.includes("Q11_f11")} />
+          <FigImg path={b.path} dw={b.dw} dh={b.dh} credit={b.credit} vec={b.vec === true} />
         </div>
       );
     case "opts":

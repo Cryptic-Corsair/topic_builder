@@ -498,7 +498,7 @@ type BlockBody =
   | { kind: "qstem"; num: string; numBold: boolean; words: Run[][]; x: number; wrapX: number; w: number; h: number }
   | { kind: "partFirst"; label: string; labelX: number; words: Run[][]; x: number; w: number; h: number; padTop?: number }
   | { kind: "para"; words: Run[][]; x: number; w: number; size: number; font: FKey; lh: number; h: number; paraPad?: number }
-  | { kind: "fig"; path: string; img: PDFImage; dw: number; dh: number; x: number; h: number; credit?: string }
+  | { kind: "fig"; path: string; img: PDFImage; dw: number; dh: number; x: number; h: number; credit?: string; answerArea?: boolean }
   | { kind: "vecgrid"; path: string; spec: GridSpec; x: number; h: number }
   | { kind: "opts"; options: Option[]; x: number; h: number }
   | { kind: "optsFig"; path: string; img: PDFImage; dw: number; dh: number; x: number; h: number; optFracs?: number[] }
@@ -562,7 +562,7 @@ function naturalSize(a: Asset, rect?: number[] | null): { w: number; h: number }
 /** figure block: drawn at its source-rect position (phase 4), sized rect-faithful.
  * The photo credit comes from the figure DATA (pipeline-captured); the
  * hardcoded map is only a legacy fallback. */
-function figBlock(f: { path: string; credit?: string }, assets: Map<string, Asset>, rects: Map<string, number[] | null>, maxW: number, maxH: number): Block | null {
+function figBlock(f: { path: string; credit?: string; answerArea?: boolean }, assets: Map<string, Asset>, rects: Map<string, number[] | null>, maxW: number, maxH: number): Block | null {
   const a = assets.get(f.path);
   if (!a) return null;
   const rect = rects.get(f.path) ?? null;
@@ -576,7 +576,7 @@ function figBlock(f: { path: string; credit?: string }, assets: Map<string, Asse
   x = Math.min(Math.max(x, DOT_X0), DOT_X1 - dw);
   const credit = f.credit ?? CREDIT_TEXTS[f.path];
   const creditH = credit ? CREDIT_RISE - 2 + 6 : 0;
-  return { kind: "fig", path: f.path, img: a.img, dw, dh, x, h: FIG_PAD_TOP + dh + creditH + FIG_PAD_BOTTOM, credit };
+  return { kind: "fig", path: f.path, img: a.img, dw, dh, x, h: FIG_PAD_TOP + dh + creditH + FIG_PAD_BOTTOM, credit, answerArea: f.answerArea };
 }
 
 /** vector-grid block: the scaled-drawing lattice redrawn as hairlines.
@@ -593,7 +593,7 @@ function vecGridBlock(path: string): Block | null {
 }
 
 /** figure emit: vector rebuild takes precedence over the raster crop */
-function figureBlock(f: { path: string; credit?: string }, assets: Map<string, Asset>, rects: Map<string, number[] | null>, maxW: number, maxH: number): Block | null {
+function figureBlock(f: { path: string; credit?: string; answerArea?: boolean }, assets: Map<string, Asset>, rects: Map<string, number[] | null>, maxW: number, maxH: number): Block | null {
   if (VECTOR_GRIDS[f.path]) return vecGridBlock(f.path);
   return figBlock(f, assets, rects, maxW, maxH);
 }
@@ -671,6 +671,15 @@ function planPart(
     return f.afterLine >= end;
   });
 
+  // answer-area figures ("Sketch on the axes below", "Complete the free-body
+  // diagram") ARE the part's answer space: the real booklet prints them after
+  // the (N) marks line and omits the dotted rows for that part
+  const marks = part.marks ?? 0;
+  const hasSubs = "subparts" in part ? (part as Part).subparts.length > 0 : false;
+  const aaFigs = trailing.filter((f) => f.answerArea);
+  const aaHere = aaFigs.length > 0 && marks > 0 && !hasSubs && !!label;
+  const flowTrailing = aaHere ? trailing.filter((f) => !f.answerArea) : trailing;
+
   if (label) {
     for (const f of leading) {
       const b = figureBlock(f, assets, rects, figW, maxFigH);
@@ -694,22 +703,35 @@ function planPart(
     }
   }
   // figures attached to stripped label lines, or trailing figures, stay in the head
-  for (const f of trailing) {
+  for (const f of flowTrailing) {
     const b = figureBlock(f, assets, rects, figW, maxFigH);
     if (b) blocks.push({ ...b, run: unitId });
   }
 
-  const marks = part.marks ?? 0;
-  const hasSubs = "subparts" in part ? (part as Part).subparts.length > 0 : false;
   if (marks > 0 && !hasSubs) {
     // only labelled parts carry the "(N)" line — labelless (*-style) questions
     // do not print one in the reference booklet
     if (label) blocks.push({ kind: "marks", n: marks, h: 14, run: unitId });
-    const rows = Math.min(16, Math.max(3, marks * 2)) + tailLabels.length;
-    blocks.push({
-      kind: "answer", labels: tailLabels, extra: rows - tailLabels.length, x: labelX,
-      h: answerH(rows), splittable: true,
-    });
+    if (aaHere) {
+      // (N) then the answer-space figure(s) — the student draws on them;
+      // the real booklet sets no dotted rows for such parts
+      for (const f of aaFigs) {
+        const b = figureBlock(f, assets, rects, figW, maxFigH);
+        if (b) blocks.push({ ...b, run: unitId });
+      }
+      if (tailLabels.length) {
+        blocks.push({
+          kind: "answer", labels: tailLabels, extra: 0, x: labelX,
+          h: answerH(tailLabels.length), splittable: false,
+        });
+      }
+    } else {
+      const rows = Math.min(16, Math.max(3, marks * 2)) + tailLabels.length;
+      blocks.push({
+        kind: "answer", labels: tailLabels, extra: rows - tailLabels.length, x: labelX,
+        h: answerH(rows), splittable: true,
+      });
+    }
   } else if (tailLabels.length) {
     blocks.push({
       kind: "answer", labels: tailLabels, extra: 0, x: labelX,
@@ -771,6 +793,7 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
   const stemWords = tokenizeBold(stemLines[0] ?? "", false);
   const stemFirstLines = Math.max(1, wrapRuns(stemWords, fonts, BODY, stemW).length);
   const atomic = q.type === "mcq" || merge;
+  const placedFigs = new Set<object>();
 
   /* Shared-stem MCQs were extracted with the source numbering still riding
    * the QUESTION line ("5 Which of the following ..." after the "Questions 5
@@ -832,16 +855,34 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
     // figures that introduce the stem go before the number line
     for (const f of stemFigs) {
       if (f.position === "before" && (f.afterLine === 0 || (f.afterLine == null && stemLines.length <= 1))) {
+        placedFigs.add(f);
         const b = figureBlock(f, assets, rects, figW, 430);
         if (b) blocks.unshift({ ...b, glueNext: !atomic });
       }
     }
     for (let i = 1; i < stemLines.length; i++) {
       for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
+        placedFigs.add(f);
         const b = figureBlock(f, assets, rects, figW, 430);
         if (b) blocks.push({ ...b, glueNext: !atomic });
       }
       blocks.push(paraBlock(stemLines[i], stemWrap, TEXT_RIGHT - stemWrap, fonts, { paraPad: stemParaAt(i) }));
+    }
+    // figures anchored past the body — their anchor line was a stripped tail
+    // label (2024-oct Q11: the scaled-drawing grid anchored before the
+    // 'Magnitude of resultant force =' row) — print after the body text,
+    // before the marks line, exactly where the real booklet sets them.
+    // Strict: only a TRUE merge with a stripped label row, and only the exact
+    // first-stripped index — any deeper beyond-body anchor stays unplaced so
+    // the render guardrail keeps throwing on silently-vanished figures.
+    if (merge && mergedTail.length > 0) {
+      for (const f of stemFigs) {
+        if (!placedFigs.has(f) && f.afterLine != null && f.afterLine === stemLines.length) {
+          placedFigs.add(f);
+          const b = figureBlock(f, assets, rects, figW, 430);
+          if (b) blocks.push({ ...b, glueNext: !atomic });
+        }
+      }
     }
     // merged unlabeled questions print the right-set '(N)' marks line after
     // the last text line, exactly like the real booklet (2020-jan Q11: the
@@ -853,6 +894,7 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
     // unanchored stem figures print after the stem text (C4 order rule)
     for (const f of stemFigs) {
       if (f.afterLine == null && !(f.position === "before" && stemLines.length <= 1)) {
+        placedFigs.add(f);
         const b = figureBlock(f, assets, rects, figW, 430);
         if (b) blocks.push({ ...b, glueNext: !atomic });
       }
@@ -999,6 +1041,9 @@ function paginate(blocks: Block[], usableH: number): Block[][] {
             let blkNeed = blk.h;
             if (blk.kind === "marks" && nxt && nxt.kind === "answer") {
               blkNeed = blk.h + (nxt.splittable ? ANS_PAD_TOP + 2 * ROW : Math.min(nxt.h, ANS_PAD_TOP + 2 * ROW));
+            } else if (blk.kind === "marks" && nxt && nxt.kind === "fig" && nxt.answerArea) {
+              // F1 for sketch parts: the (N) line keeps its answer-space figure below
+              blkNeed = blk.h + nxt.h;
             } else if (blk.kind === "fig" || blk.kind === "vecgrid" || blk.glueNext) {
               blkNeed = blk.h + (nxt && nxt.kind !== "answer" ? nxt.h : 0);
             }
@@ -1073,7 +1118,7 @@ function paginate(blocks: Block[], usableH: number): Block[][] {
     /* F4 fallback: a closure line never starts a page — carry the tail block with it */
     if ((b.kind === "qtotal" || b.kind === "secTotal") && y < b.h && cur.length) {
       const tail = cur.pop()!;
-      pages.push(cur);
+      if (cur.length) pages.push(cur);
       cur = [tail];
       y = usableH - tail.h;
     }

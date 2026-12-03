@@ -2,6 +2,7 @@
 
 import { Fragment, useState } from "react";
 import type { Question, Figure, Part, SubPart, Slot, MsRow } from "@/lib/types";
+import { isLabelLine } from "@/lib/paper-text";
 import { Pin, PinOff, RefreshCw, X, Eye, EyeOff, GripVertical, Plus } from "lucide-react";
 
 const DIFF_DOT: Record<string, string> = {
@@ -39,6 +40,22 @@ interface PortionFlow {
 }
 
 const MARKS_LINE = /^\*?\(\d+\)$/;
+
+/** trailing "X =" lines are answer-row labels the real booklet sets as its
+ *  final dotted rows — strip them from the flowing text so the card shows
+ *  them the way the paper does: label + dotted rule (pdf.ts isLabelLine). */
+function stripTailLabels(lines: string[] | undefined): { body: string[]; labels: Array<{ label: string; unit: string }> } {
+  const ls = (lines ?? []).filter((l) => !MARKS_LINE.test(l.trim()));
+  const labels: Array<{ label: string; unit: string }> = [];
+  let end = ls.length;
+  while (end > 1 && labels.length < 4) {
+    const cand = isLabelLine(ls[end - 1]);
+    if (!cand) break;
+    labels.unshift(cand);
+    end--;
+  }
+  return { body: ls.slice(0, end), labels };
+}
 
 function buildFlow(lines: string[], paraBreaks: number[] | undefined, figures: Figure[] | undefined): PortionFlow {
   const ls = (lines ?? []).filter((l) => !MARKS_LINE.test(l.trim()));
@@ -95,7 +112,7 @@ const PAPER_COLUMN_X0 = 42.5;
 function CardFigure({ f, alt, compact }: { f: Figure; alt: string; compact?: boolean }) {
   const rect = f.rect;
   const hasRect = Array.isArray(rect) && rect.length === 4 && rect[2] > rect[0] && rect[3] > rect[1];
-  const style: React.CSSProperties = {};
+  const style: React.CSSProperties = { objectFit: "contain" };
   if (hasRect) {
     const dw = rect![2] - rect![0];
     const wPct = Math.min(100, (dw / PAPER_COLUMN_W) * 100);
@@ -190,6 +207,25 @@ function MarksTag({ n, t, serif }: { n: number; t: string; serif: React.CSSPrope
   );
 }
 
+/** the paper's final answer rows: "X = ...." label + dotted rule, exactly
+ *  where the booklet sets them (under the part's answer space) */
+function LabelRow({ labels, t, serif, compact }: { labels: Array<{ label: string; unit: string }>; t: string; serif: React.CSSProperties; compact?: boolean }) {
+  if (!labels.length) return null;
+  return (
+    <div className={`${compact ? "mt-1" : "mt-1.5"} flex flex-col gap-1`}>
+      {labels.map((l, i) => (
+        <div key={i} className="flex items-baseline gap-2">
+          <span className={`${t} text-q-ink whitespace-nowrap`} style={serif}>
+            <RichText text={l.label} />
+            {l.unit ? ` ${l.unit}` : ""}
+          </span>
+          <span className="flex-1 min-w-6 border-b border-dotted border-q-faint/70 -translate-y-[3px]" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** Full question content — portion-structured like the real paper: stem
  * portions with figures at their anchored reading positions, part label rows
  * with right-aligned marks, MCQ options grid. Shared verbatim by the draft
@@ -204,8 +240,9 @@ export function QuestionBody({ q, alt, compact = false }: { q: Question; alt: st
   // stem — its flow renders at stem position and its marks ride the end
   const first = q.parts[0];
   const merged = (q.stem?.lines ?? []).length === 0 && q.parts.length === 1 && first && !first.label;
+  const mergedStrip = merged ? stripTailLabels(first.lines) : null;
   const stemFlow = merged
-    ? buildFlow(first.lines, first.paraBreaks, [
+    ? buildFlow(mergedStrip!.body, first.paraBreaks, [
         ...(q.stem?.figures ?? []),
         ...(first.figures ?? []),
       ])
@@ -232,11 +269,16 @@ export function QuestionBody({ q, alt, compact = false }: { q: Question; alt: st
         <CardFigure key={`mt${i}`} f={f} alt={alt} compact={compact} />
       ))}
 
+      {/* merged tail answer rows — "Weight of boat = ......." the way the
+       * booklet prints them: after the answer space, before the total */}
+      {merged && <LabelRow labels={mergedStrip!.labels} t={t} serif={serif} compact={compact} />}
+
       {/* parts (merged questions already rendered their only part as stem).
        * Leading figures render BEFORE the label row — the paper prints
        * 'photographs above' cases with the figure above the '(a)' line. */}
       {(merged ? [] : q.parts).map((p, i) => {
-        const flow = buildFlow(p.lines, p.paraBreaks, p.figures);
+        const strip = stripTailLabels(p.lines);
+        const flow = buildFlow(strip.body, p.paraBreaks, p.figures);
         return (
           <div key={i} className={i > 0 || p.label ? "mt-3" : ""}>
             {flow.leading.map((f, j) => (
@@ -259,8 +301,10 @@ export function QuestionBody({ q, alt, compact = false }: { q: Question; alt: st
                 <MarksTag n={p.marks} t={t} serif={serif} />
               </div>
             )}
+            <LabelRow labels={strip.labels} t={t} serif={serif} compact={compact} />
             {p.subparts.map((sp, j) => {
-              const sflow = buildFlow(sp.lines, sp.paraBreaks, sp.figures);
+              const sstrip = stripTailLabels(sp.lines);
+              const sflow = buildFlow(sstrip.body, sp.paraBreaks, sp.figures);
               return (
                 <div key={j} className={`${indent} ${j > 0 ? "mt-2.5" : "mt-2"}`}>
                   {sflow.leading.map((f, k) => (
@@ -274,6 +318,7 @@ export function QuestionBody({ q, alt, compact = false }: { q: Question; alt: st
                     {sp.marks != null && <MarksTag n={sp.marks} t={t} serif={serif} />}
                   </div>
                   <FlowText flow={{ leading: [], portions: sflow.portions, trailing: sflow.trailing }} alt={alt} compact={compact} />
+                  <LabelRow labels={sstrip.labels} t={t} serif={serif} compact={compact} />
                 </div>
               );
             })}

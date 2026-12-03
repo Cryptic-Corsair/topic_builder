@@ -2284,7 +2284,21 @@
      "polystyrene bead."
     ],
     "paraBreaks": [],
-    "figures": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2021-jan/figures/Q18_f16.png",
+      "page": 22,
+      "rect": [
+       247.5,
+       169.1,
+       306.8,
+       234.9
+      ],
+      "position": "after",
+      "answerArea": true,
+      "sha256": "99e29a2a99d827d7a87b7deebce8e4be4be0d2ba5c71ad43c3fb82771e008ea0"
+     }
+    ],
     "subparts": [],
     "msLabels": [
      "18(a)"
@@ -2301,21 +2315,7 @@
     "paraBreaks": [
      1
     ],
-    "figures": [
-     {
-      "path": "/home/z/my-project/pipeline/bank/wph11-2021-jan/figures/Q18_f16.png",
-      "page": 22,
-      "rect": [
-       247.5,
-       169.1,
-       306.8,
-       234.9
-      ],
-      "position": "before",
-      "afterLine": 0,
-      "sha256": "99e29a2a99d827d7a87b7deebce8e4be4be0d2ba5c71ad43c3fb82771e008ea0"
-     }
-    ],
+    "figures": [],
     "subparts": [],
     "msLabels": [
      "18(b)"
