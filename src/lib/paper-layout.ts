@@ -192,3 +192,6 @@ export const COVER_ADVICE: string[] = [
   "Check your answers if you have time at the end.",
   "Good luck with your examination.",
 ];
+
+/** grammatical MARK/MARKS for the section/paper total lines (both renderers) */
+export const marksWord = (n: number) => (n === 1 ? "MARK" : "MARKS");

@@ -27,6 +27,7 @@ import {
   pushGraphicsState, popGraphicsState,
 } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
+import { marksWord } from "@/lib/paper-layout";
 import { isAbsolute, join, resolve } from "path";
 import type { Question, Part, SubPart, Option } from "@/lib/types";
 import registryJson from "@/lib/paper-registry.json";
@@ -2892,7 +2893,7 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
       const instrLines = wrapRuns(instrWords, fonts, BODY, 508).length;
       blocks.push({ kind: "instr", words: instrWords, h: 4 + instrLines * 14 + 10, run: "secA" });
       mcqs.forEach((q, i) => blocks.push(...planQuestion(q, i + 1, assets, rects, fonts, optFracsByPath)));
-      blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 32 });
+      blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(mcqs.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
       // Section B opens on a fresh page — but only when a Section B follows;
       // in MCQ-only papers the break would strand the paper total alone
       if (written.length) blocks.push({ kind: "brk", h: 0 });
@@ -2900,9 +2901,9 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
     if (written.length) {
       blocks.push({ kind: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 44, run: "secB" });
       written.forEach((q, i) => blocks.push(...planQuestion(q, mcqs.length + i + 1, assets, rects, fonts, optFracsByPath)));
-      blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 32 });
+      blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(written.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
     }
-    blocks.push({ kind: "secTotal", text: `TOTAL FOR PAPER = ${totalMarks} MARKS`, h: 16 });
+    blocks.push({ kind: "secTotal", text: `TOTAL FOR PAPER = ${totalMarks} ${marksWord(totalMarks)}`, h: 16 });
 
     const usable = LIMIT - TOP_FIRST;
     const pages = paginate(blocks, usable);

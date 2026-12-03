@@ -9,7 +9,7 @@
  */
 import type { Part, Question, SubPart, Figure, Option } from "@/lib/types";
 import {
-  DOT_X0, DOT_X1, RIGHT, TEXT_RIGHT, STEM_TEXT_X, CONTEXT_RIGHT, NUM_X,
+  DOT_X0, DOT_X1, RIGHT, TEXT_RIGHT, STEM_TEXT_X, CONTEXT_RIGHT, NUM_X, marksWord,
   BODY, PARA_GAP, ROW, ANS_PAD_TOP, FIG_PAD_TOP, FIG_PAD_BOTTOM, CREDIT_RISE,
   answerH,
 } from "@/lib/paper-layout";
@@ -306,15 +306,15 @@ export function planQpSections(questions: Question[]): { blocks: Block[]; totalM
     const instrText = `For questions 1\u2013${mcqs.length}, in Section A, select one answer from A to D and put a cross in the box \u2610. If you change your mind, put a line through the box \u2610 and then mark your new answer with a cross \u2610.`;
     blocks.push({ kind: "instr", words: tokenizeWithBoxes(instrText, true), h: 0, run: "secA" });
     mcqs.forEach((q, i) => blocks.push(...planQuestion(q, i + 1)));
-    blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 32 });
+    blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(mcqs.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
     if (written.length) blocks.push({ kind: "brk", h: 0 });
   }
   if (written.length) {
     blocks.push({ kind: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 44, run: "secB" });
     written.forEach((q, i) => blocks.push(...planQuestion(q, mcqs.length + i + 1)));
-    blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} MARKS`, h: 32 });
+    blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(written.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
   }
   const totalMarks = questions.reduce((a, q) => a + q.totalMarks, 0);
-  blocks.push({ kind: "secTotal", text: `TOTAL FOR PAPER = ${totalMarks} MARKS`, h: 16 });
+  blocks.push({ kind: "secTotal", text: `TOTAL FOR PAPER = ${totalMarks} ${marksWord(totalMarks)}`, h: 16 });
   return { blocks, totalMarks };
 }

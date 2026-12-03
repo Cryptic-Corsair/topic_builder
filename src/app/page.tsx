@@ -23,7 +23,7 @@ import { Wordmark } from "@/components/quanta/logo";
 import { FilterRail, RailMini } from "@/components/quanta/rail";
 import { QuestionBank, BankStrip } from "@/components/quanta/bank";
 import { SlotCard } from "@/components/quanta/slot-card";
-import { warmPreviews, usePreviewWarmStatus, type PreviewMode } from "@/components/quanta/pdf-preview";
+import { warmPreviews, usePreviewWarmStatus, peekWarmBytes, type PreviewMode } from "@/components/quanta/pdf-preview";
 import { PaperCanvas } from "@/components/quanta/paper/paper-canvas";
 import { STRATEGIES, paperNumbering } from "@/lib/assemble";
 import type { Question } from "@/lib/types";
@@ -241,6 +241,25 @@ export default function Page() {
         toast({ title: "Nothing to export", description: "Add questions to the draft first." });
         return;
       }
+      /* Phase 3 "Service": this exact paper is usually already warm (the
+       * background pre-build runs in BOTH modes) — download straight from
+       * the local bytes, no round trip, no wait. Cold papers fall through
+       * to the server, whose LRU + inflight dedup make the build cheap. */
+      const warm = peekWarmBytes(mode, draftIdsKey, orgName, watermark);
+      if (warm) {
+        const blob = new Blob([warm.buf], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = warm.filename ?? `${paper.fileLabel}-${mode === "qp" ? "Topical-Paper" : "Mark-Scheme"}.pdf`;
+        a.click();
+        URL.revokeObjectURL(url);
+        toast({
+          title: mode === "qp" ? "Question paper exported" : "Mark scheme exported",
+          description: `${ids.length} questions · PDF downloaded instantly (pre-built).`,
+        });
+        return;
+      }
       setExporting(mode);
       try {
         const res = await fetch("/api/export", {
@@ -266,7 +285,7 @@ export default function Page() {
         setExporting(null);
       }
     },
-    [slots, toast, paper],
+    [slots, toast, paper, draftIdsKey, orgName, watermark],
   );
 
   const swapSlot = useCallback(
@@ -487,8 +506,11 @@ export default function Page() {
           </div>
 
           <div className="max-w-[880px] mx-auto px-6 pt-5 pb-40">
-            {/* build view — stays mounted so Preview keeps its state */}
-            <div className={view === "build" ? "" : "hidden"}>
+            {/* build view — stays mounted so Preview keeps its state. The inactive
+                view is laid out OFF-SCREEN rather than display:none: the live
+                paper's measuring layer reads real geometry from whichever view is
+                hidden, and display:none zeroes every measurement. */}
+            <div className={view === "build" ? "relative" : "q-offscreen"}>
               {loading && (
                 <div className="space-y-3">
                   {Array.from({ length: 4 }).map((_, i) => (
@@ -546,8 +568,8 @@ export default function Page() {
             {/* preview view — the LIVE paper: rendered from the draft in the
                 same frame, no server round trip. The true PDF stays one click
                 away inside the canvas ("PDF" view, still pre-built in the
-                background). */}
-            <div className={view === "preview" ? "" : "hidden"}>
+                background). Inactive = off-screen, still laid out (see above). */}
+            <div className={view === "preview" ? "relative" : "q-offscreen"}>
               <PaperCanvas
                 questions={draftQuestions}
                 mode={previewMode}
