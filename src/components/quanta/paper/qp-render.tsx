@@ -22,7 +22,7 @@ import {
   ACCENT, ACCENT_SOFT, CHIP_FILL, LINE_SOFT, MUTED_C,
   COVER_INSTR, COVER_ADVICE, coverInfoRows, minutesLabel,
   FX_CONST, FX_UNIT1, NOTE_X,
-  DOT_ADV, DOT_GLYPH_ADV, BODY_BASELINE, baselineOffset, baselineZero,
+  DOT_ADV, BODY_BASELINE, baselineOffset, baselineZero,
   CARLITO_METRICS,
 } from "@/lib/paper-layout";
 import { coverRuns, sanitize, tokenizeBold, type Run } from "@/lib/paper-text";
@@ -146,6 +146,29 @@ function unitWidth(u: string): number {
   return w;
 }
 
+/** the period glyph's real advance at the dot size (5.4pt Liberation Serif),
+ *  measured — the paper-layout DOT_GLYPH_ADV constant is only the metric-table
+ *  estimate and drifts from what the browser actually renders, which is what
+ *  pushed the dotted answer rows past the right frame. Canvas measurement
+ *  needs a browser; before hydration the estimate is the best we have. */
+let dotAdvMeasured: number | null = null;
+function dotGlyphAdvance(): number {
+  if (dotAdvMeasured == null) {
+    dotAdvMeasured = textWidth(".", `5.4pt "Liberation Serif"`) || (230 / 2048) * 5.4;
+  }
+  return dotAdvMeasured;
+}
+
+/* the first canvas measurement can run before the @font-face faces finish
+ * loading (the fallback serif is metric-compatible, so the numbers barely
+ * move — but remeasure anyway once the real fonts are in). */
+if (typeof document !== "undefined" && typeof (document as any).fonts?.ready?.then === "function") {
+  (document as any).fonts.ready.then(() => {
+    textWidthCache.clear();
+    dotAdvMeasured = null;
+  });
+}
+
 /** answer-space rows, rebuilt glyph-exact from pdf.ts drawDots + case "answer":
  *  bare rows carry floor((DOT_X1−DOT_X0)/2.1) period glyphs at a 2.1pt pitch;
  *  label rows put label + unit ON the row baseline with dots only BETWEEN them
@@ -157,10 +180,19 @@ function AnswerRows({ labels, extra, padTop }: { labels: Array<{ label: string; 
   const rows: Array<{ label?: { label: string; unit: string } }> = [];
   for (let i = 0; i < total; i++) rows.push(i >= extra ? { label: labels[i - extra] } : {});
   const bareDots = Math.floor((DOT_X1 - DOT_X0) / DOT_ADV);
-  const dotLS = DOT_ADV - DOT_GLYPH_ADV;
+  /* the engine spaces dots with a REAL Tc on the measured glyph advance;
+   * the old hardcoded DOT_GLYPH_ADV drifted from the browser's actual
+   * advance, and 243 dots × the error pushed the row PAST the frame. Measure
+   * the advance the same way the text engine does, and clip the row so it
+   * can never cross the right edge again. */
+  const dotLS = DOT_ADV - dotGlyphAdvance();
   const dotsStyle = {
     position: "absolute", whiteSpace: "nowrap", lineHeight: 0,
-    fontSize: "5.4pt", letterSpacing: `${dotLS}pt`, ...PP_SERIF,
+    fontSize: "5.4pt", letterSpacing: `${dotLS}pt`, overflow: "hidden",
+    /* the clip needs a real window: the span's line box is 0 tall
+     * (lineHeight 0), so without an explicit height overflow:hidden would
+     * clip the glyphs themselves away — 8px covers the 5.4pt ink */
+    height: "8px", ...PP_SERIF,
   } as const;
   return (
     <div style={{ paddingTop: `${padTop}pt` }}>
@@ -498,11 +530,12 @@ export function QPPageChrome({ pageNum, totalPages, isFormula, optRows }: { page
 
 function CoverBullet({ text }: { text: string }) {
   // engine coverBullets: first line BASELINE at the bullet's y, dot centred at
-  // (49, baseline + 1.6), 13.6 leading, advance lines·13.6 + 5
+  // (49, baseline − 3.4) — the line's optical middle — 13.6 leading, advance
+  // lines·13.6 + 5
   const up = baselineOffset(13.6, 12, CARLITO_METRICS);
   return (
     <div style={{ position: "relative", paddingLeft: "15.5pt", marginBottom: "5pt", lineHeight: "13.6pt", fontSize: "12pt", whiteSpace: "break-spaces", ...PP_CAR, color: INK, transform: `translateY(${-up}pt)` }}>
-      <span style={{ position: "absolute", left: "3.2pt", top: `${1.6 + up - 3.3}pt`, width: "6.6pt", height: "6.6pt", borderRadius: "50%", background: ACCENT }} />
+      <span style={{ position: "absolute", left: "3.2pt", top: `${-3.4 + up - 3.3}pt`, width: "6.6pt", height: "6.6pt", borderRadius: "50%", background: ACCENT }} />
       <Runs words={coverRuns(text)} />
     </div>
   );
@@ -627,24 +660,25 @@ export function CoverQP({ meta, totalMarks, orgName }: { meta: PaperMeta; totalM
 /* ----------------------------------------------------------- formula sheet */
 
 function Frac({ p }: { p: FPart }) {
-  /* engine geometry (drawFormulaRow): the row baseline is 0 — numerator
-   * baseline −5.2, bar +3.4, denominator +13.4 (inline, 11pt); big (12pt):
-   * +2.5 / +15.2 / +27.5. The frac item opts OUT of baseline alignment
-   * (alignSelf flex-start → its top = the parts line top, which sits
-   * baselineZero(12) above the row baseline), so every internal is the
-   * engine offset + that constant. */
+  /* engine geometry (drawFormulaRow), math-axis centred: the row baseline is
+   * 0 — the BAR sits at −2.7 (the midline of the neighbouring "="), the
+   * numerator baseline −6.2 (3.5 above the bar) and the denominator baseline
+   * +8.1 inline (11pt) / +8.7 big (12pt) — 3.5 below the bar to its cap.
+   * The frac item opts OUT of baseline alignment (alignSelf flex-start → its
+   * top = the parts line top, which sits baselineZero(12) above the row
+   * baseline), so every internal is the engine offset + that constant. */
   const [a, b] = p.frac!;
   const fs = p.big ? 12 : 11;
   const z12 = baselineZero(12);
   const zs = baselineZero(fs);
-  const numY = p.big ? 2.5 : -5.2;   // engine numerator baseline
-  const barY = p.big ? 15.2 : 3.4;   // engine bar path
-  const denY = p.big ? 27.5 : 13.4;  // engine denominator baseline
+  const numY = -6.2;                    // engine numerator baseline
+  const barY = -2.7;                    // engine bar path (math axis)
+  const denY = p.big ? 8.7 : 8.1;       // engine denominator baseline
   const fontStyle: React.CSSProperties = p.it ? { fontStyle: "italic" } : {};
   const f = `${p.it ? "italic " : ""}${fs}pt "Liberation Serif"`;
   const w = Math.max(textWidth(a, f), textWidth(b, f)) + 4;
   return (
-    <span style={{ position: "relative", alignSelf: "flex-start", width: `${w}pt`, height: 0, display: "inline-block" }}>
+    <span style={{ position: "relative", alignSelf: "flex-start", width: `${w}pt`, height: 0, display: "inline-block", marginRight: "3pt" }}>
       <span style={{ position: "absolute", left: 0, right: 0, top: `${numY + z12 - zs}pt`, fontSize: `${fs}pt`, lineHeight: 0, textAlign: "center", ...fontStyle, fontFamily: '"Liberation Serif"' }}>{a}</span>
       <span style={{ position: "absolute", left: 0, right: 0, top: `${barY + z12 - 0.35}pt`, height: 0, borderTop: `0.7pt solid ${INK}` }} />
       <span style={{ position: "absolute", left: 0, right: 0, top: `${denY + z12 - zs}pt`, fontSize: `${fs}pt`, lineHeight: 0, textAlign: "center", ...fontStyle, fontFamily: '"Liberation Serif"' }}>{b}</span>
@@ -652,17 +686,20 @@ function Frac({ p }: { p: FPart }) {
   );
 }
 
-function FPartSpan({ p }: { p: FPart }) {
+function FPartSpan({ p, afterFrac }: { p: FPart; afterFrac?: boolean }) {
   if (p.frac) return <Frac p={p} />;
   const txt = p.sup ?? p.sub ?? p.t ?? "";
   const style: React.CSSProperties = {};
   /* engine: script size 12·0.58, sup rises 12·0.325, sub drops 12·0.225 —
    * flex baseline alignment puts every item's baseline ON the row baseline,
-   * so sup/sub shift by the engine's dy via relative top */
+   * so sup/sub shift by the engine's dy via relative top. A script glyph
+   * right after an INLINE fraction rides the DENOMINATOR's baseline (the
+   * "0" of 4πε₀ at +8.1), tucked 1.8pt closer than a normal advance. */
   if (p.it || p.subIt) style.fontStyle = "italic";
   if (p.sup) { style.fontSize = "7pt"; style.position = "relative"; style.top = "-3.9pt"; }
-  else if (p.sub) { style.fontSize = "7pt"; style.position = "relative"; style.top = "2.7pt"; }
+  else if (p.sub) { style.fontSize = "7pt"; style.position = "relative"; style.top = afterFrac ? "8.1pt" : "2.7pt"; }
   else style.fontSize = "12pt";
+  if (afterFrac && (p.sup || p.sub)) style.marginLeft = "-1.8pt";
   /* parts carry leading/trailing spaces in their tokens — flex items would
    * strip them under normal white-space, shifting every following part */
   style.whiteSpace = "pre";
@@ -699,7 +736,7 @@ function FormulaRow({ row }: { row: FRow }) {
         </span>
       )}
       <div style={{ position: "absolute", left: `${inUnit1 ? FX_UNIT1 : FX_CONST}pt`, top: `${-baselineZero(12)}pt`, display: "flex", alignItems: "baseline", whiteSpace: "nowrap", lineHeight: 0 }}>
-        {row.parts?.map((p, i) => <FPartSpan key={i} p={p} />)}
+        {row.parts?.map((p, i) => <FPartSpan key={i} p={p} afterFrac={!p.big && i > 0 && !!row.parts![i - 1].frac} />)}
       </div>
       {row.note && <span style={{ position: "absolute", left: `${NOTE_X}pt`, top: `${-baselineZero(12)}pt`, fontSize: "12pt", lineHeight: 0 }}>{row.note}</span>}
     </div>

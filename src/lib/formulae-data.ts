@@ -48,8 +48,8 @@ export const DATA_ROWS: FRow[] = [
   { indent: 1, parts: [D("\u0394"), I("E"), SUB("grav"), D(" = "), I("mg"), D("\u0394"), I("h")] },
   { name: "Power", indent: 1, parts: [I("P"), D(" = "), FR("E", "t", true)] },
   { indent: 1, parts: [I("P"), D(" = "), FR("W", "t", true)] },
-  { name: "Efficiency", indent: 1, h: 47, parts: [D("efficiency = "), FBIG("useful energy output", "total energy input")] },
-  { indent: 1, h: 34, parts: [D("efficiency = "), FBIG("useful power output", "total power input")] },
+  { name: "Efficiency", indent: 1, h: 32, parts: [D("efficiency = "), FBIG("useful energy output", "total energy input")] },
+  { indent: 1, h: 32, parts: [D("efficiency = "), FBIG("useful power output", "total power input")] },
   { subgroup: "Materials" },
   { name: "Density", indent: 1, parts: [I("\u03c1"), D(" = "), FR("m", "V", true)] },
   { name: "Stokes' law", indent: 1, parts: [I("F"), D(" = 6\u03c0"), I("\u03b7rv")] },
@@ -65,10 +65,11 @@ export const FORMULA_SHEETS: Record<string, FRow[]> = {
   "physics-unit1": DATA_ROWS,
 };
 
-/** row height by content (pdf.ts fRowHeight) */
+/** row height by content (pdf.ts fRowHeight) — fraction rows 30: the
+ *  math-axis stack rises ~13.5pt above the baseline and sits ~8pt below */
 export function fRowHeight(row: FRow): number {
   if (row.h) return row.h;
   if (row.group) return 34;
   if (row.subgroup) return 28;
-  return (row.parts ?? []).some((p) => p.frac) ? 28 : 22;
+  return (row.parts ?? []).some((p) => p.frac) ? 30 : 22;
 }

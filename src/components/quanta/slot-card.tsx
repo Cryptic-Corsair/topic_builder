@@ -41,6 +41,12 @@ interface PortionFlow {
 
 const MARKS_LINE = /^\*?\(\d+\)$/;
 
+/** QWC gutter marker: the source cutter left "*15" riding the question's
+ *  first text line (8 questions in the bank). The paper engines strip it and
+ *  print the asterisk in the number column instead — cards do the same so
+ *  the body never opens with a stale number from the SOURCE paper. */
+const QWC_MARKER = /^\*\d{1,2}\s+/;
+
 /** trailing "X =" lines are answer-row labels the real booklet sets as its
  *  final dotted rows — strip them from the flowing text so the card shows
  *  them the way the paper does: label + dotted rule (pdf.ts isLabelLine). */
@@ -58,7 +64,10 @@ function stripTailLabels(lines: string[] | undefined): { body: string[]; labels:
 }
 
 function buildFlow(lines: string[], paraBreaks: number[] | undefined, figures: Figure[] | undefined): PortionFlow {
-  const ls = (lines ?? []).filter((l) => !MARKS_LINE.test(l.trim()));
+  let ls = (lines ?? []).filter((l) => !MARKS_LINE.test(l.trim()));
+  if (ls.length && QWC_MARKER.test(ls[0])) {
+    ls = [ls[0].replace(QWC_MARKER, ""), ...ls.slice(1)];
+  }
   const figs = figures ?? [];
   const n = ls.length;
   const leading: Figure[] = [];
@@ -460,7 +469,7 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
           className="q-tag text-q-muted border border-q-line bg-q-panel2 rounded-full px-2.5 py-1"
           title={`${marks} mark${marks > 1 ? "s" : ""}`}
         >
-          {marks} mk{marks > 1 ? "s" : ""}
+          {marks} mark{marks > 1 ? "s" : ""}
         </span>
         {/* controls */}
         <div className="q-hover-controls flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
