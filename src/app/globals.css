@@ -357,3 +357,58 @@ button:focus-visible,
   background: rgba(233, 236, 246, 0.24);
   color: inherit;
 }
+
+/* ─────────────────────────────── live paper (PaperCanvas) ───────────────
+ * The paper pages render in CSS pt units inside a 595.28×841.89pt box —
+ * the same coordinate system as the PDF engine (paper-layout.ts), so the
+ * on-screen paper and the exported PDF sit on identical geometry.
+ */
+.qpp-page {
+  position: relative;
+  width: 595.28pt;
+  height: 841.89pt;
+  background: #ffffff;
+  overflow: hidden;
+  color: #241f21;
+  -webkit-font-smoothing: antialiased;
+}
+/* paper text run styles (rich.tsx): **bold** / *italic* markers */
+.pr-b { font-weight: 700; }
+.pr-i { font-style: italic; }
+.pr-bi { font-weight: 700; font-style: italic; }
+/* answer write-on rows: the engine's period-glyph dotted line */
+.qpp-page img {
+  image-rendering: auto;
+}
+
+/* Carlito, bundled: the cover/furniture face the PDF engine embeds. Shipping
+ * it as a web font means every browser typesets the cover with the engine's
+ * exact metrics (no Calibri/Arial fallback drift → no cover overflow). */
+@font-face {
+  font-family: "Carlito";
+  src: url("/fonts/Carlito-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Carlito";
+  src: url("/fonts/Carlito-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Carlito";
+  src: url("/fonts/Carlito-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Carlito";
+  src: url("/fonts/Carlito-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
