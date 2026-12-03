@@ -240,7 +240,7 @@ export function BlockContent({ b }: { b: Block }) {
       return <AnswerRows labels={b.labels} extra={b.extra} padTop={b.padTop ?? 12} />;
     case "qtotal":
       return (
-        <div style={{ ...PP_SERIF, fontSize: "12pt", fontWeight: 700, textAlign: "right", lineHeight: "14pt", minHeight: "14pt" }}>
+        <div style={{ ...PP_SERIF, position: "relative", fontSize: "12pt", fontWeight: 700, textAlign: "right", lineHeight: "14pt", minHeight: "14pt" }}>
           {b.text}
           {b.rule && (
             <div style={{ position: "absolute", left: `${RULE_X0}pt`, width: `${RULE_X1 - RULE_X0}pt`, borderTop: `0.9pt solid ${RULE_C}`, marginTop: "2.4pt" }} />

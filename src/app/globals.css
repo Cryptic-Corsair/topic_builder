@@ -412,3 +412,18 @@ button:focus-visible,
   font-style: italic;
   font-display: swap;
 }
+
+/* Phase 3: inactive views stay LAID OUT but off-screen (not display:none) —
+ * the live paper's measuring layer reads real geometry from this subtree,
+ * which display:none would zero out (the root cause of the overlapping-block
+ * paper). visibility:hidden keeps the tree out of focus order and clicks. */
+.q-offscreen {
+  position: absolute;
+  left: -20000px;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}

@@ -35,8 +35,17 @@ const REG = registryJson as unknown as { papers: Record<string, { formulaSheet?:
 const PT_FROM_PX = 0.75; // browser px → CSS pt (96dpi assumption)
 
 /* measured heights persist across drafts keyed by block content — picking a
- * question only measures ITS blocks; everything else is a cache hit */
+ * question only measures ITS blocks; everything else is a cache hit. Only
+ * POSITIVE heights are trusted: a zero read (a subtree without layout — e.g.
+ * display:none) is evicted instead of stored, so it can never poison the
+ * pagination cursor (the phase-3 overlapping-block bug). */
 const heightCache = new Map<string, number>();
+function cachedHeight(b: Block): number | undefined {
+  const ck = blockCacheKey(b);
+  if (!ck) return undefined;
+  const h = heightCache.get(ck);
+  return h && h > 0 ? h : undefined;
+}
 const runsText = (words: Array<Array<{ text: string }>>) =>
   words.map((w) => w.map((r) => r.text).join("")).join("");
 function blockCacheKey(b: Block): string {
@@ -76,9 +85,19 @@ function MeasureLayer({
   const els = useRef<Array<HTMLDivElement | null>>([]);
   useLayoutEffect(() => {
     let cancelled = false;
+    let frames = 0;
     const read = () => {
       if (cancelled) return;
-      onHeights(els.current.map((el) => (el ? el.offsetHeight * PT_FROM_PX : 0)));
+      const hs = els.current.map((el) => (el ? el.offsetHeight * PT_FROM_PX : 0));
+      /* A zero height means the subtree had no layout (display:none ancestor).
+       * Never report zeros — retry a few frames; if the environment truly
+       * cannot lay out, reporting beats hanging, and the consumer evicts. */
+      if (hs.length && hs.some((h) => h <= 0) && frames < 90) {
+        frames += 1;
+        requestAnimationFrame(read);
+        return;
+      }
+      onHeights(hs);
     };
     if (document.fonts && document.fonts.status !== "loaded") {
       document.fonts.ready.then(read).catch(read);
@@ -287,7 +306,7 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
     const { blocks } = planQpSections(questions);
     const items = blocks
       .map((b, i) => ({ b, i }))
-      .filter(({ b }) => MEASURED_KINDS.has(b.kind) && !heightCache.has(blockCacheKey(b)))
+      .filter(({ b }) => MEASURED_KINDS.has(b.kind) && cachedHeight(b) === undefined)
       .map(({ b, i }) => {
         const geom = blockGeom(b);
         return {
@@ -303,21 +322,25 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
     return { blocks, items };
   }, [mode, questions]);
 
-  /* MS plan (rows + flow items) */
+  /* MS plan (rows + flow items) — the engine's front matter is THREE flow
+   * sections, each starting a fresh page: About (+date/copyright) stands
+   * alone, then guidance + notes flow together. Mirroring the section starts
+   * keeps the live paper's page breaks identical to the exported PDF. */
   const msPlan = useMemo(() => {
     if (mode !== "ms" || !questions.length) return null;
     const numbering = paperNumbering(questions);
     const rows = planMsRows(questions, numbering, figDims);
     const dateLabel = new Date().toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "Asia/Dhaka" });
-    const flowItems: FlowItem[] = [
+    const aboutFlow: FlowItem[] = [
       ...ABOUT_ITEMS,
       { kind: "p", text: dateLabel },
       ...(org ? [{ kind: "p" as const, text: org }] : []),
       { kind: "p", text: "All the material in this publication is copyright" },
       { kind: "p", text: "Questions \u00a9 Pearson Education Ltd" },
-      ...GUIDANCE_ITEMS,
     ];
-    return { rows, flowItems };
+    const flowSections = [aboutFlow, GUIDANCE_ITEMS];
+    const flowItems = flowSections.flat();
+    return { rows, flowItems, flowSections };
   }, [mode, questions, figDims, org]);
 
   /* measurement identity: plan content + branding + (for MS) probed figure
@@ -329,11 +352,15 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
     (hs: number[]) => {
       if (!qpPlan) return;
       /* store into the persistent cache; pagination reads cached heights
-       * directly, so picking a question only measures ITS blocks */
+       * directly, so picking a question only measures ITS blocks. Zeros are
+       * evicted (never cached) — a no-layout read must not poison the tape. */
       qpPlan.items.forEach((it, idx) => {
         const b = qpPlan.blocks[it.bi];
         const ck = blockCacheKey(b);
-        if (ck) heightCache.set(ck, hs[idx] ?? 14);
+        if (!ck) return;
+        const h = hs[idx] ?? 0;
+        if (h > 0) heightCache.set(ck, h);
+        else heightCache.delete(ck);
       });
       setQpMeasured({ key: planKey, hs: [] });
     },
@@ -348,28 +375,32 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
     if (qpPlan.items.length > 0 && (!qpMeasured || qpMeasured.key !== planKey)) return null;
     const resolved = qpPlan.blocks.map((b) => {
       if (!MEASURED_KINDS.has(b.kind)) return { ...b, h: (b as Block & { h: number }).h } as ResolvedBlock;
-      const ck = blockCacheKey(b);
-      const h = (ck && heightCache.has(ck) ? heightCache.get(ck) : undefined) ?? 14;
+      const h = cachedHeight(b) ?? 14;
       return { ...b, h } as ResolvedBlock;
     });
     return withY(paginateBlocks(resolved, LIMIT - TOP_FIRST));
   }, [mode, qpPlan, qpMeasured, planKey]);
 
-  /* MS flow chunking (mirrors msFlow: start y=75, break at 788) */
+  /* MS flow chunking (mirrors msFlow: each SECTION starts a fresh page;
+   * within a section, break at 788 like the engine) */
   const msFlowPages = useMemo(() => {
     if (mode !== "ms" || !msPlan || !flowMeasured || flowMeasured.key !== planKey) return null;
     const flowHeights = flowMeasured.hs;
     const pages: Array<Array<{ item: FlowItem; h: number }>> = [];
-    let cur: Array<{ item: FlowItem; h: number }> = [];
-    let used = 0;
     const budget = 788 - 75;
-    msPlan.flowItems.forEach((item, i) => {
-      const h = flowHeights[i] ?? 0;
-      if (used + h > budget && cur.length) { pages.push(cur); cur = []; used = 0; }
-      cur.push({ item, h });
-      used += h;
-    });
-    if (cur.length) pages.push(cur);
+    let idx = 0;
+    for (const section of msPlan.flowSections) {
+      let cur: Array<{ item: FlowItem; h: number }> = [];
+      let used = 0;
+      for (const item of section) {
+        const h = flowHeights[idx] && flowHeights[idx] > 0 ? flowHeights[idx] : 14;
+        idx++;
+        if (used + h > budget && cur.length) { pages.push(cur); cur = []; used = 0; }
+        cur.push({ item, h });
+        used += h;
+      }
+      if (cur.length) pages.push(cur); // section end → the next one starts fresh
+    }
     return pages;
   }, [mode, msPlan, flowMeasured, planKey]);
 
@@ -381,7 +412,7 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
       ...r,
       h: r.kind === "header" || r.kind === "totalRow"
         ? (r as MsRow & { h: number }).h
-        : rowHeights[i] ?? 30,
+        : rowHeights[i] && rowHeights[i] > 0 ? rowHeights[i] : 30,
     })) as Array<MsRow & { h: number }>;
     const pages: Array<Array<MsRow & { h: number }>> = [];
     let cur: Array<MsRow & { h: number }> = [];
