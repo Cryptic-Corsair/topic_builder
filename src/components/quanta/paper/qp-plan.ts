@@ -166,8 +166,7 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
 
 export function planQuestion(q: Question, num: number, optFracs?: Map<string, number[]>): Block[] {
   const blocks: Block[] = [];
-  const qwc = (q as any).qwc || q.parts.some((p) => (p as Part).qwc);
-  const numStr = qwc ? `*${num}` : String(num);
+  let qwc = (q as any).qwc || q.parts.some((p) => (p as Part).qwc);
   const textX = STEM_TEXT_X;
   const stemX = textX, stemW = TEXT_RIGHT - textX, stemWrap = 60.9;
   const qId = `q${num}`;
@@ -198,6 +197,18 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
     paraBreaks = (first as Part).paraBreaks ?? [];
     stemParaAt = (i: number) => (paraBreaks.includes(i) ? PARA_GAP : 0);
   }
+
+  /* QWC asterisk: the cutter left the gutter marker ("*15") riding the first
+   * text line — the real booklet puts it in the NUMBER column, so strip it
+   * and flag the question (mirror of pdf.ts planQuestion). */
+  const QWC_MARKER = /^\*(\d{1,2})\s+(.*)$/;
+  if (stemLines.length && QWC_MARKER.test(stemLines[0])) {
+    stemLines = [stemLines[0].replace(QWC_MARKER, "$2"), ...stemLines.slice(1)];
+    qwc = true;
+  } else if (!stemLines.length && q.parts[0]?.lines?.[0] && QWC_MARKER.test(q.parts[0].lines[0])) {
+    qwc = true;
+  }
+  const numStr = qwc ? `*${num}` : String(num);
 
   const stemWords = tokenizeBold(stemLines[0] ?? "", false);
   const atomic = q.type === "mcq" || merge;

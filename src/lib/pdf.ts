@@ -651,6 +651,11 @@ function planPart(
   const paraAt = (i: number) => ((part as Part).paraBreaks ?? []).includes(i) ? PARA_GAP : 0;
 
   const raw = dropMarksLines((part.lines ?? []).map((l) => scrubStem(sanitize(l))));
+  // QWC gutter marker riding the first part's first line (planQuestion flags
+  // the gutter for this shape) — the text keeps it no more
+  if (level === 0 && unitId.endsWith("-p0") && raw.length && /^\*\d{1,2}\s+/.test(raw[0])) {
+    raw[0] = raw[0].replace(/^\*\d{1,2}\s+/, "");
+  }
   const tailLabels: AnsLabel[] = [];
   let end = raw.length;
   while (end > 1 && tailLabels.length < 4) {
@@ -749,8 +754,7 @@ function planPart(
 
 function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rects: Map<string, number[] | null>, fonts: Fonts, optFracsByPath: Map<string, number[]> = new Map()): Block[] {
   const blocks: Block[] = [];
-  const qwc = (q as any).qwc || q.parts.some((p) => (p as Part).qwc);
-  const numStr = qwc ? `*${num}` : String(num);
+  let qwc = (q as any).qwc || q.parts.some((p) => (p as Part).qwc);
   // The real booklets tab the question text to a FIXED stop: number at 42.5,
   // first glyph and every wrap at 60.9 — for 1- and 2-digit numbers alike
   // (measured: June 2021 'W' at 60.9, 2024-jan Q14 'A' at 60.9).
@@ -789,6 +793,20 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
     paraBreaks = (first as Part).paraBreaks ?? [];
     stemParaAt = (i: number) => (paraBreaks.includes(i) ? PARA_GAP : 0);
   }
+
+  /* QWC asterisk: the source cutter left the gutter marker ("*15") riding the
+   * first text line, so the paper printed BOTH the renumbered gutter and the
+   * stale "*15". The real booklet puts the asterisk in the NUMBER column —
+   * strip it from the text and flag the question (the gutter then prints
+   * "*<num>", and the cover's Information section explains it). */
+  const QWC_MARKER = /^\*(\d{1,2})\s+(.*)$/;
+  if (stemLines.length && QWC_MARKER.test(stemLines[0])) {
+    stemLines = [stemLines[0].replace(QWC_MARKER, "$2"), ...stemLines.slice(1)];
+    qwc = true;
+  } else if (!stemLines.length && q.parts[0]?.lines?.[0] && QWC_MARKER.test(q.parts[0].lines[0])) {
+    qwc = true;   // rare labelled-first-part shape — the strip happens in planPart
+  }
+  const numStr = qwc ? `*${num}` : String(num);
 
   const stemWords = tokenizeBold(stemLines[0] ?? "", false);
   const stemFirstLines = Math.max(1, wrapRuns(stemWords, fonts, BODY, stemW).length);
@@ -1674,7 +1692,9 @@ function coverBullets(ctx: Ctx, bullets: string[], y: number): number {
   const car = ctx.fonts.carlito, carB = ctx.fonts.carlitoBold, carI = ctx.fonts.carlitoItalic;
   for (const b of bullets) {
     const lines = wrapRuns(coverRuns(b), ctx.fonts, 12, DOT_X1 - 58);
-    ctx.page.drawCircle({ x: 49, y: ty(y + 1.6), size: 3.3, color: ACCENT });
+    // dot centred on the line's optical middle (≈3.4pt above the baseline) —
+    // the old +1.6 hung every dot at the baseline, visibly low
+    ctx.page.drawCircle({ x: 49, y: ty(y - 3.4), size: 3.3, color: ACCENT });
     lines.forEach((line, li) => {
       let cx = 58;
       for (const r of line) {
@@ -1848,8 +1868,8 @@ const DATA_ROWS: FRow[] = [
   { indent: 1, parts: [D("\u0394"), I("E"), SUB("grav"), D(" = "), I("mg"), D("\u0394"), I("h")] },
   { name: "Power", indent: 1, parts: [I("P"), D(" = "), FR("E", "t", true)] },
   { indent: 1, parts: [I("P"), D(" = "), FR("W", "t", true)] },
-  { name: "Efficiency", indent: 1, h: 47, parts: [D("efficiency = "), FBIG("useful energy output", "total energy input")] },
-  { indent: 1, h: 34, parts: [D("efficiency = "), FBIG("useful power output", "total power input")] },
+  { name: "Efficiency", indent: 1, h: 32, parts: [D("efficiency = "), FBIG("useful energy output", "total energy input")] },
+  { indent: 1, h: 32, parts: [D("efficiency = "), FBIG("useful power output", "total power input")] },
   { subgroup: "Materials" },
   { name: "Density", indent: 1, parts: [I("\u03c1"), D(" = "), FR("m", "V", true)] },
   { name: "Stokes' law", indent: 1, parts: [I("F"), D(" = 6\u03c0"), I("\u03b7rv")] },
@@ -1866,12 +1886,14 @@ const FX_UNIT1 = 244.5;      // measured: formula column, Unit 1 block
 const NOTE_X = 372.5;        // measured: note column
 
 /** row height by content (roomier pitches than the source scan for legibility:
- * 22 plain, 28 fraction, 34 group, 28 subgroup) */
+ * 22 plain, 30 fraction, 34 group, 28 subgroup — fraction rows carry the
+ * math-axis stack: numerator rises ~13.5pt above the baseline, denominator
+ * sits ~8pt below, so 30 keeps neighbouring rows clear) */
 function fRowHeight(row: FRow): number {
   if (row.h) return row.h;
   if (row.group) return 34;
   if (row.subgroup) return 28;
-  return (row.parts ?? []).some((p) => p.frac) ? 28 : 22;
+  return (row.parts ?? []).some((p) => p.frac) ? 30 : 22;
 }
 
 /** width of a formula part at given size */
@@ -1917,29 +1939,37 @@ function drawFormulaRow(ctx: Ctx, row: FRow, y: number, fonts: Fonts): number {
       const w = fPartWidth(p, fonts, fs);
       const cx = x + w / 2;
       if (p.big) {
-        // tall fraction (efficiency): numerator below the line start, denominator well under the bar
+        // tall fraction (efficiency): the bar sits ON the math axis — the
+        // midline of the neighbouring "=" — with the numerator rising above
+        // the "efficiency =" line and the denominator hanging symmetrically
+        // below (the real booklet's stacked look)
         const w1 = f.widthOfTextAtSize(p.frac[0], fs);
         const w2 = f.widthOfTextAtSize(p.frac[1], fs);
-        T(ctx, p.frac[0], cx - w1 / 2, y + 2.5, fs, f, INK);
-        ctx.page.drawLine({ start: { x: cx - w / 2, y: ty(y + 15.2) }, end: { x: cx + w / 2, y: ty(y + 15.2) }, thickness: 0.7, color: INK });
-        T(ctx, p.frac[1], cx - w2 / 2, y + 27.5, fs, f, INK);
+        T(ctx, p.frac[0], cx - w1 / 2, y - 6.2, fs, f, INK);
+        ctx.page.drawLine({ start: { x: cx - w / 2, y: ty(y - 2.7) }, end: { x: cx + w / 2, y: ty(y - 2.7) }, thickness: 0.7, color: INK });
+        T(ctx, p.frac[1], cx - w2 / 2, y + 8.7, fs, f, INK);
       } else {
-        // inline fraction: numerator above the bar, denominator below; the bar
-        // overshoots the text by 1.5pt each side for a cleaner cut
+        // inline fraction, centred on the MATH AXIS: the bar aligns with the
+        // midline of the neighbouring "=" (2.7pt above the baseline), the
+        // numerator baseline sits 3.5pt above the bar and the denominator cap
+        // 3.5pt below it — the way the real sheet prints W over t. The old
+        // +3.4/+13.4 offsets sagged the whole stack below the baseline, so
+        // rows read as "t over W over t" and "(1 FΔx) over 2".
         const w1 = f.widthOfTextAtSize(p.frac[0], fs);
         const w2 = f.widthOfTextAtSize(p.frac[1], fs);
-        T(ctx, p.frac[0], cx - w1 / 2, y - 5.2, fs, f, INK);
-        ctx.page.drawLine({ start: { x: cx - w / 2, y: ty(y + 3.4) }, end: { x: cx + w / 2, y: ty(y + 3.4) }, thickness: 0.7, color: INK });
-        T(ctx, p.frac[1], cx - w2 / 2, y + 13.4, fs, f, INK);
+        T(ctx, p.frac[0], cx - w1 / 2, y - 6.2, fs, f, INK);
+        ctx.page.drawLine({ start: { x: cx - w / 2, y: ty(y - 2.7) }, end: { x: cx + w / 2, y: ty(y - 2.7) }, thickness: 0.7, color: INK });
+        T(ctx, p.frac[1], cx - w2 / 2, y + 8.1, fs, f, INK);
       }
       x += w + 3;
       afterFrac = !p.big;
     } else {
       const fs = p.sup || p.sub ? 12 * SCRIPT_SCALE : 12;
       // a script glyph right after an inline fraction rides the denominator's
-      // baseline (the "0" of 4πε₀), tucked closer than a normal advance
+      // baseline (the "0" of 4πε₀, now at y+8.1), tucked closer than a normal
+      // advance
       const snug = afterFrac && (p.sup || p.sub);
-      const dy = afterFrac && p.sub ? 13.4
+      const dy = afterFrac && p.sub ? 8.1
         : p.sup ? -12 * SUP_RISE : p.sub ? 12 * SUB_DROP : 0;
       const f = (p.it || p.subIt) ? serifI : serif;
       const px = snug ? x - 1.8 : x;

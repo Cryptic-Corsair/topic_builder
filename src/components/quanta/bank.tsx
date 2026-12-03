@@ -11,7 +11,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuanta, matches } from "@/lib/store";
 import type { Filters, Question } from "@/lib/types";
 import { QuestionBody } from "@/components/quanta/slot-card";
-import { Check, Library, ListChecks, PenLine, Search, X, ChevronDown, ChevronRight } from "lucide-react";
+import { Check, Library, ListChecks, PenLine, Search, X, ChevronDown, ChevronRight, Plus } from "lucide-react";
 import { lockGuards } from "@/lib/lock";
 
 const MONTH_ABBR: Record<string, string> = {
@@ -34,6 +34,24 @@ const MONTH_ORDER: Record<string, number> = {
   November: 11,
 };
 
+/** QWC questions: the gutter marker ("*15") rides the first source line and
+ *  the engines promote it to the number column — surface it in the card so
+ *  teachers see why the printed paper shows an asterisk. */
+const QWC_MARKER = /^\*\d{1,2}\s+/;
+function questionIsQwc(q: Question): boolean {
+  if (q.parts.some((p) => p.qwc)) return true;
+  const first = q.stem?.lines?.[0] ?? q.parts[0]?.lines?.[0] ?? "";
+  return QWC_MARKER.test(first);
+}
+
+/** difficulty chips — same colours the draft slot header uses */
+const DIFF_DOT: Record<string, string> = {
+  easy: "bg-q-green",
+  medium: "bg-q-amber",
+  hard: "bg-q-rose",
+};
+const DIFF_LABEL: Record<string, string> = { easy: "Easy", medium: "Medium", hard: "Hard" };
+
 /** How many questions to reveal within an expanded session at a time. */
 const BANK_PAGE = 25;
 
@@ -54,40 +72,76 @@ const BankCard = memo(function BankCard({
   showSession?: boolean;
 }) {
   const alt = `Question ${q.number}, ${q.session}`;
+  const qwc = questionIsQwc(q);
   return (
     <button
       onClick={() => onToggle(q.questionId)}
       title={used ? "In draft — click to remove" : "Add to draft"}
-      className={`group w-full text-left px-3 py-3 rounded-md border transition-colors duration-150 ${
+      aria-pressed={used}
+      className={`group relative w-full text-left pl-4 pr-3 py-3 rounded-md border transition-colors duration-150 ${
         used
-          ? "border-q-accent/30 bg-q-accentsoft"
+          ? "border-q-accent/40 bg-q-accentsoft"
           : "border-q-line bg-q-panel hover:border-q-linestrong hover:q-shadow-sm"
       }`}
     >
+      {/* selection rail — the card's state reads at a glance even when the
+          list is scrolled fast */}
+      <span
+        aria-hidden
+        className={`absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full bg-q-accent transition-opacity duration-150 ${
+          used ? "opacity-100" : "opacity-0"
+        }`}
+      />
       <div className="flex items-center gap-2">
         <span
-          className={`q-tag px-1.5 py-0.5 rounded-md shrink-0 ${
+          className={`q-tag px-1.5 py-0.5 rounded-md shrink-0 font-semibold tabular-nums ${
             used ? "bg-q-accent text-q-accentfg" : "bg-q-panel2 border border-q-line text-q-muted"
           }`}
         >
           Q{q.number}
         </span>
-        <span className={`text-[11.5px] truncate ${used ? "text-q-ink" : "text-q-muted"}`}>{q.topic}</span>
+        {qwc && (
+          <span
+            className="q-tag shrink-0 text-q-accent border border-q-accent/30 rounded-md px-1.5 py-0.5"
+            title="Asterisk question — marks quality of written communication (logical structure and sustained reasoning)"
+          >
+            QWC
+          </span>
+        )}
+        <span
+          className="q-tag shrink-0 text-q-muted flex items-center gap-1"
+          title={q.type === "mcq" ? "Multiple choice" : "Written answer"}
+        >
+          {q.type === "mcq" ? <ListChecks size={11} className="text-q-faint" /> : <PenLine size={11} className="text-q-faint" />}
+          {q.type === "mcq" ? "MCQ" : "Written"}
+        </span>
+        <span className={`text-[11.5px] truncate ${used ? "text-q-ink" : "text-q-muted"}`} title={q.topic}>{q.topic}</span>
         <span className="flex-1" />
         {showSession && <span className="q-tag text-q-faint shrink-0">{shortSession(q.session)}</span>}
-        <span className="q-tag text-q-muted shrink-0">{q.totalMarks} mk</span>
-        {used ? (
+        <span
+          className={`q-dot shrink-0 ${DIFF_DOT[q.difficulty] ?? "bg-q-faint"}`}
+          title={`${DIFF_LABEL[q.difficulty] ?? "Difficulty"}${q.difficultyNote ? ` — ${q.difficultyNote}` : ""}`}
+        />
+        <span className="q-tag text-q-muted shrink-0 tabular-nums">{q.totalMarks} mark{q.totalMarks > 1 ? "s" : ""}</span>
+        {used && (
           <span className="shrink-0 w-4 h-4 rounded-full bg-q-accent flex items-center justify-center">
             <Check size={10} className="text-q-accentfg" />
-          </span>
-        ) : (
-          <span className="shrink-0 text-q-faint/0 group-hover:text-q-faint transition-colors">
-            {q.type === "mcq" ? <ListChecks size={12} /> : <PenLine size={12} />}
           </span>
         )}
       </div>
       <div className="mt-2 pt-2 border-t border-q-line/50">
         <QuestionBody q={q} alt={alt} compact />
+      </div>
+      {/* always-reserved footer row: the affordance is visible for cards in
+          the draft and reveals on hover for the rest — no layout jump */}
+      <div className="mt-2.5 flex items-center justify-end">
+        <span
+          className={`q-tag flex items-center gap-1 transition-colors ${
+            used ? "text-q-accent" : "text-q-faint/0 group-hover:text-q-faint"
+          }`}
+        >
+          {used ? <><Check size={11} /> In draft — click to remove</> : <><Plus size={11} /> Add to draft</>}
+        </span>
       </div>
     </button>
   );
