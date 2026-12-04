@@ -13,10 +13,12 @@ import {
   type TargetMode,
 } from "@/lib/assemble";
 import { Slider } from "@/components/ui/slider";
-import { RotateCcw, Shuffle, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { RotateCcw, Shuffle, PanelLeftClose, PanelLeftOpen, Pin, Trash2, UnfoldHorizontal, FoldHorizontal } from "lucide-react";
 import { shortSession } from "@/components/quanta/bank";
-import { useBranding } from "@/lib/branding-store";
+import { useBranding, DEFAULT_PAPER_SETTINGS, PAPER_ACCENTS, type PaperSettings, type PaperFontFace, type CoverStyle, type PaperAccent } from "@/lib/branding-store";
+import { useShallow } from "zustand/react/shallow";
 import { lockGuards } from "@/lib/lock";
+import { useToast } from "@/hooks/use-toast";
 
 const DIFFS: { key: Difficulty; label: string; dot: string }[] = [
   { key: "easy", label: "Easy", dot: "bg-q-green" },
@@ -80,7 +82,109 @@ function cellState(on: boolean): string {
     : "bg-q-panel text-q-muted hover:bg-q-panel2 hover:text-q-ink";
 }
 
-export function FilterRail({ onCollapse, locked = false }: { onCollapse?: () => void; locked?: boolean }) {
+/* ── Paper studio primitives — compact, dense, consistent with the rail ── */
+
+function StudioLabel({ children }: { children: React.ReactNode }) {
+  return <div className="q-label mb-2">{children}</div>;
+}
+
+/** three-way segmented control used by typography / front page / end matter */
+function Seg3({
+  value,
+  onChange,
+  options,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  options: { key: string; label: string; hint?: string }[];
+}) {
+  return (
+    <div className="grid grid-cols-3 rounded-md border border-q-line overflow-hidden">
+      {options.map((o, i) => (
+        <button
+          key={o.key}
+          onClick={() => onChange(o.key)}
+          aria-pressed={value === o.key}
+          title={o.hint}
+          className={
+            "h-[32px] text-[11px] font-medium transition-colors " +
+            cellBorders(i, 3, options.length) +
+            " border-q-line " +
+            cellState(value === o.key)
+          }
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function StudioInput({
+  label,
+  value,
+  placeholder,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  placeholder?: string;
+  onChange: (v: string) => void;
+}) {
+  return (
+    <div>
+      <div className="q-tag text-q-muted mb-1.5">{label}</div>
+      <input
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="w-full h-9 px-3 rounded-md border border-q-line bg-q-panel text-[12px] text-q-ink placeholder:text-q-faint/80 focus:outline-none focus:border-q-accent/50 transition-colors"
+      />
+    </div>
+  );
+}
+
+/** module switch — one row, mini pill on the right */
+function StudioToggle({
+  label,
+  hint,
+  on,
+  onChange,
+}: {
+  label: string;
+  hint: string;
+  on: boolean;
+  onChange: (v: boolean) => void;
+}) {
+  return (
+    <button
+      onClick={() => onChange(!on)}
+      role="switch"
+      aria-checked={on}
+      className="w-full flex items-center justify-between gap-2 py-2 text-left group"
+      title={hint}
+    >
+      <span className="min-w-0">
+        <span className={`block text-[12px] font-medium transition-colors ${on ? "text-q-ink" : "text-q-muted group-hover:text-q-ink"}`}>{label}</span>
+        <span className="block q-tag text-q-faint mt-0.5 leading-snug">{hint}</span>
+      </span>
+      <span
+        aria-hidden
+        className={`shrink-0 w-8 h-[18px] rounded-full border transition-colors relative ${
+          on ? "bg-q-accent border-q-accent" : "bg-q-panel2 border-q-line"
+        }`}
+      >
+        <span
+          className={`absolute top-[2px] w-[12px] h-[12px] rounded-full bg-white shadow-sm transition-all ${
+            on ? "left-[17px]" : "left-[2px]"
+          }`}
+        />
+      </span>
+    </button>
+  );
+}
+
+export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = false }: { onCollapse?: () => void; /** widened for the paper studio's roomier controls */ wide?: boolean; onToggleWide?: () => void; locked?: boolean }) {
   const {
     questions,
     papers,
@@ -106,15 +210,37 @@ export function FilterRail({ onCollapse, locked = false }: { onCollapse?: () => 
     spread,
     setSpread,
     shuffle,
+    slots,
+    setAllLocked,
+    shuffleOrder,
+    clearDraft,
   } = useQuanta();
+  const { toast } = useToast();
 
-  /** Customize your paper — institution name + watermark, both flow straight
-   *  into the exported / previewed PDF. Blank by default: the paper then
-   *  carries no name at all. */
+  /** Customize your paper — the Paper studio's full surface: typography,
+   *  front page, modules, institution details, end matter, accent. Every
+   *  value flows straight into the live paper AND the exported PDF. */
   const orgName = useBranding((s) => s.orgName);
   const watermark = useBranding((s) => s.watermark);
   const setOrgName = useBranding((s) => s.setOrgName);
   const setWatermark = useBranding((s) => s.setWatermark);
+  const paper = useBranding(
+    useShallow((s) => ({
+      fontFace: s.fontFace,
+      coverStyle: s.coverStyle,
+      coverTitle: s.coverTitle,
+      coverDate: s.coverDate,
+      orgSub: s.orgSub,
+      formulaSheet: s.formulaSheet,
+      examChrome: s.examChrome,
+      sectionTotals: s.sectionTotals,
+      extraPages: s.extraPages,
+      accent: s.accent,
+    })),
+  );
+  const setSetting = useBranding((s) => s.setSetting);
+  const resetPaperSettings = useBranding((s) => s.resetPaperSettings);
+  const ps = paper as PaperSettings;
 
   /** Active paper (the pool is scoped to one paperCode by the store). All
    *  rail metadata — source card, sessions, topic order — derives from it via
@@ -203,7 +329,7 @@ export function FilterRail({ onCollapse, locked = false }: { onCollapse?: () => 
   return (
     <aside
       {...(locked ? lockGuards() : {})}
-      className="w-[304px] shrink-0 h-full min-h-0 overflow-y-auto q-scroll border-r border-q-line bg-q-panel"
+      className={`${wide ? "w-[420px]" : "w-[304px]"} shrink-0 h-full min-h-0 overflow-y-auto q-scroll border-r border-q-line bg-q-panel transition-[width] duration-200`}
     >
       <div className="min-h-full flex flex-col">
         <div className="sticky top-0 z-20 px-4 py-3 border-b border-q-line bg-q-panel/95 backdrop-blur-sm">
@@ -212,7 +338,7 @@ export function FilterRail({ onCollapse, locked = false }: { onCollapse?: () => 
               <div className="text-[14px] font-semibold tracking-[-0.025em] text-q-ink">Paper builder</div>
               <div className="q-tag text-q-faint mt-1 truncate">{activePaper.fileLabel}</div>
             </div>
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-1 shrink-0">
               {anyActive && (
                 <span className="q-tag text-q-accent bg-q-accentsoft rounded-full px-2 py-1">
                   {filters.sessions.length + filters.topics.length + filters.difficulty.length + filters.types.length} on
@@ -225,6 +351,16 @@ export function FilterRail({ onCollapse, locked = false }: { onCollapse?: () => 
                 >
                   Read-only
                 </span>
+              )}
+              {onToggleWide && (
+                <button
+                  onClick={onToggleWide}
+                  title={wide ? "Narrow sidebar" : "Widen sidebar — room for the paper studio"}
+                  aria-label={wide ? "Narrow sidebar" : "Widen sidebar"}
+                  className="p-2 rounded-lg text-q-faint hover:text-q-ink hover:bg-q-panel transition-colors"
+                >
+                  {wide ? <FoldHorizontal size={15} /> : <UnfoldHorizontal size={15} />}
+                </button>
               )}
               {onCollapse && (
                 <button
@@ -589,37 +725,213 @@ export function FilterRail({ onCollapse, locked = false }: { onCollapse?: () => 
             </div>
           </section>
 
+          {/* ── Paper studio — the paper itself, extensively: typography,
+              front page, modules, institution, end matter, accent. Lives in
+              a collapsible group so the builder stays calm by default. ── */}
           <details className="group py-3.5 border-b border-q-line">
             <summary className="cursor-pointer list-none flex items-center justify-between gap-3">
               <span>
-                <span className="block text-[12.5px] font-semibold text-q-ink">Paper appearance</span>
-                <span className="block q-tag text-q-faint mt-0.5">Institution name and watermark</span>
+                <span className="block text-[12.5px] font-semibold text-q-ink">Paper studio</span>
+                <span className="block q-tag text-q-faint mt-0.5">Fonts, front page, modules, accents</span>
               </span>
               <span className="text-q-muted text-lg leading-none transition-transform duration-200 group-open:rotate-45">+</span>
             </summary>
-            <div className="pt-3 flex flex-col gap-3">
+            <div className="pt-3 flex flex-col gap-4">
+              {/* typography */}
               <div>
-                <div className="q-tag text-q-muted mb-1.5">Institution name</div>
-                <input
-                  value={orgName}
-                  onChange={(e) => setOrgName(e.target.value)}
-                  maxLength={80}
-                  className="w-full h-9 px-3 rounded-md border border-q-line bg-q-panel text-[12px] text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
+                <StudioLabel>Typography</StudioLabel>
+                <Seg3
+                  value={ps.fontFace}
+                  onChange={(v) => setSetting("fontFace", v as PaperFontFace)}
+                  options={[
+                    { key: "serif", label: "Serif", hint: "Times-style — the authentic exam face" },
+                    { key: "sans", label: "Sans", hint: "Arial-style — plain and contemporary" },
+                    { key: "carlito", label: "Modern", hint: "Calibri-style — soft modern face" },
+                  ]}
                 />
-                <div className="q-tag text-q-faint mt-1.5 leading-relaxed">Printed on the paper. Leave blank to omit it.</div>
+                <div className="q-tag text-q-faint mt-1.5">Body text of the question paper.</div>
               </div>
+
+              {/* front page */}
               <div>
-                <div className="q-tag text-q-muted mb-1.5">Watermark</div>
-                <input
-                  value={watermark}
-                  onChange={(e) => setWatermark(e.target.value)}
-                  maxLength={60}
-                  className="w-full h-9 px-3 rounded-md border border-q-line bg-q-panel text-[12px] text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
+                <StudioLabel>Front page</StudioLabel>
+                <Seg3
+                  value={ps.coverStyle}
+                  onChange={(v) => setSetting("coverStyle", v as CoverStyle)}
+                  options={[
+                    { key: "replica", label: "Exam style", hint: "The full Edexcel-style cover with candidate boxes" },
+                    { key: "clean", label: "Clean", hint: "A minimal title page — institution, title, meta" },
+                    { key: "none", label: "None", hint: "Open straight on question 1" },
+                  ]}
                 />
-                <div className="q-tag text-q-faint mt-1.5 leading-relaxed">Stamped diagonally on every page.</div>
+                {ps.coverStyle !== "none" && (
+                  <div className="mt-2.5 flex flex-col gap-2.5">
+                    <StudioInput
+                      label="Cover title override"
+                      value={ps.coverTitle}
+                      placeholder="Blank = the paper's own title"
+                      onChange={(v) => setSetting("coverTitle", v)}
+                    />
+                    <StudioInput
+                      label="Date line"
+                      value={ps.coverDate}
+                      placeholder="e.g. Mock examination · March 2026"
+                      onChange={(v) => setSetting("coverDate", v)}
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* modules */}
+              <div>
+                <StudioLabel>Paper modules</StudioLabel>
+                <StudioToggle
+                  label="Formula sheet"
+                  hint="List of data, formulae and relationships at the end"
+                  on={ps.formulaSheet}
+                  onChange={(v) => setSetting("formulaSheet", v)}
+                />
+                <StudioToggle
+                  label="Exam furniture"
+                  hint="Barcodes, scanner strips, crop marks, publication codes"
+                  on={ps.examChrome}
+                  onChange={(v) => setSetting("examChrome", v)}
+                />
+                <StudioToggle
+                  label="Section totals"
+                  hint="“TOTAL FOR SECTION / PAPER” closure rows"
+                  on={ps.sectionTotals}
+                  onChange={(v) => setSetting("sectionTotals", v)}
+                />
+              </div>
+
+              {/* institution */}
+              <div>
+                <StudioLabel>Institution</StudioLabel>
+                <div className="flex flex-col gap-2.5">
+                  <StudioInput
+                    label="Name"
+                    value={orgName}
+                    placeholder="Blank = nothing prints"
+                    onChange={(v) => setOrgName(v)}
+                  />
+                  <StudioInput
+                    label="Sub-line"
+                    value={ps.orgSub}
+                    placeholder="e.g. Department of Physics · mock exams"
+                    onChange={(v) => setSetting("orgSub", v)}
+                  />
+                  <StudioInput
+                    label="Watermark"
+                    value={watermark}
+                    placeholder="Stamped diagonally on every page"
+                    onChange={(v) => setWatermark(v)}
+                  />
+                </div>
+              </div>
+
+              {/* end matter */}
+              <div>
+                <StudioLabel>End matter</StudioLabel>
+                <Seg3
+                  value={String(ps.extraPages)}
+                  onChange={(v) => setSetting("extraPages", (Number(v) || 0) as 0 | 1 | 2)}
+                  options={[
+                    { key: "0", label: "None", hint: "No extra pages" },
+                    { key: "1", label: "1 page", hint: "One extra working page at the end" },
+                    { key: "2", label: "2 pages", hint: "Two extra working pages at the end" },
+                  ]}
+                />
+                <div className="q-tag text-q-faint mt-1.5">Additional space for working, before the formula sheet.</div>
+              </div>
+
+              {/* accent */}
+              <div>
+                <StudioLabel>Accent</StudioLabel>
+                <div className="flex items-center gap-2">
+                  {(Object.keys(PAPER_ACCENTS) as PaperAccent[]).map((key) => {
+                    const a = PAPER_ACCENTS[key];
+                    const on = ps.accent === key;
+                    return (
+                      <button
+                        key={key}
+                        onClick={() => setSetting("accent", key)}
+                        title={a.label}
+                        aria-pressed={on}
+                        aria-label={a.label}
+                        className={`w-7 h-7 rounded-full border-2 transition-all ${
+                          on ? "border-q-ink scale-110" : "border-transparent hover:scale-105"
+                        }`}
+                        style={{ background: a.hex, boxShadow: on ? "0 0 0 2px var(--panel, #fff), 0 0 0 3.5px " + a.hex : undefined }}
+                      />
+                    );
+                  })}
+                  <span className="q-tag text-q-faint ml-1">{PAPER_ACCENTS[ps.accent].label}</span>
+                </div>
+                <div className="q-tag text-q-faint mt-1.5">Cover rules, chips and headings — body text stays black.</div>
+              </div>
+
+              {/* reset */}
+              <div className="flex items-center justify-between pt-1">
+                <span className="q-tag text-q-faint">Everything applies to the live paper and the export.</span>
+                <button
+                  onClick={resetPaperSettings}
+                  disabled={JSON.stringify(ps) === JSON.stringify(DEFAULT_PAPER_SETTINGS)}
+                  title="Back to the authentic exam paper"
+                  className="q-tag text-q-muted hover:text-q-ink disabled:opacity-35 disabled:pointer-events-none transition-colors shrink-0"
+                >
+                  Reset
+                </button>
               </div>
             </div>
           </details>
+
+          {/* draft tools — direct manipulation over what is already in the
+              paper: pin everything, shuffle the order, start over. Each is
+              one undo step, so experimenting is safe. */}
+          <section className="py-3.5 border-b border-q-line">
+            <div className="flex items-center justify-between mb-2.5">
+              <div className="q-label">Draft tools</div>
+              <span className="q-tag text-q-faint tabular-nums">
+                {slots.filter((s) => s.qid).length}/{slots.length}
+              </span>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5">
+              <button
+                onClick={() => setAllLocked(true)}
+                disabled={!slots.some((s) => s.qid && !s.locked)}
+                title="Pin every question — re-drafts keep them all in place"
+                className="flex flex-col items-center justify-center gap-1 h-[46px] rounded-md border border-q-line text-[10.5px] font-medium transition-colors text-q-muted hover:text-q-ink hover:bg-q-panel2 disabled:opacity-35 disabled:pointer-events-none"
+              >
+                <Pin size={12} />
+                Pin all
+              </button>
+              <button
+                onClick={shuffleOrder}
+                disabled={slots.filter((s) => s.qid).length < 2}
+                title="Shuffle the current order — same questions, new sequence"
+                className="flex flex-col items-center justify-center gap-1 h-[46px] rounded-md border border-q-line text-[10.5px] font-medium transition-colors text-q-muted hover:text-q-ink hover:bg-q-panel2 disabled:opacity-35 disabled:pointer-events-none"
+              >
+                <Shuffle size={12} />
+                Order
+              </button>
+              <button
+                onClick={() => {
+                  clearDraft();
+                  toast({ title: "Draft cleared", description: "Undo with ⌘Z brings every question back." });
+                }}
+                disabled={slots.length === 0}
+                title="Remove every question from the draft (⌘Z restores)"
+                className="flex flex-col items-center justify-center gap-1 h-[46px] rounded-md border border-q-line text-[10.5px] font-medium transition-colors text-q-muted hover:text-q-rose hover:bg-q-panel2 disabled:opacity-35 disabled:pointer-events-none"
+              >
+                <Trash2 size={12} />
+                Clear
+              </button>
+            </div>
+            <div className="q-tag text-q-faint leading-relaxed mt-2">
+              Pinned questions hold their position through “Shuffle &amp; build”.
+            </div>
+          </section>
         </div>
 
         <div className="sticky bottom-0 z-20 mt-auto px-3.5 pt-3 pb-3.5 border-t border-q-line bg-q-panel/95 backdrop-blur-sm">

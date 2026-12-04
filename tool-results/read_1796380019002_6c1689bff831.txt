@@ -1,0 +1,797 @@
+     1→"use client";
+     2→
+     3→/**
+     4→ * qp-render.tsx — renders the QP of the live HTML paper.
+     5→ *
+     6→ * Structure mirrors src/lib/pdf.ts draw-for-draw: block content components
+     7→ * (the same Block sequence qp-plan produces), the page furniture
+     8→ * (decorateQPPage: frame, "DO NOT WRITE" strip, binding bars, crop marks,
+     9→ * Code 39 footer), the Quanta cover (drawCoverQp) and the formula sheet
+    10→ * (drawFormulaPages). All geometry comes from paper-layout.ts so the HTML
+    11→ * paper and the exported PDF sit on identical coordinates.
+    12→ */
+    13→
+    14→import { memo } from "react";
+    15→import {
+    16→  PAGE_W, PAGE_H, FRAME, NUM_X, RIGHT, TEXT_RIGHT, STEM_TEXT_X, DOT_X0, DOT_X1,
+    17→  LH, BODY, OPT_LETTER_X, OPT_TEXT_X, OPT_BOX_X, OPT_PITCH, ROW, TOP_FIRST, LIMIT,
+    18→  STRIP_BAND, BAR_H, BAR_Y, RULE_X0, RULE_X1, CREDIT_RISE, CREDIT_RIGHT,
+    19→  BARS_Y, BARS_H, BARS_DIGIT_BASE, BARS_DIGIT_SIZE, COVER_BARS_Y, COVER_BARS_H,
+    20→  COVER_DIGIT_BASE, COVER_DIGIT_SIZE, PUB_CODE, paperCode, c39Runs,
+    21→  INK, FRAME_C, STRIP_C, RULE_C, BOXFILL, BLACK, LATTICE_C,
+    22→  ACCENT, ACCENT_SOFT, CHIP_FILL, LINE_SOFT, MUTED_C,
+    23→  COVER_INSTR, COVER_ADVICE, coverInfoRows, minutesLabel,
+    24→  FX_CONST, FX_UNIT1, NOTE_X,
+    25→  DOT_ADV, BODY_BASELINE, baselineOffset, baselineZero,
+    26→  CARLITO_METRICS,
+    27→} from "@/lib/paper-layout";
+    28→import { coverRuns, sanitize, tokenizeBold, type Run } from "@/lib/paper-text";
+    29→import type { PaperMeta } from "@/lib/paper-meta";
+    30→import { FORMULA_SHEETS, fRowHeight, type FPart, type FRow } from "@/lib/formulae-data";
+    31→import { Runs } from "./rich";
+    32→import type { Block } from "./paper-blocks";
+    33→
+    34→export const PP_SERIF = { fontFamily: '"Liberation Serif","Times New Roman",Times,serif', color: INK } as const;
+    35→export const PP_CAR = { fontFamily: '"Carlito",Calibri,"Liberation Sans",Arial,sans-serif' } as const;
+    36→export const PP_SANS = { fontFamily: '"Liberation Sans",Arial,Helvetica,sans-serif' } as const;
+    37→
+    38→/* ---------------------------------------------------------------- geometry */
+    39→
+    40→/** page-coordinate box of a block — shared by the measure pass and the render */
+    41→export function blockGeom(b: Block): { left: number; width: number } {
+    42→  switch (b.kind) {
+    43→    case "secHead":
+    44→    case "instr":
+    45→    case "intro":
+    46→      return { left: 0, width: PAGE_W };
+    47→    case "qstem":
+    48→      return { left: NUM_X, width: TEXT_RIGHT - NUM_X };
+    49→    case "partFirst":
+    50→      return { left: b.labelX, width: TEXT_RIGHT - b.labelX };
+    51→    case "para":
+    52→      return { left: b.x, width: b.w };
+    53→    case "fig":
+    54→    case "optsFig":
+    55→      return { left: b.x, width: b.dw };
+    56→    case "opts":
+    57→      return { left: 0, width: TEXT_RIGHT };
+    58→    case "marks":
+    59→    case "qtotal":
+    60→    case "secTotal":
+    61→      return { left: 0, width: RIGHT };
+    62→    case "answer":
+    63→      return { left: DOT_X0, width: DOT_X1 - DOT_X0 };
+    64→    default:
+    65→      return { left: 0, width: PAGE_W };
+    66→  }
+    67→}
+    68→
+    69→/* ------------------------------------------------------------ block bodies */
+    70→
+    71→function FigImg({ path, dw, dh, credit, vec }: { path: string; dw: number; dh: number; credit?: string; vec?: boolean }) {
+    72→  if (vec) {
+    73→    // scaled-drawing lattice redrawn as vector hairlines (pdf.ts vecgrid)
+    74→    return <VecGrid path={path} />;
+    75→  }
+    76→  return (
+    77→    <>
+    78→      {/* figs are 2.6px/pt crops — drawn at their rect-faithful pt size */}
+    79→      <img src={path} alt="" style={{ display: "block", width: `${dw}pt`, height: `${dh}pt` }} draggable={false} />
+    80→      {credit && (
+    81→        // engine: baseline CREDIT_RISE − 2 below the image bottom; the line box
+    82→        // eats baselineOffset(15,10) before the glyphs — pad exactly that much
+    83→        <div
+    84→          style={{
+    85→            ...PP_SERIF, fontSize: "10pt", lineHeight: "15pt", textAlign: "right",
+    86→            width: `${CREDIT_RIGHT - DOT_X0}pt`, marginTop: `${CREDIT_RISE - 2 - baselineOffset(15, 10)}pt`,
+    87→            maxWidth: "none",
+    88→          }}
+    89→        >
+    90→          {credit}
+    91→        </div>
+    92→      )}
+    93→    </>
+    94→  );
+    95→}
+    96→
+    97→function VecGrid({ path }: { path: string }) {
+    98→  // only the 2024-oct Q11 lattice exists in the engine; hard spec mirrors it
+    99→  const cols = 50, rows = 70, pitch = 5.67;
+   100→  const lines: Array<{ x1: number; y1: number; x2: number; y2: number; w: number }> = [];
+   101→  for (let c = 0; c <= cols; c++) {
+   102→    const w = c === 0 || c === cols ? 1.5 : c % 5 === 0 ? 1.0 : 0.5;
+   103→    lines.push({ x1: c * pitch, y1: 0, x2: c * pitch, y2: rows * pitch, w });
+   104→  }
+   105→  for (let r = 0; r <= rows; r++) {
+   106→    const w = r === 0 || r === rows ? 1.5 : r % 5 === 0 ? 1.0 : 0.5;
+   107→    lines.push({ x1: 0, y1: r * pitch, x2: cols * pitch, y2: r * pitch, w });
+   108→  }
+   109→  return (
+   110→    <svg width={`${cols * pitch}pt`} height={`${rows * pitch}pt`} viewBox={`0 0 ${cols * pitch} ${rows * pitch}`} aria-hidden data-path={path}>
+   111→      {lines.map((l, i) => (
+   112→        <line key={i} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} strokeWidth={l.w} stroke="#bdbdbe" />
+   113→      ))}
+   114→    </svg>
+   115→  );
+   116→}
+   117→
+   118→/** text width via canvas (the engine's widthOfTextAtSize twin — same TTF, same advances) */
+   119→const textWidthCache = new Map<string, number>();
+   120→export function textWidth(text: string, cssFont: string): number {
+   121→  const key = `${cssFont}|${text}`;
+   122→  let w = textWidthCache.get(key);
+   123→  if (w == null) {
+   124→    w = 0;
+   125→    try {
+   126→      const c = document.createElement("canvas").getContext("2d");
+   127→      if (c) {
+   128→        c.font = cssFont;
+   129→        w = c.measureText(text).width * 0.75;
+   130→      }
+   131→    } catch { /* non-browser */ }
+   132→    textWidthCache.set(key, w);
+   133→  }
+   134→  return w;
+   135→}
+   136→
+   137→/** unit width at BODY size — the engine uses pdf-lib widthOfTextAtSize; the
+   138→ *  browser measures the same TTF via canvas (identical advances). */
+   139→const unitWidthCache = new Map<string, number>();
+   140→function unitWidth(u: string): number {
+   141→  let w = unitWidthCache.get(u);
+   142→  if (w == null) {
+   143→    w = textWidth(u, `${BODY}pt "Liberation Serif"`);
+   144→    unitWidthCache.set(u, w);
+   145→  }
+   146→  return w;
+   147→}
+   148→
+   149→/** the period glyph's real advance at the dot size (5.4pt Liberation Serif),
+   150→ *  measured — the paper-layout DOT_GLYPH_ADV constant is only the metric-table
+   151→ *  estimate and drifts from what the browser actually renders, which is what
+   152→ *  pushed the dotted answer rows past the right frame. Canvas measurement
+   153→ *  needs a browser; before hydration the estimate is the best we have. */
+   154→let dotAdvMeasured: number | null = null;
+   155→function dotGlyphAdvance(): number {
+   156→  if (dotAdvMeasured == null) {
+   157→    dotAdvMeasured = textWidth(".", `5.4pt "Liberation Serif"`) || (230 / 2048) * 5.4;
+   158→  }
+   159→  return dotAdvMeasured;
+   160→}
+   161→
+   162→/* the first canvas measurement can run before the @font-face faces finish
+   163→ * loading (the fallback serif is metric-compatible, so the numbers barely
+   164→ * move — but remeasure anyway once the real fonts are in). */
+   165→if (typeof document !== "undefined" && typeof (document as any).fonts?.ready?.then === "function") {
+   166→  (document as any).fonts.ready.then(() => {
+   167→    textWidthCache.clear();
+   168→    dotAdvMeasured = null;
+   169→  });
+   170→}
+   171→
+   172→/** answer-space rows, rebuilt glyph-exact from pdf.ts drawDots + case "answer":
+   173→ *  bare rows carry floor((DOT_X1−DOT_X0)/2.1) period glyphs at a 2.1pt pitch;
+   174→ *  label rows put label + unit ON the row baseline with dots only BETWEEN them
+   175→ *  (engine: drawDots(lx+lw+2.6, …)) — the line never runs through the text.
+   176→ *  Both labels are right-anchored at RIGHT−70, which equals the engine's
+   177→ *  lx+lw for every label in the bank (the max(b.x+16,…) branch never wins). */
+   178→function AnswerRows({ labels, extra, padTop }: { labels: Array<{ label: string; unit: string }>; extra: number; padTop: number }) {
+   179→  const total = labels.length + extra;
+   180→  const rows: Array<{ label?: { label: string; unit: string } }> = [];
+   181→  for (let i = 0; i < total; i++) rows.push(i >= extra ? { label: labels[i - extra] } : {});
+   182→  const bareDots = Math.floor((DOT_X1 - DOT_X0) / DOT_ADV);
+   183→  /* the engine spaces dots with a REAL Tc on the measured glyph advance;
+   184→   * the old hardcoded DOT_GLYPH_ADV drifted from the browser's actual
+   185→   * advance, and 243 dots × the error pushed the row PAST the frame. Measure
+   186→   * the advance the same way the text engine does, and clip the row so it
+   187→   * can never cross the right edge again. */
+   188→  const dotLS = DOT_ADV - dotGlyphAdvance();
+   189→  const dotsStyle = {
+   190→    position: "absolute", whiteSpace: "nowrap", lineHeight: 0,
+   191→    fontSize: "5.4pt", letterSpacing: `${dotLS}pt`, overflow: "hidden",
+   192→    /* the clip needs a real window: the span's line box is 0 tall
+   193→     * (lineHeight 0), so without an explicit height overflow:hidden would
+   194→     * clip the glyphs themselves away — 8px covers the 5.4pt ink */
+   195→    height: "8px", ...PP_SERIF,
+   196→  } as const;
+   197→  return (
+   198→    <div style={{ paddingTop: `${padTop}pt` }}>
+   199→      {rows.map((r, i) => {
+   200→        if (r.label) {
+   201→          const uw = r.label.unit ? unitWidth(r.label.unit) : 0;
+   202→          const dots = Math.floor((DOT_X1 - (r.label.unit ? uw + 5 : 0) - (RIGHT - 70 + 2.6)) / DOT_ADV);
+   203→          return (
+   204→            <div key={i} style={{ position: "relative", height: `${ROW}pt` }}>
+   205→              <div
+   206→                style={{
+   207→                  ...PP_SERIF, position: "absolute", right: `${DOT_X1 - (RIGHT - 70)}pt`,
+   208→                  top: `${-baselineZero(BODY)}pt`, fontSize: `${BODY}pt`, lineHeight: 0, whiteSpace: "nowrap",
+   209→                }}
+   210→              >
+   211→                {r.label.label}
+   212→              </div>
+   213→              <span
+   214→                style={{
+   215→                  ...dotsStyle, left: `${RIGHT - 70 + 2.6 - DOT_X0}pt`,
+   216→                  right: r.label.unit ? `${uw + 5}pt` : 0, top: `${-baselineZero(5.4)}pt`,
+   217→                }}
+   218→              >
+   219→                {".".repeat(dots)}
+   220→              </span>
+   221→              {r.label.unit && (
+   222→                <div style={{ ...PP_SERIF, position: "absolute", right: 0, top: `${-baselineZero(BODY)}pt`, fontSize: `${BODY}pt`, lineHeight: 0 }}>
+   223→                  {r.label.unit}
+   224→                </div>
+   225→              )}
+   226→            </div>
+   227→          );
+   228→        }
+   229→        return (
+   230→          <div key={i} style={{ position: "relative", height: `${ROW}pt` }}>
+   231→            <span style={{ ...dotsStyle, left: 0, right: 0, top: `${2.1 - baselineZero(5.4)}pt` }}>
+   232→              {".".repeat(bareDots)}
+   233→            </span>
+   234→          </div>
+   235→        );
+   236→      })}
+   237→    </div>
+   238→  );
+   239→}
+   240→
+   241→/** one block's content, un-positioned (the wrapper owns x/y) — used by the
+   242→ *  measuring pass AND the final page render so the two never diverge */
+   243→export function BlockContent({ b }: { b: Block }) {
+   244→  switch (b.kind) {
+   245→    case "secHead":
+   246→      // engine baselines: title at block top, sub +24 — pull each line box up
+   247→      // by its own half-leading+ascent so the glyphs land on those baselines
+   248→      return (
+   249→        <div style={PP_SERIF}>
+   250→          <div style={{ fontSize: "12pt", fontWeight: 700, textAlign: "center", lineHeight: `${24}pt`, transform: `translateY(${-baselineOffset(24, BODY)}pt)` }}>{b.title}</div>
+   251→          <div style={{ fontSize: "12pt", fontWeight: 700, textAlign: "center", lineHeight: `${20}pt`, transform: `translateY(${-baselineOffset(20, BODY)}pt)` }}>{b.sub}</div>
+   252→        </div>
+   253→      );
+   254→    case "instr":
+   255→      return (
+   256→        <div style={{ ...PP_SERIF, fontSize: "12pt", textAlign: "center" }}>
+   257→          <div style={{ maxWidth: "508pt", margin: "0 auto", lineHeight: "14pt", paddingTop: "4pt", transform: `translateY(${-BODY_BASELINE}pt)` }}>
+   258→            <Runs words={b.words} />
+   259→          </div>
+   260→        </div>
+   261→      );
+   262→    case "intro":
+   263→      return (
+   264→        <div style={{ ...PP_SERIF, fontSize: "12pt", fontWeight: 700, textAlign: "center" }}>
+   265→          <div style={{ maxWidth: `${TEXT_RIGHT - NUM_X}pt`, margin: "0 auto", lineHeight: "14pt", transform: `translateY(${-BODY_BASELINE}pt)` }}>
+   266→            <Runs words={b.words} />
+   267→          </div>
+   268→        </div>
+   269→      );
+   270→    case "qstem":
+   271→      return (
+   272→        <div style={{ ...PP_SERIF, position: "relative", fontSize: "12pt", lineHeight: "14pt", minHeight: "14pt", transform: `translateY(${-BODY_BASELINE}pt)` }}>
+   273→          <span style={{ position: "absolute", left: 0, top: 0, fontWeight: b.numBold ? 700 : 400 }}>{b.num}</span>
+   274→          <div style={{ marginLeft: `${b.x - NUM_X}pt`, paddingRight: `${TEXT_RIGHT - b.x - b.w}pt`, minHeight: "14pt" }}>
+   275→            <Runs words={b.words} />
+   276→          </div>
+   277→        </div>
+   278→      );
+   279→    case "partFirst":
+   280→      return (
+   281→        <div style={{ ...PP_SERIF, position: "relative", fontSize: "12pt", lineHeight: "14pt", paddingTop: `${b.padTop ?? 0}pt`, minHeight: "14pt", transform: `translateY(${-BODY_BASELINE}pt)` }}>
+   282→          <span style={{ position: "absolute", left: 0, top: `${b.padTop ?? 0}pt` }}>{b.label}</span>
+   283→          <div style={{ marginLeft: `${b.x - b.labelX}pt`, width: `${b.w}pt`, minHeight: "14pt" }}>
+   284→            <Runs words={b.words} />
+   285→          </div>
+   286→        </div>
+   287→      );
+   288→    case "para":
+   289→      return (
+   290→        <div
+   291→          style={{
+   292→            ...PP_SERIF, fontSize: `${b.size}pt`, lineHeight: `${b.lh}pt`,
+   293→            fontStyle: b.font === "serifItalic" ? "italic" : "normal",
+   294→            paddingTop: `${b.paraPad ?? 0}pt`, minHeight: `${b.lh}pt`, width: "100%",
+   295→            transform: `translateY(${-baselineOffset(b.lh, b.size)}pt)`,
+   296→          }}
+   297→        >
+   298→          <Runs words={b.words} />
+   299→        </div>
+   300→      );
+   301→    case "fig":
+   302→      return (
+   303→        <div style={{ paddingTop: "13pt" }}>
+   304→          <FigImg path={b.path} dw={b.dw} dh={b.dh} credit={b.credit} vec={b.vec === true} />
+   305→        </div>
+   306→      );
+   307→    case "opts":
+   308→      // engine: option k baseline at blockTop+19+k·OPT_PITCH; box [yy−9.1, yy−0.3]
+   309→      return (
+   310→        <div style={{ ...PP_SERIF, fontSize: "12pt", paddingTop: "19pt" }}>
+   311→          {b.options.map((o, i) => (
+   312→            <div key={i} style={{ position: "relative", lineHeight: `${OPT_PITCH}pt`, minHeight: `${OPT_PITCH}pt` }}>
+   313→              <span
+   314→                style={{
+   315→                  position: "absolute", left: `${OPT_BOX_X}pt`, top: "-9.1pt",
+   316→                  width: "8.8pt", height: "8.8pt", background: BOXFILL, border: `0.8pt solid ${BLACK}`,
+   317→                }}
+   318→              />
+   319→              <span style={{ position: "absolute", left: `${OPT_LETTER_X}pt`, top: `${-baselineZero(BODY)}pt`, lineHeight: 0, fontWeight: 700 }}>{o.letter}</span>
+   320→              <div style={{ marginLeft: `${OPT_TEXT_X}pt`, width: `${TEXT_RIGHT - OPT_TEXT_X}pt`, transform: `translateY(${-baselineOffset(OPT_PITCH, BODY)}pt)` }}>
+   321→                <Runs words={optsWords(o.text)} />
+   322→              </div>
+   323→            </div>
+   324→          ))}
+   325→        </div>
+   326→      );
+   327→    case "optsFig":
+   328→      return <img src={b.path} alt="" style={{ display: "block", width: `${b.dw}pt`, height: `${b.dh}pt`, marginTop: "5pt" }} draggable={false} />;
+   329→    case "marks":
+   330→      return (
+   331→        <div style={{ ...PP_SERIF, fontSize: "12pt", fontWeight: 700, textAlign: "right", lineHeight: "14pt", minHeight: "14pt", transform: `translateY(${-BODY_BASELINE}pt)` }}>
+   332→          ({b.n})
+   333→        </div>
+   334→      );
+   335→    case "answer":
+   336→      return <AnswerRows labels={b.labels} extra={b.extra} padTop={b.padTop ?? 12} />;
+   337→    case "qtotal":
+   338→      // engine: text baseline at block top; closure rule at blockTop+3.3
+   339→      return (
+   340→        <div style={{ ...PP_SERIF, position: "relative", fontSize: "12pt", lineHeight: "14pt", minHeight: "14pt" }}>
+   341→          <div style={{ fontWeight: 700, textAlign: "right", transform: `translateY(${-BODY_BASELINE}pt)` }}>{b.text}</div>
+   342→          {b.rule && (
+   343→            <div style={{ position: "absolute", left: `${RULE_X0}pt`, top: "3.3pt", width: `${RULE_X1 - RULE_X0}pt`, borderTop: `0.9pt solid ${RULE_C}` }} />
+   344→          )}
+   345→        </div>
+   346→      );
+   347→    case "secTotal":
+   348→      return (
+   349→        <div style={{ ...PP_SERIF, fontSize: "12pt", fontWeight: 700, textAlign: "right", lineHeight: "14pt", minHeight: "14pt", transform: `translateY(${-BODY_BASELINE}pt)` }}>
+   350→          {b.text}
+   351→        </div>
+   352→      );
+   353→    default:
+   354→      return null;
+   355→  }
+   356→}
+   357→
+   358→/** options tokenize exactly as the engine: sanitize + strip leading space */
+   359→const optsWords = (text: string): Run[][] => tokenizeBold(sanitize(text).replace(/^\s+/, ""), false);
+   360→
+   361→/* ----------------------------------------------------------------- chrome */
+   362→
+   363→/** Code 39 barcode + spread digits (pdf.ts drawCode39) */
+   364→export const Code39 = memo(function Code39({ code, xc, barsYTop, barsH, digitBase, digitSize }: {
+   365→  code: string; xc: number; barsYTop: number; barsH: number; digitBase: number; digitSize: number;
+   366→}) {
+   367→  const { runs, total } = c39Runs(code);
+   368→  const x0 = xc - total / 2;
+   369→  const bars: Array<{ x: number; w: number }> = [];
+   370→  let x = x0;
+   371→  for (let i = 0; i < runs.length; i += 2) {
+   372→    const w = runs[i];
+   373→    if (x + w > xc + total / 2 + 0.01) break;
+   374→    bars.push({ x, w });
+   375→    x += w + runs[i + 1];
+   376→  }
+   377→  const chars = [...code];
+   378→  const pitch = total / (chars.length + 2);
+   379→  return (
+   380→    <>
+   381→      {bars.map((b, i) => (
+   382→        <div key={i} style={{ position: "absolute", left: `${b.x}pt`, top: `${barsYTop}pt`, width: `${b.w}pt`, height: `${barsH}pt`, background: INK }} />
+   383→      ))}
+   384→      {chars.map((ch, i) => (
+   385→        <div key={i} style={{ ...PP_CAR, position: "absolute", left: 0, top: 0, width: `${pitch}pt`, textAlign: "center", fontSize: `${digitSize}pt`, lineHeight: 0, color: INK, transform: `translate(${x0 + (i + 1.05) * pitch}pt, ${digitBase - baselineZero(digitSize, CARLITO_METRICS)}pt)` }}>
+   386→          {ch}
+   387→        </div>
+   388→      ))}
+   389→    </>
+   390→  );
+   391→});
+   392→
+   393→/** simplified crop mark: hairline cross at a page corner */
+   394→function CropMark({ side }: { side: "left" | "right" }) {
+   395→  const ex = side === "right" ? PAGE_W : 0;
+   396→  const dir = side === "right" ? -1 : 1;
+   397→  return (
+   398→    <>
+   399→      <div style={{ position: "absolute", left: `${ex + dir * 1.2}pt`, top: "0.2pt", width: `${14.2}pt`, height: 0, borderTop: "0.5pt solid " + BLACK }} />
+   400→      <div style={{ position: "absolute", left: `${ex + dir * 1.2}pt`, bottom: "0.29pt", width: `${14.2}pt`, height: 0, borderTop: "0.5pt solid " + BLACK }} />
+   401→      <div style={{ position: "absolute", left: `${ex - 0.28}pt`, top: "1.2pt", height: `${14.2}pt`, width: 0, borderLeft: "0.5pt solid " + BLACK }} />
+   402→      <div style={{ position: "absolute", left: `${ex - 0.28}pt`, bottom: "1.2pt", height: `${14.2}pt`, width: 0, borderLeft: "0.5pt solid " + BLACK }} />
+   403→      <div style={{ position: "absolute", left: `${ex + 0.22}pt`, top: "1.2pt", height: `${14.2}pt`, width: 0, borderLeft: "0.5pt solid " + BLACK }} />
+   404→      <div style={{ position: "absolute", left: `${ex + 0.22}pt`, bottom: "1.2pt", height: `${14.2}pt`, width: 0, borderLeft: "0.5pt solid " + BLACK }} />
+   405→    </>
+   406→  );
+   407→}
+   408→
+   409→/** strip furniture — diamond-lattice band + grey "DO NOT WRITE IN THIS AREA"
+   410→ *  captions as ONE svg, coordinates identical to pdf.ts drawStripBand and
+   411→ *  decorateQPPage. rotate(−90°) = the engine's 90° CCW drawText: text reads
+   412→ *  bottom-to-top with glyph tops facing left, baseline on stripX. */
+   413→const STRIP_SEGS = new Map<string, string>();
+   414→function stripSegments(even: boolean): string {
+   415→  const key = even ? "e" : "o";
+   416→  let segs = STRIP_SEGS.get(key);
+   417→  if (segs == null) {
+   418→    const { y0, y1, pitch, phase } = STRIP_BAND;
+   419→    const { x0, x1 } = even ? STRIP_BAND.even : STRIP_BAND.odd;
+   420→    const w = x1 - x0;
+   421→    const parts: string[] = [];
+   422→    const clip = (xa: number, ya: number, xb: number, yb: number): string | null => {
+   423→      const dy = yb - ya, dx = xb - xa;
+   424→      let t0 = 0, t1 = 1;
+   425→      if (dy !== 0) {
+   426→        let ta = (y0 - ya) / dy, tb = (y1 - ya) / dy;
+   427→        if (ta > tb) [ta, tb] = [tb, ta];
+   428→        t0 = Math.max(t0, ta); t1 = Math.min(t1, tb);
+   429→      }
+   430→      if (t0 > t1) return null;
+   431→      return `M ${(xa + dx * t0).toFixed(2)} ${(ya + dy * t0).toFixed(2)} L ${(xa + dx * t1).toFixed(2)} ${(ya + dy * t1).toFixed(2)}`;
+   432→    };
+   433→    for (let y = y0 - w; y < y1 + w; y += pitch) { const c = clip(x0, y, x1, y + w); if (c) parts.push(c); }
+   434→    for (let y = y0 - w + phase; y < y1 + w; y += pitch) { const c = clip(x0, y + w, x1, y); if (c) parts.push(c); }
+   435→    segs = parts.join(" ");
+   436→    STRIP_SEGS.set(key, segs);
+   437→  }
+   438→  return segs;
+   439→}
+   440→
+   441→function StripFurniture({ even }: { even: boolean }) {
+   442→  const segs = stripSegments(even);
+   443→  const stripX = even ? 582.4 : 21.2;
+   444→  const segH = (737 - 92 - 40) / 3;
+   445→  return (
+   446→    <svg
+   447→      aria-hidden
+   448→      style={{ position: "absolute", left: 0, top: 0, width: `${PAGE_W}pt`, height: `${PAGE_H}pt`, pointerEvents: "none" }}
+   449→      viewBox={`0 0 ${PAGE_W} ${PAGE_H}`}
+   450→    >
+   451→      <path d={segs} stroke={LATTICE_C} strokeWidth={0.25} fill="none" />
+   452→      {[0, 1, 2].map((k) => (
+   453→        <text
+   454→          key={k}
+   455→          transform={`rotate(-90 ${stripX} ${723 - k * segH})`}
+   456→          x={stripX}
+   457→          y={723 - k * segH}
+   458→          fontFamily='"Carlito",Calibri,"Liberation Sans",Arial,sans-serif'
+   459→          fontWeight={700}
+   460→          fontSize={12.8}
+   461→          fill={STRIP_C}
+   462→        >
+   463→          DO NOT WRITE IN THIS AREA
+   464→        </text>
+   465→      ))}
+   466→    </svg>
+   467→  );
+   468→}
+   469→
+   470→/** full booklet furniture on one question page (decorateQPPage) */
+   471→export function QPPageChrome({ pageNum, totalPages, isFormula, optRows }: { pageNum: number; totalPages: number; isFormula: boolean; optRows?: number[] }) {
+   472→  const even = pageNum % 2 === 0;
+   473→  const turnOver = pageNum % 2 === 1 && pageNum !== totalPages && !isFormula;
+   474→  const barSide = even ? "left" : "right";
+   475→  return (
+   476→    <>
+   477→      <div
+   478→        style={{
+   479→          position: "absolute", left: `${FRAME.x0}pt`, top: `${FRAME.y0}pt`,
+   480→          width: `${FRAME.x1 - FRAME.x0}pt`, height: `${FRAME.y1 - FRAME.y0}pt`,
+   481→          border: `1.4pt solid ${FRAME_C}`,
+   482→        }}
+   483→      />
+   484→      <StripFurniture even={even} />
+   485→      {BAR_Y.map((yb) => (
+   486→        <div
+   487→          key={yb}
+   488→          style={{
+   489→            position: "absolute",
+   490→            left: barSide === "left" ? 0 : `${PAGE_W - 26.5}pt`,
+   491→            top: `${yb}pt`, width: "26.5pt", height: `${BAR_H}pt`, background: BLACK,
+   492→          }}
+   493→        />
+   494→      ))}
+   495→      {/* scanner bars ride every MCQ option baseline (engine decorateQPPage) */}
+   496→      {(optRows ?? []).map((yy, i) => (
+   497→        <div
+   498→          key={`sc-${i}`}
+   499→          style={{
+   500→            position: "absolute",
+   501→            left: barSide === "left" ? "-28.3pt" : `${PAGE_W - 26.5}pt`,
+   502→            top: `${yy - 6.7}pt`, width: "54.8pt", height: `${BAR_H}pt`, background: BLACK,
+   503→          }}
+   504→        />
+   505→      ))}
+   506→      <CropMark side={even ? "right" : "left"} />
+   507→      {/* page number — mirrored by parity, like the booklet; baseline 808.4/808.9 */}
+   508→      <div
+   509→        style={{
+   510→          ...PP_CAR, position: "absolute", fontSize: "10pt", fontWeight: 700, color: INK, lineHeight: 0,
+   511→          left: even ? "52.1pt" : 0, right: even ? undefined : "49.3pt",
+   512→          top: `${(even ? 808.4 : 808.9) - baselineZero(10, CARLITO_METRICS)}pt`,
+   513→          textAlign: even ? "left" : "right", width: even ? undefined : "40pt",
+   514→        }}
+   515→      >
+   516→        {pageNum}
+   517→      </div>
+   518→      <Code39 code={paperCode(pageNum)} xc={PAGE_W / 2} barsYTop={BARS_Y} barsH={BARS_H} digitBase={BARS_DIGIT_BASE} digitSize={BARS_DIGIT_SIZE} />
+   519→      {turnOver && (
+   520→        <div style={{ ...PP_CAR, position: "absolute", right: "35.98pt", top: `${827.9 - baselineZero(12, CARLITO_METRICS)}pt`, fontSize: "12pt", fontWeight: 700, fontStyle: "italic", lineHeight: 0, color: INK, whiteSpace: "nowrap" }}>
+   521→          Turn over
+   522→          <span style={{ display: "inline-block", marginLeft: "1.5pt", verticalAlign: "-0.3pt", width: 0, height: 0, borderTop: "4.05pt solid transparent", borderBottom: "4.05pt solid transparent", borderLeft: `7pt solid ${FRAME_C}` }} />
+   523→        </div>
+   524→      )}
+   525→    </>
+   526→  );
+   527→}
+   528→
+   529→/* ------------------------------------------------------------------- cover */
+   530→
+   531→function CoverBullet({ text }: { text: string }) {
+   532→  // engine coverBullets: first line BASELINE at the bullet's y, dot centred at
+   533→  // (49, baseline − 3.4) — the line's optical middle — 13.6 leading, advance
+   534→  // lines·13.6 + 5
+   535→  const up = baselineOffset(13.6, 12, CARLITO_METRICS);
+   536→  return (
+   537→    <div style={{ position: "relative", paddingLeft: "15.5pt", marginBottom: "5pt", lineHeight: "13.6pt", fontSize: "12pt", whiteSpace: "break-spaces", ...PP_CAR, color: INK, transform: `translateY(${-up}pt)` }}>
+   538→      <span style={{ position: "absolute", left: "3.2pt", top: `${-3.4 + up - 3.3}pt`, width: "6.6pt", height: "6.6pt", borderRadius: "50%", background: ACCENT }} />
+   539→      <Runs words={coverRuns(text)} />
+   540→    </div>
+   541→  );
+   542→}
+   543→
+   544→/* start the column where the engine starts it: "Instructions" baseline 400pt */
+   545→const COVER_COL_TOP = 400;
+   546→
+   547→/** section header inside the cover column: engine coverSection — title
+   548→ *  BASELINE at the flow point, hairline at baseline − 4.2 from title width
+   549→ *  + 10 to the right edge. Height 0: the flow position IS the baseline. */
+   550→function CoverSection({ title }: { title: string }) {
+   551→  const z = baselineZero(12.5, CARLITO_METRICS);
+   552→  const w = textWidth(title, `bold 12.5pt "Carlito"`);
+   553→  return (
+   554→    <div style={{ position: "relative", height: 0 }}>
+   555→      <span style={{ ...PP_CAR, fontSize: "12.5pt", lineHeight: 0, position: "absolute", left: 0, top: `${-z}pt`, fontWeight: 700, color: ACCENT }}>{title}</span>
+   556→      <div style={{ position: "absolute", left: `${w + 10}pt`, right: 0, top: "-4.55pt", height: 0, borderTop: `0.7pt solid ${LINE_SOFT}` }} />
+   557→    </div>
+   558→  );
+   559→}
+   560→
+   561→/** the Quanta QP cover — a draw-for-draw HTML twin of drawCoverQp */
+   562→export function CoverQP({ meta, totalMarks, orgName }: { meta: PaperMeta; totalMarks: number; orgName: string }) {
+   563→  return (
+   564→    <div style={{ position: "absolute", inset: 0 }}>
+   565→      <CropMark side="left" />
+   566→      {BAR_Y.map((yb) => (
+   567→        <div key={yb} style={{ position: "absolute", left: `${PAGE_W - 26.5}pt`, top: `${yb}pt`, width: "26.5pt", height: `${BAR_H}pt`, background: BLACK }} />
+   568→      ))}
+   569→
+   570→      {/* header band — engine baselines: label 39.5, code 53.5; pdf-lib's
+   571→       * characterSpacing is inert, so no letter-spacing here either */}
+   572→      {orgName ? (
+   573→        <div style={{ ...PP_CAR, position: "absolute", left: "42.5pt", top: `${52.5 - baselineZero(16, CARLITO_METRICS)}pt`, fontSize: "16pt", lineHeight: 0, fontWeight: 700, color: INK, maxWidth: "340pt", overflow: "hidden", whiteSpace: "nowrap" }}>
+   574→          {orgName}
+   575→        </div>
+   576→      ) : null}
+   577→      <div style={{ ...PP_CAR, position: "absolute", right: "40.98pt", top: `${39.5 - baselineZero(7.5, CARLITO_METRICS)}pt`, fontSize: "7.5pt", lineHeight: 0, fontWeight: 700, color: MUTED_C }}>TOPICAL PRACTICE PAPER</div>
+   578→      <div style={{ ...PP_CAR, position: "absolute", right: "42.48pt", top: `${53.5 - baselineZero(11, CARLITO_METRICS)}pt`, fontSize: "11pt", lineHeight: 0, color: MUTED_C }}>{PUB_CODE}</div>
+   579→      <div style={{ position: "absolute", left: "42.5pt", top: "76.6pt", width: "108pt", height: "2.6pt", background: ACCENT }} />
+   580→      <div style={{ position: "absolute", left: "154.5pt", top: "76.1pt", right: "42.5pt", height: "0.7pt", background: LINE_SOFT }} />
+   581→
+   582→      {/* candidate details panel — engine baselines 104/126/170 inside */}
+   583→      <div style={{ position: "absolute", left: "42.5pt", top: "86pt", width: `${552.8 - 42.5}pt`, height: "122pt", border: "1.3pt solid #6e6e70", borderRadius: "10pt", background: "#fff" }}>
+   584→        <div style={{ ...PP_CAR, position: "absolute", left: "15.5pt", top: `${18 - baselineZero(7.5, CARLITO_METRICS)}pt`, fontSize: "7.5pt", lineHeight: 0, fontWeight: 700, color: MUTED_C }}>CANDIDATE DETAILS</div>
+   585→        <div style={{ ...PP_CAR, position: "absolute", left: "15.5pt", top: `${40 - baselineZero(9, CARLITO_METRICS)}pt`, fontSize: "9pt", lineHeight: 0, color: MUTED_C }}>Surname</div>
+   586→        <div style={{ position: "absolute", left: "15.5pt", top: "63.55pt", width: "242pt", height: 0, borderTop: "0.9pt solid " + LINE_SOFT }} />
+   587→        <div style={{ ...PP_CAR, position: "absolute", left: "325.5pt", top: `${40 - baselineZero(9, CARLITO_METRICS)}pt`, fontSize: "9pt", lineHeight: 0, color: MUTED_C }}>Centre number</div>
+   588→        <div style={{ position: "absolute", left: "325.5pt", top: "44pt", display: "flex", gap: "8pt" }}>
+   589→          {[0, 1, 2, 3].map((i) => (
+   590→            <div key={i} style={{ width: "34pt", height: "30pt", border: "1.1pt solid #6e6e70", borderRadius: "5pt", background: "#fff" }} />
+   591→          ))}
+   592→        </div>
+   593→        <div style={{ ...PP_CAR, position: "absolute", left: "15.5pt", top: `${84 - baselineZero(9, CARLITO_METRICS)}pt`, fontSize: "9pt", lineHeight: 0, color: MUTED_C }}>Other names</div>
+   594→        <div style={{ position: "absolute", left: "15.5pt", top: "107.55pt", width: "242pt", height: 0, borderTop: "0.9pt solid " + LINE_SOFT }} />
+   595→        <div style={{ ...PP_CAR, position: "absolute", left: "325.5pt", top: `${84 - baselineZero(9, CARLITO_METRICS)}pt`, fontSize: "9pt", lineHeight: 0, color: MUTED_C }}>Candidate number</div>
+   596→        <div style={{ position: "absolute", left: "325.5pt", top: "88pt", display: "flex", gap: "8pt" }}>
+   597→          {[0, 1, 2, 3].map((i) => (
+   598→            <div key={i} style={{ width: "34pt", height: "30pt", border: "1.1pt solid #6e6e70", borderRadius: "5pt", background: "#fff" }} />
+   599→          ))}
+   600→        </div>
+   601→      </div>
+   602→
+   603→      {/* title block — engine baselines 262 / 284 / 310 */}
+   604→      <div style={{ position: "absolute", left: "42.5pt", top: "228pt", width: "30pt", height: "4pt", background: ACCENT }} />
+   605→      <div style={{ ...PP_CAR, position: "absolute", left: "42.5pt", top: `${262 - baselineZero(32, CARLITO_METRICS)}pt`, fontSize: "32pt", lineHeight: 0, fontWeight: 700, color: INK }}>{meta.subjectDisplay}</div>
+   606→      <div style={{ ...PP_CAR, position: "absolute", left: "42.5pt", top: `${284 - baselineZero(12.5, CARLITO_METRICS)}pt`, fontSize: "12.5pt", lineHeight: 0, color: MUTED_C }}>{meta.qualLong}</div>
+   607→      <div style={{ ...PP_CAR, position: "absolute", left: "42.5pt", top: `${310 - baselineZero(16, CARLITO_METRICS)}pt`, fontSize: "16pt", lineHeight: 0, fontWeight: 700, color: ACCENT }}>{meta.unitLabel}</div>
+   608→
+   609→      {/* meta chips — engine label baseline 342, values 364/366 */}
+   610→      <div style={{ position: "absolute", left: "42.5pt", top: "326pt", width: "150pt", height: "54pt", borderRadius: "8pt", background: ACCENT }}>
+   611→        <div style={{ ...PP_CAR, position: "absolute", left: "12pt", top: `${16 - baselineZero(7.5, CARLITO_METRICS)}pt`, fontSize: "7.5pt", lineHeight: 0, fontWeight: 700, color: ACCENT_SOFT }}>PAPER REFERENCE</div>
+   612→        <div style={{ ...PP_CAR, position: "absolute", left: "12pt", top: `${40 - baselineZero(19, CARLITO_METRICS)}pt`, fontSize: "19pt", lineHeight: 0, fontWeight: 700, color: "#fff" }}>{meta.paperCode}</div>
+   613→      </div>
+   614→      <div style={{ position: "absolute", left: "202.5pt", top: "326pt", width: "175pt", height: "54pt", borderRadius: "8pt", border: `1.1pt solid ${LINE_SOFT}`, background: CHIP_FILL }}>
+   615→        <div style={{ ...PP_CAR, position: "absolute", left: "12pt", top: `${16 - baselineZero(7.5, CARLITO_METRICS)}pt`, fontSize: "7.5pt", lineHeight: 0, fontWeight: 700, color: MUTED_C }}>TIME</div>
+   616→        <div style={{ ...PP_CAR, position: "absolute", left: "12pt", top: `${38 - baselineZero(13.5, CARLITO_METRICS)}pt`, fontSize: "13.5pt", lineHeight: 0, fontWeight: 700, color: INK }}>{minutesLabel(totalMarks, meta.minutesPerMark)}</div>
+   617→      </div>
+   618→      <div style={{ position: "absolute", left: "387.5pt", top: "326pt", right: "42.5pt", height: "54pt", borderRadius: "8pt", border: `1.1pt solid ${LINE_SOFT}`, background: CHIP_FILL }}>
+   619→        <div style={{ ...PP_CAR, position: "absolute", left: "12pt", top: `${16 - baselineZero(7.5, CARLITO_METRICS)}pt`, fontSize: "7.5pt", lineHeight: 0, fontWeight: 700, color: MUTED_C }}>TOTAL MARKS</div>
+   620→        <div style={{ ...PP_CAR, position: "absolute", left: "12pt", top: `${38 - baselineZero(13.5, CARLITO_METRICS)}pt`, fontSize: "13.5pt", lineHeight: 0, fontWeight: 700, color: INK }}>{totalMarks}</div>
+   621→      </div>
+   622→
+   623→      {/* instructions / information / advice — flow column whose flow point IS
+   624→       * the baseline, with the engine's exact advances (title +18 → bullets;
+   625→       * last bullet baseline +13.6 +5 +14 → next title) */}
+   626→      <div style={{ position: "absolute", left: "42.5pt", top: `${COVER_COL_TOP}pt`, width: `${DOT_X1 - 42.5}pt` }}>
+   627→        <CoverSection title="Instructions" />
+   628→        <div style={{ height: "18pt" }} />
+   629→        {COVER_INSTR.map((b, i) => <CoverBullet key={i} text={b} />)}
+   630→        <div style={{ height: "14pt" }} />
+   631→        <CoverSection title="Information" />
+   632→        <div style={{ height: "18pt" }} />
+   633→        {coverInfoRows(totalMarks, "physics-unit1").map((b, i) => <CoverBullet key={i} text={b} />)}
+   634→        <div style={{ height: "14pt" }} />
+   635→        <CoverSection title="Advice" />
+   636→        <div style={{ height: "18pt" }} />
+   637→        {COVER_ADVICE.map((b, i) => <CoverBullet key={i} text={b} />)}
+   638→      </div>
+   639→
+   640→      {/* footer: publication box, barcode, turn over — engine baselines
+   641→       * 784 / 793.8 / 800.2 / 806.4; turn over 741.4 */}
+   642→      <div style={{ position: "absolute", left: "28.8pt", top: "762.8pt", width: "94.4pt", height: "49.2pt", border: "1pt solid " + BLACK }}>
+   643→        <div style={{ position: "absolute", inset: "1.6pt", border: "0.7pt dashed " + BLACK }} />
+   644→        <div style={{ ...PP_CAR, position: "absolute", left: "7.2pt", top: `${21.2 - baselineZero(20, CARLITO_METRICS)}pt`, fontSize: "20pt", lineHeight: 0, color: INK }}>{PUB_CODE}</div>
+   645→        <div style={{ ...PP_CAR, position: "absolute", left: "7.2pt", top: `${31 - baselineZero(5.5, CARLITO_METRICS)}pt`, fontSize: "5.5pt", lineHeight: 0, color: INK }}>Questions © Pearson Education Ltd</div>
+   646→        {orgName ? (
+   647→          <div style={{ ...PP_CAR, position: "absolute", left: "7.2pt", top: `${37.4 - baselineZero(5.5, CARLITO_METRICS)}pt`, fontSize: "5.5pt", lineHeight: 0, color: INK }}>© {new Date().getFullYear()} {orgName}</div>
+   648→        ) : null}
+   649→        <div style={{ ...PP_CAR, position: "absolute", left: "7.2pt", top: `${43.6 - baselineZero(7, CARLITO_METRICS)}pt`, fontSize: "7pt", lineHeight: 0, color: INK }}>1/1/1/1/</div>
+   650→      </div>
+   651→      <Code39 code={paperCode(1)} xc={PAGE_W / 2} barsYTop={COVER_BARS_Y} barsH={COVER_BARS_H} digitBase={COVER_DIGIT_BASE} digitSize={COVER_DIGIT_SIZE} />
+   652→      <div style={{ ...PP_CAR, position: "absolute", right: "41.28pt", top: `${741.4 - baselineZero(12, CARLITO_METRICS)}pt`, fontSize: "12pt", fontWeight: 700, fontStyle: "italic", lineHeight: 0, color: INK, whiteSpace: "nowrap" }}>
+   653→        Turn over
+   654→        <span style={{ display: "inline-block", marginLeft: "1.5pt", verticalAlign: "-0.45pt", width: 0, height: 0, borderTop: "4.1pt solid transparent", borderBottom: "4.1pt solid transparent", borderLeft: `7pt solid ${FRAME_C}` }} />
+   655→      </div>
+   656→    </div>
+   657→  );
+   658→}
+   659→
+   660→/* ----------------------------------------------------------- formula sheet */
+   661→
+   662→function Frac({ p }: { p: FPart }) {
+   663→  /* engine geometry (drawFormulaRow), math-axis centred: the row baseline is
+   664→   * 0 — the BAR sits at −2.7 (the midline of the neighbouring "="), the
+   665→   * numerator baseline −6.2 (3.5 above the bar) and the denominator baseline
+   666→   * +8.1 inline (11pt) / +8.7 big (12pt) — 3.5 below the bar to its cap.
+   667→   * The frac item opts OUT of baseline alignment (alignSelf flex-start → its
+   668→   * top = the parts line top, which sits baselineZero(12) above the row
+   669→   * baseline), so every internal is the engine offset + that constant. */
+   670→  const [a, b] = p.frac!;
+   671→  const fs = p.big ? 12 : 11;
+   672→  const z12 = baselineZero(12);
+   673→  const zs = baselineZero(fs);
+   674→  const numY = -6.2;                    // engine numerator baseline
+   675→  const barY = -2.7;                    // engine bar path (math axis)
+   676→  const denY = p.big ? 8.7 : 8.1;       // engine denominator baseline
+   677→  const fontStyle: React.CSSProperties = p.it ? { fontStyle: "italic" } : {};
+   678→  const f = `${p.it ? "italic " : ""}${fs}pt "Liberation Serif"`;
+   679→  const w = Math.max(textWidth(a, f), textWidth(b, f)) + 4;
+   680→  return (
+   681→    <span style={{ position: "relative", alignSelf: "flex-start", width: `${w}pt`, height: 0, display: "inline-block", marginRight: "3pt" }}>
+   682→      <span style={{ position: "absolute", left: 0, right: 0, top: `${numY + z12 - zs}pt`, fontSize: `${fs}pt`, lineHeight: 0, textAlign: "center", ...fontStyle, fontFamily: '"Liberation Serif"' }}>{a}</span>
+   683→      <span style={{ position: "absolute", left: 0, right: 0, top: `${barY + z12 - 0.35}pt`, height: 0, borderTop: `0.7pt solid ${INK}` }} />
+   684→      <span style={{ position: "absolute", left: 0, right: 0, top: `${denY + z12 - zs}pt`, fontSize: `${fs}pt`, lineHeight: 0, textAlign: "center", ...fontStyle, fontFamily: '"Liberation Serif"' }}>{b}</span>
+   685→    </span>
+   686→  );
+   687→}
+   688→
+   689→function FPartSpan({ p, afterFrac }: { p: FPart; afterFrac?: boolean }) {
+   690→  if (p.frac) return <Frac p={p} />;
+   691→  const txt = p.sup ?? p.sub ?? p.t ?? "";
+   692→  const style: React.CSSProperties = {};
+   693→  /* engine: script size 12·0.58, sup rises 12·0.325, sub drops 12·0.225 —
+   694→   * flex baseline alignment puts every item's baseline ON the row baseline,
+   695→   * so sup/sub shift by the engine's dy via relative top. A script glyph
+   696→   * right after an INLINE fraction rides the DENOMINATOR's baseline (the
+   697→   * "0" of 4πε₀ at +8.1), tucked 1.8pt closer than a normal advance. */
+   698→  if (p.it || p.subIt) style.fontStyle = "italic";
+   699→  if (p.sup) { style.fontSize = "7pt"; style.position = "relative"; style.top = "-3.9pt"; }
+   700→  else if (p.sub) { style.fontSize = "7pt"; style.position = "relative"; style.top = afterFrac ? "8.1pt" : "2.7pt"; }
+   701→  else style.fontSize = "12pt";
+   702→  if (afterFrac && (p.sup || p.sub)) style.marginLeft = "-1.8pt";
+   703→  /* parts carry leading/trailing spaces in their tokens — flex items would
+   704→   * strip them under normal white-space, shifting every following part */
+   705→  style.whiteSpace = "pre";
+   706→  return <span style={style}>{txt}</span>;
+   707→}
+   708→
+   709→function FormulaRow({ row }: { row: FRow }) {
+   710→  /* engine drawFormulaRow: every text BASELINE sits at the row's y (+fixed
+   711→   * offsets for group/subgroup); parts align on that baseline. Rows carry
+   712→   * their engine heights (fRowHeight) and the parts container is pinned so
+   713→   * its flex baseline lands on the row's. */
+   714→  if (row.group) {
+   715→    const w = textWidth(row.group, `bold 12.5pt "Liberation Serif"`);
+   716→    return (
+   717→      <div style={{ position: "relative", height: "34pt", ...PP_SERIF }}>
+   718→        <span style={{ position: "absolute", left: "42.5pt", top: `${10 - baselineZero(12.5)}pt`, fontSize: "12.5pt", lineHeight: 0, fontWeight: 700 }}>{row.group}</span>
+   719→        <div style={{ position: "absolute", left: `${42.5 + w + 10}pt`, right: 0, top: `${6.2 - 0.3}pt`, height: 0, borderTop: `0.6pt solid ${RULE_C}` }} />
+   720→      </div>
+   721→    );
+   722→  }
+   723→  if (row.subgroup) {
+   724→    return (
+   725→      <div style={{ ...PP_SERIF, height: "28pt" }}>
+   726→        <span style={{ position: "absolute" as const, left: "42.5pt", top: `${8 - baselineZero(12)}pt`, fontSize: "12pt", lineHeight: 0, fontStyle: "italic", display: "block", paddingLeft: 0 }}>{row.subgroup}</span>
+   727→      </div>
+   728→    );
+   729→  }
+   730→  const inUnit1 = !!row.indent;
+   731→  return (
+   732→    <div style={{ position: "relative", height: `${fRowHeight(row)}pt`, ...PP_SERIF, fontSize: "12pt" }}>
+   733→      {row.name && (
+   734→        <span style={{ position: "absolute", left: inUnit1 ? "66.5pt" : "42.5pt", top: `${-baselineZero(12)}pt`, fontSize: "12pt", lineHeight: 0 }}>
+   735→          {row.name}
+   736→        </span>
+   737→      )}
+   738→      <div style={{ position: "absolute", left: `${inUnit1 ? FX_UNIT1 : FX_CONST}pt`, top: `${-baselineZero(12)}pt`, display: "flex", alignItems: "baseline", whiteSpace: "nowrap", lineHeight: 0 }}>
+   739→        {row.parts?.map((p, i) => <FPartSpan key={i} p={p} afterFrac={!p.big && i > 0 && !!row.parts![i - 1].frac} />)}
+   740→      </div>
+   741→      {row.note && <span style={{ position: "absolute", left: `${NOTE_X}pt`, top: `${-baselineZero(12)}pt`, fontSize: "12pt", lineHeight: 0 }}>{row.note}</span>}
+   742→    </div>
+   743→  );
+   744→}
+   745→
+   746→/** plan the formula pages (pure indices — mirrors drawFormulaPages' flow).
+   747→ *  Budget: first page spends 34pt on the title+rule; every page starts at
+   748→ *  TOP_FIRST; rows must end above LIMIT-8, group headers keep 62pt of room,
+   749→ *  and a named row keeps its unnamed followers with it. */
+   750→export function planFormulaPages(rows: FRow[]): number[][] {
+   751→  const pages: number[][] = [];
+   752→  let idx = 0;
+   753→  let first = true;
+   754→  while (idx < rows.length || first) {
+   755→    const cur: number[] = [];
+   756→    pages.push(cur);
+   757→    let used = first ? 34 + 6 : 6; // content already consumed on this page
+   758→    first = false;
+   759→    while (idx < rows.length) {
+   760→      const row = rows[idx];
+   761→      const isHead = !!(row.group || row.subgroup);
+   762→      const h = fRowHeight(row);
+   763→      if (used + h + (isHead ? 62 : 0) > LIMIT - TOP_FIRST - 8) break;
+   764→      if (row.name && idx + 1 < rows.length && !rows[idx + 1].name) {
+   765→        let follow = 0;
+   766→        for (let k = idx + 1; k < rows.length && !rows[k].name; k++) follow += fRowHeight(rows[k]);
+   767→        if (used + h + follow > LIMIT - TOP_FIRST - 8) break;
+   768→      }
+   769→      cur.push(idx);
+   770→      used += h;
+   771→      idx++;
+   772→    }
+   773→    if (idx >= rows.length) break;
+   774→  }
+   775→  return pages;
+   776→}
+   777→
+   778→/** one formula-sheet page's content (title+rule on the first) — the page
+   779→ *  shell, chrome and pagination live in PaperCanvas */
+   780→export function FormulaPageContent({ rows, idxs, isFirst }: { rows: FRow[]; idxs: number[]; isFirst: boolean }) {
+   781→  const TITLE = "List of data, formulae and relationships";
+   782→  return (
+   783→    <>
+   784→      {isFirst && (
+   785→        <>
+   786→          {/* engine: title baseline at TOP_FIRST, rule at TOP_FIRST + 9 */}
+   787→          <div style={{ ...PP_SERIF, position: "absolute", left: 0, top: `${TOP_FIRST - baselineZero(13)}pt`, width: `${PAGE_W}pt`, textAlign: "center", fontSize: "13pt", lineHeight: 0, fontWeight: 700 }}>{TITLE}</div>
+   788→          <div style={{ position: "absolute", left: `${NUM_X}pt`, top: `${TOP_FIRST + 9 - 0.35}pt`, width: `${DOT_X1 - NUM_X}pt`, height: 0, borderTop: `0.7pt solid ${RULE_C}` }} />
+   789→        </>
+   790→      )}
+   791→      <div style={{ position: "absolute", left: 0, top: `${TOP_FIRST + (isFirst ? 34 : 6)}pt`, width: `${DOT_X1}pt` }}>
+   792→        {idxs.map((ri) => <FormulaRow key={ri} row={rows[ri]} />)}
+   793→      </div>
+   794→    </>
+   795→  );
+   796→}
+   797→

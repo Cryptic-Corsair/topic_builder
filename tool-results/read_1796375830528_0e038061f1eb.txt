@@ -1,0 +1,636 @@
+     1→"use client";
+     2→
+     3→import { useEffect, useMemo, useCallback, useRef, useState } from "react";
+     4→import {
+     5→  DndContext,
+     6→  closestCenter,
+     7→  PointerSensor,
+     8→  KeyboardSensor,
+     9→  useSensor,
+    10→  useSensors,
+    11→  type DragEndEvent,
+    12→} from "@dnd-kit/core";
+    13→import {
+    14→  SortableContext,
+    15→  verticalListSortingStrategy,
+    16→  useSortable,
+    17→} from "@dnd-kit/sortable";
+    18→import { CSS } from "@dnd-kit/utilities";
+    19→import { useQuanta, matches } from "@/lib/store";
+    20→import { activePaperMeta, type PaperMeta } from "@/lib/paper-meta";
+    21→import { useBranding } from "@/lib/branding-store";
+    22→import { Wordmark } from "@/components/quanta/logo";
+    23→import { FilterRail, RailMini } from "@/components/quanta/rail";
+    24→import { QuestionBank, BankStrip } from "@/components/quanta/bank";
+    25→import { SlotCard } from "@/components/quanta/slot-card";
+    26→import { warmPreviews, usePreviewWarmStatus, peekWarmBytes, type PreviewMode } from "@/components/quanta/pdf-preview";
+    27→import { PaperCanvas } from "@/components/quanta/paper/paper-canvas";
+    28→import { STRATEGIES, paperNumbering } from "@/lib/assemble";
+    29→import type { Question } from "@/lib/types";
+    30→import { FileDown, FileText, CircleHelp, SlidersHorizontal, X, PencilRuler, Eye, Moon, Sun, Library, Undo2, Redo2 } from "lucide-react";
+    31→import { useToast } from "@/hooks/use-toast";
+    32→import { Button } from "@/components/ui/button";
+    33→
+    34→function SortableSlot({
+    35→  id,
+    36→  index,
+    37→  children,
+    38→}: {
+    39→  id: string;
+    40→  index: number;
+    41→  children: (handle: React.ReactNode) => React.ReactNode;
+    42→}) {
+    43→  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id });
+    44→  const handle = (
+    45→    <span
+    46→      ref={setNodeRef}
+    47→      {...attributes}
+    48→      {...listeners}
+    49→      className="inline-flex"
+    50→      style={{ touchAction: "none" }}
+    51→    />
+    52→  );
+    53→  return (
+    54→    <div
+    55→      style={{
+    56→        transform: CSS.Transform.toString(transform),
+    57→        transition,
+    58→        zIndex: isDragging ? 30 : undefined,
+    59→        opacity: isDragging ? 0.92 : 1,
+    60→        boxShadow: isDragging ? "0 16px 36px -14px rgba(19,26,36,0.35)" : undefined,
+    61→      }}
+    62→    >
+    63→      {children(handle)}
+    64→    </div>
+    65→  );
+    66→}
+    67→
+    68→type View = "build" | "preview";
+    69→
+    70→export default function Page() {
+    71→  const {
+    72→    questions,
+    73→    loading,
+    74→    loaded,
+    75→    slots,
+    76→    filters,
+    77→    load,
+    78→    shuffle,
+    79→    redraftUnlocked,
+    80→    setSlotQuestion,
+    81→    toggleLock,
+    82→    clearSlot,
+    83→    moveSlot,
+    84→    undo,
+    85→    redo,
+    86→    past,
+    87→    future,
+    88→    strategy,
+    89→    ramp,
+    90→  } = useQuanta();
+    91→  const { toast } = useToast();
+    92→  const [exporting, setExporting] = useState<"qp" | "ms" | null>(null);
+    93→  const [view, setView] = useState<View>("build");
+    94→  const [previewMode, setPreviewMode] = useState<PreviewMode>("qp");
+    95→  const [showHelp, setShowHelp] = useState(false);
+    96→  const [railOpen, setRailOpen] = useState(false);
+    97→  const [railMin, setRailMin] = useState(false);
+    98→  const [bankOpen, setBankOpen] = useState(true);
+    99→  const [bankDrawer, setBankDrawer] = useState(false);
+   100→  const [dark, setDark] = useState(false);
+   101→  /** main scroll host — reset when the view switches so a mid-page scroll in
+   102→   *  Build never lands the user mid-page under the Preview toolbar */
+   103→  const mainRef = useRef<HTMLElement>(null);
+   104→
+   105→  const { orgName, watermark } = useBranding();
+   106→
+   107→  useEffect(() => {
+   108→    load();
+   109→    // theme + paper customisation persist in localStorage; hydrate after mount
+   110→    // so the first client render matches the server markup
+   111→    setDark(localStorage.getItem("tb-theme") === "dark");
+   112→    useBranding.persist.rehydrate();
+   113→  }, [load]);
+   114→
+   115→  useEffect(() => {
+   116→    document.documentElement.classList.toggle("theme-dark", dark);
+   117→    localStorage.setItem("tb-theme", dark ? "dark" : "light");
+   118→  }, [dark]);
+   119→
+   120→  const byId = useMemo(() => {
+   121→    const m = new Map<string, Question>();
+   122→    for (const q of questions) m.set(q.questionId, q);
+   123→    return m;
+   124→  }, [questions]);
+   125→
+   126→  const draftQuestions = useMemo(
+   127→    () => slots.map((s) => (s.qid ? byId.get(s.qid) : null)).filter(Boolean) as Question[],
+   128→    [slots, byId],
+   129→  );
+   130→
+   131→  const draftIds = useMemo(
+   132→    () => slots.map((s) => s.qid).filter(Boolean) as string[],
+   133→    [slots],
+   134→  );
+   135→
+   136→  /** Warm both PDFs while the user works — in EITHER mode now: the live
+   137→   *  paper needs no server, but the export does, and a previewing user
+   138→   *  should still land an instant download. Build mode keeps its settle
+   139→   *  debounce; preview edits re-warm on the same schedule. */
+   140→  const draftIdsKey = draftIds.join(",");
+   141→  useEffect(() => {
+   142→    if (!draftIdsKey) return;
+   143→    const t = setTimeout(() => warmPreviews(draftIds, orgName, watermark), 300);
+   144→    return () => clearTimeout(t);
+   145→    // eslint-disable-next-line react-hooks/exhaustive-deps
+   146→  }, [draftIdsKey, orgName, watermark]);
+   147→
+   148→  /** Live status of the background preview build — drives the quiet dot on
+   149→   *  the Preview switch so users can SEE the paper being pre-built while
+   150→   *  they stay in Build mode. */
+   151→  const previewWarm = usePreviewWarmStatus(previewMode, draftIdsKey, orgName, watermark);
+   152→
+   153→  /** View switches start from the top: the Preview toolbar then always sits
+   154→   *  below the canvas header instead of sliding over it, and returning to
+   155→   *  Build opens at the top of the draft. */
+   156→  useEffect(() => {
+   157→    mainRef.current?.scrollTo({ top: 0 });
+   158→  }, [view]);
+   159→
+   160→  const canUndo = past.length > 0;
+   161→  const canRedo = future.length > 0;
+   162→
+   163→  /** Phase 2 "Memory": ⌘Z / ⌘⇧Z walk the draft tape (Ctrl on Windows/Linux,
+   164→   *  Ctrl+Y as the classic redo). Typing targets keep the browser's native
+   165→   *  text undo — the shortcut only owns the draft. Works in BOTH modes: the
+   166→   *  live paper in Preview re-renders the instant the tape moves. */
+   167→  useEffect(() => {
+   168→    const onKey = (e: KeyboardEvent) => {
+   169→      if (!(e.metaKey || e.ctrlKey)) return;
+   170→      const key = e.key.toLowerCase();
+   171→      if (key !== "z" && key !== "y") return;
+   172→      const t = e.target as HTMLElement | null;
+   173→      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+   174→      e.preventDefault();
+   175→      if (key === "y" || e.shiftKey) redo();
+   176→      else undo();
+   177→    };
+   178→    window.addEventListener("keydown", onKey);
+   179→    return () => window.removeEventListener("keydown", onKey);
+   180→  }, [undo, redo]);
+   181→
+   182→  /** Paper numbering exactly as buildPaper computes it — Section A (MCQ) first. */
+   183→  const numbering = useMemo(() => paperNumbering(draftQuestions), [draftQuestions]);
+   184→
+   185→  const sensors = useSensors(
+   186→    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+   187→    useSensor(KeyboardSensor),
+   188→  );
+   189→
+   190→  /** Active paper profile — derived from the draft's questions via the
+   191→   *  registry, never hardcoded: chemistry / maths / more units appear the
+   192→   *  moment their banks are seeded. */
+   193→  const paper: PaperMeta = useMemo(
+   194→    () => activePaperMeta(draftQuestions.map((q) => q.paperCode).filter(Boolean) as string[]),
+   195→    [draftQuestions],
+   196→  );
+   197→
+   198→  const stats = useMemo(() => {
+   199→    const marks = draftQuestions.reduce((a, q) => a + q.totalMarks, 0);
+   200→    const minutes = Math.round(marks * paper.minutesPerMark);
+   201→    const topics = new Map<string, number>();
+   202→    for (const q of draftQuestions) topics.set(q.topic, (topics.get(q.topic) ?? 0) + 1);
+   203→    return { marks, minutes, topics, filled: draftQuestions.length, total: slots.length };
+   204→  }, [draftQuestions, slots, paper]);
+   205→
+   206→  const pool = useMemo(() => questions.filter((q) => matches(q, filters)).length, [questions, filters]);
+   207→
+   208→  const strategyLabel = useMemo(
+   209→    () => STRATEGIES.find((s) => s.key === strategy)?.label ?? "",
+   210→    [strategy],
+   211→  );
+   212→
+   213→  const onDragEnd = useCallback(
+   214→    (e: DragEndEvent) => {
+   215→      const { active, over } = e;
+   216→      if (!over || active.id === over.id) return;
+   217→      const from = parseInt(String(active.id).split("-")[1], 10);
+   218→      const to = parseInt(String(over.id).split("-")[1], 10);
+   219→      if (Number.isNaN(from) || Number.isNaN(to)) return;
+   220→      moveSlot(from, to);
+   221→    },
+   222→    [moveSlot],
+   223→  );
+   224→
+   225→  /** Filename from the server's Content-Disposition, which the export route
+   226→   *  derives from the paper's registry profile — physics, chemistry, maths all
+   227→   *  download under their own fileLabel. Fallback keeps a sane name if a
+   228→   *  proxy strips the header. */
+   229→  const filenameFrom = (res: Response, mode: "qp" | "ms"): string => {
+   230→    const cd = res.headers.get("content-disposition") ?? "";
+   231→    const m = cd.match(/filename="([^"]+)"/);
+   232→    if (m) return m[1];
+   233→    const label = mode === "qp" ? "Topical-Paper" : "Mark-Scheme";
+   234→    return `${paper.fileLabel}-${label}.pdf`;
+   235→  };
+   236→
+   237→  const doExport = useCallback(
+   238→    async (mode: "qp" | "ms") => {
+   239→      const ids = slots.map((s) => s.qid).filter(Boolean) as string[];
+   240→      if (!ids.length) {
+   241→        toast({ title: "Nothing to export", description: "Add questions to the draft first." });
+   242→        return;
+   243→      }
+   244→      /* Phase 3 "Service": this exact paper is usually already warm (the
+   245→       * background pre-build runs in BOTH modes) — download straight from
+   246→       * the local bytes, no round trip, no wait. Cold papers fall through
+   247→       * to the server, whose LRU + inflight dedup make the build cheap. */
+   248→      const warm = peekWarmBytes(mode, draftIdsKey, orgName, watermark);
+   249→      if (warm) {
+   250→        const blob = new Blob([warm.buf], { type: "application/pdf" });
+   251→        const url = URL.createObjectURL(blob);
+   252→        const a = document.createElement("a");
+   253→        a.href = url;
+   254→        a.download = warm.filename ?? `${paper.fileLabel}-${mode === "qp" ? "Topical-Paper" : "Mark-Scheme"}.pdf`;
+   255→        a.click();
+   256→        URL.revokeObjectURL(url);
+   257→        toast({
+   258→          title: mode === "qp" ? "Question paper exported" : "Mark scheme exported",
+   259→          description: `${ids.length} questions · PDF downloaded instantly (pre-built).`,
+   260→        });
+   261→        return;
+   262→      }
+   263→      setExporting(mode);
+   264→      try {
+   265→        const res = await fetch("/api/export", {
+   266→          method: "POST",
+   267→          headers: { "Content-Type": "application/json" },
+   268→          body: JSON.stringify({ ids, mode, org: orgName, wm: watermark }),
+   269→        });
+   270→        if (!res.ok) throw new Error((await res.json()).error ?? "export failed");
+   271→        const blob = await res.blob();
+   272→        const url = URL.createObjectURL(blob);
+   273→        const a = document.createElement("a");
+   274→        a.href = url;
+   275→        a.download = filenameFrom(res, mode);
+   276→        a.click();
+   277→        URL.revokeObjectURL(url);
+   278→        toast({
+   279→          title: mode === "qp" ? "Question paper exported" : "Mark scheme exported",
+   280→          description: `${ids.length} questions · PDF downloaded.`,
+   281→        });
+   282→      } catch (err: any) {
+   283→        toast({ title: "Export failed", description: err?.message ?? "Unknown error" });
+   284→      } finally {
+   285→        setExporting(null);
+   286→      }
+   287→    },
+   288→    [slots, toast, paper, draftIdsKey, orgName, watermark],
+   289→  );
+   290→
+   291→  const swapSlot = useCallback(
+   292→    (idx: number) => {
+   293→      const used = new Set(slots.map((s) => s.qid).filter(Boolean) as string[]);
+   294→      const cands = questions.filter((q) => matches(q, filters) && !used.has(q.questionId));
+   295→      if (!cands.length) {
+   296→        toast({ title: "Pool exhausted", description: "No unused questions match the current filters." });
+   297→        return;
+   298→      }
+   299→      const q = cands[Math.floor(Math.random() * cands.length)];
+   300→      setSlotQuestion(idx, q.questionId);
+   301→    },
+   302→    [slots, questions, filters, setSlotQuestion, toast],
+   303→  );
+   304→
+   305→  const fillSlot = useCallback(
+   306→    (idx: number) => {
+   307→      const used = new Set(slots.map((s) => s.qid).filter(Boolean) as string[]);
+   308→      const cands = questions.filter((q) => matches(q, filters) && !used.has(q.questionId));
+   309→      if (!cands.length) return;
+   310→      const q = cands[Math.floor(Math.random() * cands.length)];
+   311→      setSlotQuestion(idx, q.questionId);
+   312→    },
+   313→    [slots, questions, filters, setSlotQuestion],
+   314→  );
+   315→
+   316→  /* The top navbar is black in both themes (Vercel-console style), so its
+   317→     controls use fixed light-on-dark classes rather than theme tokens. */
+   318→  const iconBtn =
+   319→    "p-2 rounded-md transition-colors text-zinc-400 hover:text-white hover:bg-white/10";
+   320→
+   321→  return (
+   322→    <div className="h-screen flex flex-col">
+   323→      {/* top bar — black in both themes; content below stays on theme tokens */}
+   324→      <header className="h-14 shrink-0 flex items-center gap-3 px-4 sm:px-5 border-b border-white/10 q-navbar z-30">
+   325→        <Wordmark />
+   326→        <div className="hidden md:flex items-center gap-2 q-tag pl-4 border-l border-white/15">
+   327→          <span className="text-zinc-400">Edexcel {paper.qual}</span>
+   328→          <span className="text-zinc-600">/</span>
+   329→          <span className="text-zinc-400">{paper.subjectDisplay}</span>
+   330→          <span className="text-zinc-600">/</span>
+   331→          <span className="text-white font-medium">Unit {paper.unit} · {paper.fileLabel}</span>
+   332→        </div>
+   333→        <div className="flex-1" />
+   334→        {/* draft memory — undo/redo from any mode; dimmed when the tape is empty */}
+   335→        <div className="flex items-center rounded-md border border-white/10 overflow-hidden">
+   336→          <button
+   337→            onClick={undo}
+   338→            disabled={!canUndo}
+   339→            title={canUndo ? "Undo (⌘Z)" : "Nothing to undo"}
+   340→            className="p-2 transition-colors text-zinc-400 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none"
+   341→          >
+   342→            <Undo2 size={15} />
+   343→          </button>
+   344→          <span className="w-px h-4 bg-white/10" />
+   345→          <button
+   346→            onClick={redo}
+   347→            disabled={!canRedo}
+   348→            title={canRedo ? "Redo (⇧⌘Z)" : "Nothing to redo"}
+   349→            className="p-2 transition-colors text-zinc-400 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none"
+   350→          >
+   351→            <Redo2 size={15} />
+   352→          </button>
+   353→        </div>
+   354→        <button
+   355→          onClick={() => setDark((v) => !v)}
+   356→          className={dark ? "bg-white/10 text-white" : iconBtn}
+   357→          title={dark ? "Switch to light theme" : "Switch to dark theme"}
+   358→        >
+   359→          {dark ? <Sun size={16} /> : <Moon size={16} />}
+   360→        </button>
+   361→        <button
+   362→          onClick={() => setShowHelp((v) => !v)}
+   363→          className={showHelp ? "bg-white/10 text-white" : iconBtn}
+   364→          title="How drafting works"
+   365→        >
+   366→          <CircleHelp size={16} />
+   367→        </button>
+   368→        <Button
+   369→          onClick={() => doExport("ms")}
+   370→          disabled={exporting !== null || stats.filled === 0}
+   371→          variant="outline"
+   372→          className="border-white/20 bg-transparent text-zinc-300 hover:text-white hover:bg-white/5 hover:border-white/30 gap-1.5 h-8 px-2.5 sm:px-3"
+   373→        >
+   374→          <FileText size={13} />
+   375→          <span className="hidden sm:inline">{exporting === "ms" ? "Building…" : "Mark scheme"}</span>
+   376→        </Button>
+   377→        <Button
+   378→          onClick={() => doExport("qp")}
+   379→          disabled={exporting !== null || stats.filled === 0}
+   380→          className="bg-white hover:bg-zinc-200 text-[#09090b] font-medium gap-1.5 h-8 px-2.5 sm:px-3"
+   381→        >
+   382→          <FileDown size={13} />
+   383→          <span className="hidden sm:inline">{exporting === "qp" ? "Building…" : "Export paper"}</span>
+   384→        </Button>
+   385→        <div className="hidden sm:flex items-center gap-2 rounded-full border border-white/15 bg-white/5 pl-2.5 pr-3 py-[7px]">
+   386→          <span className="w-1.5 h-1.5 rounded-full bg-q-green" />
+   387→          <span className="q-tag text-zinc-400">
+   388→            <span className="text-white font-semibold">{questions.length}</span> in bank
+   389→          </span>
+   390→        </div>
+   391→      </header>
+   392→
+   393→      {showHelp && (
+   394→        <div className="px-5 py-2.5 border-b border-q-line bg-q-accentsoft text-[12.5px] text-q-muted leading-relaxed q-fade-in">
+   395→          Pick a strategy, set a target, hover a question to swap or pin it, drag to reorder —
+   396→          <span className="text-q-accent"> Preview</span> shows the exact exported PDF. Wrong move? <span className="text-q-accent">⌘Z</span> takes the draft back.
+   397→        </div>
+   398→      )}
+   399→
+   400→      {/* body */}
+   401→      <div className="flex-1 flex min-h-0">
+   402→        {/* desktop rail — interactive in BOTH modes: the live paper updates
+   403→            instantly, so preview is no longer read-only (phase 1) */}
+   404→        <div className="hidden lg:flex h-full">
+   405→          {railMin ? (
+   406→            <RailMini onExpand={() => setRailMin(false)} />
+   407→          ) : (
+   408→            <FilterRail onCollapse={() => setRailMin(true)} />
+   409→          )}
+   410→        </div>
+   411→        {/* mobile/tablet rail drawer */}
+   412→        {railOpen && (
+   413→          <div className="fixed inset-0 z-40 lg:hidden">
+   414→            <div className="absolute inset-0 bg-q-ink/30" onClick={() => setRailOpen(false)} />
+   415→            <div className="absolute left-0 top-0 bottom-0 w-[300px] max-w-[85vw] bg-q-panel shadow-2xl overflow-y-auto q-scroll">
+   416→              <div className="flex items-center justify-between px-4 h-12 border-b border-q-line">
+   417→                <span className="q-label">Filters</span>
+   418→                <button onClick={() => setRailOpen(false)} className="p-1.5 text-q-faint hover:text-q-ink rounded">
+   419→                  <X size={16} />
+   420→                </button>
+   421→              </div>
+   422→              <FilterRail />
+   423→            </div>
+   424→          </div>
+   425→        )}
+   426→
+   427→        {/* question bank drawer — small screens, both modes */}
+   428→        {bankDrawer && (
+   429→          <div className="fixed inset-0 z-40 lg:hidden">
+   430→            <div className="absolute inset-0 bg-q-ink/30" onClick={() => setBankDrawer(false)} />
+   431→            <QuestionBank variant="drawer" onClose={() => setBankDrawer(false)} />
+   432→          </div>
+   433→        )}
+   434→
+   435→        {/* question bank — interactive in both modes */}
+   436→        {bankOpen ? (
+   437→          <QuestionBank onClose={() => setBankOpen(false)} />
+   438→        ) : (
+   439→          <BankStrip onOpen={() => setBankOpen(true)} />
+   440→        )}
+   441→
+   442→        <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto q-scroll relative">
+   443→          {/* canvas header */}
+   444→          <div className="sticky top-0 z-10 bg-q-bg/85 backdrop-blur-md border-b border-q-line/70">
+   445→            <div className="max-w-[880px] mx-auto px-6 py-3 flex items-center gap-4">
+   446→              <button
+   447→                onClick={() => setRailOpen(true)}
+   448→                className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
+   449→                title="Filters"
+   450→              >
+   451→                <SlidersHorizontal size={15} />
+   452→              </button>
+   453→              <button
+   454→                onClick={() => setBankDrawer(true)}
+   455→                className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
+   456→                title="Question bank"
+   457→              >
+   458→                <Library size={15} />
+   459→              </button>
+   460→              <div className="min-w-0 hidden sm:block">
+   461→                <h1 className="text-[16.5px] font-semibold text-q-ink tracking-tight leading-tight">Draft paper</h1>
+   462→                <p className="q-tag text-q-faint mt-0.5 truncate">
+   463→                  {pool} in pool · {slots.length} slots · {strategyLabel}
+   464→                  {strategy === "progressive" ? ` · ${ramp}` : ""}
+   465→                </p>
+   466→              </div>
+   467→              <div className="flex-1" />
+   468→              {/* view switcher */}
+   469→              <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+   470→                {(["build", "preview"] as const).map((key) => {
+   471→                  const meta = { build: ["Build", PencilRuler], preview: ["Preview", Eye] } as const;
+   472→                  const [label, Icon] = meta[key];
+   473→                  return (
+   474→                    <button
+   475→                      key={key}
+   476→                      onClick={() => setView(key)}
+   477→                      title={
+   478→                        key === "preview"
+   479→                          ? previewWarm === "ready"
+   480→                            ? "Preview is pre-built — switches instantly"
+   481→                            : previewWarm === "warming"
+   482→                              ? "Pre-building the preview in the background…"
+   483→                              : undefined
+   484→                          : undefined
+   485→                      }
+   486→                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-all ${
+   487→                        view === key ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+   488→                      }`}
+   489→                    >
+   490→                      <Icon size={13} />
+   491→                      {label}
+   492→                      {key === "preview" && previewWarm !== "none" && (
+   493→                        <span
+   494→                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+   495→                            previewWarm === "ready"
+   496→                              ? "bg-q-green"
+   497→                              : "bg-q-amber q-warm-pulse"
+   498→                          }`}
+   499→                        />
+   500→                      )}
+   501→                    </button>
+   502→                  );
+   503→                })}
+   504→              </div>
+   505→            </div>
+   506→          </div>
+   507→
+   508→          <div className="max-w-[880px] mx-auto px-6 pt-5 pb-40">
+   509→            {/* build view — stays mounted so Preview keeps its state. The inactive
+   510→                view is laid out OFF-SCREEN rather than display:none: the live
+   511→                paper's measuring layer reads real geometry from whichever view is
+   512→                hidden, and display:none zeroes every measurement. */}
+   513→            <div className={view === "build" ? "relative" : "q-offscreen"}>
+   514→              {loading && (
+   515→                <div className="space-y-3">
+   516→                  {Array.from({ length: 4 }).map((_, i) => (
+   517→                    <div key={i} className="q-pulse rounded-lg border border-q-line bg-q-panel h-32" />
+   518→                  ))}
+   519→                </div>
+   520→              )}
+   521→
+   522→              {loaded && !loading && slots.length === 0 && (
+   523→                <div className="q-panel rounded-xl px-6 py-12 text-center mt-4 q-shadow-sm q-fade-in">
+   524→                  <div className="mx-auto w-11 h-11 rounded-full bg-q-accentsoft border border-q-accent/20 flex items-center justify-center mb-3.5">
+   525→                    <PencilRuler size={18} className="text-q-accent" />
+   526→                  </div>
+   527→                  <div className="text-[15px] font-medium text-q-ink">Your draft is empty</div>
+   528→                  <div className="q-tag text-q-faint mt-2 leading-relaxed">
+   529→                    Choose your filters, then select “Shuffle &amp; build” in the sidebar
+   530→                    <br />
+   531→                    — or pick questions from the bank
+   532→                  </div>
+   533→                </div>
+   534→              )}
+   535→
+   536→              {loaded && !loading && slots.length > 0 && (
+   537→                <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
+   538→                  <SortableContext items={slots.map((_, i) => `slot-${i}`)} strategy={verticalListSortingStrategy}>
+   539→                    <div className="space-y-3">
+   540→                      {slots.map((slot, i) => {
+   541→                        const q = slot.qid ? byId.get(slot.qid) ?? null : null;
+   542→                        return (
+   543→                          <SortableSlot key={`slot-${i}`} id={`slot-${i}`} index={i}>
+   544→                            {(handle) => (
+   545→                              <div className="relative">
+   546→                                <div className="absolute -left-1 top-3 z-10">{handle}</div>
+   547→                                <SlotCard
+   548→                                  displayNum={q ? numbering.get(q.questionId) ?? i + 1 : i + 1}
+   549→                                  q={q}
+   550→                                  slot={slot}
+   551→                                  swappable={pool > stats.filled}
+   552→                                  onSwap={() => swapSlot(i)}
+   553→                                  onLock={() => toggleLock(i)}
+   554→                                  onRemove={() => clearSlot(i)}
+   555→                                  onFill={() => fillSlot(i)}
+   556→                                />
+   557→                              </div>
+   558→                            )}
+   559→                          </SortableSlot>
+   560→                        );
+   561→                      })}
+   562→                    </div>
+   563→                  </SortableContext>
+   564→                </DndContext>
+   565→              )}
+   566→            </div>
+   567→
+   568→            {/* preview view — the LIVE paper: rendered from the draft in the
+   569→                same frame, no server round trip. The true PDF stays one click
+   570→                away inside the canvas ("PDF" view, still pre-built in the
+   571→                background). Inactive = off-screen, still laid out (see above). */}
+   572→            <div className={view === "preview" ? "relative" : "q-offscreen"}>
+   573→              <PaperCanvas
+   574→                questions={draftQuestions}
+   575→                mode={previewMode}
+   576→                onModeChange={setPreviewMode}
+   577→                active={view === "preview"}
+   578→                org={orgName}
+   579→                wm={watermark}
+   580→              />
+   581→            </div>
+   582→          </div>
+   583→        </main>
+   584→      </div>
+   585→
+   586→      {/* status bar */}
+   587→      <footer className="border-t border-q-line bg-q-panel/95 backdrop-blur z-30">
+   588→        <div className="min-h-[52px] px-4 sm:px-5 py-2.5 flex flex-wrap items-center gap-x-6 gap-y-2">
+   589→          <div className="flex items-center gap-6">
+   590→            <div>
+   591→              <div className="q-label">Draft</div>
+   592→              <div className="text-[15px] font-semibold text-q-ink mt-0.5">
+   593→                {stats.filled}/{stats.total}
+   594→                <span className="q-tag text-q-faint font-normal ml-1.5">questions</span>
+   595→              </div>
+   596→            </div>
+   597→            <div className="h-9 w-px bg-q-line" />
+   598→            <div>
+   599→              <div className="q-label">Marks</div>
+   600→              <div className="text-[15px] font-semibold text-q-accent mt-0.5">
+   601→                {stats.marks}
+   602→                <span className="q-tag text-q-faint font-normal ml-1.5">total</span>
+   603→              </div>
+   604→            </div>
+   605→            <div className="h-9 w-px bg-q-line" />
+   606→            <div>
+   607→              <div className="q-label">Time</div>
+   608→              <div className="text-[15px] font-semibold text-q-ink mt-0.5">
+   609→                {stats.minutes}
+   610→                <span className="q-tag text-q-faint font-normal ml-1.5">min</span>
+   611→              </div>
+   612→            </div>
+   613→          </div>
+   614→
+   615→          {/* topic balance */}
+   616→          <div className="hidden lg:flex items-center gap-3 flex-1 min-w-0 ml-1 overflow-hidden">
+   617→            <div className="h-9 w-px bg-q-line shrink-0" />
+   618→            <div className="min-w-0 flex items-center gap-1.5 flex-nowrap overflow-hidden">
+   619→              <span className="q-label mr-1 shrink-0">Topics</span>
+   620→              {[...stats.topics.entries()].slice(0, 3).map(([t, n]) => (
+   621→                <span key={t} className="q-tag text-q-muted bg-q-panel2 border border-q-line rounded-full px-2.5 py-1 truncate max-w-[150px] whitespace-nowrap shrink" title={t}>
+   622→                  {t} · {n}
+   623→                </span>
+   624→              ))}
+   625→              {stats.topics.size > 3 && (
+   626→                <span className="q-tag text-q-faint whitespace-nowrap shrink-0">+{stats.topics.size - 3}</span>
+   627→              )}
+   628→              {stats.topics.size === 0 && <span className="q-tag text-q-faint">—</span>}
+   629→            </div>
+   630→          </div>
+   631→        </div>
+   632→      </footer>
+   633→    </div>
+   634→  );
+   635→}
+   636→
