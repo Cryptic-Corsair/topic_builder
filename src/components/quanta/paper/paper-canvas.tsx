@@ -14,7 +14,7 @@
  */
 
 import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Eye, ExternalLink, FileText, Loader2, SlidersHorizontal } from "lucide-react";
+import { Eye, FileText, Loader2, Maximize2 } from "lucide-react";
 import type { Question } from "@/lib/types";
 import { paperNumbering } from "@/lib/assemble";
 import { activePaperMeta } from "@/lib/paper-meta";
@@ -34,6 +34,14 @@ import type { PaperSettings } from "@/lib/paper-settings";
 
 const REG = registryJson as unknown as { papers: Record<string, { formulaSheet?: string }> };
 const PT_FROM_PX = 0.75; // browser px → CSS pt (96dpi assumption)
+
+type Zoom = "fit" | 1 | 1.5 | 2;
+const ZOOMS: { key: Zoom; label: string }[] = [
+  { key: "fit", label: "Fit" },
+  { key: 1, label: "100%" },
+  { key: 1.5, label: "150%" },
+  { key: 2, label: "200%" },
+];
 
 /** checkbox-row fractions of an option-figure crop, read client-side — port
  *  of pdf.ts optionRowFracs (dark bands in the leftmost 40px column, clusters
@@ -282,15 +290,16 @@ interface PaperCanvasProps {
    *  Live/PDF segment (the pane header owns it) and just follows. */
   subView?: "live" | "pdf";
   onSubViewChange?: (v: "live" | "pdf") => void;
-  /** Open the Paper studio in the left sidebar (the toolbar's Customize). */
-  onCustomize?: () => void;
 }
 
-export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, settings, subView: subViewProp, onSubViewChange, onCustomize }: PaperCanvasProps) {
+export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, settings, subView: subViewProp, onSubViewChange }: PaperCanvasProps) {
   const [subViewState, setSubViewState] = useState<"live" | "pdf">("live");
   const subView = subViewProp ?? subViewState;
   const setSubView = onSubViewChange ?? setSubViewState;
   const [containerW, setContainerW] = useState(0);
+  /* the paper defaults to Fit — the page always fills the column; 100/150/200
+   * are there when a reader wants the printed size back */
+  const [zoom, setZoom] = useState<Zoom>("fit");
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   /* measurements are KEYED to the plan they measured — stale heights are
@@ -556,9 +565,12 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
     if (computedTotal) setTotalPages(computedTotal);
   }, [computedTotal]);
 
-  /* CSS 1pt = 4/3px (96dpi): the page box is styled in pt, so the always-on
-   * fit scale divides the container's px width by the page's CSS-px width */
-  const scale = useMemo(() => Math.max(0.3, containerW / (PAGE_W * (4 / 3))), [containerW]);
+  /* CSS 1pt = 4/3px (96dpi): the page box is styled in pt, so "fit" must
+   * divide the container's px width by the page's CSS-px width */
+  const scale = useMemo(
+    () => (zoom === "fit" ? Math.max(0.3, containerW / (PAGE_W * (4 / 3))) : zoom),
+    [zoom, containerW],
+  );
 
   const url = useMemo(() => {
     if (!idsKey) return null;
@@ -611,7 +623,7 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
             <span className="q-tag text-q-faint">the exported PDF, rendered by the engine</span>
           </div>
           )}
-        <PdfPreview ids={ids} mode={mode} onModeChange={onModeChange} active={active} org={org} wm={wm} settingsKey={settingsKey} onCustomize={onCustomize} />
+        <PdfPreview ids={ids} mode={mode} onModeChange={onModeChange} active={active} org={org} wm={wm} settingsKey={settingsKey} />
       </div>
     );
   }
@@ -642,42 +654,41 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
         />
       )}
 
-      {/* toolbar — one calm solid row: status on the left, quiet boxed
-          actions on the right. No zoom: the paper always fits its column. */}
-      <div className="sticky top-0 z-10 bg-q-panel border-b border-q-line/70 -mx-1 px-1">
-        <div className="py-2 flex items-center gap-1.5 flex-wrap">
+      {/* toolbar — the classic reader chrome: document tabs, the page pill,
+          and the zoom row. Sticky with the soft blur band it always had. */}
+      <div className="sticky top-0 z-10 bg-q-bg/90 backdrop-blur-md border-b border-q-line/70 -mx-1 px-1">
+        <div className="py-2.5 flex items-center gap-2 flex-wrap">
+          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+            {(["qp", "ms"] as const).map((m) => (
+              <button
+                key={m}
+                onClick={() => onModeChange(m)}
+                aria-pressed={mode === m}
+                className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                  mode === m ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+                }`}
+              >
+                {m === "qp" ? "Question paper" : "Mark scheme"}
+              </button>
+            ))}
+          </div>
+
           {!subViewProp && (
-            <>
-              <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
-                {(["qp", "ms"] as const).map((m) => (
-                  <button
-                    key={m}
-                    onClick={() => onModeChange(m)}
-                    aria-pressed={mode === m}
-                    className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
-                      mode === m ? "q-on" : "text-q-muted hover:text-q-ink"
-                    }`}
-                  >
-                    {m === "qp" ? "Question paper" : "Mark scheme"}
-                  </button>
-                ))}
-              </div>
-              <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
-                {(["live", "pdf"] as const).map((k) => (
-                  <button
-                    key={k}
-                    onClick={() => setSubView(k)}
-                    title={k === "live" ? "The paper, rendered instantly from your draft" : "The exported PDF, byte-for-byte"}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
-                      subView === k ? "q-on" : "text-q-muted hover:text-q-ink"
-                    }`}
-                  >
-                    {k === "live" ? "Live" : "PDF"}
-                    {k === "live" ? <Eye size={12} /> : <FileText size={12} />}
-                  </button>
-                ))}
-              </div>
-            </>
+            <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+              {(["live", "pdf"] as const).map((k) => (
+                <button
+                  key={k}
+                  onClick={() => setSubView(k)}
+                  title={k === "live" ? "The paper, rendered instantly from your draft" : "The exported PDF, byte-for-byte"}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                    subView === k ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+                  }`}
+                >
+                  {k === "live" ? <Eye size={12} /> : <FileText size={12} />}
+                  {k === "live" ? "Live" : "PDF"}
+                </button>
+              ))}
+            </div>
           )}
 
           <div className="flex-1" />
@@ -688,8 +699,8 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
             </span>
           )}
           {!updating && ready && questions.length > 0 && (
-            <span className="q-tag text-q-faint tabular-nums">
-              Page {currentPage} of {totalPages || 1}
+            <span className="q-tag text-q-muted border border-q-line bg-q-panel rounded-full px-2.5 py-1 tabular-nums">
+              {currentPage} <span className="text-q-faint">/ {totalPages || 1} pages</span>
             </span>
           )}
           {!updating && !ready && questions.length > 0 && (
@@ -698,23 +709,29 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
             </span>
           )}
 
-          {onCustomize && (
-            <button
-              onClick={onCustomize}
-              title="Customize the paper — fonts, front page, modules, accent"
-              className="flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-q-line bg-q-panel text-[12px] font-medium text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors"
-            >
-              <SlidersHorizontal size={12} />
-              <span className="hidden sm:inline">Customize</span>
-            </button>
-          )}
+          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5">
+            {ZOOMS.map((z) => (
+              <button
+                key={String(z.key)}
+                onClick={() => setZoom(z.key)}
+                aria-pressed={zoom === z.key}
+                title={z.key === "fit" ? "Fit the page to the column" : "Printed size"}
+                className={`px-2.5 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                  zoom === z.key ? "bg-q-accentsoft text-q-accent" : "text-q-muted hover:text-q-ink"
+                }`}
+              >
+                {z.label}
+              </button>
+            ))}
+          </div>
+
           {url && (
             <button
               onClick={() => window.open(url, "_blank")}
               title="Open the exported PDF in a new tab"
-              className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors"
+              className="p-2 rounded-lg border border-q-line bg-q-panel text-q-muted hover:text-q-ink transition-colors"
             >
-              <ExternalLink size={13} />
+              <Maximize2 size={13} />
             </button>
           )}
         </div>
@@ -737,7 +754,7 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
             <Loader2 size={12} className="animate-spin text-q-muted" /> composing the paper…
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-5">
+          <div className={zoom === "fit" ? "flex flex-col items-center gap-5" : "flex flex-col items-start gap-5 q-scroll px-1"}>
             {mode === "qp" && qpShown && (
               <QpLivePages
                 questions={questions}

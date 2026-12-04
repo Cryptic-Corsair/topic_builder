@@ -11,9 +11,18 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ExternalLink, Eye, Loader2, RefreshCw, SlidersHorizontal } from "lucide-react";
+import { Eye, Loader2, Maximize2, RefreshCw } from "lucide-react";
 
 export type PreviewMode = "qp" | "ms";
+
+type Zoom = "fit" | 1 | 1.5 | 2;
+
+const ZOOMS: { key: Zoom; label: string }[] = [
+  { key: "fit", label: "Fit" },
+  { key: 1, label: "100%" },
+  { key: 1.5, label: "150%" },
+  { key: 2, label: "200%" },
+];
 
 type PdfjsModule = typeof import("pdfjs-dist");
 type PdfDoc = Awaited<ReturnType<PdfjsModule["getDocument"]>["promise"]>;
@@ -156,8 +165,7 @@ function PdfPage({ doc, pageNum, scale, dpr, eager, onVisible }: PdfPageProps) {
 interface PdfPreviewProps {
   ids: string[];
   mode: PreviewMode;
-  /** the QP/MS switch lives in the pane header — this is only needed by
-   *  standalone hosts that show their own switch */
+  /** the QP/MS switch lives in this toolbar — standalone hosts must pass it */
   onModeChange?: (m: PreviewMode) => void;
   /** true while the preview tab is visible — fetches only run then, and the
    *  component keeps its loaded doc otherwise (no rebuild on tab switch). */
@@ -169,8 +177,6 @@ interface PdfPreviewProps {
   /** Paper studio settings, serialized — part of the cache identity and of
    *  every fetch (the engine normalizes it server-side). */
   settingsKey: string;
-  /** Open the Paper studio in the left sidebar (toolbar's Customize). */
-  onCustomize?: () => void;
 }
 
 const brandingKey = (mode: string, idsKey: string, org: string, wm: string, settingsKey = "") =>
@@ -261,12 +267,14 @@ export function usePreviewWarmStatus(
   return "none";
 }
 
-export function PdfPreview({ ids, mode, active, org, wm, settingsKey = "", onCustomize }: PdfPreviewProps) {
+export function PdfPreview({ ids, mode, onModeChange, active, org, wm, settingsKey = "" }: PdfPreviewProps) {
   const [doc, setDoc] = useState<PdfDoc | null>(null);
   const [numPages, setNumPages] = useState(0);
   const [status, setStatus] = useState<"idle" | "fetching" | "ready" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const [containerW, setContainerW] = useState(0);
+  /* defaults to Fit like the live view — the page fills the column */
+  const [zoom, setZoom] = useState<Zoom>("fit");
   const [currentPage, setCurrentPage] = useState(1);
   const [reloadKey, setReloadKey] = useState(0);
   const [docKey, setDocKey] = useState(0);
@@ -385,8 +393,11 @@ export function PdfPreview({ ids, mode, active, org, wm, settingsKey = "", onCus
     [],
   );
 
-  /* always fit — the page column width IS the container width (css px per pt) */
-  const scale = useMemo(() => Math.max(0.3, containerW / PT_W), [containerW]);
+  /* the fit scale — or the reader's chosen printed size */
+  const scale = useMemo(() => {
+    if (zoom === "fit") return Math.max(0.3, containerW / PT_W);
+    return zoom;
+  }, [zoom, containerW]);
 
   const dpr = useMemo(() => {
     if (typeof window === "undefined") return 1;
@@ -397,42 +408,66 @@ export function PdfPreview({ ids, mode, active, org, wm, settingsKey = "", onCus
 
   return (
     <div ref={attachContainer} className="flex flex-col min-h-0">
-      {/* toolbar — one calm solid row: status left, boxed actions right.
-          No zoom — the paper always fits its column, exactly like the live view. */}
-      <div className="sticky top-0 z-10 bg-q-panel border-b border-q-line/70 -mx-1 px-1">
-        <div className="py-2 flex items-center gap-1.5 flex-wrap">
+      {/* toolbar — the classic reader chrome: document tabs, the page pill,
+          the zoom row and the quiet boxed actions on the right */}
+      <div className="sticky top-0 z-10 bg-q-bg/90 backdrop-blur-md border-b border-q-line/70 -mx-1 px-1">
+        <div className="py-2.5 flex items-center gap-2 flex-wrap">
+          {onModeChange && (
+            <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+              {(["qp", "ms"] as const).map((m) => (
+                <button
+                  key={m}
+                  onClick={() => onModeChange(m)}
+                  aria-pressed={mode === m}
+                  className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                    mode === m ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+                  }`}
+                >
+                  {m === "qp" ? "Question paper" : "Mark scheme"}
+                </button>
+              ))}
+            </div>
+          )}
+
           <div className="flex-1" />
 
           {/* status / page count */}
           {status === "fetching" && (
             <span className="q-tag flex items-center gap-1.5 text-q-accent">
-              <Loader2 size={11} className="animate-spin" /> building the paper…
+              <Loader2 size={12} className="animate-spin" /> building paper…
             </span>
           )}
           {status === "ready" && (
-            <span className="q-tag text-q-faint tabular-nums">
-              Page {currentPage} of {numPages}
+            <span className="q-tag text-q-muted border border-q-line bg-q-panel rounded-full px-2.5 py-1 tabular-nums">
+              {currentPage} <span className="text-q-faint">/ {numPages} pages</span>
             </span>
           )}
           {status === "error" && <span className="q-tag text-q-rose">error: {error}</span>}
 
-          {onCustomize && (
-            <button
-              onClick={onCustomize}
-              title="Customize the paper — fonts, front page, modules, accent"
-              className="flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-q-line bg-q-panel text-[12px] font-medium text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors"
-            >
-              <SlidersHorizontal size={12} />
-              <span className="hidden sm:inline">Customize</span>
-            </button>
-          )}
+          {/* zoom */}
+          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5">
+            {ZOOMS.map((z) => (
+              <button
+                key={String(z.key)}
+                onClick={() => setZoom(z.key)}
+                aria-pressed={zoom === z.key}
+                title={z.key === "fit" ? "Fit the page to the column" : "Printed size"}
+                className={`px-2.5 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                  zoom === z.key ? "bg-q-accentsoft text-q-accent" : "text-q-muted hover:text-q-ink"
+                }`}
+              >
+                {z.label}
+              </button>
+            ))}
+          </div>
+
           <button
             onClick={() => {
               freshRef.current = true;
               setReloadKey((k) => k + 1);
             }}
             title="Rebuild this preview"
-            className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors"
+            className="p-2 rounded-lg border border-q-line bg-q-panel text-q-muted hover:text-q-ink transition-colors"
           >
             <RefreshCw size={13} className={status === "fetching" ? "animate-spin" : ""} />
           </button>
@@ -440,9 +475,9 @@ export function PdfPreview({ ids, mode, active, org, wm, settingsKey = "", onCus
             <button
               onClick={() => window.open(url, "_blank")}
               title="Open the PDF in a new tab"
-              className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors"
+              className="p-2 rounded-lg border border-q-line bg-q-panel text-q-muted hover:text-q-ink transition-colors"
             >
-              <ExternalLink size={13} />
+              <Maximize2 size={13} />
             </button>
           )}
         </div>
@@ -481,7 +516,13 @@ export function PdfPreview({ ids, mode, active, org, wm, settingsKey = "", onCus
             </div>
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-5">
+          <div
+            className={
+              zoom === "fit"
+                ? "flex flex-col items-center gap-5"
+                : "flex flex-col items-start gap-5 overflow-x-auto q-scroll px-1"
+            }
+          >
             {Array.from({ length: numPages }, (_, i) => (
               <PdfPage
                 key={`${docKey}-${i + 1}`}
