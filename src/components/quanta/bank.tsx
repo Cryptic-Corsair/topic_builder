@@ -11,7 +11,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuanta, matches } from "@/lib/store";
 import type { Filters, Question } from "@/lib/types";
 import { QuestionBody } from "@/components/quanta/slot-card";
-import { Check, Library, ListChecks, PenLine, Search, X, ChevronDown, ChevronRight, Plus } from "lucide-react";
+import { Check, Library, ListChecks, PenLine, PencilRuler, Search, X, ChevronDown, ChevronRight, Plus } from "lucide-react";
 import { lockGuards } from "@/lib/lock";
 
 const MONTH_ABBR: Record<string, string> = {
@@ -182,15 +182,22 @@ export function QuestionBank({
   onClose,
   variant = "docked",
   locked = false,
+  expanded = false,
+  draft,
 }: {
   onClose: () => void;
   variant?: "docked" | "drawer";
   locked?: boolean;
+  /** workbench widened (paper pane minimized) — grow past the fixed column */
+  expanded?: boolean;
+  /** the "Your paper" tab content (DraftPane) — the build editor lives here */
+  draft?: React.ReactNode;
 }) {
   const { questions, filters, slots, addToDraft, removeQuestion } = useQuanta();
+  const [tab, setTab] = useState<"bank" | "draft">("bank");
   const [query, setQuery] = useState("");
   const [sessionsOpen, setSessionsOpen] = useState(true);
-  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
+  const [openGroups, setOpenGroups] = useState<Set<string>>(() => new Set());
   const [limits, setLimits] = useState<Record<string, number>>({});
 
   const pool = useMemo(() => questions.filter((q) => matches(q, filters)), [questions, filters]);
@@ -228,9 +235,9 @@ export function QuestionBank({
   useEffect(() => {
     if (query.trim()) {
       setSessionsOpen(true);
-      setExpanded(new Set(groups.map((group) => group.key)));
+      setOpenGroups(new Set(groups.map((group) => group.key)));
     } else {
-      setExpanded(new Set());
+      setOpenGroups(new Set());
     }
     setLimits({});
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -254,7 +261,7 @@ export function QuestionBank({
   );
 
   const toggleGroup = (key: string) => {
-    setExpanded((current) => {
+    setOpenGroups((current) => {
       const next = new Set(current);
       if (next.has(key)) next.delete(key);
       else next.add(key);
@@ -266,43 +273,71 @@ export function QuestionBank({
 
   const body = (
     <>
-      <div className="shrink-0 px-5 pt-5 pb-4 border-b border-q-line/70">
+      <div className="shrink-0 px-4 pt-4 pb-3.5 border-b border-q-line/70">
+        {/* workstation tabs — the bank and the paper-under-construction share
+            one column, so every control sits in one place */}
         <div className="flex items-center gap-2">
-          <Library size={14} className="text-q-muted" />
-          <span className="q-label">Question bank</span>
-          <span className="q-tag text-q-faint">{used.size}/{pool.length} used</span>
-          {locked && (
-            <span
-              className="q-tag text-q-muted bg-q-panel2 border border-q-line rounded-full px-2 py-0.5"
-              title="Preview is read-only — switch to Build to make changes"
+          <div className="flex items-center rounded-lg border border-q-line bg-q-panel2/50 p-0.5 flex-1 min-w-0 q-shadow-sm">
+            <button
+              onClick={() => setTab("bank")}
+              aria-pressed={tab === "bank"}
+              title="Browse the question bank"
+              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-all min-w-0 ${
+                tab === "bank" ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+              }`}
             >
-              Read-only
-            </span>
-          )}
-          <span className="flex-1" />
+              <Library size={13} className="shrink-0" />
+              <span className="truncate">Bank</span>
+              <span className={`q-tag shrink-0 tabular-nums ${tab === "bank" ? "text-q-accentfg/70" : "text-q-faint"}`}>{pool.length}</span>
+            </button>
+            <button
+              onClick={() => setTab("draft")}
+              aria-pressed={tab === "draft"}
+              title="The paper under construction — reorder, replace, lock"
+              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-all min-w-0 ${
+                tab === "draft" ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+              }`}
+            >
+              <PencilRuler size={13} className="shrink-0" />
+              <span className="truncate">Your paper</span>
+              <span
+                className={`q-tag shrink-0 tabular-nums px-1.5 rounded-full ${
+                  tab === "draft" ? "text-q-accentfg/70" : used.size > 0 ? "text-q-accent bg-q-accentsoft" : "text-q-faint"
+                }`}
+              >
+                {used.size}
+              </span>
+            </button>
+          </div>
           <button
             onClick={onClose}
-            title="Close question bank"
-            className="p-1.5 rounded-md text-q-faint hover:text-q-ink hover:bg-q-panel2 transition-colors"
+            title="Minimize question bank"
+            className="p-1.5 rounded-md text-q-faint hover:text-q-ink hover:bg-q-panel2 transition-colors shrink-0"
           >
             <X size={14} />
           </button>
         </div>
-        <div className="relative mt-4">
-          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-q-faint" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search topic, session, number…"
-            className="w-full h-10 pl-9 pr-3 rounded-xl border border-q-line bg-q-panel text-[13px] text-q-ink placeholder:text-q-faint/80 focus:outline-none focus:border-q-accent/50 transition-colors"
-          />
-        </div>
+        {tab === "bank" && (
+          <div className="relative mt-3.5">
+            <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-q-faint" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search topic, session, number…"
+              className="w-full h-10 pl-9 pr-3 rounded-xl border border-q-line bg-q-panel text-[13px] text-q-ink placeholder:text-q-faint/80 focus:outline-none focus:border-q-accent/50 transition-colors"
+            />
+          </div>
+        )}
       </div>
 
+      {tab === "draft" && draft}
+
+      {tab === "bank" && (
       <div
         className="flex-1 min-h-0 overflow-y-auto q-scroll px-1 pb-4"
         style={{ overscrollBehaviorY: "contain" }}
       >
+        <div className={expanded ? "max-w-[860px] mx-auto w-full" : ""}>
         {groups.length === 0 && !showFlat ? (
           <div className="q-tag text-q-faint text-center py-8">No questions match</div>
         ) : (
@@ -343,7 +378,7 @@ export function QuestionBank({
                   {/* tree guide line: folders are children of "Sessions" */}
                   <div className="ml-4 pl-1 border-l border-q-line/80 flex flex-col">
                     {groups.map((group) => {
-                      const isExpanded = expanded.has(group.key);
+                      const isExpanded = openGroups.has(group.key);
                       const visibleLimit = limits[group.key] ?? BANK_PAGE;
                       const visibleQuestions = group.questions.slice(0, visibleLimit);
                       const sectionId = `session-${group.key.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
@@ -437,15 +472,28 @@ export function QuestionBank({
             )}
           </div>
         )}
+        </div>
       </div>
+      )}
     </>
   );
 
   if (variant === "drawer") {
-    return <aside {...guards} className="absolute left-0 top-0 bottom-0 w-[360px] max-w-[92vw] min-h-0 flex flex-col bg-q-panel shadow-2xl">{body}</aside>;
+    return <aside {...guards} className="absolute left-0 top-0 bottom-0 w-[400px] max-w-[94vw] min-h-0 flex flex-col bg-q-panel shadow-2xl">{body}</aside>;
   }
 
-  return <aside {...guards} className="hidden lg:flex h-full min-h-0 flex-col w-[360px] xl:w-[440px] shrink-0 border-r border-q-line bg-q-panel">{body}</aside>;
+  return (
+    <aside
+      {...guards}
+      className={
+        expanded
+          ? "hidden lg:flex h-full min-h-0 flex-col flex-1 min-w-0 border-r border-q-line bg-q-panel"
+          : "hidden lg:flex h-full min-h-0 flex-col w-[360px] xl:w-[440px] shrink-0 border-r border-q-line bg-q-panel"
+      }
+    >
+      {body}
+    </aside>
+  );
 }
 
 /** Slim strip shown in place of the bank when it is closed. */

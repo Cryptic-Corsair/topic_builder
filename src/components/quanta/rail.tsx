@@ -13,10 +13,11 @@ import {
   type TargetMode,
 } from "@/lib/assemble";
 import { Slider } from "@/components/ui/slider";
-import { RotateCcw, Shuffle, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { RotateCcw, Shuffle, PanelLeftClose, PanelLeftOpen, Pin, Trash2 } from "lucide-react";
 import { shortSession } from "@/components/quanta/bank";
 import { useBranding } from "@/lib/branding-store";
 import { lockGuards } from "@/lib/lock";
+import { useToast } from "@/hooks/use-toast";
 
 const DIFFS: { key: Difficulty; label: string; dot: string }[] = [
   { key: "easy", label: "Easy", dot: "bg-q-green" },
@@ -106,7 +107,12 @@ export function FilterRail({ onCollapse, locked = false }: { onCollapse?: () => 
     spread,
     setSpread,
     shuffle,
+    slots,
+    setAllLocked,
+    shuffleOrder,
+    clearDraft,
   } = useQuanta();
+  const { toast } = useToast();
 
   /** Customize your paper — institution name + watermark, both flow straight
    *  into the exported / previewed PDF. Blank by default: the paper then
@@ -620,6 +626,53 @@ export function FilterRail({ onCollapse, locked = false }: { onCollapse?: () => 
               </div>
             </div>
           </details>
+
+          {/* draft tools — direct manipulation over what is already in the
+              paper: pin everything, shuffle the order, start over. Each is
+              one undo step, so experimenting is safe. */}
+          <section className="py-3.5 border-b border-q-line">
+            <div className="flex items-center justify-between mb-2.5">
+              <div className="q-label">Draft tools</div>
+              <span className="q-tag text-q-faint tabular-nums">
+                {slots.filter((s) => s.qid).length}/{slots.length}
+              </span>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5">
+              <button
+                onClick={() => setAllLocked(true)}
+                disabled={!slots.some((s) => s.qid && !s.locked)}
+                title="Pin every question — re-drafts keep them all in place"
+                className="flex flex-col items-center justify-center gap-1 h-[46px] rounded-md border border-q-line text-[10.5px] font-medium transition-colors text-q-muted hover:text-q-ink hover:bg-q-panel2 disabled:opacity-35 disabled:pointer-events-none"
+              >
+                <Pin size={12} />
+                Pin all
+              </button>
+              <button
+                onClick={shuffleOrder}
+                disabled={slots.filter((s) => s.qid).length < 2}
+                title="Shuffle the current order — same questions, new sequence"
+                className="flex flex-col items-center justify-center gap-1 h-[46px] rounded-md border border-q-line text-[10.5px] font-medium transition-colors text-q-muted hover:text-q-ink hover:bg-q-panel2 disabled:opacity-35 disabled:pointer-events-none"
+              >
+                <Shuffle size={12} />
+                Order
+              </button>
+              <button
+                onClick={() => {
+                  clearDraft();
+                  toast({ title: "Draft cleared", description: "Undo with ⌘Z brings every question back." });
+                }}
+                disabled={slots.length === 0}
+                title="Remove every question from the draft (⌘Z restores)"
+                className="flex flex-col items-center justify-center gap-1 h-[46px] rounded-md border border-q-line text-[10.5px] font-medium transition-colors text-q-muted hover:text-q-rose hover:bg-q-panel2 disabled:opacity-35 disabled:pointer-events-none"
+              >
+                <Trash2 size={12} />
+                Clear
+              </button>
+            </div>
+            <div className="q-tag text-q-faint leading-relaxed mt-2">
+              Pinned questions hold their position through “Shuffle &amp; build”.
+            </div>
+          </section>
         </div>
 
         <div className="sticky bottom-0 z-20 mt-auto px-3.5 pt-3 pb-3.5 border-t border-q-line bg-q-panel/95 backdrop-blur-sm">

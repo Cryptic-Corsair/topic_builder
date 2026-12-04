@@ -277,10 +277,16 @@ interface PaperCanvasProps {
   active: boolean;
   org: string;
   wm: string;
+  /** Controlled Live/PDF view — when provided the canvas hides its own
+   *  Live/PDF segment (the pane header owns it) and just follows. */
+  subView?: "live" | "pdf";
+  onSubViewChange?: (v: "live" | "pdf") => void;
 }
 
-export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: PaperCanvasProps) {
-  const [subView, setSubView] = useState<"live" | "pdf">("live");
+export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, subView: subViewProp, onSubViewChange }: PaperCanvasProps) {
+  const [subViewState, setSubViewState] = useState<"live" | "pdf">("live");
+  const subView = subViewProp ?? subViewState;
+  const setSubView = onSubViewChange ?? setSubViewState;
   const [zoom, setZoom] = useState<Zoom>("fit");
   const [containerW, setContainerW] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
@@ -558,22 +564,24 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
   if (subView === "pdf") {
     return (
       <div className="flex flex-col min-h-0">
-        <div className="px-1 py-2.5 flex items-center gap-2 flex-wrap">
-          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
-            {(["live", "pdf"] as const).map((k) => (
-              <button
-                key={k}
-                onClick={() => setSubView(k)}
-                className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
-                  subView === k ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
-                }`}
-              >
-                {k === "live" ? "Live paper" : "True PDF"}
-              </button>
-            ))}
+        {!subViewProp && (
+          <div className="px-1 py-2.5 flex items-center gap-2 flex-wrap">
+            <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+              {(["live", "pdf"] as const).map((k) => (
+                <button
+                  key={k}
+                  onClick={() => setSubView(k)}
+                  className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                    subView === k ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+                  }`}
+                >
+                  {k === "live" ? "Live paper" : "True PDF"}
+                </button>
+              ))}
+            </div>
+            <span className="q-tag text-q-faint">the exported PDF, rendered by the engine</span>
           </div>
-          <span className="q-tag text-q-faint">the exported PDF, rendered by the engine</span>
-        </div>
+        )}
         <PdfPreview ids={ids} mode={mode} onModeChange={onModeChange} active={active} org={org} wm={wm} />
       </div>
     );
@@ -621,21 +629,23 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
             ))}
           </div>
 
-          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
-            {(["live", "pdf"] as const).map((k) => (
-              <button
-                key={k}
-                onClick={() => setSubView(k)}
-                title={k === "live" ? "The paper, rendered instantly from your draft" : "The exported PDF, byte-for-byte"}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
-                  subView === k ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
-                }`}
-              >
-                {k === "live" ? "Live" : "PDF"}
-                {k === "live" ? <Eye size={12} /> : <FileText size={12} />}
-              </button>
-            ))}
-          </div>
+          {!subViewProp && (
+            <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+              {(["live", "pdf"] as const).map((k) => (
+                <button
+                  key={k}
+                  onClick={() => setSubView(k)}
+                  title={k === "live" ? "The paper, rendered instantly from your draft" : "The exported PDF, byte-for-byte"}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                    subView === k ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+                  }`}
+                >
+                  {k === "live" ? "Live" : "PDF"}
+                  {k === "live" ? <Eye size={12} /> : <FileText size={12} />}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="flex-1" />
 
@@ -685,7 +695,7 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
             </div>
             <div className="text-[15px] font-medium text-q-ink">Nothing to preview yet</div>
             <div className="q-tag text-q-faint mt-2 leading-relaxed">
-              Pick questions from the bank — they appear here instantly.
+              Pick questions in the workbench — they appear here instantly.
             </div>
           </div>
         ) : !ready ? (

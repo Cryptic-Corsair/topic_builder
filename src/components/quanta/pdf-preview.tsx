@@ -501,7 +501,7 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
             <div className="q-tag text-q-faint mt-2 leading-relaxed">
               {status === "error"
                 ? error
-                : "Fill the draft on the Build tab, then come back —\nthe preview is pre-built while you work"}
+                : "Fill the draft in the workbench, then come back —\nthe preview is pre-built while you work"}
             </div>
           </div>
         ) : (

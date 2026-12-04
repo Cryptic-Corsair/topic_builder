@@ -75,6 +75,11 @@ interface QuantaState {
   toggleLock: (idx: number) => void;
   clearSlot: (idx: number) => void;
   moveSlot: (from: number, to: number) => void;
+  /** Draft tools (rail): clear the whole draft, shuffle the existing order,
+   *  pin/unpin every filled slot. All single undo steps via commitSlots. */
+  clearDraft: () => void;
+  shuffleOrder: () => void;
+  setAllLocked: (locked: boolean) => void;
   /** Question bank picker: fill the first empty slot, else grow the draft. */
   addToDraft: (qid: string) => void;
   /** Remove every slot holding this question (used = click again in the bank). */
@@ -324,6 +329,24 @@ export const useQuanta = create<QuantaState>((set, get) => {
     // dnd-kit fires onDragEnd once per gesture, so one drag lands here once —
     // the whole reorder is a single undo step, never a trail of micro-moves.
     commitSlots(slots);
+  },
+
+  clearDraft: () => {
+    commitSlots([]);
+  },
+
+  shuffleOrder: () => {
+    const slots = [...get().slots];
+    if (slots.length < 2) return;
+    for (let i = slots.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [slots[i], slots[j]] = [slots[j], slots[i]];
+    }
+    commitSlots(slots);
+  },
+
+  setAllLocked: (locked) => {
+    commitSlots(get().slots.map((s) => (s.qid ? { ...s, locked } : s)));
   },
 
   addToDraft: (qid) => {
