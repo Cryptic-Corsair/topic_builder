@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuanta, matches } from "@/lib/store";
 import { allPapers, paperMetaOf, TOPIC_ORDER, type PaperMeta } from "@/lib/paper-meta";
 import type { Difficulty, QType } from "@/lib/types";
@@ -39,12 +39,60 @@ const TARGET_MODES: { key: TargetMode; label: string }[] = [
 function targetRange(mode: TargetMode): { min: number; max: number; step: number; quick: number[]; unit: string } {
   switch (mode) {
     case "count":
-      return { min: 3, max: 30, step: 1, quick: [6, 10, 15, 20, 30], unit: "questions" };
+      return { min: 3, max: 30, step: 1, quick: [6, 10, 15, 20], unit: "questions" };
     case "marks":
-      return { min: 10, max: 200, step: 5, quick: [20, 40, 60, 80], unit: "marks" };
+      return { min: 10, max: 120, step: 1, quick: [30, 60, 80, 100], unit: "marks" };
     case "time":
-      return { min: 10, max: 240, step: 5, quick: [25, 45, 90, 120], unit: "min" };
+      return { min: 10, max: 180, step: 5, quick: [30, 60, 90, 120], unit: "min" };
   }
+}
+
+/** The target's editable number field — type an exact value, live-committed
+ *  while it stays inside the mode's limits, clamped on blur / Enter. */
+function TargetField({
+  value,
+  min,
+  max,
+  onCommit,
+}: {
+  value: number;
+  min: number;
+  max: number;
+  onCommit: (n: number) => void;
+}) {
+  const [text, setText] = useState(String(value));
+  // an outside change (slider, preset, mode switch) always re-syncs the field
+  useEffect(() => setText(String(value)), [value]);
+  const clampCommit = () => {
+    const n = parseInt(text, 10);
+    if (Number.isNaN(n)) {
+      setText(String(value));
+      return;
+    }
+    onCommit(Math.max(min, Math.min(max, n)));
+  };
+  return (
+    <input
+      value={text}
+      inputMode="numeric"
+      aria-label="Exact target value"
+      onChange={(e) => {
+        const t = e.target.value.replace(/[^0-9]/g, "").slice(0, 4);
+        setText(t);
+        const n = parseInt(t, 10);
+        if (t && Number.isFinite(n) && n >= min && n <= max) onCommit(n);
+      }}
+      onBlur={clampCommit}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+        if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+          e.preventDefault();
+          onCommit(Math.max(min, Math.min(max, value + (e.key === "ArrowUp" ? 1 : -1))));
+        }
+      }}
+      className="h-7 w-[52px] text-right rounded-md border border-q-line bg-q-panel px-1.5 text-[12.5px] font-semibold tabular-nums text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
+    />
+  );
 }
 
 /** Exam year of a session label like "January 2020". */
@@ -634,8 +682,9 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
             <div className="mt-4">
               <div className="flex items-center justify-between mb-2.5">
                 <div className="q-label">Paper target</div>
-                <div className="text-[13px] font-semibold tabular-nums text-q-ink">
-                  {targetValue} <span className="text-[10.5px] font-normal text-q-muted">{range.unit}</span>
+                <div className="flex items-center gap-1.5">
+                  <TargetField value={targetValue} min={range.min} max={range.max} onCommit={setTargetValue} />
+                  <span className="q-tag text-q-muted w-[58px]">{range.unit}</span>
                 </div>
               </div>
               <div className="flex rounded-md border border-q-line overflow-hidden divide-x divide-q-line mb-3">
@@ -657,9 +706,14 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                   max={range.max}
                   step={range.step}
                   onValueChange={(v) => setTargetValue(v[0])}
-                  className="[&_[data-slot=slider-track]]:bg-q-line [&_[data-slot=slider-range]]:bg-q-accent [&_[data-slot=slider-thumb]]:border-q-accent [&_[data-slot=slider-thumb]]:bg-white"
+                  className="[&_[data-slot=slider-track]]:h-1.5 [&_[data-slot=slider-track]]:bg-q-line [&_[data-slot=slider-range]]:bg-q-accent [&_[data-slot=slider-thumb]]:size-3.5 [&_[data-slot=slider-thumb]]:border-2 [&_[data-slot=slider-thumb]]:border-q-accent [&_[data-slot=slider-thumb]]:bg-q-panel"
                 />
-                <div className="flex justify-between mt-2">
+                {/* the limits, visible — the slider's rails are labelled */}
+                <div className="flex justify-between mt-1.5">
+                  <span className="q-tag text-q-faint tabular-nums">{range.min}</span>
+                  <span className="q-tag text-q-faint tabular-nums">{range.max}</span>
+                </div>
+                <div className="flex justify-between mt-1.5">
                   {range.quick.map((n) => (
                     <button
                       key={n}
@@ -674,7 +728,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                 </div>
               </div>
               <div className="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-q-line/70">
-                <span className="q-tag text-q-faint">Estimated paper</span>
+                <span className="q-tag text-q-faint whitespace-nowrap">Estimated paper</span>
                 <span className="q-tag text-q-muted tabular-nums text-right">
                   {est.count} questions · {est.marks} marks · {est.minutes} min
                 </span>

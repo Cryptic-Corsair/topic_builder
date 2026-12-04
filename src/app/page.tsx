@@ -154,24 +154,6 @@ export default function Page() {
     }
   }, []);
 
-  /** Customize — surface the Paper studio: expand + widen the left sidebar
-   *  on desktop, the drawer on phones; then reveal the studio group itself
-   *  so the button actually LANDS on the customization surface. */
-  const openStudio = useCallback(() => {
-    if (typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches) {
-      setRailMin(false);
-      setRailWide(true);
-    } else {
-      setRailOpen(true);
-    }
-    requestAnimationFrame(() => {
-      const el = document.getElementById("paper-studio");
-      if (!el) return;
-      (el as HTMLDetailsElement).open = true;
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  }, []);
-
   /** A minimized paper is a desktop arrangement: crossing below the lg
    *  breakpoint restores the pane, so no narrow viewport can strand the
    *  user with a hidden paper. */
@@ -521,7 +503,7 @@ export default function Page() {
               setPaperMin(true);
             }}
             expanded={paperMin}
-            draft={<DraftPane expanded={paperMin} />}
+            draft={<DraftPane expanded={paperMin} bare={paperMin} />}
           />
         ) : (
           <BankStrip onOpen={() => setBankOpen(true)} />
@@ -619,15 +601,7 @@ export default function Page() {
                     );
                   })}
                 </div>
-                {/* Customize — the Paper studio lives in the left sidebar */}
-                <button
-                  onClick={openStudio}
-                  title="Customize the paper — fonts, front page, modules, accent"
-                  aria-label="Customize the paper"
-                  className="hidden lg:inline-flex p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
-                >
-                  <SlidersHorizontal size={15} />
-                </button>
+                {/* minimize — the 50/50 workbench takes the room */}
                 <button
                   onClick={() => {
                     /* the 50/50 workbench needs the bank column open — never

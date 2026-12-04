@@ -32,6 +32,48 @@ import { ReplacePicker } from "@/components/quanta/replace-picker";
 import { useToast } from "@/hooks/use-toast";
 import { PencilRuler, Trash2, Pin, Shuffle } from "lucide-react";
 
+/** The draft-wide actions — pin everything, shuffle the order, start over.
+ *  Each is one undo step. Self-contained: reads the draft tape from the
+ *  store, so the strip inside the pane and the expanded workbench toolbar
+ *  render the exact same three buttons. */
+export function DraftActions() {
+  const { slots, setAllLocked, shuffleOrder, clearDraft, loaded } = useQuanta();
+  const { toast } = useToast();
+  const filled = slots.filter((s) => s.qid).length;
+  return (
+    <>
+      <button
+        onClick={() => setAllLocked(true)}
+        disabled={!slots.some((s) => s.qid && !s.locked)}
+        title="Pin every question — re-drafts keep them all in place"
+        className="flex items-center gap-1.5 q-tag text-q-muted hover:text-q-ink transition-colors disabled:opacity-30 disabled:pointer-events-none"
+      >
+        <Pin size={12} /> Pin all
+      </button>
+      <button
+        onClick={shuffleOrder}
+        disabled={filled < 2}
+        title="Shuffle the current order — same questions, new sequence"
+        className="flex items-center gap-1.5 q-tag text-q-muted hover:text-q-ink transition-colors disabled:opacity-30 disabled:pointer-events-none"
+      >
+        <Shuffle size={12} /> Order
+      </button>
+      <button
+        onClick={() => {
+          if (filled === 0 && slots.length === 0) return;
+          clearDraft();
+          toast({ title: "Draft cleared", description: "Undo with ⌘Z brings every question back." });
+        }}
+        disabled={loaded && slots.length === 0}
+        title="Remove every question from the draft (⌘Z restores)"
+        className="flex items-center gap-1.5 q-tag text-q-muted hover:text-q-rose transition-colors disabled:opacity-30 disabled:pointer-events-none"
+      >
+        <Trash2 size={12} /> Clear
+      </button>
+    </>
+  );
+}
+
 function SortableSlot({
   id,
   children,
@@ -66,10 +108,14 @@ function SortableSlot({
 
 export function DraftPane({
   expanded = false,
+  bare = false,
 }: {
   /** workbench is expanded (paper pane minimized) — the pane is a 50/50
    *  half: the list fills the half and the copy points at the bank beside it */
   expanded?: boolean;
+  /** the summary strip is owned by the uniform workbench toolbar — the pane
+   *  itself stays head-less so the two halves share one toolbar line */
+  bare?: boolean;
 }) {
   const {
     questions,
@@ -81,9 +127,6 @@ export function DraftPane({
     toggleLock,
     clearSlot,
     moveSlot,
-    clearDraft,
-    setAllLocked,
-    shuffleOrder,
   } = useQuanta();
   const { toast } = useToast();
   /* The replace chooser is fully owned here: it can only be opened from a
@@ -164,41 +207,18 @@ export function DraftPane({
        and the live paper stay visible around it */
     <div className="relative flex flex-col min-h-0 flex-1">
       {/* summary strip — the draft at a glance, with the draft-wide actions:
-          pin everything, shuffle the order, start over. Each is one undo step. */}
-      <div className="shrink-0 px-4 py-2.5 border-b border-q-line/70 flex items-center gap-2 flex-wrap">
-        <span className="q-tag text-q-muted tabular-nums">{filled} question{filled === 1 ? "" : "s"}</span>
-        <span className="q-tag text-q-faint">·</span>
-        <span className="q-tag text-q-accent font-semibold tabular-nums">{marks} marks</span>
-        <span className="flex-1" />
-        <button
-          onClick={() => setAllLocked(true)}
-          disabled={!slots.some((s) => s.qid && !s.locked)}
-          title="Pin every question — re-drafts keep them all in place"
-          className="flex items-center gap-1.5 q-tag text-q-muted hover:text-q-ink transition-colors disabled:opacity-30 disabled:pointer-events-none"
-        >
-          <Pin size={12} /> Pin all
-        </button>
-        <button
-          onClick={shuffleOrder}
-          disabled={slots.filter((s) => s.qid).length < 2}
-          title="Shuffle the current order — same questions, new sequence"
-          className="flex items-center gap-1.5 q-tag text-q-muted hover:text-q-ink transition-colors disabled:opacity-30 disabled:pointer-events-none"
-        >
-          <Shuffle size={12} /> Order
-        </button>
-        <button
-          onClick={() => {
-            if (filled === 0 && slots.length === 0) return;
-            clearDraft();
-            toast({ title: "Draft cleared", description: "Undo with ⌘Z brings every question back." });
-          }}
-          disabled={loaded && slots.length === 0}
-          title="Remove every question from the draft (⌘Z restores)"
-          className="flex items-center gap-1.5 q-tag text-q-muted hover:text-q-rose transition-colors disabled:opacity-30 disabled:pointer-events-none"
-        >
-          <Trash2 size={12} /> Clear
-        </button>
-      </div>
+          pin everything, shuffle the order, start over. Each is one undo step.
+          In the expanded 50/50 workbench the strip is owned by the uniform
+          toolbar above both halves, so the pane stays head-less (`bare`). */}
+      {!bare && (
+        <div className="shrink-0 px-4 py-2.5 border-b border-q-line/70 flex items-center gap-2 flex-wrap">
+          <span className="q-tag text-q-muted tabular-nums">{filled} question{filled === 1 ? "" : "s"}</span>
+          <span className="q-tag text-q-faint">·</span>
+          <span className="q-tag text-q-accent font-semibold tabular-nums">{marks} marks</span>
+          <span className="flex-1" />
+          <DraftActions />
+        </div>
+      )}
 
       <div className="flex-1 min-h-0 overflow-y-auto q-scroll" style={{ overscrollBehaviorY: "contain" }}>
         <div className={`px-3 pb-6 pt-3 ${expanded ? "w-full" : ""}`}>

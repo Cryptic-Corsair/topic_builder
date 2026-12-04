@@ -212,8 +212,8 @@ export const useQuanta = create<QuantaState>((set, get) => {
     const est = estimateOf(get());
     let value = targetValue;
     if (m === "count") value = Math.max(3, Math.min(30, est.count || targetValue));
-    if (m === "marks") value = Math.max(10, Math.min(200, est.marks || targetValue));
-    if (m === "time") value = Math.max(10, Math.min(240, Math.round(est.minutes) || targetValue));
+    if (m === "marks") value = Math.max(10, Math.min(120, est.marks || targetValue));
+    if (m === "time") value = Math.max(10, Math.min(180, Math.round(est.minutes) || targetValue));
     set({ targetMode: m, targetValue: value, filters: { ...filters, count: m === "count" ? value : filters.count } });
     get().redraftUnlocked();
   },
