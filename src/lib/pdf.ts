@@ -29,6 +29,7 @@ import {
 import fontkit from "@pdf-lib/fontkit";
 import { marksWord } from "@/lib/paper-layout";
 import { normalizePaperSettings, type PaperSettings } from "@/lib/paper-settings";
+import { joinParagraphs } from "@/lib/paragraphs";
 import { isAbsolute, join, resolve } from "path";
 import type { Question, Part, SubPart, Option } from "@/lib/types";
 import registryJson from "@/lib/paper-registry.json";
@@ -648,7 +649,6 @@ function planPart(
   const figW = DOT_X1 - DOT_X0;
   const label = "label" in part && part.label ? `(${part.label})` : null;
   const figs = part.figures ?? [];
-  const paraAt = (i: number) => ((part as Part).paraBreaks ?? []).includes(i) ? PARA_GAP : 0;
 
   const raw = dropMarksLines((part.lines ?? []).map((l) => scrubStem(sanitize(l))));
   // QWC gutter marker riding the first part's first line (planQuestion flags
@@ -676,6 +676,15 @@ function planPart(
     return f.afterLine >= end;
   });
 
+  /* paragraph reflow (qp-plan.ts twin): join the source's visual lines back
+   * into true paragraphs — paraBreaks rhythm + figure-anchor splits — so this
+   * engine re-wraps them at OUR column width; sentences break at word
+   * boundaries, never in short ragged fragments left by the source column */
+  const figBreaks = figs
+    .filter((f) => f.afterLine != null && f.afterLine > 0 && f.afterLine < body.length && !leading.includes(f))
+    .map((f) => f.afterLine as number);
+  const paras = joinParagraphs(body, (part as Part).paraBreaks, figBreaks);
+
   // answer-area figures ("Sketch on the axes below", "Complete the free-body
   // diagram") ARE the part's answer space: the real booklet prints them after
   // the (N) marks line and omits the dotted rows for that part
@@ -691,20 +700,22 @@ function planPart(
       if (b) blocks.push({ ...b, run: unitId });
     }
     const firstW = Math.max(40, TEXT_RIGHT - textX);
-    const words = tokenizeBold(body[0] ?? "", false);
+    const words = tokenizeBold(paras[0]?.text ?? "", false);
     const firstLines = wrapRuns(words, fonts, BODY, firstW);
     blocks.push({
       kind: "partFirst", label, labelX, words, x: textX, w: firstW,
       h: Math.max(1, firstLines.length) * LH, run: unitId,
     });
-    for (let i = 1; i < body.length; i++) {
-      for (const f of anchored(i)) { const b = figureBlock(f, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
-      blocks.push({ ...paraBlock(body[i], textX, TEXT_RIGHT - textX, fonts, { paraPad: paraAt(i) }), run: unitId });
+    for (let p = 1; p < paras.length; p++) {
+      const para = paras[p];
+      for (const f of anchored(para.idx[0])) { const b = figureBlock(f, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
+      blocks.push({ ...paraBlock(para.text, textX, TEXT_RIGHT - textX, fonts, { paraPad: para.gap ? PARA_GAP : 0 }), run: unitId });
     }
   } else {
-    for (let i = 0; i < body.length; i++) {
-      for (const f of anchored(i)) { const b = figureBlock(f, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
-      blocks.push({ ...paraBlock(body[i], labelX, TEXT_RIGHT - labelX, fonts, { paraPad: i > 0 ? paraAt(i) : 0 }), run: unitId });
+    for (let p = 0; p < paras.length; p++) {
+      const para = paras[p];
+      for (const f of anchored(para.idx[0])) { const b = figureBlock(f, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
+      blocks.push({ ...paraBlock(para.text, labelX, TEXT_RIGHT - labelX, fonts, { paraPad: p > 0 && para.gap ? PARA_GAP : 0 }), run: unitId });
     }
   }
   // figures attached to stripped label lines, or trailing figures, stay in the head
@@ -768,7 +779,6 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
   // paragraph breaks: stem lines carry them directly; merged unlabeled parts
   // carry them on the part (line indices survive the tail-label strip)
   let paraBreaks: number[] = q.stem?.paraBreaks ?? [];
-  let stemParaAt = (i: number) => (paraBreaks.includes(i) ? PARA_GAP : 0);
 
   // C4: when the cutter left the stem empty and the text sits in a single
   // unlabeled part, that part's text becomes the question stem — the number
@@ -791,7 +801,6 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
     mergedMarks = first.marks ?? 0;
     stemFigs = [...stemFigs, ...((first as Part).figures ?? [])];
     paraBreaks = (first as Part).paraBreaks ?? [];
-    stemParaAt = (i: number) => (paraBreaks.includes(i) ? PARA_GAP : 0);
   }
 
   /* QWC asterisk: the source cutter left the gutter marker ("*15") riding the
@@ -808,7 +817,17 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
   }
   const numStr = qwc ? `*${num}` : String(num);
 
-  const stemWords = tokenizeBold(stemLines[0] ?? "", false);
+  /* stem paragraph reflow (qp-plan.ts twin): join the source's visual lines
+   * into true paragraphs — paraBreaks rhythm + figure-anchor splits — so the
+   * stem re-wraps at OUR column, never in ragged source-column fragments */
+  const stemParas = joinParagraphs(
+    stemLines,
+    paraBreaks,
+    stemFigs
+      .filter((f) => f.afterLine != null && f.afterLine > 0 && f.afterLine < stemLines.length)
+      .map((f) => f.afterLine as number),
+  );
+  const stemWords = tokenizeBold(stemParas[0]?.text ?? "", false);
   const stemFirstLines = Math.max(1, wrapRuns(stemWords, fonts, BODY, stemW).length);
   const atomic = q.type === "mcq" || merge;
   const placedFigs = new Set<object>();
@@ -837,13 +856,23 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
       blocks.push({ kind: "intro", words: tokenizeBold(`**${stemLines[0]}**`, true), h: LH });
     }
     /* context paragraphs sit on the FULL text column (real: x 42.5, wrap to
-     * 549–555.8 — hugging the frame, wider than question text) */
-    for (let i = hasIntro ? 1 : 0; i < qLineIdx; i++) {
-      for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
+     * 549–555.8 — hugging the frame, wider than question text) — joined and
+     * re-wrapped like every other paragraph (indices shift by the intro slice) */
+    const ctxStart = hasIntro ? 1 : 0;
+    const ctxLines = stemLines.slice(ctxStart, qLineIdx);
+    const ctxParas = joinParagraphs(
+      ctxLines,
+      paraBreaks.filter((b) => b > ctxStart && b < qLineIdx).map((b) => b - ctxStart),
+      stemFigs
+        .filter((f) => f.afterLine != null && f.afterLine > ctxStart && f.afterLine < qLineIdx)
+        .map((f) => (f.afterLine as number) - ctxStart),
+    );
+    for (const para of ctxParas) {
+      for (const f of stemFigs.filter((ff) => ff.afterLine === para.idx[0] + ctxStart)) {
         const b = figureBlock(f, assets, rects, figW, 430);
         if (b) blocks.push({ ...b, glueNext: true });
       }
-      blocks.push(paraBlock(stemLines[i], NUM_X, CONTEXT_RIGHT - NUM_X, fonts, { paraPad: stemParaAt(i) }));
+      blocks.push(paraBlock(para.text, NUM_X, CONTEXT_RIGHT - NUM_X, fonts, { paraPad: para.gap ? PARA_GAP : 0 }));
     }
     /* figures anchored to the question line sit between the context and it */
     for (const f of stemFigs.filter((ff) => ff.afterLine === qLineIdx)) {
@@ -878,13 +907,14 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
         if (b) blocks.unshift({ ...b, glueNext: !atomic });
       }
     }
-    for (let i = 1; i < stemLines.length; i++) {
-      for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
+    for (let p = 1; p < stemParas.length; p++) {
+      const para = stemParas[p];
+      for (const f of stemFigs.filter((ff) => ff.afterLine === para.idx[0])) {
         placedFigs.add(f);
         const b = figureBlock(f, assets, rects, figW, 430);
         if (b) blocks.push({ ...b, glueNext: !atomic });
       }
-      blocks.push(paraBlock(stemLines[i], stemWrap, TEXT_RIGHT - stemWrap, fonts, { paraPad: stemParaAt(i) }));
+      blocks.push(paraBlock(para.text, stemWrap, TEXT_RIGHT - stemWrap, fonts, { paraPad: para.gap ? PARA_GAP : 0 }));
     }
     // figures anchored past the body — their anchor line was a stripped tail
     // label (2024-oct Q11: the scaled-drawing grid anchored before the
