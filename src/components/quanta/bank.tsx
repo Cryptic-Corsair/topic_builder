@@ -11,7 +11,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuanta, matches } from "@/lib/store";
 import type { Filters, Question } from "@/lib/types";
 import { QuestionBody } from "@/components/quanta/slot-card";
-import { Check, Library, ListChecks, PenLine, PencilRuler, Search, X, ChevronDown, ChevronRight } from "lucide-react";
+import { Check, Library, ListChecks, PanelLeftClose, PanelLeftOpen, PenLine, PencilRuler, Search, ChevronDown, ChevronRight } from "lucide-react";
 import { lockGuards } from "@/lib/lock";
 
 const MONTH_ABBR: Record<string, string> = {
@@ -287,7 +287,7 @@ export function QuestionBank({
                 onClick={() => setSessionsOpen((v) => !v)}
                 aria-expanded={sessionsOpen}
                 aria-controls="bank-sessions-folder"
-                className="sticky top-0 z-30 self-start w-full h-11 flex items-center gap-2.5 px-3 text-left rounded-lg bg-q-panel/90 hover:bg-q-panel2 transition-colors duration-150 backdrop-blur-sm"
+                className="sticky top-0 z-30 self-start w-full h-11 flex items-center gap-2.5 px-3 text-left rounded-lg bg-q-panel hover:bg-q-panel2 transition-colors duration-150"
               >
                 {sessionsOpen ? (
                   <ChevronDown size={15} className="shrink-0 text-q-faint transition-transform duration-300 ease-out" />
@@ -330,7 +330,7 @@ export function QuestionBank({
                             onClick={() => toggleGroup(group.key)}
                             aria-expanded={isExpanded}
                             aria-controls={sectionId}
-                            className="sticky top-0 z-20 self-start w-full h-11 flex items-center gap-2.5 px-3 text-left rounded-lg bg-q-panel/90 hover:bg-q-panel2 transition-colors duration-150 backdrop-blur-sm"
+                            className="sticky top-0 z-20 self-start w-full h-11 flex items-center gap-2.5 px-3 text-left rounded-lg bg-q-panel hover:bg-q-panel2 transition-colors duration-150"
                           >
                             {isExpanded ? (
                               <ChevronDown size={15} className="shrink-0 text-q-faint transition-transform duration-300 ease-out" />
@@ -436,10 +436,10 @@ export function QuestionBank({
                 </div>
                 <button
                   onClick={onClose}
-                  title="Minimize question bank"
-                  className="p-1.5 rounded-md text-q-faint hover:text-q-ink hover:bg-q-panel2 transition-colors shrink-0"
+                  title="Minimize question bank — the paper takes the room"
+                  className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors shrink-0"
                 >
-                  <X size={14} />
+                  <PanelLeftClose size={15} />
                 </button>
               </div>
               <div className="relative mt-3">
@@ -466,16 +466,16 @@ export function QuestionBank({
   const body = (
     <>
       <div className="shrink-0 px-4 pt-4 pb-3.5 border-b border-q-line/70">
-        {/* workstation tabs — the bank and the paper-under-construction share
-            one column, so every control sits in one place */}
-        <div className="flex items-center gap-2">
-          <div className="flex items-center rounded-lg border border-q-line bg-q-panel2/50 p-0.5 flex-1 min-w-0 q-shadow-sm">
+          {/* workstation — boxed compact grid: the bank and the paper-under-
+              construction are two crisp boxes, minimize sits beside them */}
+        <div className="flex items-center gap-1.5">
+          <div className="grid grid-cols-2 gap-1.5 flex-1 min-w-0">
             <button
               onClick={() => setTab("bank")}
               aria-pressed={tab === "bank"}
               title="Browse the question bank"
-              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-all min-w-0 ${
-                tab === "bank" ? "q-on" : "text-q-muted hover:text-q-ink"
+              className={`flex items-center justify-center gap-1.5 h-9 rounded-lg border text-[12.5px] font-medium transition-all min-w-0 ${
+                tab === "bank" ? "q-on" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong"
               }`}
             >
               <Library size={13} className="shrink-0" />
@@ -486,8 +486,8 @@ export function QuestionBank({
               onClick={() => setTab("draft")}
               aria-pressed={tab === "draft"}
               title="The paper under construction — reorder, replace, lock"
-              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-all min-w-0 ${
-                tab === "draft" ? "q-on" : "text-q-muted hover:text-q-ink"
+              className={`flex items-center justify-center gap-1.5 h-9 rounded-lg border text-[12.5px] font-medium transition-all min-w-0 ${
+                tab === "draft" ? "q-on" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong"
               }`}
             >
               <PencilRuler size={13} className="shrink-0" />
@@ -503,10 +503,11 @@ export function QuestionBank({
           </div>
           <button
             onClick={onClose}
-            title="Minimize question bank"
-            className="p-1.5 rounded-md text-q-faint hover:text-q-ink hover:bg-q-panel2 transition-colors shrink-0"
+            title="Minimize question bank — the paper takes the room"
+            aria-label="Minimize question bank"
+            className="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors shrink-0"
           >
-            <X size={14} />
+            <PanelLeftClose size={15} />
           </button>
         </div>
         {tab === "bank" && (
@@ -543,7 +544,7 @@ export function QuestionBank({
   );
 }
 
-/** Slim strip shown in place of the bank when it is closed. */
+/** Slim strip shown in place of the bank when it is minimized. */
 export function BankStrip({ onOpen, locked = false }: { onOpen: () => void; locked?: boolean }) {
   const { questions, filters } = useQuanta();
   const pool = useMemo(() => questions.filter((q) => matches(q, filters)).length, [questions, filters]);
@@ -552,14 +553,14 @@ export function BankStrip({ onOpen, locked = false }: { onOpen: () => void; lock
     <div className="hidden lg:flex flex-col w-[46px] shrink-0 border-r border-q-line bg-q-panel items-center pt-3">
       <button
         onClick={locked ? undefined : onOpen}
-        title={locked ? "Read-only in preview" : "Open question bank"}
+        title={locked ? "Read-only in preview" : "Expand question bank"}
         className={`p-2 rounded-lg text-q-faint hover:text-q-ink hover:bg-q-panel2 transition-colors ${idle} ${locked ? "hover:text-q-faint hover:bg-transparent" : ""}`}
       >
-        <Library size={16} />
+        <PanelLeftOpen size={16} />
       </button>
       <button
         onClick={locked ? undefined : onOpen}
-        title={locked ? "Read-only in preview" : "Open question bank"}
+        title={locked ? "Read-only in preview" : "Expand question bank"}
         className={`q-label mt-2 text-q-faint hover:text-q-muted transition-colors ${idle} ${locked ? "hover:text-q-faint" : ""}`}
         style={{ writingMode: "vertical-rl" }}
       >

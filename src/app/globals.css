@@ -55,6 +55,33 @@
   --q-rose: #ea6a5c;
 }
 
+/* ── gradbound theme — "the study desk at night": warm espresso leather,
+   cream ink, and an antique-gold accent. Palette lifted from the
+   gradbound.vercel.app design system (hsl 35–40° warm browns, gold primary,
+   Poppins everywhere). Panels keep a whisper of lamplight on their top edge. ── */
+.theme-grad {
+  color-scheme: dark;
+  --q-bg: #393022;        /* hsl(35 25% 18%) — leather background */
+  --q-bg-2: #30281d;
+  --q-panel: #433b2d;     /* hsl(38 20% 22%) — card leather */
+  --q-panel-2: #514838;   /* hsl(38 18% 27%) — raised card */
+  --q-line: #5a503f;      /* hsl(38 18% 30%) */
+  --q-line-strong: #74664e;
+  --q-ink: #ede8de;       /* hsl(40 30% 90%) — cream */
+  --q-muted: #bcad8f;     /* hsl(40 25% 65%) */
+  --q-faint: #938362;
+  --q-accent: #d9bf8c;    /* hsl(40 50% 70%) — antique gold */
+  --q-accent-strong: #e6d1a8;
+  --q-accent-soft: #56482e; /* warm bronze wash for selected states */
+  --q-accent-fg: #2a2115; /* espresso text on gold */
+  --q-accent-ring: rgba(217, 191, 140, 0.42);
+  --q-amber: #d9a45c;
+  --q-amber-soft: #3b3020;
+  --q-amber-line: #5f4e28;
+  --q-green: #4db391;     /* hsl(160 40% 50%) — gradbound's grade green */
+  --q-rose: #cc5933;      /* hsl(15 60% 50%) — gradbound's destructive */
+}
+
 @theme inline {
   --color-q-bg: var(--q-bg);
   --color-q-bg2: var(--q-bg-2);
@@ -323,6 +350,91 @@ button:focus-visible,
 }
 .theme-dark .q-lift:hover {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -16px rgba(0, 0, 0, 0.55);
+}
+
+/* ── gradbound theme adjustments ───────────────────────────────── */
+
+/* lamplight on leather: one warm gold key light above, a faint ember fill
+   at the edge, and a soft floor shadow that grounds the workspace */
+.theme-grad body {
+  /* Poppins carries the whole UI in this theme — labels, tags, everything */
+  --font-plex: var(--font-poppins);
+  --font-qmono: var(--font-poppins);
+  background:
+    radial-gradient(1100px 460px at 20% -10%, rgba(217, 191, 140, 0.10), transparent 62%),
+    radial-gradient(900px 420px at 92% -6%, rgba(204, 89, 51, 0.05), transparent 58%),
+    radial-gradient(1200px 640px at 50% 122%, rgba(0, 0, 0, 0.30), transparent 66%),
+    var(--q-bg);
+  background-attachment: fixed;
+}
+
+.theme-grad .q-panel,
+.theme-grad .bg-q-panel {
+  background-image: linear-gradient(
+    180deg,
+    rgba(237, 232, 222, 0.045),
+    rgba(237, 232, 222, 0.015) 30%,
+    rgba(237, 232, 222, 0) 60%
+  );
+}
+
+/* navbar — deep espresso with a gold hairline instead of the navy sheen */
+.theme-grad .q-navbar {
+  background: linear-gradient(180deg, #2a2115, #1d1710 82%, #171208);
+  box-shadow: 0 1px 0 rgba(217, 191, 140, 0.18);
+}
+
+.theme-grad .q-scroll::-webkit-scrollbar-thumb {
+  background: rgba(237, 232, 222, 0.16);
+  border-radius: 8px;
+  border: 2.5px solid transparent;
+  background-clip: content-box;
+}
+.theme-grad .q-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(237, 232, 222, 0.30);
+  background-clip: content-box;
+  border: 2.5px solid transparent;
+}
+
+.theme-grad .q-shadow-sm {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 1px 1px rgba(0, 0, 0, 0.22);
+}
+.theme-grad .q-shadow-md {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 10px 26px -14px rgba(0, 0, 0, 0.52);
+}
+.theme-grad .q-lift:hover {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 12px 30px -16px rgba(0, 0, 0, 0.58);
+}
+
+.theme-grad ::selection {
+  background: rgba(217, 191, 140, 0.85);
+  color: #2a2115;
+}
+
+.theme-grad .q-skeleton {
+  background-image: linear-gradient(
+    100deg,
+    rgba(237, 232, 222, 0.05) 30%,
+    rgba(237, 232, 222, 0.14) 50%,
+    rgba(237, 232, 222, 0.05) 70%
+  );
+}
+
+/* the navbar's Export action follows the theme's primary: white in daylight,
+   white in midnight, antique gold with espresso ink in gradbound */
+.q-export-btn {
+  background: #ffffff;
+  color: #201e19;
+}
+.q-export-btn:hover {
+  background: #e6e4dd;
+}
+.theme-grad .q-export-btn {
+  background: var(--q-accent);
+  color: var(--q-accent-fg);
+}
+.theme-grad .q-export-btn:hover {
+  background: var(--q-accent-strong);
 }
 
 /* ── preview skeleton + warm indicator ──────────────────────────── */
