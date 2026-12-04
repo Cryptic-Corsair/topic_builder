@@ -3,47 +3,51 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Light theme — pure monochrome: shades of white and black (zinc scale).
-   The accent IS black: primary buttons, selected cells and active toggles
-   render near-black, the way Vercel's console does. */
+/* Light theme — "warm desk": paper-warm neutrals (never pure grey) with a
+   single refined royal-blue accent. Ink stays nearly-black for text; the
+   accent carries every interactive state — selected cells, tabs, links,
+   the primary actions — so black is never a colour, only text. */
 :root {
-  --q-bg: #fafafa;
-  --q-bg-2: #f4f4f5;
+  --q-bg: #f7f6f2;
+  --q-bg-2: #f0eee8;
   --q-panel: #ffffff;
-  --q-panel-2: #f4f4f5;
-  --q-line: #e4e4e7;
-  --q-line-strong: #d4d4d8;
-  --q-ink: #09090b;
-  --q-muted: #52525b;
-  --q-faint: #8e8e96;
-  --q-accent: #09090b;
-  --q-accent-strong: #27272a;
-  --q-accent-soft: #f4f4f5;
+  --q-panel-2: #f4f3ee;
+  --q-line: #e7e4db;
+  --q-line-strong: #d4d0c4;
+  --q-ink: #201e19;
+  --q-muted: #6e6a5f;
+  --q-faint: #9a958a;
+  --q-accent: #3050c8;
+  --q-accent-strong: #2643ab;
+  --q-accent-soft: #eef2fd;
   --q-accent-fg: #ffffff;
-  --q-amber: #92610a;
-  --q-amber-soft: #fdf6e7;
-  --q-amber-line: #ecdfc0;
-  --q-green: #1a7f4e;
+  --q-accent-ring: rgba(48, 80, 200, 0.30);
+  --q-amber: #96660a;
+  --q-amber-soft: #fbf3e2;
+  --q-amber-line: #eadec2;
+  --q-green: #177c4c;
   --q-rose: #b42318;
 }
 
 /* ── dark theme — "midnight slate": a comfortable blue-graded dark with
-   ambient light instead of flat black. The accent inverts to a cool white. ── */
+   ambient light instead of flat black. The accent becomes periwinkle —
+   readable as text, light enough to carry solid chips with deep-navy ink. ── */
 .theme-dark {
   color-scheme: dark;
-  --q-bg: #0b0e15;
-  --q-bg-2: #070910;
-  --q-panel: #121623;
-  --q-panel-2: #1a2030;
-  --q-line: #252c3d;
-  --q-line-strong: #37405a;
-  --q-ink: #e9ecf6;
-  --q-muted: #9aa2b8;
-  --q-faint: #6c7490;
-  --q-accent: #e9ecf6;
-  --q-accent-strong: #f8faff;
-  --q-accent-soft: #1f2637;
-  --q-accent-fg: #0b0e15;
+  --q-bg: #0d1017;
+  --q-bg-2: #090b11;
+  --q-panel: #141926;
+  --q-panel-2: #1c2333;
+  --q-line: #272f44;
+  --q-line-strong: #3a4460;
+  --q-ink: #e8ebf4;
+  --q-muted: #9aa3ba;
+  --q-faint: #6e7893;
+  --q-accent: #97b1ff;
+  --q-accent-strong: #b7c7ff;
+  --q-accent-soft: #202b49;
+  --q-accent-fg: #0c1326;
+  --q-accent-ring: rgba(151, 177, 255, 0.38);
   --q-amber: #d9a45c;
   --q-amber-soft: #2c2718;
   --q-amber-line: #4e4224;
@@ -65,6 +69,7 @@
   --color-q-accentstrong: var(--q-accent-strong);
   --color-q-accentsoft: var(--q-accent-soft);
   --color-q-accentfg: var(--q-accent-fg);
+  --color-q-accentring: var(--q-accent-ring);
   --color-q-amber: var(--q-amber);
   --color-q-ambersoft: var(--q-amber-soft);
   --color-q-amberline: var(--q-amber-line);
@@ -126,7 +131,7 @@ body {
   }
 }
 .q-scroll::-webkit-scrollbar-thumb {
-  background: rgba(9, 9, 11, 0.15);
+  background: rgba(32, 30, 25, 0.16);
   border-radius: 8px;
   border: 2.5px solid transparent;
   background-clip: content-box;
@@ -161,11 +166,11 @@ body {
 
 /* ── UI refresh (v2) ───────────────────────────────────────────── */
 
-/* soft workspace backdrop: a whisper of neutral depth, monochrome */
+/* soft workspace backdrop: a whisper of warm depth behind the panels */
 body {
   background:
-    radial-gradient(1100px 320px at 18% -8%, rgba(9, 9, 11, 0.035), transparent 62%),
-    radial-gradient(900px 300px at 96% -6%, rgba(9, 9, 11, 0.025), transparent 60%),
+    radial-gradient(1100px 320px at 18% -8%, rgba(32, 30, 25, 0.032), transparent 62%),
+    radial-gradient(900px 300px at 96% -6%, rgba(48, 80, 200, 0.022), transparent 60%),
     var(--q-bg);
   background-attachment: fixed;
 }
@@ -194,16 +199,24 @@ body {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 12px 30px -16px rgba(0, 0, 0, 0.22);
 }
 
+/* selected cell / active tab — the ONE quiet selected treatment: a soft
+   accent wash, accent text, an inset accent ring. No solid-black blocks. */
+.q-on {
+  background: var(--q-accent-soft);
+  color: var(--q-accent);
+  box-shadow: inset 0 0 0 1px var(--q-accent-ring);
+}
+
 /* buttons and interactive rows: consistent focus ring */
 button:focus-visible,
 [role="button"]:focus-visible {
-  outline: 2px solid rgba(9, 9, 11, 0.5);
+  outline: 2px solid var(--q-accent-ring);
   outline-offset: 1.5px;
   border-radius: 8px;
 }
 .theme-dark button:focus-visible,
 .theme-dark [role="button"]:focus-visible {
-  outline-color: rgba(255, 255, 255, 0.55);
+  outline-color: var(--q-accent-ring);
 }
 
 /* primary accent button sheen */
@@ -238,7 +251,7 @@ button:focus-visible,
   background-clip: content-box;
 }
 .q-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(9, 9, 11, 0.28);
+  background: rgba(32, 30, 25, 0.30);
   background-clip: content-box;
   border: 2.5px solid transparent;
 }
@@ -280,10 +293,10 @@ button:focus-visible,
   );
 }
 
-/* top navbar — black in light; in dark it joins the graded space with a
+/* top navbar — warm ink in light; in dark it joins the graded space with a
    faint navy sheen instead of sitting as a hole of pure black */
 .q-navbar {
-  background: #09090b;
+  background: #191712;
 }
 .theme-dark .q-navbar {
   background: linear-gradient(180deg, #151a29, #0d1119 82%, #0b0e15);
@@ -348,13 +361,13 @@ button:focus-visible,
   animation: q-warm 1.4s ease-in-out infinite;
 }
 
-/* selection follows the grade: ink-on-light in light, cool white in dark */
+/* selection follows the accent: deep blue in light, periwinkle in dark */
 ::selection {
-  background: rgba(9, 9, 11, 0.86);
+  background: rgba(48, 80, 200, 0.85);
   color: #ffffff;
 }
 .theme-dark ::selection {
-  background: rgba(233, 236, 246, 0.24);
+  background: rgba(151, 177, 255, 0.28);
   color: inherit;
 }
 

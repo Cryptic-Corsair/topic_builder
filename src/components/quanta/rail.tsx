@@ -13,12 +13,11 @@ import {
   type TargetMode,
 } from "@/lib/assemble";
 import { Slider } from "@/components/ui/slider";
-import { RotateCcw, Shuffle, PanelLeftClose, PanelLeftOpen, Pin, Trash2, UnfoldHorizontal, FoldHorizontal } from "lucide-react";
+import { Shuffle, PanelLeftClose, PanelLeftOpen, UnfoldHorizontal, FoldHorizontal } from "lucide-react";
 import { shortSession } from "@/components/quanta/bank";
 import { useBranding, DEFAULT_PAPER_SETTINGS, PAPER_ACCENTS, type PaperSettings, type PaperFontFace, type CoverStyle, type PaperAccent } from "@/lib/branding-store";
 import { useShallow } from "zustand/react/shallow";
 import { lockGuards } from "@/lib/lock";
-import { useToast } from "@/hooks/use-toast";
 
 const DIFFS: { key: Difficulty; label: string; dot: string }[] = [
   { key: "easy", label: "Easy", dot: "bg-q-green" },
@@ -75,11 +74,9 @@ function cellBorders(i: number, cols: number, total: number): string {
 }
 
 /** Shared classes for every cell inside a joined block — flat by default,
- *  ink-black when selected. */
+ *  quiet accent wash when selected (never a solid black block). */
 function cellState(on: boolean): string {
-  return on
-    ? "bg-q-accent text-q-accentfg"
-    : "bg-q-panel text-q-muted hover:bg-q-panel2 hover:text-q-ink";
+  return on ? "q-on" : "bg-q-panel text-q-muted hover:bg-q-panel2 hover:text-q-ink";
 }
 
 /* ── Paper studio primitives — compact, dense, consistent with the rail ── */
@@ -210,12 +207,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
     spread,
     setSpread,
     shuffle,
-    slots,
-    setAllLocked,
-    shuffleOrder,
-    clearDraft,
   } = useQuanta();
-  const { toast } = useToast();
 
   /** Customize your paper — the Paper studio's full surface: typography,
    *  front page, modules, institution details, end matter, accent. Every
@@ -443,7 +435,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                       className={"col-span-2 flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] font-medium transition-colors border-b border-q-line " + cellState(!sessionActive)}
                     >
                       <span>All</span>
-                      <span className={"q-tag tabular-nums " + (!sessionActive ? "text-q-accentfg/70" : "text-q-faint")}>{shownTotal}</span>
+                      <span className={"q-tag tabular-nums " + (!sessionActive ? "text-q-accent/70" : "text-q-faint")}>{shownTotal}</span>
                     </button>
                     {shownSessions.map(([key, s], i) => {
                       const on = filters.sessions.includes(key);
@@ -456,7 +448,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                             cellBorders(i, 2, shownSessions.length) + " border-q-line " + cellState(on)}
                         >
                           <span className="truncate">{shortSession(s.label)}</span>
-                          <span className={"q-tag tabular-nums " + (on ? "text-q-accentfg/70" : "text-q-faint")}>{s.n}</span>
+                          <span className={"q-tag tabular-nums " + (on ? "text-q-accent/70" : "text-q-faint")}>{s.n}</span>
                         </button>
                       );
                     })}
@@ -509,7 +501,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                 className={"w-full flex items-center justify-between gap-1.5 px-2.5 h-[28px] rounded-md border text-[11.5px] font-medium transition-colors mb-1.5 border-q-line " + cellState(!topicsActive)}
               >
                 <span>All topics</span>
-                <span className={"q-tag tabular-nums " + (!topicsActive ? "text-q-accentfg/70" : "text-q-faint")}>{allTopicsTotal}</span>
+                <span className={"q-tag tabular-nums " + (!topicsActive ? "text-q-accent/70" : "text-q-faint")}>{allTopicsTotal}</span>
               </button>
               <div className="flex flex-col">
                 {topics.map((t) => {
@@ -547,22 +539,21 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               <SectionLabel right={diffActive ? <span className="q-tag text-q-accent">filtered</span> : undefined}>
                 Difficulty
               </SectionLabel>
-              <div className="grid grid-cols-3 rounded-md border border-q-line overflow-hidden">
-                {DIFFS.map((d, i) => {
+              <div className="flex flex-wrap gap-1.5">
+                {DIFFS.map((d) => {
                   const on = filters.difficulty.includes(d.key);
                   return (
                     <button
                       key={d.key}
                       onClick={() => toggleDifficulty(d.key)}
                       aria-pressed={on}
-                      className={"flex flex-col items-center justify-center gap-1 h-[44px] transition-colors " +
-                        cellBorders(i, 3, DIFFS.length) + " border-q-line " + cellState(on)}
+                      className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-colors " +
+                        (on ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
+                      title={`${d.label} — ${diffCounts.get(d.key) ?? 0} questions`}
                     >
-                      <span className="flex items-center gap-1.5">
-                        <span className={"q-dot " + d.dot + (on ? "" : " opacity-50")} />
-                        <span className="text-[11px] font-medium">{d.label}</span>
-                      </span>
-                      <span className={"q-tag " + (on ? "text-q-accentfg/70" : "text-q-faint")}>{diffCounts.get(d.key) ?? 0}</span>
+                      <span className={"q-dot " + d.dot + (on ? "" : " opacity-60")} />
+                      {d.label}
+                      <span className={"q-tag font-normal " + (on ? "text-q-accent/70" : "text-q-faint")}>{diffCounts.get(d.key) ?? 0}</span>
                     </button>
                   );
                 })}
@@ -573,7 +564,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               <SectionLabel right={typeActive ? <span className="q-tag text-q-accent">filtered</span> : undefined}>
                 Question type
               </SectionLabel>
-              <div className="flex rounded-md border border-q-line overflow-hidden divide-x divide-q-line">
+              <div className="flex flex-wrap gap-1.5">
                 {TYPES.map((t) => {
                   const on = filters.types.length === 1 && filters.types[0] === t.key;
                   return (
@@ -581,10 +572,11 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                       key={t.key}
                       onClick={() => (on ? clearTypes() : setTypes([t.key]))}
                       aria-pressed={on}
-                      className={"flex-1 flex items-center justify-center gap-2 h-[30px] text-[11.5px] font-medium transition-colors " + cellState(on)}
+                      className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-colors " +
+                        (on ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
                     >
                       {t.label}
-                      <span className={"q-tag font-normal " + (on ? "text-q-accentfg/70" : "text-q-faint")}>{typeCounts.get(t.key) ?? 0}</span>
+                      <span className={"q-tag font-normal " + (on ? "text-q-accent/70" : "text-q-faint")}>{typeCounts.get(t.key) ?? 0}</span>
                     </button>
                   );
                 })}
@@ -592,10 +584,11 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                 <button
                   onClick={clearTypes}
                   aria-pressed={!typeActive}
-                  className={"flex-1 flex items-center justify-center gap-2 h-[30px] text-[11.5px] font-medium transition-colors " + cellState(!typeActive)}
+                  className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-colors " +
+                    (!typeActive ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
                 >
                   Both
-                  <span className={"q-tag font-normal " + (!typeActive ? "text-q-accentfg/70" : "text-q-faint")}>
+                  <span className={"q-tag font-normal " + (!typeActive ? "text-q-accent/70" : "text-q-faint")}>
                     {(typeCounts.get("mcq") ?? 0) + (typeCounts.get("written") ?? 0)}
                   </span>
                 </button>
@@ -603,11 +596,20 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
             </div>
           </section>
 
-          <section className="py-3.5 border-b border-q-line">
-            <div className="flex items-center justify-between mb-3">
-              <div className="q-label">Paper composition</div>
-              <span className="q-tag text-q-faint">{STRATEGIES.find((s) => s.key === strategy)?.label}</span>
-            </div>
+          {/* Compose — the shuffle engine's controls. Collapsed by default:
+              the summary carries the live strategy/target so the rail stays
+              calm, and the settings open only when the user wants them. */}
+          <details className="group py-3.5 border-b border-q-line">
+            <summary className="cursor-pointer list-none flex items-center justify-between gap-3">
+              <span>
+                <span className="block text-[12.5px] font-semibold text-q-ink">Compose the paper</span>
+                <span className="block q-tag text-q-faint mt-0.5">
+                  {STRATEGIES.find((s) => s.key === strategy)?.label} · target {targetValue} {range.unit}
+                </span>
+              </span>
+              <span className="text-q-muted text-lg leading-none transition-transform duration-200 group-open:rotate-45">+</span>
+            </summary>
+            <div className="pt-3">
 
             <div className="grid grid-cols-2 rounded-md border border-q-line overflow-hidden">
               {STRATEGIES.map((s: { key: Strategy; label: string; hint: string }, i) => {
@@ -723,7 +725,8 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                 </>
               )}
             </div>
-          </section>
+            </div>
+          </details>
 
           {/* ── Paper studio — the paper itself, extensively: typography,
               front page, modules, institution, end matter, accent. Lives in
@@ -885,53 +888,6 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               </div>
             </div>
           </details>
-
-          {/* draft tools — direct manipulation over what is already in the
-              paper: pin everything, shuffle the order, start over. Each is
-              one undo step, so experimenting is safe. */}
-          <section className="py-3.5 border-b border-q-line">
-            <div className="flex items-center justify-between mb-2.5">
-              <div className="q-label">Draft tools</div>
-              <span className="q-tag text-q-faint tabular-nums">
-                {slots.filter((s) => s.qid).length}/{slots.length}
-              </span>
-            </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              <button
-                onClick={() => setAllLocked(true)}
-                disabled={!slots.some((s) => s.qid && !s.locked)}
-                title="Pin every question — re-drafts keep them all in place"
-                className="flex flex-col items-center justify-center gap-1 h-[46px] rounded-md border border-q-line text-[10.5px] font-medium transition-colors text-q-muted hover:text-q-ink hover:bg-q-panel2 disabled:opacity-35 disabled:pointer-events-none"
-              >
-                <Pin size={12} />
-                Pin all
-              </button>
-              <button
-                onClick={shuffleOrder}
-                disabled={slots.filter((s) => s.qid).length < 2}
-                title="Shuffle the current order — same questions, new sequence"
-                className="flex flex-col items-center justify-center gap-1 h-[46px] rounded-md border border-q-line text-[10.5px] font-medium transition-colors text-q-muted hover:text-q-ink hover:bg-q-panel2 disabled:opacity-35 disabled:pointer-events-none"
-              >
-                <Shuffle size={12} />
-                Order
-              </button>
-              <button
-                onClick={() => {
-                  clearDraft();
-                  toast({ title: "Draft cleared", description: "Undo with ⌘Z brings every question back." });
-                }}
-                disabled={slots.length === 0}
-                title="Remove every question from the draft (⌘Z restores)"
-                className="flex flex-col items-center justify-center gap-1 h-[46px] rounded-md border border-q-line text-[10.5px] font-medium transition-colors text-q-muted hover:text-q-rose hover:bg-q-panel2 disabled:opacity-35 disabled:pointer-events-none"
-              >
-                <Trash2 size={12} />
-                Clear
-              </button>
-            </div>
-            <div className="q-tag text-q-faint leading-relaxed mt-2">
-              Pinned questions hold their position through “Shuffle &amp; build”.
-            </div>
-          </section>
         </div>
 
         <div className="sticky bottom-0 z-20 mt-auto px-3.5 pt-3 pb-3.5 border-t border-q-line bg-q-panel/95 backdrop-blur-sm">

@@ -3,7 +3,7 @@
 import { Fragment, useState } from "react";
 import type { Question, Figure, Part, SubPart, Slot, MsRow } from "@/lib/types";
 import { isLabelLine } from "@/lib/paper-text";
-import { Pin, PinOff, RefreshCw, X, Eye, EyeOff, GripVertical, Plus, ChevronUp, ChevronDown, Replace } from "lucide-react";
+import { Pin, PinOff, RefreshCw, X, Eye, EyeOff, GripVertical, Shuffle, ChevronUp, ChevronDown, Replace } from "lucide-react";
 
 const DIFF_DOT: Record<string, string> = {
   easy: "bg-q-green",
@@ -434,20 +434,29 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
 
   if (!q) {
     return (
-      <div className="q-swap-in rounded-xl border border-dashed border-q-line-strong bg-q-panel/60 px-5 py-5 flex items-center justify-between">
+      <div className="q-swap-in rounded-xl border border-dashed border-q-line-strong bg-q-panel/60 px-5 py-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 text-q-faint">
           <span className="q-numchip border border-q-line bg-q-panel2 text-q-muted">{displayNum}</span>
-          <span className="text-[12.5px]">Empty slot — pick a question</span>
+          <span className="text-[12.5px]">Empty slot</span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {onReplace && (
-            <button onClick={onReplace} className="flex items-center gap-1.5 q-tag text-q-accent hover:text-q-accentstrong transition-colors">
-              <Replace size={12} /> choose
+            <button
+              onClick={onReplace}
+              title="Pick the question for this slot — any topic, searchable"
+              className="flex items-center gap-1.5 h-8 px-3 rounded-md border border-q-line bg-q-panel text-[12px] font-medium text-q-ink hover:border-q-linestrong transition-colors"
+            >
+              <Replace size={12} className="text-q-accent" /> Choose
             </button>
           )}
           {swappable && (
-            <button onClick={onFill} className="flex items-center gap-1.5 q-tag text-q-accent hover:text-q-accentstrong transition-colors">
-              <Plus size={12} /> fill
+            <button
+              onClick={onFill}
+              title="Drop in a random unused question from the current filters"
+              aria-label="Fill with a random question"
+              className="w-8 h-8 flex items-center justify-center rounded-md border border-q-line text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors"
+            >
+              <Shuffle size={12} />
             </button>
           )}
         </div>
@@ -479,6 +488,9 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
         <span className={`q-dot ${DIFF_DOT[q.difficulty]} ml-0.5`} title={`${DIFF_LABEL[q.difficulty]}${q.difficultyNote ? ` — ${q.difficultyNote}` : ""}`} />
         <span className="q-tag text-q-faint hidden md:inline truncate max-w-[220px]">{q.topic}</span>
         <div className="flex-1" />
+        <span className="q-tag text-q-muted shrink-0" title={`${marks} mark${marks > 1 ? "s" : ""}`}>
+          {marks} mark{marks > 1 ? "s" : ""}
+        </span>
         {/* always-visible nudges — reorder must be discoverable without
             hunting for the drag grip; disabled pins at the paper's ends */}
         <div className="flex items-center rounded-md border border-q-line overflow-hidden">
@@ -500,12 +512,6 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
             <ChevronDown size={13} />
           </button>
         </div>
-        <span
-          className="q-tag text-q-muted border border-q-line bg-q-panel2 rounded-full px-2.5 py-1"
-          title={`${marks} mark${marks > 1 ? "s" : ""}`}
-        >
-          {marks} mark{marks > 1 ? "s" : ""}
-        </span>
         {/* controls */}
         <div className="q-hover-controls flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
           {onReplace && (
