@@ -350,9 +350,12 @@ export function planQwcHtml(text: string): { intro: string; ics: Array<{ num: st
   return { intro, ics };
 }
 
-/** answer-row label detection ("F =", "R1 =", "θ = N") — pdf.ts isLabelLine */
+/** answer-row label detection ("F =", "R1 =", "θ = N", "Viscosity = Pa s") —
+ *  pdf.ts isLabelLine. The unit group admits ONE internal space so compound
+ *  units ("Pa s", "kg m") match; digits still exclude value lines
+ *  ("L = 1.60 m"), keeping the detection tight. */
 export function isLabelLine(s: string): { label: string; unit: string } | null {
-  const m = s.trim().match(/^([A-Za-z0-9 ()\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6})?\s*$/);
+  const m = s.trim().match(/^([A-Za-z0-9 ()\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
   if (!m) return null;
   const label = m[1].trim();
   if (!label || !/[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$/.test(label)) return null;

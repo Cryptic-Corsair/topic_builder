@@ -538,7 +538,7 @@ def _text_coverage(key: str, records: List[dict], qp_path: str) -> dict:
     """Every content row of the QP (between Q1 and the last anchor) must
     appear in a record's text, be absorbed into a figure, or be an artifact."""
     from engine.qp import (is_artifact_row, is_dotted_row, strip_dots,
-                           TOTAL_RE, merge_qp_fractions)
+                           TOTAL_RE, merge_qp_fractions, split_dual_labels)
     import fitz
     from engine.spans import build_rows
 
@@ -592,6 +592,12 @@ def _text_coverage(key: str, records: List[dict], qp_path: str) -> dict:
         found = any((cand in u or cand2 in u or cand3 in u
                      or cand2[:32] in u or cand[:32] in u)
                     for u in used if len(u) > 8)
+        if not found:
+            # dual-label answer rows split into two stored lines — the row is
+            # covered when EVERY segment is
+            segs = split_dual_labels(r.text)
+            if segs and all(_norm(s) in used for s in segs):
+                found = True
         if not found:
             in_fig = any(p == r.page and y0 - 4 <= r.y0 and r.y1 <= y1 + 4
                          for p, (x0, y0, x1, y1) in fig_rects)
