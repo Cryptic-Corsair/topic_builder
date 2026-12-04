@@ -165,7 +165,9 @@ function PdfPage({ doc, pageNum, scale, dpr, eager, onVisible }: PdfPageProps) {
 interface PdfPreviewProps {
   ids: string[];
   mode: PreviewMode;
-  onModeChange: (m: PreviewMode) => void;
+  /** the QP/MS switch lives in the pane header — this is only needed by
+   *  standalone hosts that show their own switch */
+  onModeChange?: (m: PreviewMode) => void;
   /** true while the preview tab is visible — fetches only run then, and the
    *  component keeps its loaded doc otherwise (no rebuild on tab switch). */
   active: boolean;
@@ -266,7 +268,7 @@ export function usePreviewWarmStatus(
   return "none";
 }
 
-export function PdfPreview({ ids, mode, onModeChange, active, org, wm, settingsKey = "" }: PdfPreviewProps) {
+export function PdfPreview({ ids, mode, active, org, wm, settingsKey = "" }: PdfPreviewProps) {
   const [doc, setDoc] = useState<PdfDoc | null>(null);
   const [numPages, setNumPages] = useState(0);
   const [status, setStatus] = useState<"idle" | "fetching" | "ready" | "error">("idle");
@@ -408,24 +410,10 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm, settingsK
 
   return (
     <div ref={containerRef} className="flex flex-col min-h-0">
-      {/* toolbar */}
+      {/* toolbar — page + zoom + rebuild only; the QP/MS switch lives in the
+          pane header so the document switch is always in one place */}
       <div className="sticky top-0 z-10 bg-q-bg/90 backdrop-blur-md border-b border-q-line/70 -mx-1 px-1">
         <div className="py-2.5 flex items-center gap-2 flex-wrap">
-          {/* QP / MS */}
-          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
-            {(["qp", "ms"] as const).map((m) => (
-              <button
-                key={m}
-                onClick={() => onModeChange(m)}
-                className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
-                  mode === m ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
-                }`}
-              >
-                {m === "qp" ? "Question paper" : "Mark scheme"}
-              </button>
-            ))}
-          </div>
-
           <div className="flex-1" />
 
           {/* status / page count */}

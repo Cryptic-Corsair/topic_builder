@@ -26,7 +26,7 @@ import { useQuanta, matches } from "@/lib/store";
 import type { Question } from "@/lib/types";
 import { QuestionBody } from "@/components/quanta/slot-card";
 import {
-  Check, ChevronDown, Library, ListChecks, PenLine, Search, X,
+  Check, ChevronDown, ListChecks, PenLine, Search, X,
 } from "lucide-react";
 import { shortSession } from "@/components/quanta/bank";
 
@@ -405,15 +405,6 @@ export function ReplacePicker({
         )}
       </div>
 
-      {/* footer — the promise: in-place swap, one undo step, Esc exits */}
-      <div className="shrink-0 px-4 py-2.5 border-t border-q-line/70 flex items-center gap-2">
-        <Library size={12} className="text-q-faint shrink-0" />
-        <span className="q-tag text-q-faint truncate">
-          {list.length} candidate{list.length === 1 ? "" : "s"} · picking swaps it into slot {idx + 1} in place — ⌘Z takes it back
-        </span>
-        <span className="flex-1" />
-        <span className="q-tag text-q-faint/70 shrink-0 hidden sm:inline">Esc to close</span>
-      </div>
     </div>
   );
 }

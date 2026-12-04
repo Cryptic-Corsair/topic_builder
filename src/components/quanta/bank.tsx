@@ -11,7 +11,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuanta, matches } from "@/lib/store";
 import type { Filters, Question } from "@/lib/types";
 import { QuestionBody } from "@/components/quanta/slot-card";
-import { Check, Library, ListChecks, PenLine, PencilRuler, Search, X, ChevronDown, ChevronRight, Plus } from "lucide-react";
+import { Check, Library, ListChecks, PenLine, PencilRuler, Search, X, ChevronDown, ChevronRight } from "lucide-react";
 import { lockGuards } from "@/lib/lock";
 
 const MONTH_ABBR: Record<string, string> = {
@@ -113,7 +113,6 @@ const BankCard = memo(function BankCard({
           title={q.type === "mcq" ? "Multiple choice" : "Written answer"}
         >
           {q.type === "mcq" ? <ListChecks size={11} className="text-q-faint" /> : <PenLine size={11} className="text-q-faint" />}
-          {q.type === "mcq" ? "MCQ" : "Written"}
         </span>
         <span className={`text-[11.5px] truncate ${used ? "text-q-ink" : "text-q-muted"}`} title={q.topic}>{q.topic}</span>
         <span className="flex-1" />
@@ -132,17 +131,15 @@ const BankCard = memo(function BankCard({
       <div className="mt-2 pt-2 border-t border-q-line/50">
         <QuestionBody q={q} alt={alt} compact />
       </div>
-      {/* always-reserved footer row: the affordance is visible for cards in
-          the draft and reveals on hover for the rest — no layout jump */}
-      <div className="mt-2.5 flex items-center justify-end">
-        <span
-          className={`q-tag flex items-center gap-1 transition-colors ${
-            used ? "text-q-accent" : "text-q-faint/0 group-hover:text-q-faint"
-          }`}
-        >
-          {used ? <><Check size={11} /> In draft — click to remove</> : <><Plus size={11} /> Add to draft</>}
-        </span>
-      </div>
+      {/* used cards carry the one-line affordance; unused cards stay lean —
+          the whole card is the button, hover ring + title carry the hint */}
+      {used && (
+        <div className="mt-2.5 flex items-center justify-end">
+          <span className="q-tag flex items-center gap-1 text-q-accent">
+            <Check size={11} /> In draft — click to remove
+          </span>
+        </div>
+      )}
     </button>
   );
 });
@@ -478,26 +475,26 @@ export function QuestionBank({
               aria-pressed={tab === "bank"}
               title="Browse the question bank"
               className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-all min-w-0 ${
-                tab === "bank" ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+                tab === "bank" ? "q-on" : "text-q-muted hover:text-q-ink"
               }`}
             >
               <Library size={13} className="shrink-0" />
               <span className="truncate">Bank</span>
-              <span className={`q-tag shrink-0 tabular-nums ${tab === "bank" ? "text-q-accentfg/70" : "text-q-faint"}`}>{pool.length}</span>
+              <span className={`q-tag shrink-0 tabular-nums ${tab === "bank" ? "text-q-accent/70" : "text-q-faint"}`}>{pool.length}</span>
             </button>
             <button
               onClick={() => setTab("draft")}
               aria-pressed={tab === "draft"}
               title="The paper under construction — reorder, replace, lock"
               className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-all min-w-0 ${
-                tab === "draft" ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+                tab === "draft" ? "q-on" : "text-q-muted hover:text-q-ink"
               }`}
             >
               <PencilRuler size={13} className="shrink-0" />
               <span className="truncate">Your paper</span>
               <span
                 className={`q-tag shrink-0 tabular-nums px-1.5 rounded-full ${
-                  tab === "draft" ? "text-q-accentfg/70" : used.size > 0 ? "text-q-accent bg-q-accentsoft" : "text-q-faint"
+                  tab === "draft" ? "text-q-accent/70" : used.size > 0 ? "text-q-accent bg-q-accentsoft" : "text-q-faint"
                 }`}
               >
                 {used.size}

@@ -584,15 +584,16 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
   if (subView === "pdf") {
     return (
       <div className="flex flex-col min-h-0">
-        {!subViewProp && (
+          {!subViewProp && (
           <div className="px-1 py-2.5 flex items-center gap-2 flex-wrap">
             <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
               {(["live", "pdf"] as const).map((k) => (
                 <button
                   key={k}
                   onClick={() => setSubView(k)}
+                  aria-pressed={subView === k}
                   className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
-                    subView === k ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+                    subView === k ? "q-on" : "text-q-muted hover:text-q-ink"
                   }`}
                 >
                   {k === "live" ? "Live paper" : "True PDF"}
@@ -601,7 +602,7 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
             </div>
             <span className="q-tag text-q-faint">the exported PDF, rendered by the engine</span>
           </div>
-        )}
+          )}
         <PdfPreview ids={ids} mode={mode} onModeChange={onModeChange} active={active} org={org} wm={wm} settingsKey={settingsKey} />
       </div>
     );
@@ -633,39 +634,42 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
         />
       )}
 
-      {/* toolbar */}
+      {/* toolbar — page + zoom only; the document/render switches live in the
+          pane header above (standalone mode keeps its own switches) */}
       <div className="sticky top-0 z-10 bg-q-bg/90 backdrop-blur-md border-b border-q-line/70 -mx-1 px-1">
         <div className="py-2.5 flex items-center gap-2 flex-wrap">
-          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
-            {(["qp", "ms"] as const).map((m) => (
-              <button
-                key={m}
-                onClick={() => onModeChange(m)}
-                className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
-                  mode === m ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
-                }`}
-              >
-                {m === "qp" ? "Question paper" : "Mark scheme"}
-              </button>
-            ))}
-          </div>
-
           {!subViewProp && (
-            <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
-              {(["live", "pdf"] as const).map((k) => (
-                <button
-                  key={k}
-                  onClick={() => setSubView(k)}
-                  title={k === "live" ? "The paper, rendered instantly from your draft" : "The exported PDF, byte-for-byte"}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
-                    subView === k ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
-                  }`}
-                >
-                  {k === "live" ? "Live" : "PDF"}
-                  {k === "live" ? <Eye size={12} /> : <FileText size={12} />}
-                </button>
-              ))}
-            </div>
+            <>
+              <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+                {(["qp", "ms"] as const).map((m) => (
+                  <button
+                    key={m}
+                    onClick={() => onModeChange(m)}
+                    aria-pressed={mode === m}
+                    className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                      mode === m ? "q-on" : "text-q-muted hover:text-q-ink"
+                    }`}
+                  >
+                    {m === "qp" ? "Question paper" : "Mark scheme"}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+                {(["live", "pdf"] as const).map((k) => (
+                  <button
+                    key={k}
+                    onClick={() => setSubView(k)}
+                    title={k === "live" ? "The paper, rendered instantly from your draft" : "The exported PDF, byte-for-byte"}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                      subView === k ? "q-on" : "text-q-muted hover:text-q-ink"
+                    }`}
+                  >
+                    {k === "live" ? "Live" : "PDF"}
+                    {k === "live" ? <Eye size={12} /> : <FileText size={12} />}
+                  </button>
+                ))}
+              </div>
+            </>
           )}
 
           <div className="flex-1" />

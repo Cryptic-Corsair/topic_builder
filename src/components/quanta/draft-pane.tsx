@@ -30,7 +30,7 @@ import type { Question } from "@/lib/types";
 import { SlotCard } from "@/components/quanta/slot-card";
 import { ReplacePicker } from "@/components/quanta/replace-picker";
 import { useToast } from "@/hooks/use-toast";
-import { PencilRuler, Trash2 } from "lucide-react";
+import { PencilRuler, Trash2, Pin, Shuffle } from "lucide-react";
 
 function SortableSlot({
   id,
@@ -82,6 +82,8 @@ export function DraftPane({
     clearSlot,
     moveSlot,
     clearDraft,
+    setAllLocked,
+    shuffleOrder,
   } = useQuanta();
   const { toast } = useToast();
   /* The replace chooser is fully owned here: it can only be opened from a
@@ -161,12 +163,29 @@ export function DraftPane({
        absolute takeover, never a screen-covering modal): the bank column
        and the live paper stay visible around it */
     <div className="relative flex flex-col min-h-0 flex-1">
-      {/* summary strip — the draft at a glance, with the one destructive action */}
+      {/* summary strip — the draft at a glance, with the draft-wide actions:
+          pin everything, shuffle the order, start over. Each is one undo step. */}
       <div className="shrink-0 px-4 py-2.5 border-b border-q-line/70 flex items-center gap-2 flex-wrap">
         <span className="q-tag text-q-muted tabular-nums">{filled} question{filled === 1 ? "" : "s"}</span>
         <span className="q-tag text-q-faint">·</span>
         <span className="q-tag text-q-accent font-semibold tabular-nums">{marks} marks</span>
         <span className="flex-1" />
+        <button
+          onClick={() => setAllLocked(true)}
+          disabled={!slots.some((s) => s.qid && !s.locked)}
+          title="Pin every question — re-drafts keep them all in place"
+          className="flex items-center gap-1.5 q-tag text-q-muted hover:text-q-ink transition-colors disabled:opacity-30 disabled:pointer-events-none"
+        >
+          <Pin size={12} /> Pin all
+        </button>
+        <button
+          onClick={shuffleOrder}
+          disabled={slots.filter((s) => s.qid).length < 2}
+          title="Shuffle the current order — same questions, new sequence"
+          className="flex items-center gap-1.5 q-tag text-q-muted hover:text-q-ink transition-colors disabled:opacity-30 disabled:pointer-events-none"
+        >
+          <Shuffle size={12} /> Order
+        </button>
         <button
           onClick={() => {
             if (filled === 0 && slots.length === 0) return;
