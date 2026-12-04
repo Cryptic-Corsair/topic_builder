@@ -12,9 +12,20 @@ import { DraftPane } from "@/components/quanta/draft-pane";
 import { warmPreviews, usePreviewWarmStatus, peekWarmBytes, type PreviewMode } from "@/components/quanta/pdf-preview";
 import { PaperCanvas } from "@/components/quanta/paper/paper-canvas";
 import type { Question } from "@/lib/types";
-import { FileDown, FileText, CircleHelp, SlidersHorizontal, X, Eye, Moon, Sun, Library, Undo2, Redo2, Maximize, Minimize, PanelRightClose, PanelRightOpen, ChevronDown } from "lucide-react";
+import { FileDown, FileText, CircleHelp, SlidersHorizontal, X, Eye, Library, Undo2, Redo2, Maximize, Minimize, PanelRightClose, PanelRightOpen, ChevronDown, Palette, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
+
+/* Three finished themes, one voice:
+ *  · Daylight — warm paper neutrals with a royal-blue accent (the default)
+ *  · Midnight — blue-graded dark with a periwinkle accent
+ *  · Gradbound — espresso leather and antique gold, after gradbound.vercel.app */
+type ThemeName = "light" | "dark" | "grad";
+const THEMES: { key: ThemeName; label: string; hint: string; swatch: [string, string, string] }[] = [
+  { key: "light", label: "Daylight", hint: "Warm paper neutrals · royal blue", swatch: ["#f7f6f2", "#3050c8", "#201e19"] },
+  { key: "dark", label: "Midnight", hint: "Blue-graded dark · periwinkle", swatch: ["#0d1017", "#97b1ff", "#e8ebf4"] },
+  { key: "grad", label: "Gradbound", hint: "Espresso leather · antique gold", swatch: ["#393022", "#d9bf8c", "#ede8de"] },
+];
 
 export default function Page() {
   const {
@@ -59,7 +70,10 @@ export default function Page() {
   const [railWide, setRailWide] = useState(false);
   const [bankOpen, setBankOpen] = useState(true);
   const [bankDrawer, setBankDrawer] = useState(false);
-  const [dark, setDark] = useState(false);
+  /** which of the three themes is active — persisted, applied on <html> */
+  const [theme, setTheme] = useState<ThemeName>("light");
+  const [themeMenu, setThemeMenu] = useState(false);
+  const themeRef = useRef<HTMLDivElement>(null);
   const [isFs, setIsFs] = useState(false);
   /** the Export button opens ONE quiet menu: question paper or mark scheme */
   const [exportMenu, setExportMenu] = useState(false);
@@ -74,14 +88,17 @@ export default function Page() {
     load();
     // theme + paper customisation persist in localStorage; hydrate after mount
     // so the first client render matches the server markup
-    setDark(localStorage.getItem("tb-theme") === "dark");
+    const saved = localStorage.getItem("tb-theme");
+    if (saved === "dark" || saved === "grad") setTheme(saved);
     useBranding.persist.rehydrate();
   }, [load]);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("theme-dark", dark);
-    localStorage.setItem("tb-theme", dark ? "dark" : "light");
-  }, [dark]);
+    const root = document.documentElement;
+    root.classList.toggle("theme-dark", theme === "dark");
+    root.classList.toggle("theme-grad", theme === "grad");
+    localStorage.setItem("tb-theme", theme);
+  }, [theme]);
 
   const byId = useMemo(() => {
     const m = new Map<string, Question>();
@@ -107,14 +124,18 @@ export default function Page() {
     return () => document.removeEventListener("fullscreenchange", fn);
   }, []);
 
-  /** The export menu closes on outside click / Escape. */
+  /** The export + theme menus close on outside click / Escape. */
   useEffect(() => {
-    if (!exportMenu) return;
+    if (!exportMenu && !themeMenu) return;
     const onDoc = (e: MouseEvent) => {
       if (exportRef.current && !exportRef.current.contains(e.target as Node)) setExportMenu(false);
+      if (themeRef.current && !themeRef.current.contains(e.target as Node)) setThemeMenu(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setExportMenu(false);
+      if (e.key === "Escape") {
+        setExportMenu(false);
+        setThemeMenu(false);
+      }
     };
     document.addEventListener("mousedown", onDoc);
     document.addEventListener("keydown", onKey);
@@ -122,7 +143,7 @@ export default function Page() {
       document.removeEventListener("mousedown", onDoc);
       document.removeEventListener("keydown", onKey);
     };
-  }, [exportMenu]);
+  }, [exportMenu, themeMenu]);
 
   const toggleFullscreen = useCallback(() => {
     try {
@@ -131,6 +152,24 @@ export default function Page() {
     } catch {
       /* fullscreen can be unavailable (embedded frames) — stay silent */
     }
+  }, []);
+
+  /** Customize — surface the Paper studio: expand + widen the left sidebar
+   *  on desktop, the drawer on phones; then reveal the studio group itself
+   *  so the button actually LANDS on the customization surface. */
+  const openStudio = useCallback(() => {
+    if (typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches) {
+      setRailMin(false);
+      setRailWide(true);
+    } else {
+      setRailOpen(true);
+    }
+    requestAnimationFrame(() => {
+      const el = document.getElementById("paper-studio");
+      if (!el) return;
+      (el as HTMLDetailsElement).open = true;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }, []);
 
   /** A minimized paper is a desktop arrangement: crossing below the lg
@@ -311,13 +350,49 @@ export default function Page() {
             <Redo2 size={15} />
           </button>
         </div>
-        <button
-          onClick={() => setDark((v) => !v)}
-          className={dark ? "bg-white/10 text-white" : iconBtn}
-          title={dark ? "Switch to light theme" : "Switch to dark theme"}
-        >
-          {dark ? <Sun size={16} /> : <Moon size={16} />}
-        </button>
+        <div className="relative" ref={themeRef}>
+          <button
+            onClick={() => setThemeMenu((v) => !v)}
+            aria-expanded={themeMenu}
+            aria-haspopup="menu"
+            title="Theme"
+            className={themeMenu ? "bg-white/10 text-white" : iconBtn}
+          >
+            <Palette size={16} />
+          </button>
+          {themeMenu && (
+            <div role="menu" className="absolute right-0 top-[calc(100%+8px)] w-[236px] rounded-xl border border-q-line bg-q-panel q-shadow-md p-1.5 z-50 q-fade-in">
+              {THEMES.map((t) => (
+                <button
+                  key={t.key}
+                  role="menuitemradio"
+                  aria-checked={theme === t.key}
+                  onClick={() => {
+                    setTheme(t.key);
+                    setThemeMenu(false);
+                  }}
+                  className={`w-full flex items-center gap-2.5 text-left px-2.5 py-2 rounded-lg transition-colors ${
+                    theme === t.key ? "bg-q-panel2" : "hover:bg-q-panel2"
+                  }`}
+                >
+                  <span
+                    className="flex items-center shrink-0 rounded-full border border-q-line overflow-hidden"
+                    aria-hidden
+                  >
+                    {t.swatch.map((c) => (
+                      <span key={c} style={{ background: c, width: 12, height: 18 }} />
+                    ))}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[12.5px] font-medium text-q-ink">{t.label}</span>
+                    <span className="block q-tag text-q-faint mt-0.5">{t.hint}</span>
+                  </span>
+                  {theme === t.key && <Check size={14} className="text-q-accent shrink-0" />}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
         <button
           onClick={toggleFullscreen}
           className={isFs ? "bg-white/10 text-white" : iconBtn}
@@ -339,7 +414,7 @@ export default function Page() {
             disabled={exporting !== null || stats.filled === 0}
             aria-expanded={exportMenu}
             aria-haspopup="menu"
-            className="bg-white hover:bg-zinc-200 text-[#201e19] font-medium gap-1 h-8 px-2.5 sm:px-3"
+            className="q-export-btn font-medium gap-1 h-8 px-2.5 sm:px-3"
           >
             <FileDown size={13} />
             <span className="hidden sm:inline">{exporting ? "Building…" : "Export"}</span>
@@ -466,7 +541,7 @@ export default function Page() {
             {/* paper header — BOTH switches live here now: which document
                 (question paper / mark scheme) and which rendering (live / pdf).
                 One row, one place — the toolbars below carry only page + zoom. */}
-            <div className="sticky top-0 z-10 bg-q-bg/85 backdrop-blur-md border-b border-q-line/70">
+            <div className="sticky top-0 z-10 bg-q-bg border-b border-q-line/70">
               <div className="max-w-[880px] mx-auto px-6 py-3 flex items-center gap-3 flex-wrap">
                 {/* left cluster — drawers (mobile) and the title */}
                 <div className="flex items-center gap-2 min-w-0">
@@ -570,6 +645,7 @@ export default function Page() {
                 org={orgName}
                 wm={watermark}
                 settings={paperSettings}
+                onCustomize={openStudio}
               />
             </div>
           </main>
@@ -577,7 +653,7 @@ export default function Page() {
       </div>
 
       {/* status bar — one quiet line: the draft, its weight, its topics */}
-      <footer className="border-t border-q-line bg-q-panel/95 backdrop-blur z-30">
+      <footer className="border-t border-q-line bg-q-panel z-30">
         <div className="min-h-[44px] px-4 sm:px-5 py-2.5 flex items-center gap-x-4 gap-y-1.5 flex-wrap">
           <div className="flex items-center gap-2 min-w-0">
             <span className="text-[13px] font-semibold text-q-ink tabular-nums">

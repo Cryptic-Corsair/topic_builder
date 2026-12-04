@@ -324,7 +324,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
       className={`${wide ? "w-[420px]" : "w-[304px]"} shrink-0 h-full min-h-0 overflow-y-auto q-scroll border-r border-q-line bg-q-panel transition-[width] duration-200`}
     >
       <div className="min-h-full flex flex-col">
-        <div className="sticky top-0 z-20 px-4 py-3 border-b border-q-line bg-q-panel/95 backdrop-blur-sm">
+        <div className="sticky top-0 z-20 px-4 py-3 border-b border-q-line bg-q-panel">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="text-[14px] font-semibold tracking-[-0.025em] text-q-ink">Paper builder</div>
@@ -730,8 +730,9 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
 
           {/* ── Paper studio — the paper itself, extensively: typography,
               front page, modules, institution, end matter, accent. Lives in
-              a collapsible group so the builder stays calm by default. ── */}
-          <details className="group py-3.5 border-b border-q-line">
+              a collapsible group so the builder stays calm by default; the
+              Customize action opens AND reveals it. ── */}
+          <details id="paper-studio" className="group py-3.5 border-b border-q-line">
             <summary className="cursor-pointer list-none flex items-center justify-between gap-3">
               <span>
                 <span className="block text-[12.5px] font-semibold text-q-ink">Paper studio</span>

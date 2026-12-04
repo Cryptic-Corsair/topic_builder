@@ -14,7 +14,7 @@
  */
 
 import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Eye, FileText, Loader2, Maximize2 } from "lucide-react";
+import { Eye, ExternalLink, FileText, Loader2, SlidersHorizontal } from "lucide-react";
 import type { Question } from "@/lib/types";
 import { paperNumbering } from "@/lib/assemble";
 import { activePaperMeta } from "@/lib/paper-meta";
@@ -108,14 +108,6 @@ function blockCacheKey(b: Block, face = "serif"): string {
     default: return "";
   }
 }
-
-type Zoom = "fit" | 1 | 1.5 | 2;
-const ZOOMS: { key: Zoom; label: string }[] = [
-  { key: "fit", label: "Fit" },
-  { key: 1, label: "100%" },
-  { key: 1.5, label: "150%" },
-  { key: 2, label: "200%" },
-];
 
 /* ------------------------------------------------------------ measurement */
 
@@ -290,13 +282,14 @@ interface PaperCanvasProps {
    *  Live/PDF segment (the pane header owns it) and just follows. */
   subView?: "live" | "pdf";
   onSubViewChange?: (v: "live" | "pdf") => void;
+  /** Open the Paper studio in the left sidebar (the toolbar's Customize). */
+  onCustomize?: () => void;
 }
 
-export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, settings, subView: subViewProp, onSubViewChange }: PaperCanvasProps) {
+export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, settings, subView: subViewProp, onSubViewChange, onCustomize }: PaperCanvasProps) {
   const [subViewState, setSubViewState] = useState<"live" | "pdf">("live");
   const subView = subViewProp ?? subViewState;
   const setSubView = onSubViewChange ?? setSubViewState;
-  const [zoom, setZoom] = useState<Zoom>("fit");
   const [containerW, setContainerW] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
@@ -307,25 +300,25 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
   const [flowMeasured, setFlowMeasured] = useState<{ key: string; hs: number[] } | null>(null);
   const [rowMeasured, setRowMeasured] = useState<{ key: string; hs: number[] } | null>(null);
   const [figDims, setFigDims] = useState<Map<string, { w: number; h: number }>>(new Map());
-  const containerRef = useRef<HTMLDivElement>(null);
-
   const ids = useMemo(() => questions.map((q) => q.questionId), [questions]);
   const idsKey = ids.join(",");
 
-  /* phones start at 150% for readability; desktop fits the column */
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.matchMedia("(max-width: 640px)").matches) setZoom(1.5);
-  }, []);
-
-  useEffect(() => {
-    const el = containerRef.current;
+  /* The live view mounts/unmounts on every Live⇄PDF flip, so a plain mount
+   * effect would measure ONCE and then keep observing a DETACHED node — the
+   * "paper shrinks after switching views and never recovers" bug. A ref
+   * callback re-runs for each remount: measure synchronously, then pin the
+   * ResizeObserver to the CURRENT node so fit always tracks the real width. */
+  const roRef = useRef<ResizeObserver | null>(null);
+  const attachContainer = useCallback((el: HTMLDivElement | null) => {
+    roRef.current?.disconnect();
+    roRef.current = null;
     if (!el) return;
     const ro = new ResizeObserver((entries) => {
       for (const e of entries) setContainerW(e.contentRect.width);
     });
     ro.observe(el);
+    roRef.current = ro;
     setContainerW(el.getBoundingClientRect().width);
-    return () => ro.disconnect();
   }, []);
 
   /* reset measurement whenever the paper content changes — replaced by the
@@ -559,14 +552,13 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
       ? (noCover ? 0 : 1) + qpPages.length + settings.extraPages + (formulaSheet ? planFormulaPages(FORMULA_SHEETS[formulaSheet]).length : 0)
       : 0
     : msFlowPages && msTablePages ? 1 + msFlowPages.length + msTablePages.length : 0;
-  useEffect(() => { setTotalPages(computedTotal); }, [computedTotal]);
+  useEffect(() => {
+    if (computedTotal) setTotalPages(computedTotal);
+  }, [computedTotal]);
 
-  /* CSS 1pt = 4/3px (96dpi): the page box is styled in pt, so "fit" must
-   * divide the container's px width by the page's CSS-px width */
-  const scale = useMemo(
-    () => (zoom === "fit" ? Math.max(0.3, containerW / (PAGE_W * (4 / 3))) : zoom),
-    [zoom, containerW],
-  );
+  /* CSS 1pt = 4/3px (96dpi): the page box is styled in pt, so the always-on
+   * fit scale divides the container's px width by the page's CSS-px width */
+  const scale = useMemo(() => Math.max(0.3, containerW / (PAGE_W * (4 / 3))), [containerW]);
 
   const url = useMemo(() => {
     if (!idsKey) return null;
@@ -578,6 +570,22 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
   }, [idsKey, mode, org, wm, settingsKey]);
 
   const ready = mode === "qp" ? !!qpPages : !!(msFlowPages && msTablePages);
+
+  /* Keep the LAST GOOD pages on screen while a re-compose runs (a question
+   * was picked, a setting changed): the paper never collapses to a spinner,
+   * so the scroll host never clamps — picking a question used to fling the
+   * reader back to the front page. A quiet "updating" chip covers the gap. */
+  const lastQpRef = useRef<YBlock[][] | null>(null);
+  const lastMsRef = useRef<{ flow: Array<Array<{ item: FlowItem; h: number }>>; table: Array<Array<MsRow & { h: number }>> } | null>(null);
+  useEffect(() => {
+    if (qpPages) lastQpRef.current = qpPages;
+  }, [qpPages]);
+  useEffect(() => {
+    if (msFlowPages && msTablePages) lastMsRef.current = { flow: msFlowPages, table: msTablePages };
+  }, [msFlowPages, msTablePages]);
+  const qpShown = qpPages ?? lastQpRef.current;
+  const msShown = msFlowPages && msTablePages ? { flow: msFlowPages, table: msTablePages } : lastMsRef.current;
+  const updating = !!questions.length && !ready && (mode === "qp" ? !!qpShown : !!msShown);
 
   /* ---------------------------------------------------------------- render */
 
@@ -603,14 +611,14 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
             <span className="q-tag text-q-faint">the exported PDF, rendered by the engine</span>
           </div>
           )}
-        <PdfPreview ids={ids} mode={mode} onModeChange={onModeChange} active={active} org={org} wm={wm} settingsKey={settingsKey} />
+        <PdfPreview ids={ids} mode={mode} onModeChange={onModeChange} active={active} org={org} wm={wm} settingsKey={settingsKey} onCustomize={onCustomize} />
       </div>
     );
   }
 
   return (
     <BodyFaceCtx.Provider value={settings.fontFace}>
-    <div ref={containerRef} className="flex flex-col min-h-0">
+    <div ref={attachContainer} className="flex flex-col min-h-0">
       {/* the measuring layer — one hidden layout pass per paper change */}
       {mode === "qp" && qpPlan && qpPlan.items.length > 0 && qpMeasured?.key !== planKey && (
         <MeasureLayer items={qpPlan.items} onHeights={onQpHeights} />
@@ -634,10 +642,10 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
         />
       )}
 
-      {/* toolbar — page + zoom only; the document/render switches live in the
-          pane header above (standalone mode keeps its own switches) */}
-      <div className="sticky top-0 z-10 bg-q-bg/90 backdrop-blur-md border-b border-q-line/70 -mx-1 px-1">
-        <div className="py-2.5 flex items-center gap-2 flex-wrap">
+      {/* toolbar — one calm solid row: status on the left, quiet boxed
+          actions on the right. No zoom: the paper always fits its column. */}
+      <div className="sticky top-0 z-10 bg-q-panel border-b border-q-line/70 -mx-1 px-1">
+        <div className="py-2 flex items-center gap-1.5 flex-wrap">
           {!subViewProp && (
             <>
               <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
@@ -674,38 +682,39 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
 
           <div className="flex-1" />
 
-          {ready && questions.length > 0 && (
-            <span className="q-tag text-q-muted border border-q-line bg-q-panel rounded-full px-2.5 py-1">
-              {currentPage} <span className="text-q-faint">/ {totalPages || 1} pages</span>
-            </span>
-          )}
-          {!ready && questions.length > 0 && (
+          {updating && (
             <span className="q-tag flex items-center gap-1.5 text-q-accent">
-              <Loader2 size={12} className="animate-spin" /> composing…
+              <Loader2 size={11} className="animate-spin" /> updating…
+            </span>
+          )}
+          {!updating && ready && questions.length > 0 && (
+            <span className="q-tag text-q-faint tabular-nums">
+              Page {currentPage} of {totalPages || 1}
+            </span>
+          )}
+          {!updating && !ready && questions.length > 0 && (
+            <span className="q-tag flex items-center gap-1.5 text-q-accent">
+              <Loader2 size={11} className="animate-spin" /> composing…
             </span>
           )}
 
-          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5">
-            {ZOOMS.map((z) => (
-              <button
-                key={String(z.key)}
-                onClick={() => setZoom(z.key)}
-                className={`px-2.5 py-1.5 rounded-md text-[12px] font-medium transition-all ${
-                  zoom === z.key ? "bg-q-accentsoft text-q-accent" : "text-q-muted hover:text-q-ink"
-                }`}
-              >
-                {z.label}
-              </button>
-            ))}
-          </div>
-
+          {onCustomize && (
+            <button
+              onClick={onCustomize}
+              title="Customize the paper — fonts, front page, modules, accent"
+              className="flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-q-line bg-q-panel text-[12px] font-medium text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors"
+            >
+              <SlidersHorizontal size={12} />
+              <span className="hidden sm:inline">Customize</span>
+            </button>
+          )}
           {url && (
             <button
               onClick={() => window.open(url, "_blank")}
               title="Open the exported PDF in a new tab"
-              className="p-2 rounded-lg border border-q-line bg-q-panel text-q-muted hover:text-q-ink transition-colors"
+              className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors"
             >
-              <Maximize2 size={13} />
+              <ExternalLink size={13} />
             </button>
           )}
         </div>
@@ -723,32 +732,32 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, se
               Pick questions in the workbench — they appear here instantly.
             </div>
           </div>
-        ) : !ready ? (
+        ) : !(mode === "qp" ? !!qpShown : !!msShown) ? (
           <div className="q-tag text-q-faint flex items-center gap-2 pt-8">
             <Loader2 size={12} className="animate-spin text-q-muted" /> composing the paper…
           </div>
         ) : (
-          <div className={zoom === "fit" ? "flex flex-col items-center gap-5" : "flex flex-col items-start gap-5 q-scroll px-1"}>
-            {mode === "qp" && qpPages && (
+          <div className="flex flex-col items-center gap-5">
+            {mode === "qp" && qpShown && (
               <QpLivePages
                 questions={questions}
                 org={org}
                 wm={wm}
                 settings={settings}
-                pages={qpPages}
+                pages={qpShown}
                 formulaSheetId={formulaSheetId}
                 scale={scale}
                 onVisible={setCurrentPage}
               />
             )}
-            {mode === "ms" && msFlowPages && msTablePages && msPlan && (
+            {mode === "ms" && msShown && msPlan && (
               <MsLivePages
                 questions={questions}
                 org={org}
                 wm={wm}
                 settings={settings}
-                flowPages={msFlowPages}
-                tablePages={msTablePages}
+                flowPages={msShown.flow}
+                tablePages={msShown.table}
                 scale={scale}
                 onVisible={setCurrentPage}
               />
