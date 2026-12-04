@@ -11,6 +11,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuanta, matches } from "@/lib/store";
 import type { Filters, Question } from "@/lib/types";
 import { QuestionBody } from "@/components/quanta/slot-card";
+import { DraftActions } from "@/components/quanta/draft-pane";
 import { Check, Library, ListChecks, Maximize2, PanelLeftClose, PanelLeftOpen, PenLine, PencilRuler, Search, ChevronDown, ChevronRight } from "lucide-react";
 import { lockGuards } from "@/lib/lock";
 
@@ -200,6 +201,23 @@ export function QuestionBank({
   const [sessionsOpen, setSessionsOpen] = useState(true);
   const [openGroups, setOpenGroups] = useState<Set<string>>(() => new Set());
   const [limits, setLimits] = useState<Record<string, number>>({});
+
+  const byId = useMemo(() => {
+    const m = new Map<string, Question>();
+    for (const q of questions) m.set(q.questionId, q);
+    return m;
+  }, [questions]);
+  /** the build half's weight — shown in the uniform toolbar */
+  const draftStats = useMemo(() => {
+    let count = 0;
+    let marks = 0;
+    for (const s of slots) {
+      if (!s.qid) continue;
+      count++;
+      marks += byId.get(s.qid)?.totalMarks ?? 0;
+    }
+    return { count, marks };
+  }, [slots, byId]);
 
   const pool = useMemo(() => questions.filter((q) => matches(q, filters)), [questions, filters]);
   const used = useMemo(() => new Set(slots.map((s) => s.qid).filter(Boolean) as string[]), [slots]);
@@ -420,46 +438,66 @@ export function QuestionBank({
 
   /* ── EXPANDED: the paper pane is minimized, so the workbench becomes a
    *  true two-up workstation — bank on the left, build on the right, 50/50,
-   *  NO tab switching. The search field is the only furniture the bank
-   *  half keeps; the build half carries its own summary strip. ── */
+   *  NO tab switching. ONE uniform toolbar spans both halves: the bank's
+   *  title, count and search on the left, the build's chip, weight and
+   *  draft-wide actions on the right — one line of furniture, perfectly
+   *  aligned, no mismatched headers. ── */
   if (expanded) {
     return (
       <aside
         {...guards}
         className="hidden lg:flex h-full min-h-0 flex-col flex-1 min-w-0 border-r border-q-line bg-q-panel"
       >
+        {/* uniform toolbar — one row across the whole expanded workbench */}
+        <div className="shrink-0 h-12 flex items-center gap-2.5 px-3 border-b border-q-line bg-q-panel">
+          {/* bank cluster */}
+          <div className="flex items-center gap-2 shrink-0">
+            <Library size={14} className="text-q-faint" />
+            <span className="text-[13px] font-semibold tracking-[-0.01em] text-q-ink">Question bank</span>
+            <span className="q-tag text-q-faint tabular-nums">{pool.length}</span>
+          </div>
+          <div className="relative w-[190px] xl:w-[240px] shrink-0">
+            <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-q-faint" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search topic, session, number…"
+              className="w-full h-8 pl-8 pr-2.5 rounded-lg border border-q-line bg-q-panel text-[12px] text-q-ink placeholder:text-q-faint/80 focus:outline-none focus:border-q-accent/50 transition-colors"
+            />
+          </div>
+          <span aria-hidden className="w-px h-5 bg-q-line shrink-0" />
+          {/* build cluster — the paper under construction, unmistakable:
+              a filled accent chip, its weight in the accent colour */}
+          <div className="flex items-center gap-2 min-w-0 flex-1 justify-end">
+            <span className="q-tag shrink-0 px-2 py-1 rounded-md bg-q-accent text-q-accentfg font-semibold tracking-[0.02em]">
+              Build
+            </span>
+            <span className="q-tag text-q-muted tabular-nums whitespace-nowrap shrink-0">
+              {draftStats.count} question{draftStats.count === 1 ? "" : "s"} ·{" "}
+              <span className="text-q-accent font-semibold">{draftStats.marks} marks</span>
+            </span>
+            <span aria-hidden className="w-px h-5 bg-q-line shrink-0" />
+            <div className="flex items-center gap-2.5 shrink-0">
+              <DraftActions />
+            </div>
+          </div>
+          <span aria-hidden className="w-px h-5 bg-q-line shrink-0" />
+          <button
+            onClick={onClose}
+            title="Minimize question bank — the paper takes the room"
+            aria-label="Minimize question bank"
+            className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors shrink-0"
+          >
+            <PanelLeftClose size={15} />
+          </button>
+        </div>
         <div className="flex min-h-0 flex-1">
           {/* bank half */}
-          <div className="flex flex-col min-h-0 min-w-0 flex-1 border-r border-q-line/70">
-            <div className="shrink-0 px-4 pt-4 pb-3.5 border-b border-q-line/70">
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-2 min-w-0 flex-1">
-                  <Library size={14} className="text-q-faint shrink-0" />
-                  <span className="text-[13px] font-semibold tracking-[-0.01em] text-q-ink shrink-0">Question bank</span>
-                  <span className="q-tag text-q-faint tabular-nums shrink-0">{pool.length}</span>
-                </div>
-                <button
-                  onClick={onClose}
-                  title="Minimize question bank — the paper takes the room"
-                  className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors shrink-0"
-                >
-                  <PanelLeftClose size={15} />
-                </button>
-              </div>
-              <div className="relative mt-3">
-                <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-q-faint" />
-                <input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search topic, session, number…"
-                  className="w-full h-10 pl-9 pr-3 rounded-xl border border-q-line bg-q-panel text-[13px] text-q-ink placeholder:text-q-faint/80 focus:outline-none focus:border-q-accent/50 transition-colors"
-                />
-              </div>
-            </div>
-            {bankList}
-          </div>
-          {/* build half — the paper under construction, no switching */}
-          <div className="flex flex-col min-h-0 min-w-0 flex-1 bg-q-bg/40">{draft}</div>
+          <div className="flex flex-col min-h-0 min-w-0 flex-1 border-r border-q-line/70">{bankList}</div>
+          {/* build half — visually its own place: an accent-tinted ground and
+              an accent divider so the paper under construction is never
+              mistaken for the bank beside it */}
+          <div className="flex flex-col min-h-0 min-w-0 flex-1 bg-q-accentsoft/40 border-l-2 border-q-accent/25">{draft}</div>
         </div>
       </aside>
     );
