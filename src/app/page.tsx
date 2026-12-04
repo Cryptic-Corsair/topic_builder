@@ -17,12 +17,12 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 
 /* Three finished themes, one voice:
- *  · Daylight — warm paper neutrals with a royal-blue accent (the default)
+ *  · Daylight — pure monochrome zinc; the accent IS black (the default)
  *  · Midnight — blue-graded dark with a periwinkle accent
  *  · Gradbound — espresso leather and antique gold, after gradbound.vercel.app */
 type ThemeName = "light" | "dark" | "grad";
 const THEMES: { key: ThemeName; label: string; hint: string; swatch: [string, string, string] }[] = [
-  { key: "light", label: "Daylight", hint: "Warm paper neutrals · royal blue", swatch: ["#f7f6f2", "#3050c8", "#201e19"] },
+  { key: "light", label: "Daylight", hint: "Pure monochrome · black accent", swatch: ["#fafafa", "#09090b", "#e4e4e7"] },
   { key: "dark", label: "Midnight", hint: "Blue-graded dark · periwinkle", swatch: ["#0d1017", "#97b1ff", "#e8ebf4"] },
   { key: "grad", label: "Gradbound", hint: "Espresso leather · antique gold", swatch: ["#393022", "#d9bf8c", "#ede8de"] },
 ];
@@ -504,10 +504,22 @@ export default function Page() {
         )}
 
         {/* workbench — the question bank AND the paper under construction in
-            one column; the pane on the right is just the paper */}
+            one column; the pane on the right is just the paper. Expand grows
+            into the 50/50 workstation (bank + build, no switching); minimize
+            hands the room back to the paper. */}
         {bankOpen ? (
           <QuestionBank
-            onClose={() => setBankOpen(false)}
+            onClose={() => {
+              /* in the 50/50 split "minimize" means: bring the paper back
+                 (the bank becomes the compact column again) — never a blank
+                 middle; in the compact column it collapses to the strip */
+              if (paperMin) setPaperMin(false);
+              else setBankOpen(false);
+            }}
+            onExpand={() => {
+              setBankOpen(true);
+              setPaperMin(true);
+            }}
             expanded={paperMin}
             draft={<DraftPane expanded={paperMin} />}
           />
@@ -538,99 +550,97 @@ export default function Page() {
           </div>
         ) : (
           <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto q-scroll relative">
-            {/* paper header — BOTH switches live here now: which document
-                (question paper / mark scheme) and which rendering (live / pdf).
-                One row, one place — the toolbars below carry only page + zoom. */}
-            <div className="sticky top-0 z-10 bg-q-bg border-b border-q-line/70">
-              <div className="max-w-[880px] mx-auto px-6 py-3 flex items-center gap-3 flex-wrap">
+            {/* paper header — the workstation chrome exactly as it was: the
+                title names the document being read, Live/PDF picks the
+                rendering, Customize opens the Paper studio, and minimize
+                hands the room to the workbench. The qp/ms tabs live in the
+                toolbars below, with the page counter and zoom. */}
+            <div className="sticky top-0 z-10 bg-q-bg/85 backdrop-blur-md border-b border-q-line/70">
+              <div className="max-w-[880px] mx-auto px-6 py-3 flex items-center gap-4">
                 {/* left cluster — drawers (mobile) and the title */}
-                <div className="flex items-center gap-2 min-w-0">
-                  <button
-                    onClick={() => setRailOpen(true)}
-                    className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
-                    title="Filters"
-                  >
-                    <SlidersHorizontal size={15} />
-                  </button>
-                  <button
-                    onClick={() => setBankDrawer(true)}
-                    className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
-                    title="Question bank"
-                  >
-                    <Library size={15} />
-                  </button>
-                  <div className="min-w-0 hidden sm:block">
-                    <h1 className="text-[16px] font-semibold text-q-ink tracking-tight leading-tight">The paper</h1>
-                    <p className="q-tag text-q-faint mt-0.5 truncate">
-                      {stats.filled === 0
-                        ? "pick questions in the workbench — it builds itself here"
-                        : `${stats.filled} questions · ${stats.marks} marks · ${stats.minutes} min`}
-                    </p>
-                  </div>
+                <button
+                  onClick={() => setRailOpen(true)}
+                  className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
+                  title="Filters"
+                >
+                  <SlidersHorizontal size={15} />
+                </button>
+                <button
+                  onClick={() => setBankDrawer(true)}
+                  className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
+                  title="Question bank"
+                >
+                  <Library size={15} />
+                </button>
+                <div className="min-w-0 hidden sm:block">
+                  <h1 className="text-[16.5px] font-semibold text-q-ink tracking-tight leading-tight">
+                    {previewMode === "qp" ? "Question paper" : "Mark scheme"}
+                  </h1>
+                  <p className="q-tag text-q-faint mt-0.5 truncate">
+                    {stats.filled === 0
+                      ? "pick questions in the workbench — the paper builds itself here"
+                      : `${stats.filled} questions · ${stats.marks} marks · ${stats.minutes} min`}
+                  </p>
                 </div>
-                {/* right cluster — both switches, one unit that wraps cleanly on narrow screens */}
-                <div className="flex items-center gap-2 flex-wrap justify-end w-full sm:w-auto sm:ml-auto">
-                  {/* which document — question paper / mark scheme */}
-                  <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
-                    {(["qp", "ms"] as const).map((key) => (
+                <div className="flex-1" />
+                {/* live / pdf — the exact export is one click, pre-built */}
+                <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+                  {(["live", "pdf"] as const).map((key) => {
+                    const [label, Icon] = key === "live" ? (["Live", Eye] as const) : (["PDF", FileText] as const);
+                    return (
                       <button
                         key={key}
-                        onClick={() => setPreviewMode(key)}
-                        aria-pressed={previewMode === key}
-                        title={key === "qp" ? "The exam paper" : "Answers and marking notes"}
-                        className={`whitespace-nowrap px-2.5 py-1.5 rounded-md text-[12.5px] font-medium transition-all ${
-                          previewMode === key ? "q-on" : "text-q-muted hover:text-q-ink"
+                        onClick={() => setSubView(key)}
+                        title={
+                          key === "pdf"
+                            ? previewWarm === "ready"
+                              ? "The true PDF is pre-built — switches instantly"
+                              : previewWarm === "warming"
+                                ? "Pre-building the PDF in the background…"
+                                : "The exported PDF, byte-for-byte"
+                            : "The paper, rendered instantly from your draft"
+                        }
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-all ${
+                          subView === key ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
                         }`}
                       >
-                        {key === "qp" ? "Question paper" : "Mark scheme"}
+                        <Icon size={13} />
+                        {label}
+                        {key === "pdf" && previewWarm !== "none" && (
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                              previewWarm === "ready"
+                                ? "bg-q-green"
+                                : "bg-q-amber q-warm-pulse"
+                            }`}
+                          />
+                        )}
                       </button>
-                    ))}
-                  </div>
-                  {/* which rendering — instant HTML / the true export */}
-                  <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
-                    {(["live", "pdf"] as const).map((key) => {
-                      const [label, Icon] = key === "live" ? (["Live", Eye] as const) : (["PDF", FileText] as const);
-                      return (
-                        <button
-                          key={key}
-                          onClick={() => setSubView(key)}
-                          title={
-                            key === "pdf"
-                              ? previewWarm === "ready"
-                                ? "The true PDF is pre-built — switches instantly"
-                                : previewWarm === "warming"
-                                  ? "Pre-building the PDF in the background…"
-                                  : "The exported PDF, byte-for-byte"
-                              : "The paper, rendered instantly from your draft"
-                          }
-                          className={`whitespace-nowrap flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[12.5px] font-medium transition-all ${
-                            subView === key ? "q-on" : "text-q-muted hover:text-q-ink"
-                          }`}
-                        >
-                          <Icon size={13} />
-                          {label}
-                          {key === "pdf" && previewWarm !== "none" && (
-                            <span
-                              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                                previewWarm === "ready"
-                                  ? "bg-q-green"
-                                  : "bg-q-amber q-warm-pulse"
-                              }`}
-                            />
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <button
-                    onClick={() => setPaperMin(true)}
-                    title="Minimize the paper — the workbench takes the room"
-                    aria-label="Minimize the paper"
-                    className="hidden lg:inline-flex p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
-                  >
-                    <PanelRightClose size={15} />
-                  </button>
+                    );
+                  })}
                 </div>
+                {/* Customize — the Paper studio lives in the left sidebar */}
+                <button
+                  onClick={openStudio}
+                  title="Customize the paper — fonts, front page, modules, accent"
+                  aria-label="Customize the paper"
+                  className="hidden lg:inline-flex p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
+                >
+                  <SlidersHorizontal size={15} />
+                </button>
+                <button
+                  onClick={() => {
+                    /* the 50/50 workbench needs the bank column open — never
+                       a minimized paper beside a minimized bank (blank middle) */
+                    setBankOpen(true);
+                    setPaperMin(true);
+                  }}
+                  title="Minimize the paper — the workbench takes the room"
+                  aria-label="Minimize the paper"
+                  className="hidden lg:inline-flex p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
+                >
+                  <PanelRightClose size={15} />
+                </button>
               </div>
             </div>
 
@@ -645,7 +655,6 @@ export default function Page() {
                 org={orgName}
                 wm={watermark}
                 settings={paperSettings}
-                onCustomize={openStudio}
               />
             </div>
           </main>

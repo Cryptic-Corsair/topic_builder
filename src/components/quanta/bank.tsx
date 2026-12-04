@@ -11,7 +11,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuanta, matches } from "@/lib/store";
 import type { Filters, Question } from "@/lib/types";
 import { QuestionBody } from "@/components/quanta/slot-card";
-import { Check, Library, ListChecks, PanelLeftClose, PanelLeftOpen, PenLine, PencilRuler, Search, ChevronDown, ChevronRight } from "lucide-react";
+import { Check, Library, ListChecks, Maximize2, PanelLeftClose, PanelLeftOpen, PenLine, PencilRuler, Search, ChevronDown, ChevronRight } from "lucide-react";
 import { lockGuards } from "@/lib/lock";
 
 const MONTH_ABBR: Record<string, string> = {
@@ -177,12 +177,16 @@ function sessionGroups(questions: Question[]): SessionGroup[] {
 
 export function QuestionBank({
   onClose,
+  onExpand,
   variant = "docked",
   locked = false,
   expanded = false,
   draft,
 }: {
   onClose: () => void;
+  /** grow into the 50/50 workstation — the paper steps aside and the bank
+   *  + build split the column with NO tab switching */
+  onExpand?: () => void;
   variant?: "docked" | "drawer";
   locked?: boolean;
   /** workbench widened (paper pane minimized) — grow past the fixed column */
@@ -501,6 +505,16 @@ export function QuestionBank({
               </span>
             </button>
           </div>
+          {onExpand && (
+            <button
+              onClick={onExpand}
+              title="Expand the workbench — the bank and your paper share the room 50/50"
+              aria-label="Expand the workbench"
+              className="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors shrink-0"
+            >
+              <Maximize2 size={15} />
+            </button>
+          )}
           <button
             onClick={onClose}
             title="Minimize question bank — the paper takes the room"
