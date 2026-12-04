@@ -13,16 +13,16 @@
  * warm-up machinery for instant export.
  */
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Eye, FileText, Loader2, Maximize2 } from "lucide-react";
 import type { Question } from "@/lib/types";
 import { paperNumbering } from "@/lib/assemble";
 import { activePaperMeta } from "@/lib/paper-meta";
 import registryJson from "@/lib/paper-registry.json";
-import { PAGE_W, PAGE_H, TOP_FIRST, LIMIT, MS_MCQ, MS_W, OPT_PITCH } from "@/lib/paper-layout";
+import { PAGE_W, PAGE_H, TOP_FIRST, LIMIT, MS_MCQ, MS_W, OPT_PITCH, STRIP_C } from "@/lib/paper-layout";
 import { FORMULA_SHEETS } from "@/lib/formulae-data";
 import { PdfPreview, type PreviewMode } from "@/components/quanta/pdf-preview";
-import { blockGeom, BlockContent, CoverQP, QPPageChrome, FormulaPageContent, planFormulaPages } from "./qp-render";
+import { blockGeom, BlockContent, CoverQP, CleanCoverQP, QPPageChrome, FormulaPageContent, planFormulaPages, BodyFaceCtx, bodyFamily, PP_CAR } from "./qp-render";
 import { planQpSections } from "./qp-plan";
 import { paginateBlocks, type ResolvedBlock } from "./paginate";
 import { MEASURED_KINDS, type Block } from "./paper-blocks";
@@ -30,6 +30,7 @@ import {
   CoverMS, FlowItemView, MsRowView, planMsRows, ABOUT_ITEMS, GUIDANCE_ITEMS,
   type FlowItem, type MsRow,
 } from "./ms-render";
+import type { PaperSettings } from "@/lib/paper-settings";
 
 const REG = registryJson as unknown as { papers: Record<string, { formulaSheet?: string }> };
 const PT_FROM_PX = 0.75; // browser px → CSS pt (96dpi assumption)
@@ -87,22 +88,23 @@ function optionRowFracsCanvas(img: HTMLImageElement): number[] | null {
  * display:none) is evicted instead of stored, so it can never poison the
  * pagination cursor (the phase-3 overlapping-block bug). */
 const heightCache = new Map<string, number>();
-function cachedHeight(b: Block): number | undefined {
-  const ck = blockCacheKey(b);
+function cachedHeight(b: Block, face = "serif"): number | undefined {
+  const ck = blockCacheKey(b, face);
   if (!ck) return undefined;
   const h = heightCache.get(ck);
   return h && h > 0 ? h : undefined;
 }
 const runsText = (words: Array<Array<{ text: string }>>) =>
   words.map((w) => w.map((r) => r.text).join("")).join("");
-function blockCacheKey(b: Block): string {
+function blockCacheKey(b: Block, face = "serif"): string {
+  const pfx = `${face}|`;
   switch (b.kind) {
-    case "qstem": return `q|${b.x}|${b.w}|${b.num}|${runsText(b.words)}`;
-    case "partFirst": return `p|${b.x}|${b.w}|${b.label}|${runsText(b.words)}`;
-    case "para": return `a|${b.x}|${b.w}|${b.size}|${b.paraPad ?? 0}|${runsText(b.words)}`;
-    case "opts": return `o|${b.options.map((o) => o.letter + o.text).join("~")}`;
-    case "intro": return `i|${runsText(b.words)}`;
-    case "instr": return `n|${runsText(b.words)}`;
+    case "qstem": return `${pfx}q|${b.x}|${b.w}|${b.num}|${runsText(b.words)}`;
+    case "partFirst": return `${pfx}p|${b.x}|${b.w}|${b.label}|${runsText(b.words)}`;
+    case "para": return `${pfx}a|${b.x}|${b.w}|${b.size}|${b.paraPad ?? 0}|${runsText(b.words)}`;
+    case "opts": return `${pfx}o|${b.options.map((o) => o.letter + o.text).join("~")}`;
+    case "intro": return `${pfx}i|${runsText(b.words)}`;
+    case "instr": return `${pfx}n|${runsText(b.words)}`;
     default: return "";
   }
 }
@@ -130,6 +132,7 @@ function MeasureLayer({
   onHeights: (hs: number[]) => void;
 }) {
   const els = useRef<Array<HTMLDivElement | null>>([]);
+  const face = useContext(BodyFaceCtx);   // measured at the SAME face as render
   useLayoutEffect(() => {
     let cancelled = false;
     let frames = 0;
@@ -157,7 +160,7 @@ function MeasureLayer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items]);
   return (
-    <div aria-hidden className="qpp-typography" style={{ position: "fixed", left: "-20000pt", top: 0, width: `${PAGE_W}pt`, visibility: "hidden", pointerEvents: "none", zIndex: -1 }}>
+    <div aria-hidden className="qpp-typography" style={{ position: "fixed", left: "-20000pt", top: 0, width: `${PAGE_W}pt`, visibility: "hidden", pointerEvents: "none", zIndex: -1, fontFamily: bodyFamily(face) }}>
       {items.map((it, i) => (
         <div
           key={it.key}
@@ -211,11 +214,14 @@ function PageShell({
   pageNum,
   scale,
   onVisible,
+  bodyFamily: fam,
   children,
 }: {
   pageNum: number;
   scale: number;
   onVisible: (n: number) => void;
+  /** Paper studio body face — inherited by every PP_SERIF element below */
+  bodyFamily?: string;
   children: React.ReactNode;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -261,7 +267,7 @@ function PageShell({
         flexShrink: 0,
       }}
     >
-      <div className="qpp-page" style={{ transform: `scale(${scale})`, transformOrigin: "0 0", contentVisibility: "auto" }}>
+      <div className="qpp-page" style={{ transform: `scale(${scale})`, transformOrigin: "0 0", contentVisibility: "auto", ...(fam ? { fontFamily: fam } : {}) }}>
         {children}
       </div>
     </div>
@@ -277,10 +283,19 @@ interface PaperCanvasProps {
   active: boolean;
   org: string;
   wm: string;
+  /** Paper studio — the live paper re-faces/re-furnishes exactly like the
+   *  export engine (same defaults reproduce the authentic paper) */
+  settings: PaperSettings;
+  /** Controlled Live/PDF view — when provided the canvas hides its own
+   *  Live/PDF segment (the pane header owns it) and just follows. */
+  subView?: "live" | "pdf";
+  onSubViewChange?: (v: "live" | "pdf") => void;
 }
 
-export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: PaperCanvasProps) {
-  const [subView, setSubView] = useState<"live" | "pdf">("live");
+export function PaperCanvas({ questions, mode, onModeChange, active, org, wm, settings, subView: subViewProp, onSubViewChange }: PaperCanvasProps) {
+  const [subViewState, setSubViewState] = useState<"live" | "pdf">("live");
+  const subView = subViewProp ?? subViewState;
+  const setSubView = onSubViewChange ?? setSubViewState;
   const [zoom, setZoom] = useState<Zoom>("fit");
   const [containerW, setContainerW] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
@@ -388,10 +403,11 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
      * measured (each item carries its BLOCK index for the mapping back) */
   const qpPlan = useMemo(() => {
     if (mode !== "qp" || !questions.length) return null;
-    const { blocks } = planQpSections(questions, optFracs);
+    const { blocks } = planQpSections(questions, optFracs, settings);
+    const face = settings.fontFace;
     const items = blocks
       .map((b, i) => ({ b, i }))
-      .filter(({ b }) => MEASURED_KINDS.has(b.kind) && cachedHeight(b) === undefined)
+      .filter(({ b }) => MEASURED_KINDS.has(b.kind) && cachedHeight(b, face) === undefined)
       .map(({ b, i }) => {
         const geom = blockGeom(b);
         return {
@@ -405,7 +421,8 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
         };
       });
     return { blocks, items };
-  }, [mode, questions]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, questions, optFracs, settings.fontFace, settings.sectionTotals]);
 
   /* MS plan (rows + flow items) — the engine's front matter is THREE flow
    * sections, each starting a fresh page: About (+date/copyright) stands
@@ -428,12 +445,13 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
     return { rows, flowItems, flowSections };
   }, [mode, questions, figDims, org]);
 
-  /* measurement identity: plan content + branding + (for MS) probed figure
-   * dims + (for QP) probed option-figure rows — measurements made for one
-   * key are simply ignored under another */
+  /* measurement identity: plan content + branding + paper settings + (for MS)
+   * probed figure dims + (for QP) probed option-figure rows — measurements
+   * made for one key are simply ignored under another */
   const figStamp = useMemo(() => [...figDims.keys()].sort().join("."), [figDims]);
   const optFigStamp = useMemo(() => [...optFracs.keys()].sort().join("."), [optFracs]);
-  const planKey = `${idsKey}|${mode}|${org}|${wm}|${figStamp}|${optFigStamp}`;
+  const settingsKey = useMemo(() => JSON.stringify(settings), [settings]);
+  const planKey = `${idsKey}|${mode}|${org}|${wm}|${settingsKey}|${figStamp}|${optFigStamp}`;
 
   const onQpHeights = useCallback(
     (hs: number[]) => {
@@ -443,7 +461,7 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
        * evicted (never cached) — a no-layout read must not poison the tape. */
       qpPlan.items.forEach((it, idx) => {
         const b = qpPlan.blocks[it.bi];
-        const ck = blockCacheKey(b);
+        const ck = blockCacheKey(b, settings.fontFace);
         if (!ck) return;
         const h = hs[idx] ?? 0;
         if (h > 0) heightCache.set(ck, h);
@@ -460,9 +478,10 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
   const qpPages = useMemo(() => {
     if (mode !== "qp" || !qpPlan) return null;
     if (qpPlan.items.length > 0 && (!qpMeasured || qpMeasured.key !== planKey)) return null;
+    const face = settings.fontFace;
     const resolved = qpPlan.blocks.map((b) => {
       if (!MEASURED_KINDS.has(b.kind)) return { ...b, h: (b as Block & { h: number }).h } as ResolvedBlock;
-      const h = cachedHeight(b) ?? 14;
+      const h = cachedHeight(b, face) ?? 14;
       return { ...b, h } as ResolvedBlock;
     });
     return withY(paginateBlocks(resolved, LIMIT - TOP_FIRST));
@@ -525,14 +544,20 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
     () => activePaperMeta(questions.map((q) => q.paperCode).filter(Boolean) as string[]),
     [questions],
   );
-  const formulaSheet = REG.papers[meta.paperCode]?.formulaSheet ?? null;
+  const formulaSheetId = REG.papers[meta.paperCode]?.formulaSheet ?? null;
+  const formulaSheet = settings.formulaSheet ? formulaSheetId : null;
   const fxPages = useMemo(
     () => (formulaSheet ? planFormulaPages(FORMULA_SHEETS[formulaSheet]) : []),
     [formulaSheet],
   );
 
+  /* page budget mirrors the engine: cover (unless coverless) + content +
+   * extra working pages + formula sheet */
+  const noCover = settings.coverStyle === "none";
   const computedTotal = mode === "qp"
-    ? qpPages ? 1 + qpPages.length + (formulaSheet ? planFormulaPages(FORMULA_SHEETS[formulaSheet]).length : 0) : 0
+    ? qpPages
+      ? (noCover ? 0 : 1) + qpPages.length + settings.extraPages + (formulaSheet ? planFormulaPages(FORMULA_SHEETS[formulaSheet]).length : 0)
+      : 0
     : msFlowPages && msTablePages ? 1 + msFlowPages.length + msTablePages.length : 0;
   useEffect(() => { setTotalPages(computedTotal); }, [computedTotal]);
 
@@ -548,8 +573,9 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
     const qs = new URLSearchParams({ ids: idsKey, mode });
     if (org) qs.set("org", org);
     if (wm) qs.set("wm", wm);
+    qs.set("ps", settingsKey);
     return `/api/export?${qs.toString()}`;
-  }, [idsKey, mode, org, wm]);
+  }, [idsKey, mode, org, wm, settingsKey]);
 
   const ready = mode === "qp" ? !!qpPages : !!(msFlowPages && msTablePages);
 
@@ -558,28 +584,31 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
   if (subView === "pdf") {
     return (
       <div className="flex flex-col min-h-0">
-        <div className="px-1 py-2.5 flex items-center gap-2 flex-wrap">
-          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
-            {(["live", "pdf"] as const).map((k) => (
-              <button
-                key={k}
-                onClick={() => setSubView(k)}
-                className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
-                  subView === k ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
-                }`}
-              >
-                {k === "live" ? "Live paper" : "True PDF"}
-              </button>
-            ))}
+        {!subViewProp && (
+          <div className="px-1 py-2.5 flex items-center gap-2 flex-wrap">
+            <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+              {(["live", "pdf"] as const).map((k) => (
+                <button
+                  key={k}
+                  onClick={() => setSubView(k)}
+                  className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                    subView === k ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+                  }`}
+                >
+                  {k === "live" ? "Live paper" : "True PDF"}
+                </button>
+              ))}
+            </div>
+            <span className="q-tag text-q-faint">the exported PDF, rendered by the engine</span>
           </div>
-          <span className="q-tag text-q-faint">the exported PDF, rendered by the engine</span>
-        </div>
-        <PdfPreview ids={ids} mode={mode} onModeChange={onModeChange} active={active} org={org} wm={wm} />
+        )}
+        <PdfPreview ids={ids} mode={mode} onModeChange={onModeChange} active={active} org={org} wm={wm} settingsKey={settingsKey} />
       </div>
     );
   }
 
   return (
+    <BodyFaceCtx.Provider value={settings.fontFace}>
     <div ref={containerRef} className="flex flex-col min-h-0">
       {/* the measuring layer — one hidden layout pass per paper change */}
       {mode === "qp" && qpPlan && qpPlan.items.length > 0 && qpMeasured?.key !== planKey && (
@@ -621,21 +650,23 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
             ))}
           </div>
 
-          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
-            {(["live", "pdf"] as const).map((k) => (
-              <button
-                key={k}
-                onClick={() => setSubView(k)}
-                title={k === "live" ? "The paper, rendered instantly from your draft" : "The exported PDF, byte-for-byte"}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
-                  subView === k ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
-                }`}
-              >
-                {k === "live" ? "Live" : "PDF"}
-                {k === "live" ? <Eye size={12} /> : <FileText size={12} />}
-              </button>
-            ))}
-          </div>
+          {!subViewProp && (
+            <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+              {(["live", "pdf"] as const).map((k) => (
+                <button
+                  key={k}
+                  onClick={() => setSubView(k)}
+                  title={k === "live" ? "The paper, rendered instantly from your draft" : "The exported PDF, byte-for-byte"}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                    subView === k ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+                  }`}
+                >
+                  {k === "live" ? "Live" : "PDF"}
+                  {k === "live" ? <Eye size={12} /> : <FileText size={12} />}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="flex-1" />
 
@@ -685,7 +716,7 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
             </div>
             <div className="text-[15px] font-medium text-q-ink">Nothing to preview yet</div>
             <div className="q-tag text-q-faint mt-2 leading-relaxed">
-              Pick questions from the bank — they appear here instantly.
+              Pick questions in the workbench — they appear here instantly.
             </div>
           </div>
         ) : !ready ? (
@@ -699,8 +730,9 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
                 questions={questions}
                 org={org}
                 wm={wm}
+                settings={settings}
                 pages={qpPages}
-                formulaSheet={formulaSheet}
+                formulaSheetId={formulaSheetId}
                 scale={scale}
                 onVisible={setCurrentPage}
               />
@@ -710,6 +742,7 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
                 questions={questions}
                 org={org}
                 wm={wm}
+                settings={settings}
                 flowPages={msFlowPages}
                 tablePages={msTablePages}
                 scale={scale}
@@ -720,6 +753,7 @@ export function PaperCanvas({ questions, mode, onModeChange, active, org, wm }: 
         )}
       </div>
     </div>
+    </BodyFaceCtx.Provider>
   );
 }
 
@@ -729,33 +763,45 @@ function QpLivePages({
   questions,
   org,
   wm,
+  settings,
   pages,
-  formulaSheet,
+  formulaSheetId,
   scale,
   onVisible,
 }: {
   questions: Question[];
   org: string;
   wm: string;
+  settings: PaperSettings;
   pages: YBlock[][];
-  formulaSheet: string | null;
+  formulaSheetId: string | null;
   scale: number;
   onVisible: (n: number) => void;
 }) {
   const meta = useMemo(() => activePaperMeta(questions.map((q) => q.paperCode).filter(Boolean) as string[]), [questions]);
+  const formulaSheet = settings.formulaSheet ? formulaSheetId : null;
   const fxPages = useMemo(
     () => (formulaSheet ? planFormulaPages(FORMULA_SHEETS[formulaSheet]) : []),
     [formulaSheet],
   );
   const totalMarks = useMemo(() => questions.reduce((a, q) => a + q.totalMarks, 0), [questions]);
-  const totalPages = 1 + pages.length + fxPages.length;
+  const noCover = settings.coverStyle === "none";
+  const chrome = settings.examChrome;
+  const firstContentPage = noCover ? 1 : 2;   // printed page number of content page 0
+  const totalPages = (noCover ? 0 : 1) + pages.length + settings.extraPages + fxPages.length;
 
   return (
     <>
-      <PageShell pageNum={1} scale={scale} onVisible={onVisible}>
-        <CoverQP meta={meta} totalMarks={totalMarks} orgName={org} />
-        <Watermark text={wm} />
-      </PageShell>
+      {!noCover && (
+        <PageShell pageNum={1} scale={scale} onVisible={onVisible} bodyFamily={settings.fontFace}>
+          {settings.coverStyle === "clean" ? (
+            <CleanCoverQP meta={meta} totalMarks={totalMarks} orgName={org} settings={settings} />
+          ) : (
+            <CoverQP meta={meta} totalMarks={totalMarks} orgName={org} settings={settings} formulaSheetId={formulaSheetId} />
+          )}
+          <Watermark text={wm} />
+        </PageShell>
+      )}
       {pages.map((page, pi) => {
         /* scanner bars ride every MCQ option baseline on THIS page (engine
          * decorateQPPage): option k of an opts block at __y+19+k·OPT_PITCH,
@@ -768,9 +814,10 @@ function QpLivePages({
             for (const fr of b.optFracs ?? []) optRows.push(b.__y + 5 + fr * b.dh + 0.3);
           }
         }
+        const pn = firstContentPage + pi;
         return (
-          <PageShell key={`qp-${pi}`} pageNum={2 + pi} scale={scale} onVisible={onVisible}>
-            <QPPageChrome pageNum={2 + pi} totalPages={totalPages} isFormula={false} optRows={optRows} />
+          <PageShell key={`qp-${pi}`} pageNum={pn} scale={scale} onVisible={onVisible} bodyFamily={settings.fontFace}>
+            <QPPageChrome pageNum={pn} totalPages={totalPages} isFormula={false} optRows={optRows} chrome={chrome} />
             {page.map((b, bi) => {
               const geom = blockGeom(b as Block);
               return (
@@ -783,13 +830,34 @@ function QpLivePages({
           </PageShell>
         );
       })}
-      {fxPages.map((idxs, pi) => (
-        <PageShell key={`fx-${pi}`} pageNum={2 + pages.length + pi} scale={scale} onVisible={onVisible}>
-          <QPPageChrome pageNum={2 + pages.length + pi} totalPages={totalPages} isFormula />
-          <FormulaPageContent rows={FORMULA_SHEETS[formulaSheet!]} idxs={idxs} isFirst={pi === 0} />
-          <Watermark text={wm} />
-        </PageShell>
-      ))}
+      {/* Paper studio: additional working pages — before the formula sheet */}
+      {Array.from({ length: settings.extraPages }, (_, k) => {
+        const pn = firstContentPage + pages.length + k;
+        return (
+          <PageShell key={`extra-${k}`} pageNum={pn} scale={scale} onVisible={onVisible} bodyFamily={settings.fontFace}>
+            <QPPageChrome pageNum={pn} totalPages={totalPages} isFormula={false} chrome={chrome} />
+            <div
+              style={{
+                ...PP_CAR, position: "absolute", left: 0, right: 0, top: `${70.5 - 8.5 * 0.36}pt`,
+                fontSize: "8.5pt", lineHeight: 0, fontWeight: 700, letterSpacing: "1.8pt", color: STRIP_C, textAlign: "center",
+              }}
+            >
+              ADDITIONAL SPACE FOR WORKING
+            </div>
+            <Watermark text={wm} />
+          </PageShell>
+        );
+      })}
+      {fxPages.map((idxs, pi) => {
+        const pn = firstContentPage + pages.length + settings.extraPages + pi;
+        return (
+          <PageShell key={`fx-${pi}`} pageNum={pn} scale={scale} onVisible={onVisible} bodyFamily={settings.fontFace}>
+            <QPPageChrome pageNum={pn} totalPages={totalPages} isFormula chrome={chrome} />
+            <FormulaPageContent rows={FORMULA_SHEETS[formulaSheet!]} idxs={idxs} isFirst={pi === 0} />
+            <Watermark text={wm} />
+          </PageShell>
+        );
+      })}
     </>
   );
 }
@@ -798,6 +866,7 @@ function MsLivePages({
   questions,
   org,
   wm,
+  settings,
   flowPages,
   tablePages,
   scale,
@@ -806,6 +875,7 @@ function MsLivePages({
   questions: Question[];
   org: string;
   wm: string;
+  settings: PaperSettings;
   flowPages: Array<Array<{ item: FlowItem; h: number }>>;
   tablePages: Array<Array<MsRow & { h: number }>>;
   scale: number;
@@ -819,12 +889,12 @@ function MsLivePages({
 
   return (
     <>
-      <PageShell pageNum={1} scale={scale} onVisible={onVisible}>
-        <CoverMS meta={meta} dateLabel={dateLabel} orgName={org} />
+      <PageShell pageNum={1} scale={scale} onVisible={onVisible} bodyFamily={settings.fontFace}>
+        <CoverMS meta={meta} dateLabel={dateLabel} orgName={org} settings={settings} />
         <Watermark text={wm} />
       </PageShell>
       {flowPages.map((items, pi) => (
-        <PageShell key={`msf-${pi}`} pageNum={2 + pi} scale={scale} onVisible={onVisible}>
+        <PageShell key={`msf-${pi}`} pageNum={2 + pi} scale={scale} onVisible={onVisible} bodyFamily={settings.fontFace}>
           <div style={{ position: "absolute", left: "36pt", top: "75pt", width: "523pt" }}>
             {items.map(({ item }, i) => <FlowItemView key={i} item={item} />)}
           </div>
@@ -832,7 +902,7 @@ function MsLivePages({
         </PageShell>
       ))}
       {tablePages.map((page, pi) => (
-        <PageShell key={`mst-${pi}`} pageNum={2 + flowPages.length + pi} scale={scale} onVisible={onVisible}>
+        <PageShell key={`mst-${pi}`} pageNum={2 + flowPages.length + pi} scale={scale} onVisible={onVisible} bodyFamily={settings.fontFace}>
           <div style={{ position: "absolute", left: `${MS_W.x0}pt`, top: `${MS_W.top}pt`, width: `${MS_W.x1 - MS_W.x0}pt` }}>
             {page.map((r, ri) => (
               <div key={ri}>

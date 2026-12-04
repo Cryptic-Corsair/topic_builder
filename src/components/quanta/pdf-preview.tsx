@@ -173,10 +173,13 @@ interface PdfPreviewProps {
    *  engine so the preview shows the exact customized paper. */
   org: string;
   wm: string;
+  /** Paper studio settings, serialized — part of the cache identity and of
+   *  every fetch (the engine normalizes it server-side). */
+  settingsKey: string;
 }
 
-const brandingKey = (mode: string, idsKey: string, org: string, wm: string) =>
-  `${mode}:${idsKey}:${org}:${wm}`;
+const brandingKey = (mode: string, idsKey: string, org: string, wm: string, settingsKey = "") =>
+  `${mode}:${idsKey}:${org}:${wm}:${settingsKey}`;
 
 /** Fetch-and-cache a preview's PDF bytes without rendering anything. Called
  *  from the Build tab the moment the draft settles — by the time the user
@@ -188,10 +191,10 @@ const brandingKey = (mode: string, idsKey: string, org: string, wm: string) =>
 const inflightWarm = new Map<string, Promise<void>>();
 let warmAbort: AbortController | null = null;
 let lastWarmRound = "";
-export function warmPreviews(ids: string[], org: string, wm: string): void {
+export function warmPreviews(ids: string[], org: string, wm: string, settingsKey = "", settings?: unknown): void {
   if (!ids.length) return;
   const idsKey = ids.join(",");
-  const round = `${idsKey}:${org}:${wm}`;
+  const round = `${idsKey}:${org}:${wm}:${settingsKey}`;
   if (round !== lastWarmRound) {
     warmAbort?.abort();
     warmAbort = new AbortController();
@@ -200,13 +203,14 @@ export function warmPreviews(ids: string[], org: string, wm: string): void {
   const signal = warmAbort!.signal;
   let started = false;
   for (const mode of ["qp", "ms"] as const) {
-    const key = brandingKey(mode, idsKey, org, wm);
+    const key = brandingKey(mode, idsKey, org, wm, settingsKey);
     if (bytesCache.has(key) || inflightWarm.has(key)) continue;
     const p = (async () => {
       try {
         const qs = new URLSearchParams({ ids: idsKey, mode });
         if (org) qs.set("org", org);
         if (wm) qs.set("wm", wm);
+        if (settingsKey && settingsKey !== "{}") qs.set("ps", settingsKey);
         const res = await fetch(`/api/export?${qs.toString()}`, { signal });
         if (!res.ok) return;
         const cd = res.headers.get("content-disposition") ?? "";
@@ -231,8 +235,8 @@ export type PreviewWarmStatus = "none" | "warming" | "ready";
  *  cache when this exact paper (mode + ids + branding) is already built —
  *  zero network, zero wait, byte-for-byte the same PDF the server would
  *  return. Returns a COPY of the master bytes so the cache stays usable. */
-export function peekWarmBytes(mode: PreviewMode, idsKey: string, org: string, wm: string): WarmBytes | null {
-  const hit = bytesCache.get(brandingKey(mode, idsKey, org, wm));
+export function peekWarmBytes(mode: PreviewMode, idsKey: string, org: string, wm: string, settingsKey = ""): WarmBytes | null {
+  const hit = bytesCache.get(brandingKey(mode, idsKey, org, wm, settingsKey));
   if (!hit) return null;
   return { buf: hit.buf.slice(0), filename: hit.filename };
 }
@@ -245,6 +249,7 @@ export function usePreviewWarmStatus(
   idsKey: string,
   org: string,
   wm: string,
+  settingsKey = "",
 ): PreviewWarmStatus {
   const [, setTick] = useState(0);
   useEffect(() => {
@@ -255,13 +260,13 @@ export function usePreviewWarmStatus(
     };
   }, []);
   if (!idsKey) return "none";
-  const key = brandingKey(mode, idsKey, org, wm);
+  const key = brandingKey(mode, idsKey, org, wm, settingsKey);
   if (bytesCache.has(key)) return "ready";
   if (inflightWarm.has(key)) return "warming";
   return "none";
 }
 
-export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPreviewProps) {
+export function PdfPreview({ ids, mode, onModeChange, active, org, wm, settingsKey = "" }: PdfPreviewProps) {
   const [doc, setDoc] = useState<PdfDoc | null>(null);
   const [numPages, setNumPages] = useState(0);
   const [status, setStatus] = useState<"idle" | "fetching" | "ready" | "error">("idle");
@@ -285,8 +290,9 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
     const qs = new URLSearchParams({ ids: idsKey, mode });
     if (org) qs.set("org", org);
     if (wm) qs.set("wm", wm);
+    if (settingsKey && settingsKey !== "{}") qs.set("ps", settingsKey);
     return `/api/export?${qs.toString()}`;
-  }, [idsKey, mode, org, wm]);
+  }, [idsKey, mode, org, wm, settingsKey]);
 
   /* measure the container so "Fit" tracks the real width */
   useEffect(() => {
@@ -321,7 +327,7 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
       try {
         /* pdf.js TRANSFERS the buffer to its worker, detaching it — always
          * hand it a fresh copy and keep the cached master bytes alive. */
-        const cacheKey = brandingKey(mode, idsKey, org, wm);
+        const cacheKey = brandingKey(mode, idsKey, org, wm, settingsKey);
         const master0 = fresh ? undefined : bytesCache.get(cacheKey);
         let buf = master0 ? master0.buf.slice(0) : undefined;
         if (!buf && !fresh) {
@@ -378,7 +384,7 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
       clearTimeout(timer);
       ac.abort();
     };
-  }, [url, idsKey, mode, active, org, wm, reloadKey]);
+  }, [url, idsKey, mode, active, org, wm, settingsKey, reloadKey]);
 
   /* teardown the worker when the preview unmounts */
   useEffect(
@@ -501,7 +507,7 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
             <div className="q-tag text-q-faint mt-2 leading-relaxed">
               {status === "error"
                 ? error
-                : "Fill the draft on the Build tab, then come back —\nthe preview is pre-built while you work"}
+                : "Fill the draft in the workbench, then come back —\nthe preview is pre-built while you work"}
             </div>
           </div>
         ) : (

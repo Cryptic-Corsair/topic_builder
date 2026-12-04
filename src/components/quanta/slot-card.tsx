@@ -3,7 +3,7 @@
 import { Fragment, useState } from "react";
 import type { Question, Figure, Part, SubPart, Slot, MsRow } from "@/lib/types";
 import { isLabelLine } from "@/lib/paper-text";
-import { Pin, PinOff, RefreshCw, X, Eye, EyeOff, GripVertical, Plus } from "lucide-react";
+import { Pin, PinOff, RefreshCw, X, Eye, EyeOff, GripVertical, Plus, ChevronUp, ChevronDown, Replace } from "lucide-react";
 
 const DIFF_DOT: Record<string, string> = {
   easy: "bg-q-green",
@@ -374,6 +374,13 @@ interface SlotCardProps {
   onLock: () => void;
   onRemove: () => void;
   onFill: () => void;
+  /** Workstation controls: pick a specific replacement (any topic) and
+   *  nudge the slot up/down the paper without dragging. */
+  onReplace?: () => void;
+  onMoveUp?: () => void;
+  onMoveDown?: () => void;
+  canMoveUp?: boolean;
+  canMoveDown?: boolean;
   dragHandle?: React.ReactNode;
 }
 
@@ -422,7 +429,7 @@ function MsReveal({ q }: { q: Question }) {
   );
 }
 
-export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRemove, onFill, dragHandle }: SlotCardProps) {
+export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRemove, onFill, onReplace, onMoveUp, onMoveDown, canMoveUp = false, canMoveDown = false, dragHandle }: SlotCardProps) {
   const [showMs, setShowMs] = useState(false);
 
   if (!q) {
@@ -430,13 +437,20 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
       <div className="q-swap-in rounded-xl border border-dashed border-q-line-strong bg-q-panel/60 px-5 py-5 flex items-center justify-between">
         <div className="flex items-center gap-3 text-q-faint">
           <span className="q-numchip border border-q-line bg-q-panel2 text-q-muted">{displayNum}</span>
-          <span className="text-[12.5px]">Empty slot — pick a replacement</span>
+          <span className="text-[12.5px]">Empty slot — pick a question</span>
         </div>
-        {swappable && (
-          <button onClick={onFill} className="flex items-center gap-1.5 q-tag text-q-accent hover:text-q-accentstrong transition-colors">
-            <Plus size={12} /> fill
-          </button>
-        )}
+        <div className="flex items-center gap-3">
+          {onReplace && (
+            <button onClick={onReplace} className="flex items-center gap-1.5 q-tag text-q-accent hover:text-q-accentstrong transition-colors">
+              <Replace size={12} /> choose
+            </button>
+          )}
+          {swappable && (
+            <button onClick={onFill} className="flex items-center gap-1.5 q-tag text-q-accent hover:text-q-accentstrong transition-colors">
+              <Plus size={12} /> fill
+            </button>
+          )}
+        </div>
       </div>
     );
   }
@@ -465,6 +479,27 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
         <span className={`q-dot ${DIFF_DOT[q.difficulty]} ml-0.5`} title={`${DIFF_LABEL[q.difficulty]}${q.difficultyNote ? ` — ${q.difficultyNote}` : ""}`} />
         <span className="q-tag text-q-faint hidden md:inline truncate max-w-[220px]">{q.topic}</span>
         <div className="flex-1" />
+        {/* always-visible nudges — reorder must be discoverable without
+            hunting for the drag grip; disabled pins at the paper's ends */}
+        <div className="flex items-center rounded-md border border-q-line overflow-hidden">
+          <button
+            onClick={onMoveUp}
+            disabled={!canMoveUp}
+            title={canMoveUp ? "Move this question up" : "Already the first question"}
+            className="p-1.5 text-q-faint hover:text-q-ink hover:bg-q-panel2 disabled:opacity-25 disabled:pointer-events-none transition-colors"
+          >
+            <ChevronUp size={13} />
+          </button>
+          <span className="w-px self-stretch bg-q-line" />
+          <button
+            onClick={onMoveDown}
+            disabled={!canMoveDown}
+            title={canMoveDown ? "Move this question down" : "Already the last question"}
+            className="p-1.5 text-q-faint hover:text-q-ink hover:bg-q-panel2 disabled:opacity-25 disabled:pointer-events-none transition-colors"
+          >
+            <ChevronDown size={13} />
+          </button>
+        </div>
         <span
           className="q-tag text-q-muted border border-q-line bg-q-panel2 rounded-full px-2.5 py-1"
           title={`${marks} mark${marks > 1 ? "s" : ""}`}
@@ -473,8 +508,13 @@ export function SlotCard({ displayNum, q, slot, swappable, onSwap, onLock, onRem
         </span>
         {/* controls */}
         <div className="q-hover-controls flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+          {onReplace && (
+            <button onClick={onReplace} title="Replace with a question you pick — any topic" className="p-2.5 sm:p-1.5 rounded-md text-q-faint hover:text-q-accent hover:bg-q-accentsoft transition-colors">
+              <Replace size={13.5} />
+            </button>
+          )}
           {swappable && (
-            <button onClick={onSwap} title="Swap this question" className="p-2.5 sm:p-1.5 rounded-md text-q-faint hover:text-q-accent hover:bg-q-accentsoft transition-colors">
+            <button onClick={onSwap} title="Swap in a random unused question from the current filters" className="p-2.5 sm:p-1.5 rounded-md text-q-faint hover:text-q-accent hover:bg-q-accentsoft transition-colors">
               <RefreshCw size={13.5} />
             </button>
           )}

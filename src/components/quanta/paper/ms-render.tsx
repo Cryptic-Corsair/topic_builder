@@ -22,7 +22,8 @@ import type { PaperMeta } from "@/lib/paper-meta";
 import type { Question } from "@/lib/types";
 import registryJson from "@/lib/paper-registry.json";
 import { Runs } from "./rich";
-import { PP_CAR, PP_SERIF, PP_SANS } from "./qp-render";
+import { PP_CAR, PP_SERIF, PP_SANS, accentPairOf } from "./qp-render";
+import type { PaperSettings } from "@/lib/paper-settings";
 
 const REG = registryJson as unknown as {
   papers: Record<string, { msQualLine?: string }>;
@@ -494,9 +495,12 @@ export function MsRowView({ row }: { row: MsRow }) {
 
 /* --------------------------------------------------------------- MS cover */
 
-export function CoverMS({ meta, dateLabel, orgName }: { meta: PaperMeta; dateLabel: string; orgName: string }) {
+export function CoverMS({ meta, dateLabel, orgName, settings }: { meta: PaperMeta; dateLabel: string; orgName: string; settings?: PaperSettings }) {
   /* engine drawMsCover draws at BASELINES — every top here is the baseline
-   * minus the Liberation Sans/Serif lineHeight-0 offset */
+   * minus the Liberation Sans/Serif lineHeight-0 offset. Paper studio:
+   * accent recolours the furniture; orgSub rides under the institution. */
+  const accent = settings ? accentPairOf(settings).accent : ACCENT;
+  const accentSoft = settings ? accentPairOf(settings).accentSoft : ACCENT_SOFT;
   const zs = (s: number) => baselineZero(s, SANS_METRICS); // Liberation Sans
   return (
     <div style={{ position: "absolute", inset: 0 }}>
@@ -505,17 +509,22 @@ export function CoverMS({ meta, dateLabel, orgName }: { meta: PaperMeta; dateLab
           {orgName}
         </div>
       ) : null}
+      {orgName && settings?.orgSub ? (
+        <div style={{ ...PP_SANS, position: "absolute", left: "42.5pt", top: `${64.5 - zs(7.5)}pt`, fontSize: "7.5pt", lineHeight: 0, letterSpacing: "1.2pt", color: MUTED_C, maxWidth: "340pt", overflow: "hidden", whiteSpace: "nowrap" }}>
+          {settings.orgSub}
+        </div>
+      ) : null}
       <div style={{ ...PP_SANS, position: "absolute", right: "43.4pt", top: `${39.5 - zs(7.5)}pt`, fontSize: "7.5pt", lineHeight: 0, fontWeight: 700, letterSpacing: "1.6pt", color: MUTED_C }}>MARK SCHEME</div>
-      <div style={{ position: "absolute", left: "42.5pt", top: "74pt", width: "108pt", height: "2.6pt", background: ACCENT }} />
+      <div style={{ position: "absolute", left: "42.5pt", top: "74pt", width: "108pt", height: "2.6pt", background: accent }} />
       <div style={{ position: "absolute", left: "154.5pt", top: "75.7pt", right: "42.5pt", height: "0.7pt", background: LINE_SOFT }} />
 
-      <div style={{ position: "absolute", left: "42.5pt", top: "224pt", width: "30pt", height: "4pt", background: ACCENT }} />
+      <div style={{ position: "absolute", left: "42.5pt", top: "224pt", width: "30pt", height: "4pt", background: accent }} />
       <div style={{ ...PP_SANS, position: "absolute", left: "42.5pt", top: `${262 - zs(32)}pt`, fontSize: "32pt", lineHeight: 0, fontWeight: 700, color: INK }}>Mark Scheme</div>
       <div style={{ ...PP_SANS, position: "absolute", left: "42.5pt", top: `${284 - zs(12.5)}pt`, fontSize: "12.5pt", lineHeight: 0, color: MUTED_C }}>Guidance for marking the accompanying topical question paper</div>
       <div style={{ ...PP_SERIF, position: "absolute", left: "42.5pt", top: `${310 - baselineZero(16)}pt`, fontSize: "16pt", lineHeight: 0 }}>{dateLabel}</div>
 
-      <div style={{ position: "absolute", left: "42.5pt", top: "326pt", width: "150pt", height: "54pt", borderRadius: "8pt", background: ACCENT }}>
-        <div style={{ ...PP_SANS, position: "absolute", left: "12pt", top: `${342 - zs(7.5)}pt`, fontSize: "7.5pt", lineHeight: 0, fontWeight: 700, letterSpacing: "1.5pt", color: ACCENT_SOFT }}>PAPER REFERENCE</div>
+      <div style={{ position: "absolute", left: "42.5pt", top: "326pt", width: "150pt", height: "54pt", borderRadius: "8pt", background: accent }}>
+        <div style={{ ...PP_SANS, position: "absolute", left: "12pt", top: `${342 - zs(7.5)}pt`, fontSize: "7.5pt", lineHeight: 0, fontWeight: 700, letterSpacing: "1.5pt", color: accentSoft }}>PAPER REFERENCE</div>
         <div style={{ ...PP_SANS, position: "absolute", left: "12pt", top: `${366 - zs(19)}pt`, fontSize: "19pt", lineHeight: 0, fontWeight: 700, color: "#fff" }}>{meta.paperCode}</div>
       </div>
       <div style={{ position: "absolute", left: "202.5pt", top: "326pt", width: "175pt", height: "54pt", borderRadius: "8pt", border: `1.1pt solid ${LINE_SOFT}`, background: CHIP_FILL }}>
