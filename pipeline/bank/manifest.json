@@ -2,178 +2,8 @@
  "schemaVersion": 3,
  "engineVersion": "3.0.0",
  "registry": "/home/z/my-project/src/lib/paper-registry.json",
- "builtAt": "2026-12-03T17:36:02.961823+00:00",
+ "builtAt": "2026-12-04T17:36:21.841001+00:00",
  "sessions": {
-  "wph11-2020-jan": {
-   "label": "January 2020",
-   "paper": "WPH11/01",
-   "qual": "IAL",
-   "subject": "physics",
-   "unit": 1,
-   "questions": 19,
-   "totalMarks": 80,
-   "qaFails": 0,
-   "qaWarnings": 6,
-   "bankSha256": "30c1f85a3ab94f25b1257cdded0b5d42a5a8e1fb717b52c195d7dd95195700b4",
-   "figureCount": 24,
-   "sources": {
-    "qp": "d547291c3f4e226c5f9ccbc739853cccad16fd289a09a2b8817297302a9b0717",
-    "ms": "ec7155f10c78ab516188fc26d63797a1285268c689efbc097df7c1fd9ed08f7d"
-   }
-  },
-  "wph11-2020-oct": {
-   "label": "October 2020",
-   "paper": "WPH11/01",
-   "qual": "IAL",
-   "subject": "physics",
-   "unit": 1,
-   "questions": 19,
-   "totalMarks": 80,
-   "qaFails": 0,
-   "qaWarnings": 4,
-   "bankSha256": "9726e5c50a122488cb96bd84b290a550345c8803c413d9d9d13ff94f86e35eba",
-   "figureCount": 25,
-   "sources": {
-    "qp": "ce857ebe5766c2158c04a2cf039a31d68bdf364883aaf1533fb16d811b32d2d6",
-    "ms": "4f6d9e6d0a1b3decb3ec772a289f954273e9f10aff9c4c906822a8f8e618b78a"
-   }
-  },
-  "wph11-2021-jan": {
-   "label": "January 2021",
-   "paper": "WPH11/01",
-   "qual": "IAL",
-   "subject": "physics",
-   "unit": 1,
-   "questions": 18,
-   "totalMarks": 80,
-   "qaFails": 0,
-   "qaWarnings": 6,
-   "bankSha256": "9127afcac3fad9caf733ac2d0ead824efa87f27b7eeb0b4322d4b36e2d69b393",
-   "figureCount": 16,
-   "sources": {
-    "qp": "e2d5604438e650d2ed0086b1562230b7f4ffc87f56f809a530a15a2a1efab71f",
-    "ms": "9c4c8d2e333b9c52e3594766bfc7a84a964798d4f6bc9705369739f7fe6fb1ab"
-   }
-  },
-  "wph11-2021-jun": {
-   "label": "June 2021",
-   "paper": "WPH11/01",
-   "qual": "IAL",
-   "subject": "physics",
-   "unit": 1,
-   "questions": 18,
-   "totalMarks": 80,
-   "qaFails": 0,
-   "qaWarnings": 4,
-   "bankSha256": "1af7fe2d924bf25e0e627ae0c2bfb5057d274da6c1464892c73a88a2ed58fc20",
-   "figureCount": 17,
-   "sources": {
-    "qp": "dd6a300f8b5c05d6e140ca0df70728cb2160b4d68b761e0f10f9770c3071c48f",
-    "ms": "5e55e703ddfacb14495ab1910fa5f201986c94cf93a5b6a78d4d2ba00415eb05"
-   }
-  },
-  "wph11-2021-oct": {
-   "label": "October 2021",
-   "paper": "WPH11/01",
-   "qual": "IAL",
-   "subject": "physics",
-   "unit": 1,
-   "questions": 19,
-   "totalMarks": 80,
-   "qaFails": 0,
-   "qaWarnings": 3,
-   "bankSha256": "7314408371becc180ed1b03357562a39472d754e7521b5ed184fc52a9f6e1885",
-   "figureCount": 23,
-   "sources": {
-    "qp": "6b5a4d394216175a7e738b88f950aa24c7febcfc281eb9af717a3b0c897b6a05",
-    "ms": "668934e5a1f9df5c9b1ce5976c8250a5d58375a46f2e17f64d4a414cec3eb060"
-   }
-  },
-  "wph11-2022-jan": {
-   "label": "January 2022",
-   "paper": "WPH11/01",
-   "qual": "IAL",
-   "subject": "physics",
-   "unit": 1,
-   "questions": 18,
-   "totalMarks": 80,
-   "qaFails": 0,
-   "qaWarnings": 2,
-   "bankSha256": "00f57364cf02ffa9617a1830d3b6a68d63b57950da83d769ae5291a8add10ca4",
-   "figureCount": 23,
-   "sources": {
-    "qp": "e1bb9daf6f74536ce1f25dc1e98f7cd40bc51a4c29112c59c9ad809672037e94",
-    "ms": "8b61c7c10795a98bba21453aa5df2a56ccad609842c14f295b8976ae0de3af1c"
-   }
-  },
-  "wph11-2022-jun": {
-   "label": "June 2022",
-   "paper": "WPH11/01",
-   "qual": "IAL",
-   "subject": "physics",
-   "unit": 1,
-   "questions": 19,
-   "totalMarks": 80,
-   "qaFails": 0,
-   "qaWarnings": 4,
-   "bankSha256": "7560225a80caab2aded363be1188e9e9e47e287b91b1a994b5e8f9b86848eb40",
-   "figureCount": 25,
-   "sources": {
-    "qp": "93488a2e7960a9d62d1fb3f913940cdb7b0efb4883fc378890d95733528a1e66",
-    "ms": "86f39d50a5af22c0c5f2e203105527a01ca46ea7c7dd275938b32d6ed01565c8"
-   }
-  },
-  "wph11-2022-oct": {
-   "label": "October 2022",
-   "paper": "WPH11/01",
-   "qual": "IAL",
-   "subject": "physics",
-   "unit": 1,
-   "questions": 19,
-   "totalMarks": 80,
-   "qaFails": 0,
-   "qaWarnings": 2,
-   "bankSha256": "c2ebb9552ccf1a4c0062d7e8f952498eef5b30e5c3ae1c6226bad4fb3d9405d3",
-   "figureCount": 18,
-   "sources": {
-    "qp": "4ceab1a342e4b16df852dc0de4337bf4507e87fbe2be23684e1300ae48dc80e0",
-    "ms": "c2fde90f07c42c7375d8a9bb00a42cac48ce7d8b9d0bd3e1846f4860722300b2"
-   }
-  },
-  "wph11-2023-jan": {
-   "label": "January 2023",
-   "paper": "WPH11/01",
-   "qual": "IAL",
-   "subject": "physics",
-   "unit": 1,
-   "questions": 18,
-   "totalMarks": 80,
-   "qaFails": 0,
-   "qaWarnings": 4,
-   "bankSha256": "35e09d20f842558b6278b5afccf04f45c8968fa614f73b20e51e618235897e45",
-   "figureCount": 21,
-   "sources": {
-    "qp": "20889c0507de8ea98c26a589a2dfd4eecd0ea4baf56abdeb3f19c061d32a2f74",
-    "ms": "a8c82a968aa84915309eebd868d3dc7a82112b5af3cba83210c5418a44d0e313"
-   }
-  },
-  "wph11-2023-jun": {
-   "label": "June 2023",
-   "paper": "WPH11/01",
-   "qual": "IAL",
-   "subject": "physics",
-   "unit": 1,
-   "questions": 20,
-   "totalMarks": 80,
-   "qaFails": 0,
-   "qaWarnings": 1,
-   "bankSha256": "3681ea4a3d5e067ace6a26ba81880a4e6a846b068e46f84b3145ffb47087c3e8",
-   "figureCount": 23,
-   "sources": {
-    "qp": "42c7d5c8ce44b6ca829be081f475200e3b00917565974ed9ad610be4d8d22d8b",
-    "ms": "f7e35d6debf4316da9ede1be46eb6306bc2f71fdb4db869b962a9dccfbe9d2a5"
-   }
-  },
   "wph11-2023-oct": {
    "label": "October 2023",
    "paper": "WPH11/01",
@@ -184,28 +14,11 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 2,
-   "bankSha256": "0a718546fddf841ba22f48b382538ddc9867b2bcd9c312640b7e4d130a9bbcd7",
+   "bankSha256": "ae94cf53082930aae76223f7076113e9d8fbf7cfd56e4dc7d8553f652cf0dd6f",
    "figureCount": 23,
    "sources": {
     "qp": "a6c305809ded99f735f5cecb4ad82ff126b3ba09eeb726cb7faa70b21e811988",
     "ms": "8f47dd0b22ffb0382c9fd675d46d04022473efdc89cd2f61343149214f145159"
-   }
-  },
-  "wph11-2024-jan": {
-   "label": "January 2024",
-   "paper": "WPH11/01",
-   "qual": "IAL",
-   "subject": "physics",
-   "unit": 1,
-   "questions": 18,
-   "totalMarks": 80,
-   "qaFails": 0,
-   "qaWarnings": 3,
-   "bankSha256": "8405a7b8d076d8b90db51cfd47aff0c9e990c5ab19d4b473a3645d934ecfbd91",
-   "figureCount": 27,
-   "sources": {
-    "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
-    "ms": "857acfc50d906f94b217912df155ce0948b367cfeafd1795abd4940ee0333ad5"
    }
   },
   "wph11-2024-jun": {
@@ -218,7 +31,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 4,
-   "bankSha256": "a1fd12fb311cb1a90064c14fcd931bd55278cd106cbfd6efbf5aab76d2be2cf7",
+   "bankSha256": "a7bd383b26204607e84a288896a65cef002a4e9e47725ef1f434fd00f62a33ba",
    "figureCount": 21,
    "sources": {
     "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
@@ -235,28 +48,11 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 7,
-   "bankSha256": "bd5d562a0bf86189f178491dd5c9a3257d24d1785c218ef0757bb6bef1d9b184",
+   "bankSha256": "bc8ed49926221f518a8b38b414aec614db0748bac5341b2f2d77ad81a11b4a4c",
    "figureCount": 22,
    "sources": {
     "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
     "ms": "8f38c192863bfb8b0191e0fb2a67752c98eb5ee877cd3ff8fe58f4d46743e159"
-   }
-  },
-  "wph11-2025-jan": {
-   "label": "January 2025",
-   "paper": "WPH11/01",
-   "qual": "IAL",
-   "subject": "physics",
-   "unit": 1,
-   "questions": 20,
-   "totalMarks": 80,
-   "qaFails": 0,
-   "qaWarnings": 4,
-   "bankSha256": "69af9bdd3af1eeeed9eb0f96affd70b9b37b8d0984096614a9e3d953cb82520a",
-   "figureCount": 20,
-   "sources": {
-    "qp": "dc2aacfb50b5cb1dc50b9cec49c9e170f10189c11f0eab9e60488d9d6c92afcc",
-    "ms": "10b6e2b29ba8167609aff232a81f84b629484f0c85198ea3cc6917883e889f39"
    }
   },
   "wph11-2025-jun": {
@@ -269,7 +65,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 5,
-   "bankSha256": "e3f18fe9a56ba059f34140f4a51542b0bfac08b2335812493f33c1fdfa77c2c7",
+   "bankSha256": "47c57a19833ca58d5a6fcb4b416f9ec01d0e67829615c04bfb62d408c225b57c",
    "figureCount": 29,
    "sources": {
     "qp": "6886a27ca576aa25fb31dfdd5822ebdbbaa96fc52c190bd48e0cbd6e5cb06d20",

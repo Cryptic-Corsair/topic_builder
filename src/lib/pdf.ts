@@ -623,8 +623,9 @@ function paraBlock(text: string, x: number, w: number, fonts: Fonts, opts: Parti
 function isLabelLine(s: string): AnsLabel | null {
   // label: 1-42 chars of letters, digits, spaces, parens or Greek, ending in a
   // letter/digit/')'/Greek so "F =", "R1 =" and "θ =" all match; the unit group
-  // admits no digits, so given-value lines like "L = 1.60 m" never do.
-  const m = s.trim().match(/^([A-Za-z0-9 ()\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6})?\s*$/);
+  // admits no digits, so given-value lines like "L = 1.60 m" never do. One
+  // internal space is allowed so compound units ("Pa s", "kg m") match.
+  const m = s.trim().match(/^([A-Za-z0-9 ()\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
   if (!m) return null;
   const label = m[1].trim();
   if (!label || !/[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$/.test(label)) return null;
