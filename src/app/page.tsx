@@ -19,12 +19,12 @@ import { Button } from "@/components/ui/button";
 /* Three finished themes, one voice:
  *  · Daylight — pure monochrome zinc; the accent IS black (the default)
  *  · Midnight — blue-graded dark with a periwinkle accent
- *  · Gradbound — espresso leather and antique gold, after gradbound.vercel.app */
+ *  · Dune — warm earth tones and antique gold */
 type ThemeName = "light" | "dark" | "grad";
 const THEMES: { key: ThemeName; label: string; hint: string; swatch: [string, string, string] }[] = [
   { key: "light", label: "Daylight", hint: "Pure monochrome · black accent", swatch: ["#fafafa", "#09090b", "#e4e4e7"] },
   { key: "dark", label: "Midnight", hint: "Blue-graded dark · periwinkle", swatch: ["#0d1017", "#97b1ff", "#e8ebf4"] },
-  { key: "grad", label: "Gradbound", hint: "Espresso leather · antique gold", swatch: ["#393022", "#d9bf8c", "#ede8de"] },
+  { key: "grad", label: "Dune", hint: "Warm earth · antique gold", swatch: ["#393022", "#d9bf8c", "#ede8de"] },
 ];
 
 export default function Page() {
