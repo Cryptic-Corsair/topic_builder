@@ -291,7 +291,7 @@ function main() {
   // across the progressive runs; pools full-bank except three topic-subset
   // runs; one run carries the real-booklet shape (80 marks / 90 min).
   const strategies = shuffled<Strategy>(["quick", "chapter", "coverage", "progressive", "quick", "chapter", "coverage", "progressive"]);
-  const targetModes = shuffled<TargetMode>(["count", "marks", "time", "count", "marks", "time", "count", "marks"]);
+  const targetModes = shuffled<TargetMode>(["count", "marks", "count", "marks", "count", "marks", "count", "marks"]);
   const spreads = shuffled<Spread>(["balanced", "hardest-first", "recent-first", "balanced", "hardest-first", "recent-first", "balanced", "hardest-first"]);
   const ramps = shuffled<RampShape>(["steady", "late-surge", "quick-climb"]);
   const subsetRuns = new Set(shuffled([1, 2, 3, 4, 5, 6, 7, 8]).slice(0, 3));
@@ -309,10 +309,8 @@ function main() {
       targetValue = 80; // the real WPH11 booklet: 80 marks ≈ 90 minutes
     } else if (targetMode === "count") {
       targetValue = randInt(10, 22);
-    } else if (targetMode === "marks") {
-      targetValue = randInt(30, 76);
     } else {
-      targetValue = randInt(30, 86); // minutes
+      targetValue = randInt(30, 76);
     }
 
     let pool = bank;
@@ -326,7 +324,7 @@ function main() {
     }
     const spec: BuildSpec = { strategy, targetMode, targetValue, ramp, spread };
     const seed = randInt(1, 1_000_000);
-    runs.push(makeRun(run, `R${run} ${strategy}/${targetMode}=${targetValue}${targetMode === "time" ? "min" : ""}/${spread}${strategy === "progressive" ? "/" + ramp : ""}`,
+    runs.push(makeRun(run, `R${run} ${strategy}/${targetMode}=${targetValue}/${spread}${strategy === "progressive" ? "/" + ramp : ""}`,
       pool.map((q) => normalize(q.sessionKey, q as any)), poolKind, poolTopics, spec, seed));
   }
 
