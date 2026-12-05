@@ -12,8 +12,8 @@ import {
   type Strategy,
   type TargetMode,
 } from "@/lib/assemble";
-import { Slider } from "@/components/ui/slider";
-import { Shuffle, PanelLeftClose, PanelLeftOpen, UnfoldHorizontal, FoldHorizontal } from "lucide-react";
+import * as SliderPrimitive from "@radix-ui/react-slider";
+import { Shuffle, PanelLeftClose, PanelLeftOpen, UnfoldHorizontal, FoldHorizontal, Layers3, Filter, Target, Wand2, Paintbrush, Hash, Sigma, Minus, Plus } from "lucide-react";
 import { shortSession } from "@/components/quanta/bank";
 import { useBranding, DEFAULT_PAPER_SETTINGS, PAPER_ACCENTS, type PaperSettings, type PaperFontFace, type CoverStyle, type PaperAccent } from "@/lib/branding-store";
 import { useShallow } from "zustand/react/shallow";
@@ -33,7 +33,6 @@ const TYPES: { key: QType; label: string }[] = [
 const TARGET_MODES: { key: TargetMode; label: string }[] = [
   { key: "count", label: "Questions" },
   { key: "marks", label: "Marks" },
-  { key: "time", label: "Time" },
 ];
 
 function targetRange(mode: TargetMode): { min: number; max: number; step: number; quick: number[]; unit: string } {
@@ -42,14 +41,13 @@ function targetRange(mode: TargetMode): { min: number; max: number; step: number
       return { min: 3, max: 30, step: 1, quick: [6, 10, 15, 20], unit: "questions" };
     case "marks":
       return { min: 10, max: 120, step: 1, quick: [30, 60, 80, 100], unit: "marks" };
-    case "time":
-      return { min: 10, max: 180, step: 5, quick: [30, 60, 90, 120], unit: "min" };
   }
 }
 
-/** The target's editable number field — type an exact value, live-committed
- *  while it stays inside the mode's limits, clamped on blur / Enter. */
-function TargetField({
+/** The target's editable value well — a large tactile number with − / +
+ *  steppers. Type an exact value (live-committed while inside the mode's
+ *  limits, clamped on blur / Enter), tap the steppers, or use ↑ / ↓. */
+function TargetWell({
   value,
   min,
   max,
@@ -77,27 +75,39 @@ function TargetField({
     }
     onCommit(Math.max(min, Math.min(max, n)));
   };
+  const step = (d: number) => onCommit(Math.max(min, Math.min(max, value + d)));
+  const stepper =
+    "grid place-items-center w-8 h-8 rounded-lg border border-q-line bg-q-panel text-q-muted " +
+    "hover:text-q-ink hover:border-q-linestrong active:scale-90 transition-all q-shadow-sm disabled:opacity-30 disabled:pointer-events-none";
   return (
-    <input
-      value={text}
-      inputMode="numeric"
-      aria-label="Exact target value"
-      onChange={(e) => {
-        const t = e.target.value.replace(/[^0-9]/g, "").slice(0, 4);
-        setText(t);
-        const n = parseInt(t, 10);
-        if (t && Number.isFinite(n) && n >= min && n <= max) onCommit(n);
-      }}
-      onBlur={clampCommit}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-        if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-          e.preventDefault();
-          onCommit(Math.max(min, Math.min(max, value + (e.key === "ArrowUp" ? 1 : -1))));
-        }
-      }}
-      className="h-7 w-[52px] text-right rounded-md border border-q-line bg-q-panel px-1.5 text-[12.5px] font-semibold tabular-nums text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
-    />
+    <div className="flex items-center gap-1.5">
+      <button onClick={() => step(-1)} disabled={value <= min} aria-label="Decrease target" className={stepper}>
+        <Minus size={14} />
+      </button>
+      <input
+        value={text}
+        inputMode="numeric"
+        aria-label="Exact target value"
+        onChange={(e) => {
+          const t = e.target.value.replace(/[^0-9]/g, "").slice(0, 4);
+          setText(t);
+          const n = parseInt(t, 10);
+          if (t && Number.isFinite(n) && n >= min && n <= max) onCommit(n);
+        }}
+        onBlur={clampCommit}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+          if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+            e.preventDefault();
+            step(e.key === "ArrowUp" ? 1 : -1);
+          }
+        }}
+        className="h-10 w-[64px] text-center rounded-lg border border-q-line bg-q-panel2/60 text-[17px] font-semibold tabular-nums text-q-ink focus:outline-none focus:border-q-accent/60 focus:bg-q-panel transition-colors q-shadow-sm"
+      />
+      <button onClick={() => step(1)} disabled={value >= max} aria-label="Increase target" className={stepper}>
+        <Plus size={14} />
+      </button>
+    </div>
   );
 }
 
@@ -113,6 +123,141 @@ function SectionLabel({ children, right }: { children: React.ReactNode; right?: 
       <div className="q-label">{children}</div>
       {right}
     </div>
+  );
+}
+
+/** Top-level section header: a quiet icon chip, the mono caps label and an
+ *  optional right slot. Sub-groups inside a section keep the plain label. */
+function SectionHead({
+  icon: Icon,
+  children,
+  right,
+}: {
+  icon: React.ComponentType<{ size?: number | string }>;
+  children: React.ReactNode;
+  right?: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-2 mb-2.5">
+      <div className="flex items-center gap-2 min-w-0">
+        <span className="grid place-items-center w-[22px] h-[22px] rounded-md bg-q-accentsoft text-q-accent shrink-0">
+          <Icon size={12} />
+        </span>
+        <span className="q-label">{children}</span>
+      </div>
+      {right}
+    </div>
+  );
+}
+
+/** Two-way sliding-pill segmented control — the indicator glides behind the
+ *  labels (transform-only, GPU friendly). Used by the paper target modes. */
+function PillSeg2({
+  value,
+  onChange,
+  options,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  options: { key: string; label: string; icon?: React.ComponentType<{ size?: number | string }> }[];
+}) {
+  const idx = Math.max(0, options.findIndex((o) => o.key === value));
+  return (
+    <div role="group" className="relative grid grid-cols-2 h-[34px] rounded-full border border-q-line bg-q-panel2/70 p-[3px] overflow-hidden">
+      <span
+        aria-hidden
+        className="absolute top-[3px] bottom-[3px] left-[3px] w-[calc(50%-3px)] rounded-full bg-q-panel border border-q-line q-shadow-sm transition-transform duration-200 ease-out"
+        style={{ transform: `translateX(${idx * 100}%)` }}
+      />
+      {options.map((o) => {
+        const on = o.key === value;
+        const Icon = o.icon;
+        return (
+          <button
+            key={o.key}
+            onClick={() => onChange(o.key)}
+            aria-pressed={on}
+            className={
+              "relative z-10 flex items-center justify-center gap-1.5 rounded-full text-[11.5px] font-medium transition-colors duration-200 " +
+              (on ? "text-q-ink" : "text-q-muted hover:text-q-ink")
+            }
+          >
+            {Icon && <Icon size={12} />}
+            {o.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** One estimate stat card — the value pops (keyed remount, transform-only)
+ *  whenever the estimate moves: lively feedback that costs a single node. */
+function EstStat({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="rounded-lg border border-q-line bg-q-panel2/50 px-3 py-2.5">
+      <div className="q-tag text-q-faint">{label}</div>
+      <div key={value} className="q-pop mt-1 text-[16px] leading-none font-semibold tabular-nums text-q-ink">
+        {value}
+      </div>
+    </div>
+  );
+}
+
+/** The paper target's premium slider — a deep track with an inset well, a
+ *  gradient fill that glows, preset ticks that light up as the fill passes
+ *  them, and a thumb that leans into the pointer (hover) and presses down
+ *  while dragging. All feedback is transform / box-shadow / color — no JS
+ *  per-frame work, nothing to make the drag laggy. */
+function TargetSlider({
+  value,
+  min,
+  max,
+  step,
+  quick,
+  onValueChange,
+}: {
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  quick: number[];
+  onValueChange: (v: number) => void;
+}) {
+  return (
+    <SliderPrimitive.Root
+      value={[value]}
+      min={min}
+      max={max}
+      step={step}
+      onValueChange={(v) => onValueChange(v[0])}
+      aria-label="Paper target"
+      className="relative flex w-full touch-none items-center select-none"
+    >
+      {/* preset ticks — above the track, below the thumb (z 1 < 2) */}
+      {quick.map((n) => {
+        const pct = ((n - min) / (max - min)) * 100;
+        const passed = value >= n;
+        return (
+          <span
+            key={n}
+            aria-hidden
+            className={
+              "absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none transition-[background-color,width,height,box-shadow] duration-200 z-[1] " +
+              (passed ? "w-[5px] h-[5px] bg-q-panel ring-[1.5px] ring-q-accent" : "w-[3px] h-[3px] bg-q-linestrong")
+            }
+            style={{ left: `${pct}%` }}
+          />
+        );
+      })}
+      <SliderPrimitive.Track className="relative grow overflow-hidden rounded-full h-[7px] bg-q-line shadow-[inset_0_1px_2px_rgba(0,0,0,0.07)]">
+        <SliderPrimitive.Range className="absolute h-full rounded-full bg-gradient-to-r from-q-accent to-q-accentstrong shadow-[0_0_12px_var(--q-accent-ring)]" />
+      </SliderPrimitive.Track>
+      <SliderPrimitive.Thumb
+        aria-label="Target value"
+        className="block size-[18px] shrink-0 rounded-full border-[3px] border-q-accent bg-q-panel z-[2] cursor-grab active:cursor-grabbing transition-[transform,box-shadow] duration-150 ease-out shadow-[0_1px_4px_rgba(0,0,0,0.22)] hover:scale-110 hover:shadow-[0_1px_4px_rgba(0,0,0,0.22),0_0_0_4px_var(--q-accent-ring)] active:scale-[1.18] active:shadow-[0_1px_4px_rgba(0,0,0,0.22),0_0_0_6px_var(--q-accent-ring)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-q-accentring"
+      />
+    </SliderPrimitive.Root>
   );
 }
 
@@ -483,7 +628,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
 
         <div className="flex-1 px-4">
           <section className="py-3.5 border-b border-q-line">
-            <SectionLabel>Paper source</SectionLabel>
+            <SectionHead icon={Layers3}>Paper source</SectionHead>
             {papers.length > 1 && (
               <div className="flex flex-wrap gap-1.5 mb-3" aria-busy={switching}>
                 {papers.map((code) => {
@@ -508,29 +653,34 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                 })}
               </div>
             )}
-            <div className="pl-3 border-l-2 border-q-accent">
+            <div className="relative overflow-hidden rounded-xl border border-q-line bg-gradient-to-br from-q-panel2/70 via-q-panel to-q-panel p-3 pl-4">
+              <span aria-hidden className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-q-accent to-q-accent/10" />
               <div className="text-[12.5px] font-semibold tracking-[-0.015em] text-q-ink">
                 Edexcel {activePaper.qual} · {activePaper.subjectDisplay}
               </div>
               <div className="text-[11.5px] text-q-muted mt-1">{activePaper.unitLabel}</div>
-              <div className="q-tag text-q-faint mt-1">{activePaper.fileLabel}</div>
+              <div className="q-tag text-q-faint mt-2 inline-flex items-center rounded-md border border-q-line bg-q-panel px-1.5 py-0.5">{activePaper.fileLabel}</div>
             </div>
           </section>
 
           <section className="py-3.5 border-b border-q-line">
-            <div className="flex items-center justify-between mb-3">
-              <div className="q-label">Question pool</div>
-              <div className="flex items-center gap-2.5">
-                <span className="q-tag text-q-faint">{pool.length} match</span>
-                <button
-                  onClick={resetFilters}
-                  disabled={!anyActive}
-                  className="text-[11px] font-medium text-q-muted hover:text-q-ink disabled:opacity-35 disabled:cursor-default transition-colors"
-                >
-                  Reset
-                </button>
-              </div>
-            </div>
+            <SectionHead
+              icon={Filter}
+              right={
+                <div className="flex items-center gap-2.5">
+                  <span className="q-tag text-q-faint">{pool.length} match</span>
+                  <button
+                    onClick={resetFilters}
+                    disabled={!anyActive}
+                    className="text-[11px] font-medium text-q-muted hover:text-q-ink disabled:opacity-35 disabled:cursor-default transition-colors"
+                  >
+                    Reset
+                  </button>
+                </div>
+              }
+            >
+              Question pool
+            </SectionHead>
 
             <div className="mb-4">
               <SectionLabel
@@ -638,12 +788,12 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                             on ? "bg-q-accent border-q-accent text-q-accentfg" : "border-q-line-strong bg-q-panel group-hover:border-q-muted"
                           )}>
                             {on && (
-                              <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+                              <svg className="q-check-pop" width="8" height="8" viewBox="0 0 8 8" fill="none">
                                 <path d="M1.5 4.2L3.2 5.9L6.6 2.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                               </svg>
                             )}
                           </span>
-                          <span className="text-[12px] truncate">{t}</span>
+                          <span className="text-[12px] truncate transition-transform duration-150 group-hover:translate-x-[1px]">{t}</span>
                         </span>
                         <span className="flex items-center gap-1.5 shrink-0">
                           {subsOn.length > 0 && (
@@ -675,7 +825,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                                     sOn ? "bg-q-accent border-q-accent text-q-accentfg" : "border-q-line-strong bg-q-panel"
                                   )}>
                                     {sOn && (
-                                      <svg width="7" height="7" viewBox="0 0 8 8" fill="none">
+                                      <svg className="q-check-pop" width="7" height="7" viewBox="0 0 8 8" fill="none">
                                         <path d="M1.5 4.2L3.2 5.9L6.6 2.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                                       </svg>
                                     )}
@@ -706,7 +856,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                       key={d.key}
                       onClick={() => toggleDifficulty(d.key)}
                       aria-pressed={on}
-                      className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-colors " +
+                      className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
                         (on ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
                       title={`${d.label} — ${diffCounts.get(d.key) ?? 0} questions`}
                     >
@@ -731,7 +881,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                       key={t.key}
                       onClick={() => (on ? clearTypes() : setTypes([t.key]))}
                       aria-pressed={on}
-                      className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-colors " +
+                      className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
                         (on ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
                     >
                       {t.label}
@@ -743,7 +893,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                 <button
                   onClick={clearTypes}
                   aria-pressed={!typeActive}
-                  className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-colors " +
+                  className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
                     (!typeActive ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
                 >
                   Both
@@ -772,7 +922,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                       onClick={() => toggleKind(k.key)}
                       aria-pressed={on}
                       title={k.hint}
-                      className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-colors " +
+                      className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
                         (on ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
                     >
                       {k.label}
@@ -784,7 +934,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                 <button
                   onClick={clearKinds}
                   aria-pressed={!kindsActive}
-                  className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-colors " +
+                  className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
                     (!kindsActive ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
                 >
                   Any
@@ -793,18 +943,88 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
             </div>
           </section>
 
-          {/* Compose — the shuffle engine's controls. Collapsed by default:
-              the summary carries the live strategy/target so the rail stays
-              calm, and the settings open only when the user wants them. */}
-          <details className="group py-3.5 border-b border-q-line">
-            <summary className="cursor-pointer list-none flex items-center justify-between gap-3">
-              <span>
-                <span className="block text-[12.5px] font-semibold text-q-ink">Compose the paper</span>
-                <span className="block q-tag text-q-faint mt-0.5">
-                  {STRATEGIES.find((s) => s.key === strategy)?.label} · target {targetValue} {range.unit}
-                </span>
+          {/* ── Paper target — a standalone section, deliberately OUTSIDE the
+              compose settings: the paper's size is a first-class decision,
+              not a buried one. Mode pill, tactile value well, the premium
+              slider with preset ticks, quick chips, live estimate. ── */}
+          <section className="py-3.5 border-b border-q-line">
+            <SectionHead icon={Target}>Paper target</SectionHead>
+
+            <PillSeg2
+              value={targetMode}
+              onChange={(v) => setTargetMode(v as TargetMode)}
+              options={TARGET_MODES.map((m) => ({
+                key: m.key,
+                label: m.label,
+                icon: m.key === "count" ? Hash : Sigma,
+              }))}
+            />
+
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <TargetWell value={targetValue} min={range.min} max={range.max} onCommit={setTargetValue} />
+              <span className="q-tag text-q-faint text-right leading-relaxed">
+                {range.unit}
+                <br />
+                exact value
               </span>
-              <span className="text-q-muted text-lg leading-none transition-transform duration-200 group-open:rotate-45">+</span>
+            </div>
+
+            <div className="mt-4 px-0.5">
+              <TargetSlider
+                value={targetValue}
+                min={range.min}
+                max={range.max}
+                step={range.step}
+                quick={range.quick}
+                onValueChange={setTargetValue}
+              />
+              {/* the limits, visible — the slider's rails are labelled */}
+              <div className="flex justify-between mt-2">
+                <span className="q-tag text-q-faint tabular-nums">{range.min}</span>
+                <span className="q-tag text-q-faint tabular-nums">{range.max}</span>
+              </div>
+              <div className="flex gap-1.5 mt-2">
+                {range.quick.map((n) => {
+                  const on = targetValue === n;
+                  return (
+                    <button
+                      key={n}
+                      onClick={() => setTargetValue(n)}
+                      className={
+                        "flex-1 h-[26px] rounded-full border text-[11px] font-semibold tabular-nums transition-all duration-150 active:scale-90 " +
+                        (on ? "q-on border-transparent q-shadow-sm" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong hover:-translate-y-px")
+                      }
+                    >
+                      {n}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mt-3 pt-3 border-t border-q-line/70 grid grid-cols-2 gap-2">
+              <EstStat label="Questions" value={est.count} />
+              <EstStat label="Marks" value={est.marks} />
+            </div>
+            <div className="q-tag text-q-faint mt-2 text-center">live estimate from the current pool</div>
+          </section>
+
+          {/* Compose — the shuffle engine's controls. Collapsed by default:
+              the paper target above carries the size, the summary carries the
+              strategy so the rail stays calm, and the settings open only when
+              the user wants them. */}
+          <details className="group py-3.5 border-b border-q-line">
+            <summary className="cursor-pointer list-none -mx-2 px-2 py-1.5 rounded-xl flex items-center justify-between gap-3 hover:bg-q-panel2/70 transition-colors">
+              <span className="min-w-0">
+                <span className="flex items-center gap-2 text-[12.5px] font-semibold text-q-ink">
+                  <span className="grid place-items-center w-[22px] h-[22px] rounded-md bg-q-accentsoft text-q-accent shrink-0">
+                    <Wand2 size={12} />
+                  </span>
+                  Compose the paper
+                </span>
+                <span className="block q-tag text-q-faint mt-1 ml-[30px]">{STRATEGIES.find((s) => s.key === strategy)?.label}</span>
+              </span>
+              <span className="grid place-items-center w-6 h-6 rounded-full border border-q-line text-q-muted text-[14px] leading-none transition-all duration-200 group-open:rotate-45 group-open:bg-q-accent group-open:text-q-accentfg group-open:border-transparent shrink-0">+</span>
             </summary>
             <div className="pt-3">
 
@@ -826,62 +1046,6 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
             </div>
             <div className="q-tag text-q-faint leading-relaxed mt-2">
               {STRATEGIES.find((s) => s.key === strategy)?.hint}
-            </div>
-
-            <div className="mt-4">
-              <div className="flex items-center justify-between mb-2.5">
-                <div className="q-label">Paper target</div>
-                <div className="flex items-center gap-1.5">
-                  <TargetField value={targetValue} min={range.min} max={range.max} onCommit={setTargetValue} />
-                  <span className="q-tag text-q-muted w-[58px]">{range.unit}</span>
-                </div>
-              </div>
-              <div className="flex rounded-md border border-q-line overflow-hidden divide-x divide-q-line mb-3">
-                {TARGET_MODES.map((m) => (
-                  <button
-                    key={m.key}
-                    onClick={() => setTargetMode(m.key)}
-                    aria-pressed={targetMode === m.key}
-                    className={"flex-1 h-[28px] text-[11px] font-medium transition-colors " + cellState(targetMode === m.key)}
-                  >
-                    {m.label}
-                  </button>
-                ))}
-              </div>
-              <div className="px-1 pt-1">
-                <Slider
-                  value={[targetValue]}
-                  min={range.min}
-                  max={range.max}
-                  step={range.step}
-                  onValueChange={(v) => setTargetValue(v[0])}
-                  className="[&_[data-slot=slider-track]]:h-1.5 [&_[data-slot=slider-track]]:bg-q-line [&_[data-slot=slider-range]]:bg-q-accent [&_[data-slot=slider-thumb]]:size-3.5 [&_[data-slot=slider-thumb]]:border-2 [&_[data-slot=slider-thumb]]:border-q-accent [&_[data-slot=slider-thumb]]:bg-q-panel"
-                />
-                {/* the limits, visible — the slider's rails are labelled */}
-                <div className="flex justify-between mt-1.5">
-                  <span className="q-tag text-q-faint tabular-nums">{range.min}</span>
-                  <span className="q-tag text-q-faint tabular-nums">{range.max}</span>
-                </div>
-                <div className="flex justify-between mt-1.5">
-                  {range.quick.map((n) => (
-                    <button
-                      key={n}
-                      onClick={() => setTargetValue(n)}
-                      className={"q-tag px-1.5 py-0.5 rounded transition-colors " + (
-                        targetValue === n ? "text-q-accent bg-q-accentsoft" : "text-q-faint hover:text-q-muted"
-                      )}
-                    >
-                      {n}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-q-line/70">
-                <span className="q-tag text-q-faint whitespace-nowrap">Estimated paper</span>
-                <span className="q-tag text-q-muted tabular-nums text-right">
-                  {est.count} questions · {est.marks} marks · {est.minutes} min
-                </span>
-              </div>
             </div>
 
             <div className="mt-4">
@@ -936,12 +1100,17 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               a collapsible group so the builder stays calm by default; the
               Customize action opens AND reveals it. ── */}
           <details id="paper-studio" className="group py-3.5 border-b border-q-line">
-            <summary className="cursor-pointer list-none flex items-center justify-between gap-3">
-              <span>
-                <span className="block text-[12.5px] font-semibold text-q-ink">Paper studio</span>
-                <span className="block q-tag text-q-faint mt-0.5">Fonts, front page, modules, accents</span>
+            <summary className="cursor-pointer list-none -mx-2 px-2 py-1.5 rounded-xl flex items-center justify-between gap-3 hover:bg-q-panel2/70 transition-colors">
+              <span className="min-w-0">
+                <span className="flex items-center gap-2 text-[12.5px] font-semibold text-q-ink">
+                  <span className="grid place-items-center w-[22px] h-[22px] rounded-md bg-q-accentsoft text-q-accent shrink-0">
+                    <Paintbrush size={12} />
+                  </span>
+                  Paper studio
+                </span>
+                <span className="block q-tag text-q-faint mt-1 ml-[30px]">Fonts, front page, modules, accents</span>
               </span>
-              <span className="text-q-muted text-lg leading-none transition-transform duration-200 group-open:rotate-45">+</span>
+              <span className="grid place-items-center w-6 h-6 rounded-full border border-q-line text-q-muted text-[14px] leading-none transition-all duration-200 group-open:rotate-45 group-open:bg-q-accent group-open:text-q-accentfg group-open:border-transparent shrink-0">+</span>
             </summary>
             <div className="pt-3 flex flex-col gap-4">
               {/* typography */}
@@ -1098,9 +1267,10 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
           <button
             onClick={shuffle}
             disabled={!pool.length}
-            className="w-full flex items-center justify-center gap-2 h-9 rounded-md bg-q-accent hover:bg-q-accentstrong text-q-accentfg font-medium text-[12.5px] transition-all duration-200 disabled:opacity-40 disabled:cursor-default q-shadow-sm"
+            className="q-cta group relative w-full flex items-center justify-center gap-2 h-10 rounded-lg bg-q-accent text-q-accentfg font-semibold text-[13px] transition-all duration-200 disabled:opacity-40 disabled:cursor-default q-shadow-sm overflow-hidden active:scale-[0.98]"
           >
-            <Shuffle size={14} />
+            <span aria-hidden className="q-shine" />
+            <Shuffle size={15} className="transition-transform duration-300 group-hover:rotate-[18deg] group-hover:scale-110" />
             Shuffle &amp; build
           </button>
         </div>

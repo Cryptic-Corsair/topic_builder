@@ -6,16 +6,17 @@
  * of a draft, so the same engine runs in the app and in the phase 6 gate
  * probe (scripts/phase6_assemble_probe.ts).
  *
- * Targets can be set three ways — question count, total marks, or total time
- * (the real booklet's 90 min per 80 marks). Selection is by strategy; the
- * final order is by spread (or by the ramp for the progressive strategy) and
- * always mirrors the printed paper: Section A (MCQs) first, then Section B.
+ * Targets can be set two ways — question count or total marks (minutes are
+ * derived for display at the booklet's 90 min per 80 marks). Selection is by
+ * strategy; the final order is by spread (or by the ramp for the progressive
+ * strategy) and always mirrors the printed paper: Section A (MCQs) first, then
+ * Section B.
  */
 
 import type { Question } from "@/lib/types";
 
 export type Strategy = "quick" | "chapter" | "coverage" | "progressive";
-export type TargetMode = "count" | "marks" | "time";
+export type TargetMode = "count" | "marks";
 export type RampShape = "steady" | "late-surge" | "quick-climb";
 export type Spread = "balanced" | "hardest-first" | "recent-first";
 
@@ -43,7 +44,7 @@ export const MINUTES_PER_MARK = 90 / 80;
 export interface BuildSpec {
   strategy: Strategy;
   targetMode: TargetMode;
-  /** count (questions) | marks | minutes, per targetMode */
+  /** count (questions) | marks, per targetMode */
   targetValue: number;
   ramp: RampShape;
   spread: Spread;
@@ -120,12 +121,6 @@ export function estimateDraft(pool: Question[], spec: BuildSpec): Estimate {
       const marks = Math.min(spec.targetValue, totalMarks(pool));
       const count = Math.max(1, Math.round(marks / avgMarks));
       return { count, marks, minutes: Math.round(marks * MINUTES_PER_MARK) };
-    }
-    case "time": {
-      const minutes = spec.targetValue;
-      const marks = Math.round(minutes / MINUTES_PER_MARK);
-      const count = Math.max(1, Math.round(marks / avgMarks));
-      return { count, marks, minutes };
     }
   }
 }
@@ -222,10 +217,7 @@ function takeToTarget(order: Question[], spec: BuildSpec): Question[] {
   if (spec.targetMode === "count") {
     return order.slice(0, Math.min(spec.targetValue, order.length));
   }
-  const targetMarks =
-    spec.targetMode === "marks"
-      ? Math.min(spec.targetValue, poolTotal)
-      : Math.min(Math.round(spec.targetValue / MINUTES_PER_MARK), poolTotal);
+  const targetMarks = Math.min(spec.targetValue, poolTotal);
   if (targetMarks <= 0) return [];
   const taken: Question[] = [];
   let sum = 0;

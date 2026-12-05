@@ -65,7 +65,7 @@ interface QuantaState {
   /** S3 builder state */
   strategy: Strategy;
   targetMode: TargetMode;
-  targetValue: number; // count | marks | minutes per targetMode
+  targetValue: number; // count | marks, per targetMode
   ramp: RampShape;
   spread: Spread;
   load: () => Promise<void>;
@@ -344,7 +344,6 @@ export const useQuanta = create<QuantaState>((set, get) => {
     let value = targetValue;
     if (m === "count") value = Math.max(3, Math.min(30, est.count || targetValue));
     if (m === "marks") value = Math.max(10, Math.min(120, est.marks || targetValue));
-    if (m === "time") value = Math.max(10, Math.min(180, Math.round(est.minutes) || targetValue));
     set({ targetMode: m, targetValue: value, filters: { ...filters, count: m === "count" ? value : filters.count } });
     get().redraftUnlocked();
   },

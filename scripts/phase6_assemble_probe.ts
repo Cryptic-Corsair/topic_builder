@@ -84,8 +84,8 @@ function main() {
 
   console.log("Layer 1 — core invariants (all strategies × target modes, 20 seeds each)");
   for (const strategy of strategies) {
-    for (const targetMode of ["count", "marks", "time"] as TargetMode[]) {
-      const value = targetMode === "count" ? 14 : targetMode === "marks" ? 40 : 45;
+    for (const targetMode of ["count", "marks"] as TargetMode[]) {
+      const value = targetMode === "count" ? 14 : 40;
       let ok = true;
       const problems: string[] = [];
       for (let seed = 1; seed <= 20; seed++) {
@@ -108,12 +108,9 @@ function main() {
         if (targetMode === "count" && ids.length !== Math.min(value, bank.length))
           problems.push(`seed ${seed}: count ${ids.length} ≠ ${Math.min(value, bank.length)}`);
         if (targetMode === "marks" && marks < value) problems.push(`seed ${seed}: marks ${marks} < target ${value}`);
-        if (targetMode === "time" && marks < Math.round(value / MINUTES_PER_MARK))
-          problems.push(`seed ${seed}: marks ${marks} < time target ${Math.round(value / MINUTES_PER_MARK)}`);
 
         // overshoot stays within one question's worth of marks
-        const overshootBound =
-          targetMode === "marks" ? value : Math.round(value / MINUTES_PER_MARK);
+        const overshootBound = value;
         if (targetMode !== "count" && marks > overshootBound + Math.max(...qs.map((q) => q.totalMarks)))
           problems.push(`seed ${seed}: overshoot ${marks - overshootBound} too large`);
       }
@@ -277,17 +274,16 @@ function main() {
   {
     let ok = true;
     const problems: string[] = [];
-    for (const targetMode of ["count", "marks", "time"] as TargetMode[]) {
+    for (const targetMode of ["count", "marks"] as TargetMode[]) {
       const spec: BuildSpec = { strategy: "quick", targetMode, targetValue: 20, ramp: "steady", spread: "balanced" };
       const est = estimateDraft(bank, spec);
       if (targetMode === "count" && est.count !== 20) problems.push(`count est ${est.count} ≠ 20`);
       if (targetMode === "marks" && est.marks !== 20) problems.push(`marks est ${est.marks} ≠ 20`);
-      if (targetMode === "time" && est.minutes !== 20) problems.push(`time est ${est.minutes} ≠ 20`);
       if (Math.abs(est.minutes - est.marks * MINUTES_PER_MARK) > 1) problems.push(`minutes/marks mismatch ${est.minutes} vs ${est.marks}`);
     }
     const empty = estimateDraft([], { strategy: "quick", targetMode: "count", targetValue: 10, ramp: "steady", spread: "balanced" });
     if (empty.count !== 0 || empty.marks !== 0) problems.push("empty pool estimate not zero");
-    check("estimates: count/marks/time identity + 90 min per 80 marks + empty pool", ok && problems.length === 0, problems[0]);
+    check("estimates: count/marks identity + 90 min per 80 marks + empty pool", ok && problems.length === 0, problems[0]);
   }
 
   /* ------------------------------------------------------- edge cases */
@@ -307,7 +303,9 @@ function main() {
     const ids1 = runAssemble(oneQ, { ...spec, targetMode: "count", targetValue: 5 }, [], 3);
     check("pool smaller than target returns pool", ids1.length === 1);
 
-    const marksSpec: BuildSpec = { ...spec, targetMode: "marks", targetValue: 1000 };
+    // a marks target beyond the bank's total must yield the whole bank
+    const bankTotal = bank.reduce((a, q) => a + q.totalMarks, 0);
+    const marksSpec: BuildSpec = { ...spec, targetMode: "marks", targetValue: bankTotal + 500 };
     const idsM = runAssemble(bank, marksSpec, [], 5);
     const marksM = idsM.reduce((a, id) => a + bank.find((q) => q.questionId === id)!.totalMarks, 0);
     check("marks target > bank returns whole bank", idsM.length === bank.length && marksM === bank.reduce((a, q) => a + q.totalMarks, 0));
