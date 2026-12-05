@@ -42,6 +42,31 @@ const sha256 = (p: string) => createHash("sha256").update(readFileSync(p)).diges
 const fails: string[] = [];
 const notes: string[] = [];
 
+/* Scale mode: `--only=<key>[,<key>…]` (comma list, `*` wildcard per token)
+ * scopes the EXPENSIVE checks — asset ink scan, per-session DB reads and the
+ * full-session renders — to the named sessions. Bank-integrity (sha over
+ * every bank.json), the DB total row-count invariant and the negative
+ * controls always run globally: cheap everywhere, and they are what catches
+ * drift OUTSIDE the scoped set. Intended use: incremental gating while
+ * onboarding a batch of sessions; the full unscoped gate stays the release
+ * gate. */
+const ONLY_ARG = process.argv.find((a) => a.startsWith("--only="))?.slice(7) ?? "";
+function selectedSessionKeys(manifest: any): string[] {
+  const all = Object.keys(manifest.sessions);
+  if (!ONLY_ARG) return all;
+  const tokens = ONLY_ARG.split(",").map((t) => t.trim()).filter(Boolean);
+  const picked = all.filter((k) => tokens.some((t) => {
+    if (!t.includes("*")) return t === k;
+    const pattern = t.split("*").map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*");
+    return new RegExp(`^${pattern}$`).test(k);
+  }));
+  if (!picked.length) {
+    throw new Error(`--only='${ONLY_ARG}' matched no session (${all.length} in the manifest). Keys: ${all.slice(0, 5).join(", ")}${all.length > 5 ? " …" : ""}`);
+  }
+  console.log(`scoped gate: ${picked.length}/${all.length} session(s) [${ONLY_ARG}] — sha, DB-total and negative controls still run globally`);
+  return picked;
+}
+
 function fail(msg: string) {
   fails.push(msg);
   console.error("  FAIL", msg);
@@ -66,10 +91,10 @@ function checkBank() {
 }
 
 /* ----------------------------------------------------- 2. asset integrity */
-async function checkAssets(manifest: any) {
+async function checkAssets(manifest: any, keys: string[]) {
   const sharp = (await import("sharp")).default;
   let count = 0;
-  for (const key of Object.keys(manifest.sessions)) {
+  for (const key of keys) {
     const recs: any[] = JSON.parse(readFileSync(`${BANK}/${key}/bank.json`, "utf-8"));
     for (const r of recs) {
       const figs: any[] = [
@@ -98,10 +123,11 @@ async function checkAssets(manifest: any) {
 }
 
 /* ---------------------------------------------------- 3. DB consistency */
-async function checkDb(manifest: any) {
+async function checkDb(manifest: any, keys: string[]) {
   let dbTotal = 0;
-  for (const [key, m] of Object.entries<any>(manifest.sessions)) {
+  for (const key of keys) {
     const rows = await DB.question.findMany({ where: { sessionKey: key } });
+    const m = manifest.sessions[key];
     if (rows.length !== m.questions) fail(`DB ${key}: ${rows.length} rows vs manifest ${m.questions}`);
     const dimless = rows.filter((r) => !r.qual || !r.subject || !r.unit || !r.paperCode);
     if (dimless.length) fail(`DB ${key}: ${dimless.length} rows missing identity dims`);
@@ -110,7 +136,7 @@ async function checkDb(manifest: any) {
   const expectedTotal = Object.values<any>(manifest.sessions).reduce((a, m) => a + m.questions, 0);
   const actual = await DB.question.count();
   if (actual !== expectedTotal) fail(`DB total ${actual} vs manifest ${expectedTotal} (stale rows from old sessions?)`);
-  note(`db consistency: ${dbTotal} rows across ${Object.keys(manifest.sessions).length} sessions`);
+  note(`db consistency: ${dbTotal} rows across ${keys.length} session(s) checked`);
 }
 
 /* ---------------------------------------------------------- load from DB */
@@ -227,12 +253,13 @@ async function main() {
   mkdirSync(TMP, { recursive: true });
   console.log("== 1. bank integrity ==");
   const manifest = checkBank();
+  const keys = selectedSessionKeys(manifest);
   console.log("== 2. asset integrity ==");
-  await checkAssets(manifest);
+  await checkAssets(manifest, keys);
   console.log("== 3. db consistency ==");
-  await checkDb(manifest);
+  await checkDb(manifest, keys);
   console.log("== 4+5. full-session renders + pixel proof ==");
-  for (const key of Object.keys(manifest.sessions)) {
+  for (const key of keys) {
     const ids = (await DB.question.findMany({ where: { sessionKey: key }, orderBy: { number: "asc" } })).map((r) => r.id);
     const qs = await loadQuestions(ids);
     await renderAndProve(`session-${key}`, qs, "qp");

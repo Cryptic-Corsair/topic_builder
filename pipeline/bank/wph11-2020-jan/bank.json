@@ -20,6 +20,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "SI base units of power (kg m2 s-3)",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following quantities has the SI base units kg m^{2} s^{−3}?"
@@ -53,7 +57,7 @@
    "rows": [
     {
      "label": "1",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "C is the correct answer A is not the correct answer as units would be kg m s^{-2} B is not the correct answer as units would be kg m s^{-1} D is not the correct answer as units would be kg m^{2} s^{-2}",
@@ -108,6 +112,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "gravitational field strength = force per unit mass",
+  "subtopic": "Weight & gravitational field",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following statements describes the gravitational field strength acting on a",
@@ -142,7 +150,7 @@
    "rows": [
     {
      "label": "2",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "B is the correct answer A is not the correct answer as force per unit length has no meaning. C is not the correct answer as this is the gravitational force. D is not the correct answer as this is gravitational potential.",
@@ -197,6 +205,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "velocity vectors; direction of change in velocity",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The diagrams below show the velocity of an object before and after a force is applied.",
@@ -242,7 +254,7 @@
    "rows": [
     {
      "label": "3",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "B is the correct answer A is not the correct answer as the magnitude of the final velocity would be greater and a little less to the right. C is not the correct answer as the final velocity would be greater and to the left of the original velocity. D is not the correct answer as the final velocity would be similar to C, but more to the left and of a lesser magnitude.",
@@ -297,6 +309,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "resultant force on vertically projected ball with drag",
+  "subtopic": "Drag & terminal velocity",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A ball of mass m is projected vertically upwards. An air resistance F acts on the ball at",
@@ -334,7 +350,7 @@
    "rows": [
     {
      "label": "4",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "D is the correct answer A is not the correct answer as the velocity is not constant at all times. B is not the correct answer as the velocity is still not constant at all times. C is not the correct answer as the air resistance does not act in the opposite direction to gravity when an object travels upwards.",
@@ -389,6 +405,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "displacement comparison from motion graph",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Two objects P and Q are at the same position at time t = 0 s. The graphs show how the",
@@ -438,7 +459,7 @@
    "rows": [
     {
      "label": "5",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "D is the correct answer A is not the correct answer as the areas under the two graphs are not both zero. B is not the correct answer as the areas under the two graphs are not equal. C is not the correct answer as P is at the initial position.",
@@ -493,6 +514,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "horizontal launch, time to fall",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A ball is travelling horizontally at a speed of 7.0 m s^{−1}. The ball hits a vertical wall and",
@@ -525,7 +551,7 @@
    "rows": [
     {
      "label": "6",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "A is the correct answer B is not the correct answer as the change in velocity is not 2 m s^{-1}. C is not the correct answer as it gives a negative time, and the collision takes a positive amount of time. D is not the correct answer for the same reason that B is not.",
@@ -580,6 +606,10 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "medium",
   "difficultyNote": "collision of trolleys m and 3m; conservation reasoning",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Trolleys X and Y of masses m and 3m respectively are travelling at the same speed",
@@ -629,7 +659,7 @@
    "rows": [
     {
      "label": "7",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "D is the correct answer A is not the correct answer as it contradicts Newton’s Third Law. B is not the correct answer as it also contradicts Newton’s Third Law. C is not the correct answer as the force of Y on X is in the opposite direction to the velocity of X.",
@@ -684,6 +714,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "motor efficiency raising a load",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A motor with an efficiency of 68% is used to raise a load of 350 N through a height of 25 m.",
@@ -714,7 +749,7 @@
    "rows": [
     {
      "label": "8",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "D is the correct answer A is not the correct answer as it gives units of J^{-1} which is not a unit for energy. B is not the correct answer for the same reason that A is not. C is not the correct answer as 68 ≠ 68%.",
@@ -769,6 +804,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "wire under increasing force",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "graph"
+  ],
   "stem": {
    "lines": [
     "A length of steel wire is fixed at one end. An increasing force is applied to the other end",
@@ -812,7 +851,7 @@
    "rows": [
     {
      "label": "9",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "C is the correct answer A is not the correct answer as every column is wrong. B is not the correct answer as the P and Q columns are the wrong way round. D is not the correct answer as the Q and R columns are the wrong way round.",
@@ -867,6 +906,11 @@
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
   "difficultyNote": "v-t graph of object falling through liquid; drag increases",
+  "subtopic": "Terminal velocity in fluids",
+  "kinds": [
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "Some students were shown a velocity-time graph for the motion of an object falling",
@@ -919,7 +963,7 @@
    "rows": [
     {
      "label": "10",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "A is the correct answer B is not the correct answer as the gravitational force does not increase. C is not the correct answer as an increase in temperature would reduce the viscosity which would not account for a decrease in acceleration. D is not the correct answer as the upthrust depends on the density of the fluid and the volume of the sphere, neither of which changes.",
@@ -974,6 +1018,12 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "free-fall measurement of g; sketch of expected graph",
+  "subtopic": "Free fall & measuring g",
+  "kinds": [
+   "graph",
+   "explain",
+   "practical"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1036,7 +1086,7 @@
    "rows": [
     {
      "label": "11",
-     "marks": null,
+     "marks": 5,
      "markingPoints": [
       {
        "text": "Reference to s = ut + ½ at^{2} with u = 0",
@@ -1112,6 +1162,12 @@
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
   "difficultyNote": "Stokes' law viscosity",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "calculation",
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Stokes’ law can be used to determine the magnitude of the viscous drag for small,",
@@ -1169,7 +1225,7 @@
    "rows": [
     {
      "label": "12(a)",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "• Laminar/non-turbulent flow",
@@ -1192,7 +1248,7 @@
     },
     {
      "label": "12(b)",
-     "marks": null,
+     "marks": 5,
      "markingPoints": [
       {
        "text": "• Use of W = mg",
@@ -1289,6 +1345,12 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "medium",
   "difficultyNote": "centre of gravity, contact forces, toppling of a book on a shelf",
+  "subtopic": "Centre of gravity & stability",
+  "kinds": [
+   "graph",
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A book of length l and weight W is positioned on a shelf as shown."
@@ -1395,7 +1457,7 @@
    "rows": [
     {
      "label": "13(a)",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "• Point at which weight is taken to act.",
@@ -1411,7 +1473,7 @@
     },
     {
      "label": "13(b)",
-     "marks": null,
+     "marks": 3,
      "markingPoints": [
       {
        "text": "• Gradient everywhere positive",
@@ -1448,7 +1510,7 @@
     },
     {
      "label": "13(c)",
-     "marks": null,
+     "marks": 2,
      "markingPoints": [
       {
        "text": "• Centre of gravity/mass is not above the shelf.",
@@ -1517,6 +1579,12 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "level question: stress-strain graphs of concrete with glue capsules",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "graph",
+   "explain",
+   "practical"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1583,7 +1651,7 @@
    "rows": [
     {
      "label": "14",
-     "marks": null,
+     "marks": 6,
      "markingPoints": [
       {
        "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content and IC points lines of reasoning. / IC mark Max linkage | Max final _{6} | _{4} | mark available _{2} | mark _{6} 5/4 3 / 3 2/1 | 5/4 3/2 2 / 2 1/0 | 3/2 1/0 1 / 0 0/0 | 1/0 Number of marks awarded for structure of answer and sustained line of reasoning Answer shows a coherent and logical structure with | 2 linkages and fully sustained lines of reasoning demonstrated throughout Answer is partially structured with some linkages and | 1 lines of reasoning Answer has no linkages between points and is | 0 unstructured Indicative content • No change in properties at low strain/stress. Or A change in properties after a certain point/stress. • Energy absorbed by capsule concrete can be greater than plain concrete. • Area under graph for capsule concrete greater. • (At greater stress) capsule concrete is stiffer Or (at greater stress) capsule concrete has greater Young Modulus. • Graph is steeper for capsule concrete (at high stress) Or ratio of stress to strain is greater (at high stress). • Maximum stress/force greater for capsule concrete",
@@ -1645,6 +1713,12 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "hard",
   "difficultyNote": "bouncing ball velocity-time graph, 8 marks",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A ball falls through a vertical height of 0.60 m before bouncing at point A on a ramp,",
@@ -1742,7 +1816,7 @@
    "rows": [
     {
      "label": "15(a)",
-     "marks": null,
+     "marks": 2,
      "markingPoints": [
       {
        "text": "• Use of v^{2} = u^{2} + 2as AND u = 0",
@@ -1779,7 +1853,7 @@
     },
     {
      "label": "15(b)",
-     "marks": null,
+     "marks": 2,
      "markingPoints": [
       {
        "text": "• Horizontal 3.4 × sin 70° Or 3.4 × cos 20° Or calculated value.",
@@ -1809,7 +1883,7 @@
     },
     {
      "label": "15(c)",
-     "marks": null,
+     "marks": 4,
      "markingPoints": [
       {
        "text": "Use of v = s/t to determine time to end of ramp (0.38 s). • Use of s = ut - ½ g t^{2}to determine drop in altitude after time t (0.27",
@@ -1949,6 +2023,10 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "hard",
   "difficultyNote": "popcorn kernel: projectile height/speed then momentum of steam ejection",
+  "subtopic": "Momentum & impulse",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "Popcorn kernels contain water. When heated, the water turns to steam. The kernel ‘pops’",
@@ -2041,7 +2119,7 @@
    "rows": [
     {
      "label": "16(a)(i)",
-     "marks": null,
+     "marks": 2,
      "markingPoints": [
       {
        "text": "• Use measurement and scaling factor (1)",
@@ -2078,7 +2156,7 @@
     },
     {
      "label": "16(a)(ii)",
-     "marks": null,
+     "marks": 3,
      "markingPoints": [
       {
        "text": "• Use of (average) speed = s/t with s = value from part (a)(i)",
@@ -2179,7 +2257,7 @@
     },
     {
      "label": "16(b)",
-     "marks": null,
+     "marks": 4,
      "markingPoints": [
       {
        "text": "• Use of 14% to determine mass (of water/popcorn).",
@@ -2270,6 +2348,13 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "elastic cord force-extension and energy",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain",
+   "practical"
+  ],
   "stem": {
    "lines": [
     "An elastic cord was fixed between the end of an air track and a glider.",
@@ -2377,7 +2462,7 @@
    "rows": [
     {
      "label": "17(a)(i)",
-     "marks": null,
+     "marks": 4,
      "markingPoints": [
       {
        "text": "• E_{el} = ½ k Δx^{2}",
@@ -2421,7 +2506,7 @@
     },
     {
      "label": "17(a)(ii)",
-     "marks": null,
+     "marks": 3,
      "markingPoints": [
       {
        "text": "• Gradient calculated.",
@@ -2465,7 +2550,7 @@
     },
     {
      "label": "17(b)",
-     "marks": null,
+     "marks": 2,
      "markingPoints": [
       {
        "text": "• Limit of proportionality exceeded.",
@@ -2534,6 +2619,14 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "Young modulus experiment",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain",
+   "practical",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student carried out an experiment to determine the Young modulus of copper.",
@@ -2641,7 +2734,7 @@
    "rows": [
     {
      "label": "18(a)",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "• Ratio of stress to strain (for a material). Or stress per unit strain. Or σ / ε with symbols defined. Or F x / A ΔΔ with symbols defined.",
@@ -2657,7 +2750,7 @@
     },
     {
      "label": "18(b)(i)",
-     "marks": null,
+     "marks": 3,
      "markingPoints": [
       {
        "text": "• Mean diameter = 0.234 mm (rounds to)",
@@ -2694,7 +2787,7 @@
     },
     {
      "label": "18(b)(ii)",
-     "marks": null,
+     "marks": 3,
      "markingPoints": [
       {
        "text": "• Use of W = m g",
@@ -2731,7 +2824,7 @@
     },
     {
      "label": "18(b)(iii)",
-     "marks": null,
+     "marks": 2,
      "markingPoints": [
       {
        "text": "Shorter wire gives greater gradient.",
@@ -2793,6 +2886,12 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "sphere in water: FBD, upthrust, Newton's third law, density",
+  "subtopic": "Upthrust, flotation & density",
+  "kinds": [
+   "calculation",
+   "explain",
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A student used the apparatus shown to investigate the forces acting on a uniform,",
@@ -2908,7 +3007,7 @@
    "rows": [
     {
      "label": "19(a)",
-     "marks": null,
+     "marks": 3,
      "markingPoints": [
       {
        "text": "• Upthrust/U upwards",
@@ -2952,7 +3051,7 @@
     },
     {
      "label": "19(b)(i)",
-     "marks": null,
+     "marks": 3,
      "markingPoints": [
       {
        "text": "• Water exerts upward force on sphere.",
@@ -2982,7 +3081,7 @@
     },
     {
      "label": "19(b)(ii)",
-     "marks": null,
+     "marks": 4,
      "markingPoints": [
       {
        "text": "• Mass of displaced water = 150 g",
@@ -3012,7 +3111,7 @@
     },
     {
      "label": "19(b)(iii)",
-     "marks": null,
+     "marks": 2,
      "markingPoints": [
       {
        "text": "• Upthrust less in oil or weight of displaced oil less or downward force of sphere",

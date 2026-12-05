@@ -20,6 +20,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "area under velocity-time graph",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following quantities is given by the area under a velocity-time graph?"
@@ -108,6 +113,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "vector quantity classification",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following quantities is a vector?"
@@ -196,6 +205,10 @@
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
   "difficultyNote": "conditions for Stokes' law",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following best describes the situations in which Stokes’ Law applies for",
@@ -285,6 +298,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "car acceleration graph",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A car accelerated along a straight road. The graph shows how the acceleration of the car",
@@ -384,6 +402,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "descriptions of wire material properties",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A sample of a material is in the form of a wire. The material has a large value of the",
@@ -476,6 +498,11 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "rubber band force-extension graph areas",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A rubber band is initially stretched by an increasing force. When the force is gradually",
@@ -586,6 +613,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "two forces at a point",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Two forces, X and Y, act at a point.",
@@ -672,6 +703,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "elastic energy of a spring",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "When a certain spring is stretched by a tensile force F, the elastic energy stored in the",
@@ -775,6 +810,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
   "difficultyNote": "equal kinetic energies, speed ratio from 1/2 mv2",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A proton and an electron have equal kinetic energies. The speed of the proton is v.",
@@ -862,6 +901,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "pump output power and efficiency",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "An electric pump has an output power of 25 kW and an efficiency of 52%.",
@@ -947,6 +990,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "motor boat with constant horizontal force, 5 marks",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The engine of a motor boat provides a constant horizontal force. As the velocity of the",
@@ -1122,6 +1170,13 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "Young modulus experiment, 7 marks",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain",
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A student carried out an experiment to determine the Young modulus of constantan.",
@@ -1336,6 +1391,11 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "hard",
   "difficultyNote": "wheelbarrow equilibrium, 7 marks",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A woman supports a stationary wheelbarrow by exerting an upward force P on the",
@@ -1524,6 +1584,11 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
   "difficultyNote": "balloon held by string, force reasoning, 7 marks",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A child is holding a balloon by a string, as shown. The balloon contains helium gas.",
@@ -1692,6 +1757,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "hard",
   "difficultyNote": "ball thrown towards wall and rebound, 7 marks",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A boy was throwing a ball towards a wall. The wall was 5.00 m from the boy. The top of",
@@ -1871,6 +1941,10 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "hard",
   "difficultyNote": "speed skating collisions, 7 marks",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [
     "Speed skating on ice is an Olympic sport. Collisions between skaters sometimes occur."
@@ -2077,6 +2151,10 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "foraminifera terminal velocity, Stokes' law, 9 marks",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [
     "Foraminifera, known as ‘forams’, are small sea creatures with shells."
@@ -2301,6 +2379,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
   "difficultyNote": "railway engine free-body diagram, Newton's third law, 9 marks",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A railway engine is pushing a truck along horizontal rails at a constant velocity,",
@@ -2495,6 +2577,12 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "hard",
   "difficultyNote": "cyclist up slope at constant speed, 9 marks",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "calculation",
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A cyclist is moving up a slope at a constant speed. The angle of the slope to the",

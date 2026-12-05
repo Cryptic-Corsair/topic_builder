@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import type { Filters, Question, Slot, Difficulty, QType } from "@/lib/types";
+import { subtopicsOfTopic } from "@/lib/paper-meta";
 import {
   assembleDraft,
   estimateDraft,
@@ -22,8 +23,15 @@ const DEFAULT_COUNT = 12;
 
 export function matches(q: Question, f: Filters): boolean {
   if (f.topics.length && !f.topics.includes(q.topic)) return false;
+  if (f.subtopics.length && !f.subtopics.includes(q.subtopic ?? "")) return false;
   if (f.difficulty.length && !f.difficulty.includes(q.difficulty)) return false;
   if (f.types.length && !f.types.includes(q.type)) return false;
+  // question kinds are multi-label — the question carries ALL of its kinds,
+  // so a selected kind matches if the question carries it at least once
+  if (f.kinds.length) {
+    const kinds = q.kinds ?? [];
+    if (!f.kinds.some((k) => kinds.includes(k))) return false;
+  }
   if (f.sessions.length && !f.sessions.includes(q.sessionKey)) return false;
   // one draft = one paper: a pool spanning two papers cannot be exported
   // as a single PDF (the render guardrail throws on it) — the builder keeps
@@ -38,9 +46,18 @@ interface QuantaState {
   questions: Question[];
   loading: boolean;
   loaded: boolean;
-  /** paperCodes present in the bank (from the DB) — the active paper filter
-   *  defaults to the first, so drafts never mix papers even when chemistry /
-   *  maths / more units land in the bank later. */
+  /** true while another paper's questions are being fetched (paper switch) —
+   *  the UI dims the pool instead of showing a half-loaded bank. */
+  switching: boolean;
+  /** paperCodes present in the bank (from /api/papers — the DB is the source
+   *  of truth for what is seeded). The active paper filter follows the first
+   *  (or the teacher's last choice), so drafts never mix papers even when
+   *  chemistry / maths / more units land in the bank later.
+   *
+   *  Scale contract: the store holds ONE paper's questions at a time (~400,
+   *  bounded by the real exam calendar) — the bank can grow to thousands of
+   *  questions with no client cost. Paper switches fetch scoped payloads and
+   *  an LRU keeps the last few papers warm. */
   papers: string[];
   filters: Filters;
   slots: Slot[];
@@ -52,13 +69,15 @@ interface QuantaState {
   ramp: RampShape;
   spread: Spread;
   load: () => Promise<void>;
-  setPaper: (code: string) => void;
+  setPaper: (code: string) => Promise<void>;
   setStrategy: (s: Strategy) => void;
   setTargetMode: (m: TargetMode) => void;
   setTargetValue: (v: number) => void;
   setRamp: (r: RampShape) => void;
   setSpread: (s: Spread) => void;
   toggleTopic: (t: string) => void;
+  toggleSubtopic: (s: string) => void;
+  toggleKind: (k: string) => void;
   toggleDifficulty: (d: Difficulty) => void;
   toggleType: (t: QType) => void;
   toggleSession: (s: string) => void;
@@ -66,6 +85,7 @@ interface QuantaState {
   setTypes: (ts: QType[]) => void;
   clearTypes: () => void;
   clearTopics: () => void;
+  clearKinds: () => void;
   clearSessions: () => void;
   setYearRange: (from: number | null, to: number | null) => void;
   resetFilters: () => void;
@@ -75,6 +95,11 @@ interface QuantaState {
   toggleLock: (idx: number) => void;
   clearSlot: (idx: number) => void;
   moveSlot: (from: number, to: number) => void;
+  /** Draft tools (rail): clear the whole draft, shuffle the existing order,
+   *  pin/unpin every filled slot. All single undo steps via commitSlots. */
+  clearDraft: () => void;
+  shuffleOrder: () => void;
+  setAllLocked: (locked: boolean) => void;
   /** Question bank picker: fill the first empty slot, else grow the draft. */
   addToDraft: (qid: string) => void;
   /** Remove every slot holding this question (used = click again in the bank). */
@@ -147,15 +172,79 @@ export const useQuanta = create<QuantaState>((set, get) => {
     set({ past, future: [], slots: next });
   };
 
+  /* Paper-scoped bank: one paper's questions live in the store; recently
+   * used papers stay warm here (LRU, cap 4 ≈ 5MB — instant switch-back).
+   * Content is immutable per deployment, so a warm cache can never go stale
+   * within a page session. */
+  const paperCache = new Map<string, Question[]>();
+  const PAPER_CACHE_MAX = 4;
+  const cachePaper = (code: string, qs: Question[]) => {
+    if (paperCache.has(code)) paperCache.delete(code);
+    paperCache.set(code, qs);
+    if (paperCache.size > PAPER_CACHE_MAX) paperCache.delete(paperCache.keys().next().value as string);
+  };
+  const PAPER_PREF_KEY = "tb-paper";
+  const readPaperPref = (): string | null => {
+    try {
+      return localStorage.getItem(PAPER_PREF_KEY);
+    } catch {
+      return null;
+    }
+  };
+  const writePaperPref = (code: string) => {
+    try {
+      localStorage.setItem(PAPER_PREF_KEY, code);
+    } catch {
+      /* private mode — persistence is best-effort */
+    }
+  };
+
+  /** Drafted question ids in slot order — a paper switch carries them along
+   * (`&ids=` on the fetch, mergeDraftExtras on the warm swap) so a draft
+   * built on another paper keeps resolving, exactly as it did when the
+   * whole bank lived client-side. */
+  const draftedIds = (): string[] => {
+    const seen = new Set<string>();
+    const out: string[] = [];
+    for (const s of get().slots) {
+      if (s.qid && !seen.has(s.qid)) {
+        seen.add(s.qid);
+        out.push(s.qid);
+      }
+    }
+    return out;
+  };
+
+  /** Questions from OTHER papers still held by the draft are appended to the
+   * incoming paper set (they resolve in the draft pane but stay outside the
+   * pool — `matches` scopes by the active paperCode). Must run BEFORE the
+   * store's questions are replaced: the lookups come from the outgoing set. */
+  const mergeDraftExtras = (base: Question[]): Question[] => {
+    const drafted = draftedIds();
+    if (!drafted.length) return base;
+    const byId = new Map(base.map((q) => [q.questionId, q]));
+    const extras: Question[] = [];
+    for (const id of drafted) {
+      if (!byId.has(id)) {
+        const q = get().questions.find((x) => x.questionId === id);
+        if (q) extras.push(q);
+      }
+    }
+    return extras.length ? [...base, ...extras] : base;
+  };
+
   return {
   questions: [],
   loading: false,
   loaded: false,
+  switching: false,
   papers: [],
   filters: {
     topics: [],
+    subtopics: [],
     difficulty: [],
     types: [],
+    kinds: [],
     sessions: [],
     papers: [],
     yearFrom: null,
@@ -176,22 +265,69 @@ export const useQuanta = create<QuantaState>((set, get) => {
   load: async () => {
     if (get().loading || get().loaded) return;
     set({ loading: true });
+    try {
+      // scale path: tiny paper summary + one paper's scoped questions
+      const papersRes = await fetch("/api/papers");
+      const papersBody = await papersRes.json();
+      const papers: string[] = (papersBody.papers ?? []).map((p: { code: string }) => p.code);
+      if (papers.length) {
+        const pref = readPaperPref();
+        const active = pref && papers.includes(pref) ? pref : papers[0];
+        const res = await fetch(`/api/questions?paper=${encodeURIComponent(active)}`);
+        if (!res.ok) throw new Error(`scoped fetch failed: ${res.status}`);
+        const data = await res.json();
+        cachePaper(active, data.questions);
+        writePaperPref(active);
+        set({ questions: data.questions, papers, filters: { ...get().filters, papers: [active] }, loading: false, loaded: true });
+        return;
+      }
+      // no seeded papers yet — fall through to the legacy dump (empty bank)
+    } catch {
+      // /api/papers or the scoped fetch failed — fall back to the legacy
+      // full-dump shape so the app still boots with a usable bank
+    }
     const res = await fetch("/api/questions");
     const data = await res.json();
     const papers = [...new Set((data.questions as Question[]).map((q) => q.paperCode))].sort();
-    const filters = { ...get().filters, papers: papers.slice(0, 1) };
-    set({ questions: data.questions, papers, filters, loading: false, loaded: true });
+    set({ questions: data.questions, papers, filters: { ...get().filters, papers: papers.slice(0, 1) }, loading: false, loaded: true });
     // No paper is built by default — the draft starts empty and the user
     // builds one explicitly via "Shuffle & build" or by picking questions
     // from the question bank.
   },
 
-  setPaper: (code: string) => {
+  setPaper: async (code) => {
     const f = get().filters;
     if (!code || f.papers[0] === code) return;
+    const previous = f.papers[0] ?? null;
     // Switching source resets the session/topic/year scope but never builds:
     // papers appear in the draft only via "Shuffle & build" or picked questions.
-    set({ filters: { ...f, papers: [code], sessions: [], topics: [], yearFrom: null, yearTo: null } });
+    set({ filters: { ...f, papers: [code], sessions: [], topics: [], subtopics: [], kinds: [], yearFrom: null, yearTo: null }, switching: true });
+    const warm = paperCache.get(code);
+    if (warm) {
+      cachePaper(code, warm); // LRU refresh (pristine paper set)
+      set({ questions: mergeDraftExtras(warm), switching: false });
+      writePaperPref(code);
+      return;
+    }
+    try {
+      const ids = draftedIds();
+      const url = ids.length
+        ? `/api/questions?paper=${encodeURIComponent(code)}&ids=${encodeURIComponent(ids.join(","))}`
+        : `/api/questions?paper=${encodeURIComponent(code)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`${res.status}`);
+      const data = await res.json();
+      cachePaper(code, data.questions);
+      set({ questions: mergeDraftExtras(data.questions), switching: false });
+      writePaperPref(code);
+    } catch {
+      // failed switch: restore the previous paper scope so filters stay
+      // consistent with the questions actually in the store
+      set({
+        filters: { ...get().filters, papers: previous ? [previous] : [] },
+        switching: false,
+      });
+    }
   },
 
   setStrategy: (s) => {
@@ -207,8 +343,8 @@ export const useQuanta = create<QuantaState>((set, get) => {
     const est = estimateOf(get());
     let value = targetValue;
     if (m === "count") value = Math.max(3, Math.min(30, est.count || targetValue));
-    if (m === "marks") value = Math.max(10, Math.min(200, est.marks || targetValue));
-    if (m === "time") value = Math.max(10, Math.min(240, Math.round(est.minutes) || targetValue));
+    if (m === "marks") value = Math.max(10, Math.min(120, est.marks || targetValue));
+    if (m === "time") value = Math.max(10, Math.min(180, Math.round(est.minutes) || targetValue));
     set({ targetMode: m, targetValue: value, filters: { ...filters, count: m === "count" ? value : filters.count } });
     get().redraftUnlocked();
   },
@@ -231,10 +367,30 @@ export const useQuanta = create<QuantaState>((set, get) => {
 
   toggleTopic: (t) => {
     const f = get().filters;
-    const topics = f.topics.includes(t) ? f.topics.filter((x) => x !== t) : [...f.topics, t];
-    // Filters only scope the pool — they never touch the draft. Questions
-    // enter the draft via "Shuffle & build" or an explicit bank pick.
-    set({ filters: { ...f, topics } });
+    if (f.topics.includes(t)) {
+      // unchecking a topic also clears its sub-topics — a sub-topic chip that
+      // lives under a collapsed row must never stay active invisibly
+      const subsForTopic = subtopicsOfTopic(t);
+      set({
+        filters: {
+          ...f,
+          topics: f.topics.filter((x) => x !== t),
+          subtopics: f.subtopics.filter((s) => !subsForTopic.has(s)),
+        },
+      });
+    } else {
+      set({ filters: { ...f, topics: [...f.topics, t] } });
+    }
+  },
+  toggleSubtopic: (s) => {
+    const f = get().filters;
+    const subtopics = f.subtopics.includes(s) ? f.subtopics.filter((x) => x !== s) : [...f.subtopics, s];
+    set({ filters: { ...f, subtopics } });
+  },
+  toggleKind: (k) => {
+    const f = get().filters;
+    const kinds = f.kinds.includes(k) ? f.kinds.filter((x) => x !== k) : [...f.kinds, k];
+    set({ filters: { ...f, kinds } });
   },
   toggleDifficulty: (d) => {
     const f = get().filters;
@@ -258,7 +414,10 @@ export const useQuanta = create<QuantaState>((set, get) => {
     set({ filters: { ...get().filters, types: [] } });
   },
   clearTopics: () => {
-    set({ filters: { ...get().filters, topics: [] } });
+    set({ filters: { ...get().filters, topics: [], subtopics: [] } });
+  },
+  clearKinds: () => {
+    set({ filters: { ...get().filters, kinds: [] } });
   },
   clearSessions: () => {
     set({ filters: { ...get().filters, sessions: [] } });
@@ -271,8 +430,10 @@ export const useQuanta = create<QuantaState>((set, get) => {
     set({
       filters: {
         topics: [],
+        subtopics: [],
         difficulty: [],
         types: [],
+        kinds: [],
         sessions: [],
         papers: f.papers,
         yearFrom: null,
@@ -326,7 +487,28 @@ export const useQuanta = create<QuantaState>((set, get) => {
     commitSlots(slots);
   },
 
+  clearDraft: () => {
+    commitSlots([]);
+  },
+
+  shuffleOrder: () => {
+    const slots = [...get().slots];
+    if (slots.length < 2) return;
+    for (let i = slots.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [slots[i], slots[j]] = [slots[j], slots[i]];
+    }
+    commitSlots(slots);
+  },
+
+  setAllLocked: (locked) => {
+    commitSlots(get().slots.map((s) => (s.qid ? { ...s, locked } : s)));
+  },
+
   addToDraft: (qid) => {
+    /* a question can't sit in two slots — a rapid double-click on the same
+     * bank card (or a stray repeat) must never create duplicates */
+    if (get().slots.some((s) => s.qid === qid)) return;
     const slots = [...get().slots];
     const i = slots.findIndex((s) => !s.qid);
     if (i >= 0) {

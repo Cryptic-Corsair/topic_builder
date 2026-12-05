@@ -20,6 +20,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "machine power and energy transferred",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A machine has a power of 750 W and transfers 150 kJ of energy during a time t.",
@@ -105,6 +109,10 @@
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
   "difficultyNote": "sphere falling through viscous liquid",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A sphere falls through a viscous liquid as shown.",
@@ -203,6 +211,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "scalar quantity classification",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following is a scalar quantity?"
@@ -291,6 +303,11 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "stress-strain graph, energy interpretation",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The graph shows the relationship between tensile stress and tensile strain for a material.",
@@ -394,6 +411,12 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "determining g by dropping a sphere",
+  "subtopic": "Free fall & measuring g",
+  "kinds": [
+   "calculation",
+   "practical",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student determined a value for g by dropping a metal sphere from rest. The student",
@@ -489,6 +512,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "rocket with constant resultant force",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "graph"
+  ],
   "stem": {
    "lines": [
     "A rocket is accelerating horizontally due to a constant resultant force.",
@@ -576,6 +603,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "spring arrangements P and Q",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Two arrangements, P and Q, of identical springs are subjected to the same tensile",
@@ -678,6 +709,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "v-t graph, acceleration expression P + Q - R",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The velocity‑time graph shows the motion of a particle with a constant acceleration.",
@@ -782,6 +818,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "work done by forward force over slope distance",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A cyclist rode along a slope at a constant speed. The increase in vertical height of the",
@@ -883,6 +923,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "compressed spring length",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "When compressed by a force of 50 N, a spring had a length of 12.0 cm.",
@@ -969,6 +1013,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "medium",
   "difficultyNote": "disc held by magnetic base, free-body diagram, 4 marks",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A disc of mass m is held stationary by a force F exerted by a magnetic base, as shown."
@@ -1146,6 +1194,11 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "medium",
   "difficultyNote": "steel cable under increasing force, 5 marks",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "When an increasing force is applied to a steel cable it will eventually reach its",
@@ -1320,6 +1373,11 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "medium",
   "difficultyNote": "coat hook on door, principle of moments per mark scheme",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A coat hook is attached to a smooth door by a screw as shown."
@@ -1508,6 +1566,12 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "hard",
   "difficultyNote": "regenerative braking energy, 8 marks",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A regenerative braking system allows an electric car to use its kinetic energy to charge a",
@@ -1723,6 +1787,10 @@
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
   "difficultyNote": "Galilean thermometer, upthrust, 6 marks",
+  "subtopic": "Upthrust, flotation & density",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1862,6 +1930,12 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "medium",
   "difficultyNote": "kite held in equilibrium, 7 marks",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "calculation",
+   "explain",
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A student is flying a kite. The kite is held in equilibrium by a string as shown.",
@@ -2080,6 +2154,12 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "hard",
   "difficultyNote": "bumper car collision: conservation, assumption, force, Newton's laws, 10 marks",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "calculation",
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The diagram shows two bumper cars, P and Q, at an amusement park.",
@@ -2325,6 +2405,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "hard",
   "difficultyNote": "golf ball projectile, 8 marks",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A golfer hit a golf ball into the air at a speed of 52 m s^{–1} and an angle of 41° to the",
@@ -2566,6 +2651,12 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "falling sphere viscometer, 10 marks",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "explain",
+   "practical",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A falling sphere viscometer is a device used to determine the viscosity of a liquid.",

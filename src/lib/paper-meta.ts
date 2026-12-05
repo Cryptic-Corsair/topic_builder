@@ -99,3 +99,77 @@ export const TOPIC_ORDER: Record<string, string[]> = {
     "Materials — fluids",
   ],
 };
+
+/** Curated sub-topic drill-down per subject, per topic. A topic without an
+ *  entry simply shows no children (rail.tsx) — future units pick up their
+ *  sub-topic tree the moment one is added here. Sub-topic names are globally
+ *  unique within a subject so the filter can treat them as an independent
+ *  dimension. Mirrors pipeline/engine/taxonomies + topics_verified.json. */
+export const SUBTOPIC_ORDER: Record<string, Record<string, string[]>> = {
+  physics: {
+    "Kinematics": [
+      "Motion graphs",
+      "Equations of motion",
+      "Projectiles",
+      "Free fall & measuring g",
+    ],
+    "Forces & Newton's laws": [
+      "Newton's laws",
+      "Resultants & equilibrium",
+      "Vectors & scalars",
+      "Weight & gravitational field",
+      "Drag & terminal velocity",
+    ],
+    "Moments & equilibrium": [
+      "Principle of moments",
+      "Centre of gravity & stability",
+    ],
+    "Momentum": [
+      "Conservation of momentum",
+      "Momentum & impulse",
+    ],
+    "Work, energy & power": [
+      "Work & energy transfer",
+      "Power & efficiency",
+    ],
+    "Materials — solids": [
+      "Springs & Hooke's law",
+      "Stress, strain & Young modulus",
+      "Material properties & deformation",
+    ],
+    "Materials — fluids": [
+      "Upthrust, flotation & density",
+      "Viscosity & Stokes' law",
+      "Terminal velocity in fluids",
+    ],
+  },
+};
+
+/** topic → its sub-topic names, unioned across subjects (names are unique
+ *  within a subject; cross-subject collisions are harmless — this only drives
+ *  "clear a topic's children when the topic is unselected"). */
+const SUBTOPIC_INDEX: Map<string, Set<string>> = (() => {
+  const m = new Map<string, Set<string>>();
+  for (const perSubject of Object.values(SUBTOPIC_ORDER)) {
+    for (const [topic, subs] of Object.entries(perSubject)) {
+      const set = m.get(topic) ?? new Set<string>();
+      for (const s of subs) set.add(s);
+      m.set(topic, set);
+    }
+  }
+  return m;
+})();
+
+export function subtopicsOfTopic(topic: string): Set<string> {
+  return SUBTOPIC_INDEX.get(topic) ?? new Set<string>();
+}
+
+/** Question-kind taxonomy — the independent "question kind" filter (NOT part
+ *  of the topic/sub-topic tree). Multi-label: a question can be several. */
+export const QKINDS: { key: string; label: string; hint: string }[] = [
+  { key: "calculation", label: "Calculation", hint: "Numeric computation — calculate, determine, show that" },
+  { key: "graph", label: "Graph", hint: "Reading, interpreting or sketching graphs" },
+  { key: "explain", label: "Explain", hint: "Qualitative reasoning — explain, deduce, justify" },
+  { key: "recall", label: "Recall", hint: "Definitions, states and single facts" },
+  { key: "practical", label: "Practical", hint: "Experiments, measurements and methods" },
+];

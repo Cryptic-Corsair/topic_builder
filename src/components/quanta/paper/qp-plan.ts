@@ -14,6 +14,7 @@ import {
   answerH,
 } from "@/lib/paper-layout";
 import { sanitize, scrubStem, tokenizeBold, tokenizeWithBoxes, isLabelLine, type Run } from "@/lib/paper-text";
+import { joinParagraphs } from "@/lib/paragraphs";
 import type { AnsLabel, Block } from "./paper-blocks";
 
 /* the vector-grid figure (scaled-drawing lattice) redrawn as hairlines */
@@ -73,7 +74,6 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
   const figW = DOT_X1 - DOT_X0;
   const label = "label" in part && part.label ? `(${part.label})` : null;
   const figs = part.figures ?? [];
-  const paraAt = (i: number) => ((part as Part).paraBreaks ?? []).includes(i) ? PARA_GAP : 0;
 
   const raw = dropMarksLines((part.lines ?? []).map((l) => scrubStem(sanitize(l))));
   const tailLabels: AnsLabel[] = [];
@@ -94,6 +94,15 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
     return f.afterLine >= end;
   });
 
+  /* paragraph reflow: join the source's visual lines back into true
+   * paragraphs (paraBreaks rhythm + figure-anchor splits) so our own column
+   * re-wraps them — sentences break at word boundaries, never in short
+   * ragged fragments left over from the source column's width */
+  const figBreaks = figs
+    .filter((f) => f.afterLine != null && f.afterLine > 0 && f.afterLine < body.length && !leading.includes(f))
+    .map((f) => f.afterLine as number);
+  const paras = joinParagraphs(body, (part as Part).paraBreaks, figBreaks);
+
   // answer-area figures ("Sketch on the axes below", "Complete the free-body
   // diagram") ARE the part's answer space: the real booklet prints them after
   // the (N) marks line and omits the dotted rows for that part (pdf.ts twin)
@@ -110,17 +119,19 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
     }
     const firstW = Math.max(40, TEXT_RIGHT - textX);
     blocks.push({
-      kind: "partFirst", label, labelX, words: tokenizeBold(body[0] ?? "", false), x: textX, w: firstW,
+      kind: "partFirst", label, labelX, words: tokenizeBold(paras[0]?.text ?? "", false), x: textX, w: firstW,
       run: unitId,
     });
-    for (let i = 1; i < body.length; i++) {
-      for (const f of anchored(i)) { const b = figBlock(f, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
-      blocks.push({ ...paraBlock(body[i], textX, TEXT_RIGHT - textX, { paraPad: paraAt(i) }), run: unitId });
+    for (let p = 1; p < paras.length; p++) {
+      const para = paras[p];
+      for (const f of anchored(para.idx[0])) { const b = figBlock(f, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
+      blocks.push({ ...paraBlock(para.text, textX, TEXT_RIGHT - textX, { paraPad: para.gap ? PARA_GAP : 0 }), run: unitId });
     }
   } else {
-    for (let i = 0; i < body.length; i++) {
-      for (const f of anchored(i)) { const b = figBlock(f, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
-      blocks.push({ ...paraBlock(body[i], labelX, TEXT_RIGHT - labelX, { paraPad: i > 0 ? paraAt(i) : 0 }), run: unitId });
+    for (let p = 0; p < paras.length; p++) {
+      const para = paras[p];
+      for (const f of anchored(para.idx[0])) { const b = figBlock(f, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
+      blocks.push({ ...paraBlock(para.text, labelX, TEXT_RIGHT - labelX, { paraPad: p > 0 && para.gap ? PARA_GAP : 0 }), run: unitId });
     }
   }
   for (const f of flowTrailing) {
@@ -175,7 +186,6 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
   let stemLines = dropMarksLines((q.stem?.lines ?? []).map((l) => scrubStem(sanitize(l))));
   let stemFigs: Figure[] = q.stem?.figures ?? [];
   let paraBreaks: number[] = q.stem?.paraBreaks ?? [];
-  let stemParaAt = (i: number) => (paraBreaks.includes(i) ? PARA_GAP : 0);
 
   // C4: empty stem + single unlabeled part → the part text becomes the stem
   const first = q.parts[0];
@@ -195,7 +205,6 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
     mergedMarks = first.marks ?? 0;
     stemFigs = [...stemFigs, ...((first as Part).figures ?? [])];
     paraBreaks = (first as Part).paraBreaks ?? [];
-    stemParaAt = (i: number) => (paraBreaks.includes(i) ? PARA_GAP : 0);
   }
 
   /* QWC asterisk: the cutter left the gutter marker ("*15") riding the first
@@ -210,7 +219,18 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
   }
   const numStr = qwc ? `*${num}` : String(num);
 
-  const stemWords = tokenizeBold(stemLines[0] ?? "", false);
+  /* stem paragraph reflow — same model as planPart: join the source's
+   * visual lines into true paragraphs (paraBreaks rhythm, figure-anchor
+   * splits) so the stem re-wraps at OUR column instead of breaking where
+   * the source column happened to end (pdf.ts twin) */
+  const stemParas = joinParagraphs(
+    stemLines,
+    paraBreaks,
+    stemFigs
+      .filter((f) => f.afterLine != null && f.afterLine > 0 && f.afterLine < stemLines.length)
+      .map((f) => f.afterLine as number),
+  );
+  const stemWords = tokenizeBold(stemParas[0]?.text ?? "", false);
   const atomic = q.type === "mcq" || merge;
   const placedFigs = new Set<object>();
 
@@ -229,12 +249,23 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
     if (hasIntro) {
       blocks.push({ kind: "intro", words: tokenizeBold(`**${stemLines[0]}**`, true), h: 14 });
     }
-    for (let i = hasIntro ? 1 : 0; i < qLineIdx; i++) {
-      for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
+    /* context paragraphs — joined and re-wrapped (indices shift by the
+     * intro slice; boundaries stay absolute-line based) */
+    const ctxStart = hasIntro ? 1 : 0;
+    const ctxLines = stemLines.slice(ctxStart, qLineIdx);
+    const ctxParas = joinParagraphs(
+      ctxLines,
+      paraBreaks.filter((b) => b > ctxStart && b < qLineIdx).map((b) => b - ctxStart),
+      stemFigs
+        .filter((f) => f.afterLine != null && f.afterLine > ctxStart && f.afterLine < qLineIdx)
+        .map((f) => (f.afterLine as number) - ctxStart),
+    );
+    for (const para of ctxParas) {
+      for (const f of stemFigs.filter((ff) => ff.afterLine === para.idx[0] + ctxStart)) {
         const b = figBlock(f, figW, 430);
         if (b) blocks.push({ ...b, glueNext: true });
       }
-      blocks.push(paraBlock(stemLines[i], NUM_X, CONTEXT_RIGHT - NUM_X, { paraPad: stemParaAt(i) }));
+      blocks.push(paraBlock(para.text, NUM_X, CONTEXT_RIGHT - NUM_X, { paraPad: para.gap ? PARA_GAP : 0 }));
     }
     for (const f of stemFigs.filter((ff) => ff.afterLine === qLineIdx)) {
       const b = figBlock(f, figW, 430);
@@ -259,13 +290,14 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
         if (b) blocks.unshift({ ...b, glueNext: !atomic });
       }
     }
-    for (let i = 1; i < stemLines.length; i++) {
-      for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
+    for (let p = 1; p < stemParas.length; p++) {
+      const para = stemParas[p];
+      for (const f of stemFigs.filter((ff) => ff.afterLine === para.idx[0])) {
         placedFigs.add(f);
         const b = figBlock(f, figW, 430);
         if (b) blocks.push({ ...b, glueNext: !atomic });
       }
-      blocks.push(paraBlock(stemLines[i], stemWrap, TEXT_RIGHT - stemWrap, { paraPad: stemParaAt(i) }));
+      blocks.push(paraBlock(para.text, stemWrap, TEXT_RIGHT - stemWrap, { paraPad: para.gap ? PARA_GAP : 0 }));
     }
     // figures anchored past the body — their anchor line was a stripped tail
     // label (2024-oct Q11's scaled-drawing grid) — print after the body text,
@@ -359,8 +391,11 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
   return blocks;
 }
 
-/** Section scaffolding exactly as buildPaper builds it (C2 numbering applied by caller). */
-export function planQpSections(questions: Question[], optFracs?: Map<string, number[]>): { blocks: Block[]; totalMarks: number } {
+/** Section scaffolding exactly as buildPaper builds it (C2 numbering applied by caller).
+ *  settings.sectionTotals (Paper studio) gates the TOTAL FOR SECTION / PAPER
+ *  closure rows — the live plan and the engine must gate identically. */
+export function planQpSections(questions: Question[], optFracs?: Map<string, number[]>, settings?: { sectionTotals: boolean }): { blocks: Block[]; totalMarks: number } {
+  const showTotals = settings?.sectionTotals ?? true;
   const mcqs = questions.filter((q) => q.type === "mcq");
   const written = questions.filter((q) => q.type !== "mcq");
   const blocks: Block[] = [];
@@ -369,15 +404,15 @@ export function planQpSections(questions: Question[], optFracs?: Map<string, num
     const instrText = `For questions 1\u2013${mcqs.length}, in Section A, select one answer from A to D and put a cross in the box \u2610. If you change your mind, put a line through the box \u2610 and then mark your new answer with a cross \u2610.`;
     blocks.push({ kind: "instr", words: tokenizeWithBoxes(instrText, true), h: 0, run: "secA" });
     mcqs.forEach((q, i) => blocks.push(...planQuestion(q, i + 1, optFracs)));
-    blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(mcqs.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
+    if (showTotals) blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(mcqs.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
     if (written.length) blocks.push({ kind: "brk", h: 0 });
   }
   if (written.length) {
     blocks.push({ kind: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 44, run: "secB" });
     written.forEach((q, i) => blocks.push(...planQuestion(q, mcqs.length + i + 1, optFracs)));
-    blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(written.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
+    if (showTotals) blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(written.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
   }
   const totalMarks = questions.reduce((a, q) => a + q.totalMarks, 0);
-  blocks.push({ kind: "secTotal", text: `TOTAL FOR PAPER = ${totalMarks} ${marksWord(totalMarks)}`, h: 16 });
+  if (showTotals) blocks.push({ kind: "secTotal", text: `TOTAL FOR PAPER = ${totalMarks} ${marksWord(totalMarks)}`, h: 16 });
   return { blocks, totalMarks };
 }

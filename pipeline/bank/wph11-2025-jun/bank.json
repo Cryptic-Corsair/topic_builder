@@ -20,6 +20,10 @@
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
   "difficultyNote": "upthrust = weight of displaced liquid",
+  "subtopic": "Upthrust, flotation & density",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A cube of volume V is placed in a liquid of density ρ. The cube displaces a weight W of",
@@ -112,6 +116,10 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "medium",
   "difficultyNote": "see-saw: force + moment equilibrium",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A see‑saw is a uniform beam that balances on a support. The beam can rotate around the",
@@ -214,6 +222,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "ball leaves table: time of flight",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The diagram shows a ball of mass m moving at speed v along a horizontal table.",
@@ -318,6 +331,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "chair forces: N3 pair properties",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The forces acting on a person sitting on a chair are weight and normal contact force.",
@@ -410,6 +427,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "medium",
   "difficultyNote": "picture wire: T1 + T2 + W = 0",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A wire is used to hang a picture from a hook on a wall.",
@@ -511,6 +532,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "s-t graph shapes for constant a",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "An object has a constant non‑zero acceleration.",
@@ -597,6 +623,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
   "difficultyNote": "helicopter: 3-force resultant",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The forces acting on a helicopter are shown. The helicopter is represented by the dot.",
@@ -695,6 +725,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "medium",
   "difficultyNote": "ramp: F = W sin(theta) component",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A box of weight W slides down a ramp. The ramp is at an angle θ to the horizontal.",
@@ -799,6 +833,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
   "difficultyNote": "brakes: force from power dissipated",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The driver of a car applies the brakes. The frictional force F between the tyres and the",
@@ -887,6 +925,10 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "medium",
   "difficultyNote": "train-truck collision: v/4",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A toy train of mass 3m is moving with a speed v.",
@@ -988,6 +1030,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "boat: F = ma with 4800 N",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1094,6 +1140,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "bicycle path: distance vs displacement",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A person rides a bicycle along the path shown."
@@ -1269,6 +1320,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "basketball: v^2 = u^2 + 2as",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1400,6 +1456,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
   "difficultyNote": "regenerative brakes: KE recovered",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1533,6 +1593,12 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "medium",
   "difficultyNote": "brick compression and strain energy",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "calculation",
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A builder uses bricks to build a wall.",
@@ -1691,6 +1757,13 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "falling-ball viscosity of oil, 7 marks",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "calculation",
+   "explain",
+   "practical",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student used a falling‑ball method to determine the viscosity of vegetable oil.",
@@ -1746,7 +1819,7 @@
      "was 1.3 s. The student calculated a value of 5.6 × 10^{–5} N for the viscous drag on the",
      "ball‑bearing.",
      "Calculate the viscosity of the oil.",
-     "Viscosity =  Pa s"
+     "Viscosity = Pa s"
     ],
     "paraBreaks": [
      3
@@ -1901,6 +1974,12 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "violin string force-extension, 9 marks",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A violin is a musical instrument that has four strings, as shown."
@@ -2130,6 +2209,10 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "hard",
   "difficultyNote": "Newton's cradle: momentum + density, 11 marks",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "A ‘Newton’s cradle’ has five identical steel spheres, A, B, C, D and E. Each sphere",
@@ -2379,6 +2462,12 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "hard",
   "difficultyNote": "bicycle rack: moments about pivot, 9 marks",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "calculation",
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student stores her bicycle on a rack.",
@@ -2639,6 +2728,12 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "skydiver: suvat + terminal velocity QWC, 15 marks",
+  "subtopic": "Terminal velocity in fluids",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A skydiver jumped from an aeroplane."

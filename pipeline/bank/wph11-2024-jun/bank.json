@@ -20,6 +20,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
   "difficultyNote": "pumping rate: useful/wasted power",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "An engine is used to remove water from a mine. The engine transfers energy to the",
@@ -106,6 +110,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "v-t graph: decreasing acceleration",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The graph shows how the velocity of an object varies with time.",
@@ -209,6 +218,10 @@
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
   "difficultyNote": "recall of Stokes law conditions",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "An object is moving through a fluid.",
@@ -295,6 +308,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "vector expression identification",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following expressions gives a vector quantity?"
@@ -383,6 +400,11 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "medium",
   "difficultyNote": "spring stiffness from graph",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Questions 5 and 6 refer to the information below.",
@@ -484,6 +506,11 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "medium",
   "difficultyNote": "work done stretching = strain energy",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Questions 5 and 6 refer to the information below.",
@@ -586,6 +613,10 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "easy",
   "difficultyNote": "recall: centre of gravity definition",
+  "subtopic": "Centre of gravity & stability",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following describes the centre of gravity of an object?"
@@ -674,6 +705,12 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "g from stopwatch timing, error analysis",
+  "subtopic": "Free fall & measuring g",
+  "kinds": [
+   "calculation",
+   "practical",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student is determining the acceleration of free-fall, g.",
@@ -770,6 +807,11 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "medium",
   "difficultyNote": "wire stiffness vs dimensions",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "practical",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student attached one end of a wire to a support. The student added masses to the other",
@@ -881,6 +923,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "medium",
   "difficultyNote": "F = ma with drag: resultant force",
+  "subtopic": "Drag & terminal velocity",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "A ship has a mass of 1.2 × 10^{7} kg and has an acceleration of 0.03 m s^{–2}.",
@@ -974,6 +1020,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
   "difficultyNote": "train on incline: GPE and power",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A train moves up an inclined track at constant velocity. The train moves through a",
@@ -1120,6 +1171,11 @@
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
   "difficultyNote": "iceberg: density and upthrust",
+  "subtopic": "Upthrust, flotation & density",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "An iceberg is a large mass of ice that floats in seawater with most of its volume below",
@@ -1300,6 +1356,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "two cars racing: suvat with show-that",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "Two cars, A and B, are racing along a track.",
@@ -1467,6 +1528,10 @@
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
   "difficultyNote": "sand grain terminal velocity in water",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A grain of sand quickly reaches terminal velocity when it falls into water."
@@ -1646,6 +1711,11 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "medium",
   "difficultyNote": "identical balls collision analysis",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "Two identical balls, A and B, collide. Ball B is initially at rest. After the collision, ball B",
@@ -1715,7 +1785,7 @@
      "Before the collision, the kinetic energy of ball A is 4.5 × 10^{–2} J, and the kinetic",
      "energy of ball B is zero.",
      "Determine the decrease in total kinetic energy during the collision.",
-     "Decrease in total kinetic energy =  J"
+     "Decrease in total kinetic energy = J"
     ],
     "paraBreaks": [
      2
@@ -1865,6 +1935,12 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "Young modulus of copper QWC, 10 marks",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "calculation",
+   "practical",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student carried out an experiment to determine the Young modulus of copper."
@@ -2027,6 +2103,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "hard",
   "difficultyNote": "stones into tyre: projectile synthesis, 9 marks",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A child is playing a game. The child is trying to get stones to land inside an old tyre",
@@ -2283,6 +2364,11 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "hard",
   "difficultyNote": "lorry on bridge: P and Q via moments, 10 marks",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A lorry is crossing a bridge. The bridge is supported by two columns, as shown.",
@@ -2531,6 +2617,11 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
   "difficultyNote": "zip-line: free-body, vector addition, 12 marks",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A ‘zip-line’ consists of a cable fixed at two points, one higher than the other.",

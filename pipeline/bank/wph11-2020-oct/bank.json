@@ -20,6 +20,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "newton is the vector-only unit",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following units is only used with vector quantities?"
@@ -53,7 +57,7 @@
    "rows": [
     {
      "label": "1",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "C is the correct answer A is not the correct answer as joules are used for energy, a scalar B is not the correct answer as metres are used for distance, a scalar D is not the correct answer as watts are used for power, a scalar",
@@ -108,6 +112,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "forces on a box on a ramp",
+  "subtopic": "Drag & terminal velocity",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A box was placed at the top of a ramp and released.",
@@ -168,7 +176,7 @@
    "rows": [
     {
      "label": "2",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "B is the correct answer A is not the correct answer as D has corresponding force on the air C is not the correct answer as W has corresponding force on the planet and D has corresponding force on the air D is not the correct answer as W has corresponding force on the planet",
@@ -223,6 +231,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
   "difficultyNote": "energy conservation for roller-coaster speed at Q",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The diagram shows a roller coaster. A roller coaster car stops momentarily at P before",
@@ -267,7 +279,7 @@
    "rows": [
     {
      "label": "3",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "D is the correct answer A is not the correct answer as would be difference in velocities of cars descending to ground from standing starts at P and Q and is out by factor of √2 B is not the correct answer as would be difference in velocities of cars descending to ground from standing starts at P and Q C is not the correct answer as is out by a factor of √2",
@@ -322,6 +334,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "change of velocity",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A car travels north with a velocity of +50 m s^{−1}. While still travelling north, the car slows",
@@ -359,7 +375,7 @@
    "rows": [
     {
      "label": "4",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "B is the correct answer A is not the correct answer as this would give a final velocity of 80 m s^{-1} N C is not the correct answer as this would give a final velocity of 120 m s^{-1} N D is not the correct answer as this would give a final velocity of 20 m s^{-1} S",
@@ -414,6 +430,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "resultant of two forces",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Two forces P and Q act on an object as shown.",
@@ -457,7 +477,7 @@
    "rows": [
     {
      "label": "5",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "D is the correct answer A is not the correct answer as R has the wrong direction B is not the correct answer as R has the wrong direction C is not the correct answer as R is along the wrong diagonal",
@@ -512,6 +532,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "lamp efficiency",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A lamp with an efficiency of 0.68 usefully transfers 120 J of energy.",
@@ -542,7 +567,7 @@
    "rows": [
     {
      "label": "6",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "D is the correct answer A is not the correct answer as spurious factor of 100 and 0.68 multiplies B is not the correct answer as this gives a lower input than output C is not the correct answer as there is a spurious factor of 100",
@@ -597,6 +622,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "falling sphere, graph choice for g",
+  "subtopic": "Free fall & measuring g",
+  "kinds": [
+   "graph"
+  ],
   "stem": {
    "lines": [
     "A student used a falling sphere to determine the acceleration of free-fall g. The sphere",
@@ -635,7 +664,7 @@
    "rows": [
     {
      "label": "7",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "B is the correct answer A is not the correct answer as a velocity requires two measurements C is not the correct answer as a velocity requires two measurements D is not the correct answer as a velocity requires two measurements",
@@ -690,6 +719,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "stress applied to wire",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A stress σ is applied across the ends of a wire of cross-sectional area A.",
@@ -722,7 +755,7 @@
    "rows": [
     {
      "label": "8",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "C is the correct answer A is not the correct answer as σ ÷ A does not give force B is not the correct answer as σ ÷ A does not give force Δx squared D is not the correct answer as Δx squared",
@@ -777,6 +810,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "shared context: dropped ball",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Questions 9 and 10 refer to the information below.",
@@ -828,7 +866,7 @@
    "rows": [
     {
      "label": "9",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "B is the correct answer A is not the correct answer as areas above and below time axis not equal C is not the correct answer as graph starts from zero D is not the correct answer as graph starts from zero",
@@ -883,6 +921,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "shared context: dropped ball",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Questions 9 and 10 refer to the information below.",
@@ -929,7 +972,7 @@
    "rows": [
     {
      "label": "10",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "C is the correct answer A is not the correct answer as no indication in Q9 of extremely high velocity required to change displacement apparently instantly B is not the correct answer as lines straight, indicating no change in velocity D is not the correct answer as lines straight, indicating no change in velocity",
@@ -984,6 +1027,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "hard",
   "difficultyNote": "fuel energy and engine power, 7 marks",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "Every litre of fuel used in a car engine releases 32 MJ of energy. During one journey the",
@@ -1165,6 +1213,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "medium",
   "difficultyNote": "unicycle: third-law pair assessment and resultant force",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The photograph shows a person riding a unicycle. The unicycle moves at a constant",
@@ -1320,6 +1372,11 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "medium",
   "difficultyNote": "flagpole hinged to wall",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A uniform, horizontal flagpole is connected by a hinge to a wall at position O.",
@@ -1505,6 +1562,11 @@
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
   "difficultyNote": "skydiver reaching terminal velocity",
+  "subtopic": "Terminal velocity in fluids",
+  "kinds": [
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1609,6 +1671,12 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "viscosity of oil experiment, 8 marks",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "calculation",
+   "explain",
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A student carried out an experiment to determine the viscosity of a sample of oil",
@@ -1922,6 +1990,11 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "behaviour of a wire under tension, 9 marks",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A student used the equipment shown to investigate the behaviour of a spring.",
@@ -2220,6 +2293,12 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "hard",
   "difficultyNote": "flare projectile motion, 9 marks",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation",
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A distress flare may be launched from a boat, to signal for help."
@@ -2462,6 +2541,10 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "hard",
   "difficultyNote": "mallet-disc collision (p = mv, conservation) then ramp energy",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "A game is played where each player must use a ‘mallet’ to hit a disc across a table into",
@@ -2670,6 +2753,12 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "cable sag/tension then Young modulus and stress in strands (8 of 11 marks)",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The transmission of electricity over long distances requires a conducting cable that is",

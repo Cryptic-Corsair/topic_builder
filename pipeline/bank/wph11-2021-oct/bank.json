@@ -20,6 +20,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "motion graph interpretation",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph"
+  ],
   "stem": {
    "lines": [
     "Graphs can be used to represent the motion of an object.",
@@ -118,6 +122,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "gravitational forces are a Newton's third law pair",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A massive star exerts a gravitational force F_{star} on a small distant planet. The planet",
@@ -204,6 +212,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "two springs compared",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Two different springs, S_{1} and S_{2}, are suspended from a fixed support. Masses are",
@@ -303,6 +315,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "tennis ball projectile diagram",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A tennis ball is moving through the air. The diagram shows the horizontal and vertical",
@@ -401,6 +417,10 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "easy",
   "difficultyNote": "beam on pivot, equilibrium arrangements",
+  "subtopic": "Centre of gravity & stability",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A beam is supported by a pivot as shown in the diagrams. The centre of gravity of the",
@@ -487,6 +507,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "block on frictionless ramp",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A block of wood is stationary on a frictionless ramp as shown.",
@@ -591,6 +615,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "ball bearing falling from rest, suvat expression",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "A ball bearing falls vertically from rest through a distance of 50 cm in a time of 0.32 s.",
@@ -682,6 +710,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "crane lifting container",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "A crane lifts a container of weight 4.0 × 10^{5} N through a height of 25 m.",
@@ -774,6 +806,11 @@
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
   "difficultyNote": "terminal velocity of objects in fluid",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "practical",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student measured the terminal velocity of different objects as they fell through a",
@@ -867,6 +904,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "rocket accelerating upwards, force equation",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The diagram shows a rocket of mass m accelerating upwards with acceleration a.",
@@ -971,6 +1012,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
   "difficultyNote": "kinetic energy gain and work against friction",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "A toy car is released from rest and rolls down a slope, as shown.",
@@ -1125,6 +1170,10 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "medium",
   "difficultyNote": "aluminium sphere collides with steel sphere",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "An aluminium sphere collides head-on with a stationary steel sphere. The two spheres",
@@ -1297,6 +1346,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "hard",
   "difficultyNote": "sledge down frictionless slope, 8 marks",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A sledge accelerates, due to gravity, from rest down a frictionless slope. Air resistance",
@@ -1527,6 +1581,14 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "Young modulus experiment, 9 marks",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain",
+   "practical",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student carried out an experiment to determine the Young modulus of a sample",
@@ -1765,6 +1827,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "level question: energy stored in compressed spring of toy car",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1870,6 +1936,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "hard",
   "difficultyNote": "rock projected by explosion, 9 marks",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "An explosion projects a rock into the air with a speed of 50 m s^{–1} at an angle to the",
@@ -2149,6 +2220,12 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "water droplets in oil, Stokes' law, 10 marks",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "calculation",
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Water is dropped into a container of oil. The water forms small spherical droplets that",
@@ -2412,6 +2489,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "hard",
   "difficultyNote": "stone block moved up ramp, efficiency, 9 marks",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The diagram shows a system used to move a stone block up a ramp. A team of people",
@@ -2645,6 +2727,11 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "hard",
   "difficultyNote": "parasol toppling, moment calculations, 9 marks",
+  "subtopic": "Centre of gravity & stability",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A large parasol has been set up on a windy day. The centre of gravity of the parasol is",

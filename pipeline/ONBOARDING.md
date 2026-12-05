@@ -118,3 +118,58 @@ entry, topic verification pass, `verify:all` green, golden `--update` with inten
 
 If any step fails: the error message names the exact registry field, file
 path, question or asset. Fix the data, re-run — never work around a gate.
+
+## 6. Scale architecture — why the site does not slow down as the bank grows
+
+The bank is heading to thousands of questions across many papers. Every layer
+was re-pointed at that ceiling in Dec 2025; the invariant underneath all of it:
+
+> **A single paper's question set is naturally bounded** (~2 exam sessions a
+> year × 10 years × ~19 questions ≈ 400 ≈ 1.3MB JSON). Client cost is keyed to
+> the PAPER, never to the bank — so growth adds papers, not page weight.
+
+### 6.1 Data loading (constant client cost)
+
+- `GET /api/papers` — registry-ordered paper list + seeded counts (~1KB at
+  hundreds of papers). The store asks this first, then:
+- `GET /api/questions?paper=<code>` — ONE paper's full records. The store
+  holds exactly one paper's questions (LRU keeps the last 4 warm for instant
+  switch-back; the last-used paper persists in `localStorage` as `tb-paper`).
+- `&ids=<csv>` — a paper switch unions the drafted questions into the
+  response, so a draft built on another paper keeps resolving (the draft is
+  never orphaned by a switch — `mergeDraftExtras` in store.ts).
+- No `paper` param = legacy full-bank dump (kept working for cached clients).
+- Both endpoints ETag (304 revalidation) + `s-maxage` CDN caching — content
+  is immutable per deployment and Vercel purges on deploy, so caching is
+  always safe. The DB gained a `paperCode` index for the scoped queries.
+
+### 6.2 Figures (constant function-bundle size)
+
+`public/figures` is deployed as **static assets, deliberately NOT traced into
+the serverless bundle** (see next.config.ts). The export engine reads figure
+bytes disk-first (dev, standalone, gates — zero latency); on Vercel the file
+is not on disk, so it fetches the exact bytes over HTTP from the deployment
+origin (`figureOrigin` passed by /api/export; `readFigureBytes` in pdf.ts).
+Tracing figures would have hit Vercel's 250MB function ceiling at roughly
+15–20k figures (~500MB at full 3-subject scale); HTTP serving keeps the
+function bundle constant (db + fonts, tens of MB ceiling). Byte-fetches are
+parallelised; embed stays sequential (pdf-lib mutates the document).
+The render guardrail is unchanged: a missing figure on disk AND HTTP still
+refuses the paper. Proof: `npx tsx scripts/test_figure_http.ts` (needs the
+dev server running) reproduces the Vercel filesystem shape and fails unless
+every figure byte arrives over HTTP.
+
+### 6.3 The two growth ceilings that remain (and when to act)
+
+| Resource | Growth | Ceiling | Act when |
+| --- | --- | --- | --- |
+| SQLite db in the bundle | ~3.3KB payload per question | 250MB ≈ 70k questions | never for this decade; split payloads out of the bundle if ever |
+| Full (unscoped) E2E gate | ~20–40s per session render | patience, ~30+ min at 100+ sessions | use `tsx scripts/gate_e2e.ts --only=wph12-2025-*` for incremental gating while onboarding; the unscoped gate remains the release gate |
+
+### 6.4 Multi-paper verification
+
+`npx tsx scripts/scale_multipaper.ts` inserts (and `--remove` deletes) a
+synthetic second paper by cloning real questions — drive the site with two
+papers to re-verify pills, switching, draft-across-switch and localStorage
+restore. NEVER leave the synthetic rows in place for a release gate (the
+DB-total invariant would correctly fail).

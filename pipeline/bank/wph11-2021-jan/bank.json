@@ -20,6 +20,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "braking to a stop sign",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A car is moving towards a stop sign at a speed of 25 m s^{−1}. The driver applies the brakes",
@@ -51,7 +55,7 @@
    "rows": [
     {
      "label": "1",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "C is the correct answer A is incorrect because the velocity should be squared B is incorrect because the displacement should be doubled and the velocity squared D is incorrect because the displacement should be doubled",
@@ -106,6 +110,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "kinetic energy after falling 25 m",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "An object of mass 8.2 kg, initially at rest, falls a vertical distance of 25 m through the air",
@@ -143,7 +151,7 @@
    "rows": [
     {
      "label": "2",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "C is the correct answer A is incorrect because it takes no account of the k.e. B is incorrect because the energy dissipated would be greater than the original energy D is incorrect because the energy dissipated could not be negative",
@@ -198,6 +206,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "acceleration-time graph interpretation",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The graph shows how the acceleration a of an object varies with time t.",
@@ -240,7 +253,7 @@
    "rows": [
     {
      "label": "3",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "D is the correct answer A is incorrect because the acceleration is not positive B is incorrect because the acceleration is decreasing C is incorrect because the acceleration is constant",
@@ -295,6 +308,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "gradient of s-t2 graph equals g",
+  "subtopic": "Free fall & measuring g",
+  "kinds": [
+   "graph",
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A student measures the time t taken for a ball bearing to fall different measured",
@@ -327,7 +345,7 @@
    "rows": [
     {
      "label": "4",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "B is the correct answer A is incorrect because the graph would have a gradient of g/2 C is incorrect because the graph would have a gradient of 2/g D is incorrect because the graph would have a gradient of 1/g",
@@ -382,6 +400,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "medium",
   "difficultyNote": "which wire properties change with length (stiffness)",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student is investigating a material in the form of a wire.",
@@ -418,7 +440,7 @@
    "rows": [
     {
      "label": "5",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "C is the correct answer A is incorrect because breaking stress is material property independent of dimensions B is incorrect because density is material property independent of dimensions D is incorrect because Young modulus is material property independent of dimensions",
@@ -473,6 +495,10 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "easy",
   "difficultyNote": "total momentum after collision",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "Two objects are travelling directly towards each other and then collide. Object A is",
@@ -511,7 +537,7 @@
    "rows": [
     {
      "label": "6",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "A is the correct answer B is incorrect because object B has greater leftward momentum than object A C is incorrect because total momentum is not the sum of the magnitudes D is incorrect because total momentum is not the sum of the magnitudes",
@@ -566,6 +592,10 @@
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
   "difficultyNote": "forces on ball bearing at terminal velocity",
+  "subtopic": "Terminal velocity in fluids",
+  "kinds": [
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A student determines the terminal velocity of a ball bearing as it falls through oil.",
@@ -616,7 +646,7 @@
    "rows": [
     {
      "label": "7",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "C is the correct answer A is incorrect because the ball bearing is not in the oil at V B is incorrect because the ball bearing has not reached terminal velocity at W D is incorrect because the ball bearing has not reached terminal velocity at W",
@@ -671,6 +701,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "vector quantity classification",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following is a vector quantity?"
@@ -704,7 +738,7 @@
    "rows": [
     {
      "label": "8",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "C is the correct answer A is incorrect because density is not a vector B is incorrect because kinetic energy is not a vector D is incorrect because viscosity is not a vector",
@@ -759,6 +793,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "Newton's third law statements",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following statements is not correct for a Newton’s 3rd Law pair of forces?"
@@ -792,7 +830,7 @@
    "rows": [
     {
      "label": "9",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "B is the correct answer A is incorrect because the forces do act in opposite directions C is incorrect because the forces are of the same type D is incorrect because the forces do have the same magnitude",
@@ -847,6 +885,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "locomotive power P = Fv",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A locomotive pulls a train at constant speed against a force of 8 400 kN. The output power",
@@ -879,7 +922,7 @@
    "rows": [
     {
      "label": "10",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "C is the correct answer A is incorrect because time is not speed/distance B is incorrect because time is not speed/distance D is incorrect because the powers of ten are incorrect",
@@ -934,6 +977,10 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "medium",
   "difficultyNote": "plank on pivot, distance x for equilibrium",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "Section B begins on the next page.",
@@ -1082,6 +1129,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
   "difficultyNote": "moving walkway power and energy",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "Moving walkways are often found in airports. One moving walkway carries passengers",
@@ -1258,6 +1310,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "hard",
   "difficultyNote": "rugby ball projectile at 35 degrees, 8 marks",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A rugby player kicks a ball off the ground at an angle of 35.0° to the horizontal as",
@@ -1435,6 +1492,11 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "hard",
   "difficultyNote": "fireboat: rate of change of momentum, Newton's third law, boat motion",
+  "subtopic": "Momentum & impulse",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The photograph shows a fireboat used to put out fires on ships at sea. A pump, fixed",
@@ -1685,6 +1747,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "hard",
   "difficultyNote": "level question: bungee jump energy stages",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1797,6 +1863,13 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "stress-strain of a sample, 10 marks",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain",
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A steadily increasing tensile force was applied to a sample of a titanium alloy.",
@@ -2092,6 +2165,11 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
   "difficultyNote": "equilibrium of strings with force meter (Hooke's law sub-part)",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A mass m is held in equilibrium by strings attached to two clamp stands. The force",
@@ -2264,6 +2342,11 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "polystyrene bead terminal velocity in oil, 10 marks",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A spherical polystyrene bead is immersed in oil. The bead has diameter 4.00 × 10^{−3} m.",

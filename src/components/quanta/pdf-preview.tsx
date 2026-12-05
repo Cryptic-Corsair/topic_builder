@@ -15,6 +15,15 @@ import { Eye, Loader2, Maximize2, RefreshCw } from "lucide-react";
 
 export type PreviewMode = "qp" | "ms";
 
+type Zoom = "fit" | 1 | 1.5 | 2;
+
+const ZOOMS: { key: Zoom; label: string }[] = [
+  { key: "fit", label: "Fit" },
+  { key: 1, label: "100%" },
+  { key: 1.5, label: "150%" },
+  { key: 2, label: "200%" },
+];
+
 type PdfjsModule = typeof import("pdfjs-dist");
 type PdfDoc = Awaited<ReturnType<PdfjsModule["getDocument"]>["promise"]>;
 
@@ -58,15 +67,6 @@ function cacheBytes(key: string, buf: ArrayBuffer, filename?: string) {
   }
   notifyCacheChanged();
 }
-
-type Zoom = "fit" | 1 | 1.5 | 2;
-
-const ZOOMS: { key: Zoom; label: string }[] = [
-  { key: "fit", label: "Fit" },
-  { key: 1, label: "100%" },
-  { key: 1.5, label: "150%" },
-  { key: 2, label: "200%" },
-];
 
 interface PdfPageProps {
   doc: PdfDoc;
@@ -165,7 +165,8 @@ function PdfPage({ doc, pageNum, scale, dpr, eager, onVisible }: PdfPageProps) {
 interface PdfPreviewProps {
   ids: string[];
   mode: PreviewMode;
-  onModeChange: (m: PreviewMode) => void;
+  /** the QP/MS switch lives in this toolbar — standalone hosts must pass it */
+  onModeChange?: (m: PreviewMode) => void;
   /** true while the preview tab is visible — fetches only run then, and the
    *  component keeps its loaded doc otherwise (no rebuild on tab switch). */
   active: boolean;
@@ -173,10 +174,13 @@ interface PdfPreviewProps {
    *  engine so the preview shows the exact customized paper. */
   org: string;
   wm: string;
+  /** Paper studio settings, serialized — part of the cache identity and of
+   *  every fetch (the engine normalizes it server-side). */
+  settingsKey: string;
 }
 
-const brandingKey = (mode: string, idsKey: string, org: string, wm: string) =>
-  `${mode}:${idsKey}:${org}:${wm}`;
+const brandingKey = (mode: string, idsKey: string, org: string, wm: string, settingsKey = "") =>
+  `${mode}:${idsKey}:${org}:${wm}:${settingsKey}`;
 
 /** Fetch-and-cache a preview's PDF bytes without rendering anything. Called
  *  from the Build tab the moment the draft settles — by the time the user
@@ -188,10 +192,10 @@ const brandingKey = (mode: string, idsKey: string, org: string, wm: string) =>
 const inflightWarm = new Map<string, Promise<void>>();
 let warmAbort: AbortController | null = null;
 let lastWarmRound = "";
-export function warmPreviews(ids: string[], org: string, wm: string): void {
+export function warmPreviews(ids: string[], org: string, wm: string, settingsKey = "", settings?: unknown): void {
   if (!ids.length) return;
   const idsKey = ids.join(",");
-  const round = `${idsKey}:${org}:${wm}`;
+  const round = `${idsKey}:${org}:${wm}:${settingsKey}`;
   if (round !== lastWarmRound) {
     warmAbort?.abort();
     warmAbort = new AbortController();
@@ -200,13 +204,14 @@ export function warmPreviews(ids: string[], org: string, wm: string): void {
   const signal = warmAbort!.signal;
   let started = false;
   for (const mode of ["qp", "ms"] as const) {
-    const key = brandingKey(mode, idsKey, org, wm);
+    const key = brandingKey(mode, idsKey, org, wm, settingsKey);
     if (bytesCache.has(key) || inflightWarm.has(key)) continue;
     const p = (async () => {
       try {
         const qs = new URLSearchParams({ ids: idsKey, mode });
         if (org) qs.set("org", org);
         if (wm) qs.set("wm", wm);
+        if (settingsKey && settingsKey !== "{}") qs.set("ps", settingsKey);
         const res = await fetch(`/api/export?${qs.toString()}`, { signal });
         if (!res.ok) return;
         const cd = res.headers.get("content-disposition") ?? "";
@@ -231,8 +236,8 @@ export type PreviewWarmStatus = "none" | "warming" | "ready";
  *  cache when this exact paper (mode + ids + branding) is already built —
  *  zero network, zero wait, byte-for-byte the same PDF the server would
  *  return. Returns a COPY of the master bytes so the cache stays usable. */
-export function peekWarmBytes(mode: PreviewMode, idsKey: string, org: string, wm: string): WarmBytes | null {
-  const hit = bytesCache.get(brandingKey(mode, idsKey, org, wm));
+export function peekWarmBytes(mode: PreviewMode, idsKey: string, org: string, wm: string, settingsKey = ""): WarmBytes | null {
+  const hit = bytesCache.get(brandingKey(mode, idsKey, org, wm, settingsKey));
   if (!hit) return null;
   return { buf: hit.buf.slice(0), filename: hit.filename };
 }
@@ -245,6 +250,7 @@ export function usePreviewWarmStatus(
   idsKey: string,
   org: string,
   wm: string,
+  settingsKey = "",
 ): PreviewWarmStatus {
   const [, setTick] = useState(0);
   useEffect(() => {
@@ -255,24 +261,24 @@ export function usePreviewWarmStatus(
     };
   }, []);
   if (!idsKey) return "none";
-  const key = brandingKey(mode, idsKey, org, wm);
+  const key = brandingKey(mode, idsKey, org, wm, settingsKey);
   if (bytesCache.has(key)) return "ready";
   if (inflightWarm.has(key)) return "warming";
   return "none";
 }
 
-export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPreviewProps) {
+export function PdfPreview({ ids, mode, onModeChange, active, org, wm, settingsKey = "" }: PdfPreviewProps) {
   const [doc, setDoc] = useState<PdfDoc | null>(null);
   const [numPages, setNumPages] = useState(0);
   const [status, setStatus] = useState<"idle" | "fetching" | "ready" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
-  const [zoom, setZoom] = useState<Zoom>("fit");
   const [containerW, setContainerW] = useState(0);
+  /* defaults to Fit like the live view — the page fills the column */
+  const [zoom, setZoom] = useState<Zoom>("fit");
   const [currentPage, setCurrentPage] = useState(1);
   const [reloadKey, setReloadKey] = useState(0);
   const [docKey, setDocKey] = useState(0);
 
-  const containerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   /** current PDFDocumentLoadingTask — pdf.js v6: destroy() lives here, not on the doc */
   const taskRef = useRef<{ destroy: () => Promise<void> } | null>(null);
@@ -285,26 +291,25 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
     const qs = new URLSearchParams({ ids: idsKey, mode });
     if (org) qs.set("org", org);
     if (wm) qs.set("wm", wm);
+    if (settingsKey && settingsKey !== "{}") qs.set("ps", settingsKey);
     return `/api/export?${qs.toString()}`;
-  }, [idsKey, mode, org, wm]);
+  }, [idsKey, mode, org, wm, settingsKey]);
 
-  /* measure the container so "Fit" tracks the real width */
-  useEffect(() => {
-    const el = containerRef.current;
+  /* The fit scale must track the real container on EVERY mount (the preview
+   * mounts/unmounts on each Live⇄PDF flip), so measure through a ref callback
+   * — a mount effect would observe a detached node after the first flip and
+   * the pages would freeze at a stale width. */
+  const roRef = useRef<ResizeObserver | null>(null);
+  const attachContainer = useCallback((el: HTMLDivElement | null) => {
+    roRef.current?.disconnect();
+    roRef.current = null;
     if (!el) return;
     const ro = new ResizeObserver((entries) => {
       for (const e of entries) setContainerW(e.contentRect.width);
     });
     ro.observe(el);
+    roRef.current = ro;
     setContainerW(el.getBoundingClientRect().width);
-    return () => ro.disconnect();
-  }, []);
-
-  /* phones start at 150% so body text is readable; desktop fits the column */
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.matchMedia("(max-width: 640px)").matches) {
-      setZoom(1.5);
-    }
   }, []);
 
   /* fetch + load the PDF (debounced, abortable, stale doc kept until replaced).
@@ -321,7 +326,7 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
       try {
         /* pdf.js TRANSFERS the buffer to its worker, detaching it — always
          * hand it a fresh copy and keep the cached master bytes alive. */
-        const cacheKey = brandingKey(mode, idsKey, org, wm);
+        const cacheKey = brandingKey(mode, idsKey, org, wm, settingsKey);
         const master0 = fresh ? undefined : bytesCache.get(cacheKey);
         let buf = master0 ? master0.buf.slice(0) : undefined;
         if (!buf && !fresh) {
@@ -378,7 +383,7 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
       clearTimeout(timer);
       ac.abort();
     };
-  }, [url, idsKey, mode, active, org, wm, reloadKey]);
+  }, [url, idsKey, mode, active, org, wm, settingsKey, reloadKey]);
 
   /* teardown the worker when the preview unmounts */
   useEffect(
@@ -388,6 +393,7 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
     [],
   );
 
+  /* the fit scale — or the reader's chosen printed size */
   const scale = useMemo(() => {
     if (zoom === "fit") return Math.max(0.3, containerW / PT_W);
     return zoom;
@@ -401,24 +407,27 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
   const onVisible = useCallback((n: number) => setCurrentPage(n), []);
 
   return (
-    <div ref={containerRef} className="flex flex-col min-h-0">
-      {/* toolbar */}
+    <div ref={attachContainer} className="flex flex-col min-h-0">
+      {/* toolbar — the classic reader chrome: document tabs, the page pill,
+          the zoom row and the quiet boxed actions on the right */}
       <div className="sticky top-0 z-10 bg-q-bg/90 backdrop-blur-md border-b border-q-line/70 -mx-1 px-1">
         <div className="py-2.5 flex items-center gap-2 flex-wrap">
-          {/* QP / MS */}
-          <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
-            {(["qp", "ms"] as const).map((m) => (
-              <button
-                key={m}
-                onClick={() => onModeChange(m)}
-                className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
-                  mode === m ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
-                }`}
-              >
-                {m === "qp" ? "Question paper" : "Mark scheme"}
-              </button>
-            ))}
-          </div>
+          {onModeChange && (
+            <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+              {(["qp", "ms"] as const).map((m) => (
+                <button
+                  key={m}
+                  onClick={() => onModeChange(m)}
+                  aria-pressed={mode === m}
+                  className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+                    mode === m ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+                  }`}
+                >
+                  {m === "qp" ? "Question paper" : "Mark scheme"}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="flex-1" />
 
@@ -429,7 +438,7 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
             </span>
           )}
           {status === "ready" && (
-            <span className="q-tag text-q-muted border border-q-line bg-q-panel rounded-full px-2.5 py-1">
+            <span className="q-tag text-q-muted border border-q-line bg-q-panel rounded-full px-2.5 py-1 tabular-nums">
               {currentPage} <span className="text-q-faint">/ {numPages} pages</span>
             </span>
           )}
@@ -441,6 +450,8 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
               <button
                 key={String(z.key)}
                 onClick={() => setZoom(z.key)}
+                aria-pressed={zoom === z.key}
+                title={z.key === "fit" ? "Fit the page to the column" : "Printed size"}
                 className={`px-2.5 py-1.5 rounded-md text-[12px] font-medium transition-all ${
                   zoom === z.key ? "bg-q-accentsoft text-q-accent" : "text-q-muted hover:text-q-ink"
                 }`}
@@ -501,7 +512,7 @@ export function PdfPreview({ ids, mode, onModeChange, active, org, wm }: PdfPrev
             <div className="q-tag text-q-faint mt-2 leading-relaxed">
               {status === "error"
                 ? error
-                : "Fill the draft on the Build tab, then come back —\nthe preview is pre-built while you work"}
+                : "Fill the draft in the workbench, then come back —\nthe preview is pre-built while you work"}
             </div>
           </div>
         ) : (

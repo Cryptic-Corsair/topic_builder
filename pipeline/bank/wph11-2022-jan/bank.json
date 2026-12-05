@@ -20,6 +20,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "displacement-time graph",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph"
+  ],
   "stem": {
    "lines": [
     "A student walks for 6 seconds. The displacement-time graph for the student is shown.",
@@ -117,6 +121,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "vectors and scalars",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Physical quantities may be vectors or scalars.",
@@ -202,6 +210,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "velocity-time graph",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The velocity-time graph for a particle is shown.",
@@ -299,6 +312,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "parachutist on a windy day, force diagram",
+  "subtopic": "Drag & terminal velocity",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The diagram shows a student during a parachute jump on a windy day. The vertical",
@@ -399,6 +416,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "fall on the Moon, suvat",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "An object on the Moon falls a vertical distance of 0.32 m, from rest, in a time of 0.63 s.",
@@ -485,6 +507,11 @@
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
   "difficultyNote": "terminal velocity against mass graph",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The graph shows how terminal velocity varies with mass for small spheres of equal",
@@ -590,6 +617,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "trolley pushed at constant velocity",
+  "subtopic": "Drag & terminal velocity",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A person is pushing a trolley at a constant velocity.",
@@ -701,6 +732,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "wire breaking, second wire",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A wire breaks when a tensile force T is applied. A second wire, made of the same",
@@ -787,6 +822,10 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "easy",
   "difficultyNote": "beam on two supports",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A beam is balanced on two supports as shown.",
@@ -893,6 +932,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "unit equivalences involving watt and joule",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which row of the table contains two units that are not equivalent?"
@@ -977,6 +1020,10 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "hard",
   "difficultyNote": "asteroid collision, 7 marks",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A slow moving asteroid A was hit by a faster asteroid B. Asteroid B was absorbed by",
@@ -1185,6 +1232,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "hard",
   "difficultyNote": "lift system energy and power, 8 marks",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The diagram shows a lift system for moving people up and down a tall building. There",
@@ -1421,6 +1473,11 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
   "difficultyNote": "Tyrolean traverse tensions, 9 marks",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The Tyrolean traverse is a technique for crossing a deep valley. The photograph shows",
@@ -1669,6 +1726,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "medium",
   "difficultyNote": "weighing scales in a lift, 6 marks",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1773,6 +1834,11 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "hollow brass cylinder floating, 9 marks",
+  "subtopic": "Upthrust, flotation & density",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A hollow brass cylinder with closed ends is floating on the surface of water.",
@@ -2012,6 +2078,12 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "pinball launcher: Hooke's law, stiffness, elastic energy, 10 marks",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The photograph shows a toy pinball machine. The launcher is pulled back, compressing",
@@ -2264,6 +2336,11 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "sphere moving through viscous liquid, 9 marks",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A small sphere is moving horizontally through a viscous liquid."
@@ -2518,6 +2595,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "hard",
   "difficultyNote": "motorcyclist jumping a river, 9 marks",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A stunt motorcyclist wants to jump across a river to land on the other side. The diagram",

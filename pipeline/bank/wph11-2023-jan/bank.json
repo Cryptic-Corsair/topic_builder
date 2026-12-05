@@ -20,6 +20,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "scalar quantity classification",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following is a scalar quantity?"
@@ -108,6 +112,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "gravitational field strength = weight per unit mass",
+  "subtopic": "Weight & gravitational field",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following describes gravitational field strength?"
@@ -196,6 +204,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
   "difficultyNote": "energy transfer equation for spring launching an object",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "An object of mass m is resting on top of a spring. The spring is compressed a further",
@@ -299,6 +311,11 @@
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
   "difficultyNote": "steel ball bearing falling in fluid, Stokes' law context",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "practical",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student measures the time taken for a steel ball bearing to fall a measured distance in",
@@ -392,6 +409,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "racing car suvat expression between P and Q",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "A racing car passes point P at a speed of 35 m s^{−1}.",
@@ -502,6 +523,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "soap bubble free-body diagram",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A soap bubble is being blown by the wind. The free-body force diagram shows the",
@@ -602,6 +627,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "ball thrown vertically up and caught",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph"
+  ],
   "stem": {
    "lines": [
     "A person threw a ball vertically up in the air and caught the ball a few seconds later.",
@@ -700,6 +729,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "motor lifting 50 000 kg",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A motor lifts a mass of 50 000 kg through a vertical height of 25 m.",
@@ -787,6 +821,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "Young modulus experiment measurements",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A student carries out an experiment to determine the Young modulus of copper.",
@@ -881,6 +919,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "Newton's third law pair properties",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Two forces make a Newton’s third law pair.",
@@ -972,6 +1014,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "stone projected horizontally from cliff, 3 marks",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1092,6 +1138,11 @@
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
   "difficultyNote": "falling-sphere viscosity determination, 6 marks",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "explain",
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A student determined the viscosity of a liquid using the falling-ball method."
@@ -1256,6 +1307,11 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "hard",
   "difficultyNote": "stone on step held by foot, principle of moments, 8 marks",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A builder is making a path using uniform rectangular stones. A stone is resting",
@@ -1525,6 +1581,13 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "metal part stress calculations, 7 marks",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "An engineer is designing a metal part for a machine. The part is in the form of a",
@@ -1742,6 +1805,11 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "gymnast on trampoline: forces, spring stiffness, energy, 14 marks",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A gymnast bounces on a trampoline.",
@@ -2031,6 +2099,11 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "hard",
   "difficultyNote": "module separation by momentum conservation, rocket motor Newton's third law, 10 marks",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A spaceship is used to take astronauts and equipment to the International Space Station.",
@@ -2075,7 +2148,8 @@
      "mass of O = 1350 kg",
      "mass of D = 2950 kg",
      "mass of S = 2100 kg",
-     "Magnitude of v =  Direction of v ="
+     "Magnitude of v =",
+     "Direction of v ="
     ],
     "paraBreaks": [
      1,
@@ -2290,6 +2364,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "hard",
   "difficultyNote": "High Striker game energy transfers, 9 marks",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "In a game called ‘High Striker’ a person hits a button with a hammer. This causes a",
@@ -2518,6 +2597,11 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "object falling from boat to seabed, 9 marks",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "An object of mass 35 kg fell from a boat to the seabed."
