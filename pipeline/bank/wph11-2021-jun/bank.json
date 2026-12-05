@@ -20,6 +20,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "scalar quantity classification",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following is a scalar quantity?"
@@ -53,7 +57,7 @@
    "rows": [
     {
      "label": "1",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "D is the correct answer A is incorrect because weight is a force, which is a vector B is incorrect because momentum is a vector C is incorrect because velocity is a vector",
@@ -108,6 +112,11 @@
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
   "difficultyNote": "aluminium cylinder weight/volume, upthrust context",
+  "subtopic": "Upthrust, flotation & density",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A cylinder of aluminium has a weight of 35.0 N and a volume of 1.32 × 10^{−3} m^{3} .",
@@ -138,7 +147,7 @@
    "rows": [
     {
      "label": "2",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "C is the correct answer A is incorrect because it give units of m^{3} kg^{−1} B is incorrect because it give units of m^{3} kg N^{−2} D is incorrect because it give units of N^{2}kg^{−1} m^{−3}",
@@ -193,6 +202,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "constant velocity means zero resultant force",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A van travels along a straight, horizontal road at a constant velocity.",
@@ -223,7 +236,7 @@
    "rows": [
     {
      "label": "3",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "C is the correct answer A is incorrect because the frictional force from the road is the driving force B is incorrect because a drag force is also acting D is incorrect because the frictional force from the road is the driving force",
@@ -278,6 +291,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "hydroelectric efficiency",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A hydroelectric power station has an efficiency of 32%. In one hour the useful energy",
@@ -309,7 +327,7 @@
    "rows": [
     {
      "label": "4",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "B is the correct answer A is incorrect because it gives units of J C is incorrect because it gives an input power less than the output power D is incorrect because it gives units of J",
@@ -364,6 +382,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "compressive force on material",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A compressive force F is applied to an object made of a material with Young modulus E.",
@@ -396,7 +418,7 @@
    "rows": [
     {
      "label": "5",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "D is the correct answer A is incorrect because the units are inconsistent B is incorrect because it gives a greater length, and F is a compressive force C is incorrect because the units are inconsistent",
@@ -451,6 +473,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "tractor useful power",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A tractor pulls a trailer a distance s in time t. The useful power output of the tractor is P.",
@@ -481,7 +507,7 @@
    "rows": [
     {
      "label": "6",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "B is the correct answer A is incorrect because it gives units of J m ≠ N C is incorrect because it gives units of W m s^{−1} ≠ N D is incorrect because it gives units of m s W^{−1} ≠ N",
@@ -536,6 +562,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "dropped vs horizontally launched objects",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Two objects with the same initial speed fall from the same height in a vacuum chamber,",
@@ -588,7 +618,7 @@
    "rows": [
     {
      "label": "7",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "B is the correct answer A is incorrect because the acceleration is g which has constant magnitude and direction C is incorrect because the objects gain the same k.e. for the same drop height D is incorrect because both objects start with the same k.e. and gain the same k.e.",
@@ -643,6 +673,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "v-t graph for constant forward force",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph"
+  ],
   "stem": {
    "lines": [
     "A constant forward force acts on a car. The car accelerates along a straight road. After a",
@@ -674,7 +708,7 @@
    "rows": [
     {
      "label": "8",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "C is the correct answer A is incorrect because the acceleration does not reach zero B is incorrect because the acceleration does not reach zero D is incorrect because the acceleration does not reach zero",
@@ -729,6 +763,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "copper rod stress-strain graph features",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "graph"
+  ],
   "stem": {
    "lines": [
     "A copper rod was placed under tensile stress and the tensile strain in the rod was measured.",
@@ -781,7 +819,7 @@
    "rows": [
     {
      "label": "9",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "D is the correct answer A is incorrect because the fracture point is at the extreme end of the graph B is incorrect because proportionality ends before point X is reached C is incorrect because point X is not the highest point reached by the graph",
@@ -836,6 +874,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "resultant of two forces",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Two forces F_{1} and F_{2} act on an object, as shown.",
@@ -879,7 +921,7 @@
    "rows": [
     {
      "label": "10",
-     "marks": null,
+     "marks": 1,
      "markingPoints": [
       {
        "text": "C is the correct answer A is incorrect because R is in the wrong direction B is incorrect because R is the wrong diagonal D is incorrect because R is the wrong diagonal",
@@ -934,6 +976,11 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "medium",
   "difficultyNote": "railway carriage coupling collision, 6 marks",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A railway carriage of mass 7.15 × 10^{4} kg moving at 4.50 m s^{−1} collides with a second",
@@ -1111,6 +1158,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "hard",
   "difficultyNote": "trolley down slope then horizontal track, 7 marks",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A trolley accelerates from rest at point A, down a straight track to point B. The trolley",
@@ -1304,6 +1356,10 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "submarine upthrust and depth, 9 marks",
+  "subtopic": "Upthrust, flotation & density",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The photograph shows a submarine below the surface of the sea.",
@@ -1555,6 +1611,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "hard",
   "difficultyNote": "skier projectile off ramp, 8 marks",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A skier moving at 25 m s^{−1} skis off a ramp. The ramp is angled upwards at 10° to the",
@@ -1796,6 +1857,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
   "difficultyNote": "level question: disconnected spacecraft stage falling to Earth",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1925,6 +1990,11 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
   "difficultyNote": "dragster: reaction forces via moments, F = ma, constant power",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A dragster is a racing car designed for a very short race along a completely straight",
@@ -2128,6 +2198,11 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "pulley rope stiffness k, extension, elastic energy, efficiency, 12 marks",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A pulley system is used to lift a 5.00 kN load through a height of 1.50 m. The system consists of one",
@@ -2415,6 +2490,14 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "viscosity experiment, 9 marks",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain",
+   "practical",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student carried out an experiment to determine the viscosity of a liquid. He measured",

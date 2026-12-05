@@ -28,6 +28,8 @@ import {
 } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import { marksWord } from "@/lib/paper-layout";
+import { normalizePaperSettings, type PaperSettings } from "@/lib/paper-settings";
+import { joinParagraphs } from "@/lib/paragraphs";
 import { isAbsolute, join, resolve } from "path";
 import type { Question, Part, SubPart, Option } from "@/lib/types";
 import registryJson from "@/lib/paper-registry.json";
@@ -403,7 +405,7 @@ function tokenizeWithBoxes(text: string, allowBold = false): Run[][] {
 
 interface Fonts {
   serif: PDFFont; serifBold: PDFFont; serifItalic: PDFFont; serifBoldItalic: PDFFont;
-  sans: PDFFont; sansBold: PDFFont; sansBoldItalic: PDFFont;
+  sans: PDFFont; sansBold: PDFFont; sansItalic: PDFFont; sansBoldItalic: PDFFont;
   carlito: PDFFont; carlitoBold: PDFFont;
   carlitoItalic: PDFFont; carlitoBoldItalic: PDFFont;
   fallback: PDFFont;
@@ -421,7 +423,6 @@ function fontOf(fonts: Fonts, key: FKey): PDFFont {
     default: return fonts.serif;
   }
 }
-
 function runWidth(r: Run, fonts: Fonts, size: number): number {
   if (r.box) return 12.8;
   const fs = r.sup || r.sub ? size * SCRIPT_SCALE : size;
@@ -622,8 +623,9 @@ function paraBlock(text: string, x: number, w: number, fonts: Fonts, opts: Parti
 function isLabelLine(s: string): AnsLabel | null {
   // label: 1-42 chars of letters, digits, spaces, parens or Greek, ending in a
   // letter/digit/')'/Greek so "F =", "R1 =" and "θ =" all match; the unit group
-  // admits no digits, so given-value lines like "L = 1.60 m" never do.
-  const m = s.trim().match(/^([A-Za-z0-9 ()\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6})?\s*$/);
+  // admits no digits, so given-value lines like "L = 1.60 m" never do. One
+  // internal space is allowed so compound units ("Pa s", "kg m") match.
+  const m = s.trim().match(/^([A-Za-z0-9 ()\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
   if (!m) return null;
   const label = m[1].trim();
   if (!label || !/[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$/.test(label)) return null;
@@ -648,7 +650,6 @@ function planPart(
   const figW = DOT_X1 - DOT_X0;
   const label = "label" in part && part.label ? `(${part.label})` : null;
   const figs = part.figures ?? [];
-  const paraAt = (i: number) => ((part as Part).paraBreaks ?? []).includes(i) ? PARA_GAP : 0;
 
   const raw = dropMarksLines((part.lines ?? []).map((l) => scrubStem(sanitize(l))));
   // QWC gutter marker riding the first part's first line (planQuestion flags
@@ -676,6 +677,15 @@ function planPart(
     return f.afterLine >= end;
   });
 
+  /* paragraph reflow (qp-plan.ts twin): join the source's visual lines back
+   * into true paragraphs — paraBreaks rhythm + figure-anchor splits — so this
+   * engine re-wraps them at OUR column width; sentences break at word
+   * boundaries, never in short ragged fragments left by the source column */
+  const figBreaks = figs
+    .filter((f) => f.afterLine != null && f.afterLine > 0 && f.afterLine < body.length && !leading.includes(f))
+    .map((f) => f.afterLine as number);
+  const paras = joinParagraphs(body, (part as Part).paraBreaks, figBreaks);
+
   // answer-area figures ("Sketch on the axes below", "Complete the free-body
   // diagram") ARE the part's answer space: the real booklet prints them after
   // the (N) marks line and omits the dotted rows for that part
@@ -691,20 +701,22 @@ function planPart(
       if (b) blocks.push({ ...b, run: unitId });
     }
     const firstW = Math.max(40, TEXT_RIGHT - textX);
-    const words = tokenizeBold(body[0] ?? "", false);
+    const words = tokenizeBold(paras[0]?.text ?? "", false);
     const firstLines = wrapRuns(words, fonts, BODY, firstW);
     blocks.push({
       kind: "partFirst", label, labelX, words, x: textX, w: firstW,
       h: Math.max(1, firstLines.length) * LH, run: unitId,
     });
-    for (let i = 1; i < body.length; i++) {
-      for (const f of anchored(i)) { const b = figureBlock(f, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
-      blocks.push({ ...paraBlock(body[i], textX, TEXT_RIGHT - textX, fonts, { paraPad: paraAt(i) }), run: unitId });
+    for (let p = 1; p < paras.length; p++) {
+      const para = paras[p];
+      for (const f of anchored(para.idx[0])) { const b = figureBlock(f, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
+      blocks.push({ ...paraBlock(para.text, textX, TEXT_RIGHT - textX, fonts, { paraPad: para.gap ? PARA_GAP : 0 }), run: unitId });
     }
   } else {
-    for (let i = 0; i < body.length; i++) {
-      for (const f of anchored(i)) { const b = figureBlock(f, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
-      blocks.push({ ...paraBlock(body[i], labelX, TEXT_RIGHT - labelX, fonts, { paraPad: i > 0 ? paraAt(i) : 0 }), run: unitId });
+    for (let p = 0; p < paras.length; p++) {
+      const para = paras[p];
+      for (const f of anchored(para.idx[0])) { const b = figureBlock(f, assets, rects, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
+      blocks.push({ ...paraBlock(para.text, labelX, TEXT_RIGHT - labelX, fonts, { paraPad: p > 0 && para.gap ? PARA_GAP : 0 }), run: unitId });
     }
   }
   // figures attached to stripped label lines, or trailing figures, stay in the head
@@ -768,7 +780,6 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
   // paragraph breaks: stem lines carry them directly; merged unlabeled parts
   // carry them on the part (line indices survive the tail-label strip)
   let paraBreaks: number[] = q.stem?.paraBreaks ?? [];
-  let stemParaAt = (i: number) => (paraBreaks.includes(i) ? PARA_GAP : 0);
 
   // C4: when the cutter left the stem empty and the text sits in a single
   // unlabeled part, that part's text becomes the question stem — the number
@@ -791,7 +802,6 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
     mergedMarks = first.marks ?? 0;
     stemFigs = [...stemFigs, ...((first as Part).figures ?? [])];
     paraBreaks = (first as Part).paraBreaks ?? [];
-    stemParaAt = (i: number) => (paraBreaks.includes(i) ? PARA_GAP : 0);
   }
 
   /* QWC asterisk: the source cutter left the gutter marker ("*15") riding the
@@ -808,7 +818,17 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
   }
   const numStr = qwc ? `*${num}` : String(num);
 
-  const stemWords = tokenizeBold(stemLines[0] ?? "", false);
+  /* stem paragraph reflow (qp-plan.ts twin): join the source's visual lines
+   * into true paragraphs — paraBreaks rhythm + figure-anchor splits — so the
+   * stem re-wraps at OUR column, never in ragged source-column fragments */
+  const stemParas = joinParagraphs(
+    stemLines,
+    paraBreaks,
+    stemFigs
+      .filter((f) => f.afterLine != null && f.afterLine > 0 && f.afterLine < stemLines.length)
+      .map((f) => f.afterLine as number),
+  );
+  const stemWords = tokenizeBold(stemParas[0]?.text ?? "", false);
   const stemFirstLines = Math.max(1, wrapRuns(stemWords, fonts, BODY, stemW).length);
   const atomic = q.type === "mcq" || merge;
   const placedFigs = new Set<object>();
@@ -837,13 +857,23 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
       blocks.push({ kind: "intro", words: tokenizeBold(`**${stemLines[0]}**`, true), h: LH });
     }
     /* context paragraphs sit on the FULL text column (real: x 42.5, wrap to
-     * 549–555.8 — hugging the frame, wider than question text) */
-    for (let i = hasIntro ? 1 : 0; i < qLineIdx; i++) {
-      for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
+     * 549–555.8 — hugging the frame, wider than question text) — joined and
+     * re-wrapped like every other paragraph (indices shift by the intro slice) */
+    const ctxStart = hasIntro ? 1 : 0;
+    const ctxLines = stemLines.slice(ctxStart, qLineIdx);
+    const ctxParas = joinParagraphs(
+      ctxLines,
+      paraBreaks.filter((b) => b > ctxStart && b < qLineIdx).map((b) => b - ctxStart),
+      stemFigs
+        .filter((f) => f.afterLine != null && f.afterLine > ctxStart && f.afterLine < qLineIdx)
+        .map((f) => (f.afterLine as number) - ctxStart),
+    );
+    for (const para of ctxParas) {
+      for (const f of stemFigs.filter((ff) => ff.afterLine === para.idx[0] + ctxStart)) {
         const b = figureBlock(f, assets, rects, figW, 430);
         if (b) blocks.push({ ...b, glueNext: true });
       }
-      blocks.push(paraBlock(stemLines[i], NUM_X, CONTEXT_RIGHT - NUM_X, fonts, { paraPad: stemParaAt(i) }));
+      blocks.push(paraBlock(para.text, NUM_X, CONTEXT_RIGHT - NUM_X, fonts, { paraPad: para.gap ? PARA_GAP : 0 }));
     }
     /* figures anchored to the question line sit between the context and it */
     for (const f of stemFigs.filter((ff) => ff.afterLine === qLineIdx)) {
@@ -878,13 +908,14 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
         if (b) blocks.unshift({ ...b, glueNext: !atomic });
       }
     }
-    for (let i = 1; i < stemLines.length; i++) {
-      for (const f of stemFigs.filter((ff) => ff.afterLine === i)) {
+    for (let p = 1; p < stemParas.length; p++) {
+      const para = stemParas[p];
+      for (const f of stemFigs.filter((ff) => ff.afterLine === para.idx[0])) {
         placedFigs.add(f);
         const b = figureBlock(f, assets, rects, figW, 430);
         if (b) blocks.push({ ...b, glueNext: !atomic });
       }
-      blocks.push(paraBlock(stemLines[i], stemWrap, TEXT_RIGHT - stemWrap, fonts, { paraPad: stemParaAt(i) }));
+      blocks.push(paraBlock(para.text, stemWrap, TEXT_RIGHT - stemWrap, fonts, { paraPad: para.gap ? PARA_GAP : 0 }));
     }
     // figures anchored past the body — their anchor line was a stripped tail
     // label (2024-oct Q11: the scaled-drawing grid anchored before the
@@ -1156,6 +1187,13 @@ interface Ctx {
   page: ReturnType<PDFDocument["addPage"]>;
   y: number;                 // current baseline, top-based
   fonts: Fonts;
+  /** accent furniture colour (Paper studio) — recolours the cover rules,
+   *  chips and headings; defaults to the classic Quanta deep blue */
+  accent: ReturnType<typeof rgb>;
+  accentSoft: ReturnType<typeof rgb>;
+  /** exam furniture on/off (Paper studio) — barcodes, scanner strips,
+   *  binding bars, crop marks, publication codes */
+  chrome: boolean;
   /** render guardrail: collector for every drawn figure (see FigureAudit) */
   audit?: FigureAudit;
   /** run id (q1, q2...) → questionId, for audit attribution */
@@ -1372,41 +1410,46 @@ function decorateQPPage(ctx: Ctx, pageNum: number, turnOver: boolean, optRows: n
     borderColor: FRAME_C, borderWidth: 1.4,
   });
   const even = pageNum % 2 === 0;
-  drawStripBand(ctx, even);
-  // "DO NOT WRITE IN THIS AREA" grey text inside the band — cap height 8.4pt
-  // (ink 574.0→582.4 in the original), i.e. ~12.8pt Carlito Bold
-  const stripX = even ? 582.4 : 21.2;
-  const label = "DO NOT WRITE IN THIS AREA";
-  const stripTop = 92, stripBot = 737;
-  const segH = (stripBot - stripTop - 40) / 3;
-  for (let k = 0; k < 3; k++) {
-    const yBase = stripBot - 14 - k * segH;
-    ctx.page.drawText(label, {
-      x: stripX, y: ty(yBase), size: 12.8, font: ctx.fonts.carlitoBold,
-      color: STRIP_C, rotate: { type: "degrees", angle: 90 } as any,
-    });
+  /* exam furniture (Paper studio): scanner strips + binding bars + crop
+   * marks + Code 39 barcode vanish when chrome is off — a clean school-mock
+   * page keeps only the frame, the page number and Turn over */
+  if (ctx.chrome) {
+    drawStripBand(ctx, even);
+    // "DO NOT WRITE IN THIS AREA" grey text inside the band — cap height 8.4pt
+    // (ink 574.0→582.4 in the original), i.e. ~12.8pt Carlito Bold
+    const stripX = even ? 582.4 : 21.2;
+    const label = "DO NOT WRITE IN THIS AREA";
+    const stripTop = 92, stripBot = 737;
+    const segH = (stripBot - stripTop - 40) / 3;
+    for (let k = 0; k < 3; k++) {
+      const yBase = stripBot - 14 - k * segH;
+      ctx.page.drawText(label, {
+        x: stripX, y: ty(yBase), size: 12.8, font: ctx.fonts.carlitoBold,
+        color: STRIP_C, rotate: { type: "degrees", angle: 90 } as any,
+      });
+    }
+    // binding bars on the spine edge (mirrored by parity): corner bars on every
+    // page + one scanner bar per MCQ option row (aligned to the option baseline)
+    const barSide = even ? "left" : "right";
+    for (const yb of BAR_Y) {
+      ctx.page.drawRectangle({
+        x: barSide === "left" ? 0 : PAGE_W - 26.5, y: ty(yb + BAR_H), width: 26.5, height: BAR_H, color: BLACK,
+      });
+    }
+    for (const yy of optRows) {
+      ctx.page.drawRectangle({
+        x: barSide === "left" ? -28.3 : PAGE_W - 26.5, y: ty(yy - 3.2), width: 54.8, height: BAR_H, color: BLACK,
+      });
+    }
+    cropMark(ctx, even ? "right" : "left", "top");
+    cropMark(ctx, even ? "right" : "left", "bottom");
   }
-  // binding bars on the spine edge (mirrored by parity): corner bars on every
-  // page + one scanner bar per MCQ option row (aligned to the option baseline)
-  const barSide = even ? "left" : "right";
-  for (const yb of BAR_Y) {
-    ctx.page.drawRectangle({
-      x: barSide === "left" ? 0 : PAGE_W - 26.5, y: ty(yb + BAR_H), width: 26.5, height: BAR_H, color: BLACK,
-    });
-  }
-  for (const yy of optRows) {
-    ctx.page.drawRectangle({
-      x: barSide === "left" ? -28.3 : PAGE_W - 26.5, y: ty(yy - 3.2), width: 54.8, height: BAR_H, color: BLACK,
-    });
-  }
-  cropMark(ctx, even ? "right" : "left", "top");
-  cropMark(ctx, even ? "right" : "left", "bottom");
   // footer: page number (Myriad Bold 10 in the original; mirrored by parity),
   // centred Code 39 barcode with the digit line beneath, "Turn over ►" on odd pages
   const pn = String(pageNum);
   if (even) T(ctx, pn, 52.1, 808.4, 10, ctx.fonts.carlitoBold, BLACK);
   else T(ctx, pn, rightX(ctx, pn, 10, ctx.fonts.carlitoBold, 546), 808.9, 10, ctx.fonts.carlitoBold, BLACK);
-  drawCode39(ctx, paperCode(pageNum), PAGE_W / 2, BARS_Y, BARS_H, BARS_DIGIT_BASE, BARS_DIGIT_SIZE);
+  if (ctx.chrome) drawCode39(ctx, paperCode(pageNum), PAGE_W / 2, BARS_Y, BARS_H, BARS_DIGIT_BASE, BARS_DIGIT_SIZE);
   if (turnOver) {
     const t = "Turn over";
     const f = ctx.fonts.carlitoBoldItalic;
@@ -1682,7 +1725,7 @@ function coverDigitBoxes(ctx: Ctx, x: number, yTop: number, n: number, w: number
 /** section header: bold accent title + hairline running to the right edge */
 function coverSection(ctx: Ctx, title: string, y: number) {
   const carB = ctx.fonts.carlitoBold;
-  T(ctx, title, 42.5, y, 12.5, carB, ACCENT);
+  T(ctx, title, 42.5, y, 12.5, carB, ctx.accent);
   const w = carB.widthOfTextAtSize(title, 12.5);
   ctx.page.drawLine({ start: { x: 42.5 + w + 10, y: ty(y - 4.2) }, end: { x: DOT_X1, y: ty(y - 4.2) }, thickness: 0.7, color: LINE_SOFT });
 }
@@ -1694,7 +1737,7 @@ function coverBullets(ctx: Ctx, bullets: string[], y: number): number {
     const lines = wrapRuns(coverRuns(b), ctx.fonts, 12, DOT_X1 - 58);
     // dot centred on the line's optical middle (≈3.4pt above the baseline) —
     // the old +1.6 hung every dot at the baseline, visibly low
-    ctx.page.drawCircle({ x: 49, y: ty(y - 3.4), size: 3.3, color: ACCENT });
+    ctx.page.drawCircle({ x: 49, y: ty(y - 3.4), size: 3.3, color: ctx.accent });
     lines.forEach((line, li) => {
       let cx = 58;
       for (const r of line) {
@@ -1743,11 +1786,13 @@ function coverRuns(text: string): Run[][] {
   return words;
 }
 
-function drawCoverQp(ctx: Ctx, profile: PaperProfile, totalMarks: number, orgName: string) {
-  cropMark(ctx, "left", "top");
-  cropMark(ctx, "left", "bottom");
-  for (const yb of BAR_Y) {
-    ctx.page.drawRectangle({ x: PAGE_W - 26.5, y: ty(yb + BAR_H), width: 26.5, height: BAR_H, color: BLACK });
+function drawCoverQp(ctx: Ctx, profile: PaperProfile, totalMarks: number, orgName: string, settings: PaperSettings) {
+  if (ctx.chrome) {
+    cropMark(ctx, "left", "top");
+    cropMark(ctx, "left", "bottom");
+    for (const yb of BAR_Y) {
+      ctx.page.drawRectangle({ x: PAGE_W - 26.5, y: ty(yb + BAR_H), width: 26.5, height: BAR_H, color: BLACK });
+    }
   }
   const car = ctx.fonts.carlito, carB = ctx.fonts.carlitoBold, carBI = ctx.fonts.carlitoBoldItalic;
   const WHITE = rgb(1, 1, 1);
@@ -1759,11 +1804,13 @@ function drawCoverQp(ctx: Ctx, profile: PaperProfile, totalMarks: number, orgNam
     let os = 16;
     while (orgW(os) > 320 && os > 8) os -= 0.5;
     T(ctx, orgName, 42.5, 52.5, os, carB, INK, 2.6);
+    // sub-line (Paper studio) — sits between the name and the closing rule
+    if (settings.orgSub) T(ctx, settings.orgSub, 42.5, 64.5, 7.5, car, MUTED_C, 1.2);
   }
   T(ctx, "TOPICAL PRACTICE PAPER", 552.8 - carB.widthOfTextAtSize("TOPICAL PRACTICE PAPER", 7.5) + 1.5, 39.5, 7.5, carB, MUTED_C, 1.6);
-  T(ctx, PUB_CODE, rightX(ctx, PUB_CODE, 11, car, 552.8), 53.5, 11, car, MUTED_C);
+  if (ctx.chrome) T(ctx, PUB_CODE, rightX(ctx, PUB_CODE, 11, car, 552.8), 53.5, 11, car, MUTED_C);
   // two-tone rule closing the header
-  ctx.page.drawRectangle({ x: 42.5, y: ty(76.6), width: 108, height: 2.6, color: ACCENT });
+  ctx.page.drawRectangle({ x: 42.5, y: ty(76.6), width: 108, height: 2.6, color: ctx.accent });
   ctx.page.drawRectangle({ x: 154.5, y: ty(76.1), width: 552.8 - 154.5, height: 0.7, color: LINE_SOFT });
 
   /* ── candidate details panel ── */
@@ -1780,15 +1827,20 @@ function drawCoverQp(ctx: Ctx, profile: PaperProfile, totalMarks: number, orgNam
   T(ctx, "Candidate number", 368, 170, 9, car, MUTED_C);
   coverDigitBoxes(ctx, 368, 174, 4, 34, 30, 8);
 
-  /* ── title block ── */
-  ctx.page.drawRectangle({ x: 42.5, y: ty(228), width: 30, height: 4, color: ACCENT });
-  T(ctx, profile.subjectDisplay, 42.5, 262, 32, carB, INK);
+  /* ── title block — the studio's cover title override shrinks to fit ── */
+  ctx.page.drawRectangle({ x: 42.5, y: ty(228), width: 30, height: 4, color: ctx.accent });
+  const titleText = settings.coverTitle || profile.subjectDisplay;
+  let titleSize = 32;
+  while (carB.widthOfTextAtSize(titleText, titleSize) > 470 && titleSize > 18) titleSize -= 1;
+  T(ctx, titleText, 42.5, 262, titleSize, carB, INK);
   T(ctx, profile.qualLong, 42.5, 284, 12.5, car, MUTED_C);
-  T(ctx, profile.unitLabel, 42.5, 310, 16, carB, ACCENT);
+  T(ctx, profile.unitLabel, 42.5, 310, 16, carB, ctx.accent);
+  // date line (Paper studio) — right-aligned on the title baseline
+  if (settings.coverDate) T(ctx, settings.coverDate, rightX(ctx, settings.coverDate, 8.5, car, 552.8), 310, 8.5, car, MUTED_C);
 
   /* ── meta chips: reference / time / total marks ── */
-  roundRect(ctx, 42.5, 326, 150, 54, 8, 0, ACCENT, ACCENT);
-  T(ctx, "PAPER REFERENCE", 54.5, 342, 7.5, carB, ACCENT_SOFT, 1.5);
+  roundRect(ctx, 42.5, 326, 150, 54, 8, 0, ctx.accent, ctx.accent);
+  T(ctx, "PAPER REFERENCE", 54.5, 342, 7.5, carB, ctx.accentSoft, 1.5);
   T(ctx, profile.paperCode, 54.5, 366, 19, carB, WHITE);
   roundRect(ctx, 202.5, 326, 175, 54, 8, 1.1, LINE_SOFT, CHIP_FILL);
   T(ctx, "TIME", 214.5, 342, 7.5, carB, MUTED_C, 1.5);
@@ -1803,25 +1855,82 @@ function drawCoverQp(ctx: Ctx, profile: PaperProfile, totalMarks: number, orgNam
   y = coverBullets(ctx, COVER_INSTR, y + 18);
   y += 14;
   coverSection(ctx, "Information", y);
-  y = coverBullets(ctx, COVER_INFO(totalMarks, profile.formulaSheet), y + 18);
+  y = coverBullets(ctx, COVER_INFO(totalMarks, settings.formulaSheet ? profile.formulaSheet : null), y + 18);
   y += 14;
   coverSection(ctx, "Advice", y);
   y = coverBullets(ctx, COVER_ADVICE, y + 18);
 
   /* ── footer: publication box, barcode, turn over + brand block ── */
-  ctx.page.drawRectangle({ x: 28.8, y: ty(812), width: 123.2 - 28.8, height: 812 - 762.8, borderColor: BLACK, borderWidth: 1 });
-  ctx.page.drawRectangle({ x: 30.4, y: ty(810.4), width: 121.6 - 30.4, height: 810.4 - 764.4, borderColor: BLACK, borderWidth: 0.7, borderDashArray: [0.4, 3], borderDashPhase: 1.5 } as any);
-  T(ctx, PUB_CODE, 36, 784, 20, car, INK);
-  T(ctx, "Questions \u00a9 Pearson Education Ltd", 36, 793.8, 5.5, car, INK);
-  if (orgName) T(ctx, `\u00a9 ${new Date().getFullYear()} ${orgName}`, 36, 800.2, 5.5, car, INK);
-  T(ctx, "1/1/1/1/", 36, 806.4, 7, car, INK);
-  // bottom-centre: the same Code 39 barcode the interior pages carry, taller
-  drawCode39(ctx, paperCode(1), PAGE_W / 2, COVER_BARS_Y, COVER_BARS_H, COVER_DIGIT_BASE, COVER_DIGIT_SIZE);
+  if (ctx.chrome) {
+    ctx.page.drawRectangle({ x: 28.8, y: ty(812), width: 123.2 - 28.8, height: 812 - 762.8, borderColor: BLACK, borderWidth: 1 });
+    ctx.page.drawRectangle({ x: 30.4, y: ty(810.4), width: 121.6 - 30.4, height: 810.4 - 764.4, borderColor: BLACK, borderWidth: 0.7, borderDashArray: [0.4, 3], borderDashPhase: 1.5 } as any);
+    T(ctx, PUB_CODE, 36, 784, 20, car, INK);
+    T(ctx, "Questions \u00a9 Pearson Education Ltd", 36, 793.8, 5.5, car, INK);
+    if (orgName) T(ctx, `\u00a9 ${new Date().getFullYear()} ${orgName}`, 36, 800.2, 5.5, car, INK);
+    T(ctx, "1/1/1/1/", 36, 806.4, 7, car, INK);
+    // bottom-centre: the same Code 39 barcode the interior pages carry, taller
+    drawCode39(ctx, paperCode(1), PAGE_W / 2, COVER_BARS_Y, COVER_BARS_H, COVER_DIGIT_BASE, COVER_DIGIT_SIZE);
+  } else if (orgName) {
+    T(ctx, `\u00a9 ${new Date().getFullYear()} ${orgName}`, 36, 806.4, 7, car, INK);
+  }
   // bottom-right: turn over only — no logo block on the paper
   const t = "Turn over";
   const tx = rightX(ctx, t, 12, carBI, 545.5);
   T(ctx, t, tx, 741.4, 12, carBI, INK);
   ctx.page.drawSvgPath("M 0 0 L 0 8.2 L 7 4.1 Z", { x: 547, y: ty(733.2), color: FRAME_C } as any);
+}
+
+/** clean front page (Paper studio: coverStyle "clean") — a minimal title
+ *  page: institution, title, qualification line, unit, date, meta row. No
+ *  candidate boxes, no instructions, no scanner furniture. */
+function drawCleanCoverQp(ctx: Ctx, profile: PaperProfile, totalMarks: number, orgName: string, settings: PaperSettings) {
+  const car = ctx.fonts.carlito, carB = ctx.fonts.carlitoBold;
+  // header band
+  if (orgName) {
+    const orgW = (s: number) => carB.widthOfTextAtSize(orgName, s) + 2.6 * Math.max(0, orgName.length - 1);
+    let os = 16;
+    while (orgW(os) > 320 && os > 8) os -= 0.5;
+    T(ctx, orgName, 42.5, 52.5, os, carB, INK, 2.6);
+    if (settings.orgSub) T(ctx, settings.orgSub, 42.5, 64.5, 7.5, car, MUTED_C, 1.2);
+  }
+  T(ctx, "TOPICAL PRACTICE PAPER", 552.8 - carB.widthOfTextAtSize("TOPICAL PRACTICE PAPER", 7.5) + 1.5, 39.5, 7.5, carB, MUTED_C, 1.6);
+  ctx.page.drawRectangle({ x: 42.5, y: ty(76.6), width: 108, height: 2.6, color: ctx.accent });
+  ctx.page.drawRectangle({ x: 154.5, y: ty(76.1), width: 552.8 - 154.5, height: 0.7, color: LINE_SOFT });
+
+  // centred title block
+  const titleText = settings.coverTitle || profile.subjectDisplay;
+  let titleSize = 40;
+  while (carB.widthOfTextAtSize(titleText, titleSize) > 470 && titleSize > 22) titleSize -= 1;
+  const midX = PAGE_W / 2;
+  T(ctx, titleText, centerX(ctx, titleText, titleSize, carB, midX), 340, titleSize, carB, INK);
+  T(ctx, profile.qualLong, centerX(ctx, profile.qualLong, 12.5, car, midX), 366, 12.5, car, MUTED_C);
+  T(ctx, profile.unitLabel, centerX(ctx, profile.unitLabel, 17, carB, midX), 398, 17, carB, ctx.accent);
+  if (settings.coverDate) T(ctx, settings.coverDate, centerX(ctx, settings.coverDate, 10, car, midX), 424, 10, car, MUTED_C);
+
+  // meta row — reference / time / marks as quiet centred columns
+  const metaY = 470;
+  const cols: Array<[string, string]> = [
+    ["PAPER REFERENCE", profile.paperCode],
+    ["TIME", minutesLabel(totalMarks, profile.minutesPerMark)],
+    ["TOTAL MARKS", String(totalMarks)],
+  ];
+  const colW = 150, gap = 22;
+  const rowW = cols.length * colW + (cols.length - 1) * gap;
+  ctx.page.drawLine({ start: { x: midX - rowW / 2, y: ty(metaY + 6) }, end: { x: midX + rowW / 2, y: ty(metaY + 6) }, thickness: 0.7, color: LINE_SOFT });
+  let cx0 = midX - rowW / 2;
+  for (const [k, v] of cols) {
+    T(ctx, k, cx0 + colW / 2 - carB.widthOfTextAtSize(k, 7.5) / 2, metaY, 7.5, carB, MUTED_C, 1.5);
+    T(ctx, v, cx0 + colW / 2 - carB.widthOfTextAtSize(v, 14) / 2, metaY + 24, 14, carB, INK);
+    cx0 += colW + gap;
+  }
+
+  // centred instructions block — the essentials only
+  T(ctx, "Answer ALL questions.", centerX(ctx, "Answer ALL questions.", 11, car, midX), 540, 11, car, INK);
+  T(ctx, "Answer the questions in the spaces provided.", centerX(ctx, "Answer the questions in the spaces provided.", 10, car, midX), 560, 10, car, MUTED_C);
+  T(ctx, "Show all your working in calculations and include units where appropriate.", centerX(ctx, "Show all your working in calculations and include units where appropriate.", 10, car, midX), 578, 10, car, MUTED_C);
+
+  // quiet copyright line at the foot
+  if (orgName) T(ctx, `\u00a9 ${new Date().getFullYear()} ${orgName}`, centerX(ctx, `\u00a9 ${new Date().getFullYear()} ${orgName}`, 6.5, car, midX), 800, 6.5, car, MUTED_C);
 }
 
 /* ------------------------------------------- list of data, formulae and relationships */
@@ -2685,7 +2794,7 @@ function msFlow(ctx: Ctx, items: FlowItem[], startX = 36, w = 523): void {
   }
 }
 
-function drawMsCover(ctx: Ctx, profile: PaperProfile, dateLabel: string, orgName: string) {
+function drawMsCover(ctx: Ctx, profile: PaperProfile, dateLabel: string, orgName: string, settings: PaperSettings) {
   const sans = ctx.fonts.sans, sansB = ctx.fonts.sansBold, serif = ctx.fonts.serif;
   const WHITE = rgb(1, 1, 1);
   /* header band — institution name left (blank unless the user sets one), label right */
@@ -2694,20 +2803,21 @@ function drawMsCover(ctx: Ctx, profile: PaperProfile, dateLabel: string, orgName
     let os = 16;
     while (orgW(os) > 320 && os > 8) os -= 0.5;
     T(ctx, orgName, 42.5, 52.5, os, sansB, INK, 2.6);
+    if (settings.orgSub) T(ctx, settings.orgSub, 42.5, 64.5, 7.5, sans, MUTED_C, 1.2);
   }
   T(ctx, "MARK SCHEME", 552.8 - sansB.widthOfTextAtSize("MARK SCHEME", 7.5) + 1.2, 39.5, 7.5, sansB, MUTED_C, 1.6);
-  ctx.page.drawRectangle({ x: 42.5, y: ty(76.6), width: 108, height: 2.6, color: ACCENT });
+  ctx.page.drawRectangle({ x: 42.5, y: ty(76.6), width: 108, height: 2.6, color: ctx.accent });
   ctx.page.drawRectangle({ x: 154.5, y: ty(76.1), width: 552.8 - 154.5, height: 0.7, color: LINE_SOFT });
 
   /* title block */
-  ctx.page.drawRectangle({ x: 42.5, y: ty(228), width: 30, height: 4, color: ACCENT });
+  ctx.page.drawRectangle({ x: 42.5, y: ty(228), width: 30, height: 4, color: ctx.accent });
   T(ctx, "Mark Scheme", 42.5, 262, 32, sansB, INK);
   T(ctx, "Guidance for marking the accompanying topical question paper", 42.5, 284, 12.5, sans, MUTED_C);
   T(ctx, dateLabel, 42.5, 310, 16, serif, INK);
 
   /* meta chips mirroring the question paper cover */
-  roundRect(ctx, 42.5, 326, 150, 54, 8, 0, ACCENT, ACCENT);
-  T(ctx, "PAPER REFERENCE", 54.5, 342, 7.5, sansB, ACCENT_SOFT, 1.5);
+  roundRect(ctx, 42.5, 326, 150, 54, 8, 0, ctx.accent, ctx.accent);
+  T(ctx, "PAPER REFERENCE", 54.5, 342, 7.5, sansB, ctx.accentSoft, 1.5);
   T(ctx, profile.paperCode, 54.5, 366, 19, sansB, WHITE);
   roundRect(ctx, 202.5, 326, 175, 54, 8, 1.1, LINE_SOFT, CHIP_FILL);
   T(ctx, "SUBJECT", 214.5, 342, 7.5, sansB, MUTED_C, 1.5);
@@ -2834,20 +2944,37 @@ export interface PaperBranding {
   orgName?: string;
   /** Text stamped diagonally across every page; blank = no watermark. */
   watermark?: string;
+  /** The Paper studio's settings — defaults reproduce the authentic paper. */
+  settings?: Partial<PaperSettings>;
 }
 
-export async function buildPaper(questions: Question[], mode: "qp" | "ms", branding?: PaperBranding): Promise<Uint8Array> {
-  const { bytes } = await buildPaperWithAudit(questions, mode, branding);
+/** Build-time options. `figureOrigin` binds the deployment origin (e.g.
+ *  "https://topic-builder.vercel.app") so figure bytes can be fetched over
+ *  HTTP when they are not on local disk — the serverless scale contract:
+ *  public/figures ships as STATIC ASSETS, not inside the function bundle,
+ *  so the bundle stays constant while the bank grows to thousands of
+ *  questions (the 250MB function ceiling would otherwise be hit at roughly
+ *  15–20k figures). Disk wins whenever the file exists (dev, gates,
+ *  standalone); a fetch failure still trips the render guardrail. */
+export interface BuildOptions {
+  figureOrigin?: string;
+}
+
+export async function buildPaper(questions: Question[], mode: "qp" | "ms", branding?: PaperBranding, opts?: BuildOptions): Promise<Uint8Array> {
+  const { bytes } = await buildPaperWithAudit(questions, mode, branding, opts);
   return bytes;
 }
 
 /** buildPaper, but returns the figure audit trail (what was drawn where) so
  * the E2E gate can rasterize and verify ink inside every recorded rect. */
-export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "ms", branding?: PaperBranding): Promise<{ bytes: Uint8Array; figures: FigureAuditEntry[]; profile: PaperProfile }> {
+export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "ms", branding?: PaperBranding, opts?: BuildOptions): Promise<{ bytes: Uint8Array; figures: FigureAuditEntry[]; profile: PaperProfile }> {
+  const figureOrigin = opts?.figureOrigin?.replace(/\/$/, "") || null;
   // guardrail: one export = one paper (profile resolves or throws)
   const profile = profileForQuestions(questions);
   const orgName = (branding?.orgName ?? "").trim().slice(0, 80);
   const watermark = (branding?.watermark ?? "").trim().slice(0, 60);
+  // Paper studio — every unknown field falls back to the authentic default
+  const settings = normalizePaperSettings(branding?.settings);
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   doc.setTitle(mode === "qp" ? `Topical Paper \u2014 ${profile.paperCode} (${profile.unitLabel})` : `Mark Scheme \u2014 ${profile.paperCode} (${profile.unitLabel})`);
@@ -2861,6 +2988,7 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
     serifBoldItalic: await doc.embedFont(await readFont(`${F}LiberationSerif-BoldItalic.ttf`), { subset: true }),
     sans: await doc.embedFont(await readFont(`${F}LiberationSans-Regular.ttf`), { subset: true }),
     sansBold: await doc.embedFont(await readFont(`${F}LiberationSans-Bold.ttf`), { subset: true }),
+    sansItalic: await doc.embedFont(await readFont(`${F}LiberationSans-Italic.ttf`), { subset: true }),
     sansBoldItalic: await doc.embedFont(await readFont(`${F}LiberationSans-BoldItalic.ttf`), { subset: true }),
     // Carlito: GSUB-stripped copies in assets/fonts (Calibri-style default ligatures
     // like "ch"/"st"/"tt i" produce glyphs pdf-lib fails to map) and embedded WITHOUT
@@ -2871,6 +2999,21 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
     carlitoBoldItalic: await doc.embedFont(await readFont(assetPath("assets", "fonts", "Carlito-BoldItalic-noGSUB.ttf")), { subset: false }),
     fallback: await doc.embedFont(await readFont(`${F}DejaVuSans.ttf`), { subset: true }),
   };
+  /* Paper studio — the serif keys ARE the body face: remap them to the
+   * chosen family. Everything else (cover labels use carlito, MS tables use
+   * sans) keeps its own identity. Wrapping re-measures automatically, so
+   * pagination adapts without any layout changes. */
+  if (settings.fontFace === "sans") {
+    fonts.serif = fonts.sans;
+    fonts.serifBold = fonts.sansBold;
+    fonts.serifItalic = fonts.sansItalic;
+    fonts.serifBoldItalic = fonts.sansBoldItalic;
+  } else if (settings.fontFace === "carlito") {
+    fonts.serif = fonts.carlito;
+    fonts.serifBold = fonts.carlitoBold;
+    fonts.serifItalic = fonts.carlitoItalic;
+    fonts.serifBoldItalic = fonts.carlitoBoldItalic;
+  }
 
   const assets = new Map<string, Asset>();
   const rects = new Map<string, number[] | null>();
@@ -2888,17 +3031,55 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
   }
   const optFracsByPath = new Map<string, number[]>();
   const rawBytes = new Map<string, Uint8Array>();
+  /** Figure bytes with a serverless fallback: local disk first (dev, gates,
+   *  standalone — zero latency, and pipeline-absolute paths only exist
+   *  there), then HTTP from the deployment origin when the file is not on
+   *  disk (Vercel serves public/figures as static assets that are NOT inside
+   *  the function bundle). Both paths yield identical bytes — the sha256 the
+   *  pipeline recorded is verified at seed time, and a 404 still hard-fails
+   *  the guardrail below. */
+  const readFigureBytes = async (p: string): Promise<Uint8Array> => {
+    try {
+      return new Uint8Array(await fs.readFile(figureAssetPath(p)));
+    } catch (err) {
+      // only machine-local files (pipeline-absolute, inside the project root)
+      // have no URL form — public-relative "/figures/…" is fetchable
+      const machineLocal = isAbsolute(p) && p.startsWith(PROJECT_ROOT + "/");
+      if (machineLocal || !figureOrigin) throw err;
+    }
+    const res = await fetch(`${figureOrigin}${p.startsWith("/") ? p : `/${p}`}`);
+    if (!res.ok) {
+      throw new Error(`figure ${p}: not on disk, HTTP ${res.status} from ${figureOrigin}`);
+    }
+    return new Uint8Array(await res.arrayBuffer());
+  };
   // RENDER GUARDRAIL: a missing figure asset is a hard error, never a silently
   // degraded paper. The old behaviour (skip + rely on QA) is what let a lost
   // diagram reach a user unseen — now the export fails with the exact paths.
   const loadFailures: Array<{ path: string; reason: string }> = [];
-  for (const p of paths) {
-    try {
-      const bytes = await fs.readFile(figureAssetPath(p));
-      if (optFigPaths.has(p)) {
-        const fracs = await optionRowFracs(bytes);
-        if (fracs && fracs.length) optFracsByPath.set(p, fracs);
+  /* Byte fetches and option-row fraction measurement run in PARALLEL (each
+   * HTTP-fetched figure is one round trip on serverless); pdf-lib embedding
+   * stays sequential — embedPng mutates the document. The failure collection
+   * is identical to the old serial loop: every failed path lands in
+   * loadFailures and the guardrail refuses the paper. */
+  const fetched: Array<[string, Uint8Array | null]> = await Promise.all(
+    [...paths].map(async (p): Promise<[string, Uint8Array | null]> => {
+      try {
+        const bytes = await readFigureBytes(p);
+        if (optFigPaths.has(p)) {
+          const fracs = await optionRowFracs(bytes);
+          if (fracs && fracs.length) optFracsByPath.set(p, fracs);
+        }
+        return [p, bytes];
+      } catch (e: any) {
+        loadFailures.push({ path: p, reason: e?.message ?? "read/embed failed" });
+        return [p, null];
       }
+    }),
+  );
+  for (const [p, bytes] of fetched) {
+    if (!bytes) continue;
+    try {
       // photo credits print as real text from figure DATA (pipeline v2.1
       // captures them and pre-trims the crops above the credit line) — no
       // pixel trimming here anymore
@@ -2960,7 +3141,13 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
     ...mcqQs.map((q, i) => [q.questionId, i + 1] as [string, number]),
     ...writtenQs.map((q, i) => [q.questionId, mcqQs.length + i + 1] as [string, number]),
   ]);
-  const ctx: Ctx = { doc, page: doc.addPage([PAGE_W, PAGE_H]), y: 0, fonts };
+  const ctx: Ctx = { doc, page: doc.addPage([PAGE_W, PAGE_H]), y: 0, fonts, accent: rgb(0, 0, 0), accentSoft: rgb(0, 0, 0), chrome: true };
+  // Paper studio: accent furniture colours + exam-chrome switch ride the ctx
+  const PAPER_ACCENTS_MOD = await import("@/lib/paper-settings").then((m) => m.PAPER_ACCENTS);
+  const accentDef = PAPER_ACCENTS_MOD[settings.accent];
+  ctx.accent = rgb(...accentDef.rgb);
+  ctx.accentSoft = rgb(...accentDef.softRgb);
+  ctx.chrome = settings.examChrome;
   // render audit: collect every drawn figure for the emission invariant + gate
   const audit: FigureAudit = { figures: [] };
   ctx.audit = audit;
@@ -2970,7 +3157,11 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
   }));
 
   if (mode === "qp") {
-    drawCoverQp(ctx, profile, totalMarks, orgName);
+    const noCover = settings.coverStyle === "none";
+    if (!noCover) {
+      if (settings.coverStyle === "clean") drawCleanCoverQp(ctx, profile, totalMarks, orgName, settings);
+      else drawCoverQp(ctx, profile, totalMarks, orgName, settings);
+    }
 
     const mcqs = mcqQs;
     const written = writtenQs;
@@ -2982,7 +3173,7 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
       const instrLines = wrapRuns(instrWords, fonts, BODY, 508).length;
       blocks.push({ kind: "instr", words: instrWords, h: 4 + instrLines * 14 + 10, run: "secA" });
       mcqs.forEach((q, i) => blocks.push(...planQuestion(q, i + 1, assets, rects, fonts, optFracsByPath)));
-      blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(mcqs.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
+      if (settings.sectionTotals) blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(mcqs.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
       // Section B opens on a fresh page — but only when a Section B follows;
       // in MCQ-only papers the break would strand the paper total alone
       if (written.length) blocks.push({ kind: "brk", h: 0 });
@@ -2990,36 +3181,46 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
     if (written.length) {
       blocks.push({ kind: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 44, run: "secB" });
       written.forEach((q, i) => blocks.push(...planQuestion(q, mcqs.length + i + 1, assets, rects, fonts, optFracsByPath)));
-      blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(written.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
+      if (settings.sectionTotals) blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(written.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
     }
-    blocks.push({ kind: "secTotal", text: `TOTAL FOR PAPER = ${totalMarks} ${marksWord(totalMarks)}`, h: 16 });
+    if (settings.sectionTotals) blocks.push({ kind: "secTotal", text: `TOTAL FOR PAPER = ${totalMarks} ${marksWord(totalMarks)}`, h: 16 });
 
     const usable = LIMIT - TOP_FIRST;
     const pages = paginate(blocks, usable);
     const optRowsByPage = new Map<number, number[]>();   // doc page index → option baselines
     for (let pi = 0; pi < pages.length; pi++) {
-      ctx.page = doc.addPage([PAGE_W, PAGE_H]);
+      /* coverless papers: the FIRST content page reuses the page the ctx
+       * opened with (no cover preceded it); numbering shifts down by one */
+      if (pi > 0 || !noCover) ctx.page = doc.addPage([PAGE_W, PAGE_H]);
       ctx.y = TOP_FIRST;
       const optRows: number[] = [];
       renderQPBlocks(ctx, pages[pi], optRows);
-      optRowsByPage.set(pi + 1, optRows);
+      // key = the page's DOC index: cover → pi+1 (cover is index 0); no cover → pi
+      optRowsByPage.set(noCover ? pi : pi + 1, optRows);
+    }
+    // Paper studio: additional working pages — before the formula sheet
+    for (let k = 0; k < settings.extraPages; k++) {
+      ctx.page = doc.addPage([PAGE_W, PAGE_H]);
+      const label = "ADDITIONAL SPACE FOR WORKING";
+      T(ctx, label, centerX(ctx, label, 8.5, ctx.fonts.carlitoBold, PAGE_W / 2), 70.5, 8.5, ctx.fonts.carlitoBold, STRIP_C, 1.8);
     }
     // formula pages: content only — decorations applied uniformly below
-    const qpPageCount = doc.getPageCount();          // cover + question pages
-    drawFormulaPages(ctx, profile);
+    const qpPageCount = doc.getPageCount();          // cover (if any) + question pages + extras
+    if (settings.formulaSheet) drawFormulaPages(ctx, profile);
     const total = doc.getPageCount();
     const pagesAll = doc.getPages();
-    for (let i = 1; i < total; i++) {
+    const firstContent = noCover ? 0 : 1;
+    for (let i = firstContent; i < total; i++) {
       ctx.page = pagesAll[i];
       const pageNum = i + 1;
-      const isFormula = pageNum > qpPageCount;
+      const isFormula = settings.formulaSheet && pageNum > qpPageCount;
       const turnOver = pageNum % 2 === 1 && pageNum !== total && !isFormula;
       decorateQPPage(ctx, pageNum, turnOver, optRowsByPage.get(i) ?? []);
     }
   } else {
     const now = new Date();
     const dateLabel = now.toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "Asia/Dhaka" });
-    drawMsCover(ctx, profile, dateLabel, orgName);
+    drawMsCover(ctx, profile, dateLabel, orgName, settings);
 
     // page 2 — about
     msFlowPage(ctx);
@@ -3029,6 +3230,7 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
       { kind: "gap", gapAfter: 60 },
       { kind: "p", text: dateLabel },
       ...(orgName ? [{ kind: "p" as const, text: orgName }] : []),
+      ...(settings.orgSub ? [{ kind: "p" as const, text: settings.orgSub }] : []),
       { kind: "p", text: "All the material in this publication is copyright" },
       { kind: "p", text: "Questions \u00a9 Pearson Education Ltd" },
     ]);

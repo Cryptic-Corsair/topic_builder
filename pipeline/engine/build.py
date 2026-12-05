@@ -199,6 +199,11 @@ def build_session(key: str, reg: dict):
             "specArea": spec_areas_of(subject).get(topic, "General"),
             "difficulty": difficulty,
             "difficultyNote": ver.get("note", ""),
+            # verified subtopic + question-kind labels (same manual-review
+            # file as topic/difficulty). Kinds are multi-label:
+            # calculation | graph | explain | recall | practical.
+            "subtopic": ver.get("subtopic", ""),
+            "kinds": ver.get("kinds", []),
             "stem": {"lines": stem_lines,
                      "paraBreaks": [i for i in q.stem_para_breaks if i < len(stem_lines)],
                      "figures": stem_figs},

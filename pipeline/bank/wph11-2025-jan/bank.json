@@ -20,6 +20,11 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "Young modulus as gradient",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Stress is applied to a sample of a material. The stress is increased until the sample breaks.",
@@ -124,6 +129,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "coin vs feather: drag on fall",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A coin and a feather are dropped from the same height, through air.",
@@ -209,6 +218,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "scalar/vector: acceleration and work",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A physical quantity can be either a scalar or a vector.",
@@ -294,6 +307,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "behaviour beyond the elastic limit",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A spring is stretched beyond its elastic limit. The applied force is then removed.",
@@ -385,6 +402,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "deceleration-time graph: delta-v",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "An aeroplane lands on a runway at time 0 and then decelerates.",
@@ -489,6 +511,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "medium",
   "difficultyNote": "stiffness ratio: 2F on 3k spring",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "When a force F is applied to a spring of stiffness k, the extension of the spring is Δx.",
@@ -576,6 +602,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "graphical method for g: axes and gradient",
+  "subtopic": "Free fall & measuring g",
+  "kinds": [
+   "graph",
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A student drops a ball and measures the time taken for the ball to reach the ground.",
@@ -666,6 +697,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "v-t graph: distance as area",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Thevelocity-time graph for a train journey is shown.",
@@ -763,6 +799,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "medium",
   "difficultyNote": "free-body diagram: resultant from components",
+  "subtopic": "Drag & terminal velocity",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "A free-body force diagram for an object moving through a fluid is shown.",
@@ -870,6 +910,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
   "difficultyNote": "traffic lights: W/(2 sin theta)",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "Traffic lights of weight W are suspended from a wire.",
@@ -974,6 +1018,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "F = ma for people in a car",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1079,6 +1127,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "skier down 14 degree slope: suvat",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1218,6 +1270,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
   "difficultyNote": "escape lane: work-energy distance",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [
     "An ‘escape lane’ can stop cars or trucks safely if the brakes stop working when moving",
@@ -1399,6 +1455,10 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "medium",
   "difficultyNote": "air-track gliders stick together",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [
     "An air track is a straight tube with holes along its length. Air forced through the holes",
@@ -1564,6 +1624,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "hard",
   "difficultyNote": "hydroelectric: power from falling water, 7 marks",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The Cruachan hydroelectric power station in Scotland is built inside a mountain.",
@@ -1781,6 +1846,13 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "hard",
   "difficultyNote": "balance beam: moments with rice portions, 8 marks",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "calculation",
+   "explain",
+   "practical",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A balance is formed by a beam suspended from a string. A dish is hung from the beam",
@@ -1967,6 +2039,12 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "tugboat wire: stress/strain/extension, 9 marks",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A tugboat is a small boat that can be used to pull large ships. A tugboat is attached to a",
@@ -2189,6 +2267,11 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
   "difficultyNote": "submarine: vector triangle + QWC tension, 11 marks",
+  "subtopic": "Drag & terminal velocity",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A small, remotely controlled submarine is used to explore the sea."
@@ -2381,6 +2464,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "hard",
   "difficultyNote": "mountain projectile: full trajectory, 11 marks",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "Scientists launched a projectile from a mountain. The launch site was 2.0 km above",
@@ -2625,6 +2713,12 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "terminal velocity of sphere in oil, 10 marks",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "calculation",
+   "explain",
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A student determined the terminal velocity of a metal sphere falling through a container",

@@ -375,6 +375,16 @@ def parse_ms(path: str, figures_dir: str = None):
                 if val is not None:
                     open_row.row_marks = val
                     break
+            if open_row.row_marks is None:
+                # layout variant (2020-jan): the row-total '(N)' token rides
+                # the last marking point's text instead of the marks column —
+                # recover the row total as the max marking-point mark (the
+                # leaked token is the row total; validated 34/34 rows against
+                # the question part marks)
+                mps = [mp.marks for mp in open_row.marking_points
+                       if mp.marks is not None]
+                if mps:
+                    open_row.row_marks = max(mps)
         open_row = None
 
     def start_row(label, first_row):

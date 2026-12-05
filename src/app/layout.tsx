@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono, Source_Serif_4, Poppins, Limelight } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
@@ -21,6 +21,21 @@ const sourceSerif = Source_Serif_4({
   weight: ["400", "600"],
 });
 
+/* Poppins — the Gradbound theme's face: soft, rounded, study-app friendly */
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+/* Limelight — gradbound's art-deco display face; brands the wordmark in the
+ * Gradbound theme only, so the navbar keeps its monospace identity elsewhere */
+const limelight = Limelight({
+  variable: "--font-limelight",
+  subsets: ["latin"],
+  weight: "400",
+});
+
 export const metadata: Metadata = {
   title: "Topical Builder — Edexcel topical paper builder",
   description:
@@ -35,7 +50,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${plex.variable} ${plexMono.variable} ${sourceSerif.variable} antialiased`}>
+      <body className={`${plex.variable} ${plexMono.variable} ${sourceSerif.variable} ${poppins.variable} ${limelight.variable} antialiased`}>
         {children}
         <Toaster />
       </body>

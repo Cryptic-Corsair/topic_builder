@@ -20,6 +20,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "recall of the Pa unit for stress",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following is an SI unit for stress?"
@@ -108,6 +112,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "vector/scalar classification",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which row of the table only contains vector quantities?"
@@ -190,6 +198,11 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "elastic strain energy of a spring",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A spring is stretched by applying a force of 3.0 N. The elastic strain energy stored by the",
@@ -276,6 +289,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
   "difficultyNote": "P = Fv on a gradient, graph interpretation",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A cyclist moves along a horizontal road at a constant speed. She then moves at the same",
@@ -363,6 +381,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "free fall with air resistance vs suvat",
+  "subtopic": "Free fall & measuring g",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A student dropped a table tennis ball. The ball fell for time t and had velocity v just",
@@ -453,6 +475,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
   "difficultyNote": "tension components, W = 2T sin(theta)",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A length of string is attached between two vertical posts. A bird of weight W stands on",
@@ -558,6 +584,11 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "medium",
   "difficultyNote": "force-extension graph gradient/area",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A force is applied to stretch a spring. The graph shows how the length of the spring",
@@ -662,6 +693,10 @@
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
   "difficultyNote": "density: side of cube from W and rho",
+  "subtopic": "Upthrust, flotation & density",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A solid cube of weight W is made from material with density ρ.",
@@ -747,6 +782,11 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "medium",
   "difficultyNote": "breaking stress/strain graph comparison",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A force is applied to stretch two wires, P and Q, until the wires break. Each wire is",
@@ -854,6 +894,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "a-t graph to displacement",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "An object moves from rest with uniform acceleration for time t.",
@@ -955,6 +1000,11 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "medium",
   "difficultyNote": "rubber band elasticity + work from graph",
+  "subtopic": "Material properties & deformation",
+  "kinds": [
+   "graph",
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A student applied a force F to a rubber band. The student measured the corresponding",
@@ -1111,6 +1161,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "dart projectile, components and range",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "In a game called Darts, metal darts are thrown towards a dartboard. The darts hit the",
@@ -1284,6 +1339,10 @@
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
   "difficultyNote": "cartesian diver: upthrust vs volume",
+  "subtopic": "Upthrust, flotation & density",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1404,6 +1463,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "hard",
   "difficultyNote": "slide: GPE to KE, variable slope, 9 marks",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A child’s slide has a vertical height of 1.7 m as shown."
@@ -1653,6 +1717,12 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "viscosity by falling ball-bearings, Stokes, 10 marks",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "calculation",
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student investigated small ball-bearings falling through a liquid to determine the",
@@ -1879,6 +1949,12 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "hard",
   "difficultyNote": "ball-skittle collision with v-t graph, 12 marks",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A skittle is a wooden object that can stand upright on one end.",
@@ -2117,6 +2193,13 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "Young modulus QWC investigation, 11 marks",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain",
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A student determined the Young modulus of a material in the form of a wire."
@@ -2455,6 +2538,12 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "hard",
   "difficultyNote": "hinge forces on a door, moments, 16 marks",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "calculation",
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A uniform door of width w is supported by two hinges, X and Y.",

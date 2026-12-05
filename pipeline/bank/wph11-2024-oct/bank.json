@@ -20,6 +20,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "recall: watt = J/s",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following units is equivalent to the watt?"
@@ -108,6 +112,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "vector quantity pairs",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which row of the table gives two vector quantities?"
@@ -190,6 +198,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "s-t graph: average speed",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The displacement-time graph for a person running a race is shown.",
@@ -293,6 +306,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "medium",
   "difficultyNote": "cable car equilibrium, third-law pair",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The photograph shows a cable car hanging from a cable. The cable car is in equilibrium.",
@@ -398,6 +415,11 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "medium",
   "difficultyNote": "constant speed on slope: force balance",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "practical",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A box slides down a slope at a constant speed. Weight and resistive forces both act on",
@@ -484,6 +506,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
   "difficultyNote": "escalator: GPE gain per second",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A person stands on a moving staircase.",
@@ -575,6 +602,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "elastic deformation definition",
+  "subtopic": "Material properties & deformation",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student applies a force to stretch a thin metal wire.",
@@ -666,6 +697,11 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "medium",
   "difficultyNote": "bat-ball momentum transfer",
+  "subtopic": "Momentum & impulse",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student uses a wooden bat to hit a stationary ball of mass m.",
@@ -758,6 +794,11 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "medium",
   "difficultyNote": "two boats: horizontal components",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Two boats, A and B, are pulling a ship. Each boat is attached to the ship by a rope,",
@@ -868,6 +909,10 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "medium",
   "difficultyNote": "wood on cylinder with lever arms x, y",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student puts a piece of wood on top of a cylinder. He stands on the wood with his feet",
@@ -975,6 +1020,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "vector triangle of perpendicular forces",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1017,7 +1066,7 @@
     "lines": [
      "Two forces act on an object. The forces are perpendicular, as shown.",
      "Determine the magnitude of the resultant force using a scaled vector diagram.",
-     "Magnitude of resultant force =  N"
+     "Magnitude of resultant force = N"
     ],
     "paraBreaks": [],
     "figures": [],
@@ -1095,6 +1144,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "spring: delta-F = k delta-x",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1192,6 +1245,11 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "medium",
   "difficultyNote": "pedal/chain-ring moment of W",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A bicycle pedal is connected to a circular ‘chain-ring’ by a lever. A person of weight W",
@@ -1372,6 +1430,12 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "strobe photos of a falling ball",
+  "subtopic": "Free fall & measuring g",
+  "kinds": [
+   "graph",
+   "explain",
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A student clamped a metre rule so that it was vertical. She dropped a ball from rest near",
@@ -1606,6 +1670,11 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
   "difficultyNote": "high jump: N3 explanation + KE/suvat, 11 marks",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "In a high jump competition, athletes jump over a bar.",
@@ -1871,6 +1940,12 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "hydrometer floating: upthrust balance, 10 marks",
+  "subtopic": "Upthrust, flotation & density",
+  "kinds": [
+   "calculation",
+   "explain",
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A simple hydrometer is a cylinder with a mass at one end. The cylinder floats vertically",
@@ -2115,6 +2190,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "hard",
   "difficultyNote": "bungee jump QWC energy chain, 10 marks",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A student is about to do a bungee jump from a high bridge. The student is attached to",
@@ -2289,6 +2369,12 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "spider silk stress/strain/Young modulus, 12 marks",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "Some spiders form silk in long, thin threads to catch flying insects.",
@@ -2602,6 +2688,13 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "deep-sea diver: Stokes + upthrust + density, 12 marks",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A deep-sea diver is a person who swims at great depths below the surface of the sea."

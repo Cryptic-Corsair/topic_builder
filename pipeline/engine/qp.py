@@ -90,6 +90,32 @@ def strip_dots(t: str) -> str:
     return t
 
 
+# an answer row can hold TWO answer fields side by side
+# ('Magnitude of v = ..... Direction of v = .....'): the renderers print one
+# label per answer row, so the row must split into two stored lines.
+# Detection: the dot-stripped text separates into 2-3 segments (2+ space
+# gaps — where the dotted fields were) and EVERY segment is a pure label.
+_DUAL_SEG_RE = re.compile(
+    r"^[A-Za-z0-9 ()\u03b1-\u03c9\u0391-\u03a9]{1,42}?\s*=\s*([A-Za-z\u00b0/%]{1,6}(?: [A-Za-z\u00b0/%]{1,4})?)?\s*$")
+
+
+def split_dual_labels(text: str):
+    segs = [s for s in re.split(r"\s{2,}", text.strip()) if s]
+    if not 2 <= len(segs) <= 3:
+        return None
+    if not all(_DUAL_SEG_RE.match(s) for s in segs):
+        return None
+    return segs
+
+
+def tidy_label_spaces(text: str) -> str:
+    """Collapse the double space a stripped dotted field leaves inside a
+    single label line ('Viscosity =  Pa s' -> 'Viscosity = Pa s')."""
+    if _DUAL_SEG_RE.match(text.strip()):
+        return re.sub(r"\s{2,}", " ", text).strip()
+    return text
+
+
 def is_dotted_row(r: Row) -> bool:
     return bool(DOTS_RE.search(r.text))
 
@@ -233,7 +259,17 @@ def parse_qp(path: str, out_dir: str, session_key: str):
                     # begins; sketch frames (empty axes) sit just above it
                     dotted_rows_by_page.setdefault(pno, []).append(r)
                     continue
-                r.text = rest  # 'Distance = ...' keeps its label
+                segs = split_dual_labels(rest)
+                if segs:
+                    # two answer fields side by side on one source row —
+                    # each becomes its own line (and its own dotted answer
+                    # row downstream), exactly like a single-field row
+                    for seg in segs:
+                        all_rows.append(Row(page=r.page, y0=r.y0, y1=r.y1,
+                                            x0=r.x0, x1=r.x1, spans=[],
+                                            text=seg))
+                    continue
+                r.text = tidy_label_spaces(rest)  # 'Distance = ...' keeps its label
             all_rows.append(r)
 
     anchors = [(i, int(m.group(1)), int(m.group(2)))

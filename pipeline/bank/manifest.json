@@ -2,7 +2,7 @@
  "schemaVersion": 3,
  "engineVersion": "3.0.0",
  "registry": "/home/z/my-project/src/lib/paper-registry.json",
- "builtAt": "2026-12-03T17:36:02.961823+00:00",
+ "builtAt": "2026-12-04T20:28:51.825723+00:00",
  "sessions": {
   "wph11-2020-jan": {
    "label": "January 2020",
@@ -14,7 +14,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 6,
-   "bankSha256": "30c1f85a3ab94f25b1257cdded0b5d42a5a8e1fb717b52c195d7dd95195700b4",
+   "bankSha256": "7bd755b5f670983c50c6e8559a0704c13adf6a69b207fe9f68ec2eb7a54224bc",
    "figureCount": 24,
    "sources": {
     "qp": "d547291c3f4e226c5f9ccbc739853cccad16fd289a09a2b8817297302a9b0717",
@@ -31,7 +31,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 4,
-   "bankSha256": "9726e5c50a122488cb96bd84b290a550345c8803c413d9d9d13ff94f86e35eba",
+   "bankSha256": "d59002ba5b7fd6bd440692f32738eb7f06853fe3e5b187c6771084a29b26a7b6",
    "figureCount": 25,
    "sources": {
     "qp": "ce857ebe5766c2158c04a2cf039a31d68bdf364883aaf1533fb16d811b32d2d6",
@@ -48,7 +48,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 6,
-   "bankSha256": "9127afcac3fad9caf733ac2d0ead824efa87f27b7eeb0b4322d4b36e2d69b393",
+   "bankSha256": "1e0e819a392ef79291ceeec87f1105856a7cf55baf2ca6b78d2c63acd838769f",
    "figureCount": 16,
    "sources": {
     "qp": "e2d5604438e650d2ed0086b1562230b7f4ffc87f56f809a530a15a2a1efab71f",
@@ -65,7 +65,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 4,
-   "bankSha256": "1af7fe2d924bf25e0e627ae0c2bfb5057d274da6c1464892c73a88a2ed58fc20",
+   "bankSha256": "45a413bf9978c8308b1a05ae388d0974bc79d2d7b4caef7004d9fca96a437688",
    "figureCount": 17,
    "sources": {
     "qp": "dd6a300f8b5c05d6e140ca0df70728cb2160b4d68b761e0f10f9770c3071c48f",
@@ -82,7 +82,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 3,
-   "bankSha256": "7314408371becc180ed1b03357562a39472d754e7521b5ed184fc52a9f6e1885",
+   "bankSha256": "8215b2f702e4b4fb6dd0aa5c0285d48370f33b1e758aee9762383f74110a267b",
    "figureCount": 23,
    "sources": {
     "qp": "6b5a4d394216175a7e738b88f950aa24c7febcfc281eb9af717a3b0c897b6a05",
@@ -99,7 +99,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 2,
-   "bankSha256": "00f57364cf02ffa9617a1830d3b6a68d63b57950da83d769ae5291a8add10ca4",
+   "bankSha256": "1e788b87c7ae6b8daa7c00c3aa50ad1864c03f3cc40a7e86e66df849ddf948a4",
    "figureCount": 23,
    "sources": {
     "qp": "e1bb9daf6f74536ce1f25dc1e98f7cd40bc51a4c29112c59c9ad809672037e94",
@@ -116,7 +116,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 4,
-   "bankSha256": "7560225a80caab2aded363be1188e9e9e47e287b91b1a994b5e8f9b86848eb40",
+   "bankSha256": "8e0baee3f18ebf3d09f420c2cd2be14825ad085f0d0263d621b6494672642a92",
    "figureCount": 25,
    "sources": {
     "qp": "93488a2e7960a9d62d1fb3f913940cdb7b0efb4883fc378890d95733528a1e66",
@@ -133,7 +133,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 2,
-   "bankSha256": "c2ebb9552ccf1a4c0062d7e8f952498eef5b30e5c3ae1c6226bad4fb3d9405d3",
+   "bankSha256": "79947c82a9592c642445b330f1da29895065a8072f345e92c9c6f2d70b0f6956",
    "figureCount": 18,
    "sources": {
     "qp": "4ceab1a342e4b16df852dc0de4337bf4507e87fbe2be23684e1300ae48dc80e0",
@@ -150,7 +150,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 4,
-   "bankSha256": "35e09d20f842558b6278b5afccf04f45c8968fa614f73b20e51e618235897e45",
+   "bankSha256": "09ba5c0b0e5d3d5be96946c9948767e9a6f7ddb651225a5d3373482a30e73490",
    "figureCount": 21,
    "sources": {
     "qp": "20889c0507de8ea98c26a589a2dfd4eecd0ea4baf56abdeb3f19c061d32a2f74",
@@ -167,7 +167,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 1,
-   "bankSha256": "3681ea4a3d5e067ace6a26ba81880a4e6a846b068e46f84b3145ffb47087c3e8",
+   "bankSha256": "fdd5acd6a09de5d27acb30b0fb92ce96eb1452633e734a657cc5df7f3c14f312",
    "figureCount": 23,
    "sources": {
     "qp": "42c7d5c8ce44b6ca829be081f475200e3b00917565974ed9ad610be4d8d22d8b",
@@ -184,7 +184,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 2,
-   "bankSha256": "0a718546fddf841ba22f48b382538ddc9867b2bcd9c312640b7e4d130a9bbcd7",
+   "bankSha256": "2bf927711671548b876da68c37317d0f170f07f821f890d99be4a54ae6ac9937",
    "figureCount": 23,
    "sources": {
     "qp": "a6c305809ded99f735f5cecb4ad82ff126b3ba09eeb726cb7faa70b21e811988",
@@ -201,7 +201,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 3,
-   "bankSha256": "8405a7b8d076d8b90db51cfd47aff0c9e990c5ab19d4b473a3645d934ecfbd91",
+   "bankSha256": "6b4eca6f2c7e3b3fbc97682d392ae22d78ec5912f53881664b3eb5556aa40da8",
    "figureCount": 27,
    "sources": {
     "qp": "ecb5f6a851083224430bbadb51193644dd1954ee8b070dd919c82704269c97be",
@@ -218,7 +218,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 4,
-   "bankSha256": "a1fd12fb311cb1a90064c14fcd931bd55278cd106cbfd6efbf5aab76d2be2cf7",
+   "bankSha256": "c46f3fce966d41bb9f6c4b844e746649ae9c35d355752eab69607d454d586340",
    "figureCount": 21,
    "sources": {
     "qp": "a2d8027af8776005a00e3df29a1706a96543683a33154c534df51ddc79c5b331",
@@ -235,7 +235,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 7,
-   "bankSha256": "bd5d562a0bf86189f178491dd5c9a3257d24d1785c218ef0757bb6bef1d9b184",
+   "bankSha256": "e2bdbfd75d1ec58ef289163647338ee6aa363ac991f1e3fdfe042b86e82c2fc7",
    "figureCount": 22,
    "sources": {
     "qp": "afd8ac124b7cb40a2476b9a1e47e3bdf16aaa396fb9d5dcb6d796a1cfbe63832",
@@ -252,7 +252,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 4,
-   "bankSha256": "69af9bdd3af1eeeed9eb0f96affd70b9b37b8d0984096614a9e3d953cb82520a",
+   "bankSha256": "2f7cf5b509d772a83990ab7d6891ff745ccb470a723d9432281a80856a56fcf5",
    "figureCount": 20,
    "sources": {
     "qp": "dc2aacfb50b5cb1dc50b9cec49c9e170f10189c11f0eab9e60488d9d6c92afcc",
@@ -269,7 +269,7 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 5,
-   "bankSha256": "e3f18fe9a56ba059f34140f4a51542b0bfac08b2335812493f33c1fdfa77c2c7",
+   "bankSha256": "592b06d56bec18d566759e3d104693473c4a007fd1a761f310f0655e2541a438",
    "figureCount": 29,
    "sources": {
     "qp": "6886a27ca576aa25fb31dfdd5822ebdbbaa96fc52c190bd48e0cbd6e5cb06d20",

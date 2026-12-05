@@ -20,6 +20,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "vector quantity classification",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following is a vector quantity?"
@@ -108,6 +112,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "work done W = Fs cos(40 degrees)",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "The wind exerts a force of 225 N on a windsurfer. The windsurfer moves a distance of",
@@ -212,6 +220,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "force applied to copper wire",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student applies a force to a copper wire.",
@@ -298,6 +310,12 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "force-extension graph for a spring",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "calculation",
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A force‑extension graph for a spring is shown.",
@@ -396,6 +414,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "Newton's third law pair",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Two forces form a Newton’s third law pair.",
@@ -487,6 +509,12 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "determining g",
+  "subtopic": "Free fall & measuring g",
+  "kinds": [
+   "graph",
+   "practical",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student determined the acceleration of free fall g.",
@@ -575,6 +603,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "car accelerating from 3 m/s",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A car travels with a velocity of 3 m s^{–1}. The car accelerates uniformly in a straight line",
@@ -661,6 +694,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "final speed down frictionless slope",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "An object accelerates from rest down a frictionless slope. The object moves a distance",
@@ -759,6 +796,10 @@
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
   "difficultyNote": "terminal velocity table as temperature increases",
+  "subtopic": "Terminal velocity in fluids",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A ball bearing falls at terminal velocity through a liquid.",
@@ -847,6 +888,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "springs in series",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Two identical springs are arranged in series. A force of 45.0 N is applied to the springs,",
@@ -948,6 +993,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "rock falls, sound heard after, 3 marks",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1057,6 +1106,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "dive from platform into pool, 5 marks",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "calculation",
+   "graph"
+  ],
   "stem": {
    "lines": [
     "A man dives from a platform into a swimming pool. The platform is 12 m above the",
@@ -1284,6 +1338,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
   "difficultyNote": "train kinetic energy and input power, 4 marks",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A high‑speed train accelerates from rest along a straight horizontal track."
@@ -1424,6 +1483,10 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "ball hit by bat, projectile components, 4 marks",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1550,6 +1613,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "tennis ball launch machine projectile, 6 marks",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The diagram shows a machine used to launch tennis balls in a horizontal direction.",
@@ -1719,6 +1787,12 @@
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
   "difficultyNote": "air bubble rising in water, 7 marks",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "calculation",
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A small, spherical air bubble moves upwards in a glass of water. The drag force on the",
@@ -1913,6 +1987,11 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "buoy on chain, upthrust, 8 marks",
+  "subtopic": "Upthrust, flotation & density",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The photograph shows a floating object called a buoy. A long chain attaches the buoy to",
@@ -2172,6 +2251,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "level question: inflated balloon behaviour",
+  "subtopic": "Material properties & deformation",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -2280,6 +2363,11 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "hard",
   "difficultyNote": "crane lifting load, 10 marks",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The diagram shows a crane lifting a load. There is a large mass called a counterweight",
@@ -2547,6 +2635,12 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "actor harness cable: yield point, stress, Young modulus, 14 marks",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "calculation",
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "An actor is wearing a harness. The harness is connected to a cable and support,",

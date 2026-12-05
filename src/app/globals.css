@@ -20,6 +20,7 @@
   --q-accent-strong: #27272a;
   --q-accent-soft: #f4f4f5;
   --q-accent-fg: #ffffff;
+  --q-accent-ring: rgba(9, 9, 11, 0.30);
   --q-amber: #92610a;
   --q-amber-soft: #fdf6e7;
   --q-amber-line: #ecdfc0;
@@ -28,27 +29,66 @@
 }
 
 /* ── dark theme — "midnight slate": a comfortable blue-graded dark with
-   ambient light instead of flat black. The accent inverts to a cool white. ── */
+   ambient light instead of flat black. The accent becomes periwinkle —
+   readable as text, light enough to carry solid chips with deep-navy ink. ── */
 .theme-dark {
   color-scheme: dark;
-  --q-bg: #0b0e15;
-  --q-bg-2: #070910;
-  --q-panel: #121623;
-  --q-panel-2: #1a2030;
-  --q-line: #252c3d;
-  --q-line-strong: #37405a;
-  --q-ink: #e9ecf6;
-  --q-muted: #9aa2b8;
-  --q-faint: #6c7490;
-  --q-accent: #e9ecf6;
-  --q-accent-strong: #f8faff;
-  --q-accent-soft: #1f2637;
-  --q-accent-fg: #0b0e15;
+  --q-bg: #0d1017;
+  --q-bg-2: #090b11;
+  --q-panel: #141926;
+  --q-panel-2: #1c2333;
+  --q-line: #272f44;
+  --q-line-strong: #3a4460;
+  --q-ink: #e8ebf4;
+  --q-muted: #9aa3ba;
+  --q-faint: #6e7893;
+  --q-accent: #97b1ff;
+  --q-accent-strong: #b7c7ff;
+  --q-accent-soft: #202b49;
+  --q-accent-fg: #0c1326;
+  --q-accent-ring: rgba(151, 177, 255, 0.38);
   --q-amber: #d9a45c;
   --q-amber-soft: #2c2718;
   --q-amber-line: #4e4224;
   --q-green: #43c68d;
   --q-rose: #ea6a5c;
+}
+
+/* ── gradbound theme — "the study desk at night": warm espresso leather,
+   cream ink, and an antique-gold accent. Palette lifted from the
+   gradbound.vercel.app design system (hsl 35–40° warm browns, gold primary,
+   Poppins everywhere). Panels keep a whisper of lamplight on their top edge. ── */
+.theme-grad {
+  color-scheme: dark;
+  --q-bg: #393022;        /* gradbound body — rgb(57 48 34) */
+  --q-bg-2: #30281d;
+  --q-panel: #433b2d;     /* card leather */
+  --q-panel-2: #524a3d;   /* gradbound raised — rgb(82 74 61) */
+  --q-line: #5a503f;
+  --q-line-strong: #74664e;
+  --q-ink: #ede8de;       /* gradbound cream — rgb(237 232 222) */
+  --q-muted: #bcad8f;     /* gradbound muted — rgb(188 173 143) */
+  --q-faint: #938362;
+  --q-accent: #d9bf8c;    /* gradbound gold — rgb(217 191 140) */
+  --q-accent-strong: #e6d1a8;
+  --q-accent-soft: #56482e; /* warm bronze wash for selected states */
+  --q-accent-fg: #2a2115; /* espresso text on gold */
+  --q-accent-ring: rgba(217, 191, 140, 0.42);
+  --q-amber: #d9a45c;
+  --q-amber-soft: #3b3020;
+  --q-amber-line: #5f4e28;
+  --q-green: #4db391;     /* gradbound's grade green */
+  --q-rose: #cc5933;      /* gradbound's destructive */
+  /* gradbound geometry: everything sits a step rounder — cards, chips,
+     buttons and inputs take the site's soft, pill-friendly shapes.
+     Tailwind v4's radius utilities read these CSS variables, so one block
+     re-shapes every rounded-md/lg/xl in the theme. */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
 }
 
 @theme inline {
@@ -65,6 +105,7 @@
   --color-q-accentstrong: var(--q-accent-strong);
   --color-q-accentsoft: var(--q-accent-soft);
   --color-q-accentfg: var(--q-accent-fg);
+  --color-q-accentring: var(--q-accent-ring);
   --color-q-amber: var(--q-amber);
   --color-q-ambersoft: var(--q-amber-soft);
   --color-q-amberline: var(--q-amber-line);
@@ -107,6 +148,11 @@ body {
   color: var(--q-faint);
 }
 
+/* site wordmark — monospace by default; gradbound's Limelight in that theme */
+.q-wordmark {
+  font-family: var(--font-qmono), monospace;
+}
+
 .q-tag {
   font-family: var(--font-qmono), monospace;
   font-size: 10.5px;
@@ -126,7 +172,7 @@ body {
   }
 }
 .q-scroll::-webkit-scrollbar-thumb {
-  background: rgba(9, 9, 11, 0.15);
+  background: rgba(9, 9, 11, 0.16);
   border-radius: 8px;
   border: 2.5px solid transparent;
   background-clip: content-box;
@@ -194,16 +240,24 @@ body {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 12px 30px -16px rgba(0, 0, 0, 0.22);
 }
 
+/* selected cell / active tab — the ONE quiet selected treatment: a soft
+   accent wash, accent text, an inset accent ring. No solid-black blocks. */
+.q-on {
+  background: var(--q-accent-soft);
+  color: var(--q-accent);
+  box-shadow: inset 0 0 0 1px var(--q-accent-ring);
+}
+
 /* buttons and interactive rows: consistent focus ring */
 button:focus-visible,
 [role="button"]:focus-visible {
-  outline: 2px solid rgba(9, 9, 11, 0.5);
+  outline: 2px solid var(--q-accent-ring);
   outline-offset: 1.5px;
   border-radius: 8px;
 }
 .theme-dark button:focus-visible,
 .theme-dark [role="button"]:focus-visible {
-  outline-color: rgba(255, 255, 255, 0.55);
+  outline-color: var(--q-accent-ring);
 }
 
 /* primary accent button sheen */
@@ -312,6 +366,108 @@ button:focus-visible,
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -16px rgba(0, 0, 0, 0.55);
 }
 
+/* ── gradbound theme adjustments ───────────────────────────────── */
+
+/* lamplight on leather: one warm gold key light above, a faint ember fill
+   at the edge, and a soft floor shadow that grounds the workspace */
+.theme-grad body {
+  /* Poppins carries the whole UI in this theme — labels, tags, everything;
+     Limelight (gradbound's display face) brands the wordmark. */
+  --font-plex: var(--font-poppins);
+  --font-qmono: var(--font-poppins);
+  background:
+    radial-gradient(1100px 460px at 20% -10%, rgba(217, 191, 140, 0.10), transparent 62%),
+    radial-gradient(900px 420px at 92% -6%, rgba(204, 89, 51, 0.05), transparent 58%),
+    radial-gradient(1200px 640px at 50% 122%, rgba(0, 0, 0, 0.30), transparent 66%),
+    var(--q-bg);
+  background-attachment: fixed;
+}
+
+.theme-grad .q-panel,
+.theme-grad .bg-q-panel {
+  background-image: linear-gradient(
+    180deg,
+    rgba(237, 232, 222, 0.045),
+    rgba(237, 232, 222, 0.015) 30%,
+    rgba(237, 232, 222, 0) 60%
+  );
+}
+
+/* navbar — deep espresso with a gold hairline instead of the navy sheen */
+.theme-grad .q-navbar {
+  background: linear-gradient(180deg, #2a2115, #1d1710 82%, #171208);
+  box-shadow: 0 1px 0 rgba(217, 191, 140, 0.18);
+}
+
+.theme-grad .q-scroll::-webkit-scrollbar-thumb {
+  background: rgba(237, 232, 222, 0.16);
+  border-radius: 8px;
+  border: 2.5px solid transparent;
+  background-clip: content-box;
+}
+.theme-grad .q-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(237, 232, 222, 0.30);
+  background-clip: content-box;
+  border: 2.5px solid transparent;
+}
+
+.theme-grad .q-shadow-sm {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 1px 1px rgba(0, 0, 0, 0.22);
+}
+.theme-grad .q-shadow-md {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 10px 26px -14px rgba(0, 0, 0, 0.52);
+}
+.theme-grad .q-lift:hover {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 12px 30px -16px rgba(0, 0, 0, 0.58);
+}
+
+.theme-grad ::selection {
+  background: rgba(217, 191, 140, 0.85);
+  color: #2a2115;
+}
+
+/* gradbound's selected state: SOLID gold with espresso ink — the site's
+   signature active chip (its subject grid, toggles, primary buttons),
+   not a wash. One override, every .q-on in the theme follows. */
+.theme-grad .q-on {
+  background: var(--q-accent);
+  color: var(--q-accent-fg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+/* the wordmark wears gradbound's art-deco display face in this theme */
+.theme-grad .q-wordmark {
+  font-family: var(--font-limelight), var(--font-poppins), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+.theme-grad .q-skeleton {
+  background-image: linear-gradient(
+    100deg,
+    rgba(237, 232, 222, 0.05) 30%,
+    rgba(237, 232, 222, 0.14) 50%,
+    rgba(237, 232, 222, 0.05) 70%
+  );
+}
+
+/* the navbar's Export action follows the theme's primary: white on black in
+   daylight, white in midnight, antique gold with espresso ink in gradbound */
+.q-export-btn {
+  background: #ffffff;
+  color: #09090b;
+}
+.q-export-btn:hover {
+  background: #e4e4e7;
+}
+.theme-grad .q-export-btn {
+  background: var(--q-accent);
+  color: var(--q-accent-fg);
+}
+.theme-grad .q-export-btn:hover {
+  background: var(--q-accent-strong);
+}
+
 /* ── preview skeleton + warm indicator ──────────────────────────── */
 
 @keyframes q-shimmer {
@@ -354,7 +510,7 @@ button:focus-visible,
   color: #ffffff;
 }
 .theme-dark ::selection {
-  background: rgba(233, 236, 246, 0.24);
+  background: rgba(151, 177, 255, 0.28);
   color: inherit;
 }
 

@@ -89,6 +89,13 @@ export interface Question {
   topic: string;
   topicMachine?: string;
   topicSource?: "verified" | "machine";
+  /** verified sub-topic within the topic — optional so a legacy cached
+   *  payload (pre-labels deployment) still renders; the API maps it from the
+   *  row column when present */
+  subtopic?: string;
+  /** multi-label question kinds: calculation | graph | explain | recall |
+   *  practical — independent of the topic/sub-topic tree */
+  kinds?: string[];
   specArea: string;
   difficulty: Difficulty;
   difficultyNote?: string;
@@ -107,8 +114,13 @@ export interface Question {
 
 export interface Filters {
   topics: string[];        // empty = all
+  /** drill-down within topics — empty = all; names are globally unique */
+  subtopics: string[];
   difficulty: Difficulty[]; // empty = all
   types: QType[];          // empty = all
+  /** question KINDS (calculation / graph / …) — a separate dimension from
+   *  topics & sub-topics, multi-label per question */
+  kinds: string[];
   sessions: string[];      // empty = all
   papers: string[];        // paperCodes in the pool — MUST be exactly one
                             // paper for a draft to be exportable as one PDF

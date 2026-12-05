@@ -1,71 +1,31 @@
 "use client";
 
 import { useEffect, useMemo, useCallback, useRef, useState } from "react";
-import {
-  DndContext,
-  closestCenter,
-  PointerSensor,
-  KeyboardSensor,
-  useSensor,
-  useSensors,
-  type DragEndEvent,
-} from "@dnd-kit/core";
-import {
-  SortableContext,
-  verticalListSortingStrategy,
-  useSortable,
-} from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
-import { useQuanta, matches } from "@/lib/store";
+import { useQuanta } from "@/lib/store";
 import { activePaperMeta, type PaperMeta } from "@/lib/paper-meta";
+import { useShallow } from "zustand/react/shallow";
 import { useBranding } from "@/lib/branding-store";
 import { Wordmark } from "@/components/quanta/logo";
 import { FilterRail, RailMini } from "@/components/quanta/rail";
 import { QuestionBank, BankStrip } from "@/components/quanta/bank";
-import { SlotCard } from "@/components/quanta/slot-card";
+import { DraftPane } from "@/components/quanta/draft-pane";
 import { warmPreviews, usePreviewWarmStatus, peekWarmBytes, type PreviewMode } from "@/components/quanta/pdf-preview";
 import { PaperCanvas } from "@/components/quanta/paper/paper-canvas";
-import { STRATEGIES, paperNumbering } from "@/lib/assemble";
 import type { Question } from "@/lib/types";
-import { FileDown, FileText, CircleHelp, SlidersHorizontal, X, PencilRuler, Eye, Moon, Sun, Library, Undo2, Redo2 } from "lucide-react";
+import { FileDown, FileText, CircleHelp, SlidersHorizontal, X, Eye, Library, Undo2, Redo2, Maximize, Minimize, PanelRightClose, PanelRightOpen, ChevronDown, Palette, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 
-function SortableSlot({
-  id,
-  index,
-  children,
-}: {
-  id: string;
-  index: number;
-  children: (handle: React.ReactNode) => React.ReactNode;
-}) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id });
-  const handle = (
-    <span
-      ref={setNodeRef}
-      {...attributes}
-      {...listeners}
-      className="inline-flex"
-      style={{ touchAction: "none" }}
-    />
-  );
-  return (
-    <div
-      style={{
-        transform: CSS.Transform.toString(transform),
-        transition,
-        zIndex: isDragging ? 30 : undefined,
-        opacity: isDragging ? 0.92 : 1,
-        boxShadow: isDragging ? "0 16px 36px -14px rgba(19,26,36,0.35)" : undefined,
-      }}
-    >
-      {children(handle)}
-    </div>
-  );
-}
-
-type View = "build" | "preview";
+/* Three finished themes, one voice:
+ *  · Daylight — pure monochrome zinc; the accent IS black (the default)
+ *  · Midnight — blue-graded dark with a periwinkle accent
+ *  · Dune — warm earth tones and antique gold */
+type ThemeName = "light" | "dark" | "grad";
+const THEMES: { key: ThemeName; label: string; hint: string; swatch: [string, string, string] }[] = [
+  { key: "light", label: "Daylight", hint: "Pure monochrome · black accent", swatch: ["#fafafa", "#09090b", "#e4e4e7"] },
+  { key: "dark", label: "Midnight", hint: "Blue-graded dark · periwinkle", swatch: ["#0d1017", "#97b1ff", "#e8ebf4"] },
+  { key: "grad", label: "Dune", hint: "Warm earth · antique gold", swatch: ["#393022", "#d9bf8c", "#ede8de"] },
+];
 
 export default function Page() {
   const {
@@ -73,33 +33,53 @@ export default function Page() {
     loading,
     loaded,
     slots,
-    filters,
     load,
-    shuffle,
-    redraftUnlocked,
-    setSlotQuestion,
-    toggleLock,
-    clearSlot,
-    moveSlot,
     undo,
     redo,
     past,
     future,
-    strategy,
-    ramp,
   } = useQuanta();
   const { toast } = useToast();
   const [exporting, setExporting] = useState<"qp" | "ms" | null>(null);
-  const [view, setView] = useState<View>("build");
+  /* Paper studio — the full paper customization surface; the SAME object
+   * drives the live paper, the warm-up, the PDF preview and the export. */
+  const paperSettings = useBranding(
+    useShallow((s) => ({
+      fontFace: s.fontFace,
+      coverStyle: s.coverStyle,
+      coverTitle: s.coverTitle,
+      coverDate: s.coverDate,
+      orgSub: s.orgSub,
+      formulaSheet: s.formulaSheet,
+      examChrome: s.examChrome,
+      sectionTotals: s.sectionTotals,
+      extraPages: s.extraPages,
+      accent: s.accent,
+    })),
+  );
+  /* The right pane is ALWAYS the paper — build moved into the workbench
+   * column. subView picks live (instant HTML) vs pdf (the true export);
+   * paperMin collapses the pane so the workbench takes the room. */
+  const [subView, setSubView] = useState<"live" | "pdf">("live");
+  const [paperMin, setPaperMin] = useState(false);
   const [previewMode, setPreviewMode] = useState<PreviewMode>("qp");
   const [showHelp, setShowHelp] = useState(false);
   const [railOpen, setRailOpen] = useState(false);
   const [railMin, setRailMin] = useState(false);
+  /** sidebar widened (420px) — room for the Paper studio's controls */
+  const [railWide, setRailWide] = useState(false);
   const [bankOpen, setBankOpen] = useState(true);
   const [bankDrawer, setBankDrawer] = useState(false);
-  const [dark, setDark] = useState(false);
+  /** which of the three themes is active — persisted, applied on <html> */
+  const [theme, setTheme] = useState<ThemeName>("light");
+  const [themeMenu, setThemeMenu] = useState(false);
+  const themeRef = useRef<HTMLDivElement>(null);
+  const [isFs, setIsFs] = useState(false);
+  /** the Export button opens ONE quiet menu: question paper or mark scheme */
+  const [exportMenu, setExportMenu] = useState(false);
+  const exportRef = useRef<HTMLDivElement>(null);
   /** main scroll host — reset when the view switches so a mid-page scroll in
-   *  Build never lands the user mid-page under the Preview toolbar */
+   *  Live never lands the user mid-page under the PDF toolbar */
   const mainRef = useRef<HTMLElement>(null);
 
   const { orgName, watermark } = useBranding();
@@ -108,14 +88,17 @@ export default function Page() {
     load();
     // theme + paper customisation persist in localStorage; hydrate after mount
     // so the first client render matches the server markup
-    setDark(localStorage.getItem("tb-theme") === "dark");
+    const saved = localStorage.getItem("tb-theme");
+    if (saved === "dark" || saved === "grad") setTheme(saved);
     useBranding.persist.rehydrate();
   }, [load]);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("theme-dark", dark);
-    localStorage.setItem("tb-theme", dark ? "dark" : "light");
-  }, [dark]);
+    const root = document.documentElement;
+    root.classList.toggle("theme-dark", theme === "dark");
+    root.classList.toggle("theme-grad", theme === "grad");
+    localStorage.setItem("tb-theme", theme);
+  }, [theme]);
 
   const byId = useMemo(() => {
     const m = new Map<string, Question>();
@@ -133,29 +116,79 @@ export default function Page() {
     [slots],
   );
 
+  /** Full screen is a display toggle — track the OS state so the icon stays
+   *  honest when the user leaves via Esc. */
+  useEffect(() => {
+    const fn = () => setIsFs(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", fn);
+    return () => document.removeEventListener("fullscreenchange", fn);
+  }, []);
+
+  /** The export + theme menus close on outside click / Escape. */
+  useEffect(() => {
+    if (!exportMenu && !themeMenu) return;
+    const onDoc = (e: MouseEvent) => {
+      if (exportRef.current && !exportRef.current.contains(e.target as Node)) setExportMenu(false);
+      if (themeRef.current && !themeRef.current.contains(e.target as Node)) setThemeMenu(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setExportMenu(false);
+        setThemeMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [exportMenu, themeMenu]);
+
+  const toggleFullscreen = useCallback(() => {
+    try {
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+      else void document.documentElement.requestFullscreen().catch(() => {});
+    } catch {
+      /* fullscreen can be unavailable (embedded frames) — stay silent */
+    }
+  }, []);
+
+  /** A minimized paper is a desktop arrangement: crossing below the lg
+   *  breakpoint restores the pane, so no narrow viewport can strand the
+   *  user with a hidden paper. */
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const fn = () => {
+      if (!mq.matches) setPaperMin(false);
+    };
+    mq.addEventListener("change", fn);
+    return () => mq.removeEventListener("change", fn);
+  }, []);
+
   /** Warm both PDFs while the user works — in EITHER mode now: the live
    *  paper needs no server, but the export does, and a previewing user
    *  should still land an instant download. Build mode keeps its settle
    *  debounce; preview edits re-warm on the same schedule. */
   const draftIdsKey = draftIds.join(",");
+  const settingsKey = useMemo(() => JSON.stringify(paperSettings), [paperSettings]);
   useEffect(() => {
     if (!draftIdsKey) return;
-    const t = setTimeout(() => warmPreviews(draftIds, orgName, watermark), 300);
+    const t = setTimeout(() => warmPreviews(draftIds, orgName, watermark, settingsKey, paperSettings), 300);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [draftIdsKey, orgName, watermark]);
+  }, [draftIdsKey, orgName, watermark, settingsKey]);
 
   /** Live status of the background preview build — drives the quiet dot on
    *  the Preview switch so users can SEE the paper being pre-built while
    *  they stay in Build mode. */
-  const previewWarm = usePreviewWarmStatus(previewMode, draftIdsKey, orgName, watermark);
+  const previewWarm = usePreviewWarmStatus(previewMode, draftIdsKey, orgName, watermark, settingsKey);
 
-  /** View switches start from the top: the Preview toolbar then always sits
-   *  below the canvas header instead of sliding over it, and returning to
-   *  Build opens at the top of the draft. */
+  /** View switches start from the top: the PDF toolbar then always sits
+   *  below the paper header instead of sliding over it. */
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
-  }, [view]);
+  }, [subView, previewMode]);
 
   const canUndo = past.length > 0;
   const canRedo = future.length > 0;
@@ -179,14 +212,6 @@ export default function Page() {
     return () => window.removeEventListener("keydown", onKey);
   }, [undo, redo]);
 
-  /** Paper numbering exactly as buildPaper computes it — Section A (MCQ) first. */
-  const numbering = useMemo(() => paperNumbering(draftQuestions), [draftQuestions]);
-
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(KeyboardSensor),
-  );
-
   /** Active paper profile — derived from the draft's questions via the
    *  registry, never hardcoded: chemistry / maths / more units appear the
    *  moment their banks are seeded. */
@@ -202,25 +227,6 @@ export default function Page() {
     for (const q of draftQuestions) topics.set(q.topic, (topics.get(q.topic) ?? 0) + 1);
     return { marks, minutes, topics, filled: draftQuestions.length, total: slots.length };
   }, [draftQuestions, slots, paper]);
-
-  const pool = useMemo(() => questions.filter((q) => matches(q, filters)).length, [questions, filters]);
-
-  const strategyLabel = useMemo(
-    () => STRATEGIES.find((s) => s.key === strategy)?.label ?? "",
-    [strategy],
-  );
-
-  const onDragEnd = useCallback(
-    (e: DragEndEvent) => {
-      const { active, over } = e;
-      if (!over || active.id === over.id) return;
-      const from = parseInt(String(active.id).split("-")[1], 10);
-      const to = parseInt(String(over.id).split("-")[1], 10);
-      if (Number.isNaN(from) || Number.isNaN(to)) return;
-      moveSlot(from, to);
-    },
-    [moveSlot],
-  );
 
   /** Filename from the server's Content-Disposition, which the export route
    *  derives from the paper's registry profile — physics, chemistry, maths all
@@ -245,7 +251,7 @@ export default function Page() {
        * background pre-build runs in BOTH modes) — download straight from
        * the local bytes, no round trip, no wait. Cold papers fall through
        * to the server, whose LRU + inflight dedup make the build cheap. */
-      const warm = peekWarmBytes(mode, draftIdsKey, orgName, watermark);
+      const warm = peekWarmBytes(mode, draftIdsKey, orgName, watermark, settingsKey);
       if (warm) {
         const blob = new Blob([warm.buf], { type: "application/pdf" });
         const url = URL.createObjectURL(blob);
@@ -265,7 +271,7 @@ export default function Page() {
         const res = await fetch("/api/export", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ids, mode, org: orgName, wm: watermark }),
+          body: JSON.stringify({ ids, mode, org: orgName, wm: watermark, settings: paperSettings }),
         });
         if (!res.ok) throw new Error((await res.json()).error ?? "export failed");
         const blob = await res.blob();
@@ -285,32 +291,7 @@ export default function Page() {
         setExporting(null);
       }
     },
-    [slots, toast, paper, draftIdsKey, orgName, watermark],
-  );
-
-  const swapSlot = useCallback(
-    (idx: number) => {
-      const used = new Set(slots.map((s) => s.qid).filter(Boolean) as string[]);
-      const cands = questions.filter((q) => matches(q, filters) && !used.has(q.questionId));
-      if (!cands.length) {
-        toast({ title: "Pool exhausted", description: "No unused questions match the current filters." });
-        return;
-      }
-      const q = cands[Math.floor(Math.random() * cands.length)];
-      setSlotQuestion(idx, q.questionId);
-    },
-    [slots, questions, filters, setSlotQuestion, toast],
-  );
-
-  const fillSlot = useCallback(
-    (idx: number) => {
-      const used = new Set(slots.map((s) => s.qid).filter(Boolean) as string[]);
-      const cands = questions.filter((q) => matches(q, filters) && !used.has(q.questionId));
-      if (!cands.length) return;
-      const q = cands[Math.floor(Math.random() * cands.length)];
-      setSlotQuestion(idx, q.questionId);
-    },
-    [slots, questions, filters, setSlotQuestion],
+    [slots, toast, paper, draftIdsKey, orgName, watermark, settingsKey, paperSettings],
   );
 
   /* The top navbar is black in both themes (Vercel-console style), so its
@@ -351,12 +332,55 @@ export default function Page() {
             <Redo2 size={15} />
           </button>
         </div>
+        <div className="relative" ref={themeRef}>
+          <button
+            onClick={() => setThemeMenu((v) => !v)}
+            aria-expanded={themeMenu}
+            aria-haspopup="menu"
+            title="Theme"
+            className={themeMenu ? "bg-white/10 text-white" : iconBtn}
+          >
+            <Palette size={16} />
+          </button>
+          {themeMenu && (
+            <div role="menu" className="absolute right-0 top-[calc(100%+8px)] w-[236px] rounded-xl border border-q-line bg-q-panel q-shadow-md p-1.5 z-50 q-fade-in">
+              {THEMES.map((t) => (
+                <button
+                  key={t.key}
+                  role="menuitemradio"
+                  aria-checked={theme === t.key}
+                  onClick={() => {
+                    setTheme(t.key);
+                    setThemeMenu(false);
+                  }}
+                  className={`w-full flex items-center gap-2.5 text-left px-2.5 py-2 rounded-lg transition-colors ${
+                    theme === t.key ? "bg-q-panel2" : "hover:bg-q-panel2"
+                  }`}
+                >
+                  <span
+                    className="flex items-center shrink-0 rounded-full border border-q-line overflow-hidden"
+                    aria-hidden
+                  >
+                    {t.swatch.map((c) => (
+                      <span key={c} style={{ background: c, width: 12, height: 18 }} />
+                    ))}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[12.5px] font-medium text-q-ink">{t.label}</span>
+                    <span className="block q-tag text-q-faint mt-0.5">{t.hint}</span>
+                  </span>
+                  {theme === t.key && <Check size={14} className="text-q-accent shrink-0" />}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
         <button
-          onClick={() => setDark((v) => !v)}
-          className={dark ? "bg-white/10 text-white" : iconBtn}
-          title={dark ? "Switch to light theme" : "Switch to dark theme"}
+          onClick={toggleFullscreen}
+          className={isFs ? "bg-white/10 text-white" : iconBtn}
+          title={isFs ? "Exit full screen" : "Full screen"}
         >
-          {dark ? <Sun size={16} /> : <Moon size={16} />}
+          {isFs ? <Minimize size={16} /> : <Maximize size={16} />}
         </button>
         <button
           onClick={() => setShowHelp((v) => !v)}
@@ -365,35 +389,60 @@ export default function Page() {
         >
           <CircleHelp size={16} />
         </button>
-        <Button
-          onClick={() => doExport("ms")}
-          disabled={exporting !== null || stats.filled === 0}
-          variant="outline"
-          className="border-white/20 bg-transparent text-zinc-300 hover:text-white hover:bg-white/5 hover:border-white/30 gap-1.5 h-8 px-2.5 sm:px-3"
-        >
-          <FileText size={13} />
-          <span className="hidden sm:inline">{exporting === "ms" ? "Building…" : "Mark scheme"}</span>
-        </Button>
-        <Button
-          onClick={() => doExport("qp")}
-          disabled={exporting !== null || stats.filled === 0}
-          className="bg-white hover:bg-zinc-200 text-[#09090b] font-medium gap-1.5 h-8 px-2.5 sm:px-3"
-        >
-          <FileDown size={13} />
-          <span className="hidden sm:inline">{exporting === "qp" ? "Building…" : "Export paper"}</span>
-        </Button>
-        <div className="hidden sm:flex items-center gap-2 rounded-full border border-white/15 bg-white/5 pl-2.5 pr-3 py-[7px]">
-          <span className="w-1.5 h-1.5 rounded-full bg-q-green" />
-          <span className="q-tag text-zinc-400">
-            <span className="text-white font-semibold">{questions.length}</span> in bank
-          </span>
+        {/* one export button, two documents — the menu keeps the navbar quiet */}
+        <div className="relative" ref={exportRef}>
+          <Button
+            onClick={() => setExportMenu((v) => !v)}
+            disabled={exporting !== null || stats.filled === 0}
+            aria-expanded={exportMenu}
+            aria-haspopup="menu"
+            className="q-export-btn font-medium gap-1 h-8 px-2.5 sm:px-3"
+          >
+            <FileDown size={13} />
+            <span className="hidden sm:inline">{exporting ? "Building…" : "Export"}</span>
+            <ChevronDown size={12} className={`transition-transform ${exportMenu ? "rotate-180" : ""}`} />
+          </Button>
+          {exportMenu && (
+            <div role="menu" className="absolute right-0 top-[calc(100%+8px)] w-[248px] rounded-xl border border-q-line bg-q-panel q-shadow-md p-1.5 z-50 q-fade-in">
+              <button
+                role="menuitem"
+                onClick={() => {
+                  setExportMenu(false);
+                  doExport("qp");
+                }}
+                className="w-full flex items-start gap-2.5 text-left px-2.5 py-2 rounded-lg hover:bg-q-panel2 transition-colors"
+              >
+                <FileDown size={14} className="mt-0.5 text-q-accent shrink-0" />
+                <span className="min-w-0">
+                  <span className="block text-[12.5px] font-medium text-q-ink">Question paper</span>
+                  <span className="block q-tag text-q-faint mt-0.5">The exam paper — cover, questions, formula sheet</span>
+                </span>
+              </button>
+              <button
+                role="menuitem"
+                onClick={() => {
+                  setExportMenu(false);
+                  doExport("ms");
+                }}
+                className="w-full flex items-start gap-2.5 text-left px-2.5 py-2 rounded-lg hover:bg-q-panel2 transition-colors"
+              >
+                <FileText size={14} className="mt-0.5 text-q-accent shrink-0" />
+                <span className="min-w-0">
+                  <span className="block text-[12.5px] font-medium text-q-ink">Mark scheme</span>
+                  <span className="block q-tag text-q-faint mt-0.5">Answers, marking points and guidance</span>
+                </span>
+              </button>
+            </div>
+          )}
         </div>
       </header>
 
       {showHelp && (
         <div className="px-5 py-2.5 border-b border-q-line bg-q-accentsoft text-[12.5px] text-q-muted leading-relaxed q-fade-in">
-          Pick a strategy, set a target, hover a question to swap or pin it, drag to reorder —
-          <span className="text-q-accent"> Preview</span> shows the exact exported PDF. Wrong move? <span className="text-q-accent">⌘Z</span> takes the draft back.
+          Minimize the paper and the workbench splits into two: the bank on the left, your draft on the right.
+          Drag or nudge to reorder, Replace picks any question from any topic. The pane on the right is the{" "}
+          <span className="text-q-accent">live paper</span> — flip it to <span className="text-q-accent">PDF</span> for the exact export.
+          Wrong move? <span className="text-q-accent">⌘Z</span> takes the draft back.
         </div>
       )}
 
@@ -405,7 +454,11 @@ export default function Page() {
           {railMin ? (
             <RailMini onExpand={() => setRailMin(false)} />
           ) : (
-            <FilterRail onCollapse={() => setRailMin(true)} />
+            <FilterRail
+              onCollapse={() => setRailMin(true)}
+              wide={railWide}
+              onToggleWide={() => setRailWide((v) => !v)}
+            />
           )}
         </div>
         {/* mobile/tablet rail drawer */}
@@ -424,209 +477,191 @@ export default function Page() {
           </div>
         )}
 
-        {/* question bank drawer — small screens, both modes */}
+        {/* question bank drawer — small screens; the workbench tabs ride along */}
         {bankDrawer && (
           <div className="fixed inset-0 z-40 lg:hidden">
             <div className="absolute inset-0 bg-q-ink/30" onClick={() => setBankDrawer(false)} />
-            <QuestionBank variant="drawer" onClose={() => setBankDrawer(false)} />
+            <QuestionBank variant="drawer" onClose={() => setBankDrawer(false)} draft={<DraftPane />} />
           </div>
         )}
 
-        {/* question bank — interactive in both modes */}
+        {/* workbench — the question bank AND the paper under construction in
+            one column; the pane on the right is just the paper. Expand grows
+            into the 50/50 workstation (bank + build, no switching); minimize
+            hands the room back to the paper. */}
         {bankOpen ? (
-          <QuestionBank onClose={() => setBankOpen(false)} />
+          <QuestionBank
+            onClose={() => {
+              /* in the 50/50 split "minimize" means: bring the paper back
+                 (the bank becomes the compact column again) — never a blank
+                 middle; in the compact column it collapses to the strip */
+              if (paperMin) setPaperMin(false);
+              else setBankOpen(false);
+            }}
+            onExpand={() => {
+              setBankOpen(true);
+              setPaperMin(true);
+            }}
+            expanded={paperMin}
+            draft={<DraftPane expanded={paperMin} bare={paperMin} />}
+          />
         ) : (
           <BankStrip onOpen={() => setBankOpen(true)} />
         )}
 
-        <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto q-scroll relative">
-          {/* canvas header */}
-          <div className="sticky top-0 z-10 bg-q-bg/85 backdrop-blur-md border-b border-q-line/70">
-            <div className="max-w-[880px] mx-auto px-6 py-3 flex items-center gap-4">
-              <button
-                onClick={() => setRailOpen(true)}
-                className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
-                title="Filters"
-              >
-                <SlidersHorizontal size={15} />
-              </button>
-              <button
-                onClick={() => setBankDrawer(true)}
-                className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
-                title="Question bank"
-              >
-                <Library size={15} />
-              </button>
-              <div className="min-w-0 hidden sm:block">
-                <h1 className="text-[16.5px] font-semibold text-q-ink tracking-tight leading-tight">Draft paper</h1>
-                <p className="q-tag text-q-faint mt-0.5 truncate">
-                  {pool} in pool · {slots.length} slots · {strategyLabel}
-                  {strategy === "progressive" ? ` · ${ramp}` : ""}
-                </p>
-              </div>
-              <div className="flex-1" />
-              {/* view switcher */}
-              <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
-                {(["build", "preview"] as const).map((key) => {
-                  const meta = { build: ["Build", PencilRuler], preview: ["Preview", Eye] } as const;
-                  const [label, Icon] = meta[key];
-                  return (
-                    <button
-                      key={key}
-                      onClick={() => setView(key)}
-                      title={
-                        key === "preview"
-                          ? previewWarm === "ready"
-                            ? "Preview is pre-built — switches instantly"
-                            : previewWarm === "warming"
-                              ? "Pre-building the preview in the background…"
-                              : undefined
-                          : undefined
-                      }
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-all ${
-                        view === key ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
-                      }`}
-                    >
-                      <Icon size={13} />
-                      {label}
-                      {key === "preview" && previewWarm !== "none" && (
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                            previewWarm === "ready"
-                              ? "bg-q-green"
-                              : "bg-q-amber q-warm-pulse"
-                          }`}
-                        />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+        {paperMin ? (
+          /* paper minimized — one slim restore strip; the workbench (and rail)
+              take the room. Desktop-only: crossing below lg auto-restores. */
+          <div className="hidden lg:flex flex-col w-[46px] shrink-0 border-l border-q-line bg-q-panel items-center pt-3">
+            <button
+              onClick={() => setPaperMin(false)}
+              title="Show the paper"
+              aria-label="Show the paper"
+              className="p-2 rounded-lg text-q-faint hover:text-q-ink hover:bg-q-panel2 transition-colors"
+            >
+              <PanelRightOpen size={16} />
+            </button>
+            <button
+              onClick={() => setPaperMin(false)}
+              title="Show the paper"
+              className="q-label mt-2 text-q-faint hover:text-q-muted transition-colors"
+              style={{ writingMode: "vertical-rl" }}
+            >
+              The paper
+            </button>
           </div>
-
-          <div className="max-w-[880px] mx-auto px-6 pt-5 pb-40">
-            {/* build view — stays mounted so Preview keeps its state. The inactive
-                view is laid out OFF-SCREEN rather than display:none: the live
-                paper's measuring layer reads real geometry from whichever view is
-                hidden, and display:none zeroes every measurement. */}
-            <div className={view === "build" ? "relative" : "q-offscreen"}>
-              {loading && (
-                <div className="space-y-3">
-                  {Array.from({ length: 4 }).map((_, i) => (
-                    <div key={i} className="q-pulse rounded-lg border border-q-line bg-q-panel h-32" />
-                  ))}
+        ) : (
+          <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto q-scroll relative">
+            {/* paper header — the workstation chrome exactly as it was: the
+                title names the document being read, Live/PDF picks the
+                rendering, Customize opens the Paper studio, and minimize
+                hands the room to the workbench. The qp/ms tabs live in the
+                toolbars below, with the page counter and zoom. */}
+            <div className="sticky top-0 z-10 bg-q-bg/85 backdrop-blur-md border-b border-q-line/70">
+              <div className="max-w-[880px] mx-auto px-6 py-3 flex items-center gap-4">
+                {/* left cluster — drawers (mobile) and the title */}
+                <button
+                  onClick={() => setRailOpen(true)}
+                  className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
+                  title="Filters"
+                >
+                  <SlidersHorizontal size={15} />
+                </button>
+                <button
+                  onClick={() => setBankDrawer(true)}
+                  className="lg:hidden p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
+                  title="Question bank"
+                >
+                  <Library size={15} />
+                </button>
+                <div className="min-w-0 hidden sm:block">
+                  <h1 className="text-[16.5px] font-semibold text-q-ink tracking-tight leading-tight">
+                    {previewMode === "qp" ? "Question paper" : "Mark scheme"}
+                  </h1>
+                  <p className="q-tag text-q-faint mt-0.5 truncate">
+                    {stats.filled === 0
+                      ? "pick questions in the workbench — the paper builds itself here"
+                      : `${stats.filled} questions · ${stats.marks} marks · ${stats.minutes} min`}
+                  </p>
                 </div>
-              )}
-
-              {loaded && !loading && slots.length === 0 && (
-                <div className="q-panel rounded-xl px-6 py-12 text-center mt-4 q-shadow-sm q-fade-in">
-                  <div className="mx-auto w-11 h-11 rounded-full bg-q-accentsoft border border-q-accent/20 flex items-center justify-center mb-3.5">
-                    <PencilRuler size={18} className="text-q-accent" />
-                  </div>
-                  <div className="text-[15px] font-medium text-q-ink">Your draft is empty</div>
-                  <div className="q-tag text-q-faint mt-2 leading-relaxed">
-                    Choose your filters, then select “Shuffle &amp; build” in the sidebar
-                    <br />
-                    — or pick questions from the bank
-                  </div>
+                <div className="flex-1" />
+                {/* live / pdf — the exact export is one click, pre-built */}
+                <div className="flex items-center rounded-lg border border-q-line bg-q-panel p-0.5 q-shadow-sm">
+                  {(["live", "pdf"] as const).map((key) => {
+                    const [label, Icon] = key === "live" ? (["Live", Eye] as const) : (["PDF", FileText] as const);
+                    return (
+                      <button
+                        key={key}
+                        onClick={() => setSubView(key)}
+                        title={
+                          key === "pdf"
+                            ? previewWarm === "ready"
+                              ? "The true PDF is pre-built — switches instantly"
+                              : previewWarm === "warming"
+                                ? "Pre-building the PDF in the background…"
+                                : "The exported PDF, byte-for-byte"
+                            : "The paper, rendered instantly from your draft"
+                        }
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-all ${
+                          subView === key ? "bg-q-accent text-q-accentfg shadow-sm" : "text-q-muted hover:text-q-ink"
+                        }`}
+                      >
+                        <Icon size={13} />
+                        {label}
+                        {key === "pdf" && previewWarm !== "none" && (
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                              previewWarm === "ready"
+                                ? "bg-q-green"
+                                : "bg-q-amber q-warm-pulse"
+                            }`}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
-              )}
-
-              {loaded && !loading && slots.length > 0 && (
-                <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
-                  <SortableContext items={slots.map((_, i) => `slot-${i}`)} strategy={verticalListSortingStrategy}>
-                    <div className="space-y-3">
-                      {slots.map((slot, i) => {
-                        const q = slot.qid ? byId.get(slot.qid) ?? null : null;
-                        return (
-                          <SortableSlot key={`slot-${i}`} id={`slot-${i}`} index={i}>
-                            {(handle) => (
-                              <div className="relative">
-                                <div className="absolute -left-1 top-3 z-10">{handle}</div>
-                                <SlotCard
-                                  displayNum={q ? numbering.get(q.questionId) ?? i + 1 : i + 1}
-                                  q={q}
-                                  slot={slot}
-                                  swappable={pool > stats.filled}
-                                  onSwap={() => swapSlot(i)}
-                                  onLock={() => toggleLock(i)}
-                                  onRemove={() => clearSlot(i)}
-                                  onFill={() => fillSlot(i)}
-                                />
-                              </div>
-                            )}
-                          </SortableSlot>
-                        );
-                      })}
-                    </div>
-                  </SortableContext>
-                </DndContext>
-              )}
+                {/* minimize — the 50/50 workbench takes the room */}
+                <button
+                  onClick={() => {
+                    /* the 50/50 workbench needs the bank column open — never
+                       a minimized paper beside a minimized bank (blank middle) */
+                    setBankOpen(true);
+                    setPaperMin(true);
+                  }}
+                  title="Minimize the paper — the workbench takes the room"
+                  aria-label="Minimize the paper"
+                  className="hidden lg:inline-flex p-2 rounded-md border border-q-line text-q-muted hover:text-q-ink bg-q-panel q-shadow-sm"
+                >
+                  <PanelRightClose size={15} />
+                </button>
+              </div>
             </div>
 
-            {/* preview view — the LIVE paper: rendered from the draft in the
-                same frame, no server round trip. The true PDF stays one click
-                away inside the canvas ("PDF" view, still pre-built in the
-                background). Inactive = off-screen, still laid out (see above). */}
-            <div className={view === "preview" ? "relative" : "q-offscreen"}>
+            <div className="max-w-[880px] mx-auto px-6 pt-3 pb-40">
               <PaperCanvas
                 questions={draftQuestions}
                 mode={previewMode}
                 onModeChange={setPreviewMode}
-                active={view === "preview"}
+                subView={subView}
+                onSubViewChange={setSubView}
+                active
                 org={orgName}
                 wm={watermark}
+                settings={paperSettings}
               />
             </div>
-          </div>
-        </main>
+          </main>
+        )}
       </div>
 
-      {/* status bar */}
-      <footer className="border-t border-q-line bg-q-panel/95 backdrop-blur z-30">
-        <div className="min-h-[52px] px-4 sm:px-5 py-2.5 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <div className="flex items-center gap-6">
-            <div>
-              <div className="q-label">Draft</div>
-              <div className="text-[15px] font-semibold text-q-ink mt-0.5">
-                {stats.filled}/{stats.total}
-                <span className="q-tag text-q-faint font-normal ml-1.5">questions</span>
-              </div>
-            </div>
-            <div className="h-9 w-px bg-q-line" />
-            <div>
-              <div className="q-label">Marks</div>
-              <div className="text-[15px] font-semibold text-q-accent mt-0.5">
-                {stats.marks}
-                <span className="q-tag text-q-faint font-normal ml-1.5">total</span>
-              </div>
-            </div>
-            <div className="h-9 w-px bg-q-line" />
-            <div>
-              <div className="q-label">Time</div>
-              <div className="text-[15px] font-semibold text-q-ink mt-0.5">
-                {stats.minutes}
-                <span className="q-tag text-q-faint font-normal ml-1.5">min</span>
-              </div>
-            </div>
+      {/* status bar — one quiet line: the draft, its weight, its topics */}
+      <footer className="border-t border-q-line bg-q-panel z-30">
+        <div className="min-h-[44px] px-4 sm:px-5 py-2.5 flex items-center gap-x-4 gap-y-1.5 flex-wrap">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-[13px] font-semibold text-q-ink tabular-nums">
+              {stats.filled}
+              <span className="text-q-faint font-normal">/{stats.total}</span>
+            </span>
+            <span className="q-tag text-q-faint">questions</span>
+            <span className="text-q-faint">·</span>
+            <span className="text-[13px] font-semibold text-q-accent tabular-nums">{stats.marks}</span>
+            <span className="q-tag text-q-faint">marks</span>
+            <span className="text-q-faint">·</span>
+            <span className="text-[13px] font-semibold text-q-ink tabular-nums">{stats.minutes}</span>
+            <span className="q-tag text-q-faint">min</span>
           </div>
 
           {/* topic balance */}
-          <div className="hidden lg:flex items-center gap-3 flex-1 min-w-0 ml-1 overflow-hidden">
-            <div className="h-9 w-px bg-q-line shrink-0" />
-            <div className="min-w-0 flex items-center gap-1.5 flex-nowrap overflow-hidden">
-              <span className="q-label mr-1 shrink-0">Topics</span>
-              {[...stats.topics.entries()].slice(0, 3).map(([t, n]) => (
-                <span key={t} className="q-tag text-q-muted bg-q-panel2 border border-q-line rounded-full px-2.5 py-1 truncate max-w-[150px] whitespace-nowrap shrink" title={t}>
-                  {t} · {n}
-                </span>
-              ))}
-              {stats.topics.size > 3 && (
-                <span className="q-tag text-q-faint whitespace-nowrap shrink-0">+{stats.topics.size - 3}</span>
-              )}
-              {stats.topics.size === 0 && <span className="q-tag text-q-faint">—</span>}
-            </div>
+          <div className="hidden lg:flex items-center gap-1.5 flex-1 min-w-0 ml-1 overflow-hidden">
+            {[...stats.topics.entries()].slice(0, 3).map(([t, n]) => (
+              <span key={t} className="q-tag text-q-muted bg-q-panel2 border border-q-line rounded-full px-2.5 py-1 truncate max-w-[150px] whitespace-nowrap shrink" title={t}>
+                {t} · {n}
+              </span>
+            ))}
+            {stats.topics.size > 3 && (
+              <span className="q-tag text-q-faint whitespace-nowrap shrink-0">+{stats.topics.size - 3}</span>
+            )}
           </div>
         </div>
       </footer>

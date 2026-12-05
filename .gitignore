@@ -52,3 +52,12 @@ prompt
 server.log
 # Skills directory
 /skills/
+# classification working artifacts (regenerable: classify.py -> build_labels.py -> apply_labels.py)
+scripts/tax/backup/
+scripts/tax/questions_dump.json
+scripts/tax/labels_v1.json
+# sandbox working artifacts (never ship these)
+tool-results/
+download/
+upload/Screenshot_*
+agent-ctx/

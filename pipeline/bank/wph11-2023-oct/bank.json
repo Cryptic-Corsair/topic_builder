@@ -20,6 +20,10 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
   "difficultyNote": "scalar/vector classification",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A quantity is either a scalar or a vector.",
@@ -105,6 +109,10 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "easy",
   "difficultyNote": "SI unit of momentum kg m s-1",
+  "subtopic": "Momentum & impulse",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following is an SI unit for momentum?"
@@ -193,6 +201,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "elastic limit description",
+  "subtopic": "Material properties & deformation",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following could be used to describe the elastic limit of a material?"
@@ -275,6 +287,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
   "difficultyNote": "ball falling through air",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A ball falls through air from rest.",
@@ -360,6 +377,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "helicopter increasing speed, work done",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A helicopter moves vertically upwards with an increasing speed.",
@@ -452,6 +473,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "object moving with velocity v",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "An object moves with a velocity v.",
@@ -539,6 +564,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "power station output",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A power station provides an electrical output power of 2.1 GW. The power station",
@@ -625,6 +654,10 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
   "difficultyNote": "tensile force on wire",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student applied a tensile force to a metal wire of length x and diameter d.",
@@ -716,6 +749,11 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "medium",
   "difficultyNote": "suspended box, vector equation of tensions",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A box of weight W is suspended, in equilibrium, from a support by two ropes.",
@@ -835,6 +873,10 @@
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
   "difficultyNote": "work done by rope at an angle",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "A box is pulled along the ground by a rope inclined at an angle of 40° to the horizontal",
@@ -944,6 +986,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
   "difficultyNote": "rocket launched vertically, 4 marks",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The photograph shows a rocket. This rocket is launched vertically.",
@@ -1096,6 +1143,11 @@
   "specArea": "Mechanics — Momentum",
   "difficulty": "medium",
   "difficultyNote": "trolley collision demonstration, 6 marks",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "explain",
+   "practical"
+  ],
   "stem": {
    "lines": [
     "A teacher demonstrated the principle of conservation of linear momentum using two",
@@ -1307,6 +1359,11 @@
   "specArea": "Mechanics — Motion",
   "difficulty": "hard",
   "difficultyNote": "tennis ball machine projectile, 7 marks",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "Tennis players can practise using a tennis ball machine. The machine projects tennis",
@@ -1509,6 +1566,11 @@
   "specArea": "Mechanics — Forces",
   "difficulty": "hard",
   "difficultyNote": "exercise machine: scaled vector diagram for tension, work and power, 7 marks",
+  "subtopic": "Resultants & equilibrium",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A student exercises by lifting weights attached to a machine. The machine has a cable,",
@@ -1717,6 +1779,12 @@
   "specArea": "Mechanics — Moments",
   "difficulty": "hard",
   "difficultyNote": "ladder to treehouse, moments, 8 marks",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "calculation",
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The photograph shows a ladder that a person can use to climb into the roof space of",
@@ -1963,6 +2031,12 @@
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
   "difficultyNote": "electromagnet and steel cable: third law, Young modulus, energy, 11 marks",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A steel object is held by an electromagnet. The magnetic force prevents the steel",
@@ -2217,6 +2291,13 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "weather balloons in the upper atmosphere, 9 marks",
+  "subtopic": "Upthrust, flotation & density",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Scientists use weather balloons to carry equipment into the upper atmosphere to monitor",
@@ -2492,6 +2573,14 @@
   "specArea": "Materials — Fluids",
   "difficulty": "hard",
   "difficultyNote": "data-logger motion of ball-bearing through liquid, 13 marks",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "calculation",
+   "graph",
+   "explain",
+   "practical",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student carried out an experiment using a data logger to record the motion of a",
@@ -2561,7 +2650,7 @@
        "The difference between the upthrust on the ball‑bearing and the weight of the",
        "ball‑bearing is 1.45 × 10^{–4} N.",
        "Calculate the viscosity of the liquid. Assume that Stokes’ law applies.",
-       "Viscosity =  Pa s"
+       "Viscosity = Pa s"
       ],
       "paraBreaks": [
        1,
