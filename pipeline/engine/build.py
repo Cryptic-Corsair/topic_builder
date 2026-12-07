@@ -540,6 +540,17 @@ def main():
         "builtAt": datetime.now(timezone.utc).isoformat(),
         "sessions": {},
     }
+    # Scoped runs must not clobber entries for sessions they did not rebuild:
+    # carry the previous manifest's entries forward, then overwrite the
+    # sessions actually rebuilt below.
+    try:
+        with open(f"{BANK}/manifest.json") as _f:
+            _prev = json.load(_f)
+        for _k, _v in _prev.get("sessions", {}).items():
+            if _k not in sel:
+                manifest["sessions"][_k] = _v
+    except Exception:
+        pass  # no previous manifest (first build) — start clean
     all_ok = True
     for key in sel:
         s = reg["sessions"][key]

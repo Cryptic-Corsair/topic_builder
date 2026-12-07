@@ -22,6 +22,7 @@ from typing import List, Tuple
 
 import fitz
 
+from .pngopt import optimize
 from .spans import Row
 
 NOT_TO_SCALE_RE = re.compile(r"^(not to scale|n\.?b\.? not to scale)\.?$',?", re.I)
@@ -568,12 +569,14 @@ def crop_figure(doc, page_rects, path: str, zoom: float = 2.6):
         total_h += pix.height + (6 if len(crops) > 1 else 0)
     if len(crops) == 1 and not any(g for g, _ in overlays):
         crops[0].save(path)
+        optimize(path)
         return
     if len(crops) == 1:
         img = PILImage.frombytes("RGB", (crops[0].width, crops[0].height),
                                  crops[0].samples)
         _overlay_checkboxes(img, overlays[0][0], overlays[0][1], zoom)
         img.save(path)
+        optimize(path)
         return
     img = PILImage.new("RGB", (total_w, total_h), (255, 255, 255))
     y = 0
@@ -583,6 +586,7 @@ def crop_figure(doc, page_rects, path: str, zoom: float = 2.6):
         img.paste(part, (0, y))
         y += p.height + 6
     img.save(path)
+    optimize(path)
 
 
 def validate_crop(doc, pno: int, rect: fitz.Rect, x_range=(34, 555)) -> List[str]:

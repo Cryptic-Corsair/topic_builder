@@ -25,6 +25,7 @@ from typing import List, Optional
 
 import fitz
 
+from .pngopt import optimize
 from .spans import (page_spans, group_rows, classify_supsub_spans, spans_text,
                     row_text_with_fractions, fraction_rules, fraction_groups,
                     tidy_markers, Row, Sp, norm_text)
@@ -426,6 +427,7 @@ def parse_ms(path: str, figures_dir: str = None):
                     fpath = os.path.join(figures_dir, f"MS_{fname}")
                     pix = page.get_pixmap(matrix=fitz.Matrix(2.6, 2.6), clip=bb)
                     pix.save(fpath)
+                    optimize(fpath)
                     image = fpath
                 except Exception:
                     image = None
