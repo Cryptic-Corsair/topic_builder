@@ -424,7 +424,21 @@ export function planQpSections(questions: Question[], optFracs?: Map<string, num
     // h 52.1: real sub baseline → first Section B stem = 28.1 (94.5→122.6,
     // jan-2023) on top of the shared 24pt title→sub pitch (mirror of pdf.ts)
     blocks.push({ kind: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 52.1, run: "secB" });
-    written.forEach((q, i) => blocks.push(...planQuestion(q, mcqs.length + i + 1, optFracs)));
+    // Paper-flow policy: a written question OPENS ON A FRESH PAGE — the page
+    // where question N ends must never also open question N+1 (teacher
+    // request, 2026-12). The engine's own brk (the same block that starts
+    // Section B on a fresh page) is an unconditional flush and a flush of an
+    // empty page is a no-op, so this can never strand a blank page, and the
+    // F1–F5 rules inside a question (a long question may span pages) are
+    // untouched. Deliberate bookkeeping: the FIRST written question shares
+    // the SECTION B header's page (a header-only page would read as a
+    // misprint), Section A MCQs keep the real booklet's continuous flow, and
+    // the section/paper totals ride the last question's page. The identical
+    // insertion lives in pdf.ts buildPaper — the two engines must not drift.
+    written.forEach((q, i) => {
+      if (i > 0) blocks.push({ kind: "brk", h: 0 });
+      blocks.push(...planQuestion(q, mcqs.length + i + 1, optFracs));
+    });
     if (showTotals) blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(written.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
   }
   const totalMarks = questions.reduce((a, q) => a + q.totalMarks, 0);

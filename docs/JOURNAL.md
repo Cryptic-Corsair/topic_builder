@@ -5,6 +5,61 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-08 — Fresh page per written question; gate:pagebreak added to the chain
+
+**Commission.** "Another question should not start in the same page where a
+question ends. For instance, question 16 should not start in the same as the
+one where question 15 ends. Implement this but after much thought and
+consideration. Don't mess up."
+
+**Done.**
+1. Traced the pipeline: the paper is a block flow paginated by the F1–F5
+   rules in TWO engines — `paginateBlocks` (live canvas, measured heights)
+   and `paginate` inside `pdf.ts` (export, formula heights). The page break
+   therefore belongs in the block ASSEMBLY, not CSS: the engine's own
+   `{kind:"brk"}` block (the unconditional flush that already opened Section
+   B on a fresh page) is inserted between consecutive written questions in
+   `qp-plan.ts planQpSections` and in `pdf.ts buildPaper` — identical code,
+   identical comment, so the two renderers cannot drift. Scope decided
+   deliberately (recorded as DECISIONS D9): MCQs keep the real booklet's
+   flowing Section A; the first written question shares the SECTION B
+   header's page; totals ride the last question's page; flow INSIDE a long
+   question is untouched.
+2. New gate `scripts/verify_page_breaks.ts` (`npm run gate:pagebreak`, now
+   part of `verify:all`): (P1) plans the live canvas sequence for real DB
+   sessions and the topical mixed draft and asserts no page holds a written
+   question's closure and the next written question's opener; (P2) builds
+   the real exported PDFs with `buildPaperWithAudit` and re-checks the
+   invariant on pdftotext-per-page text (stem regex handles per-page column
+   padding, the QWC lone-number line, and the left-edge even-page footer
+   inside a two-line footer zone); (P1-negative) strips the brks and MUST
+   reproduce the old behaviour — 8/5/3 violations fired, proving the check
+   is armed. Harness bugs found and fixed en route: unbounded `\s*` after
+   the leading-space bound (matched right-aligned footers) and a capture
+   group shift that nulled every stem match.
+3. Wired into `verify:all` after gate:e2e; documented in
+   `pipeline/ONBOARDING.md` §4 and `docs/DECISIONS.md` D9.
+
+**Evidence.** `npx tsc --noEmit` clean for app code. `verify:all` chain
+green: doctor PASSED (0 warnings), bank build "ALL SESSIONS PASS", "GOLDEN
+OK — 650 questions byte-identical", seed "Seeded 650 questions" (QA 0 fails),
+"GATE PASSED — 42 checks green", "PAGE-BREAK GATE PASSED — 9 checks green
+(incl. negative control)". Page maps: wph12-2021-oct live plan — Q11 opens
+p8 closes p10, Q12 opens p11 … each written opener on a fresh page; artifact
+map — Q12 opens pdfp12 after Q11 closes pdfp11, Q16 opens pdfp20 after Q15
+closes pdfp19. Visual (own eyes): exported WPH12/01 renders — p11 = Q11
+closure only, p12 = Q12 stem+figure at TOP_FIRST, p19 = Q15 closure only,
+p20 = Q16 `*(a)` QWC opener intact, p9 = SECTION B header hosting first
+written question; live canvas screenshots — Q1 closes on page 3
+"(Total for Question 1 = 9 marks)", Q2 opens fresh on page 4, 6 written
+questions → 15 pages.
+
+**Left open.** WPH12 backfill (2023/2024 entry check, 2025/2019 sources)
+still shelved. The MS mark-scheme table still flows continuously (real
+Edexcel MS style) — not part of the commission; revisit only on request.
+
+---
+
 ## 2026-12-08 — QWC asterisk moved to the part label; site republished; remote synced
 
 **Commission.** "Asterisk question don't look like the way in our site.

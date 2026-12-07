@@ -101,6 +101,7 @@ subject-agnostic and resolve everything through the registry.
 | `npm run bank:golden` | golden regression | engine changes silently altering published content |
 | `npm run db:seed` | seed integrity | QA-failed sessions seeding; figure assets mutated between pipeline and site |
 | `npm run gate:e2e` | E2E: bank/asset/DB integrity, full renders in both modes, pixel proof of every figure rect, **negative controls**: a missing asset and a planned-never-drawn figure must each make the renderer throw | the missing-diagram defect class at every layer — nothing ships unless every promised diagram is provably ON the page |
+| `npm run gate:pagebreak` | paper-flow policy (D9): both engines plan a `brk` between consecutive written questions; the live plan and the **exported PDF text itself** (pdftotext per page) must show no written question opening on its predecessor's closer page; **negative control**: stripping the brks must reproduce the old shared-page behaviour | a pagination "optimisation" silently re-merging question openers with the previous question's closure — in either the live canvas or the export |
 
 Hard rules that make the "missing diagram" class impossible:
 - every figure crop carries the sha256 of its bytes from extraction to render;

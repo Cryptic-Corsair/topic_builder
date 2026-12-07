@@ -3309,7 +3309,18 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
       // h 52.1: real sub baseline → first Section B stem = 28.1 (94.5→122.6,
       // jan-2023) on top of the shared 24pt title→sub pitch; 44 closed 8.1 early
       blocks.push({ kind: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 52.1, run: "secB" });
-      written.forEach((q, i) => blocks.push(...planQuestion(q, mcqs.length + i + 1, assets, rects, fonts, optFracsByPath)));
+      // Paper-flow policy: a written question OPENS ON A FRESH PAGE — the page
+      // where question N ends must never also open question N+1 (teacher
+      // request, 2026-12). brk is the engine's unconditional section-break
+      // flush (an empty flush is a no-op → no blank pages); flow rules inside
+      // a question are untouched. The FIRST written question shares the
+      // SECTION B header's page; MCQs keep the real booklet's continuous
+      // Section A flow; totals ride the last question's page. Identical
+      // insertion in qp-plan.ts planQpSections — the engines must not drift.
+      written.forEach((q, i) => {
+        if (i > 0) blocks.push({ kind: "brk", h: 0 });
+        blocks.push(...planQuestion(q, mcqs.length + i + 1, assets, rects, fonts, optFracsByPath));
+      });
       if (settings.sectionTotals) blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(written.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
     }
     if (settings.sectionTotals) blocks.push({ kind: "secTotal", text: `TOTAL FOR PAPER = ${totalMarks} ${marksWord(totalMarks)}`, h: 16 });

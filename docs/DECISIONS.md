@@ -141,3 +141,44 @@ against the source PDF, and VLM reads of rendered crops for typeset math
 > /api/questions per process — restart the server after every seed, or the
 > site silently serves the previous bank (bit me on 2026-12-06: browser
 > showed old data while the DB and PDF renders were already correct).
+
+---
+
+## D9 — Paper-flow policy: a written question opens on a fresh page (2026-12-08)
+
+**User commission.** "Another question should not start in the same page
+where a question ends. For instance, question 16 should not start in the same
+as the one where question 15 ends."
+
+**Decision.** This is the ONE deliberate divergence from the real-booklet
+flow model (F5 "content flows continuously"): in OUR papers, every written
+(Section B) question after the first opens on a page the previous question
+never touched. Bookkeeping chosen deliberately:
+
+- **MCQs (Section A) keep flowing**, like the real booklet — a page per MCQ
+  would be ~10 mostly-empty pages, and MCQs have no writable answer space.
+- **The first written question shares the SECTION B header's page** — a
+  header-only page would read as a misprint.
+- **Section/paper totals ride the last question's page** — they are paper
+  furniture, not a question.
+- **Flow inside a question is untouched** — F1–F5 still govern a long
+  question spanning several pages; the policy lives only at question
+  boundaries.
+
+**Mechanism.** The engine's own `{kind:"brk"}` block (the same unconditional
+flush that already started Section B on a fresh page) inserted between
+consecutive written questions in BOTH engines — `qp-plan.ts planQpSections`
+(live canvas) and `pdf.ts buildPaper` (export). A flush of an empty page is a
+no-op, so the policy cannot strand blank pages; the identical insertion in
+both files keeps the live paper and the export from drifting (rule 0.4).
+
+**Guardrail.** `npm run gate:pagebreak` (scripts/verify_page_breaks.ts, part
+of verify:all): plans both engines' sequences on real DB questions, parses
+the EXPORTED PDF per page with pdftotext, and fails if any written question's
+stem follows a written total on the same page; its negative control strips
+the brks and must reproduce the old shared-page behaviour, proving the check
+is armed. Detail: pdftotext -layout pads columns per page and splits the QWC
+question's bold number onto its own line, while even-page footers sit at the
+left edge — the stem matcher therefore bounds leading spaces literally,
+accepts lone numbers outside the two-line footer zone, and fails loud (stem
+count check) rather than silently.
