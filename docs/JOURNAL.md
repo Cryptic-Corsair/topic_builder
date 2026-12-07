@@ -5,6 +5,61 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-08 — Part keep-together (P10): parts land whole or open fresh; gate extended
+
+**Commission.** "Even parts of a question (like part a,b,c etc) should not
+start in a page if the entirety of it can not fit. The best way you can
+understand everything is if you look up an actual past paper. … After you
+are done, please test and review the site. Polish up all flaws … Make sure
+our formatting and layout or anything is not changed or compromised."
+
+**Done.**
+1. Studied the real Jan-2023 WPH11/01 booklet at part boundaries (upload/
+   wph11-01-que-20230111.pdf): real papers START parts at page bottoms and
+   split answer rows after two lines — F1–F5 already model that faithfully,
+   so P10 is a deliberate second divergence (recorded as DECISIONS D10):
+   a part unit (text+figures+marks+answer+subparts, closure when final)
+   may begin on a page only if the whole unit fits there, else it opens
+   fresh; oversize units (8% of the bank) open fresh and flow, with each
+   subpart re-applying the test. No layout/formatting constant was touched
+   — the policy is pure pagination, both renderers keep identical geometry.
+2. `src/lib/part-units.ts` — one helper for BOTH paginators computing the
+   exact minimum page space to place a part unit whole (max of the
+   paginators' own internal placement checkpoints over the unit subtree:
+   run openers' h+needAfter, answers' h+closure reserve). `y >= need`
+   provably cannot flush/split inside (checkpoint construction); `y < need`
+   flushes. Identical insertion in `paginate.ts` and `pdf.ts` `paginate` —
+   the two engines cannot drift.
+3. `BuildOptions.exposePlan` (gate-only observability, no behaviour change)
+   lets the gate structurally re-check the export engine's OWN paginated
+   pages. Bank-wide probe `scripts/probe_part_units.ts`: 920 part units,
+   0 violations with P10, 152 without (the old defect class, now proven
+   real and pervasive), +7.9% content pages.
+4. Gate extended to 21 checks: P1b part invariant on the live plan;
+   P1b-negative (part runs renamed — P10 off, atomicity on — must fire,
+   aggregate); P2b part invariant on the real export plan + synthetic split
+   arming control; D9 checks unchanged and still green.
+
+**Evidence.** `npx tsc --noEmit` clean for app code (skills/ errors
+pre-existing). Chain green: bank golden "650 questions byte-identical",
+seed "Seeded 650 questions", "GATE PASSED — 42 checks green",
+"PAGE-BREAK GATE PASSED — 21 checks green (incl. negative controls)".
+(doctor/bank-build fail only on missing untracked pipeline/sources PDFs
+lost to a sandbox recycle — environmental, bank content unaffected, golden
+proves it.) Browser run (agent-browser on the dev server): 5 written
+questions → 17 pages; DOM walk of every `.qpp-page` shows every part's
+label + (N) + answer rows on ONE page, 0 straddles (Q16 (b)(i) p8 → (ii)
+opens p9 whole; Q18 (a)(b) share p13, (c)(i) p14, (ii) p15); QWC "*(a)"
+intact; Sans face re-check 0 problems; MS view, PDF subview (17 = 17),
+Export dropdown + GET /api/export (200, 17 pages, label map identical to
+the canvas), add→remove re-pagination — zero console/page errors.
+
+**Left open.** Pushing to GitHub needs the user's PAT again (not in this
+session). WPH12 backfill still shelved. The MS table flow (real Edexcel MS
+style) stays continuous — out of scope of the commission.
+
+---
+
 ## 2026-12-08 — Fresh page per written question; gate:pagebreak added to the chain
 
 **Commission.** "Another question should not start in the same page where a

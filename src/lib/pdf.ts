@@ -28,6 +28,7 @@ import {
 } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import { marksWord } from "@/lib/paper-layout";
+import { partUnitNeed } from "@/lib/part-units";
 import { normalizePaperSettings, type PaperSettings } from "@/lib/paper-settings";
 import { joinParagraphs } from "@/lib/paragraphs";
 import { isAbsolute, join, resolve } from "path";
@@ -1138,6 +1139,19 @@ function paginate(blocks: Block[], usableH: number): Block[][] {
       let j = i;
       while (j < blocks.length && blocks[j].run === b.run) j++;
       const h = sum(i, j);
+      /* P10 — part keep-together (teacher request, 2026-12): a labelled part
+       * unit — its text and figures and "(N)" line, its answer space, its
+       * subparts, and the question's closure when it is the final part — may
+       * begin on this page only if the WHOLE unit fits in the space left;
+       * otherwise it opens on a fresh page. partUnitNeed is the exact
+       * minimum page space the flow rules below require to place the unit
+       * whole (max of their own internal checkpoints), so a fitting unit
+       * provably cannot flush or split inside. Units taller than a full page
+       * also open fresh and then flow block-by-block under F1–F5. Identical
+       * insertion in paginate.ts (live canvas) — the two engines must not
+       * drift. */
+      const unitNeed = partUnitNeed(blocks, i);
+      if (unitNeed != null && y < unitNeed) flush();
       const need = h + needAfter(j);
       if (y < need) {
         if (need <= usableH) {
@@ -3083,6 +3097,11 @@ export interface PaperBranding {
  *  standalone); a fetch failure still trips the render guardrail. */
 export interface BuildOptions {
   figureOrigin?: string;
+  /** gate-only observability: attach the qp block plan and the paginated
+   *  pages (the engine's OWN output, before drawing) to the audit return so
+   *  verify_page_breaks can assert the paper-flow policies structurally on
+   *  the real plan — no behaviour change, never set by the app */
+  exposePlan?: boolean;
 }
 
 export async function buildPaper(questions: Question[], mode: "qp" | "ms", branding?: PaperBranding, opts?: BuildOptions): Promise<Uint8Array> {
@@ -3092,7 +3111,7 @@ export async function buildPaper(questions: Question[], mode: "qp" | "ms", brand
 
 /** buildPaper, but returns the figure audit trail (what was drawn where) so
  * the E2E gate can rasterize and verify ink inside every recorded rect. */
-export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "ms", branding?: PaperBranding, opts?: BuildOptions): Promise<{ bytes: Uint8Array; figures: FigureAuditEntry[]; profile: PaperProfile }> {
+export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "ms", branding?: PaperBranding, opts?: BuildOptions): Promise<{ bytes: Uint8Array; figures: FigureAuditEntry[]; profile: PaperProfile; plan?: { blocks: unknown[]; pages: unknown[][] } }> {
   const figureOrigin = opts?.figureOrigin?.replace(/\/$/, "") || null;
   // guardrail: one export = one paper (profile resolves or throws)
   const profile = profileForQuestions(questions);
@@ -3281,6 +3300,10 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
     return [`q${num}`, q.questionId] as [string, string];
   }));
 
+  /** gate-only: the qp block plan + the engine's own pagination, captured
+   *  before drawing (see BuildOptions.exposePlan) */
+  let exposedPlan: { blocks: unknown[]; pages: unknown[][] } | undefined;
+
   if (mode === "qp") {
     const noCover = settings.coverStyle === "none";
     if (!noCover) {
@@ -3327,6 +3350,9 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
 
     const usable = LIMIT - TOP_FIRST;
     const pages = paginate(blocks, usable);
+    exposedPlan = opts?.exposePlan
+      ? { blocks: blocks as unknown as unknown[], pages: pages as unknown as unknown[][] }
+      : undefined;
     const optRowsByPage = new Map<number, number[]>();   // doc page index → option baselines
     for (let pi = 0; pi < pages.length; pi++) {
       /* coverless papers: the FIRST content page reuses the page the ctx
@@ -3526,5 +3552,5 @@ export async function buildPaperWithAudit(questions: Question[], mode: "qp" | "m
     }
   }
 
-  return { bytes: await doc.save(), figures: audit.figures, profile };
+  return { bytes: await doc.save(), figures: audit.figures, profile, ...(exposedPlan ? { plan: exposedPlan } : {}) };
 }

@@ -182,3 +182,69 @@ question's bold number onto its own line, while even-page footers sit at the
 left edge — the stem matcher therefore bounds leading spaces literally,
 accepts lone numbers outside the two-line footer zone, and fails loud (stem
 count check) rather than silently.
+
+---
+
+## D10 — Part keep-together: a part may start on a page only if it fits entirely (2026-12-08)
+
+**User commission.** "Even parts of a question (like part a, b, c etc)
+should not start in a page if the entirety of it can not fit." The
+companion of D9, one level down: D9 owns question boundaries, D10 owns
+part boundaries inside a question.
+
+**Reference study.** The real booklets do NOT do this — measured on the
+Jan-2023 WPH11/01 source: Q13 p12 starts (a)(ii) at the very bottom with two
+rows and continues on p13, and Q15 runs answer rows across whole continuation
+pages (plus literal "BLANK PAGE" working sheets). That is exactly what F1–F5
+model, so P10 is the SECOND deliberate divergence from the real-booklet flow
+(F5), taken knowingly: OUR papers optimise for the student never writing
+across a page turn mid-part.
+
+**Decision.** A part unit — the (sub)part's label, text and figures, its
+"(N)" marks line, its answer space (dotted rows or answer-space figures), all
+its subparts, and the question's closure line when it is the final part —
+may begin on the current page only if the whole unit fits in the space
+remaining; otherwise it opens on a fresh page. Scope bookkeeping:
+
+- **Units taller than a full page also open on a fresh page and then flow**
+  under F1–F5 (the only possible behaviour — they fit nowhere), with every
+  subpart re-applying the same test at its own opening. Bank-wide that is
+  8% of part units; the other 92% land whole.
+- **Subparts are units too** — "(b)(ii)" gets the same guarantee at its own
+  boundary; the parent "(b)" carries its whole subtree, so a parent that fits
+  can never straddle at all (and a spanning parent never leaves its intro
+  text dangling alone at a page bottom — the parent's own need includes its
+  children).
+- **MCQs (Section A) stay flowing** (D9's bookkeeping) — MCQ runs are already
+  atomic per question and have no answer rows to split.
+- **Merged/unlabeled single-part questions stay as-is** — D9 already opens
+  them fresh and their stem run is atomic, so their answer can only split
+  when the whole question is taller than a page (unavoidable).
+
+**Mechanism.** `src/lib/part-units.ts partUnitNeed(blocks, i)` — one helper
+used by BOTH paginators (`paginate.ts` live, `pdf.ts` export; identical
+insertion, rule 0.4) — computes the minimum page space the flow rules
+themselves require to place the part unit opening at block i with NO internal
+flush and NO internal split: the maximum of the paginators' own internal
+placement checkpoints over the unit's subtree (every inner run opener's
+"run height + needAfter", every inner answer's "height + closure reserve").
+Because the need is computed from the same trigger conditions the paginators
+use, `y >= need` provably cannot flush or split inside the unit (every inner
+checkpoint is satisfied by construction), and `y < need` flushes it to a
+fresh page. Run ids (`qN-pK`, `qN-pK-sJ`) identify part units and their
+subtrees; the run-less answer blocks belong to the part whose run precedes
+them; qtotal/secTotal/secHead/brk close every unit.
+
+**Cost.** Bank-wide probe (all 35 sessions, 920 part units): +7.9% content
+pages (834 → 900 with D9 already in) — the price of the guarantee, ~2 pages
+per session.
+
+**Guardrail.** `npm run gate:pagebreak` (scripts/verify_page_breaks.ts,
+verify:all) now also proves P10: (P1b) the live plan must show every
+fitting part unit wholly on one page; (P1b-negative) the same plan with the
+part runs renamed — P10 disabled, run atomicity preserved — must reproduce
+shared-page parts (152 fired bank-wide in the probe; the gate requires the
+aggregate to fire); (P2b) the export engine's OWN paginated pages (exposed
+via `BuildOptions.exposePlan`, captured before drawing) re-checked
+structurally, plus a synthetic split of a real fitting unit that must fire
+the checker (arming proof on real engine blocks).

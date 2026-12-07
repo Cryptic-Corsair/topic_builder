@@ -1,23 +1,36 @@
 /**
- * verify_page_breaks.ts — the gate for the "fresh page per written question"
- * paper-flow policy (teacher request, 2026-12): the page where written
- * question N ends must never also open written question N+1.
+ * verify_page_breaks.ts — the gate for the paper-flow policies the teacher
+ * commissioned (2026-12):
+ *   D9 "fresh page per written question" — the page where written question
+ *      N ends must never also open written question N+1.
+ *   P10 "part keep-together" — a part (a, b, c … and subparts) must not
+ *      START on a page unless the entirety of it fits on that page.
  *
- * Three proofs, all on REAL DB questions:
+ * Proofs, all on REAL DB questions:
  *   P1 STRUCTURAL (live canvas pipeline) — planQpSections (qp-plan.ts, the
  *      exact blocks PaperCanvas paginates) + paginateBlocks with estimated
  *      text heights. The between-question brk is an unconditional flush, so
- *      the invariant holds for ANY heights; estimates only shape the
+ *      the D9 invariant holds for ANY heights; estimates only shape the
  *      within-question flow.
  *   P1-NEGATIVE CONTROL — the same plan with the between-question brks
- *      stripped (the pre-2026-12 behaviour) MUST violate the invariant,
+ *      stripped (the pre-2026-12 behaviour) MUST violate the D9 invariant,
  *      proving the check can actually detect the defect it exists for.
+ *   P1b PART UNITS (live pipeline, P10) — every part unit that fits on one
+ *      page must have ALL its blocks on ONE page of the paginated plan.
+ *   P1b-NEGATIVE CONTROL — the same plan with the part runs renamed (P10
+ *      disabled, run atomicity preserved): the pre-P10 behaviour MUST
+ *      violate the part invariant somewhere under test, proving the P10
+ *      flushes are load-bearing.
  *   P2 ARTIFACT (export engine) — buildPaperWithAudit (pdf.ts, real formula
  *      heights, real fonts, cover + furniture) → PDF bytes → pdftotext
  *      -layout per page → no written question's stem may appear after a
  *      written question's "(Total for Question N" on the same page.
+ *   P2b PART UNITS (export engine, exposePlan) — the engine's OWN paginated
+ *      pages (captured before drawing) re-checked for the part invariant,
+ *      plus a synthetic split of a real fitting unit that MUST fire the
+ *      checker (arming proof on real engine blocks).
  *
- * Exit 0 = policy holds everywhere and the negative control fired.
+ * Exit 0 = policies hold everywhere and every negative control fired.
  */
 import { writeFileSync, mkdirSync } from "fs";
 import { execFileSync } from "child_process";
@@ -28,11 +41,16 @@ import { planQpSections } from "../src/components/quanta/paper/qp-plan";
 import { paginateBlocks, type ResolvedBlock } from "../src/components/quanta/paper/paginate";
 import { MEASURED_KINDS, type Block } from "../src/components/quanta/paper/paper-blocks";
 import { LIMIT, TOP_FIRST } from "../src/lib/paper-layout";
+import { partUnitNeed, renamePartRuns, restorePartRuns, type UnitBlock } from "../src/lib/part-units";
 
 const DB = new PrismaClient();
 const TMP = "/tmp/quanta-pagebreak";
 const fails: string[] = [];
 const notes: string[] = [];
+/** negative-control counters: the P10 and D9 arms must each fire at least
+ * once across the sessions under test (a single session's old behaviour can
+ * legitimately happen to be clean — the aggregate is the proof) */
+let p1bNegFired = 0;
 const fail = (m: string) => { fails.push(m); console.error("  FAIL", m); };
 const ok = (m: string) => { notes.push(m); console.log("  ok  ", m); };
 
@@ -103,6 +121,44 @@ function pageSummary(pages: ResolvedBlock[][]): string {
   }).join("  ");
 }
 
+/* -------------------------------------------------- part-unit helpers (P10) */
+
+/** THE part invariant: every part unit that fits on one page must have ALL
+ * its blocks on ONE page. A split answer's fragments are new objects, so
+ * the un-split original is simply absent from every page — seen as "not
+ * found", which is a violation, exactly the defect class. Oversize units
+ * (taller than a full page) are exempt: they cannot fit anywhere and flow
+ * under F1–F5. `negative` runs (pre-P10 behaviour) only COUNT violations.
+ * Works on the live plan's ResolvedBlocks and on the export engine's
+ * exposed plan blocks alike (the fields are the same). */
+function checkPartUnits(tag: string, blocks: UnitBlock[], pages: UnitBlock[][], usable: number, negative = false): number {
+  let violations = 0;
+  for (let i = 0; i < blocks.length; i++) {
+    const need = partUnitNeed(blocks, i);
+    if (need == null) continue;
+    if (need > usable) continue;                                   // oversize unit: exempt
+    const R = blocks[i].run!;
+    const inside = (b: UnitBlock) =>
+      b.run ? (b.run === R || b.run.startsWith(R + "-")) : b.kind === "answer";
+    let k = i;
+    const home = new Set<number>();
+    while (k < blocks.length && inside(blocks[k])) {
+      let found = -1;
+      for (let pi = 0; pi < pages.length && found < 0; pi++) {
+        if (pages[pi].includes(blocks[k])) found = pi;
+      }
+      home.add(found);
+      k++;
+    }
+    if (home.size > 1 || home.has(-1)) {
+      violations++;
+      if (!negative) fail(`${tag}: part unit ${R} (need ${need.toFixed(1)}pt, fits a page) spans pages ${[...home].map((p) => (p < 0 ? "split" : p + 1)).join("/")}`);
+    }
+    i = k - 1;                                                     // inner blocks are not openers
+  }
+  return violations;
+}
+
 /* --------------------------------------------------------------- P1 run */
 
 function p1(tag: string, qs: Question[]) {
@@ -126,10 +182,35 @@ function p1(tag: string, qs: Question[]) {
   const resolve = (bs: Block[]) => bs.map((b) => ({ ...b, h: estimateH(b) }) as ResolvedBlock);
   const usable = LIMIT - TOP_FIRST;
 
-  // P1 — the policy must hold
-  const pages = paginateBlocks(resolve(blocks), usable);
+  // P1 — the D9 policy must hold
+  const resolved = resolve(blocks);
+  const pages = paginateBlocks(resolved, usable);
   const v = checkInvariant(tag, pages, mcqCount, writtenCount);
   if (!v) ok(`${tag}: live-plan pagination clean — ${pages.length} pages, ${writtenCount} written Qs each on a fresh opener`);
+
+  // P1b — the P10 part invariant must hold on the same plan
+  const pv = checkPartUnits(`${tag}-P10`, resolved as unknown as UnitBlock[], pages as unknown as UnitBlock[][], usable);
+  let fittingUnits = 0;
+  for (let i = 0; i < resolved.length; i++) {
+    const need = partUnitNeed(resolved as unknown as UnitBlock[], i);
+    if (need != null && need <= usable) fittingUnits++;
+  }
+  if (!pv) ok(`${tag}: ${fittingUnits} fitting part units all land whole on one page (P10)`);
+
+  // P1b negative control — rename the part runs (P10 disabled, run
+  // atomicity preserved); restore the ids after paginating so the checker
+  // sees the real unit structure. Violations are the SUCCESS signal; a
+  // single session's old behaviour can legitimately be clean, so the
+  // aggregate (checked in main) is the proof.
+  const offBlocks = resolved.map((b) => ({ ...b }) as ResolvedBlock);
+  const rename = renamePartRuns(offBlocks as unknown as UnitBlock[]);
+  const offPages = paginateBlocks(offBlocks, usable);
+  restorePartRuns(offBlocks as unknown as UnitBlock[], rename);
+  const offV = checkPartUnits(`${tag}-P10NEG`, offBlocks as unknown as UnitBlock[], offPages as unknown as UnitBlock[][], usable, true);
+  if (offV > 0) {
+    p1bNegFired += offV;
+    ok(`${tag}: P10 negative control FIRED (${offV} shared-page part(s) without the keep-together flushes)`);
+  }
 
   // negative control — strip the between-written brks (the old behaviour);
   // violations here are the SUCCESS signal (the check detects the defect)
@@ -165,9 +246,53 @@ async function p2(tag: string, qs: Question[]) {
   const mcqCount = qs.filter((q) => q.type === "mcq").length;
   const writtenCount = qs.length - mcqCount;
   if (!writtenCount) return ok(`${tag}: no written questions — engine artifact not applicable`);
-  const { bytes, profile } = await buildPaperWithAudit(qs, "qp");
+  const { bytes, profile, plan } = await buildPaperWithAudit(qs, "qp", undefined, { exposePlan: true });
   const pdf = `${TMP}/${tag}.pdf`;
   writeFileSync(pdf, bytes);
+
+  /* P2b — the part invariant on the export engine's OWN paginated pages
+   * (captured before drawing, so this is the real plan, not a re-implementation).
+   * Then the synthetic arming control: the REAL block objects re-chunked so
+   * that a genuinely fitting unit straddles a page boundary — the checker
+   * MUST fire on it, proving it can detect a split in engine data. */
+  if (plan) {
+    const eBlocks = plan.blocks as unknown as UnitBlock[];
+    const ePages = plan.pages as unknown as UnitBlock[][];
+    const usable = LIMIT - TOP_FIRST;
+    const pv = checkPartUnits(`${tag}-P2P10`, eBlocks, ePages, usable);
+    let fitting = 0;
+    for (let i = 0; i < eBlocks.length; i++) {
+      const need = partUnitNeed(eBlocks, i);
+      if (need != null && need <= usable) fitting++;
+    }
+    if (!pv) ok(`${tag}: export engine — ${fitting} fitting part units whole on one page of the REAL plan`);
+    // synthetic split: flat-map the real pages, then cut a boundary right
+    // after the opener of the first fitting unit with ≥2 blocks; the unit
+    // must straddle the boundary and the checker must flag it
+    const flat = ePages.flat();
+    let cut = -1;
+    for (let idx = 0; idx < flat.length; idx++) {
+      const need = partUnitNeed(flat, idx);
+      if (need == null || need > usable) continue;
+      const R = flat[idx].run!;
+      const inside = (b: UnitBlock) =>
+        b.run ? (b.run === R || b.run.startsWith(R + "-")) : b.kind === "answer";
+      let k = idx;
+      while (k < flat.length && inside(flat[k])) k++;
+      if (k - idx >= 2) { cut = idx; break; }
+    }
+    if (cut >= 0) {
+      const synthetic = [flat.slice(0, cut + 1), flat.slice(cut + 1)] as unknown as UnitBlock[][];
+      const sv = checkPartUnits(`${tag}-P2ARM`, flat, synthetic, usable, true);
+      if (sv > 0) ok(`${tag}: synthetic split of a real fitting unit FIRED the checker (${sv}) — armed on engine blocks`);
+      else fail(`${tag}: synthetic split did NOT fire — the part checker cannot detect a split in engine data`);
+    } else {
+      fail(`${tag}: no multi-block fitting unit found for the synthetic arming split`);
+    }
+  } else {
+    fail(`${tag}: exposePlan returned no plan — gate cannot check the export engine's parts`);
+  }
+
   const layout = execFileSync("pdftotext", ["-layout", pdf, "-"], { stdio: ["ignore", "pipe", "pipe"] }).toString();
   const rawPages = layout.split(/\f/);
   // pdftotext terminates the LAST page with \f too — the trailing split
@@ -258,11 +383,17 @@ async function main() {
   }
 
   console.log("");
+  if (p1bNegFired === 0) {
+    // the aggregate across ALL sessions under test — one session's old flow
+    // can legitimately happen to be clean, but every session being clean
+    // would mean the P10 mechanism is not load-bearing anywhere
+    fail("P10 negative control never fired across the sessions under test — the part-keep-together flushes change nothing, either the policy or the check is dead");
+  }
   if (fails.length) {
     console.error(`PAGE-BREAK GATE FAILED — ${fails.length} problem(s)`);
     process.exit(1);
   }
-  console.log(`PAGE-BREAK GATE PASSED — ${notes.length} checks green (incl. negative control)`);
+  console.log(`PAGE-BREAK GATE PASSED — ${notes.length} checks green (incl. negative controls)`);
 }
 
 main()

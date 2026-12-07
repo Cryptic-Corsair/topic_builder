@@ -10,6 +10,7 @@
  * plus two answer rows cannot fit.
  */
 import { ANS_PAD_TOP, ROW, ROW_TAIL, ROW_TAIL_LABEL } from "@/lib/paper-layout";
+import { partUnitNeed } from "@/lib/part-units";
 import type { Block } from "./paper-blocks";
 
 export type ResolvedBlock = Block & { h: number };
@@ -55,6 +56,18 @@ export function paginateBlocks(blocks: ResolvedBlock[], usableH: number): Resolv
       let j = i;
       while (j < blocks.length && blocks[j].run === b.run) j++;
       const h = sum(blocks, i, j);
+      /* P10 — part keep-together (teacher request, 2026-12): a labelled part
+       * unit — its text and figures and "(N)" line, its answer space, its
+       * subparts, and the question's closure when it is the final part — may
+       * begin on this page only if the WHOLE unit fits in the space left;
+       * otherwise it opens on a fresh page. partUnitNeed is the exact
+       * minimum page space the flow rules below require to place the unit
+       * whole (max of their own internal checkpoints), so a fitting unit
+       * provably cannot flush or split inside. Units taller than a full page
+       * also open fresh and then flow block-by-block under F1–F5. Identical
+       * insertion in pdf.ts paginate — the two engines must not drift. */
+      const unitNeed = partUnitNeed(blocks, i);
+      if (unitNeed != null && y < unitNeed) flush();
       const need = h + needAfter(j, i);
       if (y < need) {
         if (need <= usableH) {
