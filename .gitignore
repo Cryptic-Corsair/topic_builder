@@ -1,63 +1,77 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# ============================================================
+#  topic_builder — .gitignore
+#  Rule of thumb: the repo tracks PRODUCT (code, bank data,
+#  figures, fonts, deploy DB) and never sandbox/scratch noise.
+# ============================================================
 
-# dependencies
-node_modules
-/.pnp
+# --- dependencies ---
+node_modules/
+.pnp
 .pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# --- next.js build output ---
 /.next/
 /out/
+/build/
+next-env.d.ts
+*.tsbuildinfo
 
-# production
-/build
+# --- env & secrets (never commit; .env stays local-only) ---
+.env
+.env.*
+!.env.example
 
-# misc
-.DS_Store
-*.pem
-
-# debug
+# --- logs ---
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# --- runtime / regenerable DB artifacts (snapshot custom.db IS committed) ---
+db/custom.db.backup-*
+db/*.db-journal
 
-# vercel
-.vercel
-
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# --- sandbox working artifacts (never ship these) ---
+skills/
+.claude/
+.z-ai-config/
+.zcode-site/
+.zcode-site.json
+.zscripts/
+agent-ctx/
+tool-results/
+download/
+upload/
+mini-services/
+examples/
 local-*
-.claude
-.z-ai-config
-*.log
-dev.log
-dev.out.log
-test
-prompt
 
-server.log
-# Skills directory
-/skills/
-# classification working artifacts (regenerable: classify.py -> build_labels.py -> apply_labels.py)
+# --- sandbox scaffold tests (runtime-build checks, not app tests) ---
+tests/
+
+# --- source PDFs: copyrighted Pearson papers; regenerable inputs,
+#     required on disk for bank rebuilds but never committed ---
+pipeline/sources/
+
+# --- python regenerables ---
+__pycache__/
+*.pyc
+
+# --- pipeline scratch / evidence (kept on disk, not in git) ---
 scripts/tax/backup/
 scripts/tax/questions_dump.json
 scripts/tax/labels_v1.json
-# sandbox working artifacts (never ship these)
-tool-results/
-download/
-upload/Screenshot_*
-agent-ctx/
+scripts/before/
+scripts/after/
+scripts/review_u2/
+scripts/*.png
+scripts/*.jpg
+
+# --- recordings / large binaries that are never product ---
+*.mp4
+builder-loop.mp4
+
+# --- OS noise ---
+.DS_Store
+Thumbs.db
