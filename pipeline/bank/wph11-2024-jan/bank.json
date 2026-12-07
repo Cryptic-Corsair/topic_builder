@@ -1506,6 +1506,7 @@
      {
       "label": "i",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "Explain why the equations of motion should not be used to determine the",
        "maximum speed of the child.",
@@ -1519,6 +1520,7 @@
      {
       "label": "ii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "The child has a mass of 24 kg.",
        "Determine the maximum speed v of the child on the slide.",
@@ -1759,6 +1761,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Complete the free-body force diagram for a ball-bearing when falling at",
        "terminal velocity."
@@ -1783,6 +1786,7 @@
      {
       "label": "ii",
       "marks": 6,
+      "qwc": false,
       "lines": [
        "The student thought that the liquid she used might be glycerol.",
        "She made measurements to determine the terminal velocity of a ball-bearing.",
@@ -2031,7 +2035,7 @@
    {
     "label": "b",
     "marks": 6,
-    "qwc": false,
+    "qwc": true,
     "lines": [
      "Explain how Newton’s second and third laws of motion apply to the ball and the",
      "skittle during the collision."
@@ -2252,6 +2256,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "The student kept his feet away from the apparatus so that the masses could not",
        "fall on his feet.",
@@ -2279,6 +2284,7 @@
      {
       "label": "ii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Each time the student added more mass, Δx increased by a few mm.",
        "Explain why he should measure Δx using a vernier scale, instead of a metre rule."
@@ -2641,6 +2647,7 @@
      {
       "label": "i",
       "marks": 5,
+      "qwc": false,
       "lines": [
        "Show that the horizontal component of the force of hinge Y on the door is",
        "about 40 N.",
@@ -2655,6 +2662,7 @@
      {
       "label": "ii",
       "marks": 4,
+      "qwc": false,
       "lines": [
        "The vertical component of the force of each hinge on the door is equal to half",
        "the weight of the door.",
@@ -2684,6 +2692,7 @@
      {
       "label": "iii",
       "marks": 4,
+      "qwc": false,
       "lines": [
        "An identical door is supported by hinges that are much closer together.",
        "Explain how a smaller value of L affects F and θ.",

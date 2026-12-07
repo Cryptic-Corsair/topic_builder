@@ -61,8 +61,41 @@ export const DATA_ROWS: FRow[] = [
   { indent: 1, parts: [D("Strain "), I("\u03b5"), D(" = "), FR("\u0394x", "x", true)] },
 ];
 
+/** Unit 2 rows, from the real WPH12 data page (e.g. 2022-jan QP p26): the
+ *  Unit 2 booklet reprints the constants + Unit 1 block above these. Must
+ *  stay in sync with UNIT2_ROWS in src/lib/pdf.ts (see the approximations
+ *  note there). */
+export const UNIT2_ROWS: FRow[] = [
+  { group: "Unit 2" },
+  { subgroup: "Waves" },
+  { name: "Wave speed", indent: 1, parts: [I("v"), D(" = "), I("f"), I("\u03bb")] },
+  { name: "Speed of a transverse wave", indent: 1, parts: [I("v"), D(" = \u221a"), FR("T", "\u03bc", true)], note: "on a string" },
+  { name: "Intensity of radiation", indent: 1, parts: [I("I"), D(" = "), FR("P", "A", true)] },
+  { name: "Refractive index", indent: 1, parts: [I("n"), SUB("1"), D(" sin "), I("\u03b8"), SUB("1"), D(" = "), I("n"), SUB("2"), D(" sin "), I("\u03b8"), SUB("2")] },
+  { indent: 1, parts: [I("n"), D(" = "), FR("c", "v", true)] },
+  { name: "Critical angle", indent: 1, parts: [D("sin "), I("C"), D(" = "), FR("1", "n", true)] },
+  { name: "Diffraction grating", indent: 1, parts: [I("n"), I("\u03bb"), D(" = "), I("d"), D(" sin "), I("\u03b8")] },
+  { subgroup: "Electricity" },
+  { name: "Potential difference", indent: 1, parts: [I("V"), D(" = "), FR("W", "Q", true)] },
+  { name: "Resistance", indent: 1, parts: [I("R"), D(" = "), FR("V", "I", true)] },
+  { name: "Electrical power, energy", indent: 1, parts: [I("P"), D(" = "), I("VI")] },
+  { indent: 1, parts: [I("P"), D(" = "), I("I"), SUP("2"), I("R")] },
+  { indent: 1, parts: [I("P"), D(" = "), I("V"), SUP("2"), D("/"), I("R")] },
+  { indent: 1, parts: [I("W"), D(" = "), I("VIt")] },
+  { name: "Resistivity", indent: 1, parts: [I("R"), D(" = "), FR("\u03c1l", "A", true)] },
+  { name: "Current", indent: 1, parts: [I("I"), D(" = "), FR("\u0394Q", "\u0394t", true)] },
+  { indent: 1, parts: [I("I"), D(" = "), I("nqvA")] },
+  { name: "Resistors in series", indent: 1, parts: [I("R"), D(" = "), I("R"), SUB("1"), D(" + "), I("R"), SUB("2"), D(" + "), I("R"), SUB("3")] },
+  { name: "Resistors in parallel", indent: 1, parts: [FR("1", "R"), D(" = "), FR("1", "R"), SUB("1"), D(" + "), FR("1", "R"), SUB("2"), D(" + "), FR("1", "R"), SUB("3")] },
+  { subgroup: "Particle nature of light" },
+  { name: "Photon model", indent: 1, parts: [I("E"), D(" = "), I("hf")] },
+  { name: "Einstein's photoelectric equation", indent: 1, h: 34, parts: [I("hf"), D(" = \u00f8 + "), FR("1", "2"), I("mv"), SUP("2"), SUB("max")] },
+  { name: "de Broglie wavelength", indent: 1, parts: [I("\u03bb"), D(" = "), FR("h", "p", true)] },
+];
+
 export const FORMULA_SHEETS: Record<string, FRow[]> = {
   "physics-unit1": DATA_ROWS,
+  "physics-unit2": [...DATA_ROWS, ...UNIT2_ROWS],
 };
 
 /** row height by content (pdf.ts fRowHeight) — fraction rows 30: the

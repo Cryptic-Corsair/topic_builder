@@ -1403,6 +1403,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Calculate the upthrust exerted on the submarine by the seawater.",
        "Upthrust ="
@@ -1413,6 +1414,7 @@
      {
       "label": "ii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Explain why the mass of the submarine must be 6.0 × 10^{6} kg."
       ],
@@ -1439,6 +1441,7 @@
      {
       "label": "i",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "Explain what would happen to the submarine as it moves into this region of",
        "lower density seawater."
@@ -1449,6 +1452,7 @@
      {
       "label": "ii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "The submarine alters its weight by pumping water in or out of its internal tanks.",
        "Determine the mass of water that the submarine should pump, in or out of its",
@@ -1917,7 +1921,49 @@
      "marks": 6,
      "markingPoints": [
       {
-       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content and lines of reasoning. IC points IC Max linkage Max final mark mark available | mark 6 or | 4 | 2 | 6 more 5 | 3 | 2 | 5 4 | 3 | 1 | 4 3 | 2 | 1 | 3 2 | 2 | 0 | 2 1 | 1 | 0 | 1 0 | 0 | 0 | 0 Answer shows a coherent and logical structure with linkages and | 2 fully sustained lines of reasoning demonstrated throughout. Answer is partially structured with some linkages and lines of | 1 reasoning Answer has no linkages between points and is unstructured | 0 Indicative content • When the spacecraft is accelerating the astronaut accelerates at the same rate. • The seat is applying a forward force to the astronaut so (by N3) the astronaut is applying a backward/opposite force to the seat (which compresses the seat). • As the fuel is used up, the mass of the spacecraft decreases. • (As the mass of the spacecraft decreases) the acceleration increases. • The force between the seat and the astronaut increases thus further compressing the seat. • The seat decompresses (to push the astronaut forwards) when the force (from the rocket motor)becomes zero. Or The seat decompresses when the force (from the rocket motor) is removed. Or The force from the safety strap decelerates the astronaut. Or 3IC",
+       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content and lines of reasoning. IC points IC Max linkage Max final mark mark available | mark 6 or | 4 | 2 | 6 more 5 | 3 | 2 | 5 4 | 3 | 1 | 4 3 | 2 | 1 | 3 2 | 2 | 0 | 2 1 | 1 | 0 | 1 0 | 0 | 0 | 0 Answer shows a coherent and logical structure with linkages and | 2 fully sustained lines of reasoning demonstrated throughout. Answer is partially structured with some linkages and lines of | 1 reasoning Answer has no linkages between points and is unstructured | 0 Indicative content",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• When the spacecraft is accelerating the astronaut accelerates at the same rate.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• The seat is applying a forward force to the astronaut so (by N3) the astronaut is applying a backward/opposite force to the seat (which compresses the seat).",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• As the fuel is used up, the mass of the spacecraft decreases.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• (As the mass of the spacecraft decreases) the acceleration increases.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• The force between the seat and the astronaut increases thus further compressing the seat.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• The seat decompresses (to push the astronaut forwards) when the force (from the rocket motor)becomes zero. Or The seat decompresses when the force (from the rocket motor) is removed. Or The force from the safety strap decelerates the astronaut. Or 3IC",
        "marks": 1,
        "guidance": [],
        "example": false,
@@ -2264,6 +2310,7 @@
      {
       "label": "i",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "Show that the stiffness k of the nylon rope is about 1.4 × 10^{5} N m^{−1} ."
       ],
@@ -2273,6 +2320,7 @@
      {
       "label": "ii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "The pulley system lifts the 5.00 kN weight at a steady rate.",
        "Determine the extension of the rope while the lift is taking place.",
@@ -2286,6 +2334,7 @@
      {
       "label": "iii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Calculate the work done in stretching the rope.",
        "Work done in stretching rope ="
@@ -2576,6 +2625,7 @@
      {
       "label": "i",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "Deduce from the graph whether the flow of liquid around the spheres was laminar."
       ],
@@ -2585,6 +2635,7 @@
      {
       "label": "ii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "Determine a value for k using the student’s graph.",
        "k ="
@@ -2595,6 +2646,7 @@
      {
       "label": "iii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "The constant k is given by",
        "k = (ρ_{g} − ρ g_{s})",

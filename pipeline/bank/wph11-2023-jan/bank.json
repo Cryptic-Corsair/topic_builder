@@ -1337,6 +1337,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "State what is meant by equilibrium."
       ],
@@ -1360,6 +1361,7 @@
      {
       "label": "ii",
       "marks": 1,
+      "qwc": false,
       "lines": [
        "State what is meant by the centre of gravity of an object."
       ],
@@ -1385,6 +1387,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "The position and direction of P are shown on the diagram below.",
        "Complete the diagram above by adding labelled arrows to show the positions",
@@ -1410,6 +1413,7 @@
      {
       "label": "ii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "The stone has a weight of 415 N and a length of 0.90 m.",
        "The length of the stone beyond the edge of the step is 0.50 m, as shown below.",
@@ -1641,6 +1645,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Show that the Young modulus for this metal is about 2 × 10^{11} Pa."
       ],
@@ -1664,6 +1669,7 @@
      {
       "label": "ii",
       "marks": 4,
+      "qwc": false,
       "lines": [
        "The metal part must not compress more than 0.60 mm when a force",
        "of 9.5 × 10^{5} N is applied.",
@@ -1878,6 +1884,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Show that the tension in the spring is about 300 N."
       ],
@@ -1914,6 +1921,7 @@
      {
       "label": "ii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "The extension of the spring was 4.6 × 10^{–2} m.",
        "Calculate the stiffness of the spring.",
@@ -1933,7 +1941,7 @@
    {
     "label": "c",
     "marks": 6,
-    "qwc": false,
+    "qwc": true,
     "lines": [
      "The vertical acceleration of the gymnast varies while she is in contact with",
      "the trampoline.",
@@ -2189,6 +2197,7 @@
      {
       "label": "i",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "Explain why the velocity of the descent module changes when the rocket motor",
        "is used.",
@@ -2202,6 +2211,7 @@
      {
       "label": "ii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "When the rocket motor is operating, the velocity of the descent module changes",
        "by 0.58 m s^{–1} during a time of 5.0 seconds.",
@@ -2625,6 +2635,7 @@
      {
       "label": "i",
       "marks": 5,
+      "qwc": false,
       "lines": [
        "Show that the drag force acting on the object at terminal velocity was",
        "about 200 N.",
@@ -2639,6 +2650,7 @@
      {
       "label": "ii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "The drag force D on the object obeyed the formula",
        "D = k v ^{2}",
@@ -2657,6 +2669,7 @@
      {
       "label": "iii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Give two reasons why Stokes’ law could not be used to calculate the terminal",
        "velocity of the object."

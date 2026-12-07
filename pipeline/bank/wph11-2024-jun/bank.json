@@ -410,7 +410,7 @@
     "Questions 5 and 6 refer to the information below.",
     "A student stretches a spring of original length p to a length q by applying an increasing force. The graph",
     "shows how the length of the spring changes as the student increases the force from zero to a magnitude R.",
-    "5 Which of the following expressions gives the stiffness of the spring?"
+    "Which of the following expressions gives the stiffness of the spring?"
    ],
    "paraBreaks": [
     1
@@ -501,7 +501,7 @@
   "type": "mcq",
   "totalMarks": 1,
   "topic": "Materials — solids",
-  "topicMachine": "Materials — solids",
+  "topicMachine": "Work, energy & power",
   "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "medium",
@@ -513,30 +513,11 @@
   ],
   "stem": {
    "lines": [
-    "Questions 5 and 6 refer to the information below.",
-    "A student stretches a spring of original length p to a length q by applying an increasing force. The graph",
-    "shows how the length of the spring changes as the student increases the force from zero to a magnitude R.",
-    "6 Which of the following expressions gives the work done stretching the spring from its",
+    "Which of the following expressions gives the work done stretching the spring from its",
     "original length p to length q?"
    ],
-   "paraBreaks": [
-    1
-   ],
-   "figures": [
-    {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2024-jun/figures/Q5_f4.png",
-     "page": 4,
-     "rect": [
-      159.7,
-      125.9,
-      439.6,
-      334.5
-     ],
-     "position": "before",
-     "afterLine": 3,
-     "sha256": "cf286c842d87aa570a18714be01f3e97b99c470fda7d2331266ae9fba39421a3"
-    }
-   ]
+   "paraBreaks": [],
+   "figures": []
   },
   "options": [],
   "optionsFigure": {
@@ -1954,7 +1935,7 @@
    {
     "label": "a",
     "marks": 6,
-    "qwc": false,
+    "qwc": true,
     "lines": [
      "The student clamped one end of a copper wire to the bench. The wire passed over a",
      "pulley and masses were added to the other end of the wire.",
@@ -2682,6 +2663,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Show, by calculation, that the force on the wheel from the cable is about 740 N."
       ],
@@ -2718,6 +2700,7 @@
      {
       "label": "ii",
       "marks": 4,
+      "qwc": false,
       "lines": [
        "There is a force on the wheel from the wire of 800 N.",
        "The angle between the force from the cable and the 800 N force from the wire",

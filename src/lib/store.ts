@@ -59,6 +59,10 @@ interface QuantaState {
    *  questions with no client cost. Paper switches fetch scoped payloads and
    *  an LRU keeps the last few papers warm. */
   papers: string[];
+  /** seeded question count per paperCode (from /api/papers) — drives the
+   *  unit pills' counts so every paper advertises its pool size at a
+   *  glance, including papers not currently loaded. */
+  paperCounts: Record<string, number>;
   filters: Filters;
   slots: Slot[];
   drafting: boolean;
@@ -239,6 +243,7 @@ export const useQuanta = create<QuantaState>((set, get) => {
   loaded: false,
   switching: false,
   papers: [],
+  paperCounts: {},
   filters: {
     topics: [],
     subtopics: [],
@@ -270,6 +275,10 @@ export const useQuanta = create<QuantaState>((set, get) => {
       const papersRes = await fetch("/api/papers");
       const papersBody = await papersRes.json();
       const papers: string[] = (papersBody.papers ?? []).map((p: { code: string }) => p.code);
+      const paperCounts: Record<string, number> = {};
+      for (const p of papersBody.papers ?? []) {
+        if (p?.code && typeof p.count === "number") paperCounts[p.code] = p.count;
+      }
       if (papers.length) {
         const pref = readPaperPref();
         const active = pref && papers.includes(pref) ? pref : papers[0];
@@ -278,7 +287,7 @@ export const useQuanta = create<QuantaState>((set, get) => {
         const data = await res.json();
         cachePaper(active, data.questions);
         writePaperPref(active);
-        set({ questions: data.questions, papers, filters: { ...get().filters, papers: [active] }, loading: false, loaded: true });
+        set({ questions: data.questions, papers, paperCounts, filters: { ...get().filters, papers: [active] }, loading: false, loaded: true });
         return;
       }
       // no seeded papers yet — fall through to the legacy dump (empty bank)
@@ -289,7 +298,11 @@ export const useQuanta = create<QuantaState>((set, get) => {
     const res = await fetch("/api/questions");
     const data = await res.json();
     const papers = [...new Set((data.questions as Question[]).map((q) => q.paperCode))].sort();
-    set({ questions: data.questions, papers, filters: { ...get().filters, papers: papers.slice(0, 1) }, loading: false, loaded: true });
+    const paperCounts: Record<string, number> = {};
+    for (const q of data.questions as Question[]) {
+      paperCounts[q.paperCode] = (paperCounts[q.paperCode] ?? 0) + 1;
+    }
+    set({ questions: data.questions, papers, paperCounts, filters: { ...get().filters, papers: papers.slice(0, 1) }, loading: false, loaded: true });
     // No paper is built by default — the draft starts empty and the user
     // builds one explicitly via "Shuffle & build" or by picking questions
     // from the question bank.

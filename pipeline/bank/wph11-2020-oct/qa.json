@@ -659,22 +659,7 @@
   {
    "check": "Q10_figure_order",
    "ok": true,
-   "detail": "[(6, 112.1), (6, 402.4)]"
-  },
-  {
-   "check": "Q10_figure_file",
-   "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q9_f8.png"
-  },
-  {
-   "check": "Q10_figure_sha",
-   "ok": true,
-   "detail": "Q9_f8.png stored=70de33efecf8 actual=70de33efecf8"
-  },
-  {
-   "check": "Q10_figure_ink",
-   "ok": true,
-   "detail": "Q9_f8.png ink=0.0379"
+   "detail": "[(6, 402.4)]"
   },
   {
    "check": "Q10_figure_file",
@@ -690,11 +675,6 @@
    "check": "Q10_figure_ink",
    "ok": true,
    "detail": "Q10_options.png ink=0.0172"
-  },
-  {
-   "check": "Q10_figure_containment",
-   "ok": true,
-   "detail": "rect=[213.8, 112.1, 380.1, 189.3] []"
   },
   {
    "check": "Q10_figure_containment",
@@ -1094,12 +1074,12 @@
   {
    "check": "Q16_figure_sha",
    "ok": true,
-   "detail": "Q16_f16.png stored=df7e5a6751b0 actual=df7e5a6751b0"
+   "detail": "Q16_f16.png stored=6c3aafb780b4 actual=6c3aafb780b4"
   },
   {
    "check": "Q16_figure_ink",
    "ok": true,
-   "detail": "Q16_f16.png ink=0.1037"
+   "detail": "Q16_f16.png ink=0.0960"
   },
   {
    "check": "Q16_figure_file",
@@ -1139,7 +1119,7 @@
   {
    "check": "Q16_figure_containment",
    "ok": true,
-   "detail": "rect=[42.0, 301.0, 549.0, 521.4] []"
+   "detail": "rect=[42.0, 301.0, 549.0, 542.7] []"
   },
   {
    "check": "Q16_figure_containment",

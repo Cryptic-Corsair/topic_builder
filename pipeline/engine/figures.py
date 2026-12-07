@@ -159,7 +159,13 @@ def clusters_from_drawings(page, y0: float, y1: float, x_range=(34, 555)):
             continue
         if r.y0 > 742 and r.x0 > 430:
             continue  # "Turn over" box
-        if r.width * r.height > 0.42 * 520 * 750:
+        # printed data-graph lattices (2023-oct Q14: the thermistor
+        # resistance/temperature grid, 446x390pt of ~90 uniform grey stroke
+        # cells) exceed the mega-cluster cap while being 100% real content.
+        # Furniture accidents merge few long rects; a lattice has dozens of
+        # items in ONE cluster — item count is the discriminator.
+        grid_like = n >= 25
+        if r.width * r.height > 0.42 * 520 * 750 and not grid_like:
             continue
         result.append(Cluster(rect=r, items=n))
     result.sort(key=lambda c: (c.rect.y0, c.rect.x0))
@@ -495,16 +501,28 @@ def absorb_axis_labels(page, rect: fitz.Rect, max_side: float = 48.0) -> fitz.Re
             continue
         for ln in b.get("lines", []):
             lb = fitz.Rect(ln["bbox"])
-            vo = min(lb.y1, rect.y1) - max(lb.y0, rect.y0)
-            if vo <= 0:
-                continue
             txt = "".join(s["text"] for s in ln["spans"]).strip()
             if not txt or len(txt) > 40:
                 continue
             up = txt.upper()
-            if "WRITE" in up or "AREA" in up or "PAGE" in up:
+            if "WRITE" in up or "AREA" in up or "PAGE" in up or "TURN" in up:
                 continue  # margin furniture
             rotated = abs(ln.get("dir", (1, 0))[0]) < 0.5
+            # x-axis title fully just below the plot (2023-oct Q14
+            # 'Temperature / °C', 7pt under the absorbed tick row): no
+            # vertical overlap, so the left/right rules below cannot see
+            # it. Axis titles are 'quantity / unit' text — the letter+solidus
+            # requirement keeps part-marks tokens '(1)' and other short
+            # lines below a figure out of the crop.
+            if not rotated and rect.y1 - 2 <= lb.y0 < rect.y1 + 24 \
+                    and rect.x0 + 10 < (lb.x0 + lb.x1) / 2 < rect.x1 - 10 \
+                    and re.search(r"[A-Za-z]{2}", txt) and "/" in txt \
+                    and not is_credit_text(txt):
+                out.y1 = max(out.y1, lb.y1 + 4)
+                continue
+            vo = min(lb.y1, rect.y1) - max(lb.y0, rect.y0)
+            if vo <= 0:
+                continue
             # short line fully just outside the left / right edge
             if rect.x0 - max_side < lb.x1 <= rect.x0 + 2 and lb.x0 > 55:
                 out.x0 = min(out.x0, lb.x0 - 4)

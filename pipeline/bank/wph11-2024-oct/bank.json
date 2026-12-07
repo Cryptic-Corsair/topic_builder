@@ -692,7 +692,7 @@
   "type": "mcq",
   "totalMarks": 1,
   "topic": "Momentum",
-  "topicMachine": "Kinematics",
+  "topicMachine": "Pulse-echo techniques",
   "topicSource": "verified",
   "specArea": "Mechanics — Momentum",
   "difficulty": "medium",
@@ -1518,6 +1518,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Explain why a graph of s against t^{2} gives a straight line."
       ],
@@ -1527,6 +1528,7 @@
      {
       "label": "ii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "The student plotted a graph of s against t^{2}, as shown.",
        "Determine the acceleration of free fall, g, using the student’s graph.",
@@ -1720,6 +1722,7 @@
      {
       "label": "i",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "The kinetic energy of the athlete is 409 J.",
        "Show that the athlete has a horizontal speed of about 3.4 m s^{−1}."
@@ -1732,6 +1735,7 @@
      {
       "label": "ii",
       "marks": 5,
+      "qwc": false,
       "lines": [
        "After passing over the bar, the athlete moves through a vertical distance of 1.4 m",
        "before he lands.",
@@ -2010,6 +2014,7 @@
      {
       "label": "i",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "Explain why the vertical position of the hydrometer was higher in the seawater",
        "than in the pure water."
@@ -2034,6 +2039,7 @@
      {
       "label": "ii",
       "marks": 5,
+      "qwc": false,
       "lines": [
        "Calculate the change in the vertical position of the hydrometer when moved",
        "from pure water into seawater.",
@@ -2087,7 +2093,28 @@
      "marks": 3,
      "markingPoints": [
       {
-       "text": "Any two from • The upthrust is equal to the weight of water displaced • The upthrust equals the weight of the hydrometer Or The upthrust is the same (in both types of water) • The weight of displaced water equals the weight of the hydrometer Or The weight of displaced water is the same in both types of water",
+       "text": "Any two from",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• The upthrust is equal to the weight of water displaced",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• The upthrust equals the weight of the hydrometer Or The upthrust is the same (in both types of water)",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• The weight of displaced water equals the weight of the hydrometer Or The weight of displaced water is the same in both types of water",
        "marks": 2,
        "guidance": [],
        "example": false,
@@ -2218,7 +2245,7 @@
    {
     "label": "a",
     "marks": 6,
-    "qwc": false,
+    "qwc": true,
     "lines": [
      "Explain how the acceleration of the student changes as she moves from Position A",
      "to Position C.",
@@ -2443,6 +2470,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "The sketch graph shows the stress-strain relationship for the spider silk up to its",
        "limit of proportionality.",
@@ -2482,6 +2510,7 @@
      {
       "label": "ii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "A sample of the steel has the same shape, length and cross-sectional area as a",
        "sample of the spider silk.",
@@ -2722,6 +2751,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "State the conditions for Stokes’ law to apply."
       ],
@@ -2731,6 +2761,7 @@
      {
       "label": "ii",
       "marks": 5,
+      "qwc": false,
       "lines": [
        "The mass accelerated to terminal velocity as it fell to the bottom of the sea.",
        "At terminal velocity, the mass fell 25 m in a time of 0.36 s.",
@@ -2768,6 +2799,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "The diver was at the surface of the sea at 0 s.",
        "Explain how the graph could be used to show that the diver reached the surface",
@@ -2795,6 +2827,7 @@
      {
       "label": "ii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "Determine the vertical acceleration of the diver at 70 seconds.",
        "Acceleration ="

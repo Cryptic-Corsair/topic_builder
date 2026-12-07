@@ -14,10 +14,13 @@
 export const PAGE_W = 595.28;
 export const PAGE_H = 841.89;
 
-export const FRAME = { x0: 35, y0: 36.4, x1: 560.3, y1: 794.1 };
+export const FRAME = { x0: 35, y0: 36.4, x1: 560.3, y1: 794.1, r: 8.5 };  // real corner radius 8.5
 export const NUM_X = 42.5; // question number x
 export const RIGHT = 510.2; // right edge for marks "(n)" / totals
-export const TEXT_RIGHT = 550.1; // right edge of the question text column
+export const TEXT_RIGHT = 502; // right edge of the question text column — wrap
+                               // constraints across five real sources bound the
+                               // ordinary column to 492–509 (non-final lines ≤ 501.0);
+                               // shared-stem context stays wider on CONTEXT_RIGHT
 export const STEM_TEXT_X = 60.9; // question-text tab stop
 export const CONTEXT_RIGHT = 556.0; // shared-stem context paragraphs run wider
 export const RULE_X0 = 42.5;
@@ -31,10 +34,17 @@ export const LH = 14; // body leading
 export const PARA_GAP = 10; // extra leading before a paragraph
 export const OPT_PITCH = 24; // MCQ option per-line pitch
 export const OPT_LETTER_X = 86.5;
-export const OPT_TEXT_X = 104.5;
+export const OPT_TEXT_X = 104.5; // MCQ option first text-glyph x — glyph-level truth:
+                                 // the real line is 'A'(86.5) + tab + space(97.5) +
+                                 // text(104.5); span bboxes that report 97.5/98.2
+                                 // measure the leading space, not the text
 export const OPT_BOX_X = 60.6;
 export const ROW = 28; // answer dot row pitch
 export const ANS_PAD_TOP = 12;
+/** closure tails below the last answer row (real: bare-final 26.1pt row→closure,
+ *  result-label-final 23.9pt — pdf.ts ROW_TAIL / ROW_TAIL_LABEL) */
+export const ROW_TAIL = -1.9;
+export const ROW_TAIL_LABEL = -4.1;
 export const DOT_ADV = 2.1;
 
 /* figure clearances */
@@ -158,7 +168,8 @@ export const LINE_SOFT = "#ccd3de";
 export const MUTED_C = "#6b7380";
 
 /** height of the answer space for a slot count (pdf.ts answerH) */
-export const answerH = (slots: number, pad = ANS_PAD_TOP) => pad + slots * ROW;
+export const answerH = (slots: number, pad = ANS_PAD_TOP, labels = 0) =>
+  pad + slots * ROW + (labels > 0 ? ROW_TAIL_LABEL : ROW_TAIL);
 
 /* ── baseline calibration (phase 3) ────────────────────────────────────────
  * The engine draws text with its BASELINE at ctx.y; a CSS line box puts the

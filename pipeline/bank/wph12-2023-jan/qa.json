@@ -1,0 +1,1288 @@
+{
+ "session": "wph12-2023-jan",
+ "checks": [
+  {
+   "check": "schema_dims",
+   "ok": true,
+   "detail": "ial-physics-u2"
+  },
+  {
+   "check": "question_count",
+   "ok": true,
+   "detail": "got 18 (expected 15-25)"
+  },
+  {
+   "check": "numbering_continuous",
+   "ok": true,
+   "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]"
+  },
+  {
+   "check": "paper_total",
+   "ok": true,
+   "detail": "sum=80 expected=80"
+  },
+  {
+   "check": "mcq_structure",
+   "ok": true,
+   "detail": "10 mcqs (expected 10 x 1 mark)"
+  },
+  {
+   "check": "Q1_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q1_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q1_option_texts_distinct",
+   "ok": true,
+   "detail": "['diode', 'filament lamp', 'resistor at constant temperature', 'thermistor']"
+  },
+  {
+   "check": "Q1_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q1_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q1_figure_order",
+   "ok": true,
+   "detail": "[(2, 195.6)]"
+  },
+  {
+   "check": "Q1_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q1_f1.png"
+  },
+  {
+   "check": "Q1_figure_sha",
+   "ok": true,
+   "detail": "Q1_f1.png stored=e2f1ae003667 actual=e2f1ae003667"
+  },
+  {
+   "check": "Q1_figure_ink",
+   "ok": true,
+   "detail": "Q1_f1.png ink=0.0213"
+  },
+  {
+   "check": "Q1_figure_containment",
+   "ok": true,
+   "detail": "rect=[219.4, 195.6, 375.1, 326.3] []"
+  },
+  {
+   "check": "Q1_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q2_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q2_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q2_option_texts_distinct",
+   "ok": true,
+   "detail": "['amplitude', 'frequency', 'speed', 'wavelength']"
+  },
+  {
+   "check": "Q2_ms_answer",
+   "ok": true,
+   "detail": "correct=B"
+  },
+  {
+   "check": "Q2_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q2_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q3_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q3_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q3_option_texts_distinct",
+   "ok": true,
+   "detail": "['TIR cannot take place.', 'TIR takes place if i is equal to the critical angle.', 'TIR takes place if i is greater than the critical angle.', 'TIR takes place if i is less than the critical angle.']"
+  },
+  {
+   "check": "Q3_ms_answer",
+   "ok": true,
+   "detail": "correct=A"
+  },
+  {
+   "check": "Q3_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q3_figure_order",
+   "ok": true,
+   "detail": "[(3, 111.2)]"
+  },
+  {
+   "check": "Q3_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q3_f2.png"
+  },
+  {
+   "check": "Q3_figure_sha",
+   "ok": true,
+   "detail": "Q3_f2.png stored=b285dbef9227 actual=b285dbef9227"
+  },
+  {
+   "check": "Q3_figure_ink",
+   "ok": true,
+   "detail": "Q3_f2.png ink=0.0160"
+  },
+  {
+   "check": "Q3_figure_containment",
+   "ok": true,
+   "detail": "rect=[131.0, 111.2, 464.2, 255.6] []"
+  },
+  {
+   "check": "Q3_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q3_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q3_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q3_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q3_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q4_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q4_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q4_option_texts_distinct",
+   "ok": true,
+   "detail": "['distance between adjacent lines on the diffraction grating', 'distance between the diffraction grating and the screen', 'number of lines per metre on the diffraction grating', 'order of the maximum observed on the screen']"
+  },
+  {
+   "check": "Q4_ms_answer",
+   "ok": true,
+   "detail": "correct=A"
+  },
+  {
+   "check": "Q4_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q4_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q5_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q5_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q5_option_texts_distinct",
+   "ok": true,
+   "detail": "['340 × 3.0', '340 × 6.0', '340 × 0.0030', '340 × 0.0060']"
+  },
+  {
+   "check": "Q5_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q5_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q5_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q6_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q6_ms_answer",
+   "ok": true,
+   "detail": "correct=A"
+  },
+  {
+   "check": "Q6_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q6_figure_order",
+   "ok": true,
+   "detail": "[(4, 338.1), (4, 587.0)]"
+  },
+  {
+   "check": "Q6_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q6_f3.png"
+  },
+  {
+   "check": "Q6_figure_sha",
+   "ok": true,
+   "detail": "Q6_f3.png stored=a7a897ea4414 actual=a7a897ea4414"
+  },
+  {
+   "check": "Q6_figure_ink",
+   "ok": true,
+   "detail": "Q6_f3.png ink=0.0315"
+  },
+  {
+   "check": "Q6_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q6_options.png"
+  },
+  {
+   "check": "Q6_figure_sha",
+   "ok": true,
+   "detail": "Q6_options.png stored=03507fedfa9f actual=03507fedfa9f"
+  },
+  {
+   "check": "Q6_figure_ink",
+   "ok": true,
+   "detail": "Q6_options.png ink=0.0841"
+  },
+  {
+   "check": "Q6_figure_containment",
+   "ok": true,
+   "detail": "rect=[192.3, 338.1, 403.0, 508.5] []"
+  },
+  {
+   "check": "Q6_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 587.0, 333.0, 703.6] []"
+  },
+  {
+   "check": "Q6_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q6_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q6_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q6_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q6_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q7_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q7_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q7_option_texts_distinct",
+   "ok": true,
+   "detail": "['1', '2', '3', '4']"
+  },
+  {
+   "check": "Q7_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q7_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q7_figure_order",
+   "ok": true,
+   "detail": "[(5, 83.1)]"
+  },
+  {
+   "check": "Q7_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q7_f5.png"
+  },
+  {
+   "check": "Q7_figure_sha",
+   "ok": true,
+   "detail": "Q7_f5.png stored=4a6eec4a7cd0 actual=4a6eec4a7cd0"
+  },
+  {
+   "check": "Q7_figure_ink",
+   "ok": true,
+   "detail": "Q7_f5.png ink=0.0311"
+  },
+  {
+   "check": "Q7_figure_containment",
+   "ok": true,
+   "detail": "rect=[121.8, 83.1, 472.7, 173.6] []"
+  },
+  {
+   "check": "Q7_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q8_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q8_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q8_option_texts_distinct",
+   "ok": true,
+   "detail": "['Compressions are points where the displacement of particles is a maximum.', 'Compressions are points where the pressure is a minimum.', 'Rarefactions are points where the displacement of particles is a minimum.', 'Rarefactions are points where the pressure is a minimum.']"
+  },
+  {
+   "check": "Q8_ms_answer",
+   "ok": true,
+   "detail": "correct=D"
+  },
+  {
+   "check": "Q8_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q8_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q9_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q9_ms_answer",
+   "ok": true,
+   "detail": "correct=B"
+  },
+  {
+   "check": "Q9_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q9_figure_order",
+   "ok": true,
+   "detail": "[(6, 83.1), (6, 274.9)]"
+  },
+  {
+   "check": "Q9_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q9_f6.png"
+  },
+  {
+   "check": "Q9_figure_sha",
+   "ok": true,
+   "detail": "Q9_f6.png stored=18ba33295df2 actual=18ba33295df2"
+  },
+  {
+   "check": "Q9_figure_ink",
+   "ok": true,
+   "detail": "Q9_f6.png ink=0.0440"
+  },
+  {
+   "check": "Q9_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q9_options.png"
+  },
+  {
+   "check": "Q9_figure_sha",
+   "ok": true,
+   "detail": "Q9_options.png stored=8b232cff181f actual=8b232cff181f"
+  },
+  {
+   "check": "Q9_figure_ink",
+   "ok": true,
+   "detail": "Q9_options.png ink=0.0441"
+  },
+  {
+   "check": "Q9_figure_containment",
+   "ok": true,
+   "detail": "rect=[230.2, 83.1, 365.1, 187.7] []"
+  },
+  {
+   "check": "Q9_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 274.9, 183.2, 407.6] []"
+  },
+  {
+   "check": "Q9_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q10_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q10_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q10_option_texts_distinct",
+   "ok": true,
+   "detail": "['All points between two adjacent nodes are in phase.', 'Antinodes are points of maximum amplitude.', 'The distance between adjacent nodes is equal to one wavelength.', 'The net energy transfer along a stationary wave is zero.']"
+  },
+  {
+   "check": "Q10_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q10_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q10_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q11_ms_linkage",
+   "ok": true,
+   "detail": "qp unstructured; ms labels ['11']"
+  },
+  {
+   "check": "Q11_ms_total",
+   "ok": true,
+   "detail": "ms=3 qp=3"
+  },
+  {
+   "check": "Q11_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=3 total=3"
+  },
+  {
+   "check": "Q11_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q12_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q12_ms_total",
+   "ok": true,
+   "detail": "ms=6 qp=6"
+  },
+  {
+   "check": "Q12_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=6 total=6"
+  },
+  {
+   "check": "Q12_figure_order",
+   "ok": true,
+   "detail": "[(8, 126.0)]"
+  },
+  {
+   "check": "Q12_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q12_f8.png"
+  },
+  {
+   "check": "Q12_figure_sha",
+   "ok": true,
+   "detail": "Q12_f8.png stored=c00f15cbe543 actual=c00f15cbe543"
+  },
+  {
+   "check": "Q12_figure_ink",
+   "ok": true,
+   "detail": "Q12_f8.png ink=0.0305"
+  },
+  {
+   "check": "Q12_figure_containment",
+   "ok": true,
+   "detail": "rect=[234.1, 126.0, 424.3, 263.9] []"
+  },
+  {
+   "check": "Q12_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q12_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q12_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q12_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q12_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q13_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q13_ms_total",
+   "ok": true,
+   "detail": "ms=8 qp=8"
+  },
+  {
+   "check": "Q13_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=8 total=8"
+  },
+  {
+   "check": "Q13_figure_order",
+   "ok": true,
+   "detail": "[(10, 101.3), (11, 87.3), (11, 268.4)]"
+  },
+  {
+   "check": "Q13_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q13_f9.png"
+  },
+  {
+   "check": "Q13_figure_sha",
+   "ok": true,
+   "detail": "Q13_f9.png stored=9a1b17627760 actual=9a1b17627760"
+  },
+  {
+   "check": "Q13_figure_ink",
+   "ok": true,
+   "detail": "Q13_f9.png ink=0.0450"
+  },
+  {
+   "check": "Q13_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q13_f10.png"
+  },
+  {
+   "check": "Q13_figure_sha",
+   "ok": true,
+   "detail": "Q13_f10.png stored=ce19e275abe9 actual=ce19e275abe9"
+  },
+  {
+   "check": "Q13_figure_ink",
+   "ok": true,
+   "detail": "Q13_f10.png ink=0.0290"
+  },
+  {
+   "check": "Q13_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q13_f11.png"
+  },
+  {
+   "check": "Q13_figure_sha",
+   "ok": true,
+   "detail": "Q13_f11.png stored=4c8cfcd36efc actual=4c8cfcd36efc"
+  },
+  {
+   "check": "Q13_figure_ink",
+   "ok": true,
+   "detail": "Q13_f11.png ink=0.0643"
+  },
+  {
+   "check": "Q13_figure_containment",
+   "ok": true,
+   "detail": "rect=[156.5, 101.3, 438.8, 219.4] []"
+  },
+  {
+   "check": "Q13_figure_containment",
+   "ok": true,
+   "detail": "rect=[113.3, 87.3, 482.0, 205.4] []"
+  },
+  {
+   "check": "Q13_figure_containment",
+   "ok": true,
+   "detail": "rect=[63.3, 268.4, 532.0, 428.3] []"
+  },
+  {
+   "check": "Q13_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q13_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q13_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q13_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q13_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q14_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q14_ms_total",
+   "ok": true,
+   "detail": "ms=10 qp=10"
+  },
+  {
+   "check": "Q14_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=10 total=10"
+  },
+  {
+   "check": "Q14_figure_order",
+   "ok": true,
+   "detail": "[(12, 97.1)]"
+  },
+  {
+   "check": "Q14_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q14_f12.png"
+  },
+  {
+   "check": "Q14_figure_sha",
+   "ok": true,
+   "detail": "Q14_f12.png stored=334c7ade529b actual=334c7ade529b"
+  },
+  {
+   "check": "Q14_figure_ink",
+   "ok": true,
+   "detail": "Q14_f12.png ink=0.0301"
+  },
+  {
+   "check": "Q14_figure_containment",
+   "ok": true,
+   "detail": "rect=[161.5, 97.1, 433.8, 288.5] []"
+  },
+  {
+   "check": "Q14_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q14_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q14_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q14_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q14_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q15_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q15_ms_total",
+   "ok": true,
+   "detail": "ms=8 qp=8"
+  },
+  {
+   "check": "Q15_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=8 total=8"
+  },
+  {
+   "check": "Q15_figure_order",
+   "ok": true,
+   "detail": "[(14, 154.1), (15, 126.9)]"
+  },
+  {
+   "check": "Q15_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q15_f13.png"
+  },
+  {
+   "check": "Q15_figure_sha",
+   "ok": true,
+   "detail": "Q15_f13.png stored=b41bfea16e5f actual=b41bfea16e5f"
+  },
+  {
+   "check": "Q15_figure_ink",
+   "ok": true,
+   "detail": "Q15_f13.png ink=0.0209"
+  },
+  {
+   "check": "Q15_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q15_f14.png"
+  },
+  {
+   "check": "Q15_figure_sha",
+   "ok": true,
+   "detail": "Q15_f14.png stored=cfd0176394f4 actual=cfd0176394f4"
+  },
+  {
+   "check": "Q15_figure_ink",
+   "ok": true,
+   "detail": "Q15_f14.png ink=0.0256"
+  },
+  {
+   "check": "Q15_figure_containment",
+   "ok": true,
+   "detail": "rect=[82.4, 154.1, 520.9, 357.6] []"
+  },
+  {
+   "check": "Q15_figure_containment",
+   "ok": true,
+   "detail": "rect=[124.6, 126.9, 466.5, 246.3] []"
+  },
+  {
+   "check": "Q15_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q16_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q16_ms_total",
+   "ok": true,
+   "detail": "ms=11 qp=11"
+  },
+  {
+   "check": "Q16_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=11 total=11"
+  },
+  {
+   "check": "Q16_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q17_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q17_ms_total",
+   "ok": true,
+   "detail": "ms=11 qp=11"
+  },
+  {
+   "check": "Q17_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=11 total=11"
+  },
+  {
+   "check": "Q17_figure_order",
+   "ok": true,
+   "detail": "[(18, 125.6), (18, 507.5)]"
+  },
+  {
+   "check": "Q17_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q17_f15.png"
+  },
+  {
+   "check": "Q17_figure_sha",
+   "ok": true,
+   "detail": "Q17_f15.png stored=376c508cb527 actual=376c508cb527"
+  },
+  {
+   "check": "Q17_figure_ink",
+   "ok": true,
+   "detail": "Q17_f15.png ink=0.0233"
+  },
+  {
+   "check": "Q17_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q17_f16.png"
+  },
+  {
+   "check": "Q17_figure_sha",
+   "ok": true,
+   "detail": "Q17_f16.png stored=e802150919df actual=e802150919df"
+  },
+  {
+   "check": "Q17_figure_ink",
+   "ok": true,
+   "detail": "Q17_f16.png ink=0.1030"
+  },
+  {
+   "check": "Q17_figure_containment",
+   "ok": true,
+   "detail": "rect=[143.8, 125.6, 457.3, 278.5] []"
+  },
+  {
+   "check": "Q17_figure_containment",
+   "ok": true,
+   "detail": "rect=[137.1, 507.5, 460.3, 749.2] []"
+  },
+  {
+   "check": "Q17_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q18_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q18_ms_total",
+   "ok": true,
+   "detail": "ms=13 qp=13"
+  },
+  {
+   "check": "Q18_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=13 total=13"
+  },
+  {
+   "check": "Q18_figure_order",
+   "ok": true,
+   "detail": "[(20, 320.4)]"
+  },
+  {
+   "check": "Q18_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q18_f17.png"
+  },
+  {
+   "check": "Q18_figure_sha",
+   "ok": true,
+   "detail": "Q18_f17.png stored=a4a0536750fd actual=a4a0536750fd"
+  },
+  {
+   "check": "Q18_figure_ink",
+   "ok": true,
+   "detail": "Q18_f17.png ink=0.0806"
+  },
+  {
+   "check": "Q18_figure_containment",
+   "ok": true,
+   "detail": "rect=[188.0, 320.4, 407.3, 462.2] []"
+  },
+  {
+   "check": "Q18_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q18_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q18_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q18_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q18_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "text_coverage",
+   "ok": true,
+   "detail": "100.0% (0/247 rows missing)"
+  },
+  {
+   "check": "raster_coverage",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "vector_coverage",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "para_breaks_match",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "warnings": [
+  "Q2: topic drift machine=Wave properties verified=Refraction & total internal reflection",
+  "Q11: topic drift machine=Wave properties verified=Photon model & photoelectricity",
+  "Q13: topic drift machine=Circuits, emf & internal resistance verified=Resistance & components",
+  "Q14: topic drift machine=Circuits, emf & internal resistance verified=Resistance & components",
+  "Q15: topic drift machine=Wave properties verified=Superposition & standing waves"
+ ],
+ "failCount": 0
+}

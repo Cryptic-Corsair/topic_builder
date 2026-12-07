@@ -30,47 +30,80 @@ import type { Question } from "@/lib/types";
 import { SlotCard } from "@/components/quanta/slot-card";
 import { ReplacePicker } from "@/components/quanta/replace-picker";
 import { useToast } from "@/hooks/use-toast";
-import { PencilRuler, Trash2, Pin, Shuffle } from "lucide-react";
+import { PencilRuler, Trash2, Shuffle } from "lucide-react";
 
-/** The draft-wide actions — pin everything, shuffle the order, start over.
- *  Each is one undo step. Self-contained: reads the draft tape from the
- *  store, so the strip inside the pane and the expanded workbench toolbar
- *  render the exact same three buttons. */
-export function DraftActions() {
-  const { slots, setAllLocked, shuffleOrder, clearDraft, loaded } = useQuanta();
+/* ── The build section's controls, split by row the way users read them ──
+ *  Row 1 (the shared toolbar) carries the draft's WEIGHT: how many
+ *  questions are selected, and one icon that clears it (⌘Z restores).
+ *  Row 2 (the "Your paper" folder row) carries the ACTION: shuffle.
+ *  Every control stays self-contained — it reads the draft tape from the
+ *  store, so the expanded 50/50 toolbar and the compact tab strip render
+ *  the exact same buttons. */
+
+/** Row 1's delete icon — one click clears the draft, one ⌘Z brings it all
+ *  back. Icon-only on purpose: the count beside it does the talking. */
+export function DraftClearButton() {
+  const { slots, clearDraft, loaded } = useQuanta();
   const { toast } = useToast();
-  const filled = slots.filter((s) => s.qid).length;
   return (
-    <>
-      <button
-        onClick={() => setAllLocked(true)}
-        disabled={!slots.some((s) => s.qid && !s.locked)}
-        title="Pin every question — re-drafts keep them all in place"
-        className="flex items-center gap-1.5 q-tag text-q-muted hover:text-q-ink transition-colors disabled:opacity-30 disabled:pointer-events-none"
-      >
-        <Pin size={12} /> Pin all
-      </button>
-      <button
-        onClick={shuffleOrder}
-        disabled={filled < 2}
-        title="Shuffle the current order — same questions, new sequence"
-        className="flex items-center gap-1.5 q-tag text-q-muted hover:text-q-ink transition-colors disabled:opacity-30 disabled:pointer-events-none"
-      >
-        <Shuffle size={12} /> Order
-      </button>
-      <button
-        onClick={() => {
-          if (filled === 0 && slots.length === 0) return;
-          clearDraft();
-          toast({ title: "Draft cleared", description: "Undo with ⌘Z brings every question back." });
-        }}
-        disabled={loaded && slots.length === 0}
-        title="Remove every question from the draft (⌘Z restores)"
-        className="flex items-center gap-1.5 q-tag text-q-muted hover:text-q-rose transition-colors disabled:opacity-30 disabled:pointer-events-none"
-      >
-        <Trash2 size={12} /> Clear
-      </button>
-    </>
+    <button
+      onClick={() => {
+        if (loaded && slots.length === 0) return;
+        clearDraft();
+        toast({ title: "Draft cleared", description: "Undo with ⌘Z brings every question back." });
+      }}
+      disabled={loaded && slots.length === 0}
+      title="Remove every question from the draft (⌘Z restores)"
+      aria-label="Clear the draft"
+      className="inline-flex items-center justify-center p-1.5 rounded-md text-q-muted hover:text-q-rose hover:bg-q-rose/10 active:scale-90 transition-all duration-150 disabled:opacity-30 disabled:pointer-events-none"
+    >
+      <Trash2 size={14} />
+    </button>
+  );
+}
+
+/** Row 2's shuffle — the paper's pulse. Same questions, new sequence, one
+ *  undo step. The icon does a single springy revolution on click (a keyed
+ *  remount replays the CSS cue; transform-only, so it never janks). */
+export function DraftShuffleButton() {
+  const { slots, shuffleOrder } = useQuanta();
+  const filled = slots.filter((s) => s.qid).length;
+  const [spinTick, setSpinTick] = useState(0);
+  return (
+    <button
+      onClick={() => {
+        if (filled < 2) return;
+        shuffleOrder();
+        setSpinTick((t) => t + 1);
+      }}
+      disabled={filled < 2}
+      title="Shuffle the order — same questions, new sequence (one undo step)"
+      className="group flex items-center gap-1.5 h-7 pl-2.5 pr-3 rounded-full bg-q-accent text-q-accentfg text-[12px] font-semibold tracking-[0.01em] shadow-sm hover:shadow-md hover:-translate-y-px active:translate-y-0 active:scale-[0.96] transition-all duration-150 disabled:opacity-30 disabled:pointer-events-none"
+    >
+      <Shuffle
+        key={spinTick}
+        size={12}
+        className={spinTick ? "q-spin-once" : undefined}
+      />
+      Shuffle
+    </button>
+  );
+}
+
+/** Row 2 itself — the "Your paper" folder row. Same proportions as the
+ *  bank's "Sessions" folder header (h-11, same padding and type), so the
+ *  two halves of the workbench read as siblings: left names the source,
+ *  right names the thing being built. Exactly two things live here: the
+ *  name, and the shuffle. */
+export function YourPaperRow() {
+  return (
+    <div className="h-11 flex items-center gap-2.5 px-3 rounded-lg bg-q-panel hover:bg-q-panel2 transition-colors duration-150">
+      <PencilRuler size={15} className="shrink-0 text-q-accent" />
+      <span className="min-w-0 flex-1 text-[13px] font-semibold tracking-[-0.01em] text-q-ink truncate">
+        Your paper
+      </span>
+      <DraftShuffleButton />
+    </div>
   );
 }
 
@@ -113,8 +146,9 @@ export function DraftPane({
   /** workbench is expanded (paper pane minimized) — the pane is a 50/50
    *  half: the list fills the half and the copy points at the bank beside it */
   expanded?: boolean;
-  /** the summary strip is owned by the uniform workbench toolbar — the pane
-   *  itself stays head-less so the two halves share one toolbar line */
+  /** expanded 50/50 workbench: row 1 (count + delete) lives in the shared
+   *  toolbar above both halves, so the pane renders only row 2 — the
+   *  "Your paper" folder row — above its list */
   bare?: boolean;
 }) {
   const {
@@ -145,7 +179,6 @@ export function DraftPane({
     [slots, byId],
   );
 
-  const marks = useMemo(() => draftQuestions.reduce((a, q) => a + q.totalMarks, 0), [draftQuestions]);
   const filled = draftQuestions.length;
 
   const pool = useMemo(() => questions.filter((q) => matches(q, filters)).length, [questions, filters]);
@@ -206,17 +239,29 @@ export function DraftPane({
        absolute takeover, never a screen-covering modal): the bank column
        and the live paper stay visible around it */
     <div className="relative flex flex-col min-h-0 flex-1">
-      {/* summary strip — the draft at a glance, with the draft-wide actions:
-          pin everything, shuffle the order, start over. Each is one undo step.
-          In the expanded 50/50 workbench the strip is owned by the uniform
-          toolbar above both halves, so the pane stays head-less (`bare`). */}
-      {!bare && (
-        <div className="shrink-0 px-4 py-2.5 border-b border-q-line/70 flex items-center gap-2 flex-wrap">
-          <span className="q-tag text-q-muted tabular-nums">{filled} question{filled === 1 ? "" : "s"}</span>
-          <span className="q-tag text-q-faint">·</span>
-          <span className="q-tag text-q-accent font-semibold tabular-nums">{marks} marks</span>
-          <span className="flex-1" />
-          <DraftActions />
+      {/* build navbar, row 2 — the "Your paper" folder row (same proportions
+          as the bank's "Sessions" folder header). In the compact tab it
+          stacks under row 1 (count + delete); in the expanded 50/50
+          workbench (`bare`) row 1 lives in the shared toolbar above both
+          halves, so only this row is needed here. */}
+      {bare ? (
+        <div className="shrink-0 px-3 pt-2">
+          <YourPaperRow />
+        </div>
+      ) : (
+        <div className="shrink-0 px-3 pt-2 pb-2.5 border-b border-q-line/70 flex flex-col gap-2">
+          <div className="flex items-center gap-2 h-7">
+            <span
+              key={filled}
+              className="text-[13px] font-semibold text-q-ink tabular-nums q-pop inline-block"
+            >
+              {filled}
+            </span>
+            <span className="q-tag text-q-faint">{filled === 1 ? "question" : "questions"}</span>
+            <span className="flex-1" />
+            <DraftClearButton />
+          </div>
+          <YourPaperRow />
         </div>
       )}
 

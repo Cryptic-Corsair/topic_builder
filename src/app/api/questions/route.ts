@@ -117,19 +117,31 @@ export async function GET(req: NextRequest) {
   const idsParam = req.nextUrl.searchParams.get("ids") ?? "";
   const extraIds = idsParam ? idsParam.split(",").map((s) => s.trim()).filter(Boolean) : [];
 
-  const { body, etag, status, error } = await questionsFor(paper, extraIds);
-  if (status === 404) {
-    return NextResponse.json({ error }, { status });
+  try {
+    const { body, etag, status, error } = await questionsFor(paper, extraIds);
+    if (status === 404) {
+      return NextResponse.json({ error }, { status });
+    }
+    if (req.headers.get("if-none-match") === etag) {
+      return new NextResponse(null, { status: 304, headers: { ETag: etag } });
+    }
+    return new NextResponse(body, {
+      status,
+      headers: {
+        "Content-Type": "application/json",
+        ETag: etag,
+        "Cache-Control": "public, max-age=60, s-maxage=86400",
+      },
+    });
+  } catch (e: any) {
+    return NextResponse.json(
+      {
+        error: "questions query failed",
+        name: e?.name,
+        message: e?.message?.slice(0, 500),
+        clientVersion: e?.clientVersion,
+      },
+      { status: 500 },
+    );
   }
-  if (req.headers.get("if-none-match") === etag) {
-    return new NextResponse(null, { status: 304, headers: { ETag: etag } });
-  }
-  return new NextResponse(body, {
-    status,
-    headers: {
-      "Content-Type": "application/json",
-      ETag: etag,
-      "Cache-Control": "public, max-age=60, s-maxage=86400",
-    },
-  });
 }

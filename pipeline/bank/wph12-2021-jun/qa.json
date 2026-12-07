@@ -1,0 +1,1410 @@
+{
+ "session": "wph12-2021-jun",
+ "checks": [
+  {
+   "check": "schema_dims",
+   "ok": true,
+   "detail": "ial-physics-u2"
+  },
+  {
+   "check": "question_count",
+   "ok": true,
+   "detail": "got 18 (expected 15-25)"
+  },
+  {
+   "check": "numbering_continuous",
+   "ok": true,
+   "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]"
+  },
+  {
+   "check": "paper_total",
+   "ok": true,
+   "detail": "sum=80 expected=80"
+  },
+  {
+   "check": "mcq_structure",
+   "ok": true,
+   "detail": "10 mcqs (expected 10 x 1 mark)"
+  },
+  {
+   "check": "Q1_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q1_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q1_option_texts_distinct",
+   "ok": true,
+   "detail": "['coulomb', 'joule', 'volt', 'watt']"
+  },
+  {
+   "check": "Q1_ms_answer",
+   "ok": true,
+   "detail": "correct=D"
+  },
+  {
+   "check": "Q1_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q1_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q1_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q2_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q2_ms_answer",
+   "ok": true,
+   "detail": "correct=D"
+  },
+  {
+   "check": "Q2_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q2_figure_order",
+   "ok": true,
+   "detail": "[(2, 382.9)]"
+  },
+  {
+   "check": "Q2_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q2_options.png"
+  },
+  {
+   "check": "Q2_figure_sha",
+   "ok": true,
+   "detail": "Q2_options.png stored=18948c311d35 actual=18948c311d35"
+  },
+  {
+   "check": "Q2_figure_ink",
+   "ok": true,
+   "detail": "Q2_options.png ink=0.0368"
+  },
+  {
+   "check": "Q2_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 382.9, 130.1, 516.0] []"
+  },
+  {
+   "check": "Q2_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q2_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q3_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q3_ms_answer",
+   "ok": true,
+   "detail": "correct=B"
+  },
+  {
+   "check": "Q3_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q3_figure_order",
+   "ok": true,
+   "detail": "[(2, 622.9)]"
+  },
+  {
+   "check": "Q3_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q3_options.png"
+  },
+  {
+   "check": "Q3_figure_sha",
+   "ok": true,
+   "detail": "Q3_options.png stored=b97093cb934f actual=b97093cb934f"
+  },
+  {
+   "check": "Q3_figure_ink",
+   "ok": true,
+   "detail": "Q3_options.png ink=0.0512"
+  },
+  {
+   "check": "Q3_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 622.9, 260.6, 755.8] []"
+  },
+  {
+   "check": "Q3_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q3_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q3_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q3_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q3_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q4_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q4_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q4_option_texts_distinct",
+   "ok": true,
+   "detail": "['increasing the frequency', 'increasing the length of the string', 'increasing the mass per unit length of the string', 'increasing the tension in the string']"
+  },
+  {
+   "check": "Q4_ms_answer",
+   "ok": true,
+   "detail": "correct=D"
+  },
+  {
+   "check": "Q4_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q4_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q4_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q5_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q5_ms_answer",
+   "ok": true,
+   "detail": "correct=A"
+  },
+  {
+   "check": "Q5_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q5_figure_order",
+   "ok": true,
+   "detail": "[(3, 292.5)]"
+  },
+  {
+   "check": "Q5_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q5_options.png"
+  },
+  {
+   "check": "Q5_figure_sha",
+   "ok": true,
+   "detail": "Q5_options.png stored=7a42393db609 actual=7a42393db609"
+  },
+  {
+   "check": "Q5_figure_ink",
+   "ok": true,
+   "detail": "Q5_options.png ink=0.0626"
+  },
+  {
+   "check": "Q5_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 292.5, 247.6, 466.9] []"
+  },
+  {
+   "check": "Q5_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q5_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q6_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q6_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q6_option_texts_distinct",
+   "ok": true,
+   "detail": "['diode', 'filament bulb', 'ohmic conductor', 'thermistor']"
+  },
+  {
+   "check": "Q6_ms_answer",
+   "ok": true,
+   "detail": "correct=D"
+  },
+  {
+   "check": "Q6_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q6_figure_order",
+   "ok": true,
+   "detail": "[(4, 86.1)]"
+  },
+  {
+   "check": "Q6_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q6_f4.png"
+  },
+  {
+   "check": "Q6_figure_sha",
+   "ok": true,
+   "detail": "Q6_f4.png stored=3a5cdc522782 actual=3a5cdc522782"
+  },
+  {
+   "check": "Q6_figure_ink",
+   "ok": true,
+   "detail": "Q6_f4.png ink=0.0158"
+  },
+  {
+   "check": "Q6_figure_containment",
+   "ok": true,
+   "detail": "rect=[204.1, 86.1, 416.8, 265.1] []"
+  },
+  {
+   "check": "Q6_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q6_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q6_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q6_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q6_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q7_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q7_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q7_option_texts_distinct",
+   "ok": true,
+   "detail": "['Minimum displacement occurs at compressions only.', 'Minimum displacement occurs at rarefactions only.', 'Minimum displacement occurs at compressions and rarefactions.', 'Minimum displacement occurs at neither compressions nor rarefactions.']"
+  },
+  {
+   "check": "Q7_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q7_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q7_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q7_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q8_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q8_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q8_option_texts_distinct",
+   "ok": true,
+   "detail": "['0.31 eV', '0.54 eV', '12.09 eV', '13.06 eV']"
+  },
+  {
+   "check": "Q8_ms_answer",
+   "ok": true,
+   "detail": "correct=B"
+  },
+  {
+   "check": "Q8_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q8_figure_order",
+   "ok": true,
+   "detail": "[(5, 89.7)]"
+  },
+  {
+   "check": "Q8_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q8_f5.png"
+  },
+  {
+   "check": "Q8_figure_sha",
+   "ok": true,
+   "detail": "Q8_f5.png stored=7e4aade89888 actual=7e4aade89888"
+  },
+  {
+   "check": "Q8_figure_ink",
+   "ok": true,
+   "detail": "Q8_f5.png ink=0.0205"
+  },
+  {
+   "check": "Q8_figure_containment",
+   "ok": true,
+   "detail": "rect=[126.8, 89.7, 460.3, 354.0] []"
+  },
+  {
+   "check": "Q8_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q8_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q9_options",
+   "ok": true,
+   "detail": "opts=0 fig=True"
+  },
+  {
+   "check": "Q9_ms_answer",
+   "ok": true,
+   "detail": "correct=C"
+  },
+  {
+   "check": "Q9_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q9_figure_order",
+   "ok": true,
+   "detail": "[(6, 115.5), (6, 346.9)]"
+  },
+  {
+   "check": "Q9_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q9_f6.png"
+  },
+  {
+   "check": "Q9_figure_sha",
+   "ok": true,
+   "detail": "Q9_f6.png stored=4b29a9506dc8 actual=4b29a9506dc8"
+  },
+  {
+   "check": "Q9_figure_ink",
+   "ok": true,
+   "detail": "Q9_f6.png ink=0.0218"
+  },
+  {
+   "check": "Q9_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q9_options.png"
+  },
+  {
+   "check": "Q9_figure_sha",
+   "ok": true,
+   "detail": "Q9_options.png stored=7c5a789ae27d actual=7c5a789ae27d"
+  },
+  {
+   "check": "Q9_figure_ink",
+   "ok": true,
+   "detail": "Q9_options.png ink=0.0420"
+  },
+  {
+   "check": "Q9_figure_containment",
+   "ok": true,
+   "detail": "rect=[76.0, 115.5, 527.8, 280.4] []"
+  },
+  {
+   "check": "Q9_figure_containment",
+   "ok": true,
+   "detail": "rect=[60.0, 346.9, 148.9, 480.1] []"
+  },
+  {
+   "check": "Q9_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q9_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q10_options",
+   "ok": true,
+   "detail": "opts=4 fig=False"
+  },
+  {
+   "check": "Q10_option_letters",
+   "ok": true,
+   "detail": "['A', 'B', 'C', 'D']"
+  },
+  {
+   "check": "Q10_option_texts_distinct",
+   "ok": true,
+   "detail": "['path difference of 16.0 cm', 'path difference of 3λ 2', 'phase difference of 180°', 'phase difference of 3π radians']"
+  },
+  {
+   "check": "Q10_ms_answer",
+   "ok": true,
+   "detail": "correct=A"
+  },
+  {
+   "check": "Q10_ms_total",
+   "ok": true,
+   "detail": "ms=1 qp=1"
+  },
+  {
+   "check": "Q10_figure_order",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q10_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q11_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q11_ms_total",
+   "ok": true,
+   "detail": "ms=5 qp=5"
+  },
+  {
+   "check": "Q11_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=5 total=5"
+  },
+  {
+   "check": "Q11_figure_order",
+   "ok": true,
+   "detail": "[(7, 135.2), (7, 201.7), (7, 518.4)]"
+  },
+  {
+   "check": "Q11_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q11_f8.png"
+  },
+  {
+   "check": "Q11_figure_sha",
+   "ok": true,
+   "detail": "Q11_f8.png stored=a5b09e697bb4 actual=a5b09e697bb4"
+  },
+  {
+   "check": "Q11_figure_ink",
+   "ok": true,
+   "detail": "Q11_f8.png ink=0.5925"
+  },
+  {
+   "check": "Q11_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q11_f9.png"
+  },
+  {
+   "check": "Q11_figure_sha",
+   "ok": true,
+   "detail": "Q11_f9.png stored=9af6d0a5ad2b actual=9af6d0a5ad2b"
+  },
+  {
+   "check": "Q11_figure_ink",
+   "ok": true,
+   "detail": "Q11_f9.png ink=0.0384"
+  },
+  {
+   "check": "Q11_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q11_f10.png"
+  },
+  {
+   "check": "Q11_figure_sha",
+   "ok": true,
+   "detail": "Q11_f10.png stored=23c69d136c55 actual=23c69d136c55"
+  },
+  {
+   "check": "Q11_figure_ink",
+   "ok": true,
+   "detail": "Q11_f10.png ink=0.0474"
+  },
+  {
+   "check": "Q11_figure_containment",
+   "ok": true,
+   "detail": "rect=[234.0, 135.2, 361.3, 161.0] []"
+  },
+  {
+   "check": "Q11_figure_containment",
+   "ok": true,
+   "detail": "rect=[165.3, 201.7, 430.0, 302.0] []"
+  },
+  {
+   "check": "Q11_figure_containment",
+   "ok": true,
+   "detail": "rect=[70.4, 518.4, 524.9, 667.1] []"
+  },
+  {
+   "check": "Q11_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q11_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q12_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q12_ms_total",
+   "ok": true,
+   "detail": "ms=8 qp=8"
+  },
+  {
+   "check": "Q12_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=8 total=8"
+  },
+  {
+   "check": "Q12_figure_order",
+   "ok": true,
+   "detail": "[(8, 99.8)]"
+  },
+  {
+   "check": "Q12_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q12_f11.png"
+  },
+  {
+   "check": "Q12_figure_sha",
+   "ok": true,
+   "detail": "Q12_f11.png stored=32b7f5443bdd actual=32b7f5443bdd"
+  },
+  {
+   "check": "Q12_figure_ink",
+   "ok": true,
+   "detail": "Q12_f11.png ink=0.0275"
+  },
+  {
+   "check": "Q12_figure_containment",
+   "ok": true,
+   "detail": "rect=[220.1, 99.8, 375.3, 267.6] []"
+  },
+  {
+   "check": "Q12_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q12_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q12_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q12_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q12_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q13_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q13_ms_total",
+   "ok": true,
+   "detail": "ms=9 qp=9"
+  },
+  {
+   "check": "Q13_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=9 total=9"
+  },
+  {
+   "check": "Q13_figure_order",
+   "ok": true,
+   "detail": "[(10, 149.0), (11, 87.1)]"
+  },
+  {
+   "check": "Q13_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q13_f12.png"
+  },
+  {
+   "check": "Q13_figure_sha",
+   "ok": true,
+   "detail": "Q13_f12.png stored=5c0260623199 actual=5c0260623199"
+  },
+  {
+   "check": "Q13_figure_ink",
+   "ok": true,
+   "detail": "Q13_f12.png ink=0.0263"
+  },
+  {
+   "check": "Q13_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q13_f13.png"
+  },
+  {
+   "check": "Q13_figure_sha",
+   "ok": true,
+   "detail": "Q13_f13.png stored=683fc1bf66ff actual=683fc1bf66ff"
+  },
+  {
+   "check": "Q13_figure_ink",
+   "ok": true,
+   "detail": "Q13_f13.png ink=0.0187"
+  },
+  {
+   "check": "Q13_figure_containment",
+   "ok": true,
+   "detail": "rect=[162.7, 149.0, 474.0, 332.7] []"
+  },
+  {
+   "check": "Q13_figure_containment",
+   "ok": true,
+   "detail": "rect=[181.4, 87.1, 413.8, 255.1] []"
+  },
+  {
+   "check": "Q13_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q13_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q13_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q13_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q13_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q14_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q14_ms_total",
+   "ok": true,
+   "detail": "ms=8 qp=8"
+  },
+  {
+   "check": "Q14_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=8 total=8"
+  },
+  {
+   "check": "Q14_figure_order",
+   "ok": true,
+   "detail": "[(12, 81.8), (12, 270.9)]"
+  },
+  {
+   "check": "Q14_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q14_f14.png"
+  },
+  {
+   "check": "Q14_figure_sha",
+   "ok": true,
+   "detail": "Q14_f14.png stored=fa4277234193 actual=fa4277234193"
+  },
+  {
+   "check": "Q14_figure_ink",
+   "ok": true,
+   "detail": "Q14_f14.png ink=0.0294"
+  },
+  {
+   "check": "Q14_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q14_f15.png"
+  },
+  {
+   "check": "Q14_figure_sha",
+   "ok": true,
+   "detail": "Q14_f15.png stored=8422c1ae1fce actual=8422c1ae1fce"
+  },
+  {
+   "check": "Q14_figure_ink",
+   "ok": true,
+   "detail": "Q14_f15.png ink=0.1263"
+  },
+  {
+   "check": "Q14_figure_containment",
+   "ok": true,
+   "detail": "rect=[164.8, 81.8, 430.5, 238.3] []"
+  },
+  {
+   "check": "Q14_figure_containment",
+   "ok": true,
+   "detail": "rect=[130.8, 270.9, 465.3, 488.7] []"
+  },
+  {
+   "check": "Q14_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q14_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q14_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q14_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q14_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q15_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q15_ms_total",
+   "ok": true,
+   "detail": "ms=10 qp=10"
+  },
+  {
+   "check": "Q15_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=10 total=10"
+  },
+  {
+   "check": "Q15_figure_order",
+   "ok": true,
+   "detail": "[(15, 125.6)]"
+  },
+  {
+   "check": "Q15_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q15_f16.png"
+  },
+  {
+   "check": "Q15_figure_sha",
+   "ok": true,
+   "detail": "Q15_f16.png stored=9a7aa4538e0e actual=9a7aa4538e0e"
+  },
+  {
+   "check": "Q15_figure_ink",
+   "ok": true,
+   "detail": "Q15_f16.png ink=0.1331"
+  },
+  {
+   "check": "Q15_figure_containment",
+   "ok": true,
+   "detail": "rect=[79.0, 125.6, 491.9, 287.4] []"
+  },
+  {
+   "check": "Q15_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q15_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q16_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q16_ms_total",
+   "ok": true,
+   "detail": "ms=9 qp=9"
+  },
+  {
+   "check": "Q16_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=9 total=9"
+  },
+  {
+   "check": "Q16_figure_order",
+   "ok": true,
+   "detail": "[(16, 370.4), (16, 533.0), (17, 63.4), (17, 377.6)]"
+  },
+  {
+   "check": "Q16_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q16_f17.png"
+  },
+  {
+   "check": "Q16_figure_sha",
+   "ok": true,
+   "detail": "Q16_f17.png stored=9cc331d91d2d actual=9cc331d91d2d"
+  },
+  {
+   "check": "Q16_figure_ink",
+   "ok": true,
+   "detail": "Q16_f17.png ink=0.0382"
+  },
+  {
+   "check": "Q16_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q16_f18.png"
+  },
+  {
+   "check": "Q16_figure_sha",
+   "ok": true,
+   "detail": "Q16_f18.png stored=b172befafc6d actual=b172befafc6d"
+  },
+  {
+   "check": "Q16_figure_ink",
+   "ok": true,
+   "detail": "Q16_f18.png ink=0.0289"
+  },
+  {
+   "check": "Q16_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q16_f19.png"
+  },
+  {
+   "check": "Q16_figure_sha",
+   "ok": true,
+   "detail": "Q16_f19.png stored=d1a9da5add3a actual=d1a9da5add3a"
+  },
+  {
+   "check": "Q16_figure_ink",
+   "ok": true,
+   "detail": "Q16_f19.png ink=0.0117"
+  },
+  {
+   "check": "Q16_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q16_f20.png"
+  },
+  {
+   "check": "Q16_figure_sha",
+   "ok": true,
+   "detail": "Q16_f20.png stored=83b8ed8a3a4b actual=83b8ed8a3a4b"
+  },
+  {
+   "check": "Q16_figure_ink",
+   "ok": true,
+   "detail": "Q16_f20.png ink=0.9974"
+  },
+  {
+   "check": "Q16_figure_containment",
+   "ok": true,
+   "detail": "rect=[230.3, 370.4, 364.9, 491.7] []"
+  },
+  {
+   "check": "Q16_figure_containment",
+   "ok": true,
+   "detail": "rect=[219.8, 533.0, 375.5, 687.9] []"
+  },
+  {
+   "check": "Q16_figure_containment",
+   "ok": true,
+   "detail": "rect=[117.3, 63.4, 480.0, 240.1] []"
+  },
+  {
+   "check": "Q16_figure_containment",
+   "ok": true,
+   "detail": "rect=[206.0, 377.6, 389.3, 521.1] []"
+  },
+  {
+   "check": "Q16_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q16_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q17_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q17_ms_total",
+   "ok": true,
+   "detail": "ms=8 qp=8"
+  },
+  {
+   "check": "Q17_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=8 total=8"
+  },
+  {
+   "check": "Q17_figure_order",
+   "ok": true,
+   "detail": "[(18, 85.8), (18, 488.7), (20, 111.1)]"
+  },
+  {
+   "check": "Q17_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q17_f21.png"
+  },
+  {
+   "check": "Q17_figure_sha",
+   "ok": true,
+   "detail": "Q17_f21.png stored=c18b77a98444 actual=c18b77a98444"
+  },
+  {
+   "check": "Q17_figure_ink",
+   "ok": true,
+   "detail": "Q17_f21.png ink=0.6290"
+  },
+  {
+   "check": "Q17_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q17_f22.png"
+  },
+  {
+   "check": "Q17_figure_sha",
+   "ok": true,
+   "detail": "Q17_f22.png stored=368658e6490e actual=368658e6490e"
+  },
+  {
+   "check": "Q17_figure_ink",
+   "ok": true,
+   "detail": "Q17_f22.png ink=0.9875"
+  },
+  {
+   "check": "Q17_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q17_f23.png"
+  },
+  {
+   "check": "Q17_figure_sha",
+   "ok": true,
+   "detail": "Q17_f23.png stored=2a0549aa29fe actual=2a0549aa29fe"
+  },
+  {
+   "check": "Q17_figure_ink",
+   "ok": true,
+   "detail": "Q17_f23.png ink=0.7805"
+  },
+  {
+   "check": "Q17_figure_containment",
+   "ok": true,
+   "detail": "rect=[80.4, 85.8, 510.2, 368.5] []"
+  },
+  {
+   "check": "Q17_figure_containment",
+   "ok": true,
+   "detail": "rect=[178.7, 488.7, 416.6, 673.0] []"
+  },
+  {
+   "check": "Q17_figure_containment",
+   "ok": true,
+   "detail": "rect=[80.4, 111.1, 514.9, 295.4] []"
+  },
+  {
+   "check": "Q17_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q17_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q18_ms_linkage",
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
+  },
+  {
+   "check": "Q18_ms_total",
+   "ok": true,
+   "detail": "ms=13 qp=13"
+  },
+  {
+   "check": "Q18_ms_rowmarks",
+   "ok": true,
+   "detail": "rows=13 total=13"
+  },
+  {
+   "check": "Q18_figure_order",
+   "ok": true,
+   "detail": "[(22, 91.5)]"
+  },
+  {
+   "check": "Q18_figure_file",
+   "ok": true,
+   "detail": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q18_f24.png"
+  },
+  {
+   "check": "Q18_figure_sha",
+   "ok": true,
+   "detail": "Q18_f24.png stored=188c6918b6db actual=188c6918b6db"
+  },
+  {
+   "check": "Q18_figure_ink",
+   "ok": true,
+   "detail": "Q18_f24.png ink=0.0354"
+  },
+  {
+   "check": "Q18_figure_containment",
+   "ok": true,
+   "detail": "rect=[163.2, 91.5, 432.1, 239.7] []"
+  },
+  {
+   "check": "Q18_figure_anchors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q18_figure_bands",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q18_no_marks_lines",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q18_no_artifacts",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Q18_has_content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "text_coverage",
+   "ok": true,
+   "detail": "100.0% (0/240 rows missing)"
+  },
+  {
+   "check": "raster_coverage",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "vector_coverage",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "para_breaks_match",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "warnings": [
+  "Q3: topic drift machine=Work, energy & power verified=Wave properties",
+  "Q4: topic drift machine=Materials — solids verified=Superposition & standing waves",
+  "Q5: topic drift machine=Wave properties verified=Photon model & photoelectricity",
+  "Q11: topic drift machine=Circuits, emf & internal resistance verified=Current & charge",
+  "Q14: topic drift machine=Circuits, emf & internal resistance verified=Resistance & components",
+  "Q17: topic drift machine=Kinematics verified=Wave properties",
+  "Q18: topic drift machine=Resistance & components verified=Circuits, emf & internal resistance"
+ ],
+ "failCount": 0
+}

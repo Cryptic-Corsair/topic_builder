@@ -12,6 +12,16 @@ Pearson QP/MS PDFs extract with systematic artifacts:
     (zero-width duplicates; distinct letters map to one codepoint).
     Recovery: OCR the span region and sequence-align.
   * Mathematical Alphanumeric Symbols (U+1D400..) for math italics.
+  * The 2019-series WPH12 QPs mix a second TimesNewRoman subset whose
+    glyph codes are the real text shifted by -29 (space=\x03, digits
+    0x13-0x1C, '='=0x20-as-glyph) plus unit glyphs reached through the
+    font's internal cmap (\xed=en-dash, \u020d/\x9f=ohm, \u021d=mu,
+    \u021c=lambda, \u028c=pi, \xb6=apostrophe). Because both subsets
+    resolve to the same font name, real spaces from the normal subset
+    merge into garbled spans: a 0x20 is the '=' glyph only when its
+    advance width is wide (~6.8pt at 12pt), a real space is narrow.
+    Detection is marker-based (\x03, digit codes, the unit glyphs) and
+    was verified to never fire on any other session in the registry.
 
 Produces per page an ordered list of Row objects with sup/sub markers
 embedded as ^{...} / _{...}.
@@ -130,6 +140,47 @@ def has_zero_width(s: str) -> bool:
     return any(c in ZW_CHARS for c in s)
 
 
+# ---------------------------------------------------------------- 2019 shifted-font decode
+# See the design note at the top of this file. A Times* span carrying any of
+# these marker codes is printed in the shifted subset and must be decoded.
+SHIFT_HIGH = {0xED: "\u2013", 0x20D: "\u03a9", 0x9F: "\u03a9", 0x21D: "\u03bc",
+              0x21C: "\u03bb", 0x28C: "\u03c0", 0xB6: "'"}
+
+
+# ---------------------------------------------------------------- 2019 italic-math glyph map
+# The italic TimesNewRoman subset of the 2019 WPH12 QPs maps italic theta to
+# U+0219 (s-with-comma), italic epsilon to U+0130 (I-with-dot) in the June
+# paper and U+03BF (omicron) in the October paper; U+08E0 / U+0BD8 arrive as
+# invisible single-glyph junk. Scoped to runs consisting ONLY of these codes
+# so real italic text can never be touched (corpus-wide scan: 27 such spans,
+# all in the two 2019 QPs; VLM-verified against the printed glyphs).
+ITALIC_MATH_MAP = {0x219: "\u03b8", 0x130: "\u03b5", 0x3BF: "\u03b5"}
+JUNK_GLYPHS = {0x8E0, 0xBD8}
+
+
+def _is_shifted_code(ch: str) -> bool:
+    o = ord(ch)
+    return o == 0x03 or 0x13 <= o <= 0x1C or o in SHIFT_HIGH
+
+
+def _decode_shifted(ch: str, width: float | None) -> str:
+    o = ord(ch)
+    if o in SHIFT_HIGH:
+        return SHIFT_HIGH[o]
+    if o == 0x20:
+        # '=' glyph of the shifted subset is wide; a merged-in real space
+        # from the normal subset is narrow (space ~3-4.3pt, '=' ~6.8pt).
+        return "=" if width is not None and width > 5.5 else " "
+    if 0x01 <= o <= 0x5D and 0x20 <= o + 29 <= 0x7E:
+        return chr(o + 29)
+    return ch
+
+
+def decode_shifted_span(pairs) -> str:
+    """pairs: iterable of (char, width|None) from a garbled span."""
+    return "".join(_decode_shifted(ch, w) for ch, w in pairs)
+
+
 # ---------------------------------------------------------------- span extraction
 
 def page_spans(page, pno: int) -> List[Sp]:
@@ -154,10 +205,32 @@ def page_spans(page, pno: int) -> List[Sp]:
                         if w <= 0.01:
                             corrupted = True
                             continue  # zero-width duplicate glyph
-                        keep_chars.append(c["c"])
-                    raw = "".join(keep_chars)
+                        keep_chars.append((c["c"], w))
                 else:
-                    raw = s.get("text", "") or ""
+                    keep_chars = [(c, None) for c in (s.get("text", "") or "")]
+                # 2019-series italic-math glyph mis-maps + invisible junk
+                # (see ITALIC_MATH_MAP note above)
+                _core = [c for c, _ in keep_chars if c.strip()]
+                if _core and all(ord(c) in JUNK_GLYPHS for c in _core):
+                    keep_chars = []
+                    raw = ""
+                else:
+                    if font == "TimesNewRomanPS-ItalicMT" and \
+                            all(ord(c) in ITALIC_MATH_MAP for c in _core):
+                        keep_chars = [(ITALIC_MATH_MAP.get(ord(c), c), w)
+                                      for c, w in keep_chars]
+                    elif font == "SymbolMT" and _core == ["u"]:
+                        # 2019-series SymbolMT maps the multiplication glyph
+                        # to 'u' (VLM-verified: every bare-u SymbolMT span in
+                        # the 2019 QPs prints a ×; no other session has any)
+                        keep_chars = [("\u00d7" if c == "u" else c, w)
+                                      for c, w in keep_chars]
+                    # 2019-series shifted Times subset (see design note)
+                    if (font.startswith("TimesNewRomanPS")
+                            and any(_is_shifted_code(c) for c, _ in keep_chars)):
+                        raw = decode_shifted_span(keep_chars)
+                    else:
+                        raw = "".join(c for c, _ in keep_chars)
                 if not raw:
                     continue
                 cleaned = clean_chars(raw)
@@ -533,15 +606,24 @@ def build_rows(page, pno: int, do_ocr: bool = True, table_gap: float = 0.0,
 
 
 # post-tidy applied by consumers
-def tidy_markers(txt: str) -> str:
+def tidy_markers(txt: str, ocr_recovery: bool = False) -> str:
     """Normalise marker artefacts: stacked-fraction digits render as an
     adjacent sup+sub pair; a sup immediately followed by a sub is never real
-    typography, so it is linearised as num/den."""
-    txt = re.sub(r"\^\{1\}\s*_\{2\}", "½", txt)
-    txt = re.sub(r"\^\{1/2\}", "½", txt)
-    # OCR-recovered example lines carry linearised exponents (v2, s-2, m2)
-    txt = re.sub(r"([msvtupkxE])(-\d|\d)(?![a-zA-Z0-9])", r"\1^{\2}", txt)
+    typography, so it is linearised as num/den.
+
+    ocr_recovery=True additionally re-marks linearised exponents ('v2',
+    's-2', 'm2') - needed only for OCR-recovered example lines, where span
+    classification is impossible. On real prose the same regex corrupts
+    names (ICESat-2 -> ICESat^{-2}), so it stays off by default: question
+    text is never altered (repo rule D4)."""
+    txt = re.sub(r"\^\{1\}\s*_\{2\}", "\u00bd", txt)
+    txt = re.sub(r"\^\{1/2\}", "\u00bd", txt)
+    if ocr_recovery:
+        txt = re.sub(r"(?<![A-Za-z])([svtupkxE])(-\d|\d)(?![a-zA-Z0-9])",
+                     r"\1^{\2}", txt)
     txt = re.sub(r"\^\{([^}]{1,14})\}\s*_\{([^}]{1,14})\}", r"\1/\2", txt)
     txt = re.sub(r"\s+\}", "}", txt)
     txt = re.sub(r"\{\s+", "{", txt)
     return txt
+
+

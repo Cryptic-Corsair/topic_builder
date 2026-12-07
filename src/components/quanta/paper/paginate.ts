@@ -9,7 +9,7 @@
  * page; F5 content flows continuously — a unit moves only when its head
  * plus two answer rows cannot fit.
  */
-import { ANS_PAD_TOP, ROW } from "@/lib/paper-layout";
+import { ANS_PAD_TOP, ROW, ROW_TAIL, ROW_TAIL_LABEL } from "@/lib/paper-layout";
 import type { Block } from "./paper-blocks";
 
 export type ResolvedBlock = Block & { h: number };
@@ -108,7 +108,10 @@ export function paginateBlocks(blocks: ResolvedBlock[], usableH: number): Resolv
       if (k >= slots) { flush(); cur.push(b); y -= b.h; i++; continue; }
       const first: ResolvedBlock = { ...b, labels: [], extra: k, h: pad + k * ROW, splittable: false, padTop: pad };
       const restSlots = slots - k;
-      const rest: ResolvedBlock = { ...b, extra: restSlots - b.labels.length, h: restSlots * ROW, splittable: false, padTop: 0 };
+      // closure tail rides the final fragment — bare rows 26.1 / label-final 23.9
+      // (mirror of pdf.ts paginate; tails live in paper-layout ROW_TAIL(_LABEL))
+      const restTail = b.labels.length > 0 ? ROW_TAIL_LABEL : ROW_TAIL;
+      const rest: ResolvedBlock = { ...b, extra: restSlots - b.labels.length, h: restSlots * ROW + restTail, splittable: false, padTop: 0 };
       cur.push(first);
       y -= first.h;
       flush();

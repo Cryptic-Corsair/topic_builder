@@ -1,0 +1,465 @@
+# Worklog (JOURNAL)
+
+Newest entries first. One entry per work session, appended before finishing.
+Every entry: what was done → evidence → what is left open. Facts only.
+
+---
+
+## 2026-12-07 (evening) — WPH12 2019 + 2025 verified complete (650 q bank); UI/UX polish pass
+
+**Commission.** "Get 2025 and 2019 unit 2 questions. Be consistent and
+cautious. Always check what you done. Visually check as well. Polish the UI
+UX as well after you are done with papers." ("Are you done? If not continue")
+
+**State found.** The context-lost session had already finished the ingestion
+at the data layer: bank dirs + bank.json/qa.json for wph12-2019-jun,
+wph12-2019-oct, wph12-2025-jan, wph12-2025-jun, wph12-2025-oct; registry
+entries; all 93 questions hand-verified in topics_verified.json; golden and
+DB re-snapshotted (650 rows = 301 WPH11 + 349 WPH12; WPH12 now covers EVERY
+exam session that exists: 2019 Jun/Oct + 2020–2025 Jan/Jun/Oct). Nothing was
+journaled and the gates had not been run in this sandbox. Two session-lost
+breakages found on the way:
+- SQLite table was stale again (no `subtopic`/`kinds` columns — the sandbox
+  reset reverted the generated client + table while the repo kept the new
+  schema): seed crashed with `Unknown argument 'subtopic'`. Fixed with
+  `npx prisma db push --accept-data-loss` (additive; 650 rows preserved) +
+  client regen. Lesson (durable): after ANY sandbox recycle, run prisma db
+  push + generate BEFORE verify:all.
+- The client renderer did not compile: `qp-render.tsx` imported
+  `pageCodeOf`/`pubCodeOf` from `@/lib/paper-layout` (they had been moved to
+  `@/lib/pdf` in the uncommitted UI work) and `paper-canvas.tsx` referenced
+  an undefined `pub` in QpLivePages — the whole app 500'd. Fix: helpers now
+  live in `@/lib/paper-meta` (the documented client-safe registry module;
+  pdf.ts must NEVER enter a client bundle — it pulls fs/child_process), and
+  QpLivePages derives `const pub = pubCodeOf(meta.paperCode)`.
+
+**Paper verification (all green, evidence kept).**
+- `doctor.py` PASSED — 35 sessions, 0 warnings (incl. after the registry
+  pubCode edit). Golden: 650 questions byte-identical. Seed: 650 rows.
+- E2E gate green for ALL sessions (run as halves to fit the 10-min tool
+  cap: `--only=wph11-*` 23 checks, `--only=wph12-*` 26 checks, plus the
+  five new sessions scoped 12 checks) — full-session renders + pixel proof
+  + negative controls; QA failCount 0 everywhere; coverage 100% (2019-jun,
+  2025-jan/jun/oct) and 99.7% (2019-oct: the one known Brewster
+  fraction-numerator row, see below).
+- Text fidelity, independent re-derivation: `scripts/audit_u2_1925_text.py`
+  (audit_2324_text methodology + the engine's 2019 shifted-font decode).
+  Raw `page.get_text()` comparison flags ~50 lines — ALL of them the
+  documented 2019-era font classes: `í\x15` = superscript "–2" (custom cmap,
+  control codes = digits via +29), `İ`/`ο` = ε, `ș` = θ, Caesar-garbled
+  shifted spans, dotted answer lines, figure-embedded values, stacked
+  fractions. At engine-extraction level only 5 lines remain unmatched, and
+  EVERY one was visually verified against a rendered source crop
+  (`scripts/chk_1925_crops.py`, 18 crops + 3 answer-line crops, contact
+  sheets in /tmp/render/audit_crops): e.g. "tan θB = ng/na" (matches MS
+  18cii: tan⁻¹(1.50/1.00) = 56°), "Transition from ___ eV to ___ eV",
+  "Photon energy = ___ eV", "Maximum kinetic energy = ___ eV",
+  "gradient of 1/(4l²μ)". 0 real mismatches.
+- MCQ answer keys, all 50 across the five sessions, independently re-checked
+  against raw MS text: 2019 papers say "X is the correct answer", 2025 papers
+  say "The only correct answer is X" — 50/50 match, no mismatches.
+
+**Visual check (browser, own eyes — agent-browser).** Dev server restarted
+after reseed (a running server never sees DB changes). Home → WPH11 301 /
+WPH12 349 pills; WPH12 → 19 sessions listed, Jun/Oct 2019 + Jan/Jun/Oct 2025
+present (19/19/19/18/18 = DB exact); June 2025 cards with topic · subtopic ·
+marks chips, correct-letter ticks, perspex figure rendering; Oct 2019
+Brewster Q18 in DOM ("tan θB = ng/na", "θB + r = 90°"); Shuffle & build
+(12 q · 27 marks) → cover "Unit 2 · Waves and Electricity", P78754A cover
+code + Code39 barcode chrome, Section A MCQ tick boxes, June 2019
+pulse-echo figure in the mix; Mark scheme tab renders; export → real PDF
+downloaded, rendered all 14 pages — cover/Section A/Section B/Unit 2 formula
+sheet all faithful. Topics rail: 11 topics with counts summing to 349;
+difficulty 87+178+84 = 349; MCQ 190 + Written 159 = 349 — all consistent.
+No console errors.
+
+**UI/UX polish (this pass).**
+- Fixed the compile breakage above (the app was fully down).
+- **Per-paper publication codes**: the registry had no `pubCode`, so every
+  WPH12 paper carried the WPH11 June-2021 code (Q66393A) — the observation
+  logged at the 2020-2022 expansion. Now: WPH11/01 → P66393A, WPH12/01 →
+  P78754A (real banked codes: P78754A verified in the June-2025 WPH12 source
+  page furniture; WPH12 papers stop carrying a Unit 1 code). pdf.ts
+  profileOf picks it up automatically; client mirror in paper-meta.ts.
+- Breadcrumb observation from the publish session ("Unit 1 · WPH11" stuck
+  when WPH12 active) — confirmed FIXED by the uncommitted UI work (top bar
+  shows "Unit 2 · WPH12").
+- Verified the whole uncommitted UI overhaul end-to-end: split workbench
+  (bank + draft + live paper), widen/minimize sidebar, Question type/kind
+  filters, difficulty chips, Paper target slider with questions/marks modes
+  + live pool estimate, Compose the paper, Paper studio, three themes
+  (Daylight/Midnight/Dune), How-drafting-works banner, search (topic/
+  session/number scope), full-screen, export menu — all working, no
+  dead ends found.
+- `tsc --noEmit` clean (app code), `eslint src/ --quiet` clean,
+  `next build` production bundle GREEN (/, /api, /api/papers, /api/questions,
+  /api/export).
+
+**Left open.** Git push still deferred by the user (fresh PAT needed at push
+time — everything committed locally). The deployed cloud site
+(topical-builder-yj3r.zai-ai.site) still serves the pre-2019/2025 snapshot
+(557 q) — redeploy when the user wants the new sessions live. Tasks A/B/C of
+the old UI track are materially covered by the overhaul now in the tree;
+remaining polish candidates: none outstanding.
+
+---
+
+## 2026-12-07 (later) — Site published to ZCode Cloud; prisma-in-cloud incident fixed
+
+**Commission.** "Publish my site." (PAT deferred — nothing pushed to GitHub;
+everything committed locally.)
+
+**Done.** Built the Next standalone bundle (`output: "standalone"` already
+configured), assembled a stage = standalone server + node_modules trace +
+public (figures) + db/custom.db + assets (fonts) + `start.sh`
+(`PORT="${PORT:-3000}"`, `HOSTNAME=0.0.0.0`, `DATABASE_URL=file:$(pwd)/db/
+custom.db`, `exec node server.js`). Deployed with the site-deploy tool to
+**https://topical-builder-yj3r.zai-ai.site**.
+
+**Incident: Bank 0 on the live site — /api/questions 500.**
+- Symptom: static routes 200; every DB route 500 in the cloud, while the
+  identical stage ran perfectly locally (clean-env sim in /tmp, read-only-app
+  sim, same Node 24).
+- Diagnosis (temporary probe at `/api` — import + fs evidence returned as
+  JSON): the deployed `/app` was missing `node_modules/@prisma` and
+  `node_modules/sharp` entirely, while `.prisma/client` (generated client +
+  engine + wasm) survived. The turbopack external shim
+  `.next/node_modules/@prisma/client-<hash>` then failed inside the generated
+  client's `require('@prisma/client/runtime/library.js')` — thrown at module
+  load, before any handler, so plain try/catch in the route never fired.
+- Root cause: the platform strips packages that carry lifecycle install
+  scripts (`@prisma/client` postinstall, sharp install) — stripping the
+  scripts did NOT stop the strip, so the trigger is broader than the scripts;
+  treat "script-bearing npm packages may be dropped by the platform" as the
+  durable lesson.
+- **Fix that works:** nest a copy of `@prisma/client` (runtime/ + default.js
+  + scripts-free package.json) into
+  `node_modules/.prisma/client/node_modules/@prisma/client/` in the stage.
+  Node resolves `@prisma/client/runtime/library.js` from the nearest
+  node_modules first; `.prisma/client/**` demonstrably survives every deploy.
+  Probe then reported questionCount = 557 in the cloud.
+- Live verification after the fix: `/api` 200, `/api/papers` 200,
+  `/api/questions?paper=WPH12/01` = 256 q (2023: 54, 2024: 56),
+  `/api/questions?paper=WPH11/01` 200, figures 200 from
+  `/figures/wph12-2023-jan/...`; browser: home → WPH11 "All 301", WPH12 pill →
+  "All 256 · 14 sessions" with Jan/Jun/Oct 2023 (18/18/18) and Jan/Jun/Oct
+  2024 (19/18/19) all present.
+- The `/api/questions` GET now wraps its body in try/catch returning a JSON
+  error (name/message/clientVersion) instead of a bare 500 — kept
+  permanently for observability.
+
+**Guardrails for future deploys (durable):**
+1. Stage recipe: `rm -rf .zcode-site/stage && mkdir -p …` then copy
+   `.next/standalone/{node_modules,.next,server.js,package.json}` +
+   `public` + `db` + `assets` + start.sh, THEN the nested-prisma-runtime
+   step above (copy from the project's real node_modules/@prisma/client).
+2. Always `zcode-site check .zcode-site/stage` before deploy, and after any
+   deploy hit `/api/questions?paper=WPH12/01` and one figure URL — a 200 on
+   `/` alone does NOT prove the DB routes work in the cloud.
+3. Don't ship the full project package.json scripts confusion — the stage
+   package.json is the standalone one; keep the nested prisma fix in place.
+
+**Observation (pre-existing cosmetic bug, for the UI track).** The top-bar
+breadcrumb stays "Unit 1 · WPH11" when the WPH12 pill is active (sidebar
+correctly shows "Unit 2 · Waves and Electricity"). Fix in tasks A/B/C.
+
+**Left open.** Git push still deferred (fresh PAT needed). Tasks A/B/C
+unchanged. WPH12 2025 sessions (Jan/Jun) are the next expansion candidates.
+
+---
+
+## 2026-12-07 — WPH12 2023 & 2024 verified into the bank; gates green
+
+**Commission.** "Add 2023 and 2024 unit 2 now. Be consistent and cautious.
+Always check what you done. Visually check as well." PAT deferred ("don't
+bother about pat now. We will push later") — commits stay local this session.
+
+**State found.** The prior (context-lost) session had already extracted the
+six WPH12 2023/2024 sessions into `pipeline/bank/wph12-202{3,4}-{jan,jun,oct}/`
+(bank.json + qa.json + 150 figure crops, Dec 6 15:28–15:30) and their rows sat
+in the DB, but the pipeline gates had never been run to completion against
+them. Two latent breakages were found on the way:
+- `seed.ts` crashed (`Unknown argument 'subtopic'`): the Prisma schema had
+  `subtopic`/`kinds` columns but `prisma db push` was never run, so the SQLite
+  table was stale. Fixed by running `npx prisma db push --accept-data-loss`
+  (additive), regenerating the client, restarting the dev server. Seed then
+  completed: **557 questions across 30 sessions**.
+- The E2E gate had been failing on figure loads for the same reason (stale
+  public asset set from the failed seed). Re-seed fixed it.
+
+**Verification (all green, evidence kept).**
+- `doctor.py` PASSED — registry 30 sessions, 0 warnings.
+- `test_golden` — GOLDEN OK, 557 questions byte-identical to the accepted build.
+- `gate_e2e.ts` — **GATE PASSED, 37 checks green**, including full-session
+  renders + pixel proof for all six new sessions: wph12-2023-jan (18 q / 17
+  figs), 2023-jun (18/20), 2023-oct (18/25), 2024-jan (19/25), 2024-jun
+  (18/30), 2024-oct (19/25); negative controls still refuse degraded papers.
+- New independent audit `scripts/audit_2324_text.py`: every stem/part/subpart/
+  option line of all 110 new questions checked verbatim against the source QP
+  PDFs (whitespace-stripped comparison — PDF exponents render as separate
+  spans). After fixing the audit's own false positives (fraction layouts
+  extracted reordered by fitz, dotted answer lines stripped as artifacts,
+  `V^{2}`/`R` fraction represented as numerator+denominator lines per engine
+  convention), **0 real mismatches in 110 questions**.
+- Session shape audit: each new session = 80 marks, 10 MCQ + 8/9 written,
+  sequential numbering, topicSource=verified 100%, subtopic coverage 100%,
+  topic distribution plausible for Unit 2 (resistance/components and
+  photoelectricity heaviest).
+- `npx tsc --noEmit`: app code clean (only pre-existing sandbox noise in
+  `examples/`, `skills/`).
+
+**Visual check (browser, own eyes — agent-browser).** Dev server restarted
+after prisma generate. WPH12 pill → "All 256" · 14 sessions listed with the
+six new ones (Jan/Jun/Oct 2023 = 18/18/18, Jan/Jun/Oct 2024 = 19/18/19,
+matching the DB exactly); Jan 2023 expanded → cards with topic · subtopic ·
+marks chips, MCQ options with correct-letter tick, LDR circuit figure and
+answer-table figure rendering; Shuffle & build (12 q · 69 marks) → live
+preview cover (Unit 2: Waves and Electricity), question pages with real
+fractions (T/2, T²/4), "(Total for Question n)" anchors, superscripts
+(1.4 × 10⁻⁵ s), written parts with marks; Mark scheme tab renders its cover.
+
+**Left open.** Push deferred by the user (fresh PAT needed at push time —
+everything is committed locally). Tasks A/B/C of the UI track unchanged.
+Unit 2 2025 sessions (WPH12 Jan/Jun 2025) are the next natural expansion if
+wanted.
+
+---
+
+## 2026-12-06 (evening) — WPH12 full question-by-question review: 21 defect groups found and fixed
+
+**Commission.** "Revise and review all new unit 2 questions. Take time, don't
+rush. Go through carefully." — a full text-fidelity audit of all 146 WPH12
+questions against the source QP PDFs, not just the machine gates.
+
+**Method (kept for future audits — scripts/review_u2/).**
+- `audit_text2.py` — token-multiset diff per question: bank text vs the
+  PDF's own question region (pdftotext -layout, split on
+  "(Total for Question N = ...)"). Filters front matter, P-codes, page
+  numbers, Turn-over. `--dump` prints bank-vs-PDF side by side.
+- `audit_figcrops.py` — for every figure crop, lists text lines that sit
+  near/inside the rect band but OUTSIDE the crop (the cut-off-label class).
+- Glyph-level span dumps (PyMuPDF) + VLM reads of rendered formula crops
+  whenever a token diff pointed at typeset math. VLM reads were treated as
+  ground truth for radical/bracket/fraction shapes (e.g. the Bohr formula is
+  (e²/kh)² × m/8 with BRACKETS, not a radical).
+- MCQ answer keys (all 80), part-marks sums, MS totals re-checked: clean.
+
+**Defects found (21 groups across 6 sessions; 2021-jun/2021-oct clean).**
+1. Fraction-option MCQs mangled (Greek-letter numerators never merge):
+   2020-jan Q1 (λ/2, π/2), 2022-jan Q9 (λ/8 in stem + stray "8" line),
+   2021-jan Q6 (ε/R family — utterly wrong options, "isR." fused stem).
+2. Formula text mangled: 2020-jan Q15(b) ("d> λ, v = gλ" → d > λ/2,
+   v = √(gλ/2π); "(gd)" → √(gd); duplicate formula-fragment figure f12),
+   2020-oct Q15 (Bohr E and r formulas), 2022-jun Q17(c) ("o/" → φ,
+   "_{2}" → ½, stray axis-label line "f / ×10^{14} Hz").
+3. Figure crops cutting labels + label text leaking into stems: 2020-jan
+   Q11 (vibration-generator label + "Sourced from:" URL line), 2020-oct
+   Q3 ("screen"), 2020-oct Q16 (diagram-A axes: Speed label, 1520, 0-1300
+   scale, "Depth / m"), 2022-jun Q16 (part-b caption "Diagram NOT to
+   scale" sliced), 2022-jun Q17 (f25 graph x-axis label).
+4. Duplicated photo credits (figure credit data + stem text line):
+   2020-oct Q17, 2022-jun Q13.
+5. Unit-spacing fusions (2021-jan only): 0.01V, 20.0nm, 3.68eV, 1.61m,
+   532nm, 1.00W, 902MHz, 1200W, 432Hz, 440Hz, "1 kWh"→"1 kW h"; three
+   acute-accent "´" glyphs (font-mapped ×) → ×.
+6. Subscript markup inconsistencies: 2022-jun Q14 (vp= → v_{p} =),
+   2022-oct Q18 (θ2 = → θ_{2} =).
+7. **Engine bugs (root causes, fixed in code):**
+   - `SHARED_RE` matched only "refer to the information below" — the
+     2021-jan/2022-jan "Questions 5 and 6 refer to the following
+     information." never cloned → Q6s had no context, no circuit diagram
+     (unanswerable). Regex generalised + the clone now cuts at the FIRST
+     numbered row of Q's own text (a wrapped question used to leak its own
+     lines into the other question).
+   - `_strip_number` only stripped lines[0] — with a context preamble the
+     question's own "5 Which of..." kept its number. Now searches the first
+     6 lines for ^N[\t ].
+   - **QWC asterisk detection was dead code**: `t2 = t.lstrip("*")` ran
+     BEFORE PART_RE/SUB_RE, so their "(\*?)" groups could never match.
+     5 of 8 papers had silently lost the QWC marker. `starred` is now
+     captured before the lstrip; subpart records carry qwc; both renderers
+     (pdf.ts, qp-plan.ts) check part OR subpart qwc for the *N gutter.
+
+**Corrections mechanism (rebuild-safe).** `pipeline/engine/text_corrections.json`
++ `_apply_text_corrections()` in build.py: exact-match line
+replaces/removals with paraBreaks + figure-afterLine remapping, option
+replacements, figure-rect updates (re-cropped from the source PDF),
+figure credits, added figures. Applied AFTER parse, BEFORE the QA gates —
+a rebuild reproduces the fixes forever and the gates still check the
+corrected data. NEVER hand-edit bank.json: the file regenerates.
+
+**Gate-side upgrades the corrections forced.**
+- `_norm` maps the font-mapped acute accent to × (coverage compares
+  like-for-like); roman-numeral strip tolerates a leading QWC asterisk;
+  figure `credit` data counts as covered text (it IS printed under the
+  figure).
+- `_looks_like_radical` accepts stroke-drawn radicals and the taller
+  over-fraction shape (h ≤ 34, vinculum 55-92% of width) — the 2020-jan
+  p12 √(gλ/2π) pair previously relied on a figure crop for coverage.
+- `_para_breaks_issues` refactored into `_derive_record_breaks`
+  (compare/sync): build.py re-derives and stores the source-geometry
+  breaks for corrected questions (hand-edited lines otherwise leave stale
+  break indices); find_row gained prefix + whitespace-skeleton fallbacks
+  so corrected lines still verify against the source rows.
+- Both renderers place figures anchored EXACTLY one past the stem body
+  (trailing position — corrected diagrams after the last stem line);
+  deeper beyond-body anchors still trip the render guardrail.
+
+**Verification (see with own eyes, per discipline).**
+- Full rebuild: 24 sessions PASS, 8 WPH12 with corrections applied
+  (6/7/12/0/0/1/6/1 edit groups); golden re-snapshotted (447), DB
+  re-seeded (447), `gate_e2e` **31 checks GREEN** incl. per-figure pixel
+  ink proof + negative controls; `tsc --noEmit` clean for src/+pipeline.
+- Rendered all 21 corrected questions through the real export engine
+  (scripts/render_u2_fixes.ts) → VLM-verified page by page: λ/2 and π/2
+  options; Q11 apparatus diagram with vibration-generator label and no
+  junk lines (credit prints under the figure, faithful to the paper);
+  √(gλ/2π)/√(gd); (e²/kh)² × m/8; ε/R-family options with the shared
+  circuit diagram; "path difference ... is λ/8."; 20.0 nm / 3.68 eV /
+  432 Hz / 440 Hz spacing; hf = φ + ½mv²max with the labelled graph;
+  Q16 caption inside the crop; the QWC asterisk riding the question
+  number (*15-style) exactly like the real booklet.
+- Live site: dev server restarted (the /api/questions scope memo cache
+  predates the reseed — a running server NEVER sees DB changes; restart
+  after every seed), then agent-browser verified the WPH12 Jan-2020 cards
+  show the corrected options/formulas.
+
+**Left open.** Push needs a fresh PAT (commits are local). UI-track tasks
+A/B/C unchanged. WPH12 2023-2025 expansion next (now ~an hour with the
+corrections mechanism in place).
+
+---
+
+## 2026-12-06 (later) — WPH12 expansion COMPLETE: 8 sessions, 146 questions, all gates green
+
+**Acquisition (commit `80f1655`).** WPH12/01 QP+MS for 2020-2022 = 8 sessions
+(2020-jan, 2020-oct, 2021-jan, 2021-jun, 2021-oct, 2022-jan, 2022-jun,
+2022-oct), 16 PDFs, every one content-verified before banking (WPH12 on
+front pages, series title, 10×1-mark MCQs, structured marks summing to
+exactly 80, no PMT watermark) and every cover visually inspected via a
+rendered contact sheet. Discovery notes:
+- Pearson upload dates vary from exam month to results month; October-2020
+  series mark schemes use an `msc` filename stem (not `rms`).
+- Pearson never hosted the June-2021 QPs (same hole as WPH11 2021-jun). The
+  clean official copy came from edephy.alevelclouds.com (`21_06_QP_U2.pdf`,
+  P66614A) and was cross-checked against the June-2021 MS log number. The
+  PMT copies are watermarked and were NOT banked (policy).
+- October-series papers carry May-2020 cover dates (Oct 2020 series sat the
+  cancelled May/June 2020 papers) — same convention as the banked WPH11
+  2020-oct source. Not a mismatch.
+
+**Parser fixes (all generic, all gate-verified).** The WPH12 mark schemes
+exposed four format variants the WPH11-calibrated parser didn't know:
+1. compact labels `11a`/`12ai` (2020-2022 series) → accepted + normalised to
+   `11(a)(i)` (`norm_ms_label`/`COMPACT_*` in ms.py);
+2. spaced labels `13 (a)` (2021-jan) → QCELL_RE tolerates whitespace;
+3. Edexcel's own mis-print `12(b(i)` (2022-jun) → `_cell_label` salvage;
+4. row totals printed as `(N)` in the marks column (2020-era WPH12 and WPH11
+   alike), sometimes riding the NEXT label's line (bottom-aligned) or the
+   row's own first line (top-aligned, WPH11-2022-jan) → per-page x-cluster
+   split (point marks vs totals, gap ≥ 18pt) + alignment-aware steal.
+   This also removed a long-standing artifact: row totals surfacing as bogus
+   marking points (e.g. WPH11-2020-jan Q12(b) had a fake 5-mark point).
+5. combined QP number+part rows `15\t (a)\t …` (2021-oct) → number stripped
+   when a part label follows (qp.py, mirrored in owner mapping).
+6. `tidy_markers` was corrupting names (ICESat-2 → ICESat^{-2}); the unit
+   regex now runs only for OCR-recovered example text (D4: question text is
+   never altered). The para-breaks gate now compares like-for-like.
+7. verify.py: typeset radicals (√ signs) classified as equation furniture;
+   MCQ stem figures with no matching owner line anchor as `position: after`.
+8. adaptive recovered-label answer edge (2021-oct answers start at x=91.96,
+   the old hardcoded 92.0 cut them off entirely — WPH12-2021-oct Q16(b) was
+   empty before this).
+
+**Topic verification.** All 146 WPH12 questions hand-verified in
+`topics_verified.json` (topic + subtopic + difficulty + kinds) after reading
+every stem/part dump from the built bank; 0 machine-topic records remain.
+Unit 2 taxonomy added to `taxonomies/physics.json` (10 topics: waves ×5,
+photon model ×2, electricity ×3) + specAreas + TOPIC_ORDER/SUBTOPIC_ORDER
+incl. new "Intensity of radiation" subtopic.
+
+**Formula sheet.** `physics-unit2` added to BOTH `src/lib/pdf.ts` and
+`src/lib/formulae-data.ts` (they must stay in sync — header note in the
+file): constants + Unit 1 block + Unit 2 block transcribed from the real
+2022-jan data page. Two documented approximations: √(T/μ) renders the
+radical as a glyph before the stacked fraction; P = V²/R is inline with a
+solidus (the renderer's fractions cannot carry a superscript in the
+numerator without touching pixel-tuned Unit-1 code).
+
+**Verification.** `verify:all` GREEN — doctor → build (24 sessions) → golden
+(updated: 447 questions) → seed (447 rows) → E2E gate 31 checks incl.
+pixel-proof of every figure rect + negative controls. tsc clean. Browser
+verification with my own eyes: WPH12 pill, 8 sessions/146 questions, topic
+filter rail with verified counts, question cards with topics + figures,
+built paper (12 questions · 54 marks), cover + question pages + Unit 2
+formula sheet rendered from the real export engine
+(scripts/render_wph12_sample.ts).
+
+**Observation (not a defect, for the next UI pass).** The practice-paper
+cover shows a random banked P-code ("Q66393A" — a WPH11 June-2021 code) on
+WPH12 papers; fine for a topical practice paper, worth revisiting if the
+user wants per-unit codes.
+
+**Left open.** Push needs a fresh PAT (no credentials in this sandbox —
+commits are local). UI-track tasks A/B/C unchanged. WPH12 2023-2025
+sessions are the natural next expansion and now cost ~an hour, not a day.
+
+---
+
+## 2026-12-06 — Guardrails + WPH12 expansion kickoff
+
+**Context.** User reported (a) page proportions drifting from real past papers
+again — a repeat of an earlier incident — and (b) asked for strict guardrails:
+a worklog/journal/memory in the repo. Then commissioned the expansion:
+WPH12 (Physics Unit 2) questions from 2020–2022 papers, with explicit
+"Be cautious. Don't rush. Always check what you have done."
+
+**Done.**
+1. Re-orientated from repo state (previous session context was lost):
+   - `git log` + `git status` showed ~7,000 lines of verified-but-uncommitted
+     work from prior sessions sitting in the tree — risky. Ran
+     `npx tsc --noEmit` (clean for app code) and `npm run verify:all`
+     (23 checks green, 301 rows / 16 sessions / 357 figures) and committed
+     everything as checkpoint `dee492c` before starting anything new.
+   - Confirmed no git remote is configured in this sandbox and no credentials
+     are stored anywhere (checked env, git config, gh CLI) → push at the end
+     of this session needs a fresh PAT from the user; everything will be
+     committed locally regardless.
+2. Wrote the guardrail system: `AGENTS.md` (hard rules: ground-truth
+   hierarchy, checkpoint discipline, never bypass gates, see-with-own-eyes,
+   PAT redaction, mandatory journaling), this JOURNAL, and
+   `docs/DECISIONS.md` (durable invariants + incident record, seeded with the
+   proportions-regression incident).
+
+**Evidence.** verify:all tail: "GATE PASSED — 23 checks green." tsc clean for
+`src/`+`pipeline` code. Checkpoint commit `dee492c`.
+
+**Left open.** WPH12 2020–2022 expansion (in progress, entries below);
+tasks A/B/C from the UI track (navbar rows, paper target, sidebar polish,
+automatepapers study) are NOT started in this session — recorded here so the
+next session picks them up deliberately.
+
+---
+
+## 2026-12-06 — Pre-history reconstruction (for the record)
+
+Entries before this date were not journaled (the process starts today). The
+commit history is the source of truth for that period. Key reconstructed
+milestones, from `git log`:
+
+- `c88a1bc` interaction model: preview read-only, explicit build, sessions
+  folder restructure.
+- `c7633d8` preview pre-build UX + dark theme re-grade.
+- `5b8d147` → `ce60db7` live HTML paper + draft undo/redo.
+- `36d4303` live-paper measurement root cause fixed (measure layer ran inside
+  `display:none`; zero heights poisoned the tape).
+- `3f3aff1` Phase 3 polish: "baseline-exact live paper (100% identity with the
+  exported PDF)" — the first proportions incident was fixed HERE with real
+  measurement (scripts `measure_real*.py`, `inspect_real_layout.py`,
+  `prop_*.py` date from this period).
+- `438f1a3`/`a4bf16e` Phase 4/5 fidelity: portion structure, composite figure
+  bands, question structuring to the real booklets.
+- `d6a2b4f` UX round 2: formula-sheet fractions on the math axis, QWC
+  asterisk, cover bullets centred, live dot rows clipped, richer bank cards.
+- `dee492c` checkpoint (this session): proportions/preview-fidelity round,
+  bank cards, taxonomy labels.

@@ -2982,5 +2982,3082 @@
     "explain"
    ]
   }
+ },
+ "wph12-2020-jan": {
+  "1": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Interference & path difference",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Polarisation",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "3": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Series & parallel networks",
+   "difficulty": "easy",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "4": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "5": {
+   "topic": "Current & charge",
+   "subtopic": "Drift velocity & number density",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "copper wire, I = nqvA"
+  },
+  "6": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "7": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "8": {
+   "topic": "Wave properties",
+   "subtopic": "Longitudinal & transverse waves",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "9": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "10": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "11": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "v = sqrt(T/mu) on a string"
+  },
+  "12": {
+   "topic": "Wave properties",
+   "subtopic": "Intensity of radiation",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "solar intensity I = P/A"
+  },
+  "13": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "14": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain",
+    "graph"
+   ],
+   "note": "photocell circuit"
+  },
+  "15": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "deep/shallow water refraction"
+  },
+  "16": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ],
+   "note": "Huygens' construction, circular aperture"
+  },
+  "17": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "graph",
+    "explain"
+   ]
+  },
+  "18": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Electrical power & energy",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "lightning: sound speed, charge, power, resistivity, spectra"
+  }
+ },
+ "wph12-2020-oct": {
+  "1": {
+   "topic": "Wave properties",
+   "subtopic": "Wave behaviour & graphs",
+   "difficulty": "easy",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "2": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Interference & path difference",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "path difference 3lambda -> phase"
+  },
+  "3": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "4": {
+   "topic": "Current & charge",
+   "subtopic": "Current as charge flow",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ],
+   "note": "derived vs base units"
+  },
+  "5": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ],
+   "note": "coupling gel"
+  },
+  "6": {
+   "topic": "Resistance & components",
+   "subtopic": "Ohm's law & I-V characteristics",
+   "difficulty": "easy",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "7": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "graph"
+   ],
+   "note": "metal cube R = rho x / x^2"
+  },
+  "8": {
+   "topic": "Wave properties",
+   "subtopic": "Longitudinal & transverse waves",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "9": {
+   "topic": "Current & charge",
+   "subtopic": "Drift velocity & number density",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ],
+   "note": "wires in series: same current/drift velocity"
+  },
+  "10": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Potential dividers",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "11": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "glass in water + critical angle"
+  },
+  "12": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Series & parallel networks",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "voltmeter resistance loading"
+  },
+  "13": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Interference & path difference",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "active noise reduction"
+  },
+  "14": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "work functions table + classical estimate"
+  },
+  "15": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Energy levels & transitions",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "Bohr model energy + radius"
+  },
+  "16": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation"
+   ],
+   "note": "sound speed varies with depth"
+  },
+  "17": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation",
+    "practical"
+   ],
+   "note": "string frequency vs tension"
+  },
+  "18": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Electrical power & energy",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "four resistors, then filament lamps"
+  }
+ },
+ "wph12-2021-jan": {
+  "1": {
+   "topic": "Work, energy & power",
+   "subtopic": "Power & efficiency",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ],
+   "note": "watt in base units"
+  },
+  "2": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Series & parallel networks",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "3": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "4": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photon energy",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "5": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ],
+   "note": "V-I graph intercept/gradient"
+  },
+  "6": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "7": {
+   "topic": "Wave properties",
+   "subtopic": "Wave behaviour & graphs",
+   "difficulty": "easy",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "8": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Total internal reflection & fibres",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "9": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "10": {
+   "topic": "Current & charge",
+   "subtopic": "Current as charge flow",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "electrons per second"
+  },
+  "11": {
+   "topic": "Current & charge",
+   "subtopic": "Drift velocity & number density",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "12": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Interference & path difference",
+   "difficulty": "medium",
+   "kinds": [
+    "explain",
+    "calculation"
+   ],
+   "note": "ripple tank superposition"
+  },
+  "13": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain",
+    "graph"
+   ],
+   "note": "LDR"
+  },
+  "14": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Energy levels & transitions",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "hydrogen levels"
+  },
+  "15": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "medium",
+   "kinds": [
+    "explain",
+    "calculation"
+   ],
+   "note": "coin in cup"
+  },
+  "16": {
+   "topic": "Resistance & components",
+   "subtopic": "Ohm's law & I-V characteristics",
+   "difficulty": "hard",
+   "kinds": [
+    "explain"
+   ],
+   "note": "QWC filament lamp vs thermistor"
+  },
+  "17": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "18": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Polarisation",
+   "difficulty": "hard",
+   "kinds": [
+    "practical",
+    "calculation",
+    "explain"
+   ],
+   "note": "laser pointer: polarisation + grating"
+  },
+  "19": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "hard",
+   "kinds": [
+    "practical",
+    "calculation",
+    "graph"
+   ],
+   "note": "nichrome resistivity experiment"
+  },
+  "20": {
+   "topic": "Wave properties",
+   "subtopic": "Intensity of radiation",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "smart meter: intensity, photon energy, totals"
+  },
+  "21": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation"
+   ],
+   "note": "recorder + violin string"
+  }
+ },
+ "wph12-2021-jun": {
+  "1": {
+   "topic": "Work, energy & power",
+   "subtopic": "Power & efficiency",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ],
+   "note": "kg m^2 s^-3 = watt"
+  },
+  "2": {
+   "topic": "Wave properties",
+   "subtopic": "Wave basics & the wave equation",
+   "difficulty": "easy",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "3": {
+   "topic": "Wave properties",
+   "subtopic": "Intensity of radiation",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "bulb efficiency + intensity"
+  },
+  "4": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ],
+   "note": "string wave speed variables"
+  },
+  "5": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "6": {
+   "topic": "Resistance & components",
+   "subtopic": "Ohm's law & I-V characteristics",
+   "difficulty": "easy",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "7": {
+   "topic": "Wave properties",
+   "subtopic": "Longitudinal & transverse waves",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "8": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Energy levels & transitions",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "9": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "sea depth from pulse time"
+  },
+  "10": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Interference & path difference",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "11": {
+   "topic": "Current & charge",
+   "subtopic": "Drift velocity & number density",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "recall"
+   ],
+   "note": "wires W and Z, I = nqvA"
+  },
+  "12": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "13": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "refractive index vs colour"
+  },
+  "14": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "graph",
+    "explain"
+   ],
+   "note": "thermistor + doubled emf"
+  },
+  "15": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "two sources A and B"
+  },
+  "16": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Polarisation",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation",
+    "practical"
+   ],
+   "note": "polarising filters + stress"
+  },
+  "17": {
+   "topic": "Wave properties",
+   "subtopic": "Wave basics & the wave equation",
+   "difficulty": "medium",
+   "kinds": [
+    "practical",
+    "explain"
+   ],
+   "note": "speed of sound with oscilloscope"
+  },
+  "18": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Series & parallel networks",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "switches X and Y, conduction electrons"
+  }
+ },
+ "wph12-2021-oct": {
+  "1": {
+   "topic": "Resistance & components",
+   "subtopic": "Ohm's law & I-V characteristics",
+   "difficulty": "easy",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "2": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "medium",
+   "kinds": [
+    "practical"
+   ]
+  },
+  "3": {
+   "topic": "Current & charge",
+   "subtopic": "Drift velocity & number density",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "4": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "5": {
+   "topic": "Resistance & components",
+   "subtopic": "Ohm's law & I-V characteristics",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ],
+   "note": "ohm in base units"
+  },
+  "6": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "v = f lambda on string"
+  },
+  "7": {
+   "topic": "Wave properties",
+   "subtopic": "Intensity of radiation",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ],
+   "note": "microwave oven source"
+  },
+  "8": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ],
+   "note": "wire AB resistance/length"
+  },
+  "9": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ],
+   "note": "wavefronts at gaps"
+  },
+  "10": {
+   "topic": "Wave properties",
+   "subtopic": "Longitudinal & transverse waves",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ],
+   "note": "compression displacement diagram"
+  },
+  "11": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Total internal reflection & fibres",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "gemstones sparkle"
+  },
+  "12": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation"
+   ],
+   "note": "resonance tube + antinode end correction"
+  },
+  "13": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "filament length from rating"
+  },
+  "14": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation"
+   ],
+   "note": "gold-leaf electroscope"
+  },
+  "15": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Series & parallel networks",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "derive parallel formula + 5-resistor network"
+  },
+  "16": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Energy levels & transitions",
+   "difficulty": "hard",
+   "kinds": [
+    "explain"
+   ],
+   "note": "QWC hydrogen emission"
+  },
+  "17": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain",
+    "practical"
+   ],
+   "note": "terminal pd + meter resistance"
+  },
+  "18": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photon energy",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "ICESat-2: intensity, photon energy, laser ranging"
+  }
+ },
+ "wph12-2022-jan": {
+  "1": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ],
+   "note": "volt in base units"
+  },
+  "2": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "3": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "4": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "5": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "6": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Total internal reflection & fibres",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "7": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "8": {
+   "topic": "Resistance & components",
+   "subtopic": "Ohm's law & I-V characteristics",
+   "difficulty": "easy",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "9": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Interference & path difference",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "10": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ],
+   "note": "LDR + fixed resistor"
+  },
+  "11": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "nichrome resistivity + drift velocity"
+  },
+  "12": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation"
+   ],
+   "note": "RSJ flaw detection"
+  },
+  "13": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "explain"
+   ],
+   "note": "QWC photoelectric observations"
+  },
+  "14": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "grating + white light"
+  },
+  "15": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "graph",
+    "practical"
+   ],
+   "note": "d against 1/f"
+  },
+  "16": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "two prisms + polarising filter"
+  },
+  "17": {
+   "topic": "Current & charge",
+   "subtopic": "Current as charge flow",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "electrons per second + added resistor"
+  },
+  "18": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Line spectra",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "Sirius A hydrogen lines"
+  }
+ },
+ "wph12-2022-jun": {
+  "1": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Wave properties",
+   "subtopic": "Wave behaviour & graphs",
+   "difficulty": "easy",
+   "kinds": [
+    "calculation",
+    "graph"
+   ]
+  },
+  "3": {
+   "topic": "Wave properties",
+   "subtopic": "Intensity of radiation",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "Sun-Mercury intensity"
+  },
+  "4": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Polarisation",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "5": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "6": {
+   "topic": "Current & charge",
+   "subtopic": "Current as charge flow",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "7": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Energy levels & transitions",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "photon wavelength from transition"
+  },
+  "8": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Series & parallel networks",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "9": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ],
+   "note": "LDR conduction electrons"
+  },
+  "10": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ],
+   "note": "G P Thomson"
+  },
+  "11": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "practical"
+   ],
+   "note": "ray path through block"
+  },
+  "12": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "thermistor milliammeter"
+  },
+  "13": {
+   "topic": "Current & charge",
+   "subtopic": "Drift velocity & number density",
+   "difficulty": "hard",
+   "kinds": [
+    "graph",
+    "calculation",
+    "explain"
+   ],
+   "note": "tungsten filament: I-V + drift velocity"
+  },
+  "14": {
+   "topic": "Wave properties",
+   "subtopic": "Wave basics & the wave equation",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "earthquake P/S waves, coherence"
+  },
+  "15": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Series & parallel networks",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation"
+   ],
+   "note": "three resistors + cell"
+  },
+  "16": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation"
+   ],
+   "note": "string stationary waves + phase"
+  },
+  "17": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain",
+    "graph"
+   ],
+   "note": "UVA/UVB/UVC deduce"
+  }
+ },
+ "wph12-2022-oct": {
+  "1": {
+   "topic": "Wave properties",
+   "subtopic": "Wave basics & the wave equation",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Energy levels & transitions",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "3": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "4": {
+   "topic": "Wave properties",
+   "subtopic": "Longitudinal & transverse waves",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "5": {
+   "topic": "Resistance & components",
+   "subtopic": "Ohm's law & I-V characteristics",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "6": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ],
+   "note": "temperature -> resistance mechanism"
+  },
+  "7": {
+   "topic": "Current & charge",
+   "subtopic": "Current as charge flow",
+   "difficulty": "easy",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "8": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "9": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "kidney scan pulse timing"
+  },
+  "10": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ],
+   "note": "volt in base units"
+  },
+  "11": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ],
+   "note": "electron diffraction rings"
+  },
+  "12": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "hard",
+   "kinds": [
+    "practical",
+    "graph"
+   ],
+   "note": "V-I graph method"
+  },
+  "13": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "copper wire resistor + drift velocity"
+  },
+  "14": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation"
+   ],
+   "note": "magnesium plate + three sources"
+  },
+  "15": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "880/882 Hz beats + wire"
+  },
+  "16": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Total internal reflection & fibres",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "optical fibre"
+  },
+  "17": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photon energy",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "LED photon emission + intensity"
+  },
+  "18": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "practical"
+   ],
+   "note": "grating angles + graph method"
+  }
+ },
+ "wph12-2023-jan": {
+  "1": {
+   "topic": "Resistance & components",
+   "subtopic": "Ohm's law & I-V characteristics",
+   "difficulty": "easy",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "2": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "3": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Total internal reflection & fibres",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "4": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "5": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "easy",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "6": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "7": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Energy levels & transitions",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "8": {
+   "topic": "Wave properties",
+   "subtopic": "Longitudinal & transverse waves",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "9": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Electrical power & energy",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "10": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "11": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "12": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "medium",
+   "kinds": [
+    "practical",
+    "calculation"
+   ]
+  },
+  "13": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "14": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "graph",
+    "calculation",
+    "explain"
+   ]
+  },
+  "15": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "practical",
+    "calculation"
+   ]
+  },
+  "16": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Polarisation",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain",
+    "practical"
+   ]
+  },
+  "17": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "medium",
+   "kinds": [
+    "graph",
+    "calculation"
+   ]
+  },
+  "18": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  }
+ },
+ "wph12-2023-jun": {
+  "1": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Wave properties",
+   "subtopic": "Wave basics & the wave equation",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "3": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "4": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "5": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "6": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Interference & path difference",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "7": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Interference & path difference",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "8": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "9": {
+   "topic": "Wave properties",
+   "subtopic": "Intensity of radiation",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "10": {
+   "topic": "Resistance & components",
+   "subtopic": "Ohm's law & I-V characteristics",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "11": {
+   "topic": "Current & charge",
+   "subtopic": "Current as charge flow",
+   "difficulty": "easy",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "12": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "medium",
+   "kinds": [
+    "graph",
+    "calculation"
+   ]
+  },
+  "13": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "14": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "15": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "medium",
+   "kinds": [
+    "graph",
+    "explain"
+   ]
+  },
+  "16": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Series & parallel networks",
+   "difficulty": "hard",
+   "kinds": [
+    "graph",
+    "calculation",
+    "explain"
+   ]
+  },
+  "17": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Energy levels & transitions",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "18": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  }
+ },
+ "wph12-2023-oct": {
+  "1": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "3": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "4": {
+   "topic": "Current & charge",
+   "subtopic": "Drift velocity & number density",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "5": {
+   "topic": "Wave properties",
+   "subtopic": "Wave behaviour & graphs",
+   "difficulty": "easy",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "6": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "7": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "8": {
+   "topic": "Wave properties",
+   "subtopic": "Wave basics & the wave equation",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "9": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Energy levels & transitions",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "10": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Polarisation",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "11": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "easy",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "12": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Series & parallel networks",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "13": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "hard",
+   "kinds": [
+    "practical",
+    "calculation"
+   ]
+  },
+  "14": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "graph",
+    "calculation",
+    "explain"
+   ]
+  },
+  "15": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "medium",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "16": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Interference & path difference",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "17": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "18": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Total internal reflection & fibres",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  }
+ },
+ "wph12-2024-jan": {
+  "1": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "easy",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "3": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "4": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photon energy",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "5": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Potential dividers",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "6": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "7": {
+   "topic": "Wave properties",
+   "subtopic": "Wave behaviour & graphs",
+   "difficulty": "medium",
+   "kinds": [
+    "graph",
+    "calculation"
+   ]
+  },
+  "8": {
+   "topic": "Wave properties",
+   "subtopic": "Intensity of radiation",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "9": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Polarisation",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "10": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Energy levels & transitions",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "11": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "12": {
+   "topic": "Current & charge",
+   "subtopic": "Current as charge flow",
+   "difficulty": "easy",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "13": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "medium",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "14": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "medium",
+   "kinds": [
+    "practical",
+    "graph",
+    "calculation"
+   ]
+  },
+  "15": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "16": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "17": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "medium",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "18": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "hard",
+   "kinds": [
+    "graph",
+    "calculation",
+    "explain"
+   ]
+  },
+  "19": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  }
+ },
+ "wph12-2024-jun": {
+  "1": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "2": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Series & parallel networks",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "3": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "4": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "5": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "6": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "7": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Series & parallel networks",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "8": {
+   "topic": "Wave properties",
+   "subtopic": "Wave basics & the wave equation",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "9": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Series & parallel networks",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "10": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "medium",
+   "kinds": [
+    "graph",
+    "calculation"
+   ]
+  },
+  "11": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Polarisation",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "12": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "13": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "14": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "hard",
+   "kinds": [
+    "practical",
+    "calculation",
+    "explain"
+   ]
+  },
+  "15": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "hard",
+   "kinds": [
+    "graph",
+    "calculation",
+    "explain"
+   ]
+  },
+  "16": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "17": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "18": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Total internal reflection & fibres",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  }
+ },
+ "wph12-2024-oct": {
+  "1": {
+   "topic": "Wave properties",
+   "subtopic": "Intensity of radiation",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Line spectra",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "3": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "easy",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "4": {
+   "topic": "Wave properties",
+   "subtopic": "Wave behaviour & graphs",
+   "difficulty": "easy",
+   "kinds": [
+    "graph",
+    "calculation"
+   ]
+  },
+  "5": {
+   "topic": "Resistance & components",
+   "subtopic": "Ohm's law & I-V characteristics",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "6": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "7": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "8": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Series & parallel networks",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "9": {
+   "topic": "Wave properties",
+   "subtopic": "Longitudinal & transverse waves",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "10": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Electrical power & energy",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "11": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "easy",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "12": {
+   "topic": "Current & charge",
+   "subtopic": "Drift velocity & number density",
+   "difficulty": "medium",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "13": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Interference & path difference",
+   "difficulty": "medium",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "14": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "graph",
+    "calculation"
+   ]
+  },
+  "15": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "16": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "practical"
+   ]
+  },
+  "17": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Total internal reflection & fibres",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "18": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "19": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  }
+ },
+ "wph12-2019-jun": {
+  "1": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Polarisation",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "3": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ],
+   "note": "wave on the plucked string is transverse and stationary"
+  },
+  "4": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "5": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "easy",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "6": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "7": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "easy",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "8": {
+   "topic": "Current & charge",
+   "subtopic": "Drift velocity & number density",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "9": {
+   "topic": "Current & charge",
+   "subtopic": "Current as charge flow",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "10": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "11": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "medium",
+   "kinds": [
+    "practical",
+    "calculation"
+   ]
+  },
+  "12": {
+   "topic": "Current & charge",
+   "subtopic": "Drift velocity & number density",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "13": {
+   "topic": "Wave properties",
+   "subtopic": "Intensity of radiation",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "I = P/4pi r^2 with elliptical orbits"
+  },
+  "14": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "explain"
+   ],
+   "note": "QWC: particle vs wave model for the photoelectric effect"
+  },
+  "15": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Potential dividers",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "16": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Energy levels & transitions",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "Geissler tube: (a) emission process, (b) photon energy, (c) diffraction grating check"
+  },
+  "17": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Interference & path difference",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain",
+    "practical"
+   ],
+   "note": "two-loudspeaker interference, speed of sound"
+  },
+  "18": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Total internal reflection & fibres",
+   "difficulty": "medium",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "19": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "graph",
+    "practical"
+   ]
+  }
+ },
+ "wph12-2019-oct": {
+  "1": {
+   "topic": "Resistance & components",
+   "subtopic": "Ohm's law & I-V characteristics",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "3": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "4": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "5": {
+   "topic": "Current & charge",
+   "subtopic": "Drift velocity & number density",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "6": {
+   "topic": "Wave properties",
+   "subtopic": "Longitudinal & transverse waves",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ],
+   "note": "sound is longitudinal so polarisation cannot be demonstrated"
+  },
+  "7": {
+   "topic": "Wave properties",
+   "subtopic": "Intensity of radiation",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "8": {
+   "topic": "Resistance & components",
+   "subtopic": "Ohm's law & I-V characteristics",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "9": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Interference & path difference",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "10": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "11": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Energy levels & transitions",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "12": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "13": {
+   "topic": "Current & charge",
+   "subtopic": "Current as charge flow",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ],
+   "note": "battery energy/charge/electron count; (b)(i) is a speed-distance-time step"
+  },
+  "14": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "15": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "medium",
+   "kinds": [
+    "practical"
+   ]
+  },
+  "16": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "17": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "medium",
+   "kinds": [
+    "graph",
+    "explain"
+   ]
+  },
+  "18": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation"
+   ],
+   "note": "Brewster angle"
+  },
+  "19": {
+   "topic": "Wave properties",
+   "subtopic": "Wave behaviour & graphs",
+   "difficulty": "hard",
+   "kinds": [
+    "graph",
+    "practical",
+    "explain"
+   ]
+  }
+ },
+ "wph12-2025-jan": {
+  "1": {
+   "topic": "Current & charge",
+   "subtopic": "Drift velocity & number density",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Current & charge",
+   "subtopic": "Current as charge flow",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "3": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "easy",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "4": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Interference & path difference",
+   "difficulty": "medium",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "5": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "6": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Series & parallel networks",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "7": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "8": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "9": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Energy levels & transitions",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "10": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "11": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "easy",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "12": {
+   "topic": "Wave properties",
+   "subtopic": "Intensity of radiation",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "13": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "medium",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "14": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "15": {
+   "topic": "Resistance & components",
+   "subtopic": "Ohm's law & I-V characteristics",
+   "difficulty": "medium",
+   "kinds": [
+    "graph",
+    "calculation"
+   ]
+  },
+  "16": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "hard",
+   "kinds": [
+    "explain"
+   ],
+   "note": "LDR + terminal p.d., 6-mark linked explanation"
+  },
+  "17": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "graph",
+    "practical"
+   ]
+  },
+  "18": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Total internal reflection & fibres",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "19": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  }
+ },
+ "wph12-2025-jun": {
+  "1": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "easy",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "2": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Total internal reflection & fibres",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "3": {
+   "topic": "Current & charge",
+   "subtopic": "Current as charge flow",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "4": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "5": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Energy levels & transitions",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "6": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "7": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Interference & path difference",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "8": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Electrical power & energy",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "9": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "medium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "10": {
+   "topic": "Current & charge",
+   "subtopic": "Drift velocity & number density",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "11": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "12": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "13": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "medium",
+   "kinds": [
+    "graph",
+    "explain"
+   ]
+  },
+  "14": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "15": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "16": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Series & parallel networks",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "17": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "18": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photon energy",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ],
+   "note": "UV glue hardening: (a) mercury emission, (b) photon energy/count, (c) frequency, (d) intensity"
+  }
+ },
+ "wph12-2025-oct": {
+  "1": {
+   "topic": "Resistance & components",
+   "subtopic": "Ohm's law & I-V characteristics",
+   "difficulty": "easy",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "2": {
+   "topic": "Wave properties",
+   "subtopic": "Longitudinal & transverse waves",
+   "difficulty": "easy",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "3": {
+   "topic": "Wave properties",
+   "subtopic": "Wave basics & the wave equation",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "4": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "de Broglie wavelength & electron diffraction",
+   "difficulty": "easy",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "5": {
+   "topic": "Wave properties",
+   "subtopic": "Wave basics & the wave equation",
+   "difficulty": "easy",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "6": {
+   "topic": "Pulse-echo techniques",
+   "subtopic": "Pulse-echo techniques",
+   "difficulty": "easy",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "7": {
+   "topic": "Superposition & standing waves",
+   "subtopic": "Standing waves & harmonics",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "8": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "9": {
+   "topic": "Atomic spectra & energy levels",
+   "subtopic": "Energy levels & transitions",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "10": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "emf & internal resistance",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "11": {
+   "topic": "Current & charge",
+   "subtopic": "Drift velocity & number density",
+   "difficulty": "easy",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "12": {
+   "topic": "Circuits, emf & internal resistance",
+   "subtopic": "Electrical power & energy",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "13": {
+   "topic": "Resistance & components",
+   "subtopic": "Resistivity & conductivity",
+   "difficulty": "medium",
+   "kinds": [
+    "graph",
+    "calculation"
+   ]
+  },
+  "14": {
+   "topic": "Refraction & total internal reflection",
+   "subtopic": "Refractive index & Snell's law",
+   "difficulty": "medium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "15": {
+   "topic": "Photon model & photoelectricity",
+   "subtopic": "Photoelectric equation & work function",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "16": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Diffraction & gratings",
+   "difficulty": "hard",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "17": {
+   "topic": "Resistance & components",
+   "subtopic": "Sensors: thermistors & diodes",
+   "difficulty": "hard",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "18": {
+   "topic": "Diffraction & polarisation",
+   "subtopic": "Polarisation",
+   "difficulty": "hard",
+   "kinds": [
+    "explain"
+   ]
+  }
  }
 }

@@ -1,0 +1,12 @@
+{
+  "comment": "Questions where the PRINTED '(Total for Question N = M marks)' line of the official Pearson mark scheme is misprinted. Every entry is human-verified: the row-mark sum AND the QP total agree with each other on the true value, and only the printed line disagrees. build.py rewrites ms.total to the true value (the app renders the MS total from ms.total, and the question carries its QP marks, so consistency wins) and the gate accepts the deviation. Default remains a HARD failure — keep this list short and each reason explicit.",
+  "exceptions": {
+    "wph12-2025-jun": {
+      "16": {
+        "printed": 9,
+        "true": 11,
+        "reason": "printed line says 9; rows 16(a)=1 + 16(b)(i)=3 + 16(b)(ii)=3 + 16(b)(iii)=2 + 16(c)=2 sum to 11 and the QP prints 11 — Pearson typo, true total 11"
+      }
+    }
+  }
+}

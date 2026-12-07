@@ -343,6 +343,30 @@ def _ink_ratio(path: str) -> float:
         return 0.0
 
 
+def _looks_like_radical(d) -> bool:
+    """Typeset square-root sign: a straight-segment path whose top edge is
+    a long flat vinculum bar with a small ascending hook on the left.
+    Equation furniture (e.g. v = √(gλ/2π) on 2020-jan p12 — drawn BOTH as
+    a stroke and a filled outline, taller when it spans a stacked
+    fraction), never a line diagram: real diagrams are wider, closed
+    paths, or lack the flat top bar."""
+    r = d["rect"]
+    if not (12 <= r.width <= 55 and 7 <= r.height <= 34):
+        return False
+    if d.get("fill") is None and d.get("color") is None:
+        return False
+    items = d.get("items") or []
+    lines = [it for it in items if it[0] == "l"]
+    if len(lines) < 4 or len(lines) != len(items):
+        return False
+    for it in lines:
+        p1, p2 = it[1], it[2]
+        if abs(p1.y - p2.y) <= 0.6 and abs(p1.y - r.y0) <= 2.0 \
+                and 0.55 * r.width <= abs(p2.x - p1.x) <= 0.92 * r.width:
+            return True
+    return False
+
+
 def _item_is_furniture(d) -> bool:
     """furniture every Edexcel page carries — calibrated on all five source
     sessions + fault-injection (scripts/test_gate_controls.py). Item-level
@@ -366,6 +390,8 @@ def _item_is_furniture(d) -> bool:
     if r.height <= 2.2 and r.width >= 25:  # table rules (horizontal)
         return True
     if r.width <= 2.2 and r.height >= 25:  # table rules (vertical)
+        return True
+    if _looks_like_radical(d):           # typeset square-root signs
         return True
     return False
 
@@ -438,6 +464,9 @@ def _raster_coverage(records: List[dict], doc) -> List[str]:
 
 
 def _norm(t: str) -> str:
+    # the PDF fonts map the multiplication sign to an acute accent; bank
+    # text carries the true × — normalize so coverage compares like-for-like
+    t = t.replace("\u00b4", "\u00d7")
     return re.sub(r"\s+", " ", t).strip().lower()
 
 
@@ -451,7 +480,7 @@ def _para_breaks_issues(records: List[dict], doc, qp_path: str) -> List[str]:
     the original — now it fails the build instead."""
     if doc is None:
         return []
-    from engine.spans import build_rows
+    from engine.spans import build_rows, tidy_markers
     from engine.qp import merge_qp_fractions
     rows_by_page = {}
     for pno in range(len(doc)):
@@ -461,76 +490,120 @@ def _para_breaks_issues(records: List[dict], doc, qp_path: str) -> List[str]:
         rows_by_page[pno] = merge_qp_fractions(rows, doc[pno])
     issues = []
     for rec in records:
-        fig_rects = _fig_rects(rec)
-        # provenance qpPages are 1-based [first, last]; expand to the full
-        # inclusive span — subparts can live on the middle pages
-        span = rec.get("provenance", {}).get("qpPages") or []
-        pages = (sorted(set(range(span[0] - 1, span[-1]))) if span
-                else sorted({p for p, _ in fig_rects}))
-        # flatten candidate rows for this record's page span
-        cand = []
-        for pno in pages:
-            for r in rows_by_page.get(pno, []):
-                t = r.text.strip()
-                if t:
-                    cand.append((pno, r))
-        cursor = 0
-        used = set()
+        issues += _derive_record_breaks(rec, rows_by_page, sync=False)
+    return issues
 
-        def find_row(line):
-            nonlocal cursor
-            ln = _norm(line)
+
+def _derive_record_breaks(rec, rows_by_page, sync=False):
+    """Derive the expected paraBreaks of every container of one record from
+    the SOURCE page geometry (24pt baseline gap between sentence groups, no
+    figure in the band). Compare mode (sync=False) returns the
+    'sentences ran together' defect list; sync mode OVERWRITES the stored
+    breaks — used by build.py after text corrections so hand-fixed lines
+    keep the printed paragraph rhythm."""
+    import fitz
+    from engine.spans import tidy_markers
+    issues = []
+    fig_rects = _fig_rects(rec)
+    # provenance qpPages are 1-based [first, last]; expand to the full
+    # inclusive span — subparts can live on the middle pages
+    span = rec.get("provenance", {}).get("qpPages") or []
+    pages = (sorted(set(range(span[0] - 1, span[-1]))) if span
+             else sorted({p for p, _ in fig_rects}))
+    # flatten candidate rows for this record's page span
+    cand = []
+    for pno in pages:
+        for r in rows_by_page.get(pno, []):
+            t = r.text.strip()
+            if t:
+                cand.append((pno, r))
+    cursor = 0
+    used = set()
+
+    def find_row(line):
+        nonlocal cursor
+        ln = _norm(line)
+        for k in range(cursor, len(cand)):
+            if k in used:
+                continue
+            # the stored line passed through tidy_markers at extraction,
+            # so compare against the same transform of the source row
+            if ln and ln in _norm(tidy_markers(cand[k][1].text)):
+                used.add(k)
+                cursor = k + 1
+                return cand[k]
+        # fall back: search from the start (line order may interleave with
+        # dotted/marks rows already skipped)
+        for k, (pno, r) in enumerate(cand):
+            if k in used:
+                continue
+            if ln and ln in _norm(tidy_markers(r.text)):
+                used.add(k)
+                return (pno, r)
+        # second fallback: corrected lines (text_corrections.json) keep
+        # their printed-word prefix — match on the first 32 chars so the
+        # paragraph rhythm still verifies against the source geometry
+        pref = ln[:32]
+        if len(pref) >= 16:
             for k in range(cursor, len(cand)):
                 if k in used:
                     continue
-                if ln and ln in _norm(cand[k][1].text):
+                if pref in _norm(tidy_markers(cand[k][1].text)):
                     used.add(k)
                     cursor = k + 1
                     return cand[k]
-            # fall back: search from the start (line order may interleave with
-            # dotted/marks rows already skipped)
-            for k, (pno, r) in enumerate(cand):
+        # third fallback: whitespace-insensitive skeleton — unit-spacing
+        # corrections ('1 kW h' vs the tidied row '1 kWh') still verify
+        skel = re.sub(r"\s+", "", ln)
+        if len(skel) >= 12:
+            for k in range(cursor, len(cand)):
                 if k in used:
                     continue
-                if ln and ln in _norm(r.text):
+                if skel in re.sub(r"\s+", "", _norm(tidy_markers(cand[k][1].text))):
                     used.add(k)
-                    return (pno, r)
-            return None
+                    cursor = k + 1
+                    return cand[k]
+        return None
 
-        groups = [(rec["stem"]["lines"], rec["stem"]["paraBreaks"], f"Q{rec['number']} stem")]
-        for p in rec["parts"]:
-            if p["lines"]:
-                groups.append((p["lines"], p["paraBreaks"], f"Q{rec['number']} part {p['label']}"))
-            for sp in p["subparts"]:
-                if sp["lines"]:
-                    groups.append((sp["lines"], sp["paraBreaks"],
-                                   f"Q{rec['number']} subpart {p['label']}/{sp['label']}"))
-        for lines, stored, label in groups:
-            if len(lines) < 2:
-                continue
-            expected = []
-            prev = find_row(lines[0])
-            for i in range(1, len(lines)):
-                cur = find_row(lines[i])
-                if prev is None or cur is None:
-                    prev = cur
-                    continue
-                (pa, ra), (pb, rb) = prev, cur
-                if pa == pb:
-                    gap = rb.y0 - ra.y0
-                    if 20 <= gap <= 28:
-                        band = fitz.Rect(min(ra.x0, rb.x0), ra.y1,
-                                         max(ra.x1, rb.x1), rb.y0)
-                        fig_between = any(
-                            p == pa and not (fr & band).is_empty
-                            and (fr & band).get_area() > 2
-                            for p, fr in fig_rects)
-                        if not fig_between:
-                            expected.append(i)
+    groups = [(rec["stem"], "stem")]
+    for p in rec["parts"]:
+        if p["lines"]:
+            groups.append((p, f"part {p['label']}"))
+        for sp in p["subparts"]:
+            if sp["lines"]:
+                groups.append((sp, f"subpart {p['label']}/{sp['label']}"))
+    for container, label in groups:
+        lines = container["lines"]
+        stored = container.get("paraBreaks")
+        if len(lines) < 2:
+            if sync:
+                container["paraBreaks"] = []
+            continue
+        expected = []
+        prev = find_row(lines[0])
+        for i in range(1, len(lines)):
+            cur = find_row(lines[i])
+            if prev is None or cur is None:
                 prev = cur
-            if sorted(stored or []) != expected:
-                issues.append(f"{label}: stored={sorted(stored or [])} "
-                              f"expected={expected}")
+                continue
+            (pa, ra), (pb, rb) = prev, cur
+            if pa == pb:
+                gap = rb.y0 - ra.y0
+                if 20 <= gap <= 28:
+                    band = fitz.Rect(min(ra.x0, rb.x0), ra.y1,
+                                     max(ra.x1, rb.x1), rb.y0)
+                    fig_between = any(
+                        p == pa and not (fr & band).is_empty
+                        and (fr & band).get_area() > 2
+                        for p, fr in fig_rects)
+                    if not fig_between:
+                        expected.append(i)
+            prev = cur
+        if sync:
+            container["paraBreaks"] = expected
+        elif sorted(stored or []) != expected:
+            issues.append(f"Q{rec['number']} {label}: "
+                          f"stored={sorted(stored or [])} expected={expected}")
     return issues
 
 
@@ -569,6 +642,13 @@ def _text_coverage(key: str, records: List[dict], qp_path: str) -> dict:
                         + [x for s in p["subparts"] for x in s["lines"]]]
                      + [o["text"] for o in rec["options"]]):
             used.add(_norm(line))
+        # photo credits are printed from figure DATA (under the image), so
+        # they count as covered text
+        for f in _figs(rec):
+            if f.get("credit"):
+                used.add(_norm(f["credit"]))
+                used.add(_norm("(Source: " + f["credit"].strip("()") + ")"))
+                used.add(_norm("(Source: \u00a9 " + f["credit"].strip("()").lstrip("\u00a9 ") + ")"))
 
     fig_rects = []
     for rec in records:
@@ -580,10 +660,15 @@ def _text_coverage(key: str, records: List[dict], qp_path: str) -> dict:
     for r in content:
         total += 1
         cand = _norm(r.text)
+        # a right-aligned marks tag can be glued to a wrapped prose row by
+        # the column merger ('the gas atoms. | (6)') — marks are metadata,
+        # never stem text; strip the trailing tag so the covered prose row
+        # matches (2024-jun Q17(a)(ii))
+        cand = re.sub(r"[\t ]*\|[\t ]*\(\d+\)$", "", cand).strip()
         # strip leading question numbers, part labels and option letters
         cand2 = re.sub(r"^\d{1,2}[\t ]+", "", cand)
         cand2 = re.sub(r"^[*]*\([a-h]\)[\t ]+", "", cand2)
-        cand2 = re.sub(r"^\([ivx]{1,4}\)[\t ]+", "", cand2)
+        cand2 = re.sub(r"^[*]*\([ivx]{1,4}\)[\t ]+", "", cand2)
         cand2 = re.sub(r"^[a-d][\t ]+(?=[a-z])", "", cand2)
         cand2 = re.sub(r"^[a-d][\t ]*\|[\t ]*", "", cand2)
         # option rows in table style carry a lowercase letter before a digit

@@ -37,7 +37,10 @@ from .spans import (page_spans, group_rows, classify_supsub_spans, spans_text,
 LABEL_END = 95.0
 MARKING_TOK_RE = re.compile(r"^\((\d+)\)$")
 BARE_NUM_RE = re.compile(r"^\d{1,2}$")
-QCELL_RE = re.compile(r"^(\d{1,2})(\([a-h]\))?(\([ivx]{1,4}\))?(\([ivx]{1,4}\))?\s*$")
+QCELL_RE = re.compile(r"^(\d{1,2})\s*(\([a-h]\))?(\([ivx]{1,4}\))?(\([ivx]{1,4}\))?\s*$")
+# compact official style printed by several WPH12 mark schemes (2020-2022
+# series): '11a', '12ai', '11bii' — same cell, no parentheses
+COMPACT_CELL_RE = re.compile(r"^\d{1,2}[a-h][ivx]{0,4}\s*$")
 TOTAL_ROW_RE = re.compile(r"total for question\s*(\d+)", re.I)
 TOTAL_INLINE_RE = re.compile(r"\(Total for Question\s+(\d+)\s*=\s*(\d+)\s*marks?\)", re.I)
 CORRECT_ANSWER_RE = re.compile(
@@ -111,6 +114,14 @@ def detect_layout(page, pno: int) -> Optional[Layout]:
     return lay
 
 
+def _has_answer_table_header(page) -> bool:
+    """True if the page carries the answer-table header spans ('Question
+    Number | Answer'), even without a 'Mark' column — the 2024-jan MCQ
+    answer table (Q1-7) prints a 2-column header and no marks tokens."""
+    texts = {s.text.strip() for s in page_spans(page, 0)}
+    return {"Question", "Number", "Answer"} <= texts
+
+
 def _is_marks_token(s: Sp, lay: Layout) -> bool:
     t = s.text.strip()
     if MARKING_TOK_RE.match(t) and s.x0 > 380:
@@ -120,13 +131,32 @@ def _is_marks_token(s: Sp, lay: Layout) -> bool:
     return False
 
 
-def _assign_tokens(tokens: List[Sp], rows: List[Row]):
+def _assign_tokens(tokens: List[Sp], rows: List[Row], lay: Optional[Layout] = None):
     """Assign each marks token to the answer row with the largest y-overlap.
     Tokens in a vertical gap (between rows) go to the nearest row ABOVE —
     the bottom-aligned convention puts them under the point they score.
     The overlap may be strongly negative when the gap is tall (a drawn
     diagram filling the answer cell, e.g. 2022-jun Q13(a)): the token still
-    belongs to the nearest row, so the scan keeps the max even below zero."""
+    belongs to the nearest row, so the scan keeps the max even below zero.
+
+    Parenthesised tokens printed in the row-total band are ROW totals, not
+    point marks — both the 2020-era WPH12 sheets ('(2)'/'(3)' well right of
+    every point mark) and the WPH11 sheets ('(5)' row total at x≈523 vs
+    point marks at x≈493) put totals in a separate column. The band is
+    found per page by clustering: the marks header's own x drifts (500.4 on
+    one 2020-jan page, 529.9 on another), but the point-mark column and the
+    total column always split at a gap ≥ 18pt; the right cluster is totals.
+    Without this split the row total would surface as a bogus marking point
+    and starve row_marks."""
+    paren_xs = sorted(t.x0 for t in tokens
+                      if MARKING_TOK_RE.match(t.text.strip()))
+    threshold = None
+    if len(paren_xs) >= 2:
+        gaps = [(paren_xs[i + 1] - paren_xs[i], i)
+                for i in range(len(paren_xs) - 1)]
+        g, gi = max(gaps)
+        if g >= 18:
+            threshold = (paren_xs[gi] + paren_xs[gi + 1]) / 2
     for tok in tokens:
         best, best_ov = None, None
         for r in rows:
@@ -146,7 +176,8 @@ def _assign_tokens(tokens: List[Sp], rows: List[Row]):
                 else:
                     best = None
         if best is not None:
-            if MARKING_TOK_RE.match(tok.text.strip()):
+            if MARKING_TOK_RE.match(tok.text.strip()) \
+                    and not (threshold is not None and tok.x0 > threshold):
                 best.mt_tokens = best.mt_tokens + [tok]
             else:
                 best.row_totals = best.row_totals + [tok]
@@ -235,13 +266,15 @@ MP_FUSED_NUM_RE = re.compile(r"\d\.\d+\.\d")  # '0.300.060' from stacked decimal
 
 
 def _tokens_value(tokens: List[Sp]) -> Optional[int]:
-    """Total value of the bare-number tokens in a row's marks cell.
+    """Total value of the tokens in a row's marks cell. Bare numbers are the
+    classic totals; the 2020-era WPH12 style prints row totals as '(N)' in
+    the same column, so parentheses are stripped per token before joining.
     Wide totals typeset as separate spans ('1' + '5' = 15, the 2021-jan
     Q16 total) concatenate in x order."""
     if not tokens:
         return None
     toks = sorted(tokens, key=lambda s: s.x0)
-    digits = "".join(t.text.strip() for t in toks)
+    digits = "".join(t.text.strip().strip("()") for t in toks)
     try:
         return int(digits)
     except ValueError:
@@ -259,6 +292,53 @@ def _row_label_text(row: Row) -> str:
 
 
 LABEL_TOK_RE = re.compile(r"^\*?\d{1,2}(?:\([a-h]\))*(?:\([ivx]{1,4}\))*\)?\*?$")
+COMPACT_TOK_RE = re.compile(r"^\*?\d{1,2}[a-h][ivx]{0,4}\*?$")
+
+
+def norm_ms_label(label: str) -> str:
+    """Canonical MS label form '11(a)(i)'. Official styles seen in the wild:
+    '11(a)' (WPH11), '11a'/'12ai' (WPH12 2020-2022 compact), '13 (a)' (WPH12
+    2021-jan, space inside the cell). Normalising at parse time keeps
+    bank.json, the linkage gate and the MS renderer identical for all."""
+    label = re.sub(r"\s+", "", label.strip())
+    if "(" in label:
+        # mis-printed cell '17b(ii)' (missing paren after the letter,
+        # WPH12 2025-jun Q17) -> canonical '17(b)(ii)'
+        m = re.fullmatch(r"(\d{1,2})([a-h])\(([ivx]{1,4})\)", label)
+        if m:
+            return f"{m.group(1)}({m.group(2)})({m.group(3)})"
+        return label
+    m = re.fullmatch(r"(\d{1,2})([a-h]?)([ivx]*)", label)
+    if not m:
+        return label
+    qn, letter, roman = m.groups()
+    out = qn
+    if letter:
+        out += f"({letter})"
+    if roman:
+        out += f"({roman})"
+    return out
+
+
+def _cell_label(label_clean: str):
+    """Canonical label for a mark-scheme label cell, or None if the cell is
+    not a question label. Beyond the standard/compact/spaced styles this
+    salvages Edexcel's own mis-printed cells ('12(b(i)' — a missing closing
+    paren on 2022-jun Q12(b)(i), '17b(ii)' — a missing opening paren on
+    2025-jun Q17(b)(ii)) back to canonical form."""
+    if QCELL_RE.match(label_clean) or COMPACT_CELL_RE.match(label_clean):
+        return norm_ms_label(label_clean)
+    m = re.match(r"^(\d{1,2})\(([a-h])\((\(?[ivx]{1,4})?\)*$", label_clean)
+    if m:
+        qn, letter, roman = m.groups()
+        out = f"{qn}({letter})"
+        if roman:
+            out += f"({roman.lstrip('(')})"
+        return out
+    m = re.fullmatch(r"(\d{1,2})([a-h])\(([ivx]{1,4})\)", label_clean)
+    if m:
+        return f"{m.group(1)}({m.group(2)})({m.group(3)})"
+    return None
 # the wrap signature: a complete label prefix ending in an UNCLOSED roman
 # group ('13(b)(iii'), whose continuation line's label cell is ')' — plain
 # digit cells ('6' / '5' of an IC-mark table) never satisfy this
@@ -301,7 +381,7 @@ def parse_ms(path: str, figures_dir: str = None):
 
     start = 0
     for pno in range(len(doc)):
-        if detect_layout(doc[pno], pno):
+        if detect_layout(doc[pno], pno) or _has_answer_table_header(doc[pno]):
             start = pno
             break
 
@@ -350,17 +430,22 @@ def parse_ms(path: str, figures_dir: str = None):
                 except Exception:
                     image = None
         if append_mode and open_row.marking_points and not marks:
-            # group-end leftover: continuation of the last point
-            last = open_row.marking_points[-1]
-            last.text = (last.text + " " + text).strip()
-            last.guidance.extend(guid)
-            if is_example:
-                last.example = True
-            if image:
-                last.image = image
-            return
+            if not chunk:
+                return          # nothing pending — never append an empty point
+            # group-end leftover: continuation of the last point — unless the
+            # leftover starts its own bullet ('•'), which is a NEW marking
+            # point by Edexcel layout, never a continuation
+            if not BULLET_RE.match(chunk[0].text.strip()):
+                last = open_row.marking_points[-1]
+                last.text = (last.text + " " + text).strip()
+                last.guidance.extend(guid)
+                if is_example:
+                    last.example = True
+                if image:
+                    last.image = image
+                return
         open_row.marking_points.append(MarkingPoint(
-            text=tidy_markers(text), marks=marks,
+            text=tidy_markers(text, ocr_recovery=bool(image)), marks=marks,
             guidance=list(guid), example=is_example, image=image))
 
     def close_row():
@@ -376,15 +461,19 @@ def parse_ms(path: str, figures_dir: str = None):
                     open_row.row_marks = val
                     break
             if open_row.row_marks is None:
-                # layout variant (2020-jan): the row-total '(N)' token rides
-                # the last marking point's text instead of the marks column —
-                # recover the row total as the max marking-point mark (the
-                # leaked token is the row total; validated 34/34 rows against
-                # the question part marks)
+                # No printed row-total token for this row. Two shapes:
+                # (a) 2020-jan layout: the row-total '(N)' rode the last
+                #     marking point's marks — for those rows the leaked
+                #     total was the ONLY mark value seen, so max == sum;
+                # (b) 2025-oct landscape: rows print ONLY per-point '(1)'
+                #     tokens (no total column) — the row total is the SUM
+                #     of the point marks (17(b): five (1)s = 5).
+                # sum() is correct for both (validated: full-corpus rebuild
+                # stays byte-identical to the accepted golden banks).
                 mps = [mp.marks for mp in open_row.marking_points
                        if mp.marks is not None]
                 if mps:
-                    open_row.row_marks = max(mps)
+                    open_row.row_marks = sum(mps)
         open_row = None
 
     def start_row(label, first_row):
@@ -399,7 +488,10 @@ def parse_ms(path: str, figures_dir: str = None):
         if page_lay is not None:
             lay = page_lay
         if lay is None:
-            continue
+            # first content page is a header-only answer table (no Mark
+            # column): a default layout is safe — such pages carry no marks
+            # tokens, and the label column sits far left of mark_x
+            lay = Layout(width=page.rect.width)
         xmax = page.rect.width - 30
         ymax = page.rect.height - 35
         # band top 30: the '18(c)' class of label sits at y≈33 (2022-jan p13)
@@ -421,7 +513,7 @@ def parse_ms(path: str, figures_dir: str = None):
         rows = [r for r in rows if r.text.strip()
                 and r.text.strip() not in HEADER_TEXTS
                 and not _is_header_junk(r.text)]
-        _assign_tokens(tokens, rows)
+        _assign_tokens(tokens, rows, lay)
 
         for r in rows:
             full = r.text.strip()
@@ -436,31 +528,97 @@ def parse_ms(path: str, figures_dir: str = None):
             label_txt = norm_text("".join(s.text.strip() for s in label_spans)).strip()
             label_clean = BULLET_RE.sub("", label_txt).strip("*").strip()
             recovered = False
-            if label_clean and not QCELL_RE.match(label_clean):
+            cell = _cell_label(label_clean) if label_clean else None
+            if label_clean and cell is None:
                 # retry with label-material spans only: an answer span left of
                 # LABEL_END (2020-jan Q14: descriptor prose at x=93.8) must not
                 # swallow the label cell ('*14')
                 cand = "".join(s.text.strip() for s in label_spans
-                               if LABEL_TOK_RE.match(s.text.strip()))
+                               if LABEL_TOK_RE.match(s.text.strip())
+                               or COMPACT_TOK_RE.match(s.text.strip()))
                 cand = BULLET_RE.sub("", cand).strip("*").strip()
-                if cand and QCELL_RE.match(cand):
+                cell = _cell_label(cand) if cand else None
+                if cand and cell is not None:
                     label_txt = cand
                     label_clean = cand
                     recovered = True
             tm = TOTAL_ROW_RE.search(full)
-            if tm and not QCELL_RE.match(label_clean):
+            if tm and cell is None:
+                # a '(N)' token fully above the bare question total is the last
+                # marking row's total, printed on the total line (bottom-
+                # aligned convention) — hand it to the row being closed; a
+                # token ON the line (centre below the line's top edge) is the
+                # question total itself and stays
+                if open_row is not None and getattr(r, "row_totals", []):
+                    parens = [t for t in r.row_totals
+                              if MARKING_TOK_RE.match(t.text.strip())
+                              and (t.y0 + t.y1) / 2 < r.y0 + 2.0]
+                    if parens:
+                        prev_rows = getattr(open_row, "_rows", [])
+                        if prev_rows:
+                            prev_rows[-1].row_totals = \
+                                prev_rows[-1].row_totals + parens
+                        r.row_totals = [t for t in r.row_totals
+                                        if t not in parens]
+                prev_qn = None
+                if open_row is not None:
+                    m2 = re.match(r"(\d+)", open_row.label)
+                    if m2:
+                        prev_qn = int(m2.group(1))
                 close_row()
                 qn = int(tm.group(1))
+                # Edexcel misprint class (2024-jan p14): the total line under
+                # question 18's rows is printed 'Total for question 17' while
+                # 17 already closed with its own correct total. The rows
+                # immediately above own the line: reassign when the printed
+                # number names an already-totalled question and the open one
+                # has no total yet.
+                if (prev_qn is not None and prev_qn != qn
+                        and questions.get(prev_qn, {}).get("total") is None
+                        and questions.get(qn, {}).get("total") is not None):
+                    qn = prev_qn
                 questions.setdefault(qn, {"rows": [], "total": None, "correct": None})
-                val = _tokens_value(r.row_totals)
+                # prefer the bare-number total; a stray '(N)' row total may
+                # share this row's marks cell and must not concatenate onto it
+                bare = [t for t in getattr(r, "row_totals", [])
+                        if BARE_NUM_RE.match(t.text.strip())]
+                val = _tokens_value(bare) or _tokens_value(r.row_totals)
                 if val is not None:
                     questions[qn]["total"] = val
                 continue
-            if label_clean and QCELL_RE.match(label_clean):
+            if cell is not None:
+                # A row-total token can ride the NEXT label's line, printed
+                # fully above it (2020-jan WPH12 bottom-aligned '(3)' on the
+                # '11c' line) — hand it to the row being closed. Top-aligned
+                # totals (2022-jan WPH11 '3' ON the '11(b)(ii)' line, y-centre
+                # at the label's own centre) belong to the NEW row and must
+                # stay: only steal tokens whose centre sits above the label's
+                # top edge.
+                if open_row is not None and getattr(r, "row_totals", []):
+                    stray = [t for t in r.row_totals
+                             if (t.y0 + t.y1) / 2 < r.y0 + 2.0]
+                    if stray:
+                        prev_rows = getattr(open_row, "_rows", [])
+                        if prev_rows:
+                            prev_rows[-1].row_totals = \
+                                prev_rows[-1].row_totals + stray
+                        r.row_totals = [t for t in r.row_totals
+                                        if t not in stray]
                 qwc_row = "*" in label_txt
-                ans_x = 92.0 if recovered else None
+                ans_x = None
+                if recovered:
+                    # the answer column of a recovered label row starts left
+                    # of LABEL_END, but its exact edge varies per series
+                    # (2020-jan prose at x=93.8, 2021-oct answers at x=91.96)
+                    # — derive it from this row's own non-label spans instead
+                    # of hardcoding, or the answer text is cut off entirely
+                    non_label = [s.x0 for s in r.spans
+                                 if s.x0 > 60
+                                 and not LABEL_TOK_RE.match(s.text.strip())
+                                 and not COMPACT_TOK_RE.match(s.text.strip())]
+                    ans_x = (min(non_label) - 0.5) if non_label else 92.0
                 ans = _col_answer_text(r, page, lay, ans_x=ans_x)
-                start_row(label_clean, r)
+                start_row(cell, r)
                 open_row.qwc = qwc_row
                 if recovered:
                     open_row.ans_x = ans_x
@@ -497,6 +655,11 @@ def parse_ms(path: str, figures_dir: str = None):
                     state["chunk"] = [r]
                     state["guid"] = [gd] if gd else []
             else:
+                # a bullet always begins a NEW marking point — close the
+                # pending one first (2020-jan 13(b) MP3 has no own marks
+                # token; without this it merges into the previous point)
+                if BULLET_RE.match(ans.strip()) and state["chunk"]:
+                    flush_chunk()
                 state["chunk"].append(r)
                 if gd:
                     state["guid"].append(gd)

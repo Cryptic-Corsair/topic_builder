@@ -27,6 +27,7 @@ export interface PaperMeta {
 interface RegistryPaper {
   key: string; qual: string; subject: string; subjectDisplay: string;
   unit: number; unitLabel: string; fileLabel: string; minutesPerMark?: number;
+  pubCode?: string;
 }
 interface Registry {
   version: number;
@@ -97,6 +98,16 @@ export const TOPIC_ORDER: Record<string, string[]> = {
     "Work, energy & power",
     "Materials — solids",
     "Materials — fluids",
+    "Wave properties",
+    "Superposition & standing waves",
+    "Refraction & total internal reflection",
+    "Diffraction & polarisation",
+    "Pulse-echo techniques",
+    "Photon model & photoelectricity",
+    "Atomic spectra & energy levels",
+    "Current & charge",
+    "Resistance & components",
+    "Circuits, emf & internal resistance",
   ],
 };
 
@@ -142,6 +153,52 @@ export const SUBTOPIC_ORDER: Record<string, Record<string, string[]>> = {
       "Viscosity & Stokes' law",
       "Terminal velocity in fluids",
     ],
+    "Wave properties": [
+      "Wave basics & the wave equation",
+      "Longitudinal & transverse waves",
+      "Wave behaviour & graphs",
+      "Intensity of radiation",
+    ],
+    "Superposition & standing waves": [
+      "Interference & path difference",
+      "Standing waves & harmonics",
+      "Young's double slit",
+    ],
+    "Refraction & total internal reflection": [
+      "Refractive index & Snell's law",
+      "Total internal reflection & fibres",
+    ],
+    "Diffraction & polarisation": [
+      "Diffraction & gratings",
+      "Polarisation",
+    ],
+    "Pulse-echo techniques": [
+      "Pulse-echo techniques",
+    ],
+    "Photon model & photoelectricity": [
+      "Photon energy",
+      "Photoelectric equation & work function",
+      "de Broglie wavelength & electron diffraction",
+    ],
+    "Atomic spectra & energy levels": [
+      "Energy levels & transitions",
+      "Line spectra",
+    ],
+    "Current & charge": [
+      "Current as charge flow",
+      "Drift velocity & number density",
+    ],
+    "Resistance & components": [
+      "Ohm's law & I-V characteristics",
+      "Resistivity & conductivity",
+      "Sensors: thermistors & diodes",
+    ],
+    "Circuits, emf & internal resistance": [
+      "Series & parallel networks",
+      "Potential dividers",
+      "emf & internal resistance",
+      "Electrical power & energy",
+    ],
   },
 };
 
@@ -163,6 +220,21 @@ const SUBTOPIC_INDEX: Map<string, Set<string>> = (() => {
 export function subtopicsOfTopic(topic: string): Set<string> {
   return SUBTOPIC_INDEX.get(topic) ?? new Set<string>();
 }
+
+/* --------------------------------------------- publication code (page chrome) */
+
+/** Per-paper publication code stamped on the cover + page barcodes — the
+ *  real banked P-code of that unit (WPH11: P66393A, June 2021; WPH12:
+ *  P78754A, June 2025) so a Unit 2 paper never carries a Unit 1 code.
+ *  Client-safe mirror of the PDF engine's profile lookup (pdf.ts); the
+ *  registry is the single source of truth. */
+export const PUB_CODE_FALLBACK = "Q66393A";
+
+export const pubCodeOf = (paperCodeStr: string): string =>
+  REGISTRY.papers[paperCodeStr]?.pubCode ?? PUB_CODE_FALLBACK;
+
+/** Page barcode payload for a given publication code, e.g. P78754A01228. */
+export const pageCodeOf = (pub: string, page: number) => `${pub}0${page}28`;
 
 /** Question-kind taxonomy — the independent "question kind" filter (NOT part
  *  of the topic/sub-topic tree). Multi-label: a question can be several. */

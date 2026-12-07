@@ -389,22 +389,7 @@
   {
    "check": "Q6_figure_order",
    "ok": true,
-   "detail": "[(4, 125.9), (4, 603.3)]"
-  },
-  {
-   "check": "Q6_figure_file",
-   "ok": true,
-   "detail": "/home/z/my-project/pipeline/bank/wph11-2024-jun/figures/Q5_f4.png"
-  },
-  {
-   "check": "Q6_figure_sha",
-   "ok": true,
-   "detail": "Q5_f4.png stored=cf286c842d87 actual=cf286c842d87"
-  },
-  {
-   "check": "Q6_figure_ink",
-   "ok": true,
-   "detail": "Q5_f4.png ink=0.0994"
+   "detail": "[(4, 603.3)]"
   },
   {
    "check": "Q6_figure_file",
@@ -420,11 +405,6 @@
    "check": "Q6_figure_ink",
    "ok": true,
    "detail": "Q6_options.png ink=0.0502"
-  },
-  {
-   "check": "Q6_figure_containment",
-   "ok": true,
-   "detail": "rect=[159.7, 125.9, 439.6, 334.5] []"
   },
   {
    "check": "Q6_figure_containment",
@@ -1384,6 +1364,7 @@
  ],
  "warnings": [
   "Q4: topic drift machine=Kinematics verified=Forces & Newton's laws",
+  "Q6: topic drift machine=Work, energy & power verified=Materials — solids",
   "Q7: topic drift machine=Forces & Newton's laws verified=Moments & equilibrium",
   "Q10: topic drift machine=Kinematics verified=Forces & Newton's laws",
   "Q15: topic drift machine=Forces & Newton's laws verified=Momentum"

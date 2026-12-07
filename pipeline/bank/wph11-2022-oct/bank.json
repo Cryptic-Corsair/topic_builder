@@ -1225,6 +1225,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Show that the stiffness of the wire is about 1.3 × 10^{4} N m^{–1}."
       ],
@@ -1248,6 +1249,7 @@
      {
       "label": "ii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "The relationship between the stiffness k of the wire and the Young modulus E is",
        "given by",
@@ -1640,7 +1642,7 @@
    {
     "label": "b",
     "marks": 6,
-    "qwc": false,
+    "qwc": true,
     "lines": [
      "Immediately after the balloon is released, it begins to move upwards.",
      "The density of the air remains constant and there is no wind.",
@@ -1704,7 +1706,49 @@
      "marks": 6,
      "markingPoints": [
       {
-       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content and IC points lines of reasoning. / IC mark Max linkage Max final 6 | 4 mark available 2 | mark 6 5/4 3 / 3 2/1 | 5/4 3/2 2 / 2 1/0 | 3/2 1/0 1 / 0 0/0 | 1/0 Answer shows a coherent and logical structure with linkages and | 2 fully sustained lines of reasoning demonstrated throughout. Answer is partially structured with some linkages and lines of | 1 reasoning Answer has no linkages between points and is unstructured | 0 Indicative content: [Allow “net force” as synonym for “resultant force”, accept U, W for upthrust and weight] • Initially there is a resultant upward force Or Upthrust is greater than weight and initially there is no air resistance [accept “drag”] • Balloon accelerates (upwards) Or Balloon moves (up) with increasing velocity/speed • (Downward) air resistance force, (initially zero) increases as velocity/speed increases. (U and W are constant.) • Resultant (upward) force decreases so acceleration decreases • (Eventually) resultant force is zero Or (Eventually) upthrust = weight + drag Or (Eventually) the forces (on the balloon) are balanced • Balloon moves continues to move (upwards) at constant velocity Or balloon moves (upwards) with terminal velocity/speed",
+       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content and IC points lines of reasoning. / IC mark Max linkage Max final 6 | 4 mark available 2 | mark 6 5/4 3 / 3 2/1 | 5/4 3/2 2 / 2 1/0 | 3/2 1/0 1 / 0 0/0 | 1/0 Answer shows a coherent and logical structure with linkages and | 2 fully sustained lines of reasoning demonstrated throughout. Answer is partially structured with some linkages and lines of | 1 reasoning Answer has no linkages between points and is unstructured | 0 Indicative content: [Allow “net force” as synonym for “resultant force”, accept U, W for upthrust and weight]",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Initially there is a resultant upward force Or Upthrust is greater than weight and initially there is no air resistance [accept “drag”]",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Balloon accelerates (upwards) Or Balloon moves (up) with increasing velocity/speed",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• (Downward) air resistance force, (initially zero) increases as velocity/speed increases. (U and W are constant.)",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Resultant (upward) force decreases so acceleration decreases",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• (Eventually) resultant force is zero Or (Eventually) upthrust = weight + drag Or (Eventually) the forces (on the balloon) are balanced",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Balloon moves continues to move (upwards) at constant velocity Or balloon moves (upwards) with terminal velocity/speed",
        "marks": null,
        "guidance": [],
        "example": false,
@@ -2179,6 +2223,7 @@
      {
       "label": "i",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "A spherical foram with a mass of 1.15 × 10^{–8} kg is sinking at terminal velocity in",
        "seawater. The upthrust due to the seawater is 4.37 × 10^{–8} N. The flow of seawater",
@@ -2208,6 +2253,7 @@
      {
       "label": "ii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Calculate the terminal velocity of this foram.",
        "diameter of foram = 9.2 × 10^{–4} m",
@@ -2637,6 +2683,7 @@
      {
       "label": "i",
       "marks": 4,
+      "qwc": false,
       "lines": [
        "Calculate the work done by the cyclist against air resistance.",
        "mass of cyclist and bicycle = 90 kg",
@@ -2650,6 +2697,7 @@
      {
       "label": "ii",
       "marks": 1,
+      "qwc": false,
       "lines": [
        "State one assumption that must be made when calculating the work done against",
        "air resistance."

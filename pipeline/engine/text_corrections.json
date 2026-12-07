@@ -1,0 +1,481 @@
+{
+ "_meta": {
+  "purpose": "Question-text corrections verified against the source QP PDFs at glyph level (PyMuPDF span dumps + VLM reads of rendered crops). Applied by build.py AFTER parse so a rebuild never loses them. NEVER hand-edit bank.json.",
+  "conventions": "Stacked fractions flattened inline (lambda/2, pi/2); radicals as U+221A(...); superscripts ^{...}; subscripts _{...}; multiplication U+00D7; one-half U+00BD; phi U+03C6. Keys: stemRemoveLines/stemReplaceLines (exact-match), optionsReplace {letter: text}, partEdits {label: {replaceLines, removeLines, removeFigures, subpartEdits {label: {replaceLines}}}} (empty-string label = unlabeled part), figureRects {filename: [x0,y0,x1,y1]} re-crops from the source PDF, figureCredits {filename: text}, stemAddFigures [{page, rect, position, afterLine}], partAddFigures {label: [{...}]}. afterLine = insert before source line i; >= len(lines) = trailing after the text.",
+  "verified_by": "2026-12-06 full review session: audit_text2.py token diff + audit_figcrops.py + VLM reads; see docs/JOURNAL.md",
+  "rules": [
+   "Every replacement must preserve the printed wording of the paper - fixes only restore what the extractor mangled (fraction denominators, radicals, spacing, unit spacing, subscripts).",
+   "Removing a line remaps paraBreaks and figure afterLine anchors automatically in build.py."
+  ]
+ },
+ "wph12-2020-jan": {
+  "1": {
+   "_note": "Q1 options A and C are stacked fractions in the paper (lambda over 2, pi over 2); the extractor lost the Greek numerator and left a stray lambda line in the stem.",
+   "stemRemoveLines": [
+    "λ"
+   ],
+   "optionsReplace": {
+    "A": "a path difference of λ/2",
+    "C": "a phase difference of π/2"
+   }
+  },
+  "11": {
+   "_note": "Diagram labels leaked into the stem and the crop cut off the 'vibration generator' label; the photo credit line belongs under the figure, not in the stem.",
+   "stemRemoveLines": [
+    "vibration generator P",
+    "Sourced from: https://people.highline.edu/iglozman/classes/physnotes/media/waves_9.jpg"
+   ],
+   "figureRects": {
+    "Q11_f7.png": [
+     74.0,
+     182.0,
+     512.0,
+     299.0
+    ]
+   },
+   "figureCredits": {
+    "Q11_f7.png": "Sourced from: https://people.highline.edu/iglozman/classes/physnotes/media/waves_9.jpg"
+   }
+  },
+  "15": {
+   "_note": "The paper prints: deep water 'where d > lambda/2, v = sqrt(g*lambda/2*pi)' and shallow water 'v = sqrt(gd)' (radicals are vector drawings). The extractor dropped the fraction denominators, both radicals, and kept a duplicate formula-fragment figure.",
+   "partEdits": {
+    "b": {
+     "replaceLines": {
+      "For waves travelling in deep water, where d> λ, v = gλ": "For waves travelling in deep water, where d > λ/2, v = √(gλ/2π)",
+      "For waves travelling in shallow water, v = (gd)": "For waves travelling in shallow water, v = √(gd)"
+     },
+     "removeFigures": [
+      "Q15_f12.png"
+     ]
+    }
+   }
+  }
+ },
+ "wph12-2020-oct": {
+  "3": {
+   "_note": "'screen' is a diagram label above the crop; the paper shows it attached to the screen line in the diagram.",
+   "stemRemoveLines": [
+    "screen"
+   ],
+   "figureRects": {
+    "Q3_f1.png": [
+     58.0,
+     108.0,
+     537.0,
+     291.0
+    ]
+   }
+  },
+  "15": {
+   "_note": "The paper prints E = (e^2/kh)^2 x m/8 (stacked fractions, brackets are SymbolMT glyphs) and r = h^2 k / (pi m e^2).",
+   "stemReplaceLines": {
+    "e^{2} ^{2} m": "(e^{2}/kh)^{2} × m/8"
+   },
+   "stemRemoveLines": [
+    "kh 8"
+   ],
+   "partEdits": {
+    "b": {
+     "replaceLines": {
+      "r = πh k/me^{2} ^{2}": "r = h^{2}k/πme^{2}"
+     }
+    }
+   }
+  },
+  "16": {
+   "_note": "Diagram A's axes (Speed label, 1520, 0-1300 depth scale, 'Depth / m') were cut out of the crop and half-leaked into the stem as a number line.",
+   "stemRemoveLines": [
+    "0 100 200 300 400 500 600 700 800 900 1000 1100 1200 1300",
+    "Depth / m"
+   ],
+   "figureRects": {
+    "Q16_f13.png": [
+     50.0,
+     80.0,
+     540.0,
+     294.0
+    ]
+   }
+  },
+  "17": {
+   "_note": "The schoolphysics credit is already captured as the figure's credit data; the stem text line duplicates it.",
+   "stemRemoveLines": [
+    "(Source: http://www.schoolphysics.co.uk/age16-19/Sound/text/Vibrating_strings/index.html)"
+   ]
+  }
+ },
+ "wph12-2021-jan": {
+  "6": {
+   "_note": "Q6 options are stacked fractions (epsilon over R, r, R + r, R - r); the extractor fused numerator and denominator into gibberish. 'is R.' lost its space.",
+   "stemReplaceLines": {
+    "The resistance of the variable resistor isR.": "The resistance of the variable resistor is R."
+   },
+   "optionsReplace": {
+    "A": "ε/R",
+    "B": "ε/r",
+    "C": "ε/(R + r)",
+    "D": "ε/(R − r)"
+   }
+  },
+  "10": {
+   "_note": "PDF font maps the multiplication sign to an acute accent; the paper prints ×.",
+   "stemReplaceLines": {
+    "In a series circuit, 3.1 ´ 10^{19} electrons pass a particular point in a time of 30 seconds.": "In a series circuit, 3.1 × 10^{19} electrons pass a particular point in a time of 30 seconds."
+   }
+  },
+  "11": {
+   "partEdits": {
+    "": {
+     "replaceLines": {
+      "number of charge carriers per m^{3} for copper = 8.5 ´ 10^{28}": "number of charge carriers per m^{3} for copper = 8.5 × 10^{28}"
+     }
+    }
+   }
+  },
+  "13": {
+   "partEdits": {
+    "b": {
+     "replaceLines": {
+      "the LDR with the lights on. The resolution of the voltmeter was 0.01V.": "the LDR with the lights on. The resolution of the voltmeter was 0.01 V."
+     }
+    }
+   }
+  },
+  "17": {
+   "stemReplaceLines": {
+    "Ultraviolet light of wavelength 20.0nm is incident on a metal surface. The metal has a": "Ultraviolet light of wavelength 20.0 nm is incident on a metal surface. The metal has a",
+    "work function of 3.68eV. Electrons are released by the photoelectric effect.": "work function of 3.68 eV. Electrons are released by the photoelectric effect."
+   }
+  },
+  "18": {
+   "partEdits": {
+    "b": {
+     "subpartEdits": {
+      "ii": {
+       "replaceLines": {
+        "distance from central maximum to first order maximum = 1.61m": "distance from central maximum to first order maximum = 1.61 m",
+        "The wavelength of the light from the laser pointer was 532nm.": "The wavelength of the light from the laser pointer was 532 nm."
+       }
+      }
+     }
+    }
+   }
+  },
+  "19": {
+   "partEdits": {
+    "b": {
+     "subpartEdits": {
+      "i": {
+       "replaceLines": {
+        "cross sectional area of nichrome wire = 5.31´10^{−8} m^{2}": "cross sectional area of nichrome wire = 5.31 × 10^{−8} m^{2}"
+       }
+      }
+     }
+    }
+   }
+  },
+  "20": {
+   "partEdits": {
+    "a": {
+     "replaceLines": {
+      "A typical smart meter emits radio waves with a power output of 1.00W.": "A typical smart meter emits radio waves with a power output of 1.00 W."
+     }
+    },
+    "b": {
+     "replaceLines": {
+      "The smart meter transmits radio waves of frequency 902MHz.": "The smart meter transmits radio waves of frequency 902 MHz."
+     }
+    },
+    "c": {
+     "replaceLines": {
+      "1 kWh is a unit of energy equivalent to 1 kW of power used for 1 hour.": "1 kW h is a unit of energy equivalent to 1 kW of power used for 1 hour.",
+      "The kettle in this house has a power of 1200W. The kettle takes 125 seconds to": "The kettle in this house has a power of 1200 W. The kettle takes 125 seconds to"
+     }
+    }
+   }
+  },
+  "21": {
+   "partEdits": {
+    "b": {
+     "replaceLines": {
+      "When a string is plucked, it produces a sound with a frequency of 432Hz. This string is": "When a string is plucked, it produces a sound with a frequency of 432 Hz. This string is",
+      "adjusted to produce a sound of frequency 440Hz.": "adjusted to produce a sound of frequency 440 Hz."
+     }
+    }
+   }
+  }
+ },
+ "wph12-2022-jan": {
+  "9": {
+   "_note": "The path difference is lambda/8 (stacked fraction in the paper); the denominator leaked out as a stray '8' stem line.",
+   "stemReplaceLines": {
+    "At the point where they meet, the path difference between the two waves is λ.": "At the point where they meet, the path difference between the two waves is λ/8."
+   },
+   "stemRemoveLines": [
+    "8"
+   ]
+  }
+ },
+ "wph12-2022-jun": {
+  "13": {
+   "_note": "Credit already attached to the photo figure as data; the stem line duplicates it.",
+   "stemRemoveLines": [
+    "(Source: © goran cakmazovic/Shutterstock)"
+   ]
+  },
+  "14": {
+   "_note": "Answer lines should use the same v_p / v_s subscript markup as the question text above them.",
+   "partEdits": {
+    "a": {
+     "subpartEdits": {
+      "i": {
+       "replaceLines": {
+        "vp =": "v_{p} =",
+        "vs =": "v_{s} ="
+       }
+      }
+     }
+    }
+   }
+  },
+  "16": {
+   "_note": "The part-b diagram crop sliced through the 'Diagram NOT to scale' caption (top line half-cut, leaked into text as a fragment). Extend the crop to include the full caption and drop the text fragment.",
+   "partEdits": {
+    "b": {
+     "removeLines": [
+      "Diagram NOT"
+     ]
+    }
+   },
+   "figureRects": {
+    "Q16_f21.png": [
+     70.0,
+     97.0,
+     525.0,
+     305.0
+    ]
+   }
+  },
+  "17": {
+   "_note": "The x-axis label 'f / x10^14 Hz' is inside the graph figure; Einstein's equation is printed as hf = phi + (1/2)mv^2_max (the extractor turned phi into 'o/' and the half into '_{2}').",
+   "figureRects": {
+    "Q17_f25.png": [
+     109.7,
+     106.9,
+     497.3,
+     302.0
+    ]
+   },
+   "partEdits": {
+    "c": {
+     "removeLines": [
+      "f / ×10^{14} Hz",
+      "1"
+     ],
+     "replaceLines": {
+      "hf = o/ + _{2} mv2/max": "hf = φ + ½mv^{2}_{max}"
+     }
+    }
+   }
+  }
+ },
+ "wph12-2022-oct": {
+  "18": {
+   "_note": "Answer line should use theta_2 subscript markup like the question text.",
+   "partEdits": {
+    "a": {
+     "replaceLines": {
+      "θ2 =": "θ_{2} ="
+     }
+    }
+   }
+  }
+ },
+ "wph12-2023-jan": {
+  "7": {
+   "_note": "Italic variable glue: the PDF prints 'to the energy level n = 3' with a math-italic n; the extractor fused 'leveln= 3'.",
+   "stemReplaceLines": {
+    "Electrons in this atom are excited from the ground state to the energy leveln= 3.": "Electrons in this atom are excited from the ground state to the energy level n = 3."
+   }
+  },
+  "9": {
+   "_note": "Italic variable glue: 'charge passing point P is 0.4 C' — the italic P fused with both neighbours.",
+   "stemReplaceLines": {
+    "In 30 seconds, the charge passing pointPis 0.4 C.": "In 30 seconds, the charge passing point P is 0.4 C."
+   }
+  },
+  "17": {
+   "_note": "The paper prints 'a graph of R against 1/I, as shown.' with 1/I as a stacked fraction (verified by render: numerator 1, vinculum, denominator I); the 'I' extracted as its own line and was lost. The graph crop also sliced the fraction's bottom — crop top moved below the sentence (graph ink starts y=514.9, first tick label '10' at y=506.8).",
+   "partEdits": {
+    "b": {
+     "replaceLines": {
+      "The student then plotted a graph of R against 1, as shown.": "The student then plotted a graph of R against 1/I, as shown."
+     }
+    }
+   },
+   "figureRects": {
+    "Q17_f16.png": [
+     137.1,
+     507.5,
+     460.3,
+     749.2
+    ]
+   }
+  }
+ },
+ "wph12-2023-oct": {
+  "5": {
+   "_note": "The wrapped line 'wave passes.' sits left of the graph box top (label 407-423.2, stem line 1 ends 409.2, graph box top 411.9 — the label and stem line overlap in their padded boxes but the ink is separated). Crop top set to y=409.8: below the stem line's descenders, above the graph box (containment), with 'wave passes.' fully readable in the crop (verified by render). Precedent 2022-jun Q16: the line lives in the figure, not the text.",
+   "figureRects": {
+    "Q5_f3.png": [
+     56.9,
+     409.8,
+     517.7,
+     577.9
+    ]
+   }
+  },
+  "12": {
+   "_note": "The paper prints the combined-resistance fraction stacked: R1R2 over (R1 + R2), set to the right of 'is'. The extractor linearised it as mangled 'R R^{1} ^{2}' + 'R_{1} + R_{2}' — replaced with the solidus form, same convention as the 2020-oct Q15 Bohr formulas.",
+   "partEdits": {
+    "": {
+     "replaceLines": {
+      "An expression for the combined resistance of the two resistors is R R^{1} ^{2}": "An expression for the combined resistance of the two resistors is",
+      "R_{1} + R_{2}": "R_{1}R_{2}/(R_{1} + R_{2})"
+     }
+    }
+   }
+  },
+  "15": {
+   "_note": "Credit already attached to the screen-pattern figure as data; the stem text line duplicates it (same class as 2020-oct Q17 / 2022-jun Q13).",
+   "stemRemoveLines": [
+    "(Source: © ANDREW LAMBERT PHOTOGRAPHY/SCIENCE PHOTO LIBRARY)"
+   ]
+  }
+ },
+ "wph12-2024-jun": {
+  "10": {
+   "_note": "The paper prints ½ as a stacked 1-over-2 fraction before mv^2_max (verified by render); linearise with the ½ glyph, the 2022-jun Q17(c) convention. Also drop the space before the full stop.",
+   "stemReplaceLines": {
+    "Photoelectrons are emitted from the surface with a maximum kinetic energy 1/2mv_{max}^{2} .": "Photoelectrons are emitted from the surface with a maximum kinetic energy ½mv^{2}_{max}.",
+    "The graph shows the relationship between 1 / λ and 1/2mv_{max}^{2} .": "The graph shows the relationship between 1 / λ and ½mv^{2}_{max}."
+   }
+  },
+  "15": {
+   "_note": "The panpipes photo credit '(Source: © barisonal/Getty Images)' is printed below-right of the photo with no horizontal overlap, so find_credit_below missed it — attach as figure data.",
+   "figureCredits": {
+    "Q15_f22.png": "(Source: © barisonal/Getty Images)"
+   }
+  },
+  "18": {
+   "_note": "The wrapped line 'relationship between the wavelength of the light and the current produced.' was absorbed (sliced) into the top of the graph crop. Restored to the text; crop top moved to y=109.5 (row bottom 108.0; gridline ink starts y=119.3).",
+   "partEdits": {
+    "c": {
+     "subpartEdits": {
+      "ii": {
+       "replaceLines": {
+        "Light with a power of 1.0 W is incident on the sensor. The graph shows the": "Light with a power of 1.0 W is incident on the sensor. The graph shows the relationship between the wavelength of the light and the current produced."
+       }
+      }
+     }
+    }
+   },
+   "figureRects": {
+    "Q18_f30.png": [
+     79.9,
+     109.5,
+     457.7,
+     352.6
+    ]
+   }
+  }
+ },
+ "wph12-2019-oct": {
+  "11": {
+   "_note": "The hydrogen energy-level diagram (6 vector lines + value labels, x 200-395) was not auto-detected; captured as a part figure from page 8 and the six label lines removed from the part text (they are diagram labels, printed inside the crop).",
+   "partEdits": {
+    "": {
+     "removeLines": [
+      "0 eV",
+      "–0.54 eV",
+      "–0.85 eV",
+      "–1.51 eV",
+      "–3.40 eV",
+      "–13.6 eV"
+     ]
+    }
+   },
+   "partAddFigures": {
+    "": [
+     {
+      "page": 8,
+      "rect": [
+       190,
+       130,
+       400,
+       358
+      ],
+      "position": "before",
+      "afterLine": 1
+     }
+    ]
+   }
+  },
+  "18": {
+   "_note": "(c)(i) prints the stacked fraction tan(theta)_B = n_g / n_a; the extractor lifted the numerator n_g into a stray parent line and left only n_a in the subpart. Restored inline with the solidus convention; the (c)(ii) answer prompt prints theta with a subscript B (VLM-verified).",
+   "partEdits": {
+    "c": {
+     "removeLines": [
+      "n_{g}"
+     ],
+     "subpartEdits": {
+      "i": {
+       "replaceLines": {
+        "Show that tan θ_{B} = n_{a}": "Show that tan θ_{B} = n_{g} / n_{a}"
+       }
+      },
+      "ii": {
+       "replaceLines": {
+        "θB =": "θ_{B} ="
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "wph12-2025-oct": {
+  "18": {
+   "_note": "The three-polarising-filters diagram crop cut off the four labels printed just below it (y 205-225 vs crop bottom 204.3); extended to y=226.5 so the labels sit inside the crop (VLM-verified complete). The auto-detected 'credit' was actually the diagram label 'source of light' — removed; the labels are part of the figure.",
+   "figureRects": {
+    "Q18_f23.png": [
+     161.2,
+     125.2,
+     431.2,
+     226.5
+    ]
+   },
+   "figureCredits": {
+    "Q18_f23.png": null
+   }
+  }
+ },
+ "wph12-2019-jun": {},
+ "wph12-2025-jan": {
+  "17": {
+   "_note": "(c)(i) gradient expression: the paper prints the stacked fraction 1/(4l^2*mu); the extractor reordered it to '4l mu1/2'. Restored with the solidus + paren convention (2023-oct Q12 style). VLM-verified.",
+   "partEdits": {
+    "c": {
+     "subpartEdits": {
+      "i": {
+       "replaceLines": {
+        "Explain why the graph is a straight line with a gradient of 4l μ1/2": "Explain why the graph is a straight line with a gradient of 1/(4l^{2}μ)"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

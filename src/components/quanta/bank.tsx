@@ -11,7 +11,7 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import { useQuanta, matches } from "@/lib/store";
 import type { Filters, Question } from "@/lib/types";
 import { QuestionBody } from "@/components/quanta/slot-card";
-import { DraftActions } from "@/components/quanta/draft-pane";
+import { DraftClearButton } from "@/components/quanta/draft-pane";
 import { Check, Library, ListChecks, Maximize2, PanelLeftClose, PanelLeftOpen, PenLine, PencilRuler, Search, ChevronDown, ChevronRight } from "lucide-react";
 import { lockGuards } from "@/lib/lock";
 
@@ -214,22 +214,8 @@ export function QuestionBank({
   const [openGroups, setOpenGroups] = useState<Set<string>>(() => new Set());
   const [limits, setLimits] = useState<Record<string, number>>({});
 
-  const byId = useMemo(() => {
-    const m = new Map<string, Question>();
-    for (const q of questions) m.set(q.questionId, q);
-    return m;
-  }, [questions]);
-  /** the build half's weight — shown in the uniform toolbar */
-  const draftStats = useMemo(() => {
-    let count = 0;
-    let marks = 0;
-    for (const s of slots) {
-      if (!s.qid) continue;
-      count++;
-      marks += byId.get(s.qid)?.totalMarks ?? 0;
-    }
-    return { count, marks };
-  }, [slots, byId]);
+  /** the build half's weight — row 1 states the selection count */
+  const draftCount = useMemo(() => slots.reduce((n, s) => (s.qid ? n + 1 : n), 0), [slots]);
 
   const pool = useMemo(() => questions.filter((q) => matches(q, filters)), [questions, filters]);
   const used = useMemo(() => new Set(slots.map((s) => s.qid).filter(Boolean) as string[]), [slots]);
@@ -458,10 +444,11 @@ export function QuestionBank({
 
   /* ── EXPANDED: the paper pane is minimized, so the workbench becomes a
    *  true two-up workstation — bank on the left, build on the right, 50/50,
-   *  NO tab switching. ONE uniform toolbar spans both halves: the bank's
-   *  title, count and search on the left, the build's chip, weight and
-   *  draft-wide actions on the right — one line of furniture, perfectly
-   *  aligned, no mismatched headers. ── */
+   *  NO tab switching. The build section reads as TWO navbar rows: row 1
+   *  (the shared toolbar) states the draft's weight — how many questions
+   *  are selected — and one delete icon, nothing else; row 2 (inside the
+   *  build half) is the "Your paper" folder row, same proportions as the
+   *  Sessions folder header, holding the shuffle. ── */
   if (expanded) {
     return (
       <aside
@@ -486,20 +473,21 @@ export function QuestionBank({
             />
           </div>
           <span aria-hidden className="w-px h-5 bg-q-line shrink-0" />
-          {/* build cluster — the paper under construction, unmistakable:
-              a filled accent chip, its weight in the accent colour */}
-          <div className="flex items-center gap-2 min-w-0 flex-1 justify-end">
-            <span className="q-tag shrink-0 px-2 py-1 rounded-md bg-q-accent text-q-accentfg font-semibold tracking-[0.02em]">
-              Build
+          {/* build cluster, row 1 — the draft's weight and one destructive
+              icon, NOTHING else: the count states what is selected, the
+              icon clears it (⌘Z restores). The section itself is named by
+              the "Your paper" folder row below the toolbar. */}
+          <div className="flex items-center gap-1.5 min-w-0 flex-1 justify-end">
+            <span className="q-tag text-q-muted whitespace-nowrap shrink-0">
+              <span
+                key={draftCount}
+                className="q-pop inline-block text-[13px] font-semibold text-q-ink"
+              >
+                {draftCount}
+              </span>{" "}
+              question{draftCount === 1 ? "" : "s"} selected
             </span>
-            <span className="q-tag text-q-muted tabular-nums whitespace-nowrap shrink-0">
-              {draftStats.count} question{draftStats.count === 1 ? "" : "s"} ·{" "}
-              <span className="text-q-accent font-semibold">{draftStats.marks} marks</span>
-            </span>
-            <span aria-hidden className="w-px h-5 bg-q-line shrink-0" />
-            <div className="flex items-center gap-2.5 shrink-0">
-              <DraftActions />
-            </div>
+            <DraftClearButton />
           </div>
           <span aria-hidden className="w-px h-5 bg-q-line shrink-0" />
           <button

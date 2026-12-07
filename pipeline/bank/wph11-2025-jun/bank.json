@@ -2293,7 +2293,7 @@
    {
     "label": "c",
     "marks": 6,
-    "qwc": false,
+    "qwc": true,
     "lines": [
      "Diagram 1 shows the position of the spheres when sphere A is released.",
      "After being released, sphere A collides with sphere B and comes to rest.",
@@ -2533,6 +2533,7 @@
      {
       "label": "i",
       "marks": 5,
+      "qwc": false,
       "lines": [
        "The uniform rail has a length of 1.40 m and a weight of 95 N.",
        "The student applies a force F to the handle, perpendicular to the rail. The piston",
@@ -2565,6 +2566,7 @@
      {
       "label": "ii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "The student could have lifted the rail by applying a vertical upwards force to",
        "the handle.",
@@ -2859,7 +2861,7 @@
      "marks": 4,
      "markingPoints": [
       {
-       "text": "Use of s= ut+1/2at^{2} with u = 0 | allow use of any valid suvat method to determine",
+       "text": "Use of s= ut+1/2at2 with u = 0 | allow use of any valid suvat method to determine",
        "marks": 1,
        "guidance": [
         "a"

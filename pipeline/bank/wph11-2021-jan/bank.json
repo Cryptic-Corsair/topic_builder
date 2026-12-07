@@ -984,7 +984,7 @@
   "stem": {
    "lines": [
     "Section B begins on the next page.",
-    "11 A uniform plank of length 4.0 m is pivoted 0.90 m from one end. The weight of the plank",
+    "A uniform plank of length 4.0 m is pivoted 0.90 m from one end. The weight of the plank",
     "is 250 N. A person of weight 950 N stands at one end of the plank. A person of weight",
     "650 N stands a distance x from the pivot so that the plank is in equilibrium, as shown."
    ],
@@ -1540,6 +1540,7 @@
      {
       "label": "i",
       "marks": 4,
+      "qwc": false,
       "lines": [
        "Show that the speed at which the seawater is projected from the pipe is about 37 m s^{−1}."
       ],
@@ -1549,6 +1550,7 @@
      {
       "label": "ii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Determine the rate at which the momentum of the seawater is changed by the",
        "pump. You may assume that the seawater is initially stationary.",
@@ -1811,7 +1813,49 @@
      "marks": 6,
      "markingPoints": [
       {
-       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content and lines of reasoning. IC points IC mark Max linkage Max final mark available | mark 6 or more 4 | 2 | 6 5 | 3 | 2 | 5 4 | 3 | 1 | 4 3 | 2 | 1 | 3 2 | 2 | 0 | 2 1 | 1 | 0 | 1 0 | 0 | 0 | 0 Answer shows a coherent and logical structure with linkages and | 2 fully sustained lines of reasoning demonstrated throughout. Answer is partially structured with some linkages and lines of | 1 reasoning Answer has no linkages between points and is unstructured | 0 Indicative content • In stage 1 the kinetic energy of the jumper is increasing • Because work is done by gravitational force • In stage 2 the kinetic energy of the jumper is increasing but at a decreasing rate • Because work is done on the cord (as the cord stretches) (as well as increasing k.e.) • In stage 3 the kinetic energy of the jumper is decreasing • Because work is done on the cord at a greater rate than the gravitational force does work on the jumper Or He comes to rest because the total work done by gravitational forces is equal to work done stretching the bungee",
+       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content and lines of reasoning. IC points IC mark Max linkage Max final mark available | mark 6 or more 4 | 2 | 6 5 | 3 | 2 | 5 4 | 3 | 1 | 4 3 | 2 | 1 | 3 2 | 2 | 0 | 2 1 | 1 | 0 | 1 0 | 0 | 0 | 0 Answer shows a coherent and logical structure with linkages and | 2 fully sustained lines of reasoning demonstrated throughout. Answer is partially structured with some linkages and lines of | 1 reasoning Answer has no linkages between points and is unstructured | 0 Indicative content",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• In stage 1 the kinetic energy of the jumper is increasing",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Because work is done by gravitational force",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• In stage 2 the kinetic energy of the jumper is increasing but at a decreasing rate",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Because work is done on the cord (as the cord stretches) (as well as increasing k.e.)",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• In stage 3 the kinetic energy of the jumper is decreasing",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Because work is done on the cord at a greater rate than the gravitational force does work on the jumper Or He comes to rest because the total work done by gravitational forces is equal to work done stretching the bungee",
        "marks": null,
        "guidance": [],
        "example": false,
@@ -1910,6 +1954,7 @@
      {
       "label": "i",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "Determine the Young modulus of the sample.",
        "Young modulus ="
@@ -1934,6 +1979,7 @@
      {
       "label": "ii",
       "marks": 4,
+      "qwc": false,
       "lines": [
        "The sample broke at point B.",
        "Determine the force required to break the sample.",
@@ -1947,6 +1993,7 @@
      {
       "label": "iii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "The graph below shows a linear section of the stress-strain graph for the sample.",
        "Show that the area under this graph represents the work done per unit volume in",
@@ -1972,6 +2019,7 @@
      {
       "label": "iv",
       "marks": 4,
+      "qwc": false,
       "lines": [
        "The area under any stress-strain graph represents the work done per unit volume.",
        "Estimate the amount of work required to break the titanium alloy sample.",
@@ -2262,7 +2310,14 @@
      "marks": 6,
      "markingPoints": [
       {
-       "text": "• Use of w = mg • Use of force triangle and Pythagoras to find F OrF resolved into components",
+       "text": "• Use of w = mg",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Use of force triangle and Pythagoras to find F OrF resolved into components",
        "marks": 1,
        "guidance": [],
        "example": false,
@@ -2420,6 +2475,7 @@
      {
       "label": "i",
       "marks": 1,
+      "qwc": false,
       "lines": [
        "State the reason for this condition."
       ],
@@ -2429,6 +2485,7 @@
      {
       "label": "ii",
       "marks": 5,
+      "qwc": false,
       "lines": [
        "For Stokes’ law to be valid the speed of the bead through the oil must be less",
        "than v_{R}, where",
@@ -2475,7 +2532,14 @@
      "marks": 3,
      "markingPoints": [
       {
-       "text": "• Use of V=4/3πr^{3} • Use ofρ= m / V and W = mg • Upthrust = 3.06 × 10^{−4} (N) Example of calculation Volume of bead = 4/3 × π × (2.00 × 10^{−3}m)^{3} = 3.35 × 10^{−8} m^{3} Weight of displaced fluid =930 kgm^{−3}× 3.35 × 10^{-8} m^{3} × 9.81 N kg^{−1} = 3.06 × 10^{−4} N",
+       "text": "• Use of V=4/3πr^{3}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Use ofρ= m / V and W = mg • Upthrust = 3.06 × 10^{−4} (N) Example of calculation Volume of bead = 4/3 × π × (2.00 × 10^{−3}m)^{3} = 3.35 × 10^{−8} m^{3} Weight of displaced fluid =930 kgm^{−3}× 3.35 × 10^{-8} m^{3} × 9.81 N kg^{−1} = 3.06 × 10^{−4} N",
        "marks": 1,
        "guidance": [],
        "example": true,

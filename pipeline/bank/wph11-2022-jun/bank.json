@@ -1242,6 +1242,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Calculate the strain of the cable at its elastic limit.",
        "Strain ="
@@ -1252,6 +1253,7 @@
      {
       "label": "ii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Calculate the stress in the cable at its elastic limit.",
        "Stress ="
@@ -1616,6 +1618,7 @@
      {
       "label": "i",
       "marks": 1,
+      "qwc": false,
       "lines": [
        "Drag forces act on the car as it moves through the air.",
        "State how the drag forces vary with the velocity of the car."
@@ -1628,6 +1631,7 @@
      {
       "label": "ii",
       "marks": 4,
+      "qwc": false,
       "lines": [
        "The graph shows how the efficiency of the regenerative braking",
        "system depends upon the initial velocity of the car for initial velocities",
@@ -2200,6 +2204,7 @@
      {
       "label": "i",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "Show that the total mass of Q was about 150 kg.",
        "total mass of P = 250 kg"
@@ -2212,6 +2217,7 @@
      {
       "label": "ii",
       "marks": 1,
+      "qwc": false,
       "lines": [
        "State one assumption you made in your calculation in (a)(i)."
       ],
@@ -2221,6 +2227,7 @@
      {
       "label": "iii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "The collision lasted a total time of 1.35 s.",
        "Calculate the average horizontal force on Q during the collision.",
@@ -2697,6 +2704,7 @@
      {
       "label": "i",
       "marks": 4,
+      "qwc": false,
       "lines": [
        "Show that the weight of the sphere is about 4.8 × 10^{–3} N.",
        "density of aluminium = 2.70 × 10^{3} kg m^{–3}",
@@ -2710,6 +2718,7 @@
      {
       "label": "ii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "The terminal velocity of the sphere was 4.05 × 10^{–2} m s^{–1}.",
        "Deduce whether Stokes’ law applied to the falling sphere.",
@@ -2725,6 +2734,7 @@
      {
       "label": "iii",
       "marks": 1,
+      "qwc": false,
       "lines": [
        "State one condition that must be met for Stokes’ law to apply."
       ],

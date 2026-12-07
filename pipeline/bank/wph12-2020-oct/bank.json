@@ -1,0 +1,2789 @@
+[
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q1",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 1,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Wave properties",
+  "topicMachine": "Wave properties",
+  "topicSource": "verified",
+  "specArea": "Waves — Wave properties",
+  "difficulty": "easy",
+  "difficultyNote": "",
+  "subtopic": "Wave behaviour & graphs",
+  "kinds": [
+   "graph"
+  ],
+  "stem": {
+   "lines": [
+    "Waves can be represented on graphs of displacement against distance and displacement",
+    "against time.",
+    "Which of the following properties can only be determined by combining information",
+    "from both graphs?"
+   ],
+   "paraBreaks": [
+    2
+   ],
+   "figures": []
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "amplitude"
+   },
+   {
+    "letter": "B",
+    "text": "frequency"
+   },
+   {
+    "letter": "C",
+    "text": "speed"
+   },
+   {
+    "letter": "D",
+    "text": "wavelength"
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
+    {
+     "label": "1",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "C is the correct answer as to calculate speed, the wavelength is determined from the displacement-distance graph and multiplied by the frequency which is determined from the displacement-time graph. A is not the correct answer as this can be determined from either graph B is not the correct answer as this can be determined from the displacement- time graph only D is not the correct answer as this can be determined from the displacement- distance graph only",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    2,
+    2
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q2",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 2,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Superposition & standing waves",
+  "topicMachine": "Wave properties",
+  "topicSource": "verified",
+  "specArea": "Waves — Superposition",
+  "difficulty": "medium",
+  "difficultyNote": "path difference 3lambda -> phase",
+  "subtopic": "Interference & path difference",
+  "kinds": [
+   "calculation"
+  ],
+  "stem": {
+   "lines": [
+    "Two waves from the same source arrive at a point with a path difference of 3λ , where λ is",
+    "the wavelength. | 8",
+    "Which of the following is the phase difference of the waves at this point?"
+   ],
+   "paraBreaks": [
+    2
+   ],
+   "figures": []
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "34°"
+   },
+   {
+    "letter": "B",
+    "text": "68°"
+   },
+   {
+    "letter": "C",
+    "text": "135°"
+   },
+   {
+    "letter": "D",
+    "text": "270°"
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
+    {
+     "label": "2",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "C is the correct answer as a path difference of λ is equivalent to a phase difference of 360°, so 3λ/8 is equivalent to 3/8ths of 360° which = 135° A is not the correct answer as 34° is 3/8ths of 90° B is not the correct answer as 68° is 3/8ths of 180° D is not the correct answer as 270° is 3/8ths of 720°",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    2,
+    2
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q3",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 3,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Diffraction & polarisation",
+  "topicMachine": "Diffraction & polarisation",
+  "topicSource": "verified",
+  "specArea": "Waves — Diffraction & polarisation",
+  "difficulty": "medium",
+  "difficultyNote": "",
+  "subtopic": "Diffraction & gratings",
+  "kinds": [
+   "calculation"
+  ],
+  "stem": {
+   "lines": [
+    "A diffraction grating has 300 lines per mm. When laser light is directed towards the",
+    "diffraction grating, a diffraction pattern is observed on a screen. The position of a first",
+    "order maximum on the screen is shown in the diagram.",
+    "Which of the following calculations should be used to determine the wavelength, in mm,",
+    "of the laser light used?"
+   ],
+   "paraBreaks": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q3_f1.png",
+     "page": 3,
+     "rect": [
+      58.0,
+      108.0,
+      537.0,
+      291.0
+     ],
+     "position": "before",
+     "afterLine": 3,
+     "sha256": "ad08d3954338fd82b65021f03fef7b691b6b362cfb54d5bf15742191191ed3f6"
+    }
+   ]
+  },
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q3_options.png",
+   "page": 3,
+   "rect": [
+    60.0,
+    338.2,
+    268.0,
+    517.7
+   ],
+   "position": "after",
+   "sha256": "eb23eac24e107491e8100499fc7d97d86b0762faaa2859c6c47062df7dd7636c"
+  },
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
+    {
+     "label": "3",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "D is the correct answer as nλ = dsinθ where n = 1 and d = 1/300. tanθ = 0.40m / 2.00m. A is not the correct answer as the wavelength is not 300sinθ B is not the correct answer as the wavelength is not 300sinθ C is not the correct answer as θ is not sin^{−1} (0.40/2.00)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    3,
+    3
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q4",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 4,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Current & charge",
+  "topicMachine": "Current & charge",
+  "topicSource": "verified",
+  "specArea": "DC Electricity — Current & charge",
+  "difficulty": "easy",
+  "difficultyNote": "derived vs base units",
+  "subtopic": "Current as charge flow",
+  "kinds": [
+   "recall"
+  ],
+  "stem": {
+   "lines": [
+    "Which of the following statements about physical quantities or units is correct?"
+   ],
+   "paraBreaks": [],
+   "figures": []
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "Current is a derived quantity."
+   },
+   {
+    "letter": "B",
+    "text": "Power is a derived quantity."
+   },
+   {
+    "letter": "C",
+    "text": "The coulomb is a base unit."
+   },
+   {
+    "letter": "D",
+    "text": "The volt is a base unit."
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "B",
+   "rows": [
+    {
+     "label": "4",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "B is the correct answer as power is a derived quantity A is not the correct answer as current is a base quantity C is not the correct answer as the coulomb is a derived unit D is not the correct answer as the volt is a derived unit",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    3,
+    3
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q5",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 5,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Pulse-echo techniques",
+  "topicMachine": "Pulse-echo techniques",
+  "topicSource": "verified",
+  "specArea": "Waves — Pulse-echo techniques",
+  "difficulty": "easy",
+  "difficultyNote": "coupling gel",
+  "subtopic": "Pulse-echo techniques",
+  "kinds": [
+   "recall"
+  ],
+  "stem": {
+   "lines": [
+    "Ultrasound has a number of different uses in medicine.",
+    "Which of the following is the main reason why ultrasound is not used to perform scans of",
+    "the chest and lungs?"
+   ],
+   "paraBreaks": [
+    1
+   ],
+   "figures": []
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "The air in the lungs causes most of the ultrasound to be reflected back."
+   },
+   {
+    "letter": "B",
+    "text": "The duration of the pulses of ultrasound limits the amount of detail that can be seen."
+   },
+   {
+    "letter": "C",
+    "text": "The wavelength of the ultrasound is too long."
+   },
+   {
+    "letter": "D",
+    "text": "Ultrasound can damage the lungs."
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "A",
+   "rows": [
+    {
+     "label": "5",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "A is the correct answer as a large change in density causes most of the ultrasound to reflect, so the ultrasound does not penetrate deeper into the body. B is not the correct answer as this does not affect whether ultrasound can enter the lungs C is not the correct answer as this does not affect whether ultrasound can enter the lungs D is not the correct answer as ultrasound is not considered to cause damage to the body.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    4,
+    4
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q6",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 6,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Resistance & components",
+  "topicMachine": "Resistance & components",
+  "topicSource": "verified",
+  "specArea": "DC Electricity — Resistance & components",
+  "difficulty": "easy",
+  "difficultyNote": "",
+  "subtopic": "Ohm's law & I-V characteristics",
+  "kinds": [
+   "graph"
+  ],
+  "stem": {
+   "lines": [
+    "Which electrical component has the current-potential difference graph shown?"
+   ],
+   "paraBreaks": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q6_f3.png",
+     "page": 4,
+     "rect": [
+      205.3,
+      276.2,
+      390.2,
+      424.4
+     ],
+     "position": "after",
+     "sha256": "c5b30d58a40cc5bd8d99aee8f74256dbfdf9a20bec6a735e74bd9b8b62b8c78b"
+    }
+   ]
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "diode"
+   },
+   {
+    "letter": "B",
+    "text": "filament lamp"
+   },
+   {
+    "letter": "C",
+    "text": "resistor"
+   },
+   {
+    "letter": "D",
+    "text": "thermistor"
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
+    {
+     "label": "6",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "D is the correct answer as it is the graph for a thermistor A is not the correct answer as it is not a graph for a diode B is not the correct answer as it is not a graph for a filament lamp C is not the correct answer as it is not a graph for a resistor",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    4,
+    4
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q7",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 7,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Resistance & components",
+  "topicMachine": "Current & charge",
+  "topicSource": "verified",
+  "specArea": "DC Electricity — Resistance & components",
+  "difficulty": "medium",
+  "difficultyNote": "metal cube R = rho x / x^2",
+  "subtopic": "Resistivity & conductivity",
+  "kinds": [
+   "calculation",
+   "graph"
+  ],
+  "stem": {
+   "lines": [
+    "A small metal cube, with sides of length x, is connected in a circuit. The current through",
+    "the cube, between opposite faces, is I and the potential difference across the cube is V.",
+    "Which of the following gives the resistivity of the metal?"
+   ],
+   "paraBreaks": [
+    2
+   ],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q7_options.png",
+   "page": 5,
+   "rect": [
+    60.0,
+    122.6,
+    124.1,
+    263.5
+   ],
+   "position": "after",
+   "sha256": "6e642b241816fe377d3f0e32b294e46c80b3e32952ebec00a255fcdb755d74f0"
+  },
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "A",
+   "rows": [
+    {
+     "label": "7",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "A is the correct answer as ρ = VA / Il, where A = x^{2} and l = x B is not the correct answer C is not the correct answer D is not the correct answer",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    5,
+    5
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q8",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 8,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Wave properties",
+  "topicMachine": "Wave properties",
+  "topicSource": "verified",
+  "specArea": "Waves — Wave properties",
+  "difficulty": "easy",
+  "difficultyNote": "",
+  "subtopic": "Longitudinal & transverse waves",
+  "kinds": [
+   "recall"
+  ],
+  "stem": {
+   "lines": [
+    "Which of the following statements about waves is correct?"
+   ],
+   "paraBreaks": [],
+   "figures": []
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "Both longitudinal and transverse waves can be polarised."
+   },
+   {
+    "letter": "B",
+    "text": "Neither longitudinal nor transverse waves can be polarised."
+   },
+   {
+    "letter": "C",
+    "text": "Only longitudinal waves can be polarised."
+   },
+   {
+    "letter": "D",
+    "text": "Only transverse waves can be polarised."
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
+    {
+     "label": "8",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "D is the correct answer as only transverse waves can be polarised A is not the correct answer as only transverse waves can be polarised B is not the correct answer as only transverse waves can be polarised C is not the correct answer as only transverse waves can be polarised",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    5,
+    5
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q9",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 9,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Current & charge",
+  "topicMachine": "Materials — solids",
+  "topicSource": "verified",
+  "specArea": "DC Electricity — Current & charge",
+  "difficulty": "medium",
+  "difficultyNote": "wires in series: same current/drift velocity",
+  "subtopic": "Drift velocity & number density",
+  "kinds": [
+   "recall"
+  ],
+  "stem": {
+   "lines": [
+    "Two copper wires are placed in series in a complete circuit. The electrons in the two",
+    "wires have different values of drift velocity.",
+    "Which of the following must be different for the two wires?"
+   ],
+   "paraBreaks": [
+    2
+   ],
+   "figures": []
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "charge carrier density"
+   },
+   {
+    "letter": "B",
+    "text": "cross-sectional area"
+   },
+   {
+    "letter": "C",
+    "text": "current"
+   },
+   {
+    "letter": "D",
+    "text": "length"
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "B",
+   "rows": [
+    {
+     "label": "9",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "B is the correct answer as v α 1/A when I, n and q are the same. A is not the correct answer as both wires have the same charge carrier density as they are both made from copper. C is not the correct answer as both wires have the same current as they are in series D is not the correct answer as the length of the wire is not related to drift velocity",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    6,
+    6
+   ],
+   "msPages": [
+    7
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q10",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 10,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Circuits, emf & internal resistance",
+  "topicMachine": "Circuits, emf & internal resistance",
+  "topicSource": "verified",
+  "specArea": "DC Electricity — Circuits, emf & internal resistance",
+  "difficulty": "medium",
+  "difficultyNote": "",
+  "subtopic": "Potential dividers",
+  "kinds": [
+   "graph"
+  ],
+  "stem": {
+   "lines": [
+    "The circuit shows a potential divider, including a battery of negligible internal resistance",
+    "and a light dependent resistor (LDR). The potential difference (p.d.) across the fixed",
+    "resistor is measured using a voltmeter.",
+    "Which of the following statements about this circuit is correct?"
+   ],
+   "paraBreaks": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q10_f5.png",
+     "page": 6,
+     "rect": [
+      179.7,
+      301.8,
+      415.6,
+      512.9
+     ],
+     "position": "before",
+     "afterLine": 3,
+     "sha256": "65998a527c121a7d3d6109d3767a32c9995873d98fb36cf007e8ac951c8f23da"
+    }
+   ]
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "If the resistance of the LDR halves, the voltmeter reading halves."
+   },
+   {
+    "letter": "B",
+    "text": "Increasing the light intensity would decrease the voltmeter reading."
+   },
+   {
+    "letter": "C",
+    "text": "Increasing the light intensity would have no effect on the voltmeter reading."
+   },
+   {
+    "letter": "D",
+    "text": "The voltmeter reading added to the p.d. across the LDR will always be 12.0 V."
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
+    {
+     "label": "10",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "D is the correct answer as the sum of the e.m.f.s is equal to the sum of the p.d.s in the circuit. A is not the correct answer as if the resistance of the LDR halved the voltmeter reading would increase. B is not the correct answer as increasing the light intensity would increase the voltmeter reading (as the LDR would have a lower resistance) C is not the correct answer as increasing the light intensity would increase the voltmeter reading (as the LDR would have a lower resistance)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    6,
+    6
+   ],
+   "msPages": [
+    7
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q11",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 11,
+  "type": "written",
+  "totalMarks": 4,
+  "topic": "Refraction & total internal reflection",
+  "topicMachine": "Refraction & total internal reflection",
+  "topicSource": "verified",
+  "specArea": "Waves — Refraction",
+  "difficulty": "medium",
+  "difficultyNote": "glass in water + critical angle",
+  "subtopic": "Refractive index & Snell's law",
+  "kinds": [
+   "calculation"
+  ],
+  "stem": {
+   "lines": [
+    "A block of glass is submerged in a container of water. A ray of light travelling in the",
+    "water is directed towards the glass surface as shown.",
+    "refractive index of water = 1.33",
+    "refractive index of glass = 1.52"
+   ],
+   "paraBreaks": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q11_f6.png",
+     "page": 8,
+     "rect": [
+      153.1,
+      157.4,
+      442.2,
+      330.3
+     ],
+     "position": "before",
+     "afterLine": 2,
+     "sha256": "c8a85c606023f50f2f4d4eb2b5db58ede9fabab3da76b8eeb8836b38ae3aa10b"
+    }
+   ]
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 2,
+    "qwc": false,
+    "lines": [
+     "Calculate the angle of refraction within the glass block when θ = 43.0°.",
+     "Angle of refraction ="
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "11(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": 2,
+    "qwc": false,
+    "lines": [
+     "Determine the critical angle for light at a glass-water boundary.",
+     "Critical angle ="
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "11(b)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 4,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "11(a)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Use of n_{1}sinθ_{1} = n_{2}sinθ_{2} with both 1.33 and 1.52 seen",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "angle of refraction = 37° Example of calculation n_{1}sinθ_{1} = n_{2}sinθ_{2} 1.33 sin (43°) = 1.52 sin r r = 36.6°",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      8
+     ]
+    },
+    {
+     "label": "11(b)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Use of sin C = 1/n",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "critical angle = 61°",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "OR Use of sin C = 1 / 1.14 (if ratio calculated in (a))",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "critical angle = 61° Example of calculation sin C = 1/n C = sin^{-1} (1.33/1.52) = 61.0°",
+       "marks": 1,
+       "guidance": [
+        "(Allow an ecf of n_{1}/ n_{2} ratio from (a))"
+       ],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      8
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    8,
+    8
+   ],
+   "msPages": [
+    8
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q12",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 12,
+  "type": "written",
+  "totalMarks": 6,
+  "topic": "Circuits, emf & internal resistance",
+  "topicMachine": "Circuits, emf & internal resistance",
+  "topicSource": "verified",
+  "specArea": "DC Electricity — Circuits, emf & internal resistance",
+  "difficulty": "medium",
+  "difficultyNote": "voltmeter resistance loading",
+  "subtopic": "Series & parallel networks",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
+  "stem": {
+   "lines": [
+    "A student is given the circuit diagram shown."
+   ],
+   "paraBreaks": [],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 2,
+    "qwc": false,
+    "lines": [
+     "Calculate a value for the voltmeter reading.",
+     "Voltmeter reading ="
+    ],
+    "paraBreaks": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q12_f7.png",
+      "page": 9,
+      "rect": [
+       159.2,
+       83.1,
+       436.1,
+       259.4
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "02ea06f71f4f66ae2445adb32aaaf9d428c611d8d1ff45a8017faa86319faa09"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "12(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": 4,
+    "qwc": false,
+    "lines": [
+     "The student sets up the circuit and observes that the reading on the voltmeter is lower",
+     "than the value calculated in (a).",
+     "Explain two reasons for the lower voltmeter reading."
+    ],
+    "paraBreaks": [
+     2
+    ],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "12(b)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 6,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "12(a)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Uses ratio of resistances to p.d.s",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "V/OR = 1.2 V",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of R = V/I",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "V = 1.2 V Example of calculation 55 kΩ / 12 kΩ+55 kΩ V = ( | ) × 1.5V = 1.23 V",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      9
+     ]
+    },
+    {
+     "label": "12(b)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "1 mark for each correct reason | (1)(1) 1 mark for each explanation | (1)(1) Reason | Explanation Cell has (internal) resistance Terminal/cell p.d. is lower Or lost volts Resistance in wires/connections Wires/connections have p.d. across them too. Voltmeter has a “low” | Resistance of parallel resistance | combination would be less than Or voltmeter draws current | 55 kΩ (so p.d. would be lower)",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      9
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    9,
+    9
+   ],
+   "msPages": [
+    9
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q13",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 13,
+  "type": "written",
+  "totalMarks": 9,
+  "topic": "Superposition & standing waves",
+  "topicMachine": "Wave properties",
+  "topicSource": "verified",
+  "specArea": "Waves — Superposition",
+  "difficulty": "hard",
+  "difficultyNote": "active noise reduction",
+  "subtopic": "Interference & path difference",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
+  "stem": {
+   "lines": [
+    "Active Noise Reduction (ANR) is a system used to reduce unwanted noise. In ANR a",
+    "second sound wave is produced that cancels the first. ANR is used in aircraft to reduce",
+    "the noise heard from the engine."
+   ],
+   "paraBreaks": [],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 3,
+    "qwc": false,
+    "lines": [
+     "On a particular flight, the noise from the engine has a frequency of 0.85 kHz.",
+     "The graph shows a possible second wave.",
+     "Determine whether this wave could be suitable to cancel the noise from the engine.",
+     "speed of sound in air = 340 m s^{−1}"
+    ],
+    "paraBreaks": [
+     3
+    ],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q13_f8.png",
+      "page": 10,
+      "rect": [
+       83.2,
+       153.2,
+       504.0,
+       337.4
+      ],
+      "position": "before",
+      "afterLine": 2,
+      "sha256": "aef85d51090b3731cf3374a72ab11339ee17c63f1705d79fb5e58d86848f40df"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "13(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": 6,
+    "qwc": true,
+    "lines": [
+     "For a particular passenger in an aircraft, the noise from the engine travels as a wave",
+     "towards the passenger from the front. An ANR system creates a second sound wave",
+     "that is directed towards the passenger from the side, as shown.",
+     "Explain how this can lead to the sound being cancelled for one ear but louder for the",
+     "other ear."
+    ],
+    "paraBreaks": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q13_f9.png",
+      "page": 11,
+      "rect": [
+       367.1,
+       111.1,
+       454.4,
+       210.7
+      ],
+      "position": "before",
+      "afterLine": 3,
+      "sha256": "21a172ff1a5a8dfe8d99d1f16d0fd6b6448bb8d4b920e61193075647d049b304"
+     },
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q13_f10.png",
+      "page": 11,
+      "rect": [
+       140.8,
+       130.6,
+       218.9,
+       153.9
+      ],
+      "position": "before",
+      "afterLine": 3,
+      "sha256": "1cbb50662bb66d03e8ee90562241622c6a296f358658610811766038ac8b55ca"
+     },
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q13_f11.png",
+      "page": 11,
+      "rect": [
+       140.4,
+       222.0,
+       452.5,
+       314.5
+      ],
+      "position": "before",
+      "afterLine": 3,
+      "sha256": "b30eeea8b700d796364dca186e0c505c6257ef11c5bc1fa3d15110d49e5473b7"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "13(b)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 9,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "13(a)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of v = fλ",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "λ = 0.40 (m)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Wave is suitable",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "OR Use of v = fλ",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "f = 850 (Hz) / 0.85 (kHz)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Wave is suitable",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "OR Use of v = fλ",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "v = 340 (m/s)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Wave is suitable Example of calculation v = fλ 340 m s^{-1} = 850 Hz × λ λ = 0.40 m",
+       "marks": 1,
+       "guidance": [
+        "(MP3 by any method is dependent upon awarding both MP1 and MP2)"
+       ],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      10
+     ]
+    },
+    {
+     "label": "13(b)",
+     "marks": 6,
+     "markingPoints": [
+      {
+       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded IC points for indicative content. / IC mark Max linkage mark | Max final mark 6/5 4 / 3 2/2 | 6/5 4/3 3 / 2 1/1 | 4/3 2/1 2 / 1 0/0 | 2/1 0 0 / The following table shows how the marks should be awarded for structure and 0 | 0 lines of reasoning. Number of marks awarded for structure of answer and sustained line of reasoning Answer shows a coherent and logical structure with linkages and fully sustained lines of reasoning | 2 demonstrated throughout Answer is partially structured with some linkages | 1 and lines of reasoning Answer has no linkages between points and is | 0 unstructured Indicative content",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• | Sound (from ANR) has to diffract to reach the furthest/right ear",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• | (Sound) cancelled when destructive interference takes place",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• | (Sound) louder when constructive interference takes place",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• | Destructive interference is where waves are in antiphase",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• | Constructive interference is where waves are in phase",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• | When distance between the ears is half a wavelength Or distance between the ears is approximately 20cm. (For IC1, do not allow “noise from engine diffracts to reach the right ear”) (For IC2 to IC5, interference or superposition are accepted) (For IC2 and IC3 accept correct reference to minimum/maximum amplitude) (For IC4 and IC5, accept answers in terms of path difference. However, path difference must be in terms of λ and phase difference in terms of π or °) Linkage mark 1 – needs at least 2 from IC1-IC3 to consider this. Linkage mark 2 – needs at least 2 from IC4-IC6 to consider this.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      11
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    10,
+    11
+   ],
+   "msPages": [
+    10,
+    11
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q14",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 14,
+  "type": "written",
+  "totalMarks": 9,
+  "topic": "Photon model & photoelectricity",
+  "topicMachine": "Work, energy & power",
+  "topicSource": "verified",
+  "specArea": "Particle nature of light — Photon model",
+  "difficulty": "hard",
+  "difficultyNote": "work functions table + classical estimate",
+  "subtopic": "Photoelectric equation & work function",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
+  "stem": {
+   "lines": [
+    "The work functions of four metals are shown in the table."
+   ],
+   "paraBreaks": [],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 1,
+    "qwc": false,
+    "lines": [
+     "State what is meant by work function."
+    ],
+    "paraBreaks": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q14_f12.png",
+      "page": 12,
+      "rect": [
+       141.1,
+       89.3,
+       454.1,
+       190.7
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "2e6048ac28ba92deb307cb0006e9d3bfb22dd16c558cbc8cfe96ccdcb8a117ef"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "14(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": 3,
+    "qwc": false,
+    "lines": [
+     "When light with a frequency of 6.32 × 10^{15} Hz is incident on a metal, photoelectrons",
+     "are released with a maximum kinetic energy of 3.60 × 10^{−18} J.",
+     "Determine which of the four metals the light is incident on."
+    ],
+    "paraBreaks": [
+     2
+    ],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "14(b)"
+    ]
+   },
+   {
+    "label": "c",
+    "marks": null,
+    "qwc": false,
+    "lines": [
+     "Ultraviolet radiation is incident on a potassium plate. If the radiation behaved as a",
+     "wave, there would be a time delay before electrons were emitted from the plate."
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [
+     {
+      "label": "i",
+      "marks": 3,
+      "qwc": false,
+      "lines": [
+       "Calculate the time taken for a potassium atom to absorb enough energy to release",
+       "an electron.",
+       "intensity of ultraviolet radiation = 38.0 mW m^{−2}",
+       "area over which a potassium atom absorbs energy = 8.10 × 10^{−20} m^{2}",
+       "Time taken ="
+      ],
+      "paraBreaks": [
+       2,
+       3
+      ],
+      "figures": []
+     },
+     {
+      "label": "ii",
+      "marks": 2,
+      "qwc": false,
+      "lines": [
+       "In practice, electrons are emitted from the plate as soon as the ultraviolet radiation",
+       "is incident on the plate.",
+       "Explain how this provides evidence for the particle nature of",
+       "electromagnetic radiation."
+      ],
+      "paraBreaks": [
+       2
+      ],
+      "figures": []
+     }
+    ],
+    "msLabels": [
+     "14(c)(i)",
+     "14(c)(ii)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 9,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "14(a)",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "Minimum energy required to release a(n) (photo)electron (from the surface of a metal)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      12
+     ]
+    },
+    {
+     "label": "14(b)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of E = hf",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of hf = Φ + ½ mv2/max",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Φ = 5.90 ×10^{−19} (J) so metal is magnesium Example of calculation E = hf = (6.63 × 10^{−34} Js) × (6.32 × 10^{15} Hz) = 4.19 × 10^{−18} J hf − ½ mv^{2}_{max} = 4.19 × 10^{−18} J – 3.60 × 10^{−18} J = 5.90 × 10^{−19} J so metal used is magnesium.",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      12
+     ]
+    },
+    {
+     "label": "14(c)(i)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of I = P/A",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of P = W/t with W = 3.62 × 10^{-19} (J)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "t = 118 s Example of calculation I = P/A, (38.0 × 10^{-3} Wm^{-2}) × (8.10 × 10^{-20} m^{2}) = 3.08 × 10^{-21} W. t = W/P, (3.62 × 10^{-19} J ) / (3.08 × 10^{-21} W) = 118 seconds.",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      12
+     ]
+    },
+    {
+     "label": "14(c)(ii)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "One photon releases one electron",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Photons transfer all of their energy to the electrons Or Photons are packets/quanta of energy",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      12
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    12,
+    13
+   ],
+   "msPages": [
+    12
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q15",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 15,
+  "type": "written",
+  "totalMarks": 8,
+  "topic": "Atomic spectra & energy levels",
+  "topicMachine": "Work, energy & power",
+  "topicSource": "verified",
+  "specArea": "Particle nature of light — Spectra & energy levels",
+  "difficulty": "hard",
+  "difficultyNote": "Bohr model energy + radius",
+  "subtopic": "Energy levels & transitions",
+  "kinds": [
+   "calculation"
+  ],
+  "stem": {
+   "lines": [
+    "Niels Bohr developed an early model of the atom where electrons could only exist in",
+    "fixed orbits around a nucleus.",
+    "When an atom is ionised, an electron moves from its orbit around the nucleus to be",
+    "free of the atom. Bohr derived an expression for the ionisation energy E, in joules, for a",
+    "hydrogen atom:",
+    "(e^{2}/kh)^{2} × m/8",
+    "where",
+    "m = mass of electron",
+    "e = charge of electron",
+    "k = 8.85 × 10^{−12} C V^{−1} m^{−1}",
+    "h = Planck constant"
+   ],
+   "paraBreaks": [
+    2,
+    7
+   ],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 3,
+    "qwc": false,
+    "lines": [
+     "Calculate E for a hydrogen atom, in eV.",
+     "E = eV"
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "15(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": 5,
+    "qwc": false,
+    "lines": [
+     "The Bohr model can also be used to predict an approximate radius for an atom.",
+     "The equation for the radius r of the hydrogen atom is:",
+     "r = h^{2}k/πme^{2}",
+     "where",
+     "m = mass of electron",
+     "A student suggests that, for a speed of 1.4 × 10^{7} m s^{−1}, neutrons would have a",
+     "wavelength similar to the radius of a hydrogen atom.",
+     "Determine whether the student is correct.",
+     "mass of neutron = 1.67 × 10^{−27} kg"
+    ],
+    "paraBreaks": [
+     4,
+     5,
+     7,
+     8
+    ],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "15(b)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 8,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "15(a)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Substitutes values into E = ( e^{2} / kK )^{2} (m/8) Converts J into eV",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "13.5eV or 13.6 eV Example of calculation (1.60 ×10^{−19}C)^{4} (9.11 ×10^{−31} kg) E = = (8.85 ×10^{−12} Fm^{−1})^{2} (6.63 ×10^{−34} Js)^{2} × 8 E = 2.17 × 10^{-18} J (2.17 × 10^{-18} J) / (1.60 × 10^{-19} J eV^{-1}) = 13.56eV",
+       "marks": 1,
+       "guidance": [
+        "(MP3 is dependent upon correct working being shown)"
+       ],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      13
+     ]
+    },
+    {
+     "label": "15(b)",
+     "marks": 5,
+     "markingPoints": [
+      {
+       "text": "h^{2}k Substitutes values into r = ππe_{2}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "r = 5.3 × 10^{−11} (m)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of λ = h/p",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "λ = 2.8 × 10^{−14} (m) (for neutron)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "neutron wavelength not similar to size of atom radius, so student is incorrect (MP5 is dependent upon awarding all of MP1-4 and there needs to be some comparison of the two values) (allow MP1 and/or MP3 for candidates who substitute the incorrect mass into the equation e.g. mass of neutron where it should be mass of electron in MP1) Example of calculation h^{2}K | (6.63 ×10−34 Js)^{2}(8.85 ×10−12) r = ππe^{2} = π (9.11 ×10−31 kg)(1.60 ×10−19 C)^{2} r = 5.31 × 10^{-11} m For neutron, λ = h/p = (6.63 × 10^{-34} Js) / (1.67 × 10^{-27} kg) (1.4 × 10^{7} m s^{-1}) = 2.84 × 10^{−14} m",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      13
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    14,
+    15
+   ],
+   "msPages": [
+    13
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q16",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 16,
+  "type": "written",
+  "totalMarks": 9,
+  "topic": "Refraction & total internal reflection",
+  "topicMachine": "Refraction & total internal reflection",
+  "topicSource": "verified",
+  "specArea": "Waves — Refraction",
+  "difficulty": "hard",
+  "difficultyNote": "sound speed varies with depth",
+  "subtopic": "Refractive index & Snell's law",
+  "kinds": [
+   "explain",
+   "calculation"
+  ],
+  "stem": {
+   "lines": [
+    "The speed of sound in sea water varies with depth as shown in diagram A.",
+    "Diagram A",
+    "Sound produced at a depth of 900 m initially travels towards the water surface. As the",
+    "sound approaches a depth of 700 m it changes direction and follows the path shown to the",
+    "point P in diagram B.",
+    "Diagram B"
+   ],
+   "paraBreaks": [
+    2
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q16_f13.png",
+     "page": 16,
+     "rect": [
+      50.0,
+      80.0,
+      540.0,
+      294.0
+     ],
+     "position": "before",
+     "afterLine": 1,
+     "sha256": "9f1ede06fb5c089967529a4983c063bb3cfac5184f625dbb7721caf7325af38d"
+    },
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q16_f14.png",
+     "page": 16,
+     "rect": [
+      114.7,
+      377.0,
+      480.8,
+      528.2
+     ],
+     "position": "before",
+     "afterLine": 5,
+     "sha256": "e241ca0549335d5869e32abff9684e4628b2c028ef9929d1fe02851126c0ee89"
+    }
+   ]
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 5,
+    "qwc": false,
+    "lines": [
+     "Explain why the sound follows the path shown in diagram B.",
+     "Your answer should refer to refraction and diagram A."
+    ],
+    "paraBreaks": [
+     1
+    ],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "16(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": 2,
+    "qwc": false,
+    "lines": [
+     "Sound that travels in a straight line from the source to point P takes longer to arrive",
+     "than sound that travels along the path shown in diagram B.",
+     "Suggest why."
+    ],
+    "paraBreaks": [
+     2
+    ],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "16(b)"
+    ]
+   },
+   {
+    "label": "c",
+    "marks": 2,
+    "qwc": false,
+    "lines": [
+     "Suggest two factors that might cause the speed of sound to vary with the depth of",
+     "the sea."
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "16(c)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 9,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "16(a)",
+     "marks": 5,
+     "markingPoints": [
+      {
+       "text": "Idea that when waves rise from 900 m depth they speed up Or indication that speed at 700m is greater than at 900m",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Curving is due to the change in speed being gradual Or not a sudden change in direction as there is no sudden change in speed.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Waves are refracted away from the normal",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Angle of incidence reaches/exceeds the critical angle (at 700m) Or angle of refraction becomes 90° (at 700m)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(At 700 m, total internal) reflection takes place (allow TIR)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      14
+     ]
+    },
+    {
+     "label": "16(b)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Path in diagram B is a longer (distance) Or straight line path is a shorter (distance)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Sound waves travel faster on path in diagram B Or sound waves travel slower on straight line path Or sound waves travel faster at 700m than at 900m",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      14
+     ]
+    },
+    {
+     "label": "16(c)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Any two from: (Change in) temperature in the sea",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(Change in) pressure in the sea",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(Change in) density/salinity of the sea",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      14
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    16,
+    17
+   ],
+   "msPages": [
+    14
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q17",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 17,
+  "type": "written",
+  "totalMarks": 13,
+  "topic": "Superposition & standing waves",
+  "topicMachine": "Superposition & standing waves",
+  "topicSource": "verified",
+  "specArea": "Waves — Superposition",
+  "difficulty": "hard",
+  "difficultyNote": "string frequency vs tension",
+  "subtopic": "Standing waves & harmonics",
+  "kinds": [
+   "explain",
+   "calculation",
+   "practical"
+  ],
+  "stem": {
+   "lines": [
+    "A student investigated how the frequency of vibration of a string varies with the tension",
+    "in the string. The student connected masses to one end of the string and attached the",
+    "other end to a vibrator as shown.",
+    "A signal generator was connected to the vibrator. The signal generator was adjusted until",
+    "a stationary wave was produced on the string. The stationary wave had nodes at both",
+    "ends of the vibrating length of the string, L, and an antinode in the middle."
+   ],
+   "paraBreaks": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q17_f15.png",
+     "page": 19,
+     "rect": [
+      86.0,
+      111.3,
+      509.3,
+      302.0
+     ],
+     "position": "before",
+     "afterLine": 3,
+     "credit": "(Source: http://www.schoolphysics.co.uk/age16-19/Sound/text/Vibrating_strings/index.html)",
+     "sha256": "1a258bdba57e972cb69140e2697797377ef83a7fe3da63347e92cc7c16b3551a"
+    }
+   ]
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 3,
+    "qwc": false,
+    "lines": [
+     "Explain how nodes and antinodes are created on a string."
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "17(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": 5,
+    "qwc": false,
+    "lines": [
+     "The student changed the weight W applied to the string and adjusted the frequency f",
+     "of the signal generator until the same stationary wave was set up on the string.",
+     "The student plotted a graph of f^{2} against W.",
+     "Explain why the graph was a straight line through the origin."
+    ],
+    "paraBreaks": [
+     2,
+     3
+    ],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "17(b)"
+    ]
+   },
+   {
+    "label": "c",
+    "marks": 2,
+    "qwc": false,
+    "lines": [
+     "Describe a method that can be used to confirm that the frequency value stated on the",
+     "signal generator is correct."
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "17(c)"
+    ]
+   },
+   {
+    "label": "d",
+    "marks": 3,
+    "qwc": false,
+    "lines": [
+     "When W is 80.0 N, f is 659 Hz.",
+     "Calculate the mass per unit length of the string.",
+     "length L = 0.328 m",
+     "Mass per unit length ="
+    ],
+    "paraBreaks": [
+     1,
+     2
+    ],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "17(d)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 13,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "17(a)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "(Two) waves travelling in opposite directions Or wave meeting its reflection",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Nodes are points of zero/minimum amplitude and antinodes are points of maximum amplitude",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Nodes linked to destructive interference and antinodes linked to constructive interference",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      15
+     ]
+    },
+    {
+     "label": "17(b)",
+     "marks": 5,
+     "markingPoints": [
+      {
+       "text": "Equates v = fλ and v = √(T/μ)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Rearranges to give f ^{2} = T / μλ^{2} Orf 2 = μ(2L)T _{2} Replaces T with W in equation",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Where μ and λ are constants Or where μ and L are constants",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "f ^{2} α W Or no “c” in “y=mx +c” Or y-intercept is 0 Or in the format y = mx (Award MP4 if stated that 1 / μλ^{2} = constant or equivalent in terms of l)",
+       "marks": 1,
+       "guidance": [
+        "(MP5 is dependent on some correct working leading to an equation)"
+       ],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      15
+     ]
+    },
+    {
+     "label": "17(c)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "(Connect signal generator to) cathode ray oscilloscope",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Or record movement of the string with a video camera (Measure time period T and) calculate f = 1/T",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      15
+     ]
+    },
+    {
+     "label": "17(d)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of v = √(T/μ)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Identifies that λ = 2L",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "μ = 4.3 × 10^{−4} kg m^{−1} Example of calculation fλ = √(T/μ), 659Hz× (2 × 0.328 m) = √(80.0 N / μ ), μ = 4.3 × 10^{−4} kg m^{−1}",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      15
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    19,
+    21
+   ],
+   "msPages": [
+    15
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2020-oct-Q18",
+  "session": "October 2020",
+  "sessionKey": "wph12-2020-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2020,
+  "series": "October",
+  "paperCode": "WPH12/01",
+  "number": 18,
+  "type": "written",
+  "totalMarks": 12,
+  "topic": "Circuits, emf & internal resistance",
+  "topicMachine": "Resistance & components",
+  "topicSource": "verified",
+  "specArea": "DC Electricity — Circuits, emf & internal resistance",
+  "difficulty": "hard",
+  "difficultyNote": "four resistors, then filament lamps",
+  "subtopic": "Electrical power & energy",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
+  "stem": {
+   "lines": [
+    "Four identical resistors, A, B, C and D, are placed in a circuit as shown."
+   ],
+   "paraBreaks": [],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 6,
+    "qwc": false,
+    "lines": [
+     "Determine the power dissipated in each of the resistors.",
+     "resistance of each resistor = 2.0 Ω"
+    ],
+    "paraBreaks": [
+     1
+    ],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q18_f16.png",
+      "page": 22,
+      "rect": [
+       157.1,
+       83.1,
+       438.2,
+       308.5
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "4e0d4e4178219174ca39afd00b68c8027cccf3df1b8ae7ffbc2b75de16805abc"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "18(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": 2,
+    "qwc": false,
+    "lines": [
+     "Explain, without further calculation, what would happen to the power dissipated by",
+     "resistor A if resistor D were disconnected from the circuit."
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "18(b)"
+    ]
+   },
+   {
+    "label": "c",
+    "marks": 4,
+    "qwc": false,
+    "lines": [
+     "If the resistors in the circuit used in (a) were replaced with filament lamps, the",
+     "resistance of each lamp would be different depending on the potential difference",
+     "across it.",
+     "Explain, in terms of particles, why the resistance of a filament lamp increases as the",
+     "potential difference across the filament increases."
+    ],
+    "paraBreaks": [
+     3
+    ],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "18(c)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 12,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "18(a)",
+     "marks": 6,
+     "markingPoints": [
+      {
+       "text": "Use of resistors in parallel formula",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Resistance of parallel section of circuit calculated as 1.33Ω",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Total circuit resistance = 2Ω + their parallel resistance Or Use of ratio of resistance:p.d.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of I = V/R to calculate total circuit current (3A) Or Use of I = V/R to calculate p.d. across resistor A (6V)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of P = VI, P = V^{2}/R or P = I^{2}R",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "A = 18W, B = 2W, C = 2W, D = 8W Example of calculation _{R}1/p = 1 / R_{1} + _{R}^{1}_{2} (for parallel combination) _{RR}^{1} = 1/2+ 1/4 R_{p} = 1.33 Ω Total resistance in circuit = (1.33 + 2.00) = 3.33 Ω I = V/R (for whole circuit ) = 10.0 V / 3.33 Ω = 3.00 A For resistor A, P = I^{2}R = (3.00 A)^{2} × 2.00 Ω = 18 W Current through D = 2/3 (3.00 A) = 2.00 A For D, P = I^{2}R = (2.00 A)^{2} × 2.00 Ω = 8 W For B and C, P = I^{2}R = (1.00 A)^{2} × 2.00 Ω = 2 W",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      16
+     ]
+    },
+    {
+     "label": "18(b)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "(With resistor D removed there is) lower circuit current Or (with resistor D removed there is) lower p.d. across A",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Seeing an appropriate power equation to support the conclusion that power would be less in A",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      16
+     ]
+    },
+    {
+     "label": "18(c)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "As p.d increases, current increases",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(As current increases,) temperature increases (allow “heats up”)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Atoms/ions/lattice have greater vibrations/KE",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Increased rate of collisions between electrons and atoms/ions",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      16
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    22,
+    23
+   ],
+   "msPages": [
+    16
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2020-oct/qp.pdf",
+    "ms": "IAL/physics/U2/2020-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "ebced568e5b3b8bfa6bcdb29d4733fffbe68219c2978062d403736fe714f5184",
+    "ms": "f1f3e9f2db775d7b7c32ee70ddc162286bdd874bfcdb306a025d79a6946183b7"
+   }
+  }
+ }
+]

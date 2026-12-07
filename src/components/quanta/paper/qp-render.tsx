@@ -17,7 +17,7 @@ import {
   LH, BODY, OPT_LETTER_X, OPT_TEXT_X, OPT_BOX_X, OPT_PITCH, ROW, TOP_FIRST, LIMIT,
   STRIP_BAND, BAR_H, BAR_Y, RULE_X0, RULE_X1, CREDIT_RISE, CREDIT_RIGHT,
   BARS_Y, BARS_H, BARS_DIGIT_BASE, BARS_DIGIT_SIZE, COVER_BARS_Y, COVER_BARS_H,
-  COVER_DIGIT_BASE, COVER_DIGIT_SIZE, PUB_CODE, paperCode, c39Runs,
+  COVER_DIGIT_BASE, COVER_DIGIT_SIZE, PUB_CODE, c39Runs,
   INK, FRAME_C, STRIP_C, RULE_C, BOXFILL, BLACK, LATTICE_C,
   ACCENT, ACCENT_SOFT, CHIP_FILL, LINE_SOFT, MUTED_C,
   COVER_INSTR, COVER_ADVICE, coverInfoRows, minutesLabel,
@@ -25,6 +25,7 @@ import {
   DOT_ADV, BODY_BASELINE, baselineOffset, baselineZero,
   CARLITO_METRICS,
 } from "@/lib/paper-layout";
+import { pubCodeOf, pageCodeOf } from "@/lib/paper-meta";
 import { coverRuns, sanitize, tokenizeBold, type Run } from "@/lib/paper-text";
 import type { PaperMeta } from "@/lib/paper-meta";
 import { PAPER_ACCENTS, type PaperFontFace, type PaperSettings } from "@/lib/paper-settings";
@@ -205,8 +206,9 @@ if (typeof document !== "undefined" && typeof (document as any).fonts?.ready?.th
  *  bare rows carry floor((DOT_X1−DOT_X0)/2.1) period glyphs at a 2.1pt pitch;
  *  label rows put label + unit ON the row baseline with dots only BETWEEN them
  *  (engine: drawDots(lx+lw+2.6, …)) — the line never runs through the text.
- *  Both labels are right-anchored at RIGHT−70, which equals the engine's
- *  lx+lw for every label in the bank (the max(b.x+16,…) branch never wins). */
+ *  Both labels are right-anchored at RIGHT−60.9 (the real booklets end every
+ *  result label at 449.3), which equals the engine's lx+lw for every label in
+ *  the bank (the max(b.x+16,…) branch never wins). */
 function AnswerRows({ labels, extra, padTop }: { labels: Array<{ label: string; unit: string }>; extra: number; padTop: number }) {
   const face = useContext(BodyFaceCtx);
   const total = labels.length + extra;
@@ -232,12 +234,12 @@ function AnswerRows({ labels, extra, padTop }: { labels: Array<{ label: string; 
       {rows.map((r, i) => {
         if (r.label) {
           const uw = r.label.unit ? unitWidth(r.label.unit, face) : 0;
-          const dots = Math.floor((DOT_X1 - (r.label.unit ? uw + 5 : 0) - (RIGHT - 70 + 2.6)) / DOT_ADV);
+          const dots = Math.floor((DOT_X1 - (r.label.unit ? uw + 5 : 0) - (RIGHT - 60.9 + 2.6)) / DOT_ADV);
           return (
             <div key={i} style={{ position: "relative", height: `${ROW}pt` }}>
               <div
                 style={{
-                  ...PP_SERIF, position: "absolute", right: `${DOT_X1 - (RIGHT - 70)}pt`,
+                  ...PP_SERIF, position: "absolute", right: `${DOT_X1 - (RIGHT - 60.9)}pt`,
                   top: `${-baselineZero(BODY)}pt`, fontSize: `${BODY}pt`, lineHeight: 0, whiteSpace: "nowrap",
                 }}
               >
@@ -245,7 +247,7 @@ function AnswerRows({ labels, extra, padTop }: { labels: Array<{ label: string; 
               </div>
               <span
                 style={{
-                  ...dotsStyle, left: `${RIGHT - 70 + 2.6 - DOT_X0}pt`,
+                  ...dotsStyle, left: `${RIGHT - 60.9 + 2.6 - DOT_X0}pt`,
                   right: r.label.unit ? `${uw + 5}pt` : 0, top: `${-baselineZero(5.4)}pt`,
                 }}
               >
@@ -285,9 +287,13 @@ export function BlockContent({ b }: { b: Block }) {
         </div>
       );
     case "instr":
+      // engine: h = 4 (pad above) + lines*14 + 14.2 (tail to the next baseline,
+      // the measured 28.2pt rhythm into Q1) — the pad-bottom carries that tail so
+      // the measured height (the live paper paginates on measured heights)
+      // equals the engine's planned h exactly. Real block: LEFT at 44.8, bold.
       return (
-        <div style={{ ...PP_SERIF, fontSize: "12pt", textAlign: "center" }}>
-          <div style={{ maxWidth: "508pt", margin: "0 auto", lineHeight: "14pt", paddingTop: "4pt", transform: `translateY(${-BODY_BASELINE}pt)` }}>
+        <div style={{ ...PP_SERIF, fontSize: "12pt", fontWeight: 700 }}>
+          <div style={{ marginLeft: "44.8pt", width: "508pt", lineHeight: "14pt", paddingTop: "4pt", paddingBottom: "14.2pt", transform: `translateY(${-BODY_BASELINE}pt)` }}>
             <Runs words={b.words} />
           </div>
         </div>
@@ -338,15 +344,16 @@ export function BlockContent({ b }: { b: Block }) {
         </div>
       );
     case "opts":
-      // engine: option k baseline at blockTop+19+k·OPT_PITCH; box [yy−9.1, yy−0.3]
+      // engine: option k baseline at blockTop+17+k·OPT_PITCH (stem +31, real
+      // median); box [yy−9.1, yy−0.3]
       return (
-        <div style={{ ...PP_SERIF, fontSize: "12pt", paddingTop: "19pt" }}>
+        <div style={{ ...PP_SERIF, fontSize: "12pt", paddingTop: "17pt" }}>
           {b.options.map((o, i) => (
             <div key={i} style={{ position: "relative", lineHeight: `${OPT_PITCH}pt`, minHeight: `${OPT_PITCH}pt` }}>
               <span
                 style={{
                   position: "absolute", left: `${OPT_BOX_X}pt`, top: "-9.1pt",
-                  width: "8.8pt", height: "8.8pt", background: BOXFILL, border: `0.8pt solid ${BLACK}`,
+                  width: "8.8pt", height: "8.8pt", background: BOXFILL, border: `0.5pt solid ${BLACK}`,
                 }}
               />
               <span style={{ position: "absolute", left: `${OPT_LETTER_X}pt`, top: `${-baselineZero(BODY)}pt`, lineHeight: 0, fontWeight: 700 }}>{o.letter}</span>
@@ -503,7 +510,7 @@ function StripFurniture({ even }: { even: boolean }) {
 /** full booklet furniture on one question page (decorateQPPage). chrome=false
  *  (Paper studio) strips the scanner furniture — a clean page keeps only the
  *  frame, the page number and Turn over, matching the engine. */
-export function QPPageChrome({ pageNum, totalPages, isFormula, optRows, chrome = true }: { pageNum: number; totalPages: number; isFormula: boolean; optRows?: number[]; chrome?: boolean }) {
+export function QPPageChrome({ pageNum, totalPages, isFormula, optRows, chrome = true, pub = PUB_CODE }: { pageNum: number; totalPages: number; isFormula: boolean; optRows?: number[]; chrome?: boolean; pub?: string }) {
   const even = pageNum % 2 === 0;
   const turnOver = pageNum % 2 === 1 && pageNum !== totalPages && !isFormula;
   const barSide = even ? "left" : "right";
@@ -513,7 +520,7 @@ export function QPPageChrome({ pageNum, totalPages, isFormula, optRows, chrome =
         style={{
           position: "absolute", left: `${FRAME.x0}pt`, top: `${FRAME.y0}pt`,
           width: `${FRAME.x1 - FRAME.x0}pt`, height: `${FRAME.y1 - FRAME.y0}pt`,
-          border: `1.4pt solid ${FRAME_C}`,
+          border: `2pt solid ${FRAME_C}`, borderRadius: `${FRAME.r}pt`,
         }}
       />
       {chrome && <StripFurniture even={even} />}
@@ -550,7 +557,7 @@ export function QPPageChrome({ pageNum, totalPages, isFormula, optRows, chrome =
       >
         {pageNum}
       </div>
-      {chrome && <Code39 code={paperCode(pageNum)} xc={PAGE_W / 2} barsYTop={BARS_Y} barsH={BARS_H} digitBase={BARS_DIGIT_BASE} digitSize={BARS_DIGIT_SIZE} />}
+      {chrome && <Code39 code={pageCodeOf(pub, pageNum)} xc={PAGE_W / 2} barsYTop={BARS_Y} barsH={BARS_H} digitBase={BARS_DIGIT_BASE} digitSize={BARS_DIGIT_SIZE} />}
       {turnOver && (
         <div style={{ ...PP_CAR, position: "absolute", right: "35.98pt", top: `${827.9 - baselineZero(12, CARLITO_METRICS)}pt`, fontSize: "12pt", fontWeight: 700, fontStyle: "italic", lineHeight: 0, color: INK, whiteSpace: "nowrap" }}>
           Turn over
@@ -599,6 +606,7 @@ function CoverSection({ title, accent }: { title: string; accent: string }) {
  *  lines, formulaSheetId keeps the Information bullets honest. */
 export function CoverQP({ meta, totalMarks, orgName, settings, formulaSheetId }: { meta: PaperMeta; totalMarks: number; orgName: string; settings: PaperSettings; formulaSheetId: string | null }) {
   const { accent, accentSoft } = accentPairOf(settings);
+  const pub = pubCodeOf(meta.paperCode);
   const titleText = settings.coverTitle || meta.subjectDisplay;
   /* engine drawCoverQp shrinks the title to fit one line — same here, by
    * measurement (overflow:hidden would CLIP the lineHeight-0 glyph ink) */
@@ -624,7 +632,7 @@ export function CoverQP({ meta, totalMarks, orgName, settings, formulaSheetId }:
         </div>
       ) : null}
       <div style={{ ...PP_CAR, position: "absolute", right: "40.98pt", top: `${39.5 - baselineZero(7.5, CARLITO_METRICS)}pt`, fontSize: "7.5pt", lineHeight: 0, fontWeight: 700, color: MUTED_C }}>TOPICAL PRACTICE PAPER</div>
-      {settings.examChrome && <div style={{ ...PP_CAR, position: "absolute", right: "42.48pt", top: `${53.5 - baselineZero(11, CARLITO_METRICS)}pt`, fontSize: "11pt", lineHeight: 0, color: MUTED_C }}>{PUB_CODE}</div>}
+      {settings.examChrome && <div style={{ ...PP_CAR, position: "absolute", right: "42.48pt", top: `${53.5 - baselineZero(11, CARLITO_METRICS)}pt`, fontSize: "11pt", lineHeight: 0, color: MUTED_C }}>{pub}</div>}
       <div style={{ position: "absolute", left: "42.5pt", top: "76.6pt", width: "108pt", height: "2.6pt", background: accent }} />
       <div style={{ position: "absolute", left: "154.5pt", top: "76.1pt", right: "42.5pt", height: "0.7pt", background: LINE_SOFT }} />
 
@@ -696,14 +704,14 @@ export function CoverQP({ meta, totalMarks, orgName, settings, formulaSheetId }:
         <>
           <div style={{ position: "absolute", left: "28.8pt", top: "762.8pt", width: "94.4pt", height: "49.2pt", border: "1pt solid " + BLACK }}>
             <div style={{ position: "absolute", inset: "1.6pt", border: "0.7pt dashed " + BLACK }} />
-            <div style={{ ...PP_CAR, position: "absolute", left: "7.2pt", top: `${21.2 - baselineZero(20, CARLITO_METRICS)}pt`, fontSize: "20pt", lineHeight: 0, color: INK }}>{PUB_CODE}</div>
+            <div style={{ ...PP_CAR, position: "absolute", left: "7.2pt", top: `${21.2 - baselineZero(20, CARLITO_METRICS)}pt`, fontSize: "20pt", lineHeight: 0, color: INK }}>{pub}</div>
             <div style={{ ...PP_CAR, position: "absolute", left: "7.2pt", top: `${31 - baselineZero(5.5, CARLITO_METRICS)}pt`, fontSize: "5.5pt", lineHeight: 0, color: INK }}>Questions © Pearson Education Ltd</div>
             {orgName ? (
               <div style={{ ...PP_CAR, position: "absolute", left: "7.2pt", top: `${37.4 - baselineZero(5.5, CARLITO_METRICS)}pt`, fontSize: "5.5pt", lineHeight: 0, color: INK }}>© {new Date().getFullYear()} {orgName}</div>
             ) : null}
             <div style={{ ...PP_CAR, position: "absolute", left: "7.2pt", top: `${43.6 - baselineZero(7, CARLITO_METRICS)}pt`, fontSize: "7pt", lineHeight: 0, color: INK }}>1/1/1/1/</div>
           </div>
-          <Code39 code={paperCode(1)} xc={PAGE_W / 2} barsYTop={COVER_BARS_Y} barsH={COVER_BARS_H} digitBase={COVER_DIGIT_BASE} digitSize={COVER_DIGIT_SIZE} />
+          <Code39 code={pageCodeOf(pub, 1)} xc={PAGE_W / 2} barsYTop={COVER_BARS_Y} barsH={COVER_BARS_H} digitBase={COVER_DIGIT_BASE} digitSize={COVER_DIGIT_SIZE} />
         </>
       ) : orgName ? (
         <div style={{ ...PP_CAR, position: "absolute", left: "36pt", top: `${806.4 - baselineZero(7, CARLITO_METRICS)}pt`, fontSize: "7pt", lineHeight: 0, color: INK }}>© {new Date().getFullYear()} {orgName}</div>

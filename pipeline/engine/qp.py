@@ -40,7 +40,9 @@ SKETCH_RE = re.compile(
     re.I)
 MARK_TOK_RE = re.compile(r"^\((\d+)\)$")
 OPT_LETTER_RE = re.compile(r"^([A-D])(?:\s+|\s*\|\s*)(.*)$")
-SHARED_RE = re.compile(r"^Questions (\d+) (?:and|to) (\d+) refer to the information below", re.I)
+SHARED_RE = re.compile(
+    r"^Questions (\d+) (?:and|to) (\d+) refer to the (?:following\s+)?information\.?\s*$",
+    re.I)
 # marks cell with dot/pipe residue ('. | (5)' — dotted answer line + marks
 # token grouped into one row) and the tail form ('…? | (1)' — marks token
 # sharing the question's baseline, column-joined by the row builder)
@@ -326,12 +328,34 @@ def parse_qp(path: str, out_dir: str, session_key: str):
                 opt_y = zone_start
                 graph_options = True
             else:
-                opt_y = _find_option_run(seg)
-                if opt_y is not None:
-                    q.stem_rows = [r for r in seg if r.y0 < opt_y]
-                    zone = [r for r in seg if r.y0 >= opt_y]
+                # 2x2 graph grids whose letters ride side-by-side under the
+                # graphs: build_rows merges them into single rows 'A | B' /
+                # 'C | D' (2023-jun Q4). Only reachable when there are NO
+                # bare letter rows — bare letters are always the real option
+                # labels, and a stem diagram's own 'A | D' labels (2022-oct
+                # Q2 energy-level transitions) must never win.
+                grid = [r for r in seg if "|" in r.text
+                        and any(c.strip() for c in r.text.split("|"))
+                        and all(re.fullmatch(r"[A-D]", c.strip())
+                                for c in r.text.split("|") if c.strip())]
+                letters = {c.strip() for r in grid
+                           for c in r.text.split("|") if c.strip()}
+                if grid and letters == {"A", "B", "C", "D"}:
+                    first_grid_y = min(r.y0 for r in grid)
+                    qmark = [r for r in seg if r.y0 < first_grid_y
+                             and r.text.rstrip().endswith("?")]
+                    zone_start = qmark[-1].y1 if qmark else min(r.y0 for r in seg)
+                    zone = [r for r in seg if r.y0 > zone_start]
+                    q.stem_rows = [r for r in seg if r.y0 <= zone_start]
+                    opt_y = zone_start
+                    graph_options = True
                 else:
-                    q.stem_rows = list(seg)
+                    opt_y = _find_option_run(seg)
+                    if opt_y is not None:
+                        q.stem_rows = [r for r in seg if r.y0 < opt_y]
+                        zone = [r for r in seg if r.y0 >= opt_y]
+                    else:
+                        q.stem_rows = list(seg)
         else:
             q.stem_rows = list(seg)
 
@@ -493,7 +517,10 @@ def parse_qp(path: str, out_dir: str, session_key: str):
 
         # ---------- MCQ options
         if q.qtype == "mcq":
-            prezone = [r for r in q.stem_rows if opt_y - 20 < r.y0 < opt_y]
+            # opt_y is None = an option shape we do not know (yet): keep going
+            # so the QA gate fails with 'Q{n}_options' instead of a TypeError
+            prezone = [r for r in q.stem_rows
+                       if opt_y is not None and opt_y - 20 < r.y0 < opt_y]
             ok, options = _extract_options(zone, prezone=prezone)
             table_opts = ok and any("|" in o["text"] for o in options)
             zone_ink = []
@@ -750,6 +777,9 @@ def _parse_parts(q: Question, seg: List[Row]):
 
     for r in seg:
         t = r.text.strip()
+        starred = t.startswith("*")   # QWC marker ('*(b) …') — captured
+        # before lstrip so PART_RE/SUB_RE can never see it (their own
+        # '\*?' group is dead code otherwise)
         mt = MARK_TOK_RE.match(t)
         mrow = MARKS_ROW_RE.match(t)
         if (mt or mrow) and r.x1 > 440:
@@ -758,12 +788,21 @@ def _parse_parts(q: Question, seg: List[Row]):
             continue
         t2 = t.lstrip("*")
         if r.x0 < 105:
+            # combined question-number + part label row ('15\t (a)\t Two
+            # resistors…', WPH12 2021-oct style): strip the number only when
+            # a part/sub label actually follows, so plain '15  A hollow…'
+            # number+prose rows keep their old path
+            stripped = re.sub(r"^\d{1,2}[\t ]+", "", t2)
+            if stripped != t2 and (PART_RE.match(stripped)
+                                   or SUB_RE.match(stripped)):
+                t2 = stripped
             pm = PART_RE.match(t2)
             if pm:
                 if first_part_row is None:
                     first_part_row = r
                 cur_part = Part(label=pm.group(2), marks=None,
-                                qwc=pm.group(1) == "*", y0=r.y0, page=r.page)
+                                qwc=starred or pm.group(1) == "*",
+                                y0=r.y0, page=r.page)
                 parts.append(cur_part)
                 cur_sub = None
                 last_row[id(cur_part)] = r
@@ -783,7 +822,8 @@ def _parse_parts(q: Question, seg: List[Row]):
                 continue
             sm = SUB_RE.match(t2)
             if sm and cur_part is not None:
-                cur_sub = Part(label=sm.group(2), marks=None, qwc=False,
+                cur_sub = Part(label=sm.group(2), marks=None,
+                               qwc=starred or sm.group(1) == "*",
                                y0=r.y0, page=r.page)
                 cur_part.subparts.append(cur_sub)
                 last_row[id(cur_sub)] = r
@@ -902,6 +942,12 @@ def _anchor_figures(q: Question, seg: List[Row]):
     for r in seg:
         t = r.text.strip().lstrip("*")
         if r.x0 < 105:
+            # mirror the combined number+label strip used by _parse_parts so
+            # owners stay aligned with the parts it builds
+            stripped = re.sub(r"^\d{1,2}[\t ]+", "", t)
+            if stripped != t and (PART_RE.match(stripped)
+                                  or SUB_RE.match(stripped)):
+                t = stripped
             pm = PART_RE.match(t)
             sm = SUB_RE.match(t) if not pm else None
             if pm:
@@ -966,6 +1012,13 @@ def _anchor_figures(q: Question, seg: List[Row]):
                     if _norm_line(ln) == tgt:
                         f["afterLine"] = i
                         break
+                else:
+                    # the row after the figure is not one of the owner's text
+                    # lines (an MCQ option row, a marks row, …): the figure
+                    # simply follows the owner's whole block — Q6-2020-oct's
+                    # I-V graph sits between the one-line stem and the
+                    # A-D option list, exactly the real booklet's order
+                    f["position"] = "after"
         else:
             last = seg[-1] if seg else None
             f["owner"] = (owner_of_row.get(id(last), "stem")
@@ -989,7 +1042,14 @@ def _share_context(questions: List[Question]):
         other = by_num.get(n2)
         if not other or other is q:
             continue
-        shared_rows = q.stem_rows[:-1]      # everything but q's own question line
+        # the shared block ends where q's OWN question text begins — the
+        # first row carrying q's question number (the question can wrap over
+        # several rows, so cutting at the last row would clone q's own text)
+        own_start = next(
+            (i for i, r in enumerate(q.stem_rows)
+             if re.match(rf"^{q.number}[\t ]+\S", r.text.strip())), None)
+        shared_rows = (q.stem_rows[:own_start] if own_start is not None
+                       else q.stem_rows[:-1])
         other.stem_rows = shared_rows + other.stem_rows
         other.stem_para_breaks = _para_breaks_from_rows(other.stem_rows, q.figures)
         for f in q.figures:

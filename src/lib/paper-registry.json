@@ -2,8 +2,12 @@
   "version": 3,
   "comment": "Topical Builder paper registry — the single source of truth for every paper we can build. The Python pipeline and the TS render engine both read this file. Adding a future subject/qual/unit (IAL & IGCSE, physics/chemistry/maths, 2015-2025) = adding entries here plus a taxonomy file; no code changes. Expected values drive the QA gates, so a mismatched paper fails the build instead of shipping wrong.",
   "quals": {
-    "IAL": { "long": "International Advanced Subsidiary/Advanced Level" },
-    "IGCSE": { "long": "International GCSE" }
+    "IAL": {
+      "long": "International Advanced Subsidiary/Advanced Level"
+    },
+    "IGCSE": {
+      "long": "International GCSE"
+    }
   },
   "papers": {
     "WPH11/01": {
@@ -12,17 +16,43 @@
       "subject": "physics",
       "subjectDisplay": "Physics",
       "unit": 1,
-      "unitLabel": "Unit 1 \u00b7 Mechanics and Materials",
+      "unitLabel": "Unit 1 · Mechanics and Materials",
       "fileLabel": "WPH11",
       "minutesPerMark": 1.125,
       "formulaSheet": "physics-unit1",
       "msQualLine": "Pearson Edexcel International Advanced Subsidiary Level in Physics (WPH11)",
       "expected": {
-        "questions": [15, 25],
+        "questions": [
+          15,
+          25
+        ],
         "totalMarks": 80,
         "mcqCount": 10,
         "mcqMarks": 1
-      }
+      },
+      "pubCode": "P66393A"
+    },
+    "WPH12/01": {
+      "key": "ial-physics-u2",
+      "qual": "IAL",
+      "subject": "physics",
+      "subjectDisplay": "Physics",
+      "unit": 2,
+      "unitLabel": "Unit 2 · Waves and Electricity",
+      "fileLabel": "WPH12",
+      "minutesPerMark": 1.125,
+      "formulaSheet": "physics-unit2",
+      "msQualLine": "Pearson Edexcel International Advanced Subsidiary Level in Physics (WPH12)",
+      "expected": {
+        "questions": [
+          15,
+          25
+        ],
+        "totalMarks": 80,
+        "mcqCount": 10,
+        "mcqMarks": 1
+      },
+      "pubCode": "P78754A"
     }
   },
   "sessions": {
@@ -153,6 +183,158 @@
       "label": "June 2025",
       "srcQp": "IAL/physics/U1/2025-jun/qp.pdf",
       "srcMs": "IAL/physics/U1/2025-jun/ms.pdf"
+    },
+    "wph12-2019-jun": {
+      "paper": "WPH12/01",
+      "year": 2019,
+      "series": "June",
+      "label": "June 2019",
+      "srcQp": "IAL/physics/U2/2019-jun/qp.pdf",
+      "srcMs": "IAL/physics/U2/2019-jun/ms.pdf"
+    },
+    "wph12-2019-oct": {
+      "paper": "WPH12/01",
+      "year": 2019,
+      "series": "October",
+      "label": "October 2019",
+      "srcQp": "IAL/physics/U2/2019-oct/qp.pdf",
+      "srcMs": "IAL/physics/U2/2019-oct/ms.pdf"
+    },
+    "wph12-2020-jan": {
+      "paper": "WPH12/01",
+      "year": 2020,
+      "series": "January",
+      "label": "January 2020",
+      "srcQp": "IAL/physics/U2/2020-jan/qp.pdf",
+      "srcMs": "IAL/physics/U2/2020-jan/ms.pdf"
+    },
+    "wph12-2020-oct": {
+      "paper": "WPH12/01",
+      "year": 2020,
+      "series": "October",
+      "label": "October 2020",
+      "srcQp": "IAL/physics/U2/2020-oct/qp.pdf",
+      "srcMs": "IAL/physics/U2/2020-oct/ms.pdf"
+    },
+    "wph12-2021-jan": {
+      "paper": "WPH12/01",
+      "year": 2021,
+      "series": "January",
+      "label": "January 2021",
+      "srcQp": "IAL/physics/U2/2021-jan/qp.pdf",
+      "srcMs": "IAL/physics/U2/2021-jan/ms.pdf"
+    },
+    "wph12-2021-jun": {
+      "paper": "WPH12/01",
+      "year": 2021,
+      "series": "June",
+      "label": "June 2021",
+      "srcQp": "IAL/physics/U2/2021-jun/qp.pdf",
+      "srcMs": "IAL/physics/U2/2021-jun/ms.pdf"
+    },
+    "wph12-2021-oct": {
+      "paper": "WPH12/01",
+      "year": 2021,
+      "series": "October",
+      "label": "October 2021",
+      "srcQp": "IAL/physics/U2/2021-oct/qp.pdf",
+      "srcMs": "IAL/physics/U2/2021-oct/ms.pdf"
+    },
+    "wph12-2022-jan": {
+      "paper": "WPH12/01",
+      "year": 2022,
+      "series": "January",
+      "label": "January 2022",
+      "srcQp": "IAL/physics/U2/2022-jan/qp.pdf",
+      "srcMs": "IAL/physics/U2/2022-jan/ms.pdf"
+    },
+    "wph12-2022-jun": {
+      "paper": "WPH12/01",
+      "year": 2022,
+      "series": "June",
+      "label": "June 2022",
+      "srcQp": "IAL/physics/U2/2022-jun/qp.pdf",
+      "srcMs": "IAL/physics/U2/2022-jun/ms.pdf"
+    },
+    "wph12-2022-oct": {
+      "paper": "WPH12/01",
+      "year": 2022,
+      "series": "October",
+      "label": "October 2022",
+      "srcQp": "IAL/physics/U2/2022-oct/qp.pdf",
+      "srcMs": "IAL/physics/U2/2022-oct/ms.pdf"
+    },
+    "wph12-2023-jan": {
+      "paper": "WPH12/01",
+      "year": 2023,
+      "series": "January",
+      "label": "January 2023",
+      "srcQp": "IAL/physics/U2/2023-jan/qp.pdf",
+      "srcMs": "IAL/physics/U2/2023-jan/ms.pdf"
+    },
+    "wph12-2023-jun": {
+      "paper": "WPH12/01",
+      "year": 2023,
+      "series": "June",
+      "label": "June 2023",
+      "srcQp": "IAL/physics/U2/2023-jun/qp.pdf",
+      "srcMs": "IAL/physics/U2/2023-jun/ms.pdf"
+    },
+    "wph12-2023-oct": {
+      "paper": "WPH12/01",
+      "year": 2023,
+      "series": "October",
+      "label": "October 2023",
+      "srcQp": "IAL/physics/U2/2023-oct/qp.pdf",
+      "srcMs": "IAL/physics/U2/2023-oct/ms.pdf"
+    },
+    "wph12-2024-jan": {
+      "paper": "WPH12/01",
+      "year": 2024,
+      "series": "January",
+      "label": "January 2024",
+      "srcQp": "IAL/physics/U2/2024-jan/qp.pdf",
+      "srcMs": "IAL/physics/U2/2024-jan/ms.pdf"
+    },
+    "wph12-2024-jun": {
+      "paper": "WPH12/01",
+      "year": 2024,
+      "series": "June",
+      "label": "June 2024",
+      "srcQp": "IAL/physics/U2/2024-jun/qp.pdf",
+      "srcMs": "IAL/physics/U2/2024-jun/ms.pdf"
+    },
+    "wph12-2024-oct": {
+      "paper": "WPH12/01",
+      "year": 2024,
+      "series": "October",
+      "label": "October 2024",
+      "srcQp": "IAL/physics/U2/2024-oct/qp.pdf",
+      "srcMs": "IAL/physics/U2/2024-oct/ms.pdf"
+    },
+    "wph12-2025-jan": {
+      "paper": "WPH12/01",
+      "year": 2025,
+      "series": "January",
+      "label": "January 2025",
+      "srcQp": "IAL/physics/U2/2025-jan/qp.pdf",
+      "srcMs": "IAL/physics/U2/2025-jan/ms.pdf"
+    },
+    "wph12-2025-jun": {
+      "paper": "WPH12/01",
+      "year": 2025,
+      "series": "June",
+      "label": "June 2025",
+      "srcQp": "IAL/physics/U2/2025-jun/qp.pdf",
+      "srcMs": "IAL/physics/U2/2025-jun/ms.pdf"
+    },
+    "wph12-2025-oct": {
+      "paper": "WPH12/01",
+      "year": 2025,
+      "series": "October",
+      "label": "October 2025",
+      "srcQp": "IAL/physics/U2/2025-oct/qp.pdf",
+      "srcMs": "IAL/physics/U2/2025-oct/ms.pdf"
     }
   }
 }

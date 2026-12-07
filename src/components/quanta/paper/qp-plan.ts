@@ -150,20 +150,22 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
       if (tailLabels.length) {
         blocks.push({
           kind: "answer", labels: tailLabels, extra: 0, x: labelX,
-          h: answerH(tailLabels.length), splittable: false,
+          h: answerH(tailLabels.length, ANS_PAD_TOP, tailLabels.length), splittable: false,
         });
       }
     } else {
-      const rows = Math.min(16, Math.max(3, marks * 2)) + tailLabels.length;
+      // real rows-per-marks mode (five sources): exactly 2×marks, min 2 —
+      // mirror of pdf.ts planPart
+      const rows = Math.min(16, Math.max(2, marks * 2)) + tailLabels.length;
       blocks.push({
         kind: "answer", labels: tailLabels, extra: rows - tailLabels.length, x: labelX,
-        h: answerH(rows), splittable: true,
+        h: answerH(rows, ANS_PAD_TOP, tailLabels.length), splittable: true,
       });
     }
   } else if (tailLabels.length) {
     blocks.push({
       kind: "answer", labels: tailLabels, extra: 0, x: labelX,
-      h: answerH(tailLabels.length), splittable: false,
+      h: answerH(tailLabels.length, ANS_PAD_TOP, tailLabels.length), splittable: false,
     });
   }
 
@@ -177,7 +179,8 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
 
 export function planQuestion(q: Question, num: number, optFracs?: Map<string, number[]>): Block[] {
   const blocks: Block[] = [];
-  let qwc = (q as any).qwc || q.parts.some((p) => (p as Part).qwc);
+  let qwc = (q as any).qwc || q.parts.some((p) => (p as Part).qwc)
+    || q.parts.some((p: any) => (p.subparts || []).some((sp: any) => sp.qwc));
   const textX = STEM_TEXT_X;
   const stemX = textX, stemW = TEXT_RIGHT - textX, stemWrap = 60.9;
   const qId = `q${num}`;
@@ -299,12 +302,13 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
       }
       blocks.push(paraBlock(para.text, stemWrap, TEXT_RIGHT - stemWrap, { paraPad: para.gap ? PARA_GAP : 0 }));
     }
-    // figures anchored past the body — their anchor line was a stripped tail
-    // label (2024-oct Q11's scaled-drawing grid) — print after the body text,
-    // before the marks line. Strict: only a TRUE merge with a stripped label
-    // row, at exactly the first-stripped index — deeper beyond-body anchors
-    // stay unplaced so the guardrails keep throwing on vanished figures.
-    if (merge && mergedTail.length > 0) {
+    // figures anchored exactly one past the body are TRAILING: their anchor
+    // line was either a stripped tail label (2024-oct Q11's scaled-drawing
+    // grid) or a corrected diagram that follows the last stem line (2020-jan
+    // Q11's standing-wave photo) — print after the body text, before the
+    // marks line. Deeper beyond-body anchors stay unplaced so the
+    // guardrails keep throwing on vanished figures.
+    {
       for (const f of stemFigs) {
         if (!placedFigs.has(f) && f.afterLine != null && f.afterLine === stemLines.length) {
           placedFigs.add(f);
@@ -354,17 +358,17 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
   if (merge) {
     const stemCount = blocks.length;
     if (mergedMarks > 0) {
-      const rows = Math.min(16, Math.max(3, mergedMarks * 2)) + mergedTail.length;
+      const rows = Math.min(16, Math.max(2, mergedMarks * 2)) + mergedTail.length;
       blocks.push({
         kind: "answer", labels: mergedTail, extra: rows - mergedTail.length, x: 60.9,
-        h: answerH(rows), splittable: true,
+        h: answerH(rows, ANS_PAD_TOP, mergedTail.length), splittable: true,
       });
     } else if (mergedTail.length) {
-      blocks.push({ kind: "answer", labels: mergedTail, extra: 0, x: 60.9, h: answerH(mergedTail.length), splittable: false });
+      blocks.push({ kind: "answer", labels: mergedTail, extra: 0, x: 60.9, h: answerH(mergedTail.length, ANS_PAD_TOP, mergedTail.length), splittable: false });
     }
     blocks.push({
       kind: "qtotal", text: `(Total for Question ${num} = ${q.totalMarks} mark${q.totalMarks > 1 ? "s" : ""})`,
-      rule: false, h: 32,
+      rule: false, h: 34,   // real closure → next stem: 33.9–34.0 (all five sources)
     });
     return blocks.map((b, idx) => (idx < stemCount ? { ...b, run: qId } : b));
   }
@@ -374,7 +378,7 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
   }
   blocks.push({
     kind: "qtotal", text: `(Total for Question ${num} = ${q.totalMarks} mark${q.totalMarks > 1 ? "s" : ""})`,
-    rule: false, h: 32,
+    rule: false, h: 34,   // real closure → next stem: 33.9–34.0 (all five sources)
   });
 
   /* Edexcel paragraph rhythm: part-label line sits one paragraph gap below
@@ -402,13 +406,15 @@ export function planQpSections(questions: Question[], optFracs?: Map<string, num
   if (mcqs.length) {
     blocks.push({ kind: "secHead", title: "SECTION A", sub: "Answer ALL questions.", h: 44, run: "secA" });
     const instrText = `For questions 1\u2013${mcqs.length}, in Section A, select one answer from A to D and put a cross in the box \u2610. If you change your mind, put a line through the box \u2610 and then mark your new answer with a cross \u2610.`;
-    blocks.push({ kind: "instr", words: tokenizeWithBoxes(instrText, true), h: 0, run: "secA" });
+    blocks.push({ kind: "instr", words: tokenizeWithBoxes(`**${instrText}**`, true), h: 0, run: "secA" });   // real block is fully bold
     mcqs.forEach((q, i) => blocks.push(...planQuestion(q, i + 1, optFracs)));
     if (showTotals) blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION A = ${mcqs.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(mcqs.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
     if (written.length) blocks.push({ kind: "brk", h: 0 });
   }
   if (written.length) {
-    blocks.push({ kind: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 44, run: "secB" });
+    // h 52.1: real sub baseline → first Section B stem = 28.1 (94.5→122.6,
+    // jan-2023) on top of the shared 24pt title→sub pitch (mirror of pdf.ts)
+    blocks.push({ kind: "secHead", title: "SECTION B", sub: "Answer ALL questions in the spaces provided.", h: 52.1, run: "secB" });
     written.forEach((q, i) => blocks.push(...planQuestion(q, mcqs.length + i + 1, optFracs)));
     if (showTotals) blocks.push({ kind: "secTotal", text: `TOTAL FOR SECTION B = ${written.reduce((a, q) => a + q.totalMarks, 0)} ${marksWord(written.reduce((a, q) => a + q.totalMarks, 0))}`, h: 32 });
   }

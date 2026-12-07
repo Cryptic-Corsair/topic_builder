@@ -410,6 +410,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
     spread,
     setSpread,
     shuffle,
+    paperCounts,
   } = useQuanta();
 
   /** Customize your paper — the Paper studio's full surface: typography,
@@ -634,6 +635,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                 {papers.map((code) => {
                   const on = code === activePaper.paperCode;
                   const meta = paperMetaOf(code);
+                  const count = paperCounts[code];
                   return (
                     <button
                       key={code}
@@ -648,6 +650,14 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                       title={meta.qual + " · " + meta.subjectDisplay + " · " + meta.unitLabel}
                     >
                       {meta.fileLabel}
+                      {typeof count === "number" && (
+                        <span
+                          className={"ml-1 tabular-nums " + (on ? "opacity-70" : "text-q-faint")}
+                          aria-label={`${count} questions`}
+                        >
+                          {count}
+                        </span>
+                      )}
                     </button>
                   );
                 })}

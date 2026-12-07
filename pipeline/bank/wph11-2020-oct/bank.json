@@ -819,7 +819,7 @@
    "lines": [
     "Questions 9 and 10 refer to the information below.",
     "The velocity-time graph for the motion of a ball is shown.",
-    "9 Which of the following correctly describes the motion of the ball?"
+    "Which of the following correctly describes the motion of the ball?"
    ],
    "paraBreaks": [
     1
@@ -928,29 +928,11 @@
   ],
   "stem": {
    "lines": [
-    "Questions 9 and 10 refer to the information below.",
-    "The velocity-time graph for the motion of a ball is shown.",
-    "10 Which of the following graphs of displacement against time could represent the motion",
+    "Which of the following graphs of displacement against time could represent the motion",
     "of the ball?"
    ],
-   "paraBreaks": [
-    1
-   ],
-   "figures": [
-    {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q9_f8.png",
-     "page": 6,
-     "rect": [
-      213.8,
-      112.1,
-      380.1,
-      189.3
-     ],
-     "position": "before",
-     "afterLine": 2,
-     "sha256": "70de33efecf8b29494e1b7cd58cf9ef128ad74504272cceec577dc24fc1add64"
-    }
-   ]
+   "paraBreaks": [],
+   "figures": []
   },
   "options": [],
   "optionsFigure": {
@@ -1320,8 +1302,15 @@
        "image": null
       },
       {
-       "text": "Or The resultant force acting in the vertical direction is zero so zero acceleration in the vertical direction • The unicycle moves at a constant (forward) speed because the resultant horizontal force is zero or horizontal forces are balanced (because forward frictional force balances backward drag forces)",
+       "text": "Or The resultant force acting in the vertical direction is zero so zero acceleration in the vertical direction",
        "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• The unicycle moves at a constant (forward) speed because the resultant horizontal force is zero or horizontal forces are balanced (because forward frictional force balances backward drag forces)",
+       "marks": null,
        "guidance": [],
        "example": false,
        "image": null
@@ -1487,8 +1476,15 @@
        "image": null
       },
       {
-       "text": "the flagpole). • Z is weight or force of gravity (of/on the flagpole)",
+       "text": "the flagpole).",
        "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Z is weight or force of gravity (of/on the flagpole)",
+       "marks": null,
        "guidance": [],
        "example": false,
        "image": null
@@ -1510,8 +1506,15 @@
        "image": null
       },
       {
-       "text": "• Use of the principle of moments • T/Or = 323 (N) < 350 (N) so wire will not break Moment of weight about hinge = 88.3 (Nm) < 95.8 (Nm), max poss from wire Or Correct conclusion based on comparison of student's value with 350 N or 95.8 Nm MP3 depends on MP1 and MP2 being seen Example of calculation (15 kg × 9.81 N kg ^{−}^{1}× 0.6 m) − (T sin 20°× ⅔ × 1.2 m) = 0 T = (15 kg × 9.81 N kg ^{−}^{1}× 0.6 m) ÷ (0.8 m × sin 20°) = 88.29 Nm ÷ 0.2736 T = 322.7 N max available moment = 350 N × 0.8 m × sin 20° = 95.77 Nm > 88.29 Nm",
+       "text": "• Use of the principle of moments",
        "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• T/Or = 323 (N) < 350 (N) so wire will not break Moment of weight about hinge = 88.3 (Nm) < 95.8 (Nm), max poss from wire Or Correct conclusion based on comparison of student's value with 350 N or 95.8 Nm MP3 depends on MP1 and MP2 being seen Example of calculation (15 kg × 9.81 N kg ^{−}^{1}× 0.6 m) − (T sin 20°× ⅔ × 1.2 m) = 0 T = (15 kg × 9.81 N kg ^{−}^{1}× 0.6 m) ÷ (0.8 m × sin 20°) = 88.29 Nm ÷ 0.2736 T = 322.7 N max available moment = 350 N × 0.8 m × sin 20° = 95.77 Nm > 88.29 Nm",
+       "marks": null,
        "guidance": [],
        "example": true,
        "image": null
@@ -1619,7 +1622,49 @@
      "marks": 6,
      "markingPoints": [
       {
-       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content. Number of | Number of marks Linkage marks indicative marking | awarded for | available points seen in indicative marking answer | points 6 | 4 | 2 5 | 3 | 2 4 | 3 | 1 3 | 2 | 1 2 | 2 | 0 1 | 1 | 0 0 | 0 | 0 The following table shows how the marks should be awarded for structure and lines of reasoning. Number of marks awarded for structure of answer and sustained line of reasoning Answer shows a coherent and logical structure | 2 with linkages and fully sustained lines of reasoning demonstrated throughout Answer is partially structured with some | 1 linkages and lines of reasoning Answer has no linkages between points and is | 0 unstructured Total marks awarded is the sum of marks for indicative content and the marks for structure and lines of reasoning Indicative content • Acceleration is maximum (or acceleration = g) initially • As velocity increases the air resistance increases • Resultant force decreases until it becomes zero and diver reaches terminal velocity Or (Eventually) forces balance and the diver reaches terminal velocity • At t_{1} the air resistance increases or is greater then the weight • Skydiver decelerates or the resultant force is now upwards/negative • Second terminal velocity is lower because air resistance = weight at a lower velocity. Ignore mention of upthrust.",
+       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content. Number of | Number of marks Linkage marks indicative marking | awarded for | available points seen in indicative marking answer | points 6 | 4 | 2 5 | 3 | 2 4 | 3 | 1 3 | 2 | 1 2 | 2 | 0 1 | 1 | 0 0 | 0 | 0 The following table shows how the marks should be awarded for structure and lines of reasoning. Number of marks awarded for structure of answer and sustained line of reasoning Answer shows a coherent and logical structure | 2 with linkages and fully sustained lines of reasoning demonstrated throughout Answer is partially structured with some | 1 linkages and lines of reasoning Answer has no linkages between points and is | 0 unstructured Total marks awarded is the sum of marks for indicative content and the marks for structure and lines of reasoning Indicative content",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Acceleration is maximum (or acceleration = g) initially",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• As velocity increases the air resistance increases",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Resultant force decreases until it becomes zero and diver reaches terminal velocity Or (Eventually) forces balance and the diver reaches terminal velocity",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• At t_{1} the air resistance increases or is greater then the weight",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Skydiver decelerates or the resultant force is now upwards/negative",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Second terminal velocity is lower because air resistance = weight at a lower velocity. Ignore mention of upthrust.",
        "marks": null,
        "guidance": [],
        "example": false,
@@ -1721,6 +1766,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Explain why the top rubber band should be placed a short distance below the",
        "surface of the oil."
@@ -1731,6 +1777,7 @@
      {
       "label": "ii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Another student suggested using an additional rubber band halfway between the",
        "top and bottom rubber bands.",
@@ -1772,6 +1819,7 @@
      {
       "label": "i",
       "marks": 1,
+      "qwc": false,
       "lines": [
        "Which quantity is represented by 4 / 3 πr^{3}ρ_{s}g?"
       ],
@@ -1781,6 +1829,7 @@
      {
       "label": "ii",
       "marks": 1,
+      "qwc": false,
       "lines": [
        "Which quantity is represented by 4 / 3 πr^{3}ρ_{o}g?"
       ],
@@ -1790,6 +1839,7 @@
      {
       "label": "iii",
       "marks": 1,
+      "qwc": false,
       "lines": [
        "Which quantity is represented by 6πrηv?"
       ],
@@ -1799,6 +1849,7 @@
      {
       "label": "iv",
       "marks": 1,
+      "qwc": false,
       "lines": [
        "The accepted value for the viscosity of the oil used in this experiment is",
        "41 mPa s at 24 °C.",
@@ -1837,8 +1888,15 @@
        "image": null
       },
       {
-       "text": "Sphere needs time/distance to accelerate • The sphere falls a distance (through the oil) before reaching constant/terminal velocity Or Sphere needs to reach terminal velocity before timing begins",
+       "text": "Sphere needs time/distance to accelerate",
        "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• The sphere falls a distance (through the oil) before reaching constant/terminal velocity Or Sphere needs to reach terminal velocity before timing begins",
+       "marks": null,
        "guidance": [],
        "example": false,
        "image": null
@@ -1853,7 +1911,14 @@
      "marks": 2,
      "markingPoints": [
       {
-       "text": "Either • Adding a rubber band enables more than one distance to be timed (for the sphere to fall)",
+       "text": "Either",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Adding a rubber band enables more than one distance to be timed (for the sphere to fall)",
        "marks": 1,
        "guidance": [],
        "example": false,
@@ -2000,8 +2065,7 @@
     "A student used the equipment shown to investigate the behaviour of a spring.",
     "The student recorded the position of the spring on the metre rule for increasing loads.",
     "He plotted the graph shown for the loading and unloading of the spring.",
-    "7",
-    "extension / cm"
+    "7"
    ],
    "paraBreaks": [
     3
@@ -2019,19 +2083,6 @@
      "position": "before",
      "afterLine": 1,
      "sha256": "2934b931dfcf3559564283a6a11632f0c2dd9f1b3de8e4581c3084219c807108"
-    },
-    {
-     "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q16_f16.png",
-     "page": 16,
-     "rect": [
-      42.0,
-      301.0,
-      549.0,
-      521.4
-     ],
-     "position": "before",
-     "afterLine": 4,
-     "sha256": "df7e5a6751b00c50582e3b7c213c1a07e593914734eb2439e671e9e3726d0bb9"
     }
    ]
   },
@@ -2047,11 +2098,26 @@
      "limit at point L."
     ],
     "paraBreaks": [],
-    "figures": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2020-oct/figures/Q16_f16.png",
+      "page": 16,
+      "rect": [
+       42.0,
+       301.0,
+       549.0,
+       542.7
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "6c3aafb780b4a9a0ce1ffb745b0a0b2a24ec5bf24405b91bf261a31f323a5f0b"
+     }
+    ],
     "subparts": [
      {
       "label": "i",
       "marks": 1,
+      "qwc": false,
       "lines": [
        "State the significance of point K."
       ],
@@ -2061,6 +2127,7 @@
      {
       "label": "ii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Explain the significance of point L."
       ],
@@ -2070,6 +2137,7 @@
      {
       "label": "iii",
       "marks": 1,
+      "qwc": false,
       "lines": [
        "The graph for the unloading of the spring is also shown on the axes.",
        "Suggest why the unloading graph has a different gradient to the loading graph."
@@ -2179,7 +2247,14 @@
      "marks": 2,
      "markingPoints": [
       {
-       "text": "• Beyond point L the spring will behave plastically • Beyond L, the spring will no longer return to its original length (once the deforming force is removed)/spring will be permanently deformed Or below L, the spring will return to its original length (once the deforming force is removed)",
+       "text": "• Beyond point L the spring will behave plastically",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Beyond L, the spring will no longer return to its original length (once the deforming force is removed)/spring will be permanently deformed Or below L, the spring will return to its original length (once the deforming force is removed)",
        "marks": 1,
        "guidance": [],
        "example": false,
@@ -2322,6 +2397,7 @@
      {
       "label": "i",
       "marks": 1,
+      "qwc": false,
       "lines": [
        "The flare was launched to the right from the launch position marked × on the",
        "boat in the diagram below.",
@@ -2349,6 +2425,7 @@
      {
       "label": "ii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "The maximum height of the flare above the launch position was 42 m.",
        "Show that the flare was launched at a speed of about 60 m s^{−1}."
@@ -2361,6 +2438,7 @@
      {
       "label": "iii",
       "marks": 4,
+      "qwc": false,
       "lines": [
        "The flare was visible from a maximum distance of 8 km. A rescue boat was",
        "8.2 km from the boat in distress.",
@@ -2464,17 +2542,52 @@
        "image": null
       },
       {
-       "text": "METHOD 1 • Use of suitable equation(s) of motion to determine the time of flight",
+       "text": "METHOD 1",
        "marks": 1,
        "guidance": [],
        "example": false,
        "image": null
       },
       {
-       "text": "• Use of v = s/t to determine the horizontal distance travelled by the flare • Comparison of distance to boat to distance flare travelled with conclusion consistent with student's value e.g. 7.9 km is less than 8.0 km so the flare can be seen. Example of calculation 0 = (57.4 m s^{−}^{1}× sin 30° ×t) − (0.5× 9.81 N kg^{−}^{1}×t^{2}) t = 5.85 s s = (57.4 m s^{−}^{1}× cos 30° × 5.85 s) = 49.7 m s^{−1}× 5.85 s = 291 m METHOD 2 • Use of v = s/t to determine the time to reach 200 m • Use of s = ut + ½at^{2} to find height reached after 200 m travel • Explains conclusion consistent with student's value e.g. flare above the sea and in range so visible",
+       "text": "• Use of suitable equation(s) of motion to determine the time of flight",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Use of v = s/t to determine the horizontal distance travelled by the flare",
        "marks": 1,
        "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Comparison of distance to boat to distance flare travelled with conclusion consistent with student's value e.g. 7.9 km is less than 8.0 km so the flare can be seen. Example of calculation 0 = (57.4 m s^{−}^{1}× sin 30° ×t) − (0.5× 9.81 N kg^{−}^{1}×t^{2}) t = 5.85 s s = (57.4 m s^{−}^{1}× cos 30° × 5.85 s) = 49.7 m s^{−1}× 5.85 s = 291 m METHOD 2",
+       "marks": null,
+       "guidance": [],
        "example": true,
+       "image": null
+      },
+      {
+       "text": "• Use of v = s/t to determine the time to reach 200 m",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Use of s = ut + ½at^{2} to find height reached after 200 m travel",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Explains conclusion consistent with student's value e.g. flare above the sea and in range so visible",
+       "marks": null,
+       "guidance": [],
+       "example": false,
        "image": null
       }
      ],
@@ -2701,10 +2814,59 @@
        "image": null
       },
       {
-       "text": "• Use of conservation of energy e.g. E_{k} = E_{grav} + W • F_{F} = 6.6 N Example of calculation E_{k} = ½ × 0.035 kg × (5.0 m s^{−}^{1})^{2} = 0.44 J E_{grav} = 0.035 kg × 9.81 N kg^{−}^{1}× 0.065 m × sin 30° = 1.12 × 10^{−}^{2} J 0.44 J = 1.12 × 10^{−}^{2} J + (F_{F}× 0.065 m) 0.44 J - 0.0112 J = 0.43 J F_{F} = 6.56 N METHOD 2 • Use of v^{2} = u^{2} + 2as to determine deceleration along ramp • v = 0 and a negative • Use of sin 30° to determine component of weight of disc down slope • Use of ΣF = m a to determine resultant force along ramp • Subtraction of weight component from resultant force. • F_{F}= 6.6 N",
+       "text": "• Use of conservation of energy e.g. E_{k} = E_{grav} + W",
        "marks": 1,
        "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• F_{F} = 6.6 N Example of calculation E_{k} = ½ × 0.035 kg × (5.0 m s^{−}^{1})^{2} = 0.44 J E_{grav} = 0.035 kg × 9.81 N kg^{−}^{1}× 0.065 m × sin 30° = 1.12 × 10^{−}^{2} J 0.44 J = 1.12 × 10^{−}^{2} J + (F_{F}× 0.065 m) 0.44 J - 0.0112 J = 0.43 J F_{F} = 6.56 N METHOD 2",
+       "marks": null,
+       "guidance": [],
        "example": true,
+       "image": null
+      },
+      {
+       "text": "• Use of v^{2} = u^{2} + 2as to determine deceleration along ramp",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• v = 0 and a negative",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Use of sin 30° to determine component of weight of disc down slope",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Use of ΣF = m a to determine resultant force along ramp",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Subtraction of weight component from resultant force.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• F_{F}= 6.6 N",
+       "marks": null,
+       "guidance": [],
+       "example": false,
        "image": null
       }
      ],
@@ -2802,6 +2964,7 @@
      {
       "label": "i",
       "marks": 1,
+      "qwc": false,
       "lines": [
        "Suggest one further factor that may increase the sag of a cable."
       ],
@@ -2811,6 +2974,7 @@
      {
       "label": "ii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "A cable of mass M is at an angle θ to the horizontal.",
        "Explain why the tension in the cable decreases as the sag increases."
@@ -2856,6 +3020,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Show that the Young modulus of steel is about 2 × 10^{11} Pa."
       ],
@@ -2879,6 +3044,7 @@
      {
       "label": "ii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "The pylons are positioned every 270 m.",
        "Show that the stress in a strand of steel is about 70 MPa.",
@@ -2893,6 +3059,7 @@
      {
       "label": "iii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "ACSR cables consist of a steel core surrounded by strands of aluminium cable.",
        "The extension produced, due to the tension, for each strand of aluminium is 0.95 m.",
@@ -2945,8 +3112,15 @@
        "image": null
       },
       {
-       "text": "• as the sag increases, θ (or sin θ) increases (for a constant weight) • (as the sag increases) sinθ increases hence T decreases",
+       "text": "• as the sag increases, θ (or sin θ) increases (for a constant weight)",
        "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• (as the sag increases) sinθ increases hence T decreases",
+       "marks": null,
        "guidance": [],
        "example": false,
        "image": null
@@ -2968,8 +3142,15 @@
        "image": null
       },
       {
-       "text": "gradient Or tangent from origin • E_{steel} = 1.5 × 10^{11} (Pa) to 1.8 × 10^{11} (Pa) Example of calculation E_{steel} = 222 ×11^{6} PP / 0.0000 = 1.53 × 10^{11} Pa",
+       "text": "gradient Or tangent from origin",
        "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• E_{steel} = 1.5 × 10^{11} (Pa) to 1.8 × 10^{11} (Pa) Example of calculation E_{steel} = 222 ×11^{6} PP / 0.0000 = 1.53 × 10^{11} Pa",
+       "marks": null,
        "guidance": [],
        "example": true,
        "image": null
@@ -3014,8 +3195,36 @@
        "image": null
       },
       {
-       "text": "• Use of ε = ∆G / l (for steel ∆e = 0.14 m) • Comparison of the two extensions/strains e.g. the extension/strain of aluminium is larger than that of steel, so steel is used to reduce the (total) extension/sag Or Comparison of two strains/extensions e.g. lower strain for steel so stiffness of cable increased to reduce (total) extension/sag METHOD 2 • Use of ε = ∆e / l to find strain (for extension of 0.95 m) • Use of graph to obtain the stress in aluminium and steel. • Comparison of two stresses (e.g. greater stress required for steel) so stiffness of cable increased to reduce (total) extension/sag Example of calculation Read off strain (when stress is 70 MPa) on Steel graph (0.0005) For Steel, Δe = 0.0005 × 270 m = 0.14 m",
+       "text": "• Use of ε = ∆G / l (for steel ∆e = 0.14 m) • Comparison of the two extensions/strains",
        "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "e.g. the extension/strain of aluminium is larger than that of steel, so steel is used to reduce the (total) extension/sag Or Comparison of two strains/extensions e.g. lower strain for steel so stiffness of cable increased to reduce (total) extension/sag METHOD 2",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Use of ε = ∆e / l to find strain (for extension of 0.95 m)",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Use of graph to obtain the stress in aluminium and steel.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Comparison of two stresses (e.g. greater stress required for steel) so stiffness of cable increased to reduce (total) extension/sag Example of calculation Read off strain (when stress is 70 MPa) on Steel graph (0.0005) For Steel, Δe = 0.0005 × 270 m = 0.14 m",
+       "marks": null,
        "guidance": [],
        "example": true,
        "image": null

@@ -264,6 +264,20 @@ body {
   transform-origin: center;
 }
 
+/* the shuffle cue: one full revolution with a mid-air stretch, settling back
+   to rest — plays when the draft order is shuffled. Keyed remounts replay it;
+   transform-only, so it rides the GPU and never janks the list. */
+@keyframes q-spin-once {
+  0% { transform: rotate(0deg) scale(1); }
+  55% { transform: rotate(360deg) scale(1.25); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+.q-spin-once {
+  animation: q-spin-once 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+  display: inline-block;
+  transform-origin: center;
+}
+
 /* the primary CTA's specular sweep — one pass on hover, transform-only */
 .q-shine {
   position: absolute;

@@ -1,0 +1,2852 @@
+[
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q1",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 1,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Refraction & total internal reflection",
+  "topicMachine": "Refraction & total internal reflection",
+  "topicSource": "verified",
+  "specArea": "Waves — Refraction",
+  "difficulty": "easy",
+  "difficultyNote": "",
+  "subtopic": "Refractive index & Snell's law",
+  "kinds": [
+   "recall"
+  ],
+  "stem": {
+   "lines": [
+    "A ray of light is incident on the boundary between two materials, x and y, as shown. The",
+    "refractive index value for material x is n_{x} and for material y is n_{y}.",
+    "Which row of the table gives the conditions required for total internal reflection to take",
+    "place at this boundary?"
+   ],
+   "paraBreaks": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q1_f1.png",
+     "page": 2,
+     "rect": [
+      141.0,
+      201.0,
+      454.3,
+      309.5
+     ],
+     "position": "before",
+     "afterLine": 2,
+     "sha256": "91d182eb2052644ed3b1ac3e10ae7e1e566db77507b7632ba955db331fbc1f35"
+    }
+   ]
+  },
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q1_options.png",
+   "page": 2,
+   "rect": [
+    60.0,
+    381.5,
+    372.6,
+    498.2
+   ],
+   "position": "after",
+   "sha256": "754a31e76035b444ade1cd3c63cad395c482f4231226828deea19f435b49470c"
+  },
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "A",
+   "rows": [
+    {
+     "label": "1",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "A is the correct answer as, for total internal reflection to take place, the angle of incidence should be greater than the critical angle, when travelling from a substance with a higher refractive index towards a substance with a lower refractive index. B is not the correct answer as total internal reflection cannot take place if the light travels towards a boundary beyond which the refractive index increases. C is not the correct answer as total internal reflection cannot take place if the angle of incidence is less than the critical angle. D is not the correct answer as total internal reflection cannot take place if the angle of incidence is less than the critical angle.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    2,
+    2
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q2",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 2,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Wave properties",
+  "topicMachine": "Wave properties",
+  "topicSource": "verified",
+  "specArea": "Waves — Wave properties",
+  "difficulty": "easy",
+  "difficultyNote": "",
+  "subtopic": "Wave behaviour & graphs",
+  "kinds": [
+   "calculation",
+   "graph"
+  ],
+  "stem": {
+   "lines": [
+    "The graph shows how the displacement x of particles in a wave varies with time t.",
+    "The speed of the wave is not known.",
+    "Which of the following can not be determined from a graph of displacement against",
+    "time for the particles in a wave?"
+   ],
+   "paraBreaks": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q2_f3.png",
+     "page": 3,
+     "rect": [
+      136.0,
+      102.1,
+      458.3,
+      222.7
+     ],
+     "position": "before",
+     "afterLine": 2,
+     "sha256": "c8f7ae4f404b866df7b63b834a170c3d8c52f8a5edb43f26a3f450b58b095793"
+    }
+   ]
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "amplitude"
+   },
+   {
+    "letter": "B",
+    "text": "frequency"
+   },
+   {
+    "letter": "C",
+    "text": "period"
+   },
+   {
+    "letter": "D",
+    "text": "wavelength"
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
+    {
+     "label": "2",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "D is the correct answer as wavelength cannot be determined from a graph of displacement against time (only displacement against distance graphs) A is not the correct answer as amplitude is the maximum displacement from the equilibrium position for a wave. B is not the correct answer as the frequency can be calculated from 1/T C is not the correct answer as T is the time between two peaks on a displacement against time graph.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    3,
+    3
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q3",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 3,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Wave properties",
+  "topicMachine": "Kinematics",
+  "topicSource": "verified",
+  "specArea": "Waves — Wave properties",
+  "difficulty": "medium",
+  "difficultyNote": "Sun-Mercury intensity",
+  "subtopic": "Intensity of radiation",
+  "kinds": [
+   "calculation"
+  ],
+  "stem": {
+   "lines": [
+    "When the distance between the Sun and the planet Mercury is 4.60 × 10^{10} m, the",
+    "intensity of solar radiation at the surface of Mercury is 1.45 × 10^{4} W m^{–2}.",
+    "Which of the following expressions gives the power of the Sun?"
+   ],
+   "paraBreaks": [
+    2
+   ],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q3_options.png",
+   "page": 3,
+   "rect": [
+    60.0,
+    478.9,
+    274.0,
+    611.5
+   ],
+   "position": "after",
+   "sha256": "b86944dc18edc33f061c4fbc165107bee5c4f7a32a260dc0637e3782d9e22407"
+  },
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "B",
+   "rows": [
+    {
+     "label": "3",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "B is the correct answer as Power = Intensity × Area where area = 4πr^{2}. A is not the correct answer as the area in this equation is not πr^{2}. C is not the correct answer as Power is not Intensity/Area D is not the correct answer as Power is not Intensity/Area",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    3,
+    3
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q4",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 4,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Diffraction & polarisation",
+  "topicMachine": "Diffraction & polarisation",
+  "topicSource": "verified",
+  "specArea": "Waves — Diffraction & polarisation",
+  "difficulty": "easy",
+  "difficultyNote": "",
+  "subtopic": "Polarisation",
+  "kinds": [
+   "recall"
+  ],
+  "stem": {
+   "lines": [
+    "A ray of unpolarised light is incident on a polarising filter. The polarising filter transmits",
+    "light of intensity I, as shown.",
+    "The polarising filter is then rotated in the direction shown on the diagram.",
+    "Which of the following gives the intensity of light transmitted after the filter has been",
+    "rotated 90°?"
+   ],
+   "paraBreaks": [
+    3
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q4_f5.png",
+     "page": 4,
+     "rect": [
+      231.2,
+      100.0,
+      431.1,
+      261.1
+     ],
+     "position": "before",
+     "afterLine": 2,
+     "sha256": "232294c56876a1268751f62054151076caf4878aacbcd5e8cdcfef0c28d9f68e"
+    }
+   ]
+  },
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q4_options.png",
+   "page": 4,
+   "rect": [
+    60.0,
+    346.9,
+    125.3,
+    459.5
+   ],
+   "position": "after",
+   "sha256": "ad9626dcae426e470b626efaff5c98e6ad0e8eb37b9540c52802fd6c27049717"
+  },
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
+    {
+     "label": "4",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "D is the correct answer as the intensity transmitted by a single polarising filter is independent of the angle of rotation of the filter. A is not the correct answer as the intensity transmitted by a single polarising filter is independent of the angle of rotation of the filter. B is not the correct answer as the intensity transmitted by a single polarising filter is independent of the angle of rotation of the filter. C is not the correct answer as the intensity transmitted by a single polarising filter is independent of the angle of rotation of the filter.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    4,
+    4
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q5",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 5,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Diffraction & polarisation",
+  "topicMachine": "Diffraction & polarisation",
+  "topicSource": "verified",
+  "specArea": "Waves — Diffraction & polarisation",
+  "difficulty": "medium",
+  "difficultyNote": "",
+  "subtopic": "Diffraction & gratings",
+  "kinds": [
+   "graph"
+  ],
+  "stem": {
+   "lines": [
+    "A laser, diffraction grating and screen are set up as shown. The position of the central",
+    "maximum is O and the position of the first order maximum is X.",
+    "The diffraction grating has 300 lines per mm.",
+    "Which of the following expressions gives the wavelength of the laser light?"
+   ],
+   "paraBreaks": [
+    2
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q5_f7.png",
+     "page": 5,
+     "rect": [
+      102.1,
+      126.3,
+      533.7,
+      269.8
+     ],
+     "position": "before",
+     "afterLine": 3,
+     "sha256": "db5a52948e4a307a4823e7dc684121a0731a08ed17f4cc6a8f2406e9201eb59d"
+    }
+   ]
+  },
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q5_options.png",
+   "page": 5,
+   "rect": [
+    60.0,
+    315.7,
+    233.5,
+    489.4
+   ],
+   "position": "after",
+   "sha256": "2fab79ce87b021ca962b5ff66429ebc2cd25cc3ffdcbdd02be17697f40b192a5"
+  },
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
+    {
+     "label": "5",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "D is the correct answer as, for a first order maximum, λ = d sinθ, where d is number of lines per m1 | and sinθ = oositeoo / hypotenuse or (0.333)(2.000) A is not the correct answer as the distance between adjacent slits is not 300,000m. B is not the correct answer as the distance between adjacent slits is not 300,000m. C is not the correct answer as sinθ is not (0.378) / (2.000)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    5,
+    5
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q6",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 6,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Current & charge",
+  "topicMachine": "Current & charge",
+  "topicSource": "verified",
+  "specArea": "DC Electricity — Current & charge",
+  "difficulty": "easy",
+  "difficultyNote": "",
+  "subtopic": "Current as charge flow",
+  "kinds": [
+   "recall"
+  ],
+  "stem": {
+   "lines": [
+    "At a point in a circuit there is a current of 3.0 A.",
+    "Which of the following gives the total charge passing this point in 2.0 minutes?"
+   ],
+   "paraBreaks": [
+    1
+   ],
+   "figures": []
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "0.025 C"
+   },
+   {
+    "letter": "B",
+    "text": "1.5 C"
+   },
+   {
+    "letter": "C",
+    "text": "6.0 C"
+   },
+   {
+    "letter": "D",
+    "text": "360 C"
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
+    {
+     "label": "6",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "D is the correct answer as Q = It where t is time in seconds. A is not the correct answer as Q = It where t is time in seconds. B is not the correct answer as Q = It where t is time in seconds. C is not the correct answer as Q = It where t is time in seconds.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    5,
+    5
+   ],
+   "msPages": [
+    6,
+    7
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q7",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 7,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Atomic spectra & energy levels",
+  "topicMachine": "Work, energy & power",
+  "topicSource": "verified",
+  "specArea": "Particle nature of light — Spectra & energy levels",
+  "difficulty": "medium",
+  "difficultyNote": "photon wavelength from transition",
+  "subtopic": "Energy levels & transitions",
+  "kinds": [
+   "calculation"
+  ],
+  "stem": {
+   "lines": [
+    "The diagram shows an electron transition between two energy levels in a",
+    "hydrogen atom.",
+    "Which of the following could not have caused this transition?"
+   ],
+   "paraBreaks": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q7_f9.png",
+     "page": 6,
+     "rect": [
+      165.1,
+      100.0,
+      427.3,
+      200.5
+     ],
+     "position": "before",
+     "afterLine": 2,
+     "sha256": "cebb0db4162d0072a753cdfd57544d55b6c2c872b5e4dd43567965539f55bdf6"
+    }
+   ]
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "The atom absorbing a photon with an energy of 13.6 eV."
+   },
+   {
+    "letter": "B",
+    "text": "The atom absorbing a photon with an energy of 10.2 eV."
+   },
+   {
+    "letter": "C",
+    "text": "An electron with a kinetic energy of 13.6 eV colliding with the atom."
+   },
+   {
+    "letter": "D",
+    "text": "An electron with a kinetic energy of 10.2 eV colliding with the atom."
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "A",
+   "rows": [
+    {
+     "label": "7",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "A is the correct answer as a photon cannot be partially absorbed by an atom. B is not the correct answer as a photon of 10.2eV would use all of its energy to transfer an electron from the −13.6eV level to the −3.4eV level. C is not the correct answer as an electron of 13.6eV would use 10.2eV to transfer the electron and retain 3.4eV as its own kinetic energy. D is not the correct answer as an electron of 10.2eV could give all its energy to transfer an electron from the −13.6eV level to the −3.4eV level.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    6,
+    6
+   ],
+   "msPages": [
+    7
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q8",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 8,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Circuits, emf & internal resistance",
+  "topicMachine": "Circuits, emf & internal resistance",
+  "topicSource": "verified",
+  "specArea": "DC Electricity — Circuits, emf & internal resistance",
+  "difficulty": "medium",
+  "difficultyNote": "",
+  "subtopic": "Series & parallel networks",
+  "kinds": [
+   "graph"
+  ],
+  "stem": {
+   "lines": [
+    "A battery is connected to identical, uniform, nichrome wires, PQ and RS. A voltmeter is",
+    "connected to the wires as shown. The battery has negligible internal resistance.",
+    "Which of the following is the reading on the voltmeter?"
+   ],
+   "paraBreaks": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q8_f10.png",
+     "page": 6,
+     "rect": [
+      150.7,
+      421.9,
+      444.9,
+      595.3
+     ],
+     "position": "before",
+     "afterLine": 2,
+     "sha256": "3eb8914745337eb6b2835879d78861b4963d18db6463113e078aac9a76421222"
+    }
+   ]
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "1.0 V"
+   },
+   {
+    "letter": "B",
+    "text": "2.0 V"
+   },
+   {
+    "letter": "C",
+    "text": "3.0 V"
+   },
+   {
+    "letter": "D",
+    "text": "4.0 V"
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "B",
+   "rows": [
+    {
+     "label": "8",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "B is the correct answer as the potential across the 0.25m section of PQ is 1.0V, and the potential across the 0.25m section of RS is also 1.0V, leaving 2.0V of p.d. to make the sum of the p.d.s equal to the sum of the e.m.f.s on that loop of the circuit passing through the voltmeter. A is not the correct answer as a p.d. of 1.0V would require an e.m.f. of 3.0V C is not the correct answer as a p.d. of 3.0V would require an e.m.f. of 5.0V D is not the correct answer as a p.d. of 4.0V would require an e.m.f. of 6.0V",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    6,
+    6
+   ],
+   "msPages": [
+    7
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q9",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 9,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Resistance & components",
+  "topicMachine": "Wave properties",
+  "topicSource": "verified",
+  "specArea": "DC Electricity — Resistance & components",
+  "difficulty": "medium",
+  "difficultyNote": "LDR conduction electrons",
+  "subtopic": "Sensors: thermistors & diodes",
+  "kinds": [
+   "recall"
+  ],
+  "stem": {
+   "lines": [
+    "The number of conduction electrons in a light dependent resistor changes as light",
+    "intensity increases.",
+    "Which of the following best explains how the number of conduction electrons changes?"
+   ],
+   "paraBreaks": [
+    2
+   ],
+   "figures": []
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "It decreases because the lattice ions vibrate with a larger amplitude."
+   },
+   {
+    "letter": "B",
+    "text": "It increases because the lattice ions vibrate with a larger amplitude."
+   },
+   {
+    "letter": "C",
+    "text": "It increases because the electrons gain energy from the photons of light."
+   },
+   {
+    "letter": "D",
+    "text": "It decreases because electrons are released due to the photoelectric effect."
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
+    {
+     "label": "9",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "C is the correct answer as semiconductors such as LDRs release more electrons when energy is absorbed. A is not the correct answer as the number of conduction electrons increases. B is not the correct answer as the increase in lattice vibrations is not related to the reason why more conduction electrons are released. D is not the correct answer as the number of conduction electrons increases.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    7,
+    7
+   ],
+   "msPages": [
+    7
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q10",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 10,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Photon model & photoelectricity",
+  "topicMachine": "Wave properties",
+  "topicSource": "verified",
+  "specArea": "Particle nature of light — Photon model",
+  "difficulty": "easy",
+  "difficultyNote": "G P Thomson",
+  "subtopic": "de Broglie wavelength & electron diffraction",
+  "kinds": [
+   "recall"
+  ],
+  "stem": {
+   "lines": [
+    "In 1927, G P Thomson first demonstrated that electrons passing through a nickel crystal",
+    "produce a diffraction pattern.",
+    "Which of the following can be concluded from this observation?"
+   ],
+   "paraBreaks": [
+    2
+   ],
+   "figures": []
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "Electrons behave as particles."
+   },
+   {
+    "letter": "B",
+    "text": "Electrons behave as waves."
+   },
+   {
+    "letter": "C",
+    "text": "Electrons behave as both particles and waves."
+   },
+   {
+    "letter": "D",
+    "text": "Electrons behave as neither particles nor waves."
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "B",
+   "rows": [
+    {
+     "label": "10",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "B is the correct answer as diffraction is a wave property A is not the correct answer as diffraction is not a particle property. C is not the correct answer as diffraction is not a particle property. D is not the correct answer as diffraction is a wave property.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    7,
+    7
+   ],
+   "msPages": [
+    7
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q11",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 11,
+  "type": "written",
+  "totalMarks": 8,
+  "topic": "Refraction & total internal reflection",
+  "topicMachine": "Refraction & total internal reflection",
+  "topicSource": "verified",
+  "specArea": "Waves — Refraction",
+  "difficulty": "medium",
+  "difficultyNote": "ray path through block",
+  "subtopic": "Refractive index & Snell's law",
+  "kinds": [
+   "calculation",
+   "practical"
+  ],
+  "stem": {
+   "lines": [
+    "The diagram shows a ray of light incident on a glass block."
+   ],
+   "paraBreaks": [],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 5,
+    "qwc": false,
+    "lines": [
+     "Complete the diagram to show the path of the ray as it enters the block. Use the",
+     "space below for any calculations.",
+     "refractive index of glass = 1.58"
+    ],
+    "paraBreaks": [
+     2
+    ],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q11_f11.png",
+      "page": 8,
+      "rect": [
+       155.7,
+       135.3,
+       439.5,
+       361.1
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "373cd3a49b891fe791b5cc629a17c51879e0cc182661e2b8a0ad4ce2c982b2e0"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "11(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": 3,
+    "qwc": false,
+    "lines": [
+     "The speed of light in a different type of glass is 1.96 × 10^{8} m s^{–1}.",
+     "Calculate the value of the critical angle at a boundary between this type of glass",
+     "and air.",
+     "Critical angle ="
+    ],
+    "paraBreaks": [
+     1
+    ],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "11(b)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 8,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "11(a)",
+     "marks": 5,
+     "markingPoints": [
+      {
+       "text": "Angle of incidence measured from diagram in range 54-56(°)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of n1sinθ1 = n2sinθ2 with their measured angle of incidence",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "θ2 = 30-32(°)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Normal line drawn correctly at point of incidence",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Ray refracted towards normal Example of calculation Angle of incidence measured as 55° n1sinθ1 = n2sinθ2 so 1.00 × sin 55° = 1.58 × sinθ2 θ2 = sin^{−1} ( 1.00 × sin 55° / 1.58 ) = 31.2°",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      8
+     ]
+    },
+    {
+     "label": "11(b)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of n = c/v with c = 3.00 × 10^{8} ms^{−1}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of sin C = 1/n",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "C = 41° Example of calculation n = _{v}^{c} = 3.00 ×10^{8}ms^{−1} / 1.96 ×10^{8}ms^{−1} = 1.53 sin^{−1} (C) = 1 / 1.53 so C = 40.8°",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      8
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    8,
+    9
+   ],
+   "msPages": [
+    8
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q12",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 12,
+  "type": "written",
+  "totalMarks": 8,
+  "topic": "Resistance & components",
+  "topicMachine": "Circuits, emf & internal resistance",
+  "topicSource": "verified",
+  "specArea": "DC Electricity — Resistance & components",
+  "difficulty": "hard",
+  "difficultyNote": "thermistor milliammeter",
+  "subtopic": "Sensors: thermistors & diodes",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
+  "stem": {
+   "lines": [
+    "A student set up the circuit shown. The battery had a negligible internal resistance.",
+    "The resistance of the thermistor varies with temperature, as shown by the graph."
+   ],
+   "paraBreaks": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q12_f12.png",
+     "page": 10,
+     "rect": [
+      143.9,
+      83.1,
+      451.4,
+      266.2
+     ],
+     "position": "before",
+     "afterLine": 1,
+     "sha256": "0811e7fd2e00164e86abd1cc6cc24ad00fce550e343a4e3bc1fe61ee0e5c242a"
+    }
+   ]
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 4,
+    "qwc": false,
+    "lines": [
+     "Determine the milliammeter reading when the temperature of the thermistor",
+     "is 54 °C.",
+     "Milliammeter reading = mA"
+    ],
+    "paraBreaks": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q12_f13.png",
+      "page": 10,
+      "rect": [
+       90.1,
+       307.2,
+       504.2,
+       698.6
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "34230c91250743b63377f1c417c6450b0f81b311abe1af38fcf8850107b0e8f2"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "12(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": null,
+    "qwc": false,
+    "lines": [],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [
+     {
+      "label": "i",
+      "marks": 2,
+      "qwc": false,
+      "lines": [
+       "Explain how decreasing the temperature of the thermistor affects the voltmeter",
+       "reading. Do not include calculations in your answer."
+      ],
+      "paraBreaks": [],
+      "figures": []
+     },
+     {
+      "label": "ii",
+      "marks": 2,
+      "qwc": false,
+      "lines": [
+       "Explain how decreasing the temperature of the thermistor affects the power",
+       "dissipated by the 2.0 kΩ resistor. Do not include calculations in your answer."
+      ],
+      "paraBreaks": [],
+      "figures": []
+     }
+    ],
+    "msLabels": [
+     "12(b)(i)",
+     "12(b)(ii)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 8,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "12(a)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "Either Resistance at 54°C = 0.95 - 1.0 (kΩ)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of resistors in parallel formula",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of V = IR",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Milliammeter reading = 9.0 (mA)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(MP2 can only be awarded if the thermistor resistance is added to 3.0 kΩ prior to using the formula). Or Resistance at 54°C = 0.95 - 1.0 (kΩ)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of V = IR to calculate current in 2.0 kΩ resistor",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of resistors in series formula and V = IR",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Milliammeter reading = 9.0 (mA) Example of calculation At 54°C, resistance of thermistor (read from graph) = 1.0 kΩ. 1 / R_{T} = 2000 Ω1 + (3000+1000)Ω1 | , so RT = 1333 Ω I = V / R = _{1333 Ω}^{12 V} = 9.0 mA",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/MS_12a_mp8.png"
+      }
+     ],
+     "pages": [
+      9
+     ]
+    },
+    {
+     "label": "12(b)(i)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Resistance (of thermistor) increases",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(Thermistor takes a larger share of the pd) so voltmeter reading increases (MP2 dependent on MP1 being awarded)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      9
+     ]
+    },
+    {
+     "label": "12(b)(ii)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Either Potential difference (across 2.0 kΩ resistor) is constant",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Power dissipated (by 2.0 kΩ resistor) remains the same because P = V^{2}/R",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Or Current (in 2.0 kΩ resistor) is constant",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Power dissipated (by 2.0 kΩ resistor) remains the same because P = I^{2}R",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Or Potential difference and current (for 2.0 kΩ resistor) are both constant",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Power dissipated (by 2.0 kΩ resistor) remains the same because P = VI",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      9
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    10,
+    11
+   ],
+   "msPages": [
+    9
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q13",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 13,
+  "type": "written",
+  "totalMarks": 8,
+  "topic": "Current & charge",
+  "topicMachine": "Current & charge",
+  "topicSource": "verified",
+  "specArea": "DC Electricity — Current & charge",
+  "difficulty": "hard",
+  "difficultyNote": "tungsten filament: I-V + drift velocity",
+  "subtopic": "Drift velocity & number density",
+  "kinds": [
+   "graph",
+   "calculation",
+   "explain"
+  ],
+  "stem": {
+   "lines": [
+    "The photograph shows a thin, coiled, tungsten wire used in a filament light bulb."
+   ],
+   "paraBreaks": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q13_f14.png",
+     "page": 12,
+     "rect": [
+      184.2,
+      87.3,
+      411.0,
+      234.6
+     ],
+     "position": "before",
+     "afterLine": 1,
+     "credit": "(Source: © goran cakmazovic/Shutterstock)",
+     "sha256": "e1f7a777844c4fe3217df2d56e49bf5d5bff2722a7d111e31999d352e5d6275f"
+    }
+   ]
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 2,
+    "qwc": false,
+    "lines": [
+     "Complete the sketch graph to show how current varies with potential difference for",
+     "a filament bulb."
+    ],
+    "paraBreaks": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q13_f15.png",
+      "page": 12,
+      "rect": [
+       209.5,
+       389.3,
+       397.5,
+       550.2
+      ],
+      "position": "after",
+      "answerArea": true,
+      "sha256": "1d11021f87300bbd7458e722f65eaf2dfc81e6659e823069c9bef858cb06fd51"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "13(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": null,
+    "qwc": false,
+    "lines": [
+     "The tungsten wire has a diameter of 0.046 mm and a length of 580 mm. When",
+     "emitting light, there is a current of 0.44 A in the filament and a potential difference",
+     "of 140 V across the filament."
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [
+     {
+      "label": "i",
+      "marks": 3,
+      "qwc": false,
+      "lines": [
+       "Calculate the drift velocity v of the electrons in the tungsten wire.",
+       "number of charge carriers per m^{3} in tungsten = 1.26 × 10^{29}",
+       "v ="
+      ],
+      "paraBreaks": [
+       1
+      ],
+      "figures": []
+     },
+     {
+      "label": "ii",
+      "marks": 3,
+      "qwc": false,
+      "lines": [
+       "When the potential difference across the tungsten filament is 140 V the current in",
+       "the filament is 0.44 A.",
+       "The table shows typical resistivity values for tungsten at different temperatures.",
+       "Deduce the temperature of the filament."
+      ],
+      "paraBreaks": [
+       2
+      ],
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q13_f16.png",
+        "page": 13,
+        "rect": [
+         60.4,
+         410.6,
+         534.8,
+         467.3
+        ],
+        "position": "before",
+        "afterLine": 3,
+        "sha256": "17cdc77a19b0b89c5d11ee453b5d34d1285d0105e405e90adbc9b995c69c6ee3"
+       }
+      ]
+     }
+    ],
+    "msLabels": [
+     "13(b)(i)",
+     "13(b)(ii)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 8,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "13(a)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Correct shape of graph for positive quadrant",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Correct symmetry in negative quadrant I V",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      10
+     ]
+    },
+    {
+     "label": "13(b)(i)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of A = πr^{2}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of I = nqvA",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "v = 1.3 × 10^{−2} ms^{−1} Example of calculation A = πr^{2} = π × (0.023 × 10^{−3} m)^{2} = 1.66 × 10^{−9} m^{2} v = I / nAq = _{(1.26 ×10}_{29}_{m}_{−3}_{) (1.66 × 10}^{0.44 A}_{−9}_{m}_{2}_{)(1.60 ×10}_{−19}_{C)} = 0.0131 ms^{−1}",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/MS_13bi_mp3.png"
+      }
+     ],
+     "pages": [
+      10
+     ]
+    },
+    {
+     "label": "13(b)(ii)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of R = V/I",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of R = ρl/A",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "ρ = 9.1 × 10^{−7} (Ωm), so approximately 2700°C Example of calculation R = 140 V / 0.44 A = 318 Ω ρ = RR / l = ^{(318 Ω)(1.66 ×10}_{0.580 m} ^{−9}^{m}^{2}^{)} = 9.1 × 10^{−7} Ωm, so this most closely matches the resistivity value at 2700°C.",
+       "marks": 1,
+       "guidance": [
+        "(MP2 e.c.f. for A value from part b(i))"
+       ],
+       "example": true,
+       "image": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/MS_13bii_mp3.png"
+      }
+     ],
+     "pages": [
+      10
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    12,
+    13
+   ],
+   "msPages": [
+    10
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q14",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 14,
+  "type": "written",
+  "totalMarks": 11,
+  "topic": "Wave properties",
+  "topicMachine": "Wave properties",
+  "topicSource": "verified",
+  "specArea": "Waves — Wave properties",
+  "difficulty": "hard",
+  "difficultyNote": "earthquake P/S waves, coherence",
+  "subtopic": "Wave basics & the wave equation",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
+  "stem": {
+   "lines": [
+    "When an earthquake occurs, two types of wave travel through the Earth. The two types",
+    "of wave are P-waves (longitudinal) and S-waves (transverse)."
+   ],
+   "paraBreaks": [],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": null,
+    "qwc": false,
+    "lines": [
+     "The velocities of P-waves and S-waves as they travel through the Earth are related",
+     "to the density ρ of the material they are travelling through.",
+     "The velocity v_{p} of P-waves and the velocity v_{s} of S-waves are given by the",
+     "following equations:",
+     "where K and G are constants for a particular material below the Earth’s surface."
+    ],
+    "paraBreaks": [
+     2
+    ],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q14_f17.png",
+      "page": 14,
+      "rect": [
+       197.5,
+       177.2,
+       396.0,
+       223.6
+      ],
+      "position": "before",
+      "afterLine": 4,
+      "sha256": "1d9c5fb7074f2991659d7a997e9c3174e2be5cdb8996c024c13d57bdaeeba5e6"
+     }
+    ],
+    "subparts": [
+     {
+      "label": "i",
+      "marks": 4,
+      "qwc": false,
+      "lines": [
+       "The density of one material is 2700 kg m^{–3}.",
+       "Calculate v_{p} and v_{s} in this material.",
+       "K = 7.55 × 10^{10} Pa",
+       "G = 2.61 × 10^{10} Pa",
+       "v_{p} =",
+       "v_{s} ="
+      ],
+      "paraBreaks": [
+       1,
+       2
+      ],
+      "figures": []
+     },
+     {
+      "label": "ii",
+      "marks": 2,
+      "qwc": false,
+      "lines": [
+       "The Earth contains layers of liquid. The value of G for liquids is 0.",
+       "Explain whether S-waves can travel through liquids."
+      ],
+      "paraBreaks": [
+       1
+      ],
+      "figures": []
+     }
+    ],
+    "msLabels": [
+     "14(a)(i)",
+     "14(a)(ii)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": null,
+    "qwc": false,
+    "lines": [
+     "During a single earthquake, S-waves can be produced by more than one source.",
+     "If two coherent S-waves meet, interference can take place."
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [
+     {
+      "label": "i",
+      "marks": 2,
+      "qwc": false,
+      "lines": [
+       "Explain what is meant by coherent."
+      ],
+      "paraBreaks": [],
+      "figures": []
+     },
+     {
+      "label": "ii",
+      "marks": 3,
+      "qwc": false,
+      "lines": [
+       "A scientist created a model to predict the effect of two coherent S-waves at",
+       "different distances from the source. The model predicted the amplitude of the",
+       "S-waves at positions A and B shown on the diagram.",
+       "position A | position B",
+       "coherent sources of",
+       "waves",
+       "The amplitude of the waves at position A was zero. The amplitude of the waves",
+       "at position B was greater than zero.",
+       "Explain why the amplitude of the waves at position A was zero."
+      ],
+      "paraBreaks": [
+       8
+      ],
+      "figures": []
+     }
+    ],
+    "msLabels": [
+     "14(b)(i)",
+     "14(b)(ii)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 11,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "14(a)(i)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "K+^{4}G Use of v_{p} = ඨ 3 / ρ",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of v_{s} = ට G / ρ",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "vp = 6400 ms^{−1}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "vs = 3100 ms^{−1} (Only one unit error applied across both answers) Example of calculation K+4G | (7.55 × 10^{10}Pa)+4 (2.61 × 10^{10}Pa) v_{p} = ඨ 3 / ρ = ඨ | _{(}_{2700 kg}^{3} _{m}_{−3}_{)} | = 6392 ms^{−1} v_{s} = ට G / ρ = ට(/(^{2.61 × 10}_{2700 kg}_{m}^{10}_{−3}^{Pa)}_{)} = 3109 ms^{−1}",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/MS_14ai_mp4.png"
+      }
+     ],
+     "pages": [
+      11
+     ]
+    },
+    {
+     "label": "14(a)(ii)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "(When G = 0), vs = 0 (ms^{−1})",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "S-waves cannot travel through liquids (MP2 dependent on MP1 being awarded)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      11
+     ]
+    },
+    {
+     "label": "14(b)(i)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Same frequency",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Constant phase difference/relationship",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      11
+     ]
+    },
+    {
+     "label": "14(b)(ii)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "There is a path difference (for waves travelling from the two sources to A)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "This causes a phase difference of π radians / 180° (at A) Or waves are in antiphase (at A)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Destructive interference/superposition (at A)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      11
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    14,
+    15
+   ],
+   "msPages": [
+    11
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q15",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 15,
+  "type": "written",
+  "totalMarks": 12,
+  "topic": "Circuits, emf & internal resistance",
+  "topicMachine": "Circuits, emf & internal resistance",
+  "topicSource": "verified",
+  "specArea": "DC Electricity — Circuits, emf & internal resistance",
+  "difficulty": "hard",
+  "difficultyNote": "three resistors + cell",
+  "subtopic": "Series & parallel networks",
+  "kinds": [
+   "explain",
+   "calculation"
+  ],
+  "stem": {
+   "lines": [
+    "The diagram shows a circuit containing three identical resistors, A, B and C. The cell",
+    "has negligible internal resistance."
+   ],
+   "paraBreaks": [],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 6,
+    "qwc": true,
+    "lines": [
+     "Explain how measurements of current and potential difference could be used to",
+     "demonstrate that charge and energy are both conserved in this circuit. Your answer",
+     "should refer to resistors A, B and C."
+    ],
+    "paraBreaks": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q15_f18.png",
+      "page": 16,
+      "rect": [
+       206.1,
+       101.3,
+       389.2,
+       213.0
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "5051a33fa92f7d488caf2eced88121e52ae959bcf8396504d078efaf97481121"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "15(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": null,
+    "qwc": false,
+    "lines": [],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [
+     {
+      "label": "i",
+      "marks": 3,
+      "qwc": false,
+      "lines": [
+       "Calculate the total resistance of the circuit.",
+       "resistance of each resistor = 12.5 Ω",
+       "Total resistance ="
+      ],
+      "paraBreaks": [
+       1
+      ],
+      "figures": []
+     },
+     {
+      "label": "ii",
+      "marks": 3,
+      "qwc": false,
+      "lines": [
+       "The resistors are connected to a different cell, with e.m.f. E , as shown. The cell",
+       "has an internal resistance.",
+       "Describe how a single ammeter reading can be used to determine the internal",
+       "resistance of the cell. You should add to the diagram to show the position of",
+       "this ammeter."
+      ],
+      "paraBreaks": [],
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q15_f19.png",
+        "page": 17,
+        "rect": [
+         206.1,
+         332.4,
+         389.2,
+         462.5
+        ],
+        "position": "before",
+        "afterLine": 2,
+        "sha256": "d43baa9838dc1c62f6bcd891c3b407ba8c7b46e77eb75c19b0085a8223565381"
+       }
+      ]
+     }
+    ],
+    "msLabels": [
+     "15(b)(i)",
+     "15(b)(ii)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 12,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "15(a)",
+     "marks": 6,
+     "markingPoints": [
+      {
+       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded IC points for indicative content. / IC mark Max linkage mark | Max final mark 6/5 4 / 3 2/2 | 6/5 4/3 3 / 2 1/1 | 4/3 2/1 2 / 1 0/0 | 2/1 0 0 / The following table shows how the marks should be awarded for structure and 0 | 0 lines of reasoning. Number of marks awarded for structure of answer and sustained line of reasoning Answer shows a coherent and logical structure with linkages and fully sustained lines of reasoning | 2 demonstrated throughout Answer is partially structured with some linkages | 1 and lines of reasoning Answer has no linkages between points and is | 0 unstructured Indicative content",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Current is the rate of flow of charge",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Current is the same at all points in a series circuit Or current in C = current in cell.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• total current going into a junction = total current out of junction Or current in C/cell = current in A + current in B Or current splits (equally) between A and B",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• p.d. is energy transferred per unit charge",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• p.d is shared between components in series Or p.d. across C + p.d. across A = e.m.f. of cell Or p.d. across C + p.d. across B = e.m.f. of cell Or p.d. across C + p.d. across A/B combination = e.m.f. of cell",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• p.d. is the same across components in parallel Or p.d. across A is the same as that across B",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      12
+     ]
+    },
+    {
+     "label": "15(b)(i)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Use of resistors in parallel formula",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of resistors in series formula",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Total resistance = 18.8 Ω Example of calculation For parallel section, 1 / R_{P} = _{12.5Ω}^{1} + _{12.5Ω}^{1} so RP = 6.25Ω Rtotal = 6.25Ω + 12.5Ω = 18.75Ω.",
+       "marks": 1,
+       "guidance": [
+        "(Allow MP1 for use of R^{2} / 2R)"
+       ],
+       "example": true,
+       "image": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/MS_15bi_mp3.png"
+      }
+     ],
+     "pages": [
+      13
+     ]
+    },
+    {
+     "label": "15(b)(ii)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Equation for sum of p.d. = sum of e.m.f. seen e.g. ε = IR + Ir",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Rearranged to make r the subject of the formula e.g. r = ε − R",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Ammeter labelled anywhere on series part of circuit",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Or Terminal p.d. calculated using IR",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Subtract from ε and divide by ammeter reading",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Ammeter labelled anywhere on series part of circuit",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Or ε divided by ammeter reading",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Subtract answer for (b)(i) from this value",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Ammeter labelled anywhere on series part of circuit",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      13
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    16,
+    17
+   ],
+   "msPages": [
+    12,
+    13
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q16",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 16,
+  "type": "written",
+  "totalMarks": 12,
+  "topic": "Superposition & standing waves",
+  "topicMachine": "Wave properties",
+  "topicSource": "verified",
+  "specArea": "Waves — Superposition",
+  "difficulty": "hard",
+  "difficultyNote": "string stationary waves + phase",
+  "subtopic": "Standing waves & harmonics",
+  "kinds": [
+   "explain",
+   "calculation"
+  ],
+  "stem": {
+   "lines": [
+    "A student investigated stationary waves on a stretched string. The string was attached to",
+    "a vibrator and a mass M, as shown."
+   ],
+   "paraBreaks": [],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 3,
+    "qwc": false,
+    "lines": [
+     "Explain how a stationary wave forms on the string."
+    ],
+    "paraBreaks": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q16_f20.png",
+      "page": 18,
+      "rect": [
+       78.9,
+       100.0,
+       518.4,
+       202.9
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "f233fb046786fe3ecd8d316599d260d10fc848d65c6ab1b8ff6b6eb448de28c6"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "16(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": 5,
+    "qwc": false,
+    "lines": [
+     "The frequency of the stationary wave was 30.0 Hz. The distance between the",
+     "vibrator and the pulley was 3.600 m. Point R is 0.600 m from the pulley, as shown.",
+     "Determine whether there was a node at point R.",
+     "M = 0.300 kg",
+     "mass per unit length of string = 2.27 × 10^{−3} kg m^{−1}"
+    ],
+    "paraBreaks": [
+     3
+    ],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q16_f21.png",
+      "page": 19,
+      "rect": [
+       70.0,
+       97.0,
+       525.0,
+       305.0
+      ],
+      "position": "before",
+      "afterLine": 2,
+      "sha256": "7f67c4b04e250c6f1da279b8ff4fb08d90d13c79a140d53154b96bb6a67176ae"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "16(b)"
+    ]
+   },
+   {
+    "label": "c",
+    "marks": null,
+    "qwc": false,
+    "lines": [
+     "The mass M was changed and the frequency of the vibrator was adjusted, so that a",
+     "different stationary wave formed on the string. Adjacent nodes were separated by",
+     "0.400 m. The diagram shows two points, S and T, on the string at an instant when",
+     "the string was straight."
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [
+     {
+      "label": "i",
+      "marks": 2,
+      "qwc": false,
+      "lines": [
+       "Explain the phase relationship between points S and T."
+      ],
+      "paraBreaks": [],
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q16_f22.png",
+        "page": 20,
+        "rect": [
+         101.6,
+         125.1,
+         493.6,
+         151.8
+        ],
+        "position": "before",
+        "afterLine": 0,
+        "sha256": "73a0813ce6ca714f1a89c9438baadc5fa46fa5d1dea16adb8aca1c833ab0e563"
+       },
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q16_f23.png",
+        "page": 20,
+        "rect": [
+         210.2,
+         167.5,
+         341.9,
+         190.8
+        ],
+        "position": "before",
+        "afterLine": 0,
+        "sha256": "1dc1638b2edbab61edaa038c87616873596a7beb778458912fe5dac7f12b607e"
+       }
+      ]
+     },
+     {
+      "label": "ii",
+      "marks": 2,
+      "qwc": false,
+      "lines": [
+       "Explain how the amplitude of vibration of the string at point S compares with",
+       "the amplitude of vibration of the string at point T."
+      ],
+      "paraBreaks": [],
+      "figures": []
+     }
+    ],
+    "msLabels": [
+     "16(c)(i)",
+     "16(c)(ii)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 12,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "16(a)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Wave reflected",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "at the pulley",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Superposition/interference (takes place)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      14
+     ]
+    },
+    {
+     "label": "16(b)",
+     "marks": 5,
+     "markingPoints": [
+      {
+       "text": "Use of W = mg",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of v = √(T/μ)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of v = fλ to find λ",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "λ = 1.2 (m)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "node to node distance = λ/2, so there is a node at R Or See λ/2 = 0.6m, so there is a node at R Example of calculation Tension in string = W = mg = (0.300 kg) (9.81 Nkg^{−1}) = 2.94N v = √(T/μ) = ට 2.94 N / 2.27 × 10^{−3} kg m^{−1} = 36.0 ms^{−1} λ = v / f = ^{(36.0 m s}_{(30 Hz)}^{−1}^{)} = 1.20 m node to node distance = λ/2, so node to node distance = 0.60 m.",
+       "marks": 1,
+       "guidance": [
+        "(MP4 requires evidence of calculation)"
+       ],
+       "example": true,
+       "image": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/MS_16b_mp5.png"
+      }
+     ],
+     "pages": [
+      14
+     ]
+    },
+    {
+     "label": "16(c)(i)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "S and T are in antiphase Or 180° out of phase Or π radians out of phase",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "S and T are in adjacent node-to-node regions Or S and T are in adjacent loops",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      14
+     ]
+    },
+    {
+     "label": "16(c)(ii)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "S has a greater amplitude than T",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "S is at an antinode and T is between a node and antinode Or S is at an antinode and T is not Or T is closer to a node than S (MP2 dependent on MP1)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      14
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    18,
+    20
+   ],
+   "msPages": [
+    14
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph12-2022-jun-Q17",
+  "session": "June 2022",
+  "sessionKey": "wph12-2022-jun",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 2,
+  "year": 2022,
+  "series": "June",
+  "paperCode": "WPH12/01",
+  "number": 17,
+  "type": "written",
+  "totalMarks": 11,
+  "topic": "Photon model & photoelectricity",
+  "topicMachine": "Photon model & photoelectricity",
+  "topicSource": "verified",
+  "specArea": "Particle nature of light — Photon model",
+  "difficulty": "hard",
+  "difficultyNote": "UVA/UVB/UVC deduce",
+  "subtopic": "Photoelectric equation & work function",
+  "kinds": [
+   "calculation",
+   "explain",
+   "graph"
+  ],
+  "stem": {
+   "lines": [
+    "Ultraviolet light is incident on a zinc plate. If the photon energy is greater than the work",
+    "function of the zinc, electrons are released."
+   ],
+   "paraBreaks": [],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 1,
+    "qwc": false,
+    "lines": [
+     "State what is meant by work function."
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "17(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": 6,
+    "qwc": false,
+    "lines": [
+     "The ultraviolet (UV) section of the electromagnetic spectrum can be split into three",
+     "parts, known as UVA, UVB and UVC. The range of wavelengths of these parts is",
+     "given in the table.",
+     "The minimum de Broglie wavelength of the released electrons is 1.50 × 10^{−9} m.",
+     "Deduce whether the ultraviolet light incident upon the zinc plate is UVA, UVB",
+     "or UVC.",
+     "work function of zinc = 4.30 eV"
+    ],
+    "paraBreaks": [
+     4,
+     6
+    ],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q17_f24.png",
+      "page": 22,
+      "rect": [
+       114.3,
+       249.7,
+       481.0,
+       306.4
+      ],
+      "position": "before",
+      "afterLine": 3,
+      "sha256": "3cfb49c29631126f258c75b64f42f8f4b5920c2d223cd011d551f92863f93abb"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "17(b)"
+    ]
+   },
+   {
+    "label": "c",
+    "marks": 4,
+    "qwc": false,
+    "lines": [
+     "A student used a zinc plate and UV light of different frequencies in an experiment.",
+     "The student’s graph of maximum kinetic energy of the released electrons against the",
+     "frequency of the incident UV light is shown.",
+     "Einstein’s photoelectric equation applies to this situation.",
+     "hf = φ + ½mv^{2}_{max}",
+     "Describe two ways that the graph is not consistent with the values known for a zinc",
+     "plate. Your answer should include calculations.",
+     "work function of zinc = 4.30 eV"
+    ],
+    "paraBreaks": [
+     7
+    ],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q17_f25.png",
+      "page": 23,
+      "rect": [
+       109.7,
+       106.9,
+       497.3,
+       302.0
+      ],
+      "position": "before",
+      "afterLine": 3,
+      "sha256": "96809ec4e3aa6984137ea69e00c01233aa11f87a2f4e4dcbbe1e512f389c437f"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "17(c)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 11,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "17(a)",
+     "marks": 11,
+     "markingPoints": [
+      {
+       "text": "Minimum energy (required to release electrons from the surface of a metal)",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      15
+     ]
+    },
+    {
+     "label": "17(b)",
+     "marks": 16,
+     "markingPoints": [
+      {
+       "text": "Use of λ = h/p with λ = 1.50 × 10^{−9} m Use of p = mv with m = 9.11 × 10^{−31} kg Converts work function from eV into J Use of hf = Φ + ½mv^{2}max to find hf Use of E = hfandv = fλ to find λ λ = 250 nm, so UVC Example of calculation λ = h/p so p = h/λ= (6.63 × 10^{−34} Js) / (1.50 × 10^{−9} m) = 4.42 × 10^{−25} kgms^{−1} so v = p / m = (4.42 × 10/(9.11 × 10−25/−31kg/kg)^{m}^{s}^{−1}^{)} = 4.85 × 10^{5} ms^{−1} KE = ½mv^{2} = ½ (9.11 × 10^{−31} kg) (4.85 × 10^{5} ms^{−1})^{2} = 1.07 × 10^{−19} J Φ = (4.30 eV)(1.60 × 10^{−19} JeV^{−1}) = 6.88 × 10^{−19} J E = hf = Φ + ½mv^{2}max = 6.88 × 10^{−19} J + 1.07 × 10^{−19} J = 7.95 × 10^{−19} J f = E / h = _{(6.63 × 10}(7.95 × 10/−34−19/Js)^{J)} = 1.20 × 10^{15} Hz λ = v / f = (3.00 × 10/(1.20 × 10^{8}ms/15_{Hz)}^{−1}^{)} = 2.50 × 10^{−7} m (250nm) UVC",
+       "marks": null,
+       "guidance": [],
+       "example": true,
+       "image": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/MS_17b_mp0.png"
+      }
+     ],
+     "pages": [
+      15
+     ]
+    },
+    {
+     "label": "17(c)",
+     "marks": 14,
+     "markingPoints": [
+      {
+       "text": "MAX 2 for work function y-intercept of graph should be (negative) work function y-intercept is approximately (-) 10.0 eV (so cannot be zinc) Or MAX 2 for threshold frequency Threshold frequency is the x-intercept / 7.5 × 10^{14} Hz threshold frequency should be 1.0 × 10^{15} Hz, (so cannot be zinc) Or MAX 2 for Planck constant Gradient of graph should be the Planck constant (allow “gradient = h”) Calculates that gradient of the graph is approx. 2.1 × 10^{−33} (Js) (so not correct) (Alternative for work function pair of marks: hf0 should be the work function Or calculate work function from hf0 hf0 from graph = 3.1eV (so cannot be zinc) (1))",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      15
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    22,
+    23
+   ],
+   "msPages": [
+    15
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U2/2022-jun/qp.pdf",
+    "ms": "IAL/physics/U2/2022-jun/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "dcbdfbe6e782a0dc6694b70631f2a8b9737f4fdbda3ab00c631ffa91971553bf",
+    "ms": "611884f6f431cf97fb33550a5f0a46ca90c9b2bb52b329d8ddbcf5f814dc3e4e"
+   }
+  }
+ }
+]

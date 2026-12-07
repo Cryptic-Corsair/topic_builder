@@ -17,7 +17,7 @@ import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, u
 import { Eye, FileText, Loader2, Maximize2 } from "lucide-react";
 import type { Question } from "@/lib/types";
 import { paperNumbering } from "@/lib/assemble";
-import { activePaperMeta } from "@/lib/paper-meta";
+import { activePaperMeta, pubCodeOf } from "@/lib/paper-meta";
 import registryJson from "@/lib/paper-registry.json";
 import { PAGE_W, PAGE_H, TOP_FIRST, LIMIT, MS_MCQ, MS_W, OPT_PITCH, STRIP_C } from "@/lib/paper-layout";
 import { FORMULA_SHEETS } from "@/lib/formulae-data";
@@ -809,6 +809,7 @@ function QpLivePages({
   onVisible: (n: number) => void;
 }) {
   const meta = useMemo(() => activePaperMeta(questions.map((q) => q.paperCode).filter(Boolean) as string[]), [questions]);
+  const pub = pubCodeOf(meta.paperCode);
   const formulaSheet = settings.formulaSheet ? formulaSheetId : null;
   const fxPages = useMemo(
     () => (formulaSheet ? planFormulaPages(FORMULA_SHEETS[formulaSheet]) : []),
@@ -847,7 +848,7 @@ function QpLivePages({
         const pn = firstContentPage + pi;
         return (
           <PageShell key={`qp-${pi}`} pageNum={pn} scale={scale} onVisible={onVisible} bodyFamily={settings.fontFace}>
-            <QPPageChrome pageNum={pn} totalPages={totalPages} isFormula={false} optRows={optRows} chrome={chrome} />
+            <QPPageChrome pageNum={pn} totalPages={totalPages} isFormula={false} optRows={optRows} chrome={chrome} pub={pub} />
             {page.map((b, bi) => {
               const geom = blockGeom(b as Block);
               return (
@@ -865,7 +866,7 @@ function QpLivePages({
         const pn = firstContentPage + pages.length + k;
         return (
           <PageShell key={`extra-${k}`} pageNum={pn} scale={scale} onVisible={onVisible} bodyFamily={settings.fontFace}>
-            <QPPageChrome pageNum={pn} totalPages={totalPages} isFormula={false} chrome={chrome} />
+            <QPPageChrome pageNum={pn} totalPages={totalPages} isFormula={false} chrome={chrome} pub={pub} />
             <div
               style={{
                 ...PP_CAR, position: "absolute", left: 0, right: 0, top: `${70.5 - 8.5 * 0.36}pt`,
@@ -882,7 +883,7 @@ function QpLivePages({
         const pn = firstContentPage + pages.length + settings.extraPages + pi;
         return (
           <PageShell key={`fx-${pi}`} pageNum={pn} scale={scale} onVisible={onVisible} bodyFamily={settings.fontFace}>
-            <QPPageChrome pageNum={pn} totalPages={totalPages} isFormula chrome={chrome} />
+            <QPPageChrome pageNum={pn} totalPages={totalPages} isFormula chrome={chrome} pub={pub} />
             <FormulaPageContent rows={FORMULA_SHEETS[formulaSheet!]} idxs={idxs} isFirst={pi === 0} />
             <Watermark text={wm} />
           </PageShell>

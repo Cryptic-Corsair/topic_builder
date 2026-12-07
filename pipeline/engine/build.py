@@ -33,6 +33,13 @@ from engine import verify
 ROOT = "/home/z/my-project"
 SRC = f"{ROOT}/pipeline/sources"
 BANK = f"{ROOT}/pipeline/bank"
+
+# printed-MS-total misprints, human-verified (see ms_total_exceptions.json)
+_MS_TOTAL_EXC_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                  "ms_total_exceptions.json")
+_MS_TOTAL_EXC = {}
+if os.path.exists(_MS_TOTAL_EXC_PATH):
+    _MS_TOTAL_EXC = json.load(open(_MS_TOTAL_EXC_PATH, encoding="utf-8")).get("exceptions", {})
 REGISTRY_PATH = f"{ROOT}/src/lib/paper-registry.json"
 ENGINE_VERSION = "3.0.0"
 SCHEMA_VERSION = 3
@@ -61,9 +68,22 @@ def sha256(path):
     return h.hexdigest()
 
 
-def _strip_number(lines):
-    if lines:
+def _strip_number(lines, number=None):
+    """Strip the leading question number ('5\t Which of...') from the stem.
+    With number: search the first few lines — a shared-context preamble
+    ('Questions 5 and 6 refer to...') pushes the question's own numbered
+    line further down, so lines[0] is not always the numbered one."""
+    if not lines:
+        return lines
+    if number is None:
         lines[0] = re.sub(r"^\d{1,2}[\t ]+", "", lines[0])
+        return lines
+    pat = re.compile(rf"^{number}[\t ]+(.*)$")
+    for i in range(min(len(lines), 6)):
+        m = pat.match(lines[i])
+        if m:
+            lines[i] = m.group(1)
+            break
     return lines
 
 
@@ -80,6 +100,235 @@ def _figure_entry(f):
     # file it serves is byte-identical to the one the pipeline extracted
     e["sha256"] = sha256(f["path"])
     return e
+
+
+# ---------------------------------------------------------------- corrections
+
+_CORRECTIONS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                 "text_corrections.json")
+
+
+def _apply_line_edits(lines, para_breaks, replaces, removals):
+    """Exact-match replaces + removals on a line list. Removals shift the
+    line indices, so para_breaks (and any figure afterLine anchor) must be
+    remapped: a break at index i moves down by the number of removed lines
+    before it. Returns (new_lines, new_breaks)."""
+    out, removed_before = [], []
+    for i, ln in enumerate(lines):
+        if ln in (replaces or {}):
+            out.append(replaces[ln])
+        elif ln in (removals or []):
+            removed_before.append(i)
+        else:
+            out.append(ln)
+    new_breaks = []
+    for b in para_breaks or []:
+        shift = sum(1 for i in removed_before if i < b)
+        nb = b - shift
+        # strict: a break at/past the end of the shortened list is meaningless
+        # (joinParagraphs ignores it) and would fail the para_breaks gate
+        if 0 < nb < len(out):
+            new_breaks.append(nb)
+    return out, new_breaks
+
+
+def _remap_anchors(figs, removed_before, replaces):
+    """Figure afterLine anchors live on line indices — remap them after
+    line removals (same shift rule as para_breaks)."""
+    for f in figs:
+        al = f.get("afterLine")
+        if al is None:
+            continue
+        shift = sum(1 for i in removed_before if i < al)
+        f["afterLine"] = al - shift
+    return figs
+
+
+def _iter_all_figures(rec):
+    """Every figure dict of a record (stem, parts, subparts) — MUTABLE."""
+    figs = list(rec["stem"]["figures"])
+    for p in rec["parts"]:
+        figs += p["figures"]
+        for sp in p["subparts"]:
+            figs += sp["figures"]
+    return figs
+
+
+def _apply_text_corrections(key, records, doc, out_dir):
+    """Manual question-text corrections, verified against the source QP
+    PDFs at glyph level (text_corrections.json). Applied AFTER parse and
+    BEFORE the QA gates, so a rebuild reproduces them forever and the
+    gates still check the corrected data. NEVER hand-edit bank.json."""
+    if not os.path.exists(_CORRECTIONS_PATH):
+        return
+    import fitz
+    all_corr = json.load(open(_CORRECTIONS_PATH, encoding="utf-8"))
+    sess = all_corr.get(key)
+    if not sess:
+        return
+    from engine import figures as FG
+    from engine.spans import build_rows
+    from engine.qp import merge_qp_fractions
+    from engine import verify as _verify_mod
+    by_num = {r["number"]: r for r in records}
+    figs_dir = os.path.join(out_dir, "figures")
+    os.makedirs(figs_dir, exist_ok=True)
+    n_applied = 0
+    edited_recs = []
+
+    def re_crop(fig):
+        FG.crop_figure(doc, [(fig["page"] - 1, fitz.Rect(fig["rect"]))],
+                       fig["path"])
+        fig["sha256"] = sha256(fig["path"])
+
+    for num_str, corr in sess.items():
+        try:
+            num = int(num_str)
+        except ValueError:
+            continue  # _meta keys
+        rec = by_num.get(num)
+        if rec is None:
+            print(f"   corrections {key} Q{num}: QUESTION NOT FOUND — stale entry?")
+            continue
+        edited_recs.append(rec)
+
+        stem = rec["stem"]
+        stem_repl = corr.get("stemReplaceLines") or {}
+        stem_rm = corr.get("stemRemoveLines") or []
+        if stem_repl or stem_rm:
+            removed_before = [i for i, ln in enumerate(stem["lines"])
+                              if ln in stem_rm]
+            new_lines, new_breaks = _apply_line_edits(
+                stem["lines"], stem.get("paraBreaks"),
+                stem_repl, stem_rm)
+            n_unmatched = len(stem_rm) + len(stem_repl) - (
+                sum(1 for ln in stem["lines"] if ln in stem_rm)
+                + sum(1 for ln in stem["lines"] if ln in stem_repl))
+            stem["lines"] = new_lines
+            stem["paraBreaks"] = new_breaks
+            _remap_anchors(stem["figures"], removed_before, stem_repl)
+            if n_unmatched:
+                print(f"   corrections {key} Q{num}: {n_unmatched} stem edit(s) unmatched")
+            n_applied += 1
+
+        opts = corr.get("optionsReplace") or {}
+        if opts:
+            hit = 0
+            for o in rec["options"]:
+                if o["letter"] in opts:
+                    o["text"] = opts[o["letter"]]
+                    hit += 1
+            if hit != len(opts):
+                print(f"   corrections {key} Q{num}: optionsReplace unmatched "
+                      f"({hit}/{len(opts)})")
+            n_applied += 1
+
+        part_edits = corr.get("partEdits") or {}
+        for label, ed in part_edits.items():
+            target = None
+            for p in rec["parts"]:
+                if (p["label"] or "") == label:
+                    target = p
+                    break
+            if target is None:
+                print(f"   corrections {key} Q{num}: part {label!r} not found")
+                continue
+            repl = ed.get("replaceLines") or {}
+            rm = ed.get("removeLines") or []
+            if repl or rm:
+                removed_before = [i for i, ln in enumerate(target["lines"])
+                                  if ln in rm]
+                new_lines, new_breaks = _apply_line_edits(
+                    target["lines"], target.get("paraBreaks"), repl, rm)
+                unmatched = len(rm) + len(repl) - (
+                    sum(1 for ln in target["lines"] if ln in rm)
+                    + sum(1 for ln in target["lines"] if ln in repl))
+                target["lines"] = new_lines
+                target["paraBreaks"] = new_breaks
+                _remap_anchors(target["figures"], removed_before, repl)
+                if unmatched:
+                    print(f"   corrections {key} Q{num} part {label}: "
+                          f"{unmatched} edit(s) unmatched")
+                n_applied += 1
+            rm_figs = ed.get("removeFigures") or []
+            if rm_figs:
+                target["figures"] = [f for f in target["figures"]
+                                     if os.path.basename(f["path"]) not in rm_figs]
+                n_applied += 1
+            for sp_label, sp_ed in (ed.get("subpartEdits") or {}).items():
+                sp_t = next((sp for sp in target["subparts"]
+                             if sp["label"] == sp_label), None)
+                if sp_t is None:
+                    print(f"   corrections {key} Q{num} part {label} sub {sp_label}: not found")
+                    continue
+                sp_repl = sp_ed.get("replaceLines") or {}
+                sp_rm = sp_ed.get("removeLines") or []
+                if sp_repl or sp_rm:
+                    new_lines, new_breaks = _apply_line_edits(
+                        sp_t["lines"], sp_t.get("paraBreaks"), sp_repl, sp_rm)
+                    sp_t["lines"] = new_lines
+                    sp_t["paraBreaks"] = new_breaks
+                    n_applied += 1
+
+        # figure rect updates + credits (global within the question)
+        rects = corr.get("figureRects") or {}
+        credits = corr.get("figureCredits") or {}
+        if rects or credits:
+            for f in _iter_all_figures(rec):
+                base = os.path.basename(f["path"])
+                if base in rects:
+                    f["rect"] = [round(v, 1) for v in rects[base]]
+                    re_crop(f)
+                if base in credits:
+                    f["credit"] = credits[base]
+            n_applied += 1
+
+        # added figures
+        adds = corr.get("stemAddFigures") or []
+        for k, spec in enumerate(adds, 1):
+            path = os.path.join(figs_dir, f"Q{num}_fx{k}.png")
+            fig = {"path": path, "page": spec["page"],
+                   "rect": [round(v, 1) for v in spec["rect"]],
+                   "position": spec.get("position", "before")}
+            if spec.get("afterLine") is not None:
+                fig["afterLine"] = int(spec["afterLine"])
+            FG.crop_figure(doc, [(fig["page"] - 1, fitz.Rect(fig["rect"]))], path)
+            fig["sha256"] = sha256(path)
+            stem["figures"].append(fig)
+            n_applied += 1
+        part_adds = corr.get("partAddFigures") or {}
+        for label, specs in part_adds.items():
+            target = next((p for p in rec["parts"]
+                           if (p["label"] or "") == label), None)
+            if target is None:
+                print(f"   corrections {key} Q{num}: partAddFigures part {label!r} not found")
+                continue
+            for k, spec in enumerate(specs, 1):
+                path = os.path.join(figs_dir, f"Q{num}_fx{len(adds) + k}.png")
+                fig = {"path": path, "page": spec["page"],
+                       "rect": [round(v, 1) for v in spec["rect"]],
+                       "position": spec.get("position", "before")}
+                if spec.get("afterLine") is not None:
+                    fig["afterLine"] = int(spec["afterLine"])
+                FG.crop_figure(doc, [(fig["page"] - 1, fitz.Rect(fig["rect"]))], path)
+                fig["sha256"] = sha256(path)
+                target["figures"].append(fig)
+                n_applied += 1
+    if n_applied:
+        print(f"   corrections: {n_applied} edit group(s) applied to {key}")
+    # line edits shift paraBreaks indices and break the stored-vs-source
+    # rhythm correspondence: re-derive the breaks from the source geometry
+    # (same computation the para_breaks_match gate checks) so corrected
+    # questions keep the printed paragraph rhythm
+    if edited_recs:
+        rows_by_page = {}
+        for pno in range(len(doc)):
+            rows = build_rows(doc[pno], pno, do_ocr=False,
+                              x_range=(30, 560), y_range=(42, 800),
+                              table_gap=25.0)
+            rows_by_page[pno] = merge_qp_fractions(rows, doc[pno])
+        for rec in edited_recs:
+            _verify_mod._derive_record_breaks(rec, rows_by_page, sync=True)
 
 
 def _distribute_figures(q, parts):
@@ -109,6 +358,7 @@ def build_session(key: str, reg: dict):
     out_dir = f"{BANK}/{key}"
     qp_path = os.path.join(SRC, s["srcQp"])
     ms_path = os.path.join(SRC, s["srcMs"])
+    _exc_applied = []
 
     doc, qs = parse_qp(qp_path, out_dir, key)
     ms = ms_to_dict(parse_ms(ms_path, figures_dir=f"{out_dir}/figures"))
@@ -123,13 +373,13 @@ def build_session(key: str, reg: dict):
     records = []
     for q in qs:
         stem_lines = [r.text.strip() for r in q.stem_rows if r.text.strip()]
-        _strip_number(stem_lines)
+        _strip_number(stem_lines, q.number)
 
         parts = []
         for p in q.parts:
             plines = [l for l in p.lines if l.strip()]
             if not p.label:
-                _strip_number(plines)
+                _strip_number(plines, q.number)
             parts.append({
                 "label": p.label,
                 "marks": p.marks,
@@ -149,6 +399,7 @@ def build_session(key: str, reg: dict):
                 parts[pi]["subparts"].append({
                     "label": sp.label,
                     "marks": sp.marks,
+                    "qwc": sp.qwc,
                     "lines": splines,
                     "paraBreaks": [i for i in sp.para_breaks if i < len(splines)],
                     "figures": sub_figs.get((pi, si), []),
@@ -156,6 +407,16 @@ def build_session(key: str, reg: dict):
 
         # MS rows per part label
         qms = ms.get(str(q.number), {})
+        # printed-MS-total misprint (documented exceptions only): the row sum
+        # AND the QP total must agree on the true value before the rewrite.
+        _exc = _MS_TOTAL_EXC.get(key, {}).get(str(q.number))
+        if _exc and qms.get("total") == _exc["printed"]:
+            _row_sum = sum(r.get("marks") or 0 for r in qms.get("rows", []))
+            if _row_sum == _exc["true"] == q.total_marks:
+                qms["total"] = _exc["true"]
+                _exc_applied.append(
+                    f"Q{q.number}: printed MS total line {_exc['printed']} is a "
+                    f"misprint; true total {_exc['true']} (row sum + QP agree)")
         label_map = {}
         for row in qms.get("rows", []):
             label_map[row["label"]] = row
@@ -231,7 +492,13 @@ def build_session(key: str, reg: dict):
         }
         records.append(rec)
 
+    _apply_text_corrections(key, records, doc, out_dir)
+
     qa = verify.run_session(key, records, doc, reg)
+    if _exc_applied:
+        for note in _exc_applied:
+            qa.setdefault("notes", []).append(f"ms-total exception: {note}")
+            print(f"   ms-total exception: {note}")
     os.makedirs(out_dir, exist_ok=True)
     with open(f"{out_dir}/bank.json", "w") as f:
         json.dump(records, f, indent=1, ensure_ascii=False)

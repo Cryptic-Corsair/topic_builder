@@ -46,6 +46,65 @@
       "terminal velocity", "oil", "ball bearing", "water", "seawater",
       "submarine", "diver", "iceberg", "upthrust", "hydrometer",
       "cartesian diver", "falls through", "liquid"
+    ],
+    "Wave properties": [
+      "wave", "wavelength", "amplitude", "frequency", "period", "wavefront",
+      "progressive", "transverse", "longitudinal", "oscillation", "crest",
+      "trough", "wave equation", "sound wave", "water wave", "radio wave",
+      "microwave", "vibrate", "vibration", "compressions", "rarefactions",
+      "displacement-time", "wave speed"
+    ],
+    "Superposition & standing waves": [
+      "superposition", "interference", "coherent", "coherence", "in phase",
+      "out of phase", "phase difference", "path difference", "standing wave",
+      "stationary wave", "node", "antinode", "harmonic", "fundamental",
+      "double slit", "young's", "fringe", "maximum", "minimum",
+      "constructive", "destructive"
+    ],
+    "Refraction & total internal reflection": [
+      "refraction", "refract", "refractive index", "snell", "total internal",
+      "critical angle", "optical fibre", "fibre optic", "angle of incidence",
+      "angle of refraction", "bends towards", "bends away", "glass block",
+      "air to glass", "normal"
+    ],
+    "Diffraction & polarisation": [
+      "diffraction", "polaris", "polariz", "diffraction grating", "slit width",
+      "single slit", "aperture", "unpolarised", "partially polarised",
+      "polaroid", "polarising filter", "grating spacing", "orders"
+    ],
+    "Pulse-echo techniques": [
+      "pulse", "echo", "ultrasound", "sonar", "radar", "transducer",
+      "impedance", "distance travelled by the pulse", "pulse length",
+      "bat", "sonic"
+    ],
+    "Photon model & photoelectricity": [
+      "photon", "photoelectric", "photoelectron", "work function", "threshold",
+      "planck", "electronvolt", "de broglie", "electron diffraction",
+      "wave-particle", "particle-like", "stopping potential", "emitted electron",
+      "eject", "gold leaf"
+    ],
+    "Atomic spectra & energy levels": [
+      "energy level", "line spectrum", "emission spectrum", "absorption",
+      "discrete", "transition", "excited", "ground state", "fluoresc",
+      "spectral line", "wavelength of the photon", "hydrogen spectrum",
+      "visible spectrum", "atomic spectrum"
+    ],
+    "Current & charge": [
+      "current", "charge carrier", "coulomb", "drift velocity", "number density",
+      "conventional current", "ampere", "charge flows", "per second",
+      "free electrons", "electron density", "mean drift"
+    ],
+    "Resistance & components": [
+      "resistance", "resistivity", "ohm", "ohmic", "non-ohmic", "filament",
+      "diode", "thermistor", "conductivity", "resistor", "semiconductor",
+      "i-v characteristic", "i–v", "cross-sectional area", "wire length",
+      "temperature coefficient", "sensor"
+    ],
+    "Circuits, emf & internal resistance": [
+      "circuit", "series", "parallel", "potential divider", "emf",
+      "electromotive force", "internal resistance", "terminal potential",
+      "kirchhoff", "cell", "battery", "ammeter", "voltmeter",
+      "lost volts", "power dissipated", "supply"
     ]
   },
   "specAreas": {
@@ -56,6 +115,16 @@
     "Work, energy & power": "Mechanics — Work, Energy & Power",
     "Materials — solids": "Materials — Solid materials",
     "Materials — fluids": "Materials — Fluids",
+    "Wave properties": "Waves — Wave properties",
+    "Superposition & standing waves": "Waves — Superposition",
+    "Refraction & total internal reflection": "Waves — Refraction",
+    "Diffraction & polarisation": "Waves — Diffraction & polarisation",
+    "Pulse-echo techniques": "Waves — Pulse-echo techniques",
+    "Photon model & photoelectricity": "Particle nature of light — Photon model",
+    "Atomic spectra & energy levels": "Particle nature of light — Spectra & energy levels",
+    "Current & charge": "DC Electricity — Current & charge",
+    "Resistance & components": "DC Electricity — Resistance & components",
+    "Circuits, emf & internal resistance": "DC Electricity — Circuits, emf & internal resistance",
     "Mechanics (general)": "Mechanics (general)"
   },
   "hardVerbs": ["explain how", "explain why", "deduce", "show that", "determine", "derive", "compare", "discuss", "justify", "assess"],

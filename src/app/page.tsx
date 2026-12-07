@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useCallback, useRef, useState } from "react";
 import { useQuanta } from "@/lib/store";
-import { activePaperMeta, type PaperMeta } from "@/lib/paper-meta";
+import { activePaperMeta, paperMetaOf, type PaperMeta } from "@/lib/paper-meta";
 import { useShallow } from "zustand/react/shallow";
 import { useBranding } from "@/lib/branding-store";
 import { Wordmark } from "@/components/quanta/logo";
@@ -33,6 +33,8 @@ export default function Page() {
     loading,
     loaded,
     slots,
+    filters,
+    papers,
     load,
     undo,
     redo,
@@ -212,17 +214,26 @@ export default function Page() {
     return () => window.removeEventListener("keydown", onKey);
   }, [undo, redo]);
 
-  /** Active paper profile — derived from the draft's questions via the
-   *  registry, never hardcoded: chemistry / maths / more units appear the
-   *  moment their banks are seeded. */
+  /** Active paper profile — follows the SELECTED unit (the rail pill),
+   *  so the top-bar breadcrumb reads "Unit 2 · WPH12" the moment WPH12 is
+   *  picked even with an empty draft. The draft's own paperCode is the
+   *  fallback (initial load before any selection) and never hardcoded:
+   *  chemistry / maths / more units appear the moment their banks are
+   *  seeded. */
   const paper: PaperMeta = useMemo(
-    () => activePaperMeta(draftQuestions.map((q) => q.paperCode).filter(Boolean) as string[]),
-    [draftQuestions],
+    () => {
+      const selected = filters.papers[0] ?? papers[0];
+      if (selected) return paperMetaOf(selected);
+      return activePaperMeta(draftQuestions.map((q) => q.paperCode).filter(Boolean) as string[]);
+    },
+    [filters.papers, papers, draftQuestions],
   );
 
   const stats = useMemo(() => {
     const marks = draftQuestions.reduce((a, q) => a + q.totalMarks, 0);
-    const minutes = Math.round(marks * paper.minutesPerMark);
+    /* same rounding as the cover's TIME card (pdf.ts minutesLabel): rounded
+     * to the nearest 5 minutes, floor 10 — the header and the paper agree */
+    const minutes = Math.max(10, Math.round((marks * paper.minutesPerMark) / 5) * 5);
     const topics = new Map<string, number>();
     for (const q of draftQuestions) topics.set(q.topic, (topics.get(q.topic) ?? 0) + 1);
     return { marks, minutes, topics, filled: draftQuestions.length, total: slots.length };

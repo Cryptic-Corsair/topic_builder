@@ -304,7 +304,7 @@
   "type": "mcq",
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
-  "topicMachine": "Mechanics (general)",
+  "topicMachine": "Resistance & components",
   "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
@@ -967,7 +967,7 @@
      "markingPoints": [
       {
        "text": "A is the correct answer B is not the correct answer as the gravitational force does not increase. C is not the correct answer as an increase in temperature would reduce the viscosity which would not account for a decrease in acceleration. D is not the correct answer as the upthrust depends on the density of the fluid and the volume of the sphere, neither of which changes.",
-       "marks": 1,
+       "marks": null,
        "guidance": [],
        "example": false,
        "image": null
@@ -1111,7 +1111,7 @@
       },
       {
        "text": "Straight line through origin. Correct method to determine g using their graph.",
-       "marks": 5,
+       "marks": 1,
        "guidance": [],
        "example": false,
        "image": null
@@ -1279,24 +1279,17 @@
        "image": null
       },
       {
-       "text": "e.g. D = (-) 7.8 x 10^{-3} (N) • Comparison leading to valid conclusion from candidate’s calculation. e.g. F = 2.5 x 10^{-5} N ≠ Dor v = 155 m s^{-1} ≠ 0.5 m s^{-1}et al.",
+       "text": "e.g. D = (-) 7.8 x 10^{-3} (N)",
        "marks": 1,
        "guidance": [],
        "example": false,
        "image": null
       },
       {
-       "text": "Example of calculation W = 9.1 × 10^{−}^{4} kg × 9.81 N kg^{−}^{1} = 9.0 × 10^{−}^{3} N ΣF= 9.0 × 10^{−}^{3} N − 1.1 × 10^{−}^{3} N − drag = 0 Drag = (−) 7.9 × 10^{−}^{3} N F = 6 ×π×3.0 × 10^{−}^{3} m×8.9 × 10^{−}^{4} Pa s×0.50 m s^{−}^{1}",
-       "marks": null,
+       "text": "• Comparison leading to valid conclusion from candidate’s calculation. e.g. F = 2.5 x 10^{-5} N ≠ Dor v = 155 m s^{-1} ≠ 0.5 m s^{-1}et al. Example of calculation W = 9.1 × 10^{−}^{4} kg × 9.81 N kg^{−}^{1} = 9.0 × 10^{−}^{3} N ΣF= 9.0 × 10^{−}^{3} N − 1.1 × 10^{−}^{3} N − drag = 0 Drag = (−) 7.9 × 10^{−}^{3} N F = 6 ×π×3.0 × 10^{−}^{3} m×8.9 × 10^{−}^{4} Pa s×0.50 m s^{−}^{1} F = 2.5 × 10^{−}^{5} N",
+       "marks": 1,
        "guidance": [],
        "example": true,
-       "image": null
-      },
-      {
-       "text": "F = 2.5 × 10^{−}^{5} N",
-       "marks": 5,
-       "guidance": [],
-       "example": false,
        "image": null
       }
      ],
@@ -1490,15 +1483,8 @@
        "image": null
       },
       {
-       "text": "• Starts at R = ½ weight/0.5W/0.5mg etc. R/W ½W x",
+       "text": "• Starts at R = ½ weight/0.5W/0.5mg etc. R/W ½W x 4l l / 2",
        "marks": null,
-       "guidance": [],
-       "example": false,
-       "image": null
-      },
-      {
-       "text": "4l l / 2",
-       "marks": 3,
        "guidance": [],
        "example": false,
        "image": null
@@ -1520,15 +1506,22 @@
        "image": null
       },
       {
-       "text": "Or Line of action of weight does not pass through the shelf. • There is a net moment clockwise.",
+       "text": "Or Line of action of weight does not pass through the shelf.",
        "marks": 1,
        "guidance": [],
        "example": false,
        "image": null
       },
       {
+       "text": "• There is a net moment clockwise.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
        "text": "Or No anticlockwise moment to balance moment of weight.",
-       "marks": 2,
+       "marks": 1,
        "guidance": [],
        "example": false,
        "image": null
@@ -1654,7 +1647,49 @@
      "marks": 6,
      "markingPoints": [
       {
-       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content and IC points lines of reasoning. / IC mark Max linkage | Max final _{6} | _{4} | mark available _{2} | mark _{6} 5/4 3 / 3 2/1 | 5/4 3/2 2 / 2 1/0 | 3/2 1/0 1 / 0 0/0 | 1/0 Number of marks awarded for structure of answer and sustained line of reasoning Answer shows a coherent and logical structure with | 2 linkages and fully sustained lines of reasoning demonstrated throughout Answer is partially structured with some linkages and | 1 lines of reasoning Answer has no linkages between points and is | 0 unstructured Indicative content • No change in properties at low strain/stress. Or A change in properties after a certain point/stress. • Energy absorbed by capsule concrete can be greater than plain concrete. • Area under graph for capsule concrete greater. • (At greater stress) capsule concrete is stiffer Or (at greater stress) capsule concrete has greater Young Modulus. • Graph is steeper for capsule concrete (at high stress) Or ratio of stress to strain is greater (at high stress). • Maximum stress/force greater for capsule concrete",
+       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content and IC points lines of reasoning. / IC mark Max linkage | Max final _{6} | _{4} | mark available _{2} | mark _{6} 5/4 3 / 3 2/1 | 5/4 3/2 2 / 2 1/0 | 3/2 1/0 1 / 0 0/0 | 1/0 Number of marks awarded for structure of answer and sustained line of reasoning Answer shows a coherent and logical structure with | 2 linkages and fully sustained lines of reasoning demonstrated throughout Answer is partially structured with some linkages and | 1 lines of reasoning Answer has no linkages between points and is | 0 unstructured Indicative content",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• No change in properties at low strain/stress. Or A change in properties after a certain point/stress.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Energy absorbed by capsule concrete can be greater than plain concrete.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Area under graph for capsule concrete greater.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• (At greater stress) capsule concrete is stiffer Or (at greater stress) capsule concrete has greater Young Modulus.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Graph is steeper for capsule concrete (at high stress) Or ratio of stress to strain is greater (at high stress).",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Maximum stress/force greater for capsule concrete",
        "marks": null,
        "guidance": [],
        "example": false,
@@ -1826,24 +1861,10 @@
        "image": null
       },
       {
-       "text": "Or mgh =½mv^{2} • v = 3.4 (m s^{-1})",
+       "text": "Or mgh =½mv^{2} • v = 3.4 (m s^{-1}) Example of calculation v/v2/= = 2× 9.81 m s / √11.77 m s_{−}_{1}^{−}^{2}× 0.60 m v = 3.43m s^{−}^{1}",
        "marks": 1,
        "guidance": [],
-       "example": false,
-       "image": null
-      },
-      {
-       "text": "Example of calculation v/v^{2}/= = 2× 9.81 m s / √11.77 m s_{−}_{1}^{−}^{2}× 0.60 m",
-       "marks": null,
-       "guidance": [],
        "example": true,
-       "image": null
-      },
-      {
-       "text": "v = 3.43m s^{−}^{1}",
-       "marks": 2,
-       "guidance": [],
-       "example": false,
        "image": null
       }
      ],
@@ -1871,7 +1892,7 @@
       },
       {
        "text": "Allow e.c.f. from part (a)",
-       "marks": 2,
+       "marks": 1,
        "guidance": [],
        "example": false,
        "image": null
@@ -1914,7 +1935,14 @@
        "image": null
       },
       {
-       "text": "t = 3.4 m s^{1}.23 m^{−1}× sin70° t = 0.39 s s = (3.4(m s^{−}^{1}) × cos70°× 0.39 s)+ (½ × (−9.81m s^{−}^{2}) ×(0.39 s)^{2}) s = − 0.28 m Or • Use of s = ut - ½ g t^{2} to determine time to s = - 0.86 • Use of s = vt to calculate s",
+       "text": "t = 3.4 m s1.23 m^{−1}× sin70° t = 0.39 s s = (3.4(m s^{−}^{1}) × cos70°× 0.39 s)+ (½ × (−9.81m s^{−}^{2}) ×(0.39 s)^{2}) s = − 0.28 m Or",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Use of s = ut - ½ g t^{2} to determine time to s = - 0.86 • Use of s = vt to calculate s",
        "marks": 1,
        "guidance": [],
        "example": false,
@@ -1942,7 +1970,14 @@
        "image": null
       },
       {
-       "text": "Or • Use of v = u – gt_{1} with v = 0 to get time to max height (0.12s) and use of s = ½ g t_{1}^{2} to get gain in height (0.07m) and use of s = ut + ½ g t_{2}^{2} with u = 0 and s = 0.93 to get time from there to the ground",
+       "text": "Or",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• Use of v = u – gt_{1} with v = 0 to get time to max height (0.12s) and use of s = ½ g t_{1}^{2} to get gain in height (0.07m) and use of s = ut + ½ g t_{2}^{2} with u = 0 and s = 0.93 to get time from there to the ground",
        "marks": 1,
        "guidance": [],
        "example": false,
@@ -1963,15 +1998,8 @@
        "image": null
       },
       {
-       "text": "• Justifies conclusion from numbers calculated.",
+       "text": "• Justifies conclusion from numbers calculated. e.g. 1.23 < 1.79",
        "marks": 1,
-       "guidance": [],
-       "example": false,
-       "image": null
-      },
-      {
-       "text": "e.g. 1.23 < 1.79",
-       "marks": 4,
        "guidance": [],
        "example": false,
        "image": null
@@ -2066,6 +2094,7 @@
      {
       "label": "i",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "Determine the maximum height after popping.",
        "Maximum height ="
@@ -2076,6 +2105,7 @@
      {
       "label": "ii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "Calculate the initial speed of the ‘popped’ popcorn kernel.",
        "Initial speed ="
@@ -2144,7 +2174,7 @@
       },
       {
        "text": "• h = 3.4 cm",
-       "marks": 2,
+       "marks": 1,
        "guidance": [],
        "example": false,
        "image": null
@@ -2244,7 +2274,7 @@
       },
       {
        "text": "• Speed = 0.82 m s^{-1}ecf from (a)(i) ÷ 1.8 = 3.4 cm 0.034 m / 83 ×10^{−3} s = 0.41 m s^{−}^{1} × average speed = 0.82 m s^{−}^{1}",
-       "marks": 3,
+       "marks": 1,
        "guidance": [],
        "example": false,
        "image": null
@@ -2288,15 +2318,8 @@
        "image": null
       },
       {
-       "text": "• v = (–) 9.2 m s^{-1} × 1.5 m s^{−}^{1}) + (0.0154 g ×v) −0.0946 g × 1.5 m s^{−1} 0.0154 g",
+       "text": "• v = (–) 9.2 m s^{-1} × 1.5 m s^{−}^{1}) + (0.0154 g ×v) −0.0946 g × 1.5 m s^{−1} 0.0154 g = −9.21 m s^{−}^{1}",
        "marks": 1,
-       "guidance": [],
-       "example": false,
-       "image": null
-      },
-      {
-       "text": "= −9.21 m s^{−}^{1}",
-       "marks": 4,
        "guidance": [],
        "example": false,
        "image": null
@@ -2413,6 +2436,7 @@
      {
       "label": "i",
       "marks": 4,
+      "qwc": false,
       "lines": [
        "Explain this prediction."
       ],
@@ -2422,6 +2446,7 @@
      {
       "label": "ii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "Determine the stiffness k of the elastic cord.",
        "mass of glider = 300 g",
@@ -2486,15 +2511,15 @@
        "image": null
       },
       {
-       "text": "Or E_{el} = E_{k} • ½ m v^{2} = ½ k Δx^{2} • States that m and k are constant so v∝ Δx.",
+       "text": "Or E_{el} = E_{k}",
        "marks": 1,
        "guidance": [],
        "example": false,
        "image": null
       },
       {
-       "text": "Or States that = ට k / m ∆x .",
-       "marks": 4,
+       "text": "• ½ m v^{2} = ½ k Δx^{2} • States that m and k are constant so v∝ Δx. Or States that = ට k / m ∆x .",
+       "marks": 1,
        "guidance": [],
        "example": false,
        "image": null
@@ -2530,17 +2555,10 @@
        "image": null
       },
       {
-       "text": "• k in range 22 – 26 N m^{-1} Example of calculation Gradient 4.8 m s^{−1}− 2.2 m s^{−1} / 0.30 m = 8.67 (s^{−}^{1}) k = mass × gradient^{2} k = 3.0 × 10^{−}^{1} kg × (8.67 s^{−}^{1})^{2}",
+       "text": "• k in range 22 – 26 N m^{-1} Example of calculation Gradient 4.8 m s^{−1}− 2.2 m s^{−1} / 0.30 m = 8.67 (s^{−}^{1}) k = mass × gradient^{2} k = 3.0 × 10^{−}^{1} kg × (8.67 s^{−}^{1})^{2} k = 22.6 N m^{−}^{1}",
        "marks": 1,
        "guidance": [],
        "example": true,
-       "image": null
-      },
-      {
-       "text": "k = 22.6 N m^{−}^{1}",
-       "marks": 3,
-       "guidance": [],
-       "example": false,
        "image": null
       }
      ],
@@ -2568,7 +2586,7 @@
       },
       {
        "text": "• Range of Hooke’s Law exceeded. Or Hooke’s Law no longer applies.",
-       "marks": 2,
+       "marks": 1,
        "guidance": [],
        "example": false,
        "image": null
@@ -2669,6 +2687,7 @@
      {
       "label": "i",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "Determine the cross-sectional area of the sample of wire used.",
        "Cross-sectional area ="
@@ -2693,6 +2712,7 @@
      {
       "label": "ii",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "The student plotted a graph of m against Δ x. She measured the gradient and",
        "obtained a value of 195 kg m^{−1}.",
@@ -2709,6 +2729,7 @@
      {
       "label": "iii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "The experiment was repeated by another student, using a 2.00 m length of the",
        "copper wire.",
@@ -2767,17 +2788,10 @@
        "image": null
       },
       {
-       "text": "• A = 4.3 x 10^{-8}m^{2}or 0.043 mm^{2} Example of calculation Mean diameter = ¼ (0.230 + 0.235 + 0.230 + 0.240) = 0.234 mm",
+       "text": "• A = 4.3 x 10^{-8}m^{2}or 0.043 mm^{2} Example of calculation Mean diameter = ¼ (0.230 + 0.235 + 0.230 + 0.240) = 0.234 mm Area = π (0.234 ×10^{−3}m)^{2} / 4 = 4.30 × 10^{−}^{8} m^{2}",
        "marks": 1,
        "guidance": [],
        "example": true,
-       "image": null
-      },
-      {
-       "text": "Area = π (0.234 ×10^{−3}m)^{2} / 4 = 4.30 × 10^{−}^{8} m^{2}",
-       "marks": 3,
-       "guidance": [],
-       "example": false,
        "image": null
       }
      ],
@@ -2804,17 +2818,10 @@
        "image": null
       },
       {
-       "text": "• E = 1.6 × 10^{11} Pa e.c.f. from (b)(i) Example of calculation Young modulus = 195 × 9.81 N kg^{−}^{1}× 3.50 m / 4.30 ×10^{−8} m^{2}",
+       "text": "• E = 1.6 × 10^{11} Pa e.c.f. from (b)(i) Example of calculation Young modulus = 195 × 9.81 N kg^{−}^{1}× 3.50 m / 4.30 ×10^{−8} m^{2} = 1.56 × 10^{11} Pa",
        "marks": 1,
        "guidance": [],
        "example": true,
-       "image": null
-      },
-      {
-       "text": "= 1.56 × 10^{11} Pa",
-       "marks": 3,
-       "guidance": [],
-       "example": false,
        "image": null
       }
      ],
@@ -2835,7 +2842,7 @@
       },
       {
        "text": "Young modulus the same.",
-       "marks": 2,
+       "marks": 1,
        "guidance": [],
        "example": false,
        "image": null
@@ -2945,6 +2952,7 @@
      {
       "label": "i",
       "marks": 3,
+      "qwc": false,
       "lines": [
        "Explain the increase in the reading on the balance. Your answer should include a",
        "reference to Newton’s third law."
@@ -2969,6 +2977,7 @@
      {
       "label": "ii",
       "marks": 4,
+      "qwc": false,
       "lines": [
        "Determine the mass of the sphere.",
        "density of water = 1000 kg m^{−3}",
@@ -2983,6 +2992,7 @@
      {
       "label": "iii",
       "marks": 2,
+      "qwc": false,
       "lines": [
        "The water was replaced with the same mass of oil and the experiment repeated.",
        "The density of the oil is less than the density of water.",
@@ -3024,22 +3034,8 @@
        "image": null
       },
       {
-       "text": "• Weight/W/mg downwards",
+       "text": "• Weight/W/mg downwards (-1 for each extra force over three, -1 if any arrow does not touch the dot, -1 if any arrow is not close to vertical. Accept a single line up with two labelled arrowheads.)",
        "marks": 1,
-       "guidance": [],
-       "example": false,
-       "image": null
-      },
-      {
-       "text": "(-1 for each extra force over three, -1 if any arrow does not touch the dot, -1 if any arrow is not close to vertical.",
-       "marks": null,
-       "guidance": [],
-       "example": false,
-       "image": null
-      },
-      {
-       "text": "Accept a single line up with two labelled arrowheads.)",
-       "marks": 3,
        "guidance": [],
        "example": false,
        "image": null
@@ -3069,7 +3065,7 @@
       },
       {
        "text": "• Extra downward force on water (increases reading on balance).",
-       "marks": 3,
+       "marks": 1,
        "guidance": [],
        "example": false,
        "image": null
@@ -3091,15 +3087,15 @@
        "image": null
       },
       {
-       "text": "• Use of V = m/ρ for water with ρ = 1 000 kg m^{-3} (150 ml) • Use of m = ρ V for sphere WITH ρ = 2 000 kg m^{-3} • m = 0.30 kg",
+       "text": "• Use of V = m/ρ for water with ρ = 1 000 kg m^{-3} (150 ml)",
        "marks": 1,
        "guidance": [],
        "example": false,
        "image": null
       },
       {
-       "text": "Example of calculation Increase in weight of water = force of ball on water = upthrust on ball Mass of displaced water = 465 g − 315 g = 150 g Volume of sphere = 0.150 kg × F / 1000 kg m^{−3}× g = 1.5 × 10^{−}^{4} m^{3} Mass of sphere = 2000 kg m^{−}^{3}× 1.5 × 10^{−}^{4}",
-       "marks": 4,
+       "text": "• Use of m = ρ V for sphere WITH ρ = 2 000 kg m^{-3} • m = 0.30 kg Example of calculation Increase in weight of water = force of ball on water = upthrust on ball Mass of displaced water = 465 g − 315 g = 150 g Volume of sphere = 0.150 kg × F / 1000 kg m^{−3}× g = 1.5 × 10^{−}^{4} m^{3} Mass of sphere = 2000 kg m^{−}^{3}× 1.5 × 10^{−}^{4}",
+       "marks": 1,
        "guidance": [],
        "example": true,
        "image": null
@@ -3121,15 +3117,8 @@
        "image": null
       },
       {
-       "text": "on oil less • (Therefore increase in) balance reading less (than for water).",
+       "text": "on oil less • (Therefore increase in) balance reading less (than for water). (MP2 dependent on MP1)",
        "marks": 1,
-       "guidance": [],
-       "example": false,
-       "image": null
-      },
-      {
-       "text": "(MP2 dependent on MP1)",
-       "marks": 2,
        "guidance": [],
        "example": false,
        "image": null
