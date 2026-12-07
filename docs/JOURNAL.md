@@ -49,11 +49,27 @@ Oct-2021 draft (span markup `<span style="position:absolute;right:100%">*
 
 **Also this session.** Fresh PAT arrived: pushed the rewritten history
 (96 commits) with `--force-with-lease` after snapshotting remote main to
-`backup/pre-rewrite-main-20261207`; remote main = 46c274f, 0/0 divergence.
-Republished the site (ZCode deploy id 2129968020613922816): stage rebuilt
-allow-list style (no pipeline/tool-results/upload/download/skills, no
-typescript, no foreign-DB Prisma wasm, no .env), 629MB trace → 143MB
-package; smoke-tested /, /api/papers, /api/questions, figures before upload.
+`backup/pre-rewrite-main-20261207`; remote main = 46c274f, then the QWC fix
+910fbb0 pushed on top (0/0 divergence). Republished the site (deploys
+2129968020613922816 → 2129989338633629696 → 2129989842050772992 →
+2129990457397112832): stage rebuilt allow-list style (no pipeline/
+tool-results/upload/download/skills, no typescript, no foreign-DB Prisma
+wasm, no .env), 629MB trace → 190MB package.
+
+**Incident repeat (caught by the deploy guardrail, not the user).** My
+first stage rebuild OMITTED the nested-prisma-runtime step from the
+2026-12-07 (later) entry — deploys 9/10 served static routes but every DB
+route 500'd in the cloud (platform strips script-bearing npm packages:
+`@prisma/client`, sharp; local check cannot reproduce). Fixed by re-applying
+the documented recipe: scripts-free `@prisma/client` (runtime/ − wasm-base64
+variants + default.js + clean package.json) nested at
+`node_modules/.prisma/client/node_modules/@prisma/client/`. start.sh also
+hardened: db snapshot seeded once per instance into `$DATA_DIR`,
+`DATABASE_URL=file:$DATA_DIR/custom.db` (defensive; the old
+`file:$(pwd)/db/custom.db` also worked). Live-verified per guardrail #2:
+`/api/papers` 200, `/api/questions?paper=WPH12/01` = 349 q,
+`/figures/wph12-2021-jan/Q14_f9.png` 200. Lesson reinforced: the nested
+prisma step is PART of the stage recipe, never optional.
 
 **Open.** Nothing known. (Deploy URL https://wowowos99w-5k9c.zai-ai.site.)
 
