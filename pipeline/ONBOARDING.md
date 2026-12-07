@@ -145,6 +145,18 @@ was re-pointed at that ceiling in Dec 2025; the invariant underneath all of it:
 
 ### 6.2 Figures (constant function-bundle size)
 
+Every figure PNG is run through `pipeline/engine/pngopt.py` at extraction
+time (hooked into `figures.py` and `ms.py`), BEFORE its sha256 is recorded —
+so `bank.json` hashes always describe the exact shipped bytes. The optimizer
+is strictly lossless: it palette-quantizes only when the round-trip to the
+source mode is pixel-identical (no dithering), else re-encodes with max zlib;
+it never rewrites a file that would not shrink. Consequences:
+- rebuilding a session keeps figures compressed and gates green;
+- `scripts/seed.ts` mirrors `pipeline/bank/<session>/figures/` into
+  `public/figures/<session>/` at seed time — no manual copy step;
+- `scripts/optimize_pngs.py` is the maintenance CLI for trees outside the
+  engine (thin wrapper over the same module).
+
 `public/figures` is deployed as **static assets, deliberately NOT traced into
 the serverless bundle** (see next.config.ts). The export engine reads figure
 bytes disk-first (dev, standalone, gates — zero latency); on Vercel the file
