@@ -318,7 +318,14 @@ export function BlockContent({ b }: { b: Block }) {
     case "partFirst":
       return (
         <div style={{ ...PP_SERIF, position: "relative", fontSize: "12pt", lineHeight: "14pt", paddingTop: `${b.padTop ?? 0}pt`, minHeight: "14pt", transform: `translateY(${-BODY_BASELINE}pt)` }}>
-          <span style={{ position: "absolute", left: 0, top: `${b.padTop ?? 0}pt` }}>{b.label}</span>
+          <span style={{ position: "absolute", left: 0, top: `${b.padTop ?? 0}pt` }}>
+            {/* QWC mark hangs in the gutter, right edge on the label tab —
+                the booklet glues "*​(a)" with "(a)" still on the tab */}
+            {b.qwcMark && (
+              <span style={{ position: "absolute", right: "100%", top: 0 }}>*</span>
+            )}
+            {b.label}
+          </span>
           <div style={{ marginLeft: `${b.x - b.labelX}pt`, width: `${b.w}pt`, minHeight: "14pt" }}>
             <Runs words={b.words} />
           </div>

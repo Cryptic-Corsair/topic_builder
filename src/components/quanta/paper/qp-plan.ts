@@ -72,6 +72,11 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
   const textX = level === 0 ? 79.4 : level === 1 ? 97.8 : 116.2;
   const maxFigH = level === 0 ? 430 : 380;
   const figW = DOT_X1 - DOT_X0;
+  // QWC asterisk: the real booklet glues it to the LABEL of the flagged part
+  // (measured, WPH12 2021-oct p20: "*(a)" one run at 83.23 with "(a)" landing
+  // exactly on the 89.29 tab — the asterisk hangs in the gutter, the tab
+  // never moves). The label string stays clean; qp-render hangs the mark.
+  const qwcHere = (part as { qwc?: boolean }).qwc === true;
   const label = "label" in part && part.label ? `(${part.label})` : null;
   const figs = part.figures ?? [];
 
@@ -119,7 +124,7 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
     }
     const firstW = Math.max(40, TEXT_RIGHT - textX);
     blocks.push({
-      kind: "partFirst", label, labelX, words: tokenizeBold(paras[0]?.text ?? "", false), x: textX, w: firstW,
+      kind: "partFirst", label, labelX, qwcMark: qwcHere, words: tokenizeBold(paras[0]?.text ?? "", false), x: textX, w: firstW,
       run: unitId,
     });
     for (let p = 1; p < paras.length; p++) {
@@ -211,8 +216,10 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
   }
 
   /* QWC asterisk: the cutter left the gutter marker ("*15") riding the first
-   * text line — the real booklet puts it in the NUMBER column, so strip it
-   * and flag the question (mirror of pdf.ts planQuestion). */
+   * text line — the real booklet glues the asterisk to the flagged part's
+   * LABEL ("*(a)", hanging left of the tab; number line clean — measured
+   * WPH12 2021-oct p20), so strip it and flag the question (mirror of
+   * pdf.ts planQuestion; qp-plan hangs the mark via planPart's qwcMark). */
   const QWC_MARKER = /^\*(\d{1,2})\s+(.*)$/;
   if (stemLines.length && QWC_MARKER.test(stemLines[0])) {
     stemLines = [stemLines[0].replace(QWC_MARKER, "$2"), ...stemLines.slice(1)];
@@ -220,7 +227,9 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
   } else if (!stemLines.length && q.parts[0]?.lines?.[0] && QWC_MARKER.test(q.parts[0].lines[0])) {
     qwc = true;
   }
-  const numStr = qwc ? `*${num}` : String(num);
+  const qwcOnLabel = q.parts.some((p) => (p as Part).qwc && (p as Part).label)
+    || q.parts.some((p: any) => (p.subparts || []).some((sp: any) => sp.qwc && sp.label));
+  const numStr = qwc && !qwcOnLabel ? `*${num}` : String(num);
 
   /* stem paragraph reflow — same model as planPart: join the source's
    * visual lines into true paragraphs (paraBreaks rhythm, figure-anchor

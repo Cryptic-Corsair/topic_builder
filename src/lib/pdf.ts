@@ -544,7 +544,7 @@ type BlockBody =
   | { kind: "instr"; words: Run[][]; h: number }
   | { kind: "intro"; words: Run[][]; h: number }
   | { kind: "qstem"; num: string; numBold: boolean; words: Run[][]; x: number; wrapX: number; w: number; h: number }
-  | { kind: "partFirst"; label: string; labelX: number; words: Run[][]; x: number; w: number; h: number; padTop?: number }
+  | { kind: "partFirst"; label: string; labelX: number; qwcMark?: boolean; words: Run[][]; x: number; w: number; h: number; padTop?: number }
   | { kind: "para"; words: Run[][]; x: number; w: number; size: number; font: FKey; lh: number; h: number; paraPad?: number }
   | { kind: "fig"; path: string; img: PDFImage; dw: number; dh: number; x: number; h: number; credit?: string; answerArea?: boolean }
   | { kind: "vecgrid"; path: string; spec: GridSpec; x: number; h: number }
@@ -696,6 +696,11 @@ function planPart(
   const textX = level === 0 ? 79.4 : level === 1 ? 97.8 : 116.2;
   const maxFigH = level === 0 ? 430 : 380;
   const figW = DOT_X1 - DOT_X0;
+  // QWC asterisk: the real booklet glues it to the LABEL of the flagged part
+  // (measured, WPH12 2021-oct p20: "*(a)" one run at 83.23 with "(a)" landing
+  // exactly on the 89.29 tab — the asterisk hangs in the gutter, the tab
+  // never moves). The label string stays clean; the draw site hangs the mark.
+  const qwcHere = (part as { qwc?: boolean }).qwc === true;
   const label = "label" in part && part.label ? `(${part.label})` : null;
   const figs = part.figures ?? [];
 
@@ -752,7 +757,7 @@ function planPart(
     const words = tokenizeBold(paras[0]?.text ?? "", false);
     const firstLines = wrapRuns(words, fonts, BODY, firstW);
     blocks.push({
-      kind: "partFirst", label, labelX, words, x: textX, w: firstW,
+      kind: "partFirst", label, labelX, qwcMark: qwcHere, words, x: textX, w: firstW,
       h: Math.max(1, firstLines.length) * LH, run: unitId,
     });
     for (let p = 1; p < paras.length; p++) {
@@ -858,9 +863,12 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
 
   /* QWC asterisk: the source cutter left the gutter marker ("*15") riding the
    * first text line, so the paper printed BOTH the renumbered gutter and the
-   * stale "*15". The real booklet puts the asterisk in the NUMBER column —
-   * strip it from the text and flag the question (the gutter then prints
-   * "*<num>", and the cover's Information section explains it). */
+   * stale "*15". Strip it from the text and flag the question. The real
+   * booklet prints the asterisk GLUED to the flagged part's label — "*(a)",
+   * hanging in the gutter left of the label tab, number line clean (measured
+   * WPH12 2021-oct p20; planPart hangs it). Only when NO labelled part
+   * carries the flag (merged/unlabeled shapes absent from the bank) does the
+   * mark fall back to the number column. */
   const QWC_MARKER = /^\*(\d{1,2})\s+(.*)$/;
   if (stemLines.length && QWC_MARKER.test(stemLines[0])) {
     stemLines = [stemLines[0].replace(QWC_MARKER, "$2"), ...stemLines.slice(1)];
@@ -868,7 +876,9 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
   } else if (!stemLines.length && q.parts[0]?.lines?.[0] && QWC_MARKER.test(q.parts[0].lines[0])) {
     qwc = true;   // rare labelled-first-part shape — the strip happens in planPart
   }
-  const numStr = qwc ? `*${num}` : String(num);
+  const qwcOnLabel = q.parts.some((p) => p.qwc && (p as Part).label)
+    || q.parts.some((p: any) => (p.subparts || []).some((sp: any) => sp.qwc && sp.label));
+  const numStr = qwc && !qwcOnLabel ? `*${num}` : String(num);
 
   /* stem paragraph reflow (qp-plan.ts twin): join the source's visual lines
    * into true paragraphs — paraBreaks rhythm + figure-anchor splits — so the
@@ -1604,6 +1614,12 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[], optRows: number[] = []) {
       case "partFirst": {
         const pad = b.padTop ?? 0;
         ctx.y += pad;               // paragraph gap above the label line
+        if (b.qwcMark) {
+          // asterisk right edge lands exactly on the label tab (booklet:
+          // "*(a)" glued, "(a)" still on the 89.29 tab → engine labelX)
+          const aw = runWidth({ text: "*", sup: false, sub: false, fb: false }, ctx.fonts, BODY);
+          T(ctx, "*", b.labelX - aw, ctx.y, BODY, ctx.fonts.serif, INK);
+        }
         T(ctx, b.label, b.labelX, ctx.y, BODY, ctx.fonts.serif, INK);
         const lines = wrapRuns(b.words, ctx.fonts, BODY, b.w);
         if (lines.length) {

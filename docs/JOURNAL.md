@@ -5,6 +5,60 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-08 — QWC asterisk moved to the part label; site republished; remote synced
+
+**Commission.** "Asterisk question don't look like the way in our site.
+Improve them" + two screenshots: the real WPH12 Oct-2021 booklet page 20
+(Q16 hydrogen, `*(a)`) vs our live render showing `*13` glued to the
+question number and no asterisk on the part.
+
+**State found.** Both renderers placed the mark on the question-number gutter
+(`numStr = qwc ? \`*${num}\` : num` in `pdf.ts planQuestion` + `qp-plan.ts
+planQuestion`) — a misreading of the booklet convention. Bank data was
+already correct: 22 questions carry `qwc: true` on a LABELLED part (20 on
+top-level `(a)`-style parts, 2 on `(ii)` subparts: wph12-2022-oct-Q15,
+wph12-2024-jun-Q17; 8 of the 22 are WPH11). No top-level `q` flags, no
+unlabelled flagged parts.
+
+**Measured (scripts/measure_qwc.mjs, source qp.pdf p20).** `*(a)` is ONE
+text run at x=83.23 w=19.32; normal `(a)` labels in the same paper sit at
+x=89.29–89.30 w≈13.3 → the asterisk advance is 6.0pt and `(a)` lands exactly
+on the label tab: the booklet GLUES the asterisk left of the tab, the tab
+never moves. `(6)` marks share the bold number font (bold is correct — no
+change).
+
+**Done.** `qwcMark` flag added to the partFirst block (pdf.ts 547,
+paper-blocks.ts 19); planPart passes `(part).qwc` (pdf.ts 703, qp-plan.ts
+79); draw sites hang the mark with its RIGHT edge on the label tab:
+pdf.ts draws `*` at `labelX − runWidth("*")`, qp-render uses an absolutely
+positioned `right:100%` span (no clipping; measure cache key carries the
+flag). planQuestion keeps the number clean whenever a labelled part carries
+the flag, falling back to the old `*<num>` gutter only for merged/unlabelled
+shapes (none exist in the bank). Comments rewritten to the measured truth.
+
+**Gates.** tsc clean; doctor 0 warnings; golden 650 byte-identical (data
+untouched); seed 650; E2E scoped wph12-* (26 green, covers 14 QWC questions
+incl. both `*(ii)` shapes) and wph11-* (23 green, covers 8).
+
+**Evidence (three-way, eyeballed).** Real: pdftoppm p20 of source qp.pdf;
+ours: /tmp/quanta-gate/session-wph12-2021-oct-qp.pdf p17 — `16` clean,
+`*(a)` glued; live: dev server + agent-browser screenshot of the built
+Oct-2021 draft (span markup `<span style="position:absolute;right:100%">*
+</span>(a)` at the 60.2 tab). Numeric: our `*` draw starts at 54.20 = tab
+60.2 − advance 6.0 (booklet: 83.23 = 89.29 − 6.06).
+
+**Also this session.** Fresh PAT arrived: pushed the rewritten history
+(96 commits) with `--force-with-lease` after snapshotting remote main to
+`backup/pre-rewrite-main-20261207`; remote main = 46c274f, 0/0 divergence.
+Republished the site (ZCode deploy id 2129968020613922816): stage rebuilt
+allow-list style (no pipeline/tool-results/upload/download/skills, no
+typescript, no foreign-DB Prisma wasm, no .env), 629MB trace → 143MB
+package; smoke-tested /, /api/papers, /api/questions, figures before upload.
+
+**Open.** Nothing known. (Deploy URL https://wowowos99w-5k9c.zai-ai.site.)
+
+---
+
 ## 2026-12-07 (late) — repo cleanup + history rewrite; lossless figure optimization; dep prune
 
 **Commission.** "Many unnecessary files taking up space in repo. Organize the

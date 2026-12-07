@@ -108,7 +108,7 @@ function blockCacheKey(b: Block, face = "serif"): string {
   const pfx = `${face}|`;
   switch (b.kind) {
     case "qstem": return `${pfx}q|${b.x}|${b.w}|${b.num}|${runsText(b.words)}`;
-    case "partFirst": return `${pfx}p|${b.x}|${b.w}|${b.label}|${runsText(b.words)}`;
+    case "partFirst": return `${pfx}p|${b.x}|${b.w}|${b.qwcMark ? "*" : ""}${b.label}|${runsText(b.words)}`;
     case "para": return `${pfx}a|${b.x}|${b.w}|${b.size}|${b.paraPad ?? 0}|${runsText(b.words)}`;
     case "opts": return `${pfx}o|${b.options.map((o) => o.letter + o.text).join("~")}`;
     case "intro": return `${pfx}i|${runsText(b.words)}`;
