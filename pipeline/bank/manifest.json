@@ -2,7 +2,7 @@
  "schemaVersion": 3,
  "engineVersion": "3.0.0",
  "registry": "/home/z/my-project/src/lib/paper-registry.json",
- "builtAt": "2026-12-07T18:19:37.536460+00:00",
+ "builtAt": "2026-12-08T04:56:20.331489+00:00",
  "sessions": {
   "wph11-2020-jan": {
    "label": "January 2020",
@@ -354,11 +354,11 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 11,
-   "bankSha256": "6ccf15c4452d2f82a43cbadacd0638bc6b05f7ddb85e897a952a655418f0d736",
+   "bankSha256": "05026ba1b7cb30f4265b160884992dd0dc21a10111e78234140ab0fc659161ed",
    "figureCount": 22,
    "sources": {
     "qp": "36613cf4037b9bfbf12d3a40b32da5d2e606a37d5150e7a83d5381056c9ed36f",
-    "ms": "528244cadf8204e9be315f635584607bb9a3f66be6ef312ccce7e3f0f4307f74"
+    "ms": "1242b20540d6fe25c0a05d85f360a8d02fc0f794eb8de5d35583091f40b78cc9"
    }
   },
   "wph12-2021-jun": {
@@ -371,11 +371,11 @@
    "totalMarks": 80,
    "qaFails": 0,
    "qaWarnings": 7,
-   "bankSha256": "0919b0a38c9395ee211c42ea495ecbe6ad52ea3786ad1bd191cbb81504cf7035",
+   "bankSha256": "af36cb625445a83d7e847f635b12332186219860a6be24eb3a1597d3f7c9445a",
    "figureCount": 24,
    "sources": {
-    "qp": "a05957b517eb062d82a076c62efa305b91a54de9971411f52fccfb44deaba851",
-    "ms": "db41d88b7e7c3d2bcaa14b953b67b8fd9ac816de4384b639bb2d9e98bca96404"
+    "qp": "03001956ed1e72bdad6966db404ca3f1285d446cbdb112fd90da22f217f0d013",
+    "ms": "3304ad4875cdc798e73d7418a13e7df438b9f39d446b88a12fd52b30dfc7bdc8"
    }
   },
   "wph12-2021-oct": {
@@ -597,6 +597,57 @@
    "sources": {
     "qp": "0922935db9652e0a08a8c114ebb0911e2a554e32092475545625ee73ac52722d",
     "ms": "8cb79b6f48a2055b7a8fda4191af4bbbd8820bdf4fda092dcc8689d333062709"
+   }
+  },
+  "wph11-2019-jan": {
+   "label": "January 2019",
+   "paper": "WPH11/01",
+   "qual": "IAL",
+   "subject": "physics",
+   "unit": 1,
+   "questions": 18,
+   "totalMarks": 80,
+   "qaFails": 0,
+   "qaWarnings": 0,
+   "bankSha256": "ac6706b52feb57de29383a555cf929e4a607c425e7ba64d65e973ea461ed42d7",
+   "figureCount": 24,
+   "sources": {
+    "qp": "9e57a7c2ee2284a87b3f4e2677310a0d06b3e6ec4d29cab06cf00f67b0be0990",
+    "ms": "e1f60467520b9ea68fcf7ac79027e0feb0fb03c8370228b062290b58f31a5d1c"
+   }
+  },
+  "wph11-2019-jun": {
+   "label": "June 2019",
+   "paper": "WPH11/01",
+   "qual": "IAL",
+   "subject": "physics",
+   "unit": 1,
+   "questions": 18,
+   "totalMarks": 80,
+   "qaFails": 0,
+   "qaWarnings": 0,
+   "bankSha256": "770bd90634ca4dd18b4ad91d3b10ea4675a8f1a8d2806d1cd27b1a1c3528db23",
+   "figureCount": 25,
+   "sources": {
+    "qp": "d0ca133b70b1286a8326456761dcc35102ab49f3970352552f9fbcbed993425b",
+    "ms": "5f4659eecf32b58a5af0bfaca38301e4eaa0e65a9492537946e280e012506fdf"
+   }
+  },
+  "wph11-2019-oct": {
+   "label": "October 2019",
+   "paper": "WPH11/01",
+   "qual": "IAL",
+   "subject": "physics",
+   "unit": 1,
+   "questions": 17,
+   "totalMarks": 80,
+   "qaFails": 3,
+   "qaWarnings": 0,
+   "bankSha256": "79159cb845be1529f4cfc2cfe50a434f53bc423b57dae70fd28384ad6ba9406d",
+   "figureCount": 25,
+   "sources": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
    }
   }
  }

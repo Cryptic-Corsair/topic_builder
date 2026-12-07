@@ -153,9 +153,18 @@ export function ReplacePicker({
 
   const needle = needleLive;
 
+  /* The slot's topic leads the filter — but only while it still has
+   * candidates. A slot whose topic names zero pool questions (its only
+   * question is the one being replaced; or the draft survived a paper
+   * switch) must fall back to "All topics": a select value outside its own
+   * option list would filter to an empty list while DISPLAYING "All
+   * topics" — a silent zero-result trap with a misleading hint. The
+   * "Best match" ordering still puts same-topic candidates first. */
+  const effTopic = topic === "__all" || topics.some(([t]) => t === topic) ? topic : "__all";
+
   const list = useMemo(() => {
     let out = pool;
-    if (topic !== "__all") out = out.filter((q) => q.topic === topic);
+    if (effTopic !== "__all") out = out.filter((q) => q.topic === effTopic);
     if (marks !== "any" && current) {
       out = out.filter((q) =>
         marks === "eq" ? q.totalMarks === current.totalMarks
@@ -191,7 +200,7 @@ export function ReplacePicker({
         break;
     }
     return sorted;
-  }, [pool, topic, marks, needle, sort, current, textOf]);
+  }, [pool, effTopic, marks, needle, sort, current, textOf]);
 
   /* keyboard: Esc closes, arrows walk, Enter places the selected row */
   useEffect(() => {
@@ -288,7 +297,7 @@ export function ReplacePicker({
         {/* topic / marks / sort — one compact row, defaults serve the slot */}
         <div className="flex gap-1.5 mt-2">
           <select
-            value={topic}
+            value={effTopic}
             onChange={(e) => setTopic(e.target.value)}
             aria-label="Topic"
             className={`${selectCls} flex-[2] truncate`}

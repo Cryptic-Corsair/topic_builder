@@ -5,6 +5,87 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-08 — Extensive test & review pass; ReplacePicker zero-result fix; sources re-staged after sandbox recycle
+
+**Commission.** "Extensively test and review the site. Go through everything."
+(Continuing the session after the pagination commissions D9/D10 — this pass
+is the review-and-polish phase the commissions asked for.)
+
+**Environment found.** Sandbox recycle had wiped the untracked
+`pipeline/sources/` (70 PDFs) AND `node_modules` survived but the DB was
+stale. Doctor gate red on all 35 sessions (environmental — see DECISIONS
+INC-002 for the full re-staging story). Bank JSONs in git were intact.
+
+**Source re-staging (pre-condition for the full chain).** 67/70 files restored
+with PROOF of identity (sha256 match against the manifest's recorded source
+hashes): proven per-era fetch scripts + new Algolia-discovery fetcher
+(`scripts/fetch_wph11_2425.py`, all 10 WPH11 2024-2025 files byte-identical)
++ COVID-era sweeps (`fetch_sources_recover.py`, `fetch_sources_sweep.py`;
+`_msc_` naming and April-2021 exam dates were the missing keys). The 3 files
+Pearson no longer serves under original bytes (wph12-2021-jan/ms,
+wph12-2021-jun/qp+ms) staged content-verified and arbitrated by golden: jun
+QP parses to identical text (figure bytes only), jan MS differs in ONE QWC
+levels-grid string — reviewed, accepted, golden updated with explicit intent
+(+4 jun figure crops, visually compared old vs new: identical photos,
+re-encoded). `pipeline/engine/build.py` twice: "ALL SESSIONS PASS".
+
+**ReplacePicker fix (the one real defect found).** The picker initialised its
+topic filter to the slot question's topic; when that topic names zero OTHER
+pool questions (a rare topic, or a draft that survived a paper switch), the
+`<select>` value sat outside its own option list — the UI displayed "All
+topics" while the filter matched nothing, showing "Nothing matches here" on
+an open picker with no search. Reproduced live (WPH12 slot with topic "Work,
+energy & power" — 2 banked WPH12 questions carry that label, only one was in
+the slot; the picker opened empty). Fix: clamp to `effTopic` (fall back to
+"All topics" when the slot's topic has no candidates; "Best match" sort still
+leads with same-topic). Verified live: picker now opens to 337 candidates on
+WPH12, place-here + undo/redo cycle clean. Note recorded: those 2 WPH12
+"Work, energy & power" labels (watt-units MCQs) are the verifier's deliberate
+choice — left untouched (labels are data; no evidence of error).
+
+**Browser review (agent-browser on dev server, nothing published).**
+- Home/filter rail: unit pills, session grid, year combos, topic tree with
+  subtopic counts, difficulty/kind chips — all render and filter; bank search
+  ("standing wave" → 19 sessions · 42 questions) with inline figures.
+- Paper build (WPH11 + WPH12): Shuffle & build with Full Coverage and
+  Hardest-first distribution; target slider −/+; compose panel expands.
+- **Pagination re-verified live on THREE builds** (WPH11 12q/14pp, WPH12
+  12q/16pp incl. QWC *(b) part, WPH12 13q/15pp): structural DOM walk of every
+  `.qpp-page` — zero straddles, every "(N)" marks line keeps answer rows
+  below it on the same page, every part lands whole; page-text map shows each
+  written question opening fresh (D9) and Section B hosting the first written
+  question. QWC asterisk visually confirmed on the *(b) opener (gutter-hung,
+  label tab unmoved).
+- Live↔export identity: /api/export GET for the browser-built topical paper
+  → 14 pages, per-page text matches the live canvas page-for-page (both
+  engines D9/D10 green).
+- MS view: guidance page + marking table render faithful (correct-answer +
+  distractor rows + "(1)" column); MS PDF subview 8 pages, QP PDF subview 14
+  canvases = live count.
+- Draft operations: move-down, empty-slot, undo/redo cycle, ReplacePicker
+  place-here — all re-paginate live with 0 straddle issues after each op.
+- Paper studio: font switch (Times↔Arial — re-paginates 28↔27 pages, metrics
+  legitimately differ), cover style, exam chrome, section totals, extraPages
+  =2 via API (5→7 pages), org prints on cover, watermark "DRAFT" visually
+  confirmed on every page (pdftotext misses rotated text — check by render).
+- Themes: Midnight/Dune/Daylight — paper replica stays white in dark chrome.
+- Console: zero errors/warnings across all views (dev-mode notices only).
+
+**Gates (final state).** `npx tsc --noEmit` clean for app code. Chain green
+in one invocation: doctor PASSED (0 warnings) → build ALL SESSIONS PASS →
+GOLDEN OK (650 byte-identical, 3 reviewed hashes updated) → seed 650 →
+GATE PASSED (42 checks) → PAGE-BREAK GATE PASSED (21 checks incl. negative
+controls). Commit hygiene: the rebuild rewrote 797 PNGs — byte-compared
+against HEAD: 793 content-identical mode-only phantoms (index 100755 vs
+umask 644) restored, only the 4 real jun crops kept (INC-002 rule 3).
+
+**Left open.** Push needs the user's PAT (not in this session). The 2 WPH12
+"Work, energy & power" labels — revisit only if the user wants units questions
+elsewhere. WPH12 backfill shelved as before. The MS table flow stays
+continuous (real Edexcel MS style) — out of scope.
+
+---
+
 ## 2026-12-08 — Part keep-together (P10): parts land whole or open fresh; gate extended
 
 **Commission.** "Even parts of a question (like part a,b,c etc) should not

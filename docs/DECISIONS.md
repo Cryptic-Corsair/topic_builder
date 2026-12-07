@@ -8,6 +8,50 @@ ignored — fix the rule, not just the symptom.
 
 ## Incident log
 
+### INC-002 — Sandbox recycle wipes untracked `pipeline/sources/` (2026-12-08)
+
+**Symptom.** `verify:all` doctor gate failed on every session: "srcQp file
+missing". All 70 source PDFs (35 sessions × QP/MS) were gone — they are
+untracked (only `pipeline/bank/` is committed), and the sandbox was recycled
+between sessions.
+
+**Resolution (recorded as the recovery path).** Sources were re-staged from
+Pearson's CDN in one session:
+1. The proven per-era scripts still worked for exact-URL sessions
+   (`fetch_wph12_2324.py` 12/12, `fetch_wph12_1925.py` 10/10) and partially
+   for probe-date sessions.
+2. Cross-checking the staging dir against `pipeline/bank/manifest.json`
+   source sha256s promotes files that are PROVABLY byte-identical to what the
+   bank was built from (48 matched).
+3. `scripts/fetch_wph11_2425.py` (new) discovers WPH11 2024-2025 URLs via
+   Pearson's own Algolia past-paper index (public keys in the page source);
+   all 10 files landed byte-identical (verified against the manifest).
+4. COVID-era files have unpredictable dates/naming (`_msc_` vs `_rms_`,
+   April exam dates, MS published days after the exam). Two sweeps
+   (`fetch_sources_recover.py`, `fetch_sources_sweep.py`) recovered 5 more by
+   sha match (`WPH11_01_msc_20210113/20210304`, `WPH11_01_que_20220111`,
+   `WPH11_01_que_20210429`, `WPH11_01_rms_20210604`).
+5. Three WPH12 2021 files are no longer served under their original bytes
+   (Pearson re-uploaded them): `wph12-2021-jan/ms`, `wph12-2021-jun/qp`,
+   `wph12-2021-jun/ms`. They were staged as content-verified candidates and
+   arbitrated by the golden gate: jun QP parses to IDENTICAL text (only
+   figure-crop bytes + provenance hashes differ — same document, re-encoded);
+   jan MS changes ONE QWC levels-grid marking-point string (Pearson's current
+   official file, cleaner text layer). Reviewed per D3, golden updated with
+   explicit intent (3 hashes), journal documents the review.
+
+**Standing rules.**
+1. After any sandbox recycle, run the recovery sequence above BEFORE trusting
+   the gate chain; `doctor` failing on missing sources is environmental, not
+   a bank defect (golden proves bank content either way).
+2. Never eyeball-match a replacement source: sha256-equality with the
+   manifest is the only automatic acceptance; anything else goes through
+   build + golden arbitration with a journal entry.
+3. PNG rewrites from a rebuild are mode-only phantoms 99% of the time
+   (content-identical, index mode 100755 vs new 644): classify with
+   `git show HEAD:<file>` byte-compare before committing, and `git restore`
+   the identical ones so the commit carries only real changes.
+
 ### INC-001 — Page proportions drift from real past papers (recurring)
 
 **Symptom.** "We have different proportions than actual past papers" —

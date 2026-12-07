@@ -22,6 +22,15 @@ Pearson QP/MS PDFs extract with systematic artifacts:
     advance width is wide (~6.8pt at 12pt), a real space is narrow.
     Detection is marker-based (\x03, digit codes, the unit glyphs) and
     was verified to never fire on any other session in the registry.
+  * The 2019-series WPH11 QPs print the margin furniture as rotated TEXT
+    ('DO NOT WRITE IN THIS AREA' sidebar, line direction (0, ±1),
+    ~141pt-tall span bboxes); every other session renders the same margin
+    graphically. A tall rotated span anchors a group_rows overlap cascade
+    that swallows whole questions (stems, option letters, marks lines),
+    so the phrase is dropped at span level — it never occurs as
+    horizontal content text in any banked source (verified across all 76
+    QP/MS PDFs), and genuinely rotated content (graph axis labels) never
+    matches it.
 
 Produces per page an ordered list of Row objects with sup/sub markers
 embedded as ^{...} / _{...}.
@@ -42,6 +51,7 @@ ZW_CHARS = "\u200b\u200c\u200d\ufeff\u2060"
 THIN_SPACES = "\u2009\u200a\u202f\u00a0\u2007\u2008"
 JUNK_FONT_RE = re.compile(r"barcode", re.I)
 WATERMARK_RE = re.compile(r"^\*?P\d{3,}[A-Z]?\d{0,6}\*?$", re.I)
+ROTATED_MARGIN_RE = re.compile(r"DO\s*NOT\s*WRITE\s*IN\s*THIS\s*AREA", re.I)
 
 
 @dataclass
@@ -192,7 +202,18 @@ def page_spans(page, pno: int) -> List[Sp]:
         if b.get("type", 0) != 0:
             continue
         for ln in b.get("lines", []):
+            # rotated margin furniture (2019-series WPH11 sidebar) — dropped
+            # before any bbox work; see design notes above
+            dir_ = ln.get("dir", (1.0, 0.0))
+            rotated = abs(dir_[0] - 1.0) > 0.01 or abs(dir_[1]) > 0.01
             for s in ln.get("spans", []):
+                if rotated:
+                    txt_raw = s.get("text")
+                    if txt_raw is None:
+                        chars_ = s.get("chars", [])
+                        txt_raw = "".join(c["c"] for c in chars_)
+                    if ROTATED_MARGIN_RE.search(txt_raw or ""):
+                        continue
                 chars = s.get("chars", [])
                 font = s.get("font", "")
                 if JUNK_FONT_RE.search(font):

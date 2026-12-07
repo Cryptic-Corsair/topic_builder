@@ -340,8 +340,17 @@ def parse_qp(path: str, out_dir: str, session_key: str):
                                 for c in r.text.split("|") if c.strip())]
                 letters = {c.strip() for r in grid
                            for c in r.text.split("|") if c.strip()}
-                if grid and letters == {"A", "B", "C", "D"}:
-                    first_grid_y = min(r.y0 for r in grid)
+                # 2019-series graph grids can merge ALL four letter rows into
+                # ONE visual row ('A | B C | D' — every letter within the 3pt
+                # baseline tolerance), instead of the two-row 'A | B' /
+                # 'C | D' form (2023-jun Q4). Same treatment: the zone starts
+                # after the question line and the whole grid crops as the
+                # options image.
+                four_in_one = [r for r in seg
+                               if re.fullmatch(r"A\s*\|?\s*B\s*\|?\s*C\s*\|?\s*D",
+                                               r.text.strip())]
+                if (grid and letters == {"A", "B", "C", "D"}) or four_in_one:
+                    first_grid_y = min(r.y0 for r in (grid or four_in_one))
                     qmark = [r for r in seg if r.y0 < first_grid_y
                              and r.text.rstrip().endswith("?")]
                     zone_start = qmark[-1].y1 if qmark else min(r.y0 for r in seg)

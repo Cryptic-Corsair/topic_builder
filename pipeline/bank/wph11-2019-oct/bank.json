@@ -1,0 +1,2838 @@
+[
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q1",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 1,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Mechanics (general)",
+  "topicMachine": "Mechanics (general)",
+  "topicSource": "machine",
+  "specArea": "Mechanics (general)",
+  "difficulty": "medium",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "Which row of the table gives the meaning of the stated unit prefixes?"
+   ],
+   "paraBreaks": [],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q1_options.png",
+   "page": 2,
+   "rect": [
+    60.0,
+    206.2,
+    246.3,
+    318.9
+   ],
+   "position": "after",
+   "sha256": "35f47671cc7dc876f5301edec4ae70d5eedc863f4ddf65e805900d085c9bfa86"
+  },
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "A",
+   "rows": [
+    {
+     "label": "1",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "A is the correct answer B is not correct as both the micro and centi columns are incorrect. C is not correct as the micro column is incorrect. D is not correct as the centi column is incorrect.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    2,
+    2
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q2",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 2,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Moments & equilibrium",
+  "topicMachine": "Moments & equilibrium",
+  "topicSource": "machine",
+  "specArea": "Mechanics — Moments",
+  "difficulty": "medium",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "All quantities may be expressed in terms of SI base units.",
+    "Which of the following are the base units for the moment of a force?"
+   ],
+   "paraBreaks": [
+    1
+   ],
+   "figures": []
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "kg m s^{–2}"
+   },
+   {
+    "letter": "B",
+    "text": "kg m^{2} s^{–2}"
+   },
+   {
+    "letter": "C",
+    "text": "kg m s^{–1}"
+   },
+   {
+    "letter": "D",
+    "text": "kg m^{2} s^{–3}"
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "B",
+   "rows": [
+    {
+     "label": "2",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "B is the correct answer A is not correct as they are the units for force. C is not correct as they are the units for momentum. D is not correct as they are the units for power.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    2,
+    2
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q3",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 3,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "machine",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "medium",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "A student measured the diameter of a length of wire in order to determine its",
+    "cross-sectional area.",
+    "The following measurements were taken at various positions along the wire and at",
+    "various orientations around the wire. All measurements are in mm.",
+    "Which of the following expressions should the student use to determine the",
+    "cross-sectional area of the wire in mm^{2}?"
+   ],
+   "paraBreaks": [
+    2
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q3_f2.png",
+     "page": 3,
+     "rect": [
+      167.0,
+      141.9,
+      428.2,
+      165.9
+     ],
+     "position": "before",
+     "afterLine": 4,
+     "sha256": "29987fb98d176e98ee367c81a2aad9cc35f9ec8fcd628d0363cc2771490dbe7e"
+    }
+   ]
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "π (1.56)^{2}"
+   },
+   {
+    "letter": "B",
+    "text": "π (1.52)^{2}"
+   },
+   {
+    "letter": "C",
+    "text": "π (0.78)^{2}"
+   },
+   {
+    "letter": "D",
+    "text": "π (0.76)^{2}"
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
+    {
+     "label": "3",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "C is the correct answer A is not correct as diameter is being used for radius. B is not correct as diameter is being used for radius. D is not correct as the anomalous point (1.36) has not been ignored.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    3,
+    3
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q4",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 4,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Work, energy & power",
+  "topicMachine": "Work, energy & power",
+  "topicSource": "machine",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "medium",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "The area under each of the following graphs represents a physical quantity.",
+    "For which graph is the area under the graph not equal to work done?"
+   ],
+   "paraBreaks": [
+    1
+   ],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q4_options.png",
+   "page": 3,
+   "rect": [
+    55.0,
+    400.4,
+    545.0,
+    529.9
+   ],
+   "position": "after",
+   "sha256": "50cf4dee377b08a4574929925d5bca36ec3a3b88646bef6a30c3c567e677beba"
+  },
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "D",
+   "rows": [
+    {
+     "label": "4",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "D is the correct answer This is because the area under a stress-strain graph is the work done per unit volume, but the area under the other 3 graphs represents work done.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    3,
+    3
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q5",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 5,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Kinematics",
+  "topicMachine": "Kinematics",
+  "topicSource": "machine",
+  "specArea": "Mechanics — Motion",
+  "difficulty": "medium",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "The steps on an escalator move with a speed of 0.5 m s^{–1}. The vertical component of their",
+    "velocity is 0.3 m s^{–1} upwards.",
+    "Which of the following is the horizontal component of velocity for the escalator steps?"
+   ],
+   "paraBreaks": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q5_f4.png",
+     "page": 4,
+     "rect": [
+      210.1,
+      106.4,
+      385.1,
+      184.8
+     ],
+     "position": "before",
+     "afterLine": 2,
+     "sha256": "0c952a2c5ee117141d166a421a1df2a6a2ba76b117d68d8153ccca29c61e7ab8"
+    }
+   ]
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "0.2 m s^{–1}"
+   },
+   {
+    "letter": "B",
+    "text": "0.4 m s^{–1}"
+   },
+   {
+    "letter": "C",
+    "text": "0.5 m s^{–1}"
+   },
+   {
+    "letter": "D",
+    "text": "0.8 m s^{–1}"
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "B",
+   "rows": [
+    {
+     "label": "5",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "B is the correct answer This is because the horizontal component is calculated using the equation V_{H} = ටv^{2}−y_{V}^{2} = √0.5^{2} −0.3^{2} = 0.4",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    4,
+    4
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q6",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 6,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Mechanics (general)",
+  "topicMachine": "Mechanics (general)",
+  "topicSource": "machine",
+  "specArea": "Mechanics (general)",
+  "difficulty": "medium",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "Questions 6 and 7 refer to the diagram below.",
+    "A uniform solid cube is placed on a table. The diagram shows the forces acting on the",
+    "table and on the cube.",
+    "The dot at the start of every arrowed line indicates the point at which the force can be",
+    "considered to act.",
+    "Which of the following forces has been drawn in the wrong position?"
+   ],
+   "paraBreaks": [
+    1,
+    5
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q6_f5.png",
+     "page": 5,
+     "rect": [
+      104.8,
+      123.6,
+      490.1,
+      258.0
+     ],
+     "position": "before",
+     "afterLine": 3,
+     "sha256": "be720a3d8aa82a0a2915a1b3aa384c6470630da992f5c986326cd25f60666d96"
+    }
+   ]
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "R_{c}"
+   },
+   {
+    "letter": "B",
+    "text": "R_{t}"
+   },
+   {
+    "letter": "C",
+    "text": "W_{c}"
+   },
+   {
+    "letter": "D",
+    "text": "W_{t}"
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
+    {
+     "label": "6",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "C is the correct answer This is because W_{c} should have been drawn in the centre of the cube.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    5,
+    5
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q7",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 7,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Forces & Newton's laws",
+  "topicMachine": "Forces & Newton's laws",
+  "topicSource": "machine",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "hard",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "The table has four legs.",
+    "Which of the following statements is correct according to Newton’s third law?"
+   ],
+   "paraBreaks": [
+    1
+   ],
+   "figures": []
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "4R_{f} = R_{c} + R_{t}"
+   },
+   {
+    "letter": "B",
+    "text": "4R_{f} = R_{c} + W_{t}"
+   },
+   {
+    "letter": "C",
+    "text": "R_{c} = R_{t}"
+   },
+   {
+    "letter": "D",
+    "text": "R_{t} = W_{c}"
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
+    {
+     "label": "7",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "C is the correct answer A is not correct as it ignores the weight of the table. B is a correct equation since R_{c}=W_{c}, but it is not an instance of the third law. D is a correct equation but it is not an instance of the third law.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    5,
+    5
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q8",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 8,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Work, energy & power",
+  "topicMachine": "Work, energy & power",
+  "topicSource": "machine",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "easy",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "=An electric pump lifts water from a well through a height of 10 m at a rate of 4 kg s^{–1}.",
+    "The water leaves the pump with a velocity of 5 m s^{–1} as shown.",
+    "Which of the following expressions could be used to determine the minimum power",
+    "output of the pump in watts?"
+   ],
+   "paraBreaks": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q8_f6.png",
+     "page": 6,
+     "rect": [
+      202.6,
+      104.5,
+      392.6,
+      224.0
+     ],
+     "position": "before",
+     "afterLine": 2,
+     "sha256": "cd41710153d1c6ac2f49ad56fc70512fb462aa564b9109fcc4f22605d4615d83"
+    }
+   ]
+  },
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q8_options.png",
+   "page": 6,
+   "rect": [
+    60.0,
+    281.2,
+    246.1,
+    418.1
+   ],
+   "position": "after",
+   "sha256": "22242c36c4a9f3bc57f72f8ae6dd000bcef64642df17935eaebbf08265b95a98"
+  },
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
+    {
+     "label": "8",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "C is the correct answer This is because the power needed is equal to the gravitational energy supplied per second (mgh) plus the kinetic energy given to the water per second (½mv^{2}).",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    6,
+    6
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q9",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 9,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Kinematics",
+  "topicMachine": "Kinematics",
+  "topicSource": "machine",
+  "specArea": "Mechanics — Motion",
+  "difficulty": "easy",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "A student used a falling sphere to determine the acceleration of free fall.",
+    "A camera produced images of the sphere at constant time intervals as it fell.",
+    "The positions of the sphere in the first two images are shown. Image 1 shows the",
+    "sphere’s position at the instant it was released.",
+    "Which of the positions P, Q, R or S will the sphere be at in Image 3?"
+   ],
+   "paraBreaks": [
+    1,
+    2
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q9_f8.png",
+     "page": 7,
+     "rect": [
+      245.9,
+      153.1,
+      349.4,
+      353.1
+     ],
+     "position": "before",
+     "afterLine": 4,
+     "sha256": "d7018d88b58489c8f93ce533e3a2e143a43edcfa4b24668f32ece1cd4277afb2"
+    }
+   ]
+  },
+  "options": [
+   {
+    "letter": "A",
+    "text": "P"
+   },
+   {
+    "letter": "B",
+    "text": "Q"
+   },
+   {
+    "letter": "C",
+    "text": "R"
+   },
+   {
+    "letter": "D",
+    "text": "S"
+   }
+  ],
+  "optionsFigure": null,
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "C",
+   "rows": [
+    {
+     "label": "9",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "C is the correct answer This is because s=½gt^{2}. So if in one unit of time the sphere has fallen one unit of distance, i.e. from image 1 to image 2, then in 2 units of time it will have fallen 4 units of distance, i.e. from image 1 to R.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    7,
+    7
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q10",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 10,
+  "type": "mcq",
+  "totalMarks": 1,
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "machine",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "easy",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "A force F was applied to compress a spring by a distance x.",
+    "A second spring of double the stiffness was compressed by the same distance x.",
+    "Which of the following gives the magnitude of the force applied to the second spring?"
+   ],
+   "paraBreaks": [
+    1,
+    2
+   ],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": {
+   "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q10_options.png",
+   "page": 7,
+   "rect": [
+    60.0,
+    600.6,
+    123.1,
+    695.1
+   ],
+   "position": "after",
+   "sha256": "e69a7deca855bb8449a86ae264b66bd87a8017ab2f3603a702791521f1fd85e4"
+  },
+  "parts": [],
+  "ms": {
+   "total": 1,
+   "correctOption": "B",
+   "rows": [
+    {
+     "label": "10",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "B is the correct answer This is because the force is given by F=kx. So if k is doubled but x remains the same, F will be doubled.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      6
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    7,
+    7
+   ],
+   "msPages": [
+    6
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q11",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 11,
+  "type": "written",
+  "totalMarks": 3,
+  "topic": "Kinematics",
+  "topicMachine": "Kinematics",
+  "topicSource": "machine",
+  "specArea": "Mechanics — Motion",
+  "difficulty": "medium",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [],
+   "paraBreaks": [],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q11_f10.png",
+     "page": 9,
+     "rect": [
+      179.4,
+      157.5,
+      415.8,
+      235.1
+     ],
+     "position": "before",
+     "afterLine": 2,
+     "sha256": "62c7b89bca0261b6febebe072a07924ea5420d150dbfcab0969af9aa462eef3a"
+    }
+   ]
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": null,
+    "marks": 3,
+    "qwc": false,
+    "lines": [
+     "A rope is used to pull a box a fixed distance s along a horizontal surface. The rope is at",
+     "an angle θ to the horizontal and a constant force F is applied to the rope as shown.",
+     "Explain how the work done on the box by F varies as θ varies."
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "11"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 3,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "11",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Horizontal force/component = Fcosθ",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Work done = F_{H} × s Or Work done = F cosθ × s",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "As θ increases, cosθ / F_{H} / Fcosθ decreases so work done decreases. Or As θ decreases, cosθ / F_{H} / Fcosθ increases so work done increases.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    9,
+    9
+   ],
+   "msPages": [
+    7
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q12",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 12,
+  "type": "written",
+  "totalMarks": 6,
+  "topic": "Kinematics",
+  "topicMachine": "Kinematics",
+  "topicSource": "machine",
+  "specArea": "Mechanics — Motion",
+  "difficulty": "medium",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "A student set up the apparatus shown."
+   ],
+   "paraBreaks": [],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 2,
+    "qwc": false,
+    "lines": [
+     "When released from a height h, trolley A ran down the slope and then continued to",
+     "move horizontally. On the horizontal part of the track a frictional force F brought",
+     "the trolley to rest over a short distance d. The trolley has a mass m. The student",
+     "measured d for a range of heights h.",
+     "The student plotted the following graph of d against h.",
+     "Derive an expression for the gradient of the graph, in terms of F, m and g."
+    ],
+    "paraBreaks": [
+     4
+    ],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q12_f11.png",
+      "page": 10,
+      "rect": [
+       130.6,
+       84.9,
+       499.9,
+       205.9
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "b935408fe86291dff7e007b0c325c61a0d014b7cc40e87a67962bb9546dc8f90"
+     },
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q12_f12.png",
+      "page": 10,
+      "rect": [
+       230.1,
+       317.7,
+       364.3,
+       446.2
+      ],
+      "position": "before",
+      "afterLine": 5,
+      "sha256": "384aea1e273f3f27a3abb33a667b31c218a35900acd32a65534d9e8c87f0a2e6"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "12(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": 4,
+    "qwc": false,
+    "lines": [
+     "In a second experiment, an identical trolley B was placed at rest at the bottom of the",
+     "slope. When trolley A was released as before, it rolled down and collided with trolley B.",
+     "After the collision the two trolleys joined together and moved off to the right with a",
+     "velocity v.",
+     "The student predicted that, provided friction was ignored, v = gh.",
+     "Assess whether the student was correct."
+    ],
+    "paraBreaks": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q12_f13.png",
+      "page": 11,
+      "rect": [
+       113.0,
+       126.9,
+       481.9,
+       229.2
+      ],
+      "position": "before",
+      "afterLine": 4,
+      "sha256": "15a5108fe530f77b6c26cce38b43a99625799d292c336880888e8d11efe22823"
+     },
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q12_f14.png",
+      "page": 11,
+      "rect": [
+       382.4,
+       247.9,
+       414.4,
+       279.3
+      ],
+      "position": "before",
+      "afterLine": 4,
+      "sha256": "099c5c51238f5d61ac802b1e025a99fdcc30f68f55e95e6a00ee0d40a5fc5b22"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "12(b)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 6,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "12(a)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Use of (∆)E_{grav} = Fd Or Use of E_{k} = (∆)E_{grav} AND Use of v^{2}=u^{2}+2as with a= − F / m",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Gradient = mg / F Or d/h = mg/F Example of calculation mgh= FF d/h = mg / F",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
+    },
+    {
+     "label": "12(b)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "u = ඥ2gh",
+       "marks": 1,
+       "guidance": [
+        "(Do not allow if suvat used with a=g)"
+       ],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of p = mv",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "m_{1}u = (m_{1} + m_{2})v (either seen or used) (Do not allow if there is an m_{2}u term unless u=0)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Some working leading to the correct expression AND statement that the student is correct. Example of calculation mgh = ½ mv^{2} v = ඥ2gh mඥ2gh = 2mv v = ඥ2gh / 2 = ටgh/2",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      7
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    10,
+    11
+   ],
+   "msPages": [
+    7
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q13",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 13,
+  "type": "written",
+  "totalMarks": 11,
+  "topic": "Kinematics",
+  "topicMachine": "Kinematics",
+  "topicSource": "machine",
+  "specArea": "Mechanics — Motion",
+  "difficulty": "hard",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "The photograph shows an area of land where golfers can practise their golf shots.",
+    "Distances are marked out along the land in front of where the golfer stands, to measure",
+    "the distance travelled by the ball.",
+    "Two levels are available. If the lower level is used, the ball lands at the same height from",
+    "which it was hit. If the higher level is used, this enables the ball to be hit further.",
+    "Source: www.golfnews.co.uk"
+   ],
+   "paraBreaks": [
+    3
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q13_f15.png",
+     "page": 12,
+     "rect": [
+      162.9,
+      153.3,
+      432.3,
+      296.8
+     ],
+     "position": "before",
+     "afterLine": 5,
+     "credit": "Source: www.golfnews.co.uk",
+     "sha256": "b519aa77969ecaba109f7448435557b1401ca9cdfd1c915f33a198829ae4016d"
+    }
+   ]
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 5,
+    "qwc": false,
+    "lines": [
+     "A ball is given an initial velocity of 33 m s^{–1} at an angle of 28 to the horizontal.",
+     "When hit from the lower level, this ball travels a horizontal distance of 92 m before",
+     "landing. Use of the higher level increases the horizontal distance travelled before",
+     "landing by 10 m.",
+     "Deduce whether an upper level at a height of 4.5 m would be sufficient to produce",
+     "this increase. You should ignore air resistance."
+    ],
+    "paraBreaks": [
+     1,
+     4
+    ],
+    "figures": [],
+    "subparts": [],
+    "msLabels": [
+     "13(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": 6,
+    "qwc": true,
+    "lines": [
+     "Your answer to part (a) did not consider the effect of air resistance.",
+     "The trajectories of the motion of the golf ball with air resistance and without",
+     "air resistance are shown.",
+     "Explain the differences between the two paths."
+    ],
+    "paraBreaks": [
+     1
+    ],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q13_f16.png",
+      "page": 13,
+      "rect": [
+       66.6,
+       121.4,
+       452.4,
+       192.6
+      ],
+      "position": "before",
+      "afterLine": 3,
+      "sha256": "4ac2109a48e2c6a274da190c74bfef825babc9fed82ed15e3a354df63f622d65"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "13(b)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 11,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "13(a)",
+     "marks": 5,
+     "markingPoints": [
+      {
+       "text": "Method 1 – Calculate the vertical displacement at 102 m. See (u_{v} =) 33sin28 Or 15 to 16 (m s^{−1}) Or (u_{h} =) 33cos28 Or 29 (m s^{−1})",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of v = s/t with s = 102 m for the time of flight needed Or Use of v = s/t with s = 10 m for the extra time of flight needed",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of equation(s) to determine the vertical displacement at the time calculated",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Vertical displacement = (−) 5.8 to 6.0 m",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Comparison with required height AND height is insufficient",
+       "marks": 1,
+       "guidance": [
+        "(Allow correct conclusion based on the calculated height)"
+       ],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Method 2 – Calculate the horizontal displacement for a height of 4.5 m. See (u_{v} =) 33sin28 Or 15 to 16 (m s^{−1}) Or (u_{h} =) 33cos28 Or 29 (m s^{−1})",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of vertical equation(s) with s = (−)4.5 m to determine the actual time of flight Or to determine the time beyond 92 m",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of v = s/t to determine the range Or Use of v = s/t for the extra displacement beyond 92 m",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Horizontal displacement = 98 to 101 m Or extra displacement = 7.7 to 7.9 m",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Comparison with required displacement AND height is insufficient Or Comparison of extra displacement AND height is insufficient",
+       "marks": 1,
+       "guidance": [
+        "(Allow correct conclusion based on the calculated distance)"
+       ],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Method 3 – Calculate the actual time of flight and that needed for 102 m See (u_{v} =) 33sin28 Or 15 to 16 (m s^{−1}) Or (u_{h} =) 33cos28 Or 29 (m s^{−1})",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of v = s/t with s = 102 m for the time of flight needed",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of vertical equation(s) to determine the actual time of flight",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Time of flight needed = 3.5 s AND actual time of flight = 3.4 s",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Time needed > actual time AND height is insufficient Example of calculation u_{v} = (33m s^{−}^{1}) sin28 ° = 15.5 m s^{−}^{1} u_{h} = (33 m s^{−}^{1}) cos28 °= 29.1m s^{−}^{1} t = 102 m / 29.1 m s^{−1} t = 3.50 s s= (15.5 m s^{−}^{1}× 3.50 s) + (½ × (−9.81 N kg^{−}^{1}) ×(3.50 s)^{2}) s = − 5.87 m",
+       "marks": 1,
+       "guidance": [
+        "(Allow correct conclusion based on the calculated times)"
+       ],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      8
+     ]
+    },
+    {
+     "label": "13(b)",
+     "marks": 6,
+     "markingPoints": [
+      {
+       "text": "This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content and lines of reasoning. IC points IC mark Max linkage | Max final 6 | 4 | mark available 2 | mark 6 5 | 3 | 2 | 5 4 | 3 | 1 | 4 3 | 2 | 1 | 3 2 | 2 | 0 | 2 1 | 1 | 0 | 1 0 | 0 | 0 | 0 Number of marks awarded for structure of answer and sustained line of reasoning Answer shows a coherent and logical | 2 structure with linkages and fully sustained lines of reasoning demonstrated throughout Answer is partially structured with some | 1 linkages and lines of reasoning Answer has no linkages between points and | 0 is unstructured Indicative content With air resistance: Vertical motion",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• When moving up weight and (vertical component of) air resistance are acting. Or When moving up air resistance increases the resultant force.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• (When moving up,) downwards/vertical acceleration/deceleration increases Or upward velocity decreases more quickly.",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• (So maximum) height is lower. Horizontal motion",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• There is a horizontal deceleration/force (due to air resistance).",
+       "marks": null,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "• (So the average) horizontal velocity is lower. • The (ball travels a) shorter (total) distance.",
+       "marks": 6,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      9
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    12,
+    13
+   ],
+   "msPages": [
+    8,
+    9
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q14",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 14,
+  "type": "written",
+  "totalMarks": 11,
+  "topic": "Materials — fluids",
+  "topicMachine": "Materials — fluids",
+  "topicSource": "machine",
+  "specArea": "Materials — Fluids",
+  "difficulty": "medium",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "For a boat to maintain a constant upright position in the water, the weight W and upthrust U",
+    "should have the same line of action.",
+    "W acts through G, the centre of gravity of the boat.",
+    "U acts through X, the centre of gravity of the volume of water displaced by the boat.",
+    "G and X are shown on the diagram."
+   ],
+   "paraBreaks": [
+    2,
+    3,
+    4
+   ],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": null,
+    "qwc": false,
+    "lines": [
+     "A sudden gust of wind applies a force to the side of the boat, causing it to tilt.",
+     "The lines of action of W and U move apart a distance d, as shown below."
+    ],
+    "paraBreaks": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q14_f17.png",
+      "page": 14,
+      "rect": [
+       172.4,
+       170.9,
+       421.1,
+       251.2
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "02d7090b84bdab6916342bca1d18ffb52d45f0e0a198db80f598b90e4c83c1c8"
+     }
+    ],
+    "subparts": [
+     {
+      "label": "i",
+      "marks": 2,
+      "qwc": false,
+      "lines": [
+       "Explain the effect of the moment Ud."
+      ],
+      "paraBreaks": [],
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q14_f18.png",
+        "page": 14,
+        "rect": [
+         196.8,
+         308.7,
+         398.4,
+         487.7
+        ],
+        "position": "before",
+        "afterLine": 0,
+        "sha256": "059aba1fa4952b601f67dc7d346e93517a6a2ed3a2d670ebcaec9cbbbfecd092"
+       }
+      ]
+     },
+     {
+      "label": "ii",
+      "marks": 3,
+      "qwc": false,
+      "lines": [
+       "Explain what would happen to the boat in windy weather if the centre of",
+       "gravity G were higher."
+      ],
+      "paraBreaks": [],
+      "figures": []
+     }
+    ],
+    "msLabels": [
+     "14(a)(i)",
+     "14(a)(ii)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": null,
+    "qwc": false,
+    "lines": [
+     "Some boats use a ballast tank, which is a refillable tank of water in the base of the",
+     "boat, to improve stability."
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [
+     {
+      "label": "i",
+      "marks": 4,
+      "qwc": false,
+      "lines": [
+       "Explain why the position of X for the ship when it has a full ballast tank is lower",
+       "than when the ship has an empty ballast tank."
+      ],
+      "paraBreaks": [],
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q14_f19.png",
+        "page": 15,
+        "rect": [
+         131.0,
+         326.9,
+         464.2,
+         440.9
+        ],
+        "position": "before",
+        "afterLine": 0,
+        "sha256": "1402f1aa4812f824bcc5151afaa40a3719b705b086b9e638d8d048d0d4ef591f"
+       }
+      ]
+     },
+     {
+      "label": "ii",
+      "marks": 2,
+      "qwc": false,
+      "lines": [
+       "Explain a disadvantage of using a full ballast tank when the boat is moving",
+       "through the water."
+      ],
+      "paraBreaks": [],
+      "figures": []
+     }
+    ],
+    "msLabels": [
+     "14(b)(i)",
+     "14(b)(ii)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 11,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "14(a)(i)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "(This moment) causes an anti-clockwise rotation/motion (about G) Or This moment is anti-clockwise (about G)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Returning/maintaining the boat to/in an upright/initial position Or Reducing the tilt of the boat Or opposing/balancing the moment caused by the wind",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      10
+     ]
+    },
+    {
+     "label": "14(a)(ii)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "The distance d is reduced OrW/G moves to the right of U/X",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "The (anti-clockwise) moment is reduced Or The moment becomes/is clockwise",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "The boat would be less stable Or The boat will tilt further Or The boat could turn over",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      10
+     ]
+    },
+    {
+     "label": "14(b)(i)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "When filled with water/ballast, the weight/mass (of the boat) increases",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Upthrust equals the weight (of the boat) (because the boat is floating) Or Upthrust increases (because the boat is floating)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Boat moves downwards in the water Or The volume/amount of displaced water increases",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Centre of gravity of displaced water is lower",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      10
+     ]
+    },
+    {
+     "label": "14(b)(ii)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Greater (surface) area of boat in contact with water Or greater cross-sectional area in water (in direction of travel)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "There a greater resistance/drag/friction (on the boat). (ignore references to greater risk of flooding)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      10
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    14,
+    16
+   ],
+   "msPages": [
+    10
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q15",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 15,
+  "type": "written",
+  "totalMarks": 16,
+  "topic": "Materials — fluids",
+  "topicMachine": "Materials — fluids",
+  "topicSource": "machine",
+  "specArea": "Materials — Fluids",
+  "difficulty": "hard",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "A student carried out an experiment to determine the viscosity of washing up liquid using",
+    "the apparatus shown."
+   ],
+   "paraBreaks": [],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": null,
+    "qwc": false,
+    "lines": [
+     "The student released the sphere at the top of the cylinder and made measurements, using",
+     "a stopwatch and metre rule, so the terminal velocity of the sphere could be determined."
+    ],
+    "paraBreaks": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q15_f20.png",
+      "page": 18,
+      "rect": [
+       164.4,
+       101.7,
+       409.5,
+       263.1
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "042d037b973e69f92d9ccde28a78b1d0db14c3fc14cca2ab6c5fc58f23e2be09"
+     }
+    ],
+    "subparts": [
+     {
+      "label": "i",
+      "marks": 5,
+      "qwc": false,
+      "lines": [
+       "Describe a method that the student could use to determine an accurate value for",
+       "the terminal velocity of the sphere. You may add to the diagram above."
+      ],
+      "paraBreaks": [],
+      "figures": []
+     },
+     {
+      "label": "ii",
+      "marks": 4,
+      "qwc": false,
+      "lines": [
+       "Explain why the use of a larger sphere would increase the percentage uncertainty",
+       "in the calculated value of the terminal velocity."
+      ],
+      "paraBreaks": [],
+      "figures": []
+     }
+    ],
+    "msLabels": [
+     "15(a)(i)",
+     "15(a)(ii)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": null,
+    "qwc": false,
+    "lines": [],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [
+     {
+      "label": "i",
+      "marks": 3,
+      "qwc": false,
+      "lines": [
+       "Complete the free-body force diagram for the sphere when travelling at",
+       "terminal velocity."
+      ],
+      "paraBreaks": [],
+      "figures": []
+     },
+     {
+      "label": "ii",
+      "marks": 4,
+      "qwc": false,
+      "lines": [
+       "The student obtained a value of 0.16 m s^{–1} for the terminal velocity of the sphere.",
+       "Calculate the viscosity Ș of the washing up liquid in Pa s.",
+       "radius of sphere = 4.8 × 10^{–3} m",
+       "weight of sphere = 3.5 × 10^{–2} N",
+       "density of washing up liquid = 1.1 × 10^{3} kg m^{–3}",
+       "Ș =  Pa s"
+      ],
+      "paraBreaks": [
+       1,
+       2
+      ],
+      "figures": []
+     }
+    ],
+    "msLabels": [
+     "15(b)(i)",
+     "15(b)(ii)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 16,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "15(a)(i)",
+     "marks": 5,
+     "markingPoints": [
+      {
+       "text": "Place two or more rubber bands or markers (on the cylinder) (accept markers correctly placed and labelled on diagram)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "The top band should be far enough below the surface for terminal velocity to have been reached Or have more than 2 markers and check velocity is constant.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Measure time for the sphere to fall a given distance (using the stopwatch) and measure distance fallen (using the metre rule)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Either Reference to repeated measurements and averaging",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(terminal velocity =) distance between markers (average) time between markers",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Or measure the times for different distances",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(terminal velocity =) gradient of graph of distance against time",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      11
+     ]
+    },
+    {
+     "label": "15(a)(ii)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "A larger sphere would have a greater (terminal) velocity",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Weight is greater Or terminal velocity is proportional to r^{2} Or takes more time to reach terminal velocity",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "The time of falling would be less",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "The (absolute) uncertainty in the time is the same Or Resolution of the stopwatch is the same Or Reaction time is the same (or they are a greater proportion of the (measured) time)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Upthrust/U up",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Drag/friction/D up",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Weight/W/mg down (−1 if any arrow does not touch the dot) (−1 if any arrow is not close to vertical) (Accept single line up with two labelled arrow heads. Ignore the length of the arrows.) Examples: U | U Drag | Drag W | W",
+       "marks": 1,
+       "guidance": [
+        "(−1 for each extra force over 3)"
+       ],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      11,
+      12
+     ]
+    },
+    {
+     "label": "15(b)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "Weight = (upthrust +) drag with indication that W=3.5×10^{−2} N",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of upthrust = ρ_{l}Vg",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of drag = 6πrηv",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "η = 2.1 (Pa s) Example of calculation V = 4/3π(4.8 × 10^{−}^{3} m)^{3} = 4.63 × 10^{−}^{7}m^{3} Upthrust = 1.1 × 10^{3} kg m^{−}^{3}× 4.63 × 10^{−}^{7} m^{3}× 9.81 N kg^{−}^{1} = 5.00 × 10^{−}^{3} N 3.5 × 10^{−}^{2} N = 5.0 × 10^{−}^{3} N + 6π(4.8 × 10^{−}^{3} m ×η× 0.160 m s^{−}^{1}) η = 2.07 Pa s",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      12
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    18,
+    20
+   ],
+   "msPages": [
+    11,
+    12
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q16",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 16,
+  "type": "written",
+  "totalMarks": 11,
+  "topic": "Materials — solids",
+  "topicMachine": "Materials — solids",
+  "topicSource": "machine",
+  "specArea": "Materials — Solid materials",
+  "difficulty": "hard",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "Concrete is a material often used for building.",
+    "A stress-strain graph for one type of concrete is shown. Positive values of strain",
+    "represent compression and negative values of strain represent tension."
+   ],
+   "paraBreaks": [
+    1
+   ],
+   "figures": []
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": 2,
+    "qwc": false,
+    "lines": [
+     "Explain how the stress-strain graph shows that concrete is more suitable for use under",
+     "compression than under tension."
+    ],
+    "paraBreaks": [],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q16_f21.png",
+      "page": 21,
+      "rect": [
+       113.7,
+       122.9,
+       536.5,
+       442.2
+      ],
+      "position": "before",
+      "afterLine": 0,
+      "sha256": "d9dcf8cc8cac764f4b6f742b7e21e33c51156819a51a7ca460ee40034b4009af"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "16(a)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": 3,
+    "qwc": false,
+    "lines": [
+     "Steel is a metal often used in building. The stress-strain graph for steel is shown.",
+     "A steel rod has a diameter of 45 mm.",
+     "Calculate the maximum force that could be applied to the steel rod before it fractures.",
+     "Maximum force ="
+    ],
+    "paraBreaks": [
+     2
+    ],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q16_f22.png",
+      "page": 22,
+      "rect": [
+       172.5,
+       83.6,
+       470.9,
+       460.8
+      ],
+      "position": "before",
+      "afterLine": 1,
+      "sha256": "c88de84716fa052178dbe1f5dba6d8d32f235d58e74d108840994edb734be3f4"
+     }
+    ],
+    "subparts": [],
+    "msLabels": [
+     "16(b)"
+    ]
+   },
+   {
+    "label": "c",
+    "marks": null,
+    "qwc": false,
+    "lines": [
+     "To make concrete suitable for use under large forces steel rods are sometimes",
+     "embedded in the concrete.",
+     "An external tensile force is applied to the steel rods. Concrete is poured into a mould",
+     "around the rods. Once the concrete has set the external force is removed from the",
+     "steel rods, placing the concrete in compression.",
+     "Source: www.designingbuildings.co.uk"
+    ],
+    "paraBreaks": [
+     2
+    ],
+    "figures": [
+     {
+      "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q16_f23.png",
+      "page": 23,
+      "rect": [
+       102.4,
+       145.8,
+       453.2,
+       281.4
+      ],
+      "position": "before",
+      "afterLine": 5,
+      "credit": "Source: www.designingbuildings.co.uk",
+      "sha256": "bc160ac744390b3208dfea7edcbd077a0f8e31c69a3013f0729a7814b36ecf6e"
+     }
+    ],
+    "subparts": [
+     {
+      "label": "i",
+      "marks": 4,
+      "qwc": false,
+      "lines": [
+       "Explain how this process increases the maximum tensile force that the concrete",
+       "can withstand before fracture."
+      ],
+      "paraBreaks": [],
+      "figures": []
+     },
+     {
+      "label": "ii",
+      "marks": 2,
+      "qwc": false,
+      "lines": [
+       "Explain why the external tensile force in the rods must not take the steel beyond",
+       "its elastic limit."
+      ],
+      "paraBreaks": [],
+      "figures": []
+     }
+    ],
+    "msLabels": [
+     "16(c)(i)",
+     "16(c)(ii)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 11,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "16(a)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Compares ≈40 (MPa) (compression) with ≈10 (MPa) (tension)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Breaking/fracture/ultimate stress/force (much) greater under compression Or Breaking/fracture/ultimate stress is 40 MPa under compression, and 10 MPa under tension. Or Breaking/fracture/ultimate stress is 30 MPa greater under compression. (If no other mark scored, allow 1 mark for greater energy absorbed/stored under compression)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      13
+     ]
+    },
+    {
+     "label": "16(b)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "Breaking stress = 5.00 to 5.10 (×10^{8} Pa)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of σ = F/A",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "F = 8.0/8.1 × 10^{5} N Example of calculation A = π× (2.25 × 10^{−}^{2} m)^{2} = 1.59 × 10^{−}^{3} m^{2} F = 1.59 × 10^{−}^{3} m^{2}× 5.05 × 10^{8} Pa = 8.03 × 10^{5} N",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      13
+     ]
+    },
+    {
+     "label": "16(c)(i)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "Concrete can withstand high(er) stress/force under compression",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Or Concrete is strong(er) under compression The concrete remains under compression when tensile force applied. Or Applied/tensile force first has to overcome the compression Or When tensile force applied, concrete is still under compression",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "The steel/rods take (some of) the force/stress Or The force/stress causes deformation of the steel",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Steel can withstand a large(r) tensile force/stress Or Steel is strong(er) under tension Or Ultimate tensile stress of steel is large(r)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      13
+     ]
+    },
+    {
+     "label": "16(c)(ii)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "(When force removed) the rod will not return to its original length/shape Or The rod will be permanently/plastically deformed",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "the concrete will not compress (as much) Or The compression force will be less/zero",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      13
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    21,
+    23
+   ],
+   "msPages": [
+    13
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ },
+ {
+  "schemaVersion": 3,
+  "engineVersion": "3.0.0",
+  "questionId": "wph11-2019-oct-Q17",
+  "session": "October 2019",
+  "sessionKey": "wph11-2019-oct",
+  "qual": "IAL",
+  "subject": "physics",
+  "unit": 1,
+  "year": 2019,
+  "series": "October",
+  "paperCode": "WPH11/01",
+  "number": 17,
+  "type": "written",
+  "totalMarks": 12,
+  "topic": "Kinematics",
+  "topicMachine": "Kinematics",
+  "topicSource": "machine",
+  "specArea": "Mechanics — Motion",
+  "difficulty": "medium",
+  "difficultyNote": "",
+  "subtopic": "",
+  "kinds": [],
+  "stem": {
+   "lines": [
+    "The velocity-time graph for a car for the first part of a journey is shown.",
+    "24",
+    "^{–1} 14",
+    "velocity / m s 10"
+   ],
+   "paraBreaks": [
+    1
+   ],
+   "figures": [
+    {
+     "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q17_f24.png",
+     "page": 24,
+     "rect": [
+      74.6,
+      91.2,
+      506.5,
+      478.4
+     ],
+     "position": "before",
+     "afterLine": 2,
+     "sha256": "55898d09571a5a763f6f112c5da3cd8dcaaf0f6540f0c008265f844ac2beee34"
+    }
+   ]
+  },
+  "options": [],
+  "optionsFigure": null,
+  "parts": [
+   {
+    "label": "a",
+    "marks": null,
+    "qwc": false,
+    "lines": [
+     "As the velocity of the car increased, the driver changed gear. Each change in gear",
+     "produced a small decrease in velocity."
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [
+     {
+      "label": "i",
+      "marks": 1,
+      "qwc": false,
+      "lines": [
+       "State how the graph shows that in 3rd gear the car has a smaller acceleration than",
+       "in 1st gear."
+      ],
+      "paraBreaks": [],
+      "figures": []
+     },
+     {
+      "label": "ii",
+      "marks": 2,
+      "qwc": false,
+      "lines": [
+       "Determine the average acceleration when the car is accelerating in 2nd gear.",
+       "Average acceleration in 2nd gear =",
+       "=(iii) The equation that links the power P of a car engine to the forward force F on the",
+       "car and the velocity v of the car is",
+       "P = Fv",
+       "Comment on the magnitude of F when the car is in higher gears, assuming P",
+       "remains constant."
+      ],
+      "paraBreaks": [],
+      "figures": []
+     }
+    ],
+    "msLabels": [
+     "17(a)(i)",
+     "17(a)(ii)"
+    ]
+   },
+   {
+    "label": "b",
+    "marks": null,
+    "qwc": false,
+    "lines": [
+     "The manufacturer of a different car gives the following information."
+    ],
+    "paraBreaks": [],
+    "figures": [],
+    "subparts": [
+     {
+      "label": "i",
+      "marks": 4,
+      "qwc": false,
+      "lines": [
+       "Calculate the minimum time taken for the car to accelerate from rest to",
+       "60 miles per hour. You may assume that the time taken to change gears is negligible.",
+       "1 mile = 1600 m",
+       "Time ="
+      ],
+      "paraBreaks": [
+       2
+      ],
+      "figures": [
+       {
+        "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q17_f25.png",
+        "page": 26,
+        "rect": [
+         101.5,
+         85.2,
+         493.7,
+         209.9
+        ],
+        "position": "before",
+        "afterLine": 0,
+        "sha256": "b1c18ac985c7b8a8d10a59a152d2eb98e4b797248ef7a9427cb2aa93259926a4"
+       }
+      ]
+     },
+     {
+      "label": "ii",
+      "marks": 3,
+      "qwc": false,
+      "lines": [
+       "Explain why there will be a maximum speed at which the car can travel."
+      ],
+      "paraBreaks": [],
+      "figures": []
+     }
+    ],
+    "msLabels": [
+     "17(b)(i)",
+     "17(b)(ii)"
+    ]
+   }
+  ],
+  "ms": {
+   "total": 12,
+   "correctOption": null,
+   "rows": [
+    {
+     "label": "17(a)(i)",
+     "marks": 1,
+     "markingPoints": [
+      {
+       "text": "The graph is less steep Or The gradient is smaller",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      14
+     ]
+    },
+    {
+     "label": "17(a)(ii)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Use of a = v −u / t Or Use of a = gradient",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "a_{2} = 0.96 to 1.3 m s^{−}^{2} Example of calculation a_{2}= 13.2 m s^{−1}−6.8 m s^{−1} / (10.5 −4)s = 0.98 m s^{−}^{2}",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      14
+     ]
+    },
+    {
+     "label": "17(a)(iii)",
+     "marks": 2,
+     "markingPoints": [
+      {
+       "text": "Velocity is large(r) (in higher gears)",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "so force (of the engine) will be smaller.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      14
+     ]
+    },
+    {
+     "label": "17(b)(i)",
+     "marks": 4,
+     "markingPoints": [
+      {
+       "text": "Conversion of mph to m s^{−}^{1}",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of acceleration values for first and second gears only.",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "Use of a = v −U / t to determine a time",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "total time = 13.0 to 14.0 s Example of calculation Velocity conversion = 60 mph ×1600 m / 3600 = 26.7 m s^{−}^{1} 2.9 m s^{−}^{2}= 18 m s^{−1}−0 / t_{1} t_{1} = 6.21 s 1.2 m s^{−}^{2}= 26.7 m s^{−1}− 18 m s^{−1} / t t_{2} = 7.22 s Total time = 6.21 s + 7.22 s = 13.4 s",
+       "marks": 1,
+       "guidance": [],
+       "example": true,
+       "image": null
+      }
+     ],
+     "pages": [
+      14
+     ]
+    },
+    {
+     "label": "17(b)(ii)",
+     "marks": 3,
+     "markingPoints": [
+      {
+       "text": "As velocity increases the air resistance increases",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "(When) frictional forces are equal to the (driving) force of engine/car",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      },
+      {
+       "text": "There is no resultant/net/unbalanced force and no acceleration",
+       "marks": 1,
+       "guidance": [],
+       "example": false,
+       "image": null
+      }
+     ],
+     "pages": [
+      14
+     ]
+    }
+   ]
+  },
+  "provenance": {
+   "qpPages": [
+    24,
+    26
+   ],
+   "msPages": [
+    14
+   ],
+   "sourceFiles": {
+    "qp": "IAL/physics/U1/2019-oct/qp.pdf",
+    "ms": "IAL/physics/U1/2019-oct/ms.pdf"
+   },
+   "sourceSha256": {
+    "qp": "bd91e2d8e4440a73ff5fa7039deed466009cc2a10e06d42566093103cd6022b3",
+    "ms": "eab90a8aefd4554179fc1f9f8025835a7aa43fa486aa2e4d471324f7b0848514"
+   }
+  }
+ }
+]

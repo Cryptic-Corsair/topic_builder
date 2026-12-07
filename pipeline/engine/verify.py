@@ -367,7 +367,7 @@ def _looks_like_radical(d) -> bool:
     return False
 
 
-def _item_is_furniture(d) -> bool:
+def _item_is_furniture(d, page_w: float = 595.0) -> bool:
     """furniture every Edexcel page carries — calibrated on all five source
     sessions + fault-injection (scripts/test_gate_controls.py). Item-level
     on purpose: cluster_drawings() merges thin line diagrams into the page
@@ -393,6 +393,37 @@ def _item_is_furniture(d) -> bool:
         return True
     if _looks_like_radical(d):           # typeset square-root signs
         return True
+    # 2019-series WPH11 content frame: the whole rounded frame arrives as ONE
+    # stroke path — 4 full-length straight edges (>= 200pt) + 4 béziers
+    # confined to the rect corners. A line diagram merged into a frame cluster
+    # cannot match: its segments are short and its béziers are not corner
+    # arcs, so the rule stays diagram-safe.
+    if d["type"] == "s" and r.width >= 400 and r.height >= 600:
+        frame_like = True
+        for it in d["items"]:
+            if it[0] == "l":
+                p1, p2 = it[1], it[2]
+                if max(abs(p2.x - p1.x), abs(p2.y - p1.y)) < 200:
+                    frame_like = False
+                    break
+            elif it[0] == "c":
+                if not all(min(abs(p.x - r.x0), abs(p.x - r.x1)) <= 12
+                           and min(abs(p.y - r.y0), abs(p.y - r.y1)) <= 12
+                           for p in it[1:]):
+                    frame_like = False
+                    break
+            else:
+                frame_like = False
+                break
+        if frame_like:
+            return True
+    # 2019-series corner registration blocks: filled squares anchored to a
+    # page edge inside the top/bottom band
+    if d["type"] == "f" and 30 <= r.width <= 60 \
+            and abs(r.width - r.height) <= 12 \
+            and (r.x0 <= 2 or r.x1 >= page_w - 2) \
+            and (r.y0 < 70 or r.y1 > 780):
+        return True
     return False
 
 
@@ -416,7 +447,7 @@ def _vector_coverage(records: List[dict], doc) -> List[str]:
             r = fitz.Rect(d["rect"])
             if r.is_empty or r.width < 4 or r.height < 4:
                 continue
-            if _item_is_furniture(d):
+            if _item_is_furniture(d, page.rect.width):
                 continue
             cov = 0.0
             for p, fr in fig_rects:
@@ -455,6 +486,12 @@ def _raster_coverage(records: List[dict], doc) -> List[str]:
             if bb.width < 8 or bb.height < 8:
                 continue
             if bb.get_area() > 0.55 * pa:           # page furniture
+                continue
+            # 2019-series full-height margin bands (shaded sidebar strips
+            # ~22pt wide spanning ~83% of the page): a real figure is never
+            # a full-height sliver in the margin zone
+            if bb.width < 30 and bb.height > 0.55 * page.rect.height \
+                    and (bb.x1 <= 60 or bb.x0 >= 540):
                 continue
             covered = any(p == pno and (r & bb).get_area() > 0.85 * bb.get_area()
                           for p, r in fig_rects)

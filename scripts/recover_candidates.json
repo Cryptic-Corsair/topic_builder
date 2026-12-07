@@ -1,0 +1,41 @@
+{
+  "wph11-2021-jun/ms": {
+    "status": "no-sha",
+    "candidates": []
+  },
+  "wph12-2021-jan/ms": {
+    "status": "no-sha",
+    "candidates": [
+      {
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Exam-materials/WPH12_01_msc_20210304.pdf",
+        "sha": "1242b20540d6fe25",
+        "pages": 16,
+        "marks": 0,
+        "questions": 0
+      }
+    ]
+  },
+  "wph12-2021-jun/qp": {
+    "status": "no-sha",
+    "candidates": [
+      {
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Exam-materials/WPH12_01_que_20210304.pdf",
+        "sha": "36613cf4037b9bfb",
+        "pages": 28,
+        "marks": 80,
+        "questions": 21
+      },
+      {
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Exam-materials/WPH12_01_que_20210429.pdf",
+        "sha": "03001956ed1e72bd",
+        "pages": 28,
+        "marks": 80,
+        "questions": 18
+      }
+    ]
+  },
+  "wph12-2021-jun/ms": {
+    "status": "no-sha",
+    "candidates": []
+  }
+}
