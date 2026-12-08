@@ -16,12 +16,14 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "easy",
+  "difficultyNote": "scalar-only unit classification",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Quantities in physics are classified as either vectors or scalars.",
@@ -107,14 +109,16 @@
   "number": 2,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Mechanics (general)",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Mechanics (general)",
-  "topicSource": "machine",
-  "specArea": "Mechanics (general)",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "easy",
+  "difficultyNote": "rocket with engines off in orbit: Newton's first law",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Once in orbit above the Earth’s atmosphere, the engines on a space rocket are switched off.",
@@ -197,12 +201,14 @@
   "totalMarks": 1,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "floating sphere: upthrust comparison, force to fully immerse",
+  "subtopic": "Upthrust, flotation & density",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "=A sphere of weight 2.5 N floats in water with ò of its volume beneath the surface.",
@@ -318,12 +324,14 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "easy",
+  "difficultyNote": "ball rolls off table: projectile range from fall time",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "=A ball rolls off a table with a horizontal velocity of 1.2 m s^{–1}. The ball takes 0.9 s to reach",
@@ -418,12 +426,14 @@
   "totalMarks": 1,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "sand settling time decreased by lower viscosity",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A sample of sea water is collected using a beaker. The sample contains some particles of",
@@ -512,12 +522,15 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "stress-strain graphs to breaking point: stiffness, strength, brittleness",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A graph of stress ı against strain ε, up to the breaking point, is drawn for four samples of",
@@ -600,12 +613,14 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "output power = kinetic energy per second of ejected water",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "=A water pump causes 200 g of water to be ejected from the nozzle of a garden hose each",
@@ -689,12 +704,15 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "acceleration-time graph: thrust phase then free fall",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A model rocket is launched and moves vertically upwards while still burning fuel to give",
@@ -777,14 +795,16 @@
   "number": 9,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "final displacement from two walks: vector addition with bearings",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "=A student walked 12 km on a bearing of 135 and then walked 20 km on a bearing of",
@@ -880,12 +900,14 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "easy",
+  "difficultyNote": "student in accelerating lift: N = m(g + a) from 800 N on floor",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "A lift moves upwards from rest with an acceleration a. A student of mass 70 kg standing",
@@ -972,14 +994,17 @@
   "number": 11,
   "type": "written",
   "totalMarks": 4,
-  "topic": "Kinematics",
+  "topic": "Momentum",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Momentum",
   "difficulty": "easy",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "child on skateboard: conservation of momentum on throwing",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1114,12 +1139,15 @@
   "totalMarks": 4,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "simple machine lifting 50 kg: efficiency of the claimed design",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1278,12 +1306,15 @@
   "totalMarks": 8,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "easy",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "medium",
+  "difficultyNote": "swimmer: displacement-time to velocity-time, sketch real variation",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A swimmer swims a 100 m race. A simplified displacement-time graph for the swimmer",
@@ -1540,12 +1571,15 @@
   "totalMarks": 8,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "firework launch: vertical velocity component, maximum height estimate",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A firework is launched into the air and explodes once it reaches a maximum height."
@@ -1793,14 +1827,17 @@
   "number": 15,
   "type": "written",
   "totalMarks": 7,
-  "topic": "Forces & Newton's laws",
+  "topic": "Moments & equilibrium",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Forces",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Moments",
   "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "forearm holding a ball: biceps tension, beam-model limitation",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "Muscles move body parts by contracting and relaxing. For the forearm to hold a ball in the",
@@ -1990,12 +2027,15 @@
   "totalMarks": 13,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "hard",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "medium",
+  "difficultyNote": "Young modulus of copper experiment: diameter, extension, long thin wire",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "explain",
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "A student carried out an experiment to determine the Young modulus of copper. She used the",
@@ -2276,12 +2316,15 @@
   "totalMarks": 13,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "hard",
+  "difficultyNote": "climber rope arrest: energy conservation to ~10 kN, force-extension graphs",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The diagram shows a climber on a rock face. A rope is kept firmly anchored by a person on",
@@ -2574,12 +2617,15 @@
   "totalMarks": 13,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "raindrops: terminal velocity, air resistance, drip rate",
+  "subtopic": "Terminal velocity in fluids",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "When water vapour in the atmosphere cools it condenses, forming tiny drops of water. These",

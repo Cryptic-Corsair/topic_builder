@@ -16,12 +16,14 @@
   "totalMarks": 1,
   "topic": "Mechanics (general)",
   "topicMachine": "Mechanics (general)",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics (general)",
-  "difficulty": "medium",
-  "difficultyNote": "",
+  "difficulty": "easy",
+  "difficultyNote": "SI prefix recall (micro, centi) — no quantity context",
   "subtopic": "",
-  "kinds": [],
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which row of the table gives the meaning of the stated unit prefixes?"
@@ -100,12 +102,14 @@
   "totalMarks": 1,
   "topic": "Moments & equilibrium",
   "topicMachine": "Moments & equilibrium",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Moments",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "easy",
+  "difficultyNote": "base units of the moment of a force (kg m^2 s^-2)",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "All quantities may be expressed in terms of SI base units.",
@@ -193,12 +197,15 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "easy",
+  "difficultyNote": "mean diameter to radius for wire cross-sectional area",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "calculation",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "A student measured the diameter of a length of wire in order to determine its",
@@ -304,12 +311,15 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "easy",
+  "difficultyNote": "area under force-displacement = work; which graph's area is not",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "graph",
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The area under each of the following graphs represents a physical quantity.",
@@ -389,14 +399,16 @@
   "number": 5,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
+  "difficulty": "easy",
+  "difficultyNote": "escalator steps: horizontal velocity component by Pythagoras",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "The steps on an escalator move with a speed of 0.5 m s^{–1}. The vertical component of their",
@@ -495,14 +507,16 @@
   "number": 6,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Mechanics (general)",
+  "topic": "Moments & equilibrium",
   "topicMachine": "Mechanics (general)",
-  "topicSource": "machine",
-  "specArea": "Mechanics (general)",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "topicSource": "verified",
+  "specArea": "Mechanics — Moments",
+  "difficulty": "easy",
+  "difficultyNote": "weight arrow must act at the centre of gravity of the cube",
+  "subtopic": "Centre of gravity & stability",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Questions 6 and 7 refer to the diagram below.",
@@ -609,12 +623,14 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
-  "difficulty": "hard",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "easy",
+  "difficultyNote": "Newton's third law pairs for the table legs",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The table has four legs.",
@@ -702,12 +718,14 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
-  "difficulty": "easy",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "medium",
+  "difficultyNote": "pump output power: GPE rate + KE rate of lifted water",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "=An electric pump lifts water from a well through a height of 10 m at a rate of 4 kg s^{–1}.",
@@ -803,12 +821,15 @@
   "totalMarks": 1,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "falling sphere images at equal intervals: determining g",
+  "subtopic": "Free fall & measuring g",
+  "kinds": [
+   "graph",
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "A student used a falling sphere to determine the acceleration of free fall.",
@@ -914,12 +935,14 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "easy",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "double stiffness spring compressed same x stores double energy (½kx²)",
+  "subtopic": "Springs & Hooke's law",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "A force F was applied to compress a spring by a distance x.",
@@ -1001,14 +1024,16 @@
   "number": 11,
   "type": "written",
   "totalMarks": 3,
-  "topic": "Kinematics",
+  "topic": "Work, energy & power",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
+  "difficulty": "easy",
+  "difficultyNote": "work done by F at angle θ: Fcosθ·s falls as θ rises",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1117,14 +1142,17 @@
   "number": 12,
   "type": "written",
   "totalMarks": 6,
-  "topic": "Kinematics",
+  "topic": "Momentum",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Momentum",
   "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "trolleys: Egrav=Fd gradient, then stuck-together collision p=mv",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "calculation",
+   "graph"
+  ],
   "stem": {
    "lines": [
     "A student set up the apparatus shown."
@@ -1333,12 +1361,15 @@
   "totalMarks": 11,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "hard",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "medium",
+  "difficultyNote": "golf shot projectile: range at 33 m/s, air-resistance comparison",
+  "subtopic": "Projectiles",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The photograph shows an area of land where golfers can practise their golf shots.",
@@ -1638,14 +1669,16 @@
   "number": 14,
   "type": "written",
   "totalMarks": 11,
-  "topic": "Materials — fluids",
+  "topic": "Moments & equilibrium",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
-  "specArea": "Materials — Fluids",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Moments",
   "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "boat stability: moment Ud of upthrust vs weight lines of action, ballast",
+  "subtopic": "Centre of gravity & stability",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [
     "For a boat to maintain a constant upright position in the water, the weight W and upthrust U",
@@ -1938,12 +1971,15 @@
   "totalMarks": 16,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
-  "difficulty": "hard",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "medium",
+  "difficultyNote": "viscosity of washing-up liquid: terminal-velocity method, Stokes' law",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "A student carried out an experiment to determine the viscosity of washing up liquid using",
@@ -2116,7 +2152,7 @@
     },
     {
      "label": "15(a)(ii)",
-     "marks": 3,
+     "marks": 4,
      "markingPoints": [
       {
        "text": "A larger sphere would have a greater (terminal) velocity",
@@ -2145,7 +2181,16 @@
        "guidance": [],
        "example": false,
        "image": null
-      },
+      }
+     ],
+     "pages": [
+      11
+     ]
+    },
+    {
+     "label": "15(b)(i)",
+     "marks": 3,
+     "markingPoints": [
       {
        "text": "Upthrust/U up",
        "marks": 1,
@@ -2171,12 +2216,11 @@
       }
      ],
      "pages": [
-      11,
       12
      ]
     },
     {
-     "label": "15(b)",
+     "label": "15(b)(ii)",
      "marks": 4,
      "markingPoints": [
       {
@@ -2250,12 +2294,15 @@
   "totalMarks": 11,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
   "difficulty": "hard",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "concrete/steel stress-strain: pre-compression raises max tensile stress",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "explain",
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "Concrete is a material often used for building.",
@@ -2547,12 +2594,15 @@
   "totalMarks": 12,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "hard",
+  "difficultyNote": "car gears: v-t gradients, P = Fv comment, mph conversion, minimum time",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The velocity-time graph for a car for the first part of a journey is shown.",
@@ -2610,8 +2660,17 @@
       "qwc": false,
       "lines": [
        "Determine the average acceleration when the car is accelerating in 2nd gear.",
-       "Average acceleration in 2nd gear =",
-       "=(iii) The equation that links the power P of a car engine to the forward force F on the",
+       "Average acceleration in 2nd gear ="
+      ],
+      "paraBreaks": [],
+      "figures": []
+     },
+     {
+      "label": "iii",
+      "marks": 2,
+      "qwc": false,
+      "lines": [
+       "The equation that links the power P of a car engine to the forward force F on the",
        "car and the velocity v of the car is",
        "P = Fv",
        "Comment on the magnitude of F when the car is in higher gears, assuming P",
@@ -2623,7 +2682,8 @@
     ],
     "msLabels": [
      "17(a)(i)",
-     "17(a)(ii)"
+     "17(a)(ii)",
+     "17(a)(iii)"
     ]
    },
    {

@@ -1139,9 +1139,13 @@ function paginate(blocks: Block[], usableH: number): Block[][] {
       let j = i;
       while (j < blocks.length && blocks[j].run === b.run) j++;
       const h = sum(i, j);
-      /* P10 — part keep-together (teacher request, 2026-12): a labelled part
-       * unit — its text and figures and "(N)" line, its answer space, its
-       * subparts, and the question's closure when it is the final part — may
+      /* P10/D11 — part keep-together (teacher request 2026-12, refined
+       * 2026-12-09 against a real booklet — WPH11 June 2019 Q18: (a)+(b)(i)
+       * share page 20, (b)(ii)+(iii) open page 21): a labelled part unit —
+       * its own text and figures and "(N)" line, its answer space, and its
+       * FIRST subpart's whole unit (a parent's intro never dangles at a page
+       * bottom; later subparts are their own units and may open the next
+       * page), plus the question's closure when it is the final part — may
        * begin on this page only if the WHOLE unit fits in the space left;
        * otherwise it opens on a fresh page. partUnitNeed is the exact
        * minimum page space the flow rules below require to place the unit
@@ -2127,6 +2131,46 @@ const UNIT2_ROWS: FRow[] = [
   { name: "de Broglie wavelength", indent: 1, parts: [I("\u03bb"), D(" = "), FR("h", "p", true)] },
 ];
 
+/** Legacy IAL (2013-spec WPH01) data sheet, transcribed from the real
+ *  January 2018 booklet (P51629A p24). The legacy sheet carries SEVEN
+ *  constants (no Boltzmann/Coulomb/G/permittivity/proton/Stefan/u — those
+ *  arrive with the 2018 spec) and a Unit 1 block that differs from the
+ *  2018 sheet: no momentum, moment, power or efficiency rows; the second
+ *  elastic-strain-energy row (½kΔx²) absent; a Pressure row (p = F/A) the
+ *  2018 sheet dropped; kinematics led by v = u + at. Typography kept
+ *  faithful: the legacy sheet sets ratios as inline solidi (g = F/m,
+ *  ρ = m/V, p = F/A, σ = F/A, ε = Δx/x) where the 2018 sheet stacks them;
+ *  ½ renders as the site's small stacked fraction, matching DATA_ROWS. */
+const LEGACY_U1_ROWS: FRow[] = [
+  { name: "Acceleration of free fall", parts: [I("g"), D(" = 9.81 m s"), SUP("-2")], note: "(close to Earth's surface)" },
+  { name: "Electron charge", parts: [I("e"), D(" = -1.60 \u00d7 10"), SUP("-19"), D(" C")] },
+  { name: "Electron mass", parts: [I("m"), SUBI("e"), D(" = 9.11 \u00d7 10"), SUP("-31"), D(" kg")] },
+  { name: "Electronvolt", parts: [D("1 eV = 1.60 \u00d7 10"), SUP("-19"), D(" J")] },
+  { name: "Gravitational field strength", parts: [I("g"), D(" = 9.81 N kg"), SUP("-1")], note: "(close to Earth's surface)" },
+  { name: "Planck constant", parts: [I("h"), D(" = 6.63 \u00d7 10"), SUP("-34"), D(" J s")] },
+  { name: "Speed of light in a vacuum", parts: [I("c"), D(" = 3.00 \u00d7 10"), SUP("8"), D(" m s"), SUP("-1")] },
+  { group: "Unit 1" },
+  { subgroup: "Mechanics" },
+  { name: "Kinematic equations of motion", indent: 1, parts: [I("v"), D(" = "), I("u"), D(" + "), I("at")] },
+  { indent: 1, parts: [I("s"), D(" = "), I("ut"), D(" + "), FR("1", "2"), I("at"), SUP("2")] },
+  { indent: 1, parts: [I("v"), SUP("2"), D(" = "), I("u"), SUP("2"), D(" + 2"), I("as")] },
+  { name: "Forces", indent: 1, parts: [D("\u03a3"), I("F"), D(" = "), I("ma")] },
+  { indent: 1, parts: [I("g"), D(" = "), I("F"), D("/"), I("m")] },
+  { indent: 1, parts: [I("W"), D(" = "), I("mg")] },
+  { name: "Work and energy", indent: 1, parts: [D("\u0394"), I("W"), D(" = "), I("F"), D("\u0394"), I("s")] },
+  { indent: 1, parts: [I("E"), SUBI("k"), D(" = "), FR("1", "2"), I("mv"), SUP("2")] },
+  { indent: 1, parts: [D("\u0394"), I("E"), SUB("grav"), D(" = "), I("mg"), D("\u0394"), I("h")] },
+  { subgroup: "Materials" },
+  { name: "Stokes' law", indent: 1, parts: [I("F"), D(" = 6\u03c0"), I("\u03b7rv")] },
+  { name: "Hooke's law", indent: 1, parts: [I("F"), D(" = "), I("k"), D("\u0394"), I("x")] },
+  { name: "Density", indent: 1, parts: [I("\u03c1"), D(" = "), I("m"), D("/"), I("V")] },
+  { name: "Pressure", indent: 1, parts: [I("p"), D(" = "), I("F"), D("/"), I("A")] },
+  { name: "Young modulus", indent: 1, parts: [I("E"), D(" = "), I("\u03c3"), D("/"), I("\u03b5"), D("  where")] },
+  { indent: 1, parts: [D("Stress "), I("\u03c3"), D(" = "), I("F"), D("/"), I("A")] },
+  { indent: 1, parts: [D("Strain "), I("\u03b5"), D(" = "), D("\u0394"), I("x"), D("/"), I("x")] },
+  { name: "Elastic strain energy", indent: 1, parts: [I("E"), SUB("el"), D(" = "), FR("1", "2"), I("F"), D("\u0394"), I("x")] },
+];
+
 /** row height by content (roomier pitches than the source scan for legibility:
  * 22 plain, 30 fraction, 34 group, 28 subgroup — fraction rows carry the
  * math-axis stack: numerator rises ~13.5pt above the baseline, denominator
@@ -2229,6 +2273,7 @@ function drawFormulaRow(ctx: Ctx, row: FRow, y: number, fonts: Fonts): number {
 const FORMULA_SHEETS: Record<string, FRow[]> = {
   "physics-unit1": DATA_ROWS,
   "physics-unit2": [...DATA_ROWS, ...UNIT2_ROWS],
+  "physics-unit1-legacy": LEGACY_U1_ROWS,
 };
 
 function drawFormulaPages(ctx: Ctx, profile: PaperProfile): number {

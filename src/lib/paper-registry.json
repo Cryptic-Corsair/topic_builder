@@ -53,6 +53,29 @@
         "mcqMarks": 1
       },
       "pubCode": "P78754A"
+    },
+    "WPH01/01": {
+      "key": "ial-physics-u1-legacy",
+      "qual": "IAL",
+      "subject": "physics",
+      "subjectDisplay": "Physics",
+      "unit": 1,
+      "unitLabel": "Unit 1 · Physics on the Go (legacy spec)",
+      "spec": "2013",
+      "fileLabel": "WPH01",
+      "minutesPerMark": 1.125,
+      "formulaSheet": "physics-unit1-legacy",
+      "msQualLine": "Pearson Edexcel International Advanced Subsidiary Level in Physics (WPH01)",
+      "expected": {
+        "questions": [
+          15,
+          25
+        ],
+        "totalMarks": 80,
+        "mcqCount": 10,
+        "mcqMarks": 1
+      },
+      "pubCode": "P51629A"
     }
   },
   "sessions": {
@@ -359,6 +382,30 @@
       "label": "October 2025",
       "srcQp": "IAL/physics/U2/2025-oct/qp.pdf",
       "srcMs": "IAL/physics/U2/2025-oct/ms.pdf"
+    },
+    "wph01-2018-jan": {
+      "paper": "WPH01/01",
+      "year": 2018,
+      "series": "January",
+      "label": "January 2018",
+      "srcQp": "IAL/physics/U1/2018-jan/qp.pdf",
+      "srcMs": "IAL/physics/U1/2018-jan/ms.pdf"
+    },
+    "wph01-2018-jun": {
+      "paper": "WPH01/01",
+      "year": 2018,
+      "series": "June",
+      "label": "June 2018",
+      "srcQp": "IAL/physics/U1/2018-jun/qp.pdf",
+      "srcMs": "IAL/physics/U1/2018-jun/ms.pdf"
+    },
+    "wph01-2018-oct": {
+      "paper": "WPH01/01",
+      "year": 2018,
+      "series": "October",
+      "label": "October 2018",
+      "srcQp": "IAL/physics/U1/2018-oct/qp.pdf",
+      "srcMs": "IAL/physics/U1/2018-oct/ms.pdf"
     }
   }
 }

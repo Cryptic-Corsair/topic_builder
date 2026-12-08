@@ -3,8 +3,12 @@
  * commissioned (2026-12):
  *   D9 "fresh page per written question" — the page where written question
  *      N ends must never also open written question N+1.
- *   P10 "part keep-together" — a part (a, b, c … and subparts) must not
- *      START on a page unless the entirety of it fits on that page.
+ *   P10/D11 "part keep-together" — a part (a, b, c … and subparts) must not
+ *      START on a page unless the entirety of it fits on that page; a parent
+ *      part's intro glues to its FIRST subpart (never dangling at a page
+ *      bottom), and the LATER subparts are their own units that may open the
+ *      next page — the real-paper behaviour the teacher evidenced with
+ *      WPH11 June 2019 Q18: (a)+(b)(i) share page 20, (b)(ii)+(iii) page 21.
  *
  * Proofs, all on REAL DB questions:
  *   P1 STRUCTURAL (live canvas pipeline) — planQpSections (qp-plan.ts, the
@@ -41,7 +45,7 @@ import { planQpSections } from "../src/components/quanta/paper/qp-plan";
 import { paginateBlocks, type ResolvedBlock } from "../src/components/quanta/paper/paginate";
 import { MEASURED_KINDS, type Block } from "../src/components/quanta/paper/paper-blocks";
 import { LIMIT, TOP_FIRST } from "../src/lib/paper-layout";
-import { partUnitNeed, renamePartRuns, restorePartRuns, type UnitBlock } from "../src/lib/part-units";
+import { partUnitNeed, partUnitEnd, renamePartRuns, restorePartRuns, type UnitBlock } from "../src/lib/part-units";
 
 const DB = new PrismaClient();
 const TMP = "/tmp/quanta-pagebreak";
@@ -124,7 +128,10 @@ function pageSummary(pages: ResolvedBlock[][]): string {
 /* -------------------------------------------------- part-unit helpers (P10) */
 
 /** THE part invariant: every part unit that fits on one page must have ALL
- * its blocks on ONE page. A split answer's fragments are new objects, so
+ * its blocks on ONE page — extent is partUnitEnd: the part's own run and
+ * answers plus its FIRST subpart's unit (D11); later subparts are their own
+ * units, so a parent straddling pages at subpart boundaries is lawful.
+ * A split answer's fragments are new objects, so
  * the un-split original is simply absent from every page — seen as "not
  * found", which is a violation, exactly the defect class. Oversize units
  * (taller than a full page) are exempt: they cannot fit anywhere and flow
@@ -138,23 +145,20 @@ function checkPartUnits(tag: string, blocks: UnitBlock[], pages: UnitBlock[][], 
     if (need == null) continue;
     if (need > usable) continue;                                   // oversize unit: exempt
     const R = blocks[i].run!;
-    const inside = (b: UnitBlock) =>
-      b.run ? (b.run === R || b.run.startsWith(R + "-")) : b.kind === "answer";
-    let k = i;
+    const end = partUnitEnd(blocks, i);
     const home = new Set<number>();
-    while (k < blocks.length && inside(blocks[k])) {
+    for (let t = i; t < end; t++) {
       let found = -1;
       for (let pi = 0; pi < pages.length && found < 0; pi++) {
-        if (pages[pi].includes(blocks[k])) found = pi;
+        if (pages[pi].includes(blocks[t])) found = pi;
       }
       home.add(found);
-      k++;
     }
     if (home.size > 1 || home.has(-1)) {
       violations++;
       if (!negative) fail(`${tag}: part unit ${R} (need ${need.toFixed(1)}pt, fits a page) spans pages ${[...home].map((p) => (p < 0 ? "split" : p + 1)).join("/")}`);
     }
-    i = k - 1;                                                     // inner blocks are not openers
+    i = end - 1;                                                   // inner blocks are not openers
   }
   return violations;
 }
@@ -274,11 +278,7 @@ async function p2(tag: string, qs: Question[]) {
     for (let idx = 0; idx < flat.length; idx++) {
       const need = partUnitNeed(flat, idx);
       if (need == null || need > usable) continue;
-      const R = flat[idx].run!;
-      const inside = (b: UnitBlock) =>
-        b.run ? (b.run === R || b.run.startsWith(R + "-")) : b.kind === "answer";
-      let k = idx;
-      while (k < flat.length && inside(flat[k])) k++;
+      const k = partUnitEnd(flat, idx);
       if (k - idx >= 2) { cut = idx; break; }
     }
     if (cut >= 0) {

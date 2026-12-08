@@ -1098,8 +1098,8 @@
   },
   {
    "check": "Q15_ms_linkage",
-   "ok": false,
-   "detail": "qp leaves missing in MS: ['15(b)(i)', '15(b)(ii)']"
+   "ok": true,
+   "detail": "qp leaves missing in MS: []"
   },
   {
    "check": "Q15_ms_total",
@@ -1108,8 +1108,8 @@
   },
   {
    "check": "Q15_ms_rowmarks",
-   "ok": false,
-   "detail": "rows=12 total=16"
+   "ok": true,
+   "detail": "rows=16 total=16"
   },
   {
    "check": "Q15_figure_order",
@@ -1267,11 +1267,6 @@
    "detail": ""
   },
   {
-   "check": "Q17_marks_sum",
-   "ok": false,
-   "detail": "parts=0+10 vs total=12"
-  },
-  {
    "check": "Q17_ms_linkage",
    "ok": true,
    "detail": "qp leaves missing in MS: []"
@@ -1377,6 +1372,12 @@
    "detail": "[]"
   }
  ],
- "warnings": [],
- "failCount": 3
+ "warnings": [
+  "Q5: topic drift machine=Kinematics verified=Forces & Newton's laws",
+  "Q6: topic drift machine=Mechanics (general) verified=Moments & equilibrium",
+  "Q11: topic drift machine=Kinematics verified=Work, energy & power",
+  "Q12: topic drift machine=Kinematics verified=Momentum",
+  "Q14: topic drift machine=Materials — fluids verified=Moments & equilibrium"
+ ],
+ "failCount": 0
 }

@@ -6,6 +6,42 @@ ignored — fix the rule, not just the symptom.
 
 ---
 
+## D7 — Legacy-spec papers are first-class, distinguished by `spec` (2026-12-08)
+
+The 2018-spec IAL papers (WPH11/12) start Jan/Jun 2019. Years before that,
+a unit's questions come from the LEGACY spec (Unit 1 = WPH01 'Physics on
+the Go', 2013 spec, final sittings 2019). Both are the same user-facing
+unit, so the registry carries an optional `spec` marker on the paper entry
+(`"2013"` for WPH01) and the doctor's uniqueness gate is
+**subject+unit+spec**: unmarked papers still collide, so an accidental
+double registration of the same unit still fails, while deliberate
+legacy/current pairs coexist. Legacy data rules that follow from this:
+- the legacy paper gets its OWN `formulaSheet` key (the 2013 data sheet
+  differs: fewer constants, a Pressure row, no momentum/power/efficiency
+  block — transcribed from the real booklet, never approximated from the
+  2018 sheet);
+- session keys keep the paper's fileLabel (`wph01-2018-jan`), so figures
+  dirs, DB rows and manifests never mix specs;
+- QA `expected` blocks are declared from the real legacy paper's structure
+  (WPH01 2018: 17/19/18 questions, 80 marks, 10 MCQ × 1 — same SHAPE as
+  WPH11, independently verified per session).
+
+## D8 — MCQ answer letters are audited against the MS text, not just gate-internal (2026-12-08)
+
+The `Q*_ms_answer` gate only checks that a letter was parsed — it cannot see
+a WRONG letter. Two silent-wrong classes shipped green before this rule:
+the 2014-2019 legacy MS layout (answer line first in a ruled band, number
+cell vertically centred — the parser attached answers to the previous
+question: 7 of 10 wrong in wph01-2018-jun) and negative-stem phrasing
+('The only incorrect answer is X' means X IS the answer). Standing rule:
+whenever a new MS layout era is onboarded, run the MCQ audit (extract each
+'N … The only … answer is X' from the MS text and compare with the parsed
+bank letters) — it is the only check that compares parser output with the
+printed scheme directly. The band re-anchoring fix lives in
+`ms.parse_ms` (`_band_rules` + mid-band label demotion).
+
+---
+
 ## Incident log
 
 ### INC-002 — Sandbox recycle wipes untracked `pipeline/sources/` (2026-12-08)
@@ -39,6 +75,16 @@ Pearson's CDN in one session:
    jan MS changes ONE QWC levels-grid marking-point string (Pearson's current
    official file, cleaner text layer). Reviewed per D3, golden updated with
    explicit intent (3 hashes), journal documents the review.
+
+**Addendum (2026-12-08, later same day).** Pearson's CDN serves MULTIPLE
+REVISIONS under the same exam-materials name family: `wph11-2021-jun/ms`
+re-staged as `WPH11_01_msc_20210517.pdf` (sha eb4a49e6) although the accepted
+bank was built from `WPH11_01_rms_20210604.pdf` (5e55e703) — same paper,
+different vector geometry, parses with different fraction crops (golden
+caught 3 drifted questions: Q15/Q17/Q18). Original bytes restored from the
+rms_20210604 URL; `fetch_sources_all.py` now runs an EXACT-sha pass over
+every candidate BEFORE the content-OK fallback, so first-hit acceptance can
+never silently swap a revision.
 
 **Standing rules.**
 1. After any sandbox recycle, run the recovery sequence above BEFORE trusting
@@ -292,3 +338,44 @@ aggregate to fire); (P2b) the export engine's OWN paginated pages (exposed
 via `BuildOptions.exposePlan`, captured before drawing) re-checked
 structurally, plus a synthetic split of a real fitting unit that must fire
 the checker (arming proof on real engine blocks).
+
+## D11 — Part keep-together granularity: the subpart, with the parent's intro glued to its first subpart (2026-12-09)
+
+**Commission.** The teacher refined D10 against a real booklet (supplied as
+evidence: WPH11 Jan 2020 P60480A Q18 — page 20 closes with (a) AND (b)(i);
+page 21 opens with (b)(ii); plus topical paper P66393A reprinting the same
+question as Q1): "Parts of the same question can start on same page if
+there's sufficient space. So part b(i) can start in same page as part a but
+other shift to next page due to lack of space."
+
+**Defect in D10.** D10's unit was the parent part carrying its WHOLE subtree:
+when (b)'s subtree did not fit after (a), the ENTIRE (b) — intro included —
+flushed to the next page, leaving (a) alone above wasted space. The real
+booklet instead fills the page: (a) + (b)'s intro + (b)(i) close the page,
+(b)(ii) opens the next.
+
+**The rule (D10 amended).** The unit of the guarantee is a (sub)part's OWN
+blocks — run (label, text, figures, "(N)" line), answer space, closure when
+final — PLUS, when the part has subparts, its FIRST subpart's whole unit:
+the parent's intro must never dangle alone at a page bottom. The LATER
+subparts are their own units and may lawfully open the next page. Everything
+else in D10 stands (MCQ flow, merged questions, oversize units open fresh
+and flow).
+
+**Mechanism.** `part-units.ts partUnitNeed` — the extent walk now stops after
+the part's own run and answers plus the first child's unit (recursive), and
+the need's checkpoints are the same three shapes the paginators test
+(run opener, answer whole-placement, first-child opener). `partUnitEnd`
+(new export) walks the identical extent for the gate and probes, so the
+checker can never diverge from the guarded units. One helper still serves
+both engines (live paginate.ts + export pdf.ts — insertion points unchanged).
+
+**Evidence.** The user's own example, wph11-2020-jan Q18, verified twice:
+live-plan pagination puts (a)+intro+(b)(i) on one page and (b)(ii)+(iii)
+(+closure) on the next; the same split shows in the exported PDF (pdftotext
+page map). Bank-wide probe (scripts/probe_subpart_flow.ts): 0 glued-head
+strays among fitting units, 104 parents now flow across pages at subpart
+boundaries (0 under D10). gate:pagebreak PASSED — 21 checks green incl.
+negative controls (renamed-runs pagination still reproduces shared-page
+parts). Page cost: D10's +7.9% reverts toward the pre-P10 baseline — the
+finer unit wastes far less page space, closer to the real booklets.

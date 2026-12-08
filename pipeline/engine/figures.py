@@ -307,6 +307,86 @@ def clip_vs_prose(rows_p: List[Row], taken: List[Row], bb: fitz.Rect, pno: int,
     return bb
 
 
+
+def deoverlap_finalized(finalized, page):
+    """Trim a later crop that overlaps an earlier one when the overlapping
+    strip carries no text beyond what the earlier crop already covers.
+
+    Two figures can share an annotation band ('rotating cylinder' sits
+    between the headstock photo and the guitar photo, 2018-oct Q17): the
+    later crop's axis-label absorb then re-claims the annotation and its
+    rect straddles the earlier figure's boundary drawings — the containment
+    gate rightly flags the 1.9pt arrow sliver and the rendered paper would
+    print the annotation twice. The axis-label absorb itself must stay
+    untouched: its re-grabs are load-bearing for region merging elsewhere
+    (wph12-2022-jan Q14 merges three sparse diagram regions exactly this
+    way). Trimming the LATER crop instead, only when every text line in the
+    stripped band is already inside the earlier crop, loses nothing and
+    leaves the corpus without overlapping crops. Minimum-area edge wins;
+    trims that would slice unique prose or shrink a crop below readable
+    size are refused.
+
+    Pairs where one rect sits ~fully inside the other (>= 95% of the
+    smaller's area) are SKIPPED here — they are merge_bands' containment
+    business, and trimming the containing rect first would split a pair
+    that must re-union into one crop (wph12-2025-oct Q16 'Not to scale'
+    box)."""
+    if len(finalized) < 2:
+        return finalized
+    rects = [fitz.Rect(f[0]) for f in finalized]
+    lines = []
+    d = page.get_text("dict")
+    for b in d.get("blocks", []):
+        if b.get("type", 0) != 0:
+            continue
+        for ln in b.get("lines", []):
+            lb = fitz.Rect(ln["bbox"])
+            if "".join(s["text"] for s in ln["spans"]).strip():
+                lines.append(lb)
+    out = list(rects)
+    for j in range(len(out)):
+        for i in range(j):
+            a, b = out[i], out[j]
+            if not a.intersects(b):
+                continue
+            inter = a & b
+            if not inter.is_empty and inter.get_area() >= 0.95 * min(
+                    a.get_area(), b.get_area()):
+                continue  # containment pair: merge_bands unions these
+            cands = []
+            if b.x0 < a.x1 and (b.x1 - (a.x1 + 0.5)) >= 24:
+                strip = fitz.Rect(b.x0, b.y0, a.x1 + 0.5, b.y1)
+                if not any(strip.intersects(lb) and not a.contains(lb)
+                           for lb in lines):
+                    cands.append((strip.get_area(), "x0", a.x1 + 0.5))
+            if b.x1 > a.x0 and ((a.x0 - 0.5) - b.x0) >= 24:
+                strip = fitz.Rect(a.x0 - 0.5, b.y0, b.x1, b.y1)
+                if not any(strip.intersects(lb) and not a.contains(lb)
+                           for lb in lines):
+                    cands.append((strip.get_area(), "x1", a.x0 - 0.5))
+            if b.y0 < a.y1 and (b.y1 - (a.y1 + 0.5)) >= 14:
+                strip = fitz.Rect(b.x0, b.y0, b.x1, a.y1 + 0.5)
+                if not any(strip.intersects(lb) and not a.contains(lb)
+                           for lb in lines):
+                    cands.append((strip.get_area(), "y0", a.y1 + 0.5))
+            if b.y1 > a.y0 and ((a.y0 - 0.5) - b.y0) >= 14:
+                strip = fitz.Rect(b.x0, a.y0 - 0.5, b.x1, b.y1)
+                if not any(strip.intersects(lb) and not a.contains(lb)
+                           for lb in lines):
+                    cands.append((strip.get_area(), "y1", a.y0 - 0.5))
+            if not cands:
+                continue
+            _, axis, val = min(cands)
+            if axis == "x0":
+                out[j] = fitz.Rect(val, b.y0, b.x1, b.y1)
+            elif axis == "x1":
+                out[j] = fitz.Rect(b.x0, b.y0, val, b.y1)
+            elif axis == "y0":
+                out[j] = fitz.Rect(b.x0, val, b.x1, b.y1)
+            else:
+                out[j] = fitz.Rect(b.x0, b.y0, b.x1, val)
+    return [(out[k], finalized[k][1]) for k in range(len(finalized))]
+
 def absorb_boundary_drawings(page, rect: fitz.Rect) -> fitz.Rect:
     """Expand a crop to fully contain drawings/rasters that straddle its
     boundary (cluster edges, axis lines, label frames). Page furniture and

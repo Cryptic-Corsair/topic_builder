@@ -703,9 +703,14 @@ def _text_coverage(key: str, records: List[dict], qp_path: str) -> dict:
         # matches (2024-jun Q17(a)(ii))
         cand = re.sub(r"[\t ]*\|[\t ]*\(\d+\)$", "", cand).strip()
         # strip leading question numbers, part labels and option letters
+        # ('= (iii) …' — the custom-encoded 2019 QP font glues the answer
+        # line's '=' at the head of the next line's span; the parser drops
+        # the artifact and starts the subpart at the label. '*16 (a) …' —
+        # the legacy QWC form prints number AND label after the star.)
         cand2 = re.sub(r"^\d{1,2}[\t ]+", "", cand)
-        cand2 = re.sub(r"^[*]*\([a-h]\)[\t ]+", "", cand2)
-        cand2 = re.sub(r"^[*]*\([ivx]{1,4}\)[\t ]+", "", cand2)
+        cand2 = re.sub(r"^[*]*\d{1,2}[\t ]+\([a-h]\)[\t ]+", "", cand2)
+        cand2 = re.sub(r"^[*]*=*\s*\([a-h]\)[\t ]+", "", cand2)
+        cand2 = re.sub(r"^[*]*=*\s*\([ivx]{1,4}\)[\t ]+", "", cand2)
         cand2 = re.sub(r"^[a-d][\t ]+(?=[a-z])", "", cand2)
         cand2 = re.sub(r"^[a-d][\t ]*\|[\t ]*", "", cand2)
         # option rows in table style carry a lowercase letter before a digit

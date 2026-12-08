@@ -5,6 +5,139 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-09 — D11 page-break refinement: subpart-granularity keep-together; sources re-staged (INC-002 repeat); 2018-2019 U1 work committed+pushed
+
+**Commission.** "We need to tweak our page breaks a little bit. Parts of the
+same question can start on same page if there's sufficient space. So part
+b(i) can start in same page as part a but other shift to next page due to
+lack of space. Please let's get this right." — supplied with real-paper
+evidence (WPH11 Jan 2020 P60480A Q18: p20 holds (a)+(b)(i), p21 opens
+(b)(ii); topical reprint P66393A). Also re-sent: "Push them get 2018-2019
+questions for unit 1" (PAT in-chat; one-shot push URL, never stored).
+
+**Context found.** The 2026-12-08 session had finished WPH11-2019 +
+WPH01-2018 onboarding (757 questions) but left it UNCOMMITTED when context
+ran out; a further sandbox recycle had again wiped untracked
+pipeline/sources/ (INC-002 repeat). DB/banks/registry in-tree were intact.
+
+**Done.**
+1. D11 — the part-unit granularity change (see docs/DECISIONS.md D11):
+   `part-units.ts` extent = own run + own answers + FIRST subpart's unit
+   (recursive); later subparts are their own units and may open the next
+   page; `partUnitEnd` exported so gate+probe walk the identical extent.
+   Both paginators unchanged at the insertion point (one helper, no drift).
+   gate/probe scripts updated to the same extent (verify_page_breaks,
+   probe_part_units) + new evidence probe scripts/probe_subpart_flow.ts.
+2. Sources re-staged: fetch_sources_wph01.py 6/6 + fetch_sources_all.py
+   76/76 sha==manifest (0 drift).
+3. Site walkthrough (dev server): sidebar papers WPH11 354 / WPH12 349 /
+   WPH01 54; legacy cards carry topics; drafts; live paper; QP+MS exports;
+   no console errors.
+
+**Evidence.** The teacher's own example, wph11-2020-jan Q18, verified in
+BOTH engines: live HTML paper puts (a)+(b)intro+(b)(i) on page 5 and
+(b)(ii)+(b)(iii)+closure on page 6; the exported PDF (pdftotext page map)
+shows the same split on its pages 5/6. Bank-wide probe: 0 glued-head
+strays (fitting units), 104 parents now flow across pages at subpart
+boundaries (was 0 under D10). Full chain green: doctor PASS; build ALL
+SESSIONS PASS; GOLDEN OK (757 byte-identical); seed 757/QA-0-fails;
+gate_e2e 48 checks; gate:pagebreak 21 checks (incl. negative controls:
+renamed-runs pagination reproduces shared-page parts; brk-less plan
+reproduces question-sharing). tsc clean (app code). WPH01 export carries
+the legacy formula sheet (Pressure row, v=u+at lead; no Boltzmann/Coulomb/
+Stefan/momentum/moment rows). Nothing published — dev server only.
+
+**Left open.** WPH01 2019 (legacy final sittings) if the user wants the
+legacy paper extended past 2018. The 2 WPH12 'Work, energy & power' label
+notes from the previous pass remain deliberate.
+
+---
+## 2026-12-08 — Push (PAT); Unit 1 backfill: WPH11 2019 finished + WPH01 2018 (legacy spec) onboarded
+
+**Commission.** "Push them. Get 2018-2019 questions for unit 1." (PAT provided
+in-chat; used for a one-shot push URL, never stored.)
+
+**Push.** 833 mode-only phantoms restored to 644 (INC-002 rule 3), tree
+cleaned, 5 local commits pushed: `35caf5e..4e7f8d0 main -> main`.
+
+**Scope established from the sources.** WPH11 (2018 spec) has NO 2018 paper —
+first teaching Sept 2018, first exam Jan 2019 (Pearson's Algolia index, per
+`scripts/probe_2019_index.py`). So: 2019 = finish the three already-banked
+WPH11 sessions (jan/jun/oct existed in `pipeline/bank/` + registry but were
+never seeded — oct had 3 QA fails, jan/jun were built after the last seed);
+2018 = the legacy-spec WPH01 'Physics on the Go' papers (Jan/Jun/Oct 2018,
+all found on the public index under `.../2013/Exam materials/`).
+
+**WPH11 2019 finishing.**
+- Sources re-staged 76/76 sha-verified (`fetch_sources_all.py`).
+- oct QA fails root-caused and fixed at engine level:
+  - MS row labels '15(b) (i)' — `_cell_label` now retries whitespace-stripped
+    (2019 sheets space the letter/roman groups);
+  - wrapped labels '15(b)' + '(ii)' — `_merge_wrapped_labels` now merges a
+    bare-roman fragment row into the preceding complete-label row;
+  - QP Q17(a)(iii): the custom font glues the answer line's '=' at the head
+    of the next span ('= (iii) The equation…'), so SUB_RE never fired and the
+    whole subpart fused into a(ii) — `_parse_parts` now drops the artifact
+    and starts the subpart at the label; coverage matcher mirrors it.
+  Result: Q15 MS rows 5+4+3+4=16 with correct labels; Q17 1+2+2+4+3=12.
+- MCQ AUDIT (new check, run per session): every parsed correct-answer letter
+  compared against the MS text. Found and fixed TWO silent-wrong classes:
+  - 2018-legacy jun layout: answer line is the FIRST line of each ruled band
+    with the number cell vertically CENTRED — the parser attached answers to
+    the previous question (7 of 10 jun answers wrong/missing, QA-blind).
+    Fix: `_band_rules` + band re-anchoring in `parse_ms` (label mid-band ⇒
+    the band's first row starts the question). All 30 WPH01 MCQs + 30 WPH11
+    2019 MCQs now audit clean against the real mark schemes.
+  - 'The only incorrect answer is D' (negative stems) + fused 'correctanswer'
+    spans — CORRECT_ANSWER_RE extended (space-tolerant, neg-stem phrase).
+- Topics human-verified question-by-question for all 6 new sessions (53 +
+  54 entries in `topics_verified.json`; drift warnings reviewed).
+
+**WPH01 2018 onboarding (per ONBOARDING §2, data-first).**
+- Sources staged content-verified (`fetch_sources_wph01.py`): series line +
+  WPH01 + no PMT + 80 marks per QP; MS candidates disambiguated BY CONTENT
+  (msc/rms dates do not map to sessions: 'rms_20190124' is the Oct-2018 MS).
+- Registry: paper WPH01/01 (`spec: "2013"`, unitLabel 'Unit 1 · Physics on
+  the Go (legacy spec)', pubCode P51629A) + sessions wph01-2018-jan/jun/oct.
+  Doctor gate evolved: papers unique per subject+unit+**spec** (WPH01 and
+  WPH11 are both Physics Unit 1 by design; unmarked papers still collide).
+- Formula sheet: legacy sheet transcribed from the real Jan-2018 booklet
+  (P51629A p24) — 7 constants + legacy Unit 1 block (no momentum/moment/
+  power/efficiency; a Pressure row the 2018 spec dropped; inline-solidus
+  ratios) as `physics-unit1-legacy` in pdf.ts + mirrored in formulae-data.ts.
+- 54 questions banked; QA gates green (17/19/18 questions, 80 marks each).
+
+**Figure pipeline (one targeted fix, golden-arbitrated).** The 2018-oct
+guitar question's two photo crops overlapped: the axis-label absorb re-claims
+a shared annotation band ('rotating cylinder' sits between the photos), the
+guitar crop straddled the headstock's arrow by 1.9pt → containment FAIL, and
+the rendered paper would print the annotation twice. First attempt (skip
+labels inside sibling regions) broke wph12-2022-jan Q14 golden — the
+double-grab is LOAD-BEARING there (it merges three sparse diagram regions).
+Final fix: `figures.deoverlap_finalized` — after finalize, a later crop that
+overlaps an earlier one is trimmed ALONG THE MINIMUM-AREA EDGE, only when
+every text line in the stripped band is already inside the earlier crop.
+wph12-2022-jan rebuilt byte-identical to golden; oct guitar crops merge into
+one faithful figure block [169→519] (as the booklet prints it).
+
+**INC-002 addendum.** Pearson's CDN serves MULTIPLE REVISIONS under the same
+exam-materials name family: wph11-2021-jun/ms came back as `msc_20210517`
+(sha eb4a49e6) instead of the accepted `rms_20210604` (5e55e703) — different
+vector geometry, parses with different fraction crops (golden caught 3
+drifted questions). Original bytes restored from `WPH11_01_rms_20210604.pdf`;
+`fetch_sources_all.py` now hunts an EXACT sha match across ALL candidates
+before accepting any content-OK drift.
+
+**Evidence.** doctor PASSED (0 warnings); build ALL SESSIONS PASS; MCQ
+audits 60/60 match; tsc clean (app code); golden/seed/gates — see final
+chain run below. Nothing published — dev server only.
+
+**Left open.** WPH01 2019 (jan/jun, legacy final sittings) exist on the
+index if the user wants the legacy paper extended past 2018. The 2 WPH12
+'Work, energy & power' labels from the previous pass remain deliberate.
+
+---
+
 ## 2026-12-08 — Extensive test & review pass; ReplacePicker zero-result fix; sources re-staged after sandbox recycle
 
 **Commission.** "Extensively test and review the site. Go through everything."

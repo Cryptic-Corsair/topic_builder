@@ -56,9 +56,13 @@ export function paginateBlocks(blocks: ResolvedBlock[], usableH: number): Resolv
       let j = i;
       while (j < blocks.length && blocks[j].run === b.run) j++;
       const h = sum(blocks, i, j);
-      /* P10 — part keep-together (teacher request, 2026-12): a labelled part
-       * unit — its text and figures and "(N)" line, its answer space, its
-       * subparts, and the question's closure when it is the final part — may
+      /* P10/D11 — part keep-together (teacher request 2026-12, refined
+       * 2026-12-09 against a real booklet — WPH11 June 2019 Q18: (a)+(b)(i)
+       * share page 20, (b)(ii)+(iii) open page 21): a labelled part unit —
+       * its own text and figures and "(N)" line, its answer space, and its
+       * FIRST subpart's whole unit (a parent's intro never dangles at a page
+       * bottom; later subparts are their own units and may open the next
+       * page), plus the question's closure when it is the final part — may
        * begin on this page only if the WHOLE unit fits in the space left;
        * otherwise it opens on a fresh page. partUnitNeed is the exact
        * minimum page space the flow rules below require to place the unit

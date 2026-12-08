@@ -513,7 +513,14 @@ def parse_qp(path: str, out_dir: str, session_key: str):
             # crops (2022-oct Q13). One crop per band, cropped from the exact
             # union region — members keep their true size and position, and
             # renderers can never stack or duplicate them again.
-            for fbb, credit in FG.merge_bands(finalized):
+            # BEFORE the band merge, with containment pairs left to
+            # merge_bands: a later crop that partially straddles an earlier
+            # one via a shared annotation band gets trimmed (see
+            # figures.deoverlap_finalized; 2018-oct Q17 photo pair) so the
+            # band merge then unions the pair into ONE faithful crop.
+            finalized = FG.deoverlap_finalized(finalized, doc[pno])
+            final_bands = list(FG.merge_bands(finalized))
+            for fbb, credit in final_bands:
                 fig_counter += 1
                 fpath = f"{out_dir}/figures/Q{qnum}_f{fig_counter}.png"
                 FG.crop_figure(doc, [(pno, fbb)], fpath)
@@ -837,6 +844,28 @@ def _parse_parts(q: Question, seg: List[Row]):
                 cur_part.subparts.append(cur_sub)
                 last_row[id(cur_sub)] = r
                 rest = t2[sm.end():]
+                rest, tail = _take_marks_tail(rest)
+                if tail is not None:
+                    apply_marks(tail)
+                if rest.strip():
+                    append_line(cur_sub, tidy_markers(rest.strip()), r)
+                continue
+            # stray glyph glued ahead of a subpart label (2019-oct Q17(a)(iii),
+            # 2018-jan legacy QPs): the custom-encoded QP font carries the
+            # answer line's '=' at the head of the NEXT line's span, so the
+            # row reads '= (iii) The equation…' and SUB_RE never fires — the
+            # whole subpart block then fuses into the previous subpart. The
+            # printed page has no '=' there (it belongs to the answer line
+            # above, which carries its own), so the artifact is dropped and
+            # the label starts the subpart.
+            sm2 = re.match(r"^=\s*\(([ivx]{1,4})\)\s*(.*)$", t2)
+            if sm2 and cur_part is not None:
+                cur_sub = Part(label=sm2.group(1), marks=None,
+                               qwc=starred,
+                               y0=r.y0, page=r.page)
+                cur_part.subparts.append(cur_sub)
+                last_row[id(cur_sub)] = r
+                rest = sm2.group(2)
                 rest, tail = _take_marks_tail(rest)
                 if tail is not None:
                     apply_marks(tail)

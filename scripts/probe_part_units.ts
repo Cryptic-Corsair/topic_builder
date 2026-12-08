@@ -18,7 +18,7 @@ import { planQpSections } from "../src/components/quanta/paper/qp-plan";
 import { paginateBlocks, type ResolvedBlock } from "../src/components/quanta/paper/paginate";
 import { MEASURED_KINDS, type Block } from "../src/components/quanta/paper/paper-blocks";
 import { LIMIT, TOP_FIRST } from "../src/lib/paper-layout";
-import { partUnitNeed, renamePartRuns, restorePartRuns, type UnitBlock } from "../src/lib/part-units";
+import { partUnitNeed, partUnitEnd, renamePartRuns, restorePartRuns, type UnitBlock } from "../src/lib/part-units";
 
 const DB = new PrismaClient();
 
@@ -35,7 +35,9 @@ function estimateH(b: Block): number {
 }
 
 /** the part-unit invariant: every part unit that fits on one page must have
- *  ALL its blocks on ONE page (a split answer's fragments are new objects,
+ *  ALL its blocks on ONE page (extent partUnitEnd: own run + answers + FIRST
+ *  subpart's unit — D11; later subparts are their own units and may lawfully
+ *  open the next page). A split answer's fragments are new objects,
  *  so the un-split original is simply absent from every page — seen as
  *  "not found", which is a violation, exactly the defect class). Oversize
  *  units are exempt (they cannot fit anywhere and flow under F1–F5). */
@@ -46,17 +48,14 @@ function checkPartUnits(tag: string, blocks: ResolvedBlock[], pages: ResolvedBlo
     if (need == null) continue;
     if (need > usable) continue; // oversize unit: exempt
     const R = blocks[i].run!;
-    const inside = (b: UnitBlock) =>
-      b.run ? (b.run === R || b.run.startsWith(R + "-")) : b.kind === "answer";
-    let k = i;
+    const end = partUnitEnd(blocks, i);
     const home = new Set<number>();
-    while (k < blocks.length && inside(blocks[k])) {
+    for (let t = i; t < end; t++) {
       let found = -1;
       for (let pi = 0; pi < pages.length && found < 0; pi++) {
-        if (pages[pi].includes(blocks[k])) found = pi;
+        if (pages[pi].includes(blocks[t])) found = pi;
       }
       home.add(found);
-      k++;
     }
     if (home.size > 1 || home.has(-1)) {
       violations++;
@@ -64,7 +63,7 @@ function checkPartUnits(tag: string, blocks: ResolvedBlock[], pages: ResolvedBlo
         console.error(`    VIOLATION ${tag}: unit ${R} (need ${need.toFixed(1)}) spans pages ${[...home].join(",")}`);
       }
     }
-    i = k - 1; // inner blocks are not openers
+    i = end - 1; // inner blocks are not openers
   }
   return violations;
 }

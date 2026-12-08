@@ -45,8 +45,14 @@ COMPACT_CELL_RE = re.compile(r"^\d{1,2}[a-h][ivx]{0,4}\s*$")
 TOTAL_ROW_RE = re.compile(r"total for question\s*(\d+)", re.I)
 TOTAL_INLINE_RE = re.compile(r"\(Total for Question\s+(\d+)\s*=\s*(\d+)\s*marks?\)", re.I)
 CORRECT_ANSWER_RE = re.compile(
-    r"(?:only correct answer is\s*([A-D])|([A-D])\s+is the correct answer"
-    r"|the correct answer is\s*([A-D])|([A-D])\s+is the only correct answer)", re.I)
+    r"(?:only\s+correct\s*answer\s*is\s*([A-D])"
+    r"|([A-D])\s+is\s+the\s+correct\s*answer"
+    r"|the\s+correct\s*answer\s+is\s*([A-D])"
+    r"|([A-D])\s+is\s+the\s+only\s+correct\s*answer"
+    # negative stems ('select the row that is NOT correct'): Pearson prints
+    # the answer as 'The only incorrect answer is X' — X IS the answer
+    # (2018-jan Q3)
+    r"|the\s+only\s+incorrect\s*answer\s*is\s*([A-D]))", re.I)
 
 HEADER_TEXTS = {"Question", "Number", "Answer", "Mark", "Acceptable Answer",
                 "Additional Guidance", "Question Number"}
@@ -326,9 +332,18 @@ def _cell_label(label_clean: str):
     not a question label. Beyond the standard/compact/spaced styles this
     salvages Edexcel's own mis-printed cells ('12(b(i)' — a missing closing
     paren on 2022-jun Q12(b)(i), '17b(ii)' — a missing opening paren on
-    2025-jun Q17(b)(ii)) back to canonical form."""
+    2025-jun Q17(b)(ii)) back to canonical form.
+
+    Whitespace tolerance: the 2019-era sheets print spaced label cells like
+    '15(b) (i)' (a real space between the letter and roman groups), which
+    the anchored QCELL_RE cannot see — norm_ms_label already strips inner
+    whitespace, so retry the match on the stripped form before giving up."""
     if QCELL_RE.match(label_clean) or COMPACT_CELL_RE.match(label_clean):
         return norm_ms_label(label_clean)
+    stripped = re.sub(r"\s+", "", label_clean)
+    if stripped != label_clean:
+        if QCELL_RE.match(stripped) or COMPACT_CELL_RE.match(stripped):
+            return norm_ms_label(stripped)
     m = re.match(r"^(\d{1,2})\(([a-h])\((\(?[ivx]{1,4})?\)*$", label_clean)
     if m:
         qn, letter, roman = m.groups()
@@ -349,7 +364,13 @@ WRAP_LAB_RE = re.compile(r"^\*?\d{1,2}(?:\([a-h]\))*(?:\([ivx]{1,4}\))*\([ivx]{1
 def _merge_wrapped_labels(rows: List[Row]) -> List[Row]:
     """A label cell that wraps across two lines ('13(b)(iii' / ')') produces
     two rows whose label fragments only match QCELL_RE when concatenated —
-    merge them into one table row (2021-oct Q13/Q17)."""
+    merge them into one table row (2021-oct Q13/Q17).
+
+    The 2019-era sheets wrap complete labels instead: line 1 prints the
+    full letter group ('15(b)') and line 2 the roman group alone ('(ii)')
+    as a label-only row. Same merge applies — the fragment is a bare roman
+    group, the prefix row is a complete canonical label, and the label-only
+    row carries no answer-column content (2019-oct Q15(b)(ii))."""
     if len(rows) < 2:
         return rows
     out: List[Row] = []
@@ -361,10 +382,25 @@ def _merge_wrapped_labels(rows: List[Row]) -> List[Row]:
             nxt = rows[i + 1]
             lab = _row_label_text(r)
             lab2 = _row_label_text(nxt)
-            if lab and lab2 and r.page == nxt.page \
+            frag = lab2.strip()
+            bare_roman = re.fullmatch(r"\([ivx]{1,4}\)", frag)
+            fragment_only = bare_roman and all(
+                s.x0 < LABEL_END for s in nxt.spans)
+            close = (nxt.y0 - r.y0) < 30
+            if lab and frag and r.page == nxt.page \
                     and WRAP_LAB_RE.match(lab) \
-                    and lab2.strip().startswith(")") \
-                    and QCELL_RE.match((lab + lab2).strip()):
+                    and frag.startswith(")") \
+                    and QCELL_RE.match((lab + frag).strip()):
+                out.append(Row(page=r.page,
+                               y0=min(r.y0, nxt.y0), y1=max(r.y1, nxt.y1),
+                               x0=min(r.x0, nxt.x0), x1=max(r.x1, nxt.x1),
+                               spans=r.spans + nxt.spans))
+                i += 2
+                merged = True
+            elif lab and bare_roman and fragment_only and close \
+                    and r.page == nxt.page \
+                    and QCELL_RE.match(lab.strip()) \
+                    and QCELL_RE.match((lab + frag).strip()):
                 out.append(Row(page=r.page,
                                y0=min(r.y0, nxt.y0), y1=max(r.y1, nxt.y1),
                                x0=min(r.x0, nxt.x0), x1=max(r.x1, nxt.x1),
@@ -517,7 +553,51 @@ def parse_ms(path: str, figures_dir: str = None):
                 and not _is_header_junk(r.text)]
         _assign_tokens(tokens, rows, lay)
 
-        for r in rows:
+        # ---- legacy band attribution (2014-2019 bordered MCQ tables) ----
+        # In the bordered layout the number cell is vertically CENTRED in
+        # its ruled band and the band's FIRST line carries the answer
+        # statement ('The only correct answer is X'). Plain label logic
+        # starts the question at the mid-band note line and hands the
+        # answer line to the PREVIOUS question — silently wrong MCQ
+        # answers (2018-jun Q8/Q9) and a lost answer (Q10). Where the
+        # page carries full-width band rules, map each band to its bare
+        # question number and re-anchor the question at the band's first
+        # row; the mid-band label row then flows as a continuation.
+        band_ys = _band_rules(page)
+        band_anchor: dict = {}    # band index -> (qn, label_row_idx)
+        skip_label_rows: set = set()
+        band_of_row: list = []
+        if len(band_ys) >= 2:
+            limits = [min(band_ys[0] - 1.0, 0.0)] + band_ys + [1e9]
+            band_of_row = []
+            for r in rows:
+                yc = (r.y0 + r.y1) / 2
+                idx = next((i for i in range(len(limits) - 1)
+                            if limits[i] <= yc < limits[i + 1]), -1)
+                band_of_row.append(idx)
+            first_in_band: dict = {}
+            for ri, r in enumerate(rows):
+                b = band_of_row[ri]
+                if b < 0:
+                    continue
+                first_in_band.setdefault(b, ri)
+                lab = BULLET_RE.sub(
+                    "", _row_label_text(r)).strip("*").strip()
+                c = _cell_label(lab) if lab else None
+                if c and re.fullmatch(r"\d{1,2}", str(c)):
+                    band_anchor.setdefault(b, (int(c), ri))
+            for b, (qn, ri_label) in list(band_anchor.items()):
+                if first_in_band.get(b) != ri_label:
+                    # centred-number signature: the label row is NOT the
+                    # band's first content row — re-anchor at the first row
+                    # and demote the label row to a continuation
+                    band_anchor[b] = (qn, first_in_band[b])
+                    skip_label_rows.add(ri_label)
+                else:
+                    del band_anchor[b]   # top-aligned label: normal path
+        cur_band = -1
+
+        for ri, r in enumerate(rows):
             full = r.text.strip()
             m = TOTAL_INLINE_RE.search(full)
             if m:
@@ -526,6 +606,23 @@ def parse_ms(path: str, figures_dir: str = None):
                 questions.setdefault(qn, {"rows": [], "total": None, "correct": None})
                 questions[qn]["total"] = int(m.group(2))
                 continue
+            # legacy band re-anchor: the band's first row starts its question
+            # even though the number cell sits lower in the band
+            b = band_of_row[ri] if band_ys else -1
+            if b != cur_band:
+                cur_band = b
+                if b in band_anchor:
+                    qn, _ = band_anchor[b]
+                    close_row()
+                    start_row(str(qn), r)
+                    ans = _col_answer_text(r, page, lay)
+                    if ans:
+                        r.text = ans
+                        state["chunk"] = [r]
+                        state["guid"] = []
+                        if _top_aligned(r):
+                            flush_chunk()
+                    continue
             label_spans = [s for s in r.spans if s.x0 < LABEL_END]
             label_txt = norm_text("".join(s.text.strip() for s in label_spans)).strip()
             label_clean = BULLET_RE.sub("", label_txt).strip("*").strip()
@@ -544,6 +641,11 @@ def parse_ms(path: str, figures_dir: str = None):
                     label_txt = cand
                     label_clean = cand
                     recovered = True
+            if ri in skip_label_rows:
+                # the band was already anchored at its first row; this
+                # centred number row flows as a continuation of it
+                cell = None
+                recovered = False
             tm = TOTAL_ROW_RE.search(full)
             if tm and cell is None:
                 # a '(N)' token fully above the bare question total is the last
@@ -673,7 +775,7 @@ def parse_ms(path: str, figures_dir: str = None):
                 txt = " ".join(mp.text for mp in row.marking_points)
                 m = CORRECT_ANSWER_RE.search(txt)
                 if m:
-                    q["correct"] = m.group(1) or m.group(2) or m.group(3) or m.group(4)
+                    q["correct"] = next(g for g in m.groups() if g)
                     break
             if q["total"] is None:
                 q["total"] = 1
@@ -689,6 +791,31 @@ def _top_aligned(r: Row) -> bool:
         if abs(r.y0 - tok.y0) <= 8:
             return True
     return False
+
+
+def _band_rules(page) -> List[float]:
+    """y positions of full-width horizontal table rules (the bordered answer
+    table's row-band borders). Legacy 2014-2019 mark schemes draw one rule
+    per question band; layouts without a bordered table return []. A rule is
+    a horizontal segment/rect spanning most of the table width."""
+    out = []
+    min_len = min(280.0, page.rect.width * 0.45)
+    for d in page.get_drawings():
+        for item in d["items"]:
+            if item[0] == "l":
+                p1, p2 = item[1], item[2]
+                if abs(p1.y - p2.y) < 0.5 and abs(p2.x - p1.x) >= min_len:
+                    out.append((p1.y + p2.y) / 2)
+            elif item[0] == "re":
+                r = item[1]
+                if r.width >= min_len and r.height <= 2.0:
+                    out.append((r.y0 + r.y1) / 2)
+    out.sort()
+    dedup: List[float] = []
+    for y in out:
+        if not dedup or y - dedup[-1] > 2.0:
+            dedup.append(y)
+    return dedup
 
 
 def _col_answer_text(r: Row, page, lay: Layout, ans_x: float = None) -> str:

@@ -1397,6 +1397,11 @@
    "detail": "[]"
   }
  ],
- "warnings": [],
+ "warnings": [
+  "Q2: topic drift machine=Mechanics (general) verified=Forces & Newton's laws",
+  "Q9: topic drift machine=Kinematics verified=Forces & Newton's laws",
+  "Q11: topic drift machine=Kinematics verified=Momentum",
+  "Q15: topic drift machine=Forces & Newton's laws verified=Moments & equilibrium"
+ ],
  "failCount": 0
 }

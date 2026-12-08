@@ -6059,5 +6059,1025 @@
     "explain"
    ]
   }
+ },
+ "wph11-2019-jan": {
+  "1": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "vector quantity classification (displacement)",
+   "subtopic": "Vectors & scalars",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Work, energy & power",
+   "difficulty": "easy",
+   "note": "kilowatt-hour energy unit equivalence",
+   "subtopic": "Work & energy transfer",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "3": {
+   "topic": "Materials — fluids",
+   "difficulty": "easy",
+   "note": "applicability of Stokes' law to a sphere in a fluid",
+   "subtopic": "Viscosity & Stokes' law",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "4": {
+   "topic": "Work, energy & power",
+   "difficulty": "easy",
+   "note": "efficiency of a ramp: useful work mgΔh over work done Fd",
+   "subtopic": "Power & efficiency",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "5": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "Newton's third law action-reaction pairs",
+   "subtopic": "Newton's laws",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "6": {
+   "topic": "Kinematics",
+   "difficulty": "easy",
+   "note": "vertical throw: acceleration = g at launch and at maximum height",
+   "subtopic": "Free fall & measuring g",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "7": {
+   "topic": "Materials — solids",
+   "difficulty": "easy",
+   "note": "strain = extension / original length = 2 mm / 500 mm",
+   "subtopic": "Stress, strain & Young modulus",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "8": {
+   "topic": "Work, energy & power",
+   "difficulty": "easy",
+   "note": "Egrav-time graph for a dropped, bounced and caught ball",
+   "subtopic": "Work & energy transfer",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "9": {
+   "topic": "Materials — solids",
+   "difficulty": "easy",
+   "note": "correct application of stiffness constant vs Young modulus",
+   "subtopic": "Material properties & deformation",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "10": {
+   "topic": "Materials — fluids",
+   "difficulty": "easy",
+   "note": "equal balance readings (50.00 g): density ratio from volume scale (1.5x)^3",
+   "subtopic": "Upthrust, flotation & density",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "11": {
+   "topic": "Kinematics",
+   "difficulty": "easy",
+   "note": "acceleration from v-t graph gradient, negative after 9 s",
+   "subtopic": "Motion graphs",
+   "kinds": [
+    "graph",
+    "explain"
+   ]
+  },
+  "12": {
+   "topic": "Kinematics",
+   "difficulty": "medium",
+   "note": "light-gate timing of a falling rod; graphical method for g",
+   "subtopic": "Free fall & measuring g",
+   "kinds": [
+    "explain",
+    "graph"
+   ]
+  },
+  "13": {
+   "topic": "Moments & equilibrium",
+   "difficulty": "medium",
+   "note": "shelf on two brackets: moments balance, effect of moving bracket B",
+   "subtopic": "Principle of moments",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "14": {
+   "topic": "Materials — fluids",
+   "difficulty": "medium",
+   "note": "egg freshness by flotation; QWC starred explanation",
+   "subtopic": "Upthrust, flotation & density",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "15": {
+   "topic": "Momentum",
+   "difficulty": "medium",
+   "note": "collision of identical spheres: scaled vector diagram + momentum conservation",
+   "subtopic": "Conservation of momentum",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "16": {
+   "topic": "Kinematics",
+   "difficulty": "medium",
+   "note": "Mars probe descent: average deceleration, free fall from 3.7 km",
+   "subtopic": "Equations of motion",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "17": {
+   "topic": "Materials — solids",
+   "difficulty": "medium",
+   "note": "concrete drying: Young modulus increase, energy before fracture",
+   "subtopic": "Stress, strain & Young modulus",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "18": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "hard",
+   "note": "luge: acceleration down incline, mass-independence, terminal velocity, braking",
+   "subtopic": "Drag & terminal velocity",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  }
+ },
+ "wph11-2019-jun": {
+  "1": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "scalar-only unit classification",
+   "subtopic": "Vectors & scalars",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "rocket with engines off in orbit: Newton's first law",
+   "subtopic": "Newton's laws",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "3": {
+   "topic": "Materials — fluids",
+   "difficulty": "medium",
+   "note": "floating sphere: upthrust comparison, force to fully immerse",
+   "subtopic": "Upthrust, flotation & density",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "4": {
+   "topic": "Kinematics",
+   "difficulty": "easy",
+   "note": "ball rolls off table: projectile range from fall time",
+   "subtopic": "Projectiles",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "5": {
+   "topic": "Materials — fluids",
+   "difficulty": "easy",
+   "note": "sand settling time decreased by lower viscosity",
+   "subtopic": "Viscosity & Stokes' law",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "6": {
+   "topic": "Materials — solids",
+   "difficulty": "medium",
+   "note": "stress-strain graphs to breaking point: stiffness, strength, brittleness",
+   "subtopic": "Stress, strain & Young modulus",
+   "kinds": [
+    "graph",
+    "recall"
+   ]
+  },
+  "7": {
+   "topic": "Work, energy & power",
+   "difficulty": "easy",
+   "note": "output power = kinetic energy per second of ejected water",
+   "subtopic": "Power & efficiency",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "8": {
+   "topic": "Kinematics",
+   "difficulty": "medium",
+   "note": "acceleration-time graph: thrust phase then free fall",
+   "subtopic": "Motion graphs",
+   "kinds": [
+    "graph",
+    "recall"
+   ]
+  },
+  "9": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "final displacement from two walks: vector addition with bearings",
+   "subtopic": "Vectors & scalars",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "10": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "student in accelerating lift: N = m(g + a) from 800 N on floor",
+   "subtopic": "Newton's laws",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "11": {
+   "topic": "Momentum",
+   "difficulty": "easy",
+   "note": "child on skateboard: conservation of momentum on throwing",
+   "subtopic": "Conservation of momentum",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "12": {
+   "topic": "Work, energy & power",
+   "difficulty": "medium",
+   "note": "simple machine lifting 50 kg: efficiency of the claimed design",
+   "subtopic": "Power & efficiency",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "13": {
+   "topic": "Kinematics",
+   "difficulty": "medium",
+   "note": "swimmer: displacement-time to velocity-time, sketch real variation",
+   "subtopic": "Motion graphs",
+   "kinds": [
+    "graph",
+    "explain"
+   ]
+  },
+  "14": {
+   "topic": "Kinematics",
+   "difficulty": "medium",
+   "note": "firework launch: vertical velocity component, maximum height estimate",
+   "subtopic": "Projectiles",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "15": {
+   "topic": "Moments & equilibrium",
+   "difficulty": "medium",
+   "note": "forearm holding a ball: biceps tension, beam-model limitation",
+   "subtopic": "Principle of moments",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "16": {
+   "topic": "Materials — solids",
+   "difficulty": "medium",
+   "note": "Young modulus of copper experiment: diameter, extension, long thin wire",
+   "subtopic": "Stress, strain & Young modulus",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "17": {
+   "topic": "Materials — solids",
+   "difficulty": "hard",
+   "note": "climber rope arrest: energy conservation to ~10 kN, force-extension graphs",
+   "subtopic": "Springs & Hooke's law",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "18": {
+   "topic": "Materials — fluids",
+   "difficulty": "medium",
+   "note": "raindrops: terminal velocity, air resistance, drip rate",
+   "subtopic": "Terminal velocity in fluids",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  }
+ },
+ "wph11-2019-oct": {
+  "1": {
+   "topic": "Mechanics (general)",
+   "difficulty": "easy",
+   "note": "SI prefix recall (micro, centi) — no quantity context",
+   "subtopic": "",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Moments & equilibrium",
+   "difficulty": "easy",
+   "note": "base units of the moment of a force (kg m^2 s^-2)",
+   "subtopic": "Principle of moments",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "3": {
+   "topic": "Materials — solids",
+   "difficulty": "easy",
+   "note": "mean diameter to radius for wire cross-sectional area",
+   "subtopic": "Stress, strain & Young modulus",
+   "kinds": [
+    "calculation",
+    "recall"
+   ]
+  },
+  "4": {
+   "topic": "Work, energy & power",
+   "difficulty": "easy",
+   "note": "area under force-displacement = work; which graph's area is not",
+   "subtopic": "Work & energy transfer",
+   "kinds": [
+    "graph",
+    "recall"
+   ]
+  },
+  "5": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "escalator steps: horizontal velocity component by Pythagoras",
+   "subtopic": "Vectors & scalars",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "6": {
+   "topic": "Moments & equilibrium",
+   "difficulty": "easy",
+   "note": "weight arrow must act at the centre of gravity of the cube",
+   "subtopic": "Centre of gravity & stability",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "7": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "Newton's third law pairs for the table legs",
+   "subtopic": "Newton's laws",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "8": {
+   "topic": "Work, energy & power",
+   "difficulty": "medium",
+   "note": "pump output power: GPE rate + KE rate of lifted water",
+   "subtopic": "Power & efficiency",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "9": {
+   "topic": "Kinematics",
+   "difficulty": "easy",
+   "note": "falling sphere images at equal intervals: determining g",
+   "subtopic": "Free fall & measuring g",
+   "kinds": [
+    "graph",
+    "calculation"
+   ]
+  },
+  "10": {
+   "topic": "Materials — solids",
+   "difficulty": "easy",
+   "note": "double stiffness spring compressed same x stores double energy (½kx²)",
+   "subtopic": "Springs & Hooke's law",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "11": {
+   "topic": "Work, energy & power",
+   "difficulty": "easy",
+   "note": "work done by F at angle θ: Fcosθ·s falls as θ rises",
+   "subtopic": "Work & energy transfer",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "12": {
+   "topic": "Momentum",
+   "difficulty": "medium",
+   "note": "trolleys: Egrav=Fd gradient, then stuck-together collision p=mv",
+   "subtopic": "Conservation of momentum",
+   "kinds": [
+    "calculation",
+    "graph"
+   ]
+  },
+  "13": {
+   "topic": "Kinematics",
+   "difficulty": "medium",
+   "note": "golf shot projectile: range at 33 m/s, air-resistance comparison",
+   "subtopic": "Projectiles",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "14": {
+   "topic": "Moments & equilibrium",
+   "difficulty": "medium",
+   "note": "boat stability: moment Ud of upthrust vs weight lines of action, ballast",
+   "subtopic": "Centre of gravity & stability",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "15": {
+   "topic": "Materials — fluids",
+   "difficulty": "medium",
+   "note": "viscosity of washing-up liquid: terminal-velocity method, Stokes' law",
+   "subtopic": "Viscosity & Stokes' law",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "16": {
+   "topic": "Materials — solids",
+   "difficulty": "hard",
+   "note": "concrete/steel stress-strain: pre-compression raises max tensile stress",
+   "subtopic": "Stress, strain & Young modulus",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "17": {
+   "topic": "Kinematics",
+   "difficulty": "hard",
+   "note": "car gears: v-t gradients, P = Fv comment, mph conversion, minimum time",
+   "subtopic": "Motion graphs",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  }
+ },
+ "wph01-2018-jan": {
+  "1": {
+   "topic": "Work, energy & power",
+   "difficulty": "easy",
+   "note": "watt = joule per second unit equivalence",
+   "subtopic": "Power & efficiency",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Materials — solids",
+   "difficulty": "easy",
+   "note": "steel thickness reduced by rollers: malleability",
+   "subtopic": "Material properties & deformation",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "3": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "vector/scalar table, negative stem ('select the row that is not correct')",
+   "subtopic": "Vectors & scalars",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "4": {
+   "topic": "Kinematics",
+   "difficulty": "easy",
+   "note": "projectile: initial velocity from time to maximum height",
+   "subtopic": "Projectiles",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "5": {
+   "topic": "Materials — fluids",
+   "difficulty": "easy",
+   "note": "laminar flow: velocity lower at the pipe edges",
+   "subtopic": "Viscosity & Stokes' law",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "6": {
+   "topic": "Materials — solids",
+   "difficulty": "easy",
+   "note": "stress = F/A with the circular area π(d/2)²",
+   "subtopic": "Stress, strain & Young modulus",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "7": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "friction on an accelerating box: F = T − ma",
+   "subtopic": "Newton's laws",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "8": {
+   "topic": "Materials — solids",
+   "difficulty": "easy",
+   "note": "Young modulus experiment context (shared stem with Q9)",
+   "subtopic": "Stress, strain & Young modulus",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "9": {
+   "topic": "Materials — solids",
+   "difficulty": "easy",
+   "note": "percentage uncertainty of the micrometer diameter",
+   "subtopic": "Stress, strain & Young modulus",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "10": {
+   "topic": "Work, energy & power",
+   "difficulty": "easy",
+   "note": "Egrav-time graph for a mass on a released pivoted rule",
+   "subtopic": "Work & energy transfer",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "11": {
+   "topic": "Materials — solids",
+   "difficulty": "easy",
+   "note": "hardness definition, scratch-test deductions, method limits",
+   "subtopic": "Material properties & deformation",
+   "kinds": [
+    "recall",
+    "explain"
+   ]
+  },
+  "12": {
+   "topic": "Work, energy & power",
+   "difficulty": "medium",
+   "note": "treadmill: Wsin3.0°, power = work done/time; belt easing",
+   "subtopic": "Power & efficiency",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "13": {
+   "topic": "Materials — fluids",
+   "difficulty": "medium",
+   "note": "oil viscosity experiment: straight-line plot, repeat advantages",
+   "subtopic": "Viscosity & Stokes' law",
+   "kinds": [
+    "explain",
+    "graph"
+   ]
+  },
+  "14": {
+   "topic": "Kinematics",
+   "difficulty": "medium",
+   "note": "train v-t graph; ball path viewed from above and from the side",
+   "subtopic": "Motion graphs",
+   "kinds": [
+    "calculation",
+    "graph"
+   ]
+  },
+  "15": {
+   "topic": "Kinematics",
+   "difficulty": "hard",
+   "note": "Verne moon gun: barrel acceleration, 50% energy transfer, Moon landing",
+   "subtopic": "Equations of motion",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "16": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "medium",
+   "note": "spring + immersed mass: Hooke extension, equilibrium with upthrust",
+   "subtopic": "Resultants & equilibrium",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "17": {
+   "topic": "Materials — solids",
+   "difficulty": "hard",
+   "note": "crutches: equilibrium of F1/F2, then strain at fracture, yield point, stress-strain sketch",
+   "subtopic": "Stress, strain & Young modulus",
+   "kinds": [
+    "calculation",
+    "explain",
+    "graph"
+   ]
+  }
+ },
+ "wph01-2018-jun": {
+  "1": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "scalar and vector row identification",
+   "subtopic": "Vectors & scalars",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Materials — fluids",
+   "difficulty": "easy",
+   "note": "Pa s expressed in SI base units (viscosity)",
+   "subtopic": "Viscosity & Stokes' law",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "3": {
+   "topic": "Materials — solids",
+   "difficulty": "easy",
+   "note": "plastic deformation under compression: malleable material",
+   "subtopic": "Material properties & deformation",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "4": {
+   "topic": "Kinematics",
+   "difficulty": "easy",
+   "note": "average acceleration 0 to 30 m/s in 7 s",
+   "subtopic": "Equations of motion",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "5": {
+   "topic": "Work, energy & power",
+   "difficulty": "easy",
+   "note": "Egrav comparison of identically-massed suspended spheres",
+   "subtopic": "Work & energy transfer",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "6": {
+   "topic": "Materials — solids",
+   "difficulty": "easy",
+   "note": "work done extending a spring = area under F-x graph",
+   "subtopic": "Springs & Hooke's law",
+   "kinds": [
+    "graph",
+    "recall"
+   ]
+  },
+  "7": {
+   "topic": "Kinematics",
+   "difficulty": "easy",
+   "note": "displacement-time graph interpretation",
+   "subtopic": "Motion graphs",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "8": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "box on table: identification of the acting forces",
+   "subtopic": "Newton's laws",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "9": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "Newton's third law pair selection",
+   "subtopic": "Newton's laws",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "10": {
+   "topic": "Materials — solids",
+   "difficulty": "easy",
+   "note": "Hooke's law experiment: marker positions to extension",
+   "subtopic": "Springs & Hooke's law",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "11": {
+   "topic": "Kinematics",
+   "difficulty": "easy",
+   "note": "stone into a lake: v from suvat with drag-negligible assumption",
+   "subtopic": "Equations of motion",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "12": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "boat across a river: perpendicular velocity components, resultant path",
+   "subtopic": "Vectors & scalars",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "13": {
+   "topic": "Kinematics",
+   "difficulty": "medium",
+   "note": "ball bearing towards a magnet: v-t shape and maximum acceleration",
+   "subtopic": "Motion graphs",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "14": {
+   "topic": "Materials — solids",
+   "difficulty": "medium",
+   "note": "Izod impact test: toughness, energy transfer measurement",
+   "subtopic": "Material properties & deformation",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "15": {
+   "topic": "Kinematics",
+   "difficulty": "hard",
+   "note": "cricket ball paths with and without air resistance, free-body diagram",
+   "subtopic": "Projectiles",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "16": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "medium",
+   "note": "first law statement, trolley push analysis",
+   "subtopic": "Newton's laws",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "17": {
+   "topic": "Materials — solids",
+   "difficulty": "medium",
+   "note": "Young modulus with control wire: measurements, graph, simpler method",
+   "subtopic": "Stress, strain & Young modulus",
+   "kinds": [
+    "explain",
+    "graph"
+   ]
+  },
+  "18": {
+   "topic": "Work, energy & power",
+   "difficulty": "hard",
+   "note": "heart power: P = ½Qv² + Qgh derived by conservation of energy",
+   "subtopic": "Work & energy transfer",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "19": {
+   "topic": "Materials — fluids",
+   "difficulty": "hard",
+   "note": "seabed system: initial acceleration, terminal velocity, drag, re-float",
+   "subtopic": "Terminal velocity in fluids",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  }
+ },
+ "wph01-2018-oct": {
+  "1": {
+   "topic": "Work, energy & power",
+   "difficulty": "easy",
+   "note": "N m s⁻¹ = watt equivalence",
+   "subtopic": "Power & efficiency",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "2": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "ΔW = FΔs: vector/scalar classification of each quantity",
+   "subtopic": "Vectors & scalars",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "3": {
+   "topic": "Materials — solids",
+   "difficulty": "easy",
+   "note": "stiffness constant from 2.5 N load, 4.0 cm extension",
+   "subtopic": "Springs & Hooke's law",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "4": {
+   "topic": "Materials — fluids",
+   "difficulty": "easy",
+   "note": "density of a wire from measured dimensions",
+   "subtopic": "Upthrust, flotation & density",
+   "kinds": [
+    "calculation",
+    "recall"
+   ]
+  },
+  "5": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "box on ramp at constant speed: free-body force identification",
+   "subtopic": "Resultants & equilibrium",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "6": {
+   "topic": "Materials — fluids",
+   "difficulty": "easy",
+   "note": "spheres dropped through a viscous liquid (Stokes experiment)",
+   "subtopic": "Viscosity & Stokes' law",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "7": {
+   "topic": "Materials — fluids",
+   "difficulty": "easy",
+   "note": "cooled liquid: higher viscosity, lower terminal velocity",
+   "subtopic": "Terminal velocity in fluids",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "8": {
+   "topic": "Kinematics",
+   "difficulty": "easy",
+   "note": "drop height from s = ½at²",
+   "subtopic": "Equations of motion",
+   "kinds": [
+    "calculation"
+   ]
+  },
+  "9": {
+   "topic": "Kinematics",
+   "difficulty": "easy",
+   "note": "v-t graph of drop, bounce and catch",
+   "subtopic": "Motion graphs",
+   "kinds": [
+    "graph"
+   ]
+  },
+  "10": {
+   "topic": "Materials — fluids",
+   "difficulty": "easy",
+   "note": "lower viscosity liquid flows faster through identical pipes",
+   "subtopic": "Viscosity & Stokes' law",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "11": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "easy",
+   "note": "definitions of g and centre of gravity; Moon surface comparison",
+   "subtopic": "Weight & gravitational field",
+   "kinds": [
+    "recall"
+   ]
+  },
+  "12": {
+   "topic": "Kinematics",
+   "difficulty": "medium",
+   "note": "two students' experiments to measure g",
+   "subtopic": "Free fall & measuring g",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  },
+  "13": {
+   "topic": "Materials — fluids",
+   "difficulty": "medium",
+   "note": "crane lift from a lake: upthrust changes as the cylinder emerges (QWC)",
+   "subtopic": "Upthrust, flotation & density",
+   "kinds": [
+    "explain"
+   ]
+  },
+  "14": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "medium",
+   "note": "Soyuz: third-law take-off, apparent weight 3700 N, jettison, parachute descent",
+   "subtopic": "Newton's laws",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "15": {
+   "topic": "Kinematics",
+   "difficulty": "hard",
+   "note": "two projectiles with the same horizontal range: uA/uB derivation, sketch graphs",
+   "subtopic": "Projectiles",
+   "kinds": [
+    "calculation",
+    "graph"
+   ]
+  },
+  "16": {
+   "topic": "Forces & Newton's laws",
+   "difficulty": "medium",
+   "note": "raindrop Stokes explanation (a, fluids) then scaled vector diagram + resultant (b, 5 marks — dominant)",
+   "subtopic": "Vectors & scalars",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "17": {
+   "topic": "Materials — solids",
+   "difficulty": "medium",
+   "note": "guitar string tension and extension, cylinder turns; elastic limit",
+   "subtopic": "Springs & Hooke's law",
+   "kinds": [
+    "calculation",
+    "explain"
+   ]
+  },
+  "18": {
+   "topic": "Work, energy & power",
+   "difficulty": "hard",
+   "note": "pole vault: strain energy store, athlete lift, pole properties",
+   "subtopic": "Work & energy transfer",
+   "kinds": [
+    "explain",
+    "calculation"
+   ]
+  }
  }
 }

@@ -1,14 +1,26 @@
 /**
- * part-units.ts — the part-level keep-together policy for paper flow (P10).
+ * part-units.ts — the part-level keep-together policy for paper flow (P10/D11).
  *
  * Teacher commission (2026-12): "even parts of a question (like part a, b, c
- * etc) should not start in a page if the entirety of it can not fit." A part
- * may begin on the current page only if the WHOLE part — label, text,
- * figures, the "(N)" marks line and its answer space (or answer-space
- * figures), plus the question's closure line when it is the final part —
- * fits in the space remaining on that page; otherwise it begins on a fresh
- * page. A part taller than a full page begins on the fresh page and flows
- * internally under the existing F1–F5 rules, with every subpart re-applying
+ * etc) should not start in a page if the entirety of it can not fit." Refined
+ * against a real booklet (2026-12-09, teacher-supplied evidence — WPH11 June
+ * 2019 P60480A Question 18: page 20 closes with (a) AND (b)(i); page 21 opens
+ * with (b)(ii)): parts of the same question DO share a page when there is
+ * space for the next one whole — "part b(i) can start in same page as part a
+ * but other shift to next page due to lack of space."
+ *
+ * The unit of the guarantee is therefore a (sub)part's OWN blocks — its run
+ * (label, text, figures, "(N)" marks line), its answer space (or answer-space
+ * figures), and the question's closure line when it is the final part — PLUS,
+ * when the part HAS subparts, its FIRST subpart's unit: a parent's intro must
+ * never dangle alone at a page bottom, so the intro is glued to its first
+ * subpart (which recursively glues ITS first grandchild the same way). The
+ * LATER subparts are their own units and may lawfully open the next page —
+ * that is precisely the real-paper behaviour commissioned above. A unit may
+ * begin on the current page only if the WHOLE unit fits in the space
+ * remaining; otherwise it opens on a fresh page. A unit taller than a full
+ * page begins on the fresh page and flows internally under F1–F5 (the only
+ * possible behaviour — it fits nowhere), with every later subpart re-applying
  * the same test at its own opening. MCQs (Section A) keep the real booklet's
  * continuous flow (D9), and merged/unlabeled single-part questions keep
  * their whole-question atomicity — the policy governs labelled part units.
@@ -16,19 +28,23 @@
  * The mechanism: partUnitNeed(blocks, i) returns the minimum page space the
  * paginators require to place the part unit opening at block i with NO
  * internal flush and NO internal split. It is the maximum of the paginators'
- * own placement checkpoints over the unit's subtree — every inner run
- * opener's "run height + needAfter" and every inner answer's "height +
- * closure reserve" — so the check is EXACTLY consistent with the flow rules:
+ * own placement checkpoints over the unit's extent — the opening run's
+ * "run height + needAfter", every run-less answer's "height + closure
+ * reserve", and, when the first subpart rides, the child opener's own
+ * partUnitNeed — so the check is EXACTLY consistent with the flow rules:
  * when y >= need nothing inside the unit can flush or split, and when
  * y < need the opener flushes the unit to a fresh page. One helper serves
  * both engines (paginate.ts for the live canvas, pdf.ts for the export) so
- * they cannot drift.
+ * they cannot drift. partUnitEnd walks the same extent so the gate checks
+ * the same units the paginators guard.
  *
- * A part unit is the contiguous block range of one (sub)part: the blocks of
- * its run (leading figures, label line, paragraphs, trailing figures, marks
- * line), the run-less answer block(s) that follow it, and all descendant
- * subpart units (runs are `qN-pK`, `qN-pK-sJ`, … so a run id containing
- * "-p" marks a part unit and run-prefix descent marks the subtree).
+ * A part unit's blocks: the contiguous run of one (sub)part (`qN-pK`,
+ * `qN-pK-sJ`, … — any run id containing "-p"), the run-less answer blocks
+ * that follow it before the first child (answers belong to the deepest part
+ * whose run precedes them), and — when a child run follows directly — the
+ * FIRST child's whole extent (recursively). Everything else (later siblings,
+ * qtotal, secTotal, secHead, brk, the next question's stem, MCQ/merged runs)
+ * lies OUTSIDE the unit.
  */
 import { ANS_PAD_TOP, ROW } from "./paper-layout";
 
@@ -71,61 +87,99 @@ function needAfter(blocks: UnitBlock[], j: number, i: number): number {
 }
 
 /**
+ * The end index (exclusive) of the part unit opening at block i — the extent
+ * both the gate and the probe walk, identical to the blocks partUnitNeed
+ * accounts for: the part's own contiguous run, the run-less answers that
+ * follow it before any child, and — when a first child run follows directly
+ * — the first child's whole extent (recursively; the child carries its own
+ * first grandchild the same way). Later subpart siblings are OUTSIDE the
+ * parent's unit: they are their own units and may open the next page.
+ * Only valid on a part-unit opener (the same guard partUnitNeed applies).
+ */
+export function partUnitEnd(blocks: UnitBlock[], i: number): number {
+  const R = blocks[i].run!;
+  let j = i;
+  while (j < blocks.length && blocks[j].run === R) j++;
+  let k = j;
+  while (k < blocks.length) {
+    const b = blocks[k];
+    if (b.run || b.kind !== "answer") break;
+    k++;
+  }
+  if (k < blocks.length) {
+    const child = blocks[k];
+    if (child.run && child.run.startsWith(R + "-")) {
+      return partUnitEnd(blocks, k);
+    }
+  }
+  return k;
+}
+
+/**
  * The keep-together need of the part unit opening at block i, or null when
  * block i does not open a labelled part unit (not a part run, or not the
  * first block of its run — runs are contiguous, so the opener check is
  * "previous block's run differs").
  *
  * The returned need is the maximum, over every internal placement checkpoint
- * the paginators would evaluate, of the page space consumed up to that
- * checkpoint plus the checkpoint's own requirement:
- *   - every inner run opener (the part's own run and every descendant
- *     subpart run): consumed-before + run height + needAfter;
- *   - every inner run-less answer block: consumed-before + answer height +
+ * the paginators would evaluate inside the unit's extent, of the page space
+ * consumed up to that checkpoint plus the checkpoint's own requirement:
+ *   - the opening run's own placement: run height + needAfter;
+ *   - every run-less answer block: consumed-before + answer height +
  *     closure reserve (the question's closure rides the final part's last
- *     answer, exactly as the answer branch reserves it).
- * With y >= need every checkpoint is satisfied, so the unit places whole.
+ *     answer, exactly as the answer branch reserves it);
+ *   - when the part has subparts, the FIRST child's opener: consumed-before
+ *     + the child's own partUnitNeed (the intro glues to its first subpart —
+ *     the child's need already carries its own first grandchild).
+ * With y >= need every checkpoint is satisfied, so the unit places whole;
+ * with y < need the opener flushes the unit to a fresh page.
  */
 export function partUnitNeed(blocks: UnitBlock[], i: number): number | null {
   const R = blocks[i].run;
   if (!isPartRun(R)) return null;
   if (i > 0 && blocks[i - 1].run === R) return null;
 
-  /** a block belongs to the unit when its run is the unit's own or a
-   *  descendant (run-prefix descent); run-less answer blocks belong to the
-   *  deepest part whose run precedes them; everything else (qtotal,
-   *  secTotal, secHead, brk, the next question's stem, MCQ/merged runs)
-   *  closes the unit */
-  const inside = (b: UnitBlock): boolean => {
-    if (b.run) return b.run === R || b.run.startsWith(R + "-");
-    return b.kind === "answer";
-  };
-
-  let consumed = 0; // unit blocks already accounted for
   let need = 0; // max checkpoint so far
+  let consumed = 0; // unit blocks already accounted for
   let k = i;
+
+  // the part's own run — contiguous blocks (leading figures, label line,
+  // paragraphs, trailing figures, "(N)" marks line)
+  let j = k;
+  while (j < blocks.length && blocks[j].run === R) j++;
+  let runH = 0;
+  for (let t = k; t < j; t++) runH += blocks[t].h;
+  const cpRun = consumed + runH + needAfter(blocks, j, k);
+  if (cpRun > need) need = cpRun;
+  consumed += runH;
+  k = j;
+
+  // the part's own run-less answers — a parent with subparts emits none (the
+  // plan only emits answers for subpart-less parts), but answers before the
+  // first child, when present, belong to the part whose run precedes them
   while (k < blocks.length) {
-    const b = blocks[k];
-    if (!inside(b)) break;
-    if (b.run) {
-      // runs are contiguous and consumed whole — the only way a mid-run
-      // block is reached is as its opener
-      let j = k;
-      while (j < blocks.length && blocks[j].run === b.run) j++;
-      let runH = 0;
-      for (let t = k; t < j; t++) runH += blocks[t].h;
-      const checkpoint = consumed + runH + needAfter(blocks, j, k);
-      if (checkpoint > need) need = checkpoint;
-      consumed += runH;
-      k = j;
-      continue;
-    }
-    // run-less answer block inside the unit — its whole-placement checkpoint
-    // (the answer branch places it whole when y >= h + closure reserve)
-    const checkpoint = consumed + b.h + closureAhead(blocks, k);
-    if (checkpoint > need) need = checkpoint;
-    consumed += b.h;
+    const a = blocks[k];
+    if (a.run || a.kind !== "answer") break;
+    const cpAns = consumed + a.h + closureAhead(blocks, k);
+    if (cpAns > need) need = cpAns;
+    consumed += a.h;
     k++;
+  }
+
+  // D11 — the first subpart rides the parent: the intro must never dangle
+  // alone at a page bottom, so the unit extends into the FIRST child's own
+  // unit. The child's later siblings are their own units and may lawfully
+  // open the next page when the space remaining runs out (real-paper Q18:
+  // (a)+(b)(i) close page 20; (b)(ii) opens page 21).
+  if (k < blocks.length) {
+    const child = blocks[k];
+    if (child.run && child.run.startsWith(R + "-")) {
+      const childNeed = partUnitNeed(blocks, k);
+      if (childNeed != null) {
+        const cpChild = consumed + childNeed;
+        if (cpChild > need) need = cpChild;
+      }
+    }
   }
   return need;
 }

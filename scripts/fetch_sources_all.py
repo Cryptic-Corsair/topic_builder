@@ -209,6 +209,24 @@ def stage_one(job):
     cands = candidates_for(unit, sess, kind)
     if not cands:
         return (key, kind, "FAIL", "no index candidates")
+    # PASS 1 — when the manifest records the original bytes, hunt for an
+    # EXACT sha match across every candidate before accepting anything
+    # else. Pearson's CDN serves more than one revision under the same
+    # exam-materials name family (2021-jun ms: msc_20210517 vs
+    # rms_20210604 are different revisions with DIFFERENT vector
+    # geometry — the wrong one parses with different fraction crops),
+    # and the discovery order does not rank revisions, so a first-hit
+    # content-accept could silently swap the staged revision.
+    if want_sha:
+        for u in cands[:10]:
+            data = fetch(u)
+            if data is None:
+                continue
+            if hashlib.sha256(data).hexdigest() == want_sha:
+                dest.mkdir(parents=True, exist_ok=True)
+                (dest / fname).write_bytes(data)
+                return (key, kind, "sha-OK",
+                        f"{len(data)}B sha==manifest ← {u.rsplit('/', 1)[-1]}")
     for u in cands[:10]:
         data = fetch(u)
         if data is None:

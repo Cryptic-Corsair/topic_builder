@@ -14,14 +14,16 @@
   "number": 1,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Kinematics",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "vector quantity classification (displacement)",
+  "subtopic": "Vectors & scalars",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following is a vector quantity?"
@@ -106,12 +108,14 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "easy",
+  "difficultyNote": "kilowatt-hour energy unit equivalence",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Which of the following is equivalent to 1 kilowatt-hour?"
@@ -196,12 +200,14 @@
   "totalMarks": 1,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "easy",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "applicability of Stokes' law to a sphere in a fluid",
+  "subtopic": "Viscosity & Stokes' law",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "Stokes’ law can be used to determine the frictional force on an object moving through a fluid.",
@@ -287,14 +293,16 @@
   "number": 4,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Forces & Newton's laws",
+  "topic": "Work, energy & power",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Forces",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Work, Energy & Power",
   "difficulty": "easy",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "efficiency of a ramp: useful work mgΔh over work done Fd",
+  "subtopic": "Power & efficiency",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "A force of 90 N is used to push a box along a ramp of length 10 m, up to a platform.",
@@ -389,12 +397,14 @@
   "totalMarks": 1,
   "topic": "Forces & Newton's laws",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Forces",
   "difficulty": "easy",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "Newton's third law action-reaction pairs",
+  "subtopic": "Newton's laws",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "According to Newton’s third law, when two objects interact they exert forces on",
@@ -481,14 +491,16 @@
   "number": 6,
   "type": "mcq",
   "totalMarks": 1,
-  "topic": "Mechanics (general)",
+  "topic": "Kinematics",
   "topicMachine": "Mechanics (general)",
-  "topicSource": "machine",
-  "specArea": "Mechanics (general)",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Motion",
   "difficulty": "easy",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "vertical throw: acceleration = g at launch and at maximum height",
+  "subtopic": "Free fall & measuring g",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -565,12 +577,14 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "easy",
+  "difficultyNote": "strain = extension / original length = 2 mm / 500 mm",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "One end of a 50 cm length of wire is attached to a support. A load is attached to the free",
@@ -659,12 +673,14 @@
   "totalMarks": 1,
   "topic": "Work, energy & power",
   "topicMachine": "Work, energy & power",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Work, Energy & Power",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "easy",
+  "difficultyNote": "Egrav-time graph for a dropped, bounced and caught ball",
+  "subtopic": "Work & energy transfer",
+  "kinds": [
+   "graph"
+  ],
   "stem": {
    "lines": [
     "A ball is dropped, bounces once and is then caught.",
@@ -747,12 +763,14 @@
   "totalMarks": 1,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "easy",
+  "difficultyNote": "correct application of stiffness constant vs Young modulus",
+  "subtopic": "Material properties & deformation",
+  "kinds": [
+   "recall"
+  ],
   "stem": {
    "lines": [
     "The stiffness constant and the Young modulus are terms used in physics.",
@@ -834,12 +852,14 @@
   "totalMarks": 1,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
-  "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "easy",
+  "difficultyNote": "equal balance readings (50.00 g): density ratio from volume scale (1.5x)^3",
+  "subtopic": "Upthrust, flotation & density",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "A student used a balance to measure the mass of a small cube with sides of length x.",
@@ -954,12 +974,15 @@
   "totalMarks": 3,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "easy",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "acceleration from v-t graph gradient, negative after 9 s",
+  "subtopic": "Motion graphs",
+  "kinds": [
+   "graph",
+   "explain"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1084,12 +1107,15 @@
   "totalMarks": 7,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "light-gate timing of a falling rod; graphical method for g",
+  "subtopic": "Free fall & measuring g",
+  "kinds": [
+   "explain",
+   "graph"
+  ],
   "stem": {
    "lines": [
     "A student carries out an experiment to determine a value for g, the acceleration of free",
@@ -1293,14 +1319,17 @@
   "number": 13,
   "type": "written",
   "totalMarks": 7,
-  "topic": "Forces & Newton's laws",
+  "topic": "Moments & equilibrium",
   "topicMachine": "Forces & Newton's laws",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Forces",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Moments",
   "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "shelf on two brackets: moments balance, effect of moving bracket B",
+  "subtopic": "Principle of moments",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "Two brackets, A and B, support a shelf of length 1.2 m. Bracket A is positioned 0.15 m",
@@ -1474,12 +1503,14 @@
   "totalMarks": 6,
   "topic": "Materials — fluids",
   "topicMachine": "Materials — fluids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Fluids",
   "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "egg freshness by flotation; QWC starred explanation",
+  "subtopic": "Upthrust, flotation & density",
+  "kinds": [
+   "explain"
+  ],
   "stem": {
    "lines": [],
    "paraBreaks": [],
@@ -1665,12 +1696,15 @@
   "totalMarks": 8,
   "topic": "Momentum",
   "topicMachine": "Momentum",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Momentum",
   "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "collision of identical spheres: scaled vector diagram + momentum conservation",
+  "subtopic": "Conservation of momentum",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "P and Q are identical spheres. Sphere P moves along a smooth horizontal surface and",
@@ -1890,12 +1924,14 @@
   "totalMarks": 11,
   "topic": "Kinematics",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Mechanics — Motion",
   "difficulty": "medium",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "Mars probe descent: average deceleration, free fall from 3.7 km",
+  "subtopic": "Equations of motion",
+  "kinds": [
+   "calculation"
+  ],
   "stem": {
    "lines": [
     "In 2016, the European Space Agency sent the Schiaparelli probe to Mars.",
@@ -2253,12 +2289,15 @@
   "totalMarks": 10,
   "topic": "Materials — solids",
   "topicMachine": "Materials — solids",
-  "topicSource": "machine",
+  "topicSource": "verified",
   "specArea": "Materials — Solid materials",
-  "difficulty": "hard",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficulty": "medium",
+  "difficultyNote": "concrete drying: Young modulus increase, energy before fracture",
+  "subtopic": "Stress, strain & Young modulus",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "When concrete is first made it has a high moisture content. As the concrete dries its",
@@ -2503,14 +2542,17 @@
   "number": 18,
   "type": "written",
   "totalMarks": 18,
-  "topic": "Kinematics",
+  "topic": "Forces & Newton's laws",
   "topicMachine": "Kinematics",
-  "topicSource": "machine",
-  "specArea": "Mechanics — Motion",
+  "topicSource": "verified",
+  "specArea": "Mechanics — Forces",
   "difficulty": "hard",
-  "difficultyNote": "",
-  "subtopic": "",
-  "kinds": [],
+  "difficultyNote": "luge: acceleration down incline, mass-independence, terminal velocity, braking",
+  "subtopic": "Drag & terminal velocity",
+  "kinds": [
+   "calculation",
+   "explain"
+  ],
   "stem": {
    "lines": [
     "The luge is an event at the Winter Olympics. An athlete lies on a small sledge and races",

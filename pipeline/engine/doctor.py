@@ -117,10 +117,17 @@ def main():
         if p["key"] in seen_paper_keys:
             err(f"{where}: duplicate paper key '{p['key']}'")
         seen_paper_keys.add(p["key"])
-        dim = (p["subject"], p["unit"])
+        # Papers are unique per subject+unit+spec. 'spec' (optional) marks
+        # the qualification specification a paper belongs to ('2013' legacy
+        # WPH01 vs '2018' WPH11 are BOTH Physics Unit 1 by design — the
+        # user-facing unit is the same, the exam spec is not). Unmarked
+        # papers share one implicit spec, so a true double registration of
+        # the same unit still fails here.
+        dim = (p["subject"], p["unit"], p.get("spec", ""))
         if dim in seen_paper_dims:
             err(f"{where}: subject '{p['subject']}' unit {p['unit']} "
-                "already used by another paper (papers must be unique per subject+unit)")
+                f"spec '{p.get('spec', '(default)')}' already used by "
+                "another paper (papers must be unique per subject+unit+spec)")
         seen_paper_dims.add(dim)
         subjects.add(p["subject"])
 
