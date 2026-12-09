@@ -1039,7 +1039,7 @@
   {
    "check": "Q16_figure_order",
    "ok": true,
-   "detail": "[(16, 80.0), (16, 377.0)]"
+   "detail": "[(16, 77.0), (16, 374.0)]"
   },
   {
    "check": "Q16_figure_file",
@@ -1049,12 +1049,12 @@
   {
    "check": "Q16_figure_sha",
    "ok": true,
-   "detail": "Q16_f13.png stored=9f1ede06fb5c actual=9f1ede06fb5c"
+   "detail": "Q16_f13.png stored=27b8dacca8e6 actual=27b8dacca8e6"
   },
   {
    "check": "Q16_figure_ink",
    "ok": true,
-   "detail": "Q16_f13.png ink=0.0757"
+   "detail": "Q16_f13.png ink=0.0740"
   },
   {
    "check": "Q16_figure_file",
@@ -1064,22 +1064,22 @@
   {
    "check": "Q16_figure_sha",
    "ok": true,
-   "detail": "Q16_f14.png stored=e241ca054933 actual=e241ca054933"
+   "detail": "Q16_f14.png stored=95a8c6adfc67 actual=95a8c6adfc67"
   },
   {
    "check": "Q16_figure_ink",
    "ok": true,
-   "detail": "Q16_f14.png ink=0.0764"
+   "detail": "Q16_f14.png ink=0.0639"
   },
   {
    "check": "Q16_figure_containment",
    "ok": true,
-   "detail": "rect=[50.0, 80.0, 540.0, 294.0] []"
+   "detail": "rect=[47.0, 77.0, 543.0, 316.7] []"
   },
   {
    "check": "Q16_figure_containment",
    "ok": true,
-   "detail": "rect=[114.7, 377.0, 480.8, 528.2] []"
+   "detail": "rect=[111.7, 374.0, 483.8, 556.9] []"
   },
   {
    "check": "Q16_figure_anchors",
@@ -1255,6 +1255,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1266,5 +1271,8 @@
   "Q15: topic drift machine=Work, energy & power verified=Atomic spectra & energy levels",
   "Q18: topic drift machine=Resistance & components verified=Circuits, emf & internal resistance"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 4 action(s) — see build log"
+ ]
 }

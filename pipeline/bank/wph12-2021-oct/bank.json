@@ -519,6 +519,7 @@
     "Which of the following expressions represents the speed of the waves on the string?"
    ],
    "paraBreaks": [
+    3,
     5
    ],
    "figures": [
@@ -535,6 +536,11 @@
      "afterLine": 1,
      "sha256": "7942537cdf3897ffb699520bcb80285d70000a96f7bb5e8ea6513a07722f7628"
     }
+   ],
+   "keepLines": [
+    1,
+    2,
+    4
    ]
   },
   "options": [],
@@ -1398,7 +1404,10 @@
        1,
        2
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       3
+      ]
      },
      {
       "label": "ii",
@@ -1817,7 +1826,10 @@
       "paraBreaks": [
        1
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       2
+      ]
      },
      {
       "label": "ii",
@@ -2672,6 +2684,10 @@
     "subparts": [],
     "msLabels": [
      "18(a)"
+    ],
+    "keepLines": [
+     2,
+     3
     ]
    },
    {

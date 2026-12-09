@@ -1047,7 +1047,8 @@
      "phone through 90°."
     ],
     "paraBreaks": [
-     1
+     1,
+     4
     ],
     "figures": [],
     "subparts": [],
@@ -1645,6 +1646,9 @@
     "subparts": [],
     "msLabels": [
      "14(d)"
+    ],
+    "keepLines": [
+     5
     ]
    }
   ],
@@ -1973,6 +1977,9 @@
     "subparts": [],
     "msLabels": [
      "15(a)"
+    ],
+    "keepLines": [
+     5
     ]
    },
    {
@@ -2016,7 +2023,6 @@
     "lines": [
      "The student determined the frequency and wavelength of sound waves produced in",
      "different pipes and plotted the graph shown.",
-     "frequency",
      "Determine a value for the speed of sound.",
      "Speed of sound ="
     ],
@@ -2026,14 +2032,14 @@
       "path": "/home/z/my-project/pipeline/bank/wph12-2024-jun/figures/Q15_f25.png",
       "page": 16,
       "rect": [
-       103.0,
-       99.5,
-       398.8,
-       293.6
+       100.0,
+       96.5,
+       401.8,
+       306.0
       ],
       "position": "before",
       "afterLine": 2,
-      "sha256": "53503f602e01f6f9b60cddd8faddc53a3414d1411fa4151e74584cec2b02424c"
+      "sha256": "06a6d52d1f974b1c26dc7b5fa9162e578e4dec2dcb1e80c962947a862f6ea692"
      }
     ],
     "subparts": [],
@@ -2799,7 +2805,11 @@
        "Determine the percentage of photons that are detected by the sensor.",
        "Percentage of photons detected ="
       ],
-      "paraBreaks": [],
+      "paraBreaks": [
+       1,
+       3,
+       5
+      ],
       "figures": [
        {
         "path": "/home/z/my-project/pipeline/bank/wph12-2024-jun/figures/Q18_f30.png",

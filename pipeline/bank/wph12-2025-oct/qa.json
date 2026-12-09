@@ -1335,6 +1335,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [

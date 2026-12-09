@@ -1104,7 +1104,7 @@
   {
    "check": "Q15_figure_order",
    "ok": true,
-   "detail": "[(14, 86.1), (14, 331.6), (15, 137.2), (16, 99.5), (17, 99.2)]"
+   "detail": "[(14, 86.1), (14, 331.6), (15, 137.2), (16, 96.5), (17, 99.2)]"
   },
   {
    "check": "Q15_figure_file",
@@ -1159,12 +1159,12 @@
   {
    "check": "Q15_figure_sha",
    "ok": true,
-   "detail": "Q15_f25.png stored=53503f602e01 actual=53503f602e01"
+   "detail": "Q15_f25.png stored=06a6d52d1f97 actual=06a6d52d1f97"
   },
   {
    "check": "Q15_figure_ink",
    "ok": true,
-   "detail": "Q15_f25.png ink=0.0846"
+   "detail": "Q15_f25.png ink=0.0782"
   },
   {
    "check": "Q15_figure_file",
@@ -1199,7 +1199,7 @@
   {
    "check": "Q15_figure_containment",
    "ok": true,
-   "detail": "rect=[103.0, 99.5, 398.8, 293.6] []"
+   "detail": "rect=[100.0, 96.5, 401.8, 306.0] []"
   },
   {
    "check": "Q15_figure_containment",
@@ -1465,6 +1465,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1479,5 +1484,8 @@
   "Q14: topic drift machine=Circuits, emf & internal resistance verified=Resistance & components",
   "Q15: topic drift machine=Wave properties verified=Superposition & standing waves"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 2 action(s) — see build log"
+ ]
 }

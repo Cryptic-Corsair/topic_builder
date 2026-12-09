@@ -30,6 +30,8 @@ from typing import List
 
 import fitz
 
+from engine import flow
+
 _HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = "/home/z/my-project/pipeline/sources"
 
@@ -316,6 +318,11 @@ def run_session(key: str, records: List[dict], doc, reg: dict) -> dict:
     # ---- paragraph rhythm: stored paraBreaks must equal the source geometry
     pl = _para_breaks_issues(records, doc, qp_path)
     check("para_breaks_match", not pl, f"{pl[:4]}")
+
+    # ---- D12 flow metadata: keepLines / centeredLines / tables must equal
+    # the source-derived flow derivation (same engine as the build pass)
+    fl = _flow_metadata_issues(records, doc, qp_path)
+    check("flow_metadata_match", not fl, f"{fl[:4]}")
     return qa
 
 
@@ -609,6 +616,16 @@ def _derive_record_breaks(rec, rows_by_page, sync=False):
         for sp in p["subparts"]:
             if sp["lines"]:
                 groups.append((sp, f"subpart {p['label']}/{sp['label']}"))
+    # question-wide column wrap edge (data-line/equation shortness refers to
+    # it — same rule as the build pass's flow derivation)
+    colright = 0.0
+    matched_all = {}
+    for container, label in groups:
+        mrows = [find_row(l) for l in container["lines"]]
+        matched_all[id(container)] = mrows
+        for m in mrows:
+            if m is not None:
+                colright = max(colright, flow.text_x1(m[1]))
     for container, label in groups:
         lines = container["lines"]
         stored = container.get("paraBreaks")
@@ -616,31 +633,77 @@ def _derive_record_breaks(rec, rows_by_page, sync=False):
             if sync:
                 container["paraBreaks"] = []
             continue
-        expected = []
-        prev = find_row(lines[0])
-        for i in range(1, len(lines)):
-            cur = find_row(lines[i])
-            if prev is None or cur is None:
-                prev = cur
-                continue
-            (pa, ra), (pb, rb) = prev, cur
-            if pa == pb:
-                gap = rb.y0 - ra.y0
-                if 20 <= gap <= 28:
-                    band = fitz.Rect(min(ra.x0, rb.x0), ra.y1,
-                                     max(ra.x1, rb.x1), rb.y0)
-                    fig_between = any(
-                        p == pa and not (fr & band).is_empty
-                        and (fr & band).get_area() > 2
-                        for p, fr in fig_rects)
-                    if not fig_between:
-                        expected.append(i)
-            prev = cur
+        mrows = matched_all[id(container)]
+        # D12: the SINGLE shared derivation (rhythm window + display-equation
+        # air) — the exact same function the build pass stores, so this gate
+        # can never disagree with the bank (2022-oct Q12(b)(ii) lesson)
+        expected, _keep, _cent = flow.derive_container_flow(
+            lines, mrows, fig_rects, colright)
         if sync:
             container["paraBreaks"] = expected
         elif sorted(stored or []) != expected:
             issues.append(f"Q{rec['number']} {label}: "
                           f"stored={sorted(stored or [])} expected={expected}")
+    return issues
+
+
+def _flow_metadata_issues(records: List[dict], doc, qp_path: str) -> List[str]:
+    """D12: the stored flow metadata (keepLines / centeredLines / paraBreaks /
+    tables / figure anchors) must equal a FRESH derivation on the stored
+    lines with the stored (post-extension) figure rects.  The derivation is
+    read-only (the build pass's own section-6 computation), so this can
+    never disagree with the bank; drops/rect extensions are validated
+    separately by text_coverage (absorbed rows must lie inside the final
+    figure rects)."""
+    from engine.flow import (RowMatcher, derive_container_flow, text_x1,
+                             build_rows_by_page)
+    issues = []
+    rows_by_page = build_rows_by_page(doc)
+    for rec in records:
+        figs_flat = _figs(rec)
+        fig_rects = [(f["page"] - 1, fitz.Rect(f["rect"])) for f in figs_flat
+                     if f.get("page")]
+        span = rec.get("provenance", {}).get("qpPages") or []
+        pages = (sorted(set(range(span[0] - 1, span[-1]))) if span
+                 else sorted({p for p, _ in fig_rects}))
+        matcher = RowMatcher(rows_by_page, pages)
+        fresh = []
+        colright = 0.0
+        for _name, cont in _containers(rec):
+            mrows = [matcher.find(l) for l in (cont.get("lines") or [])]
+            fresh.append((cont, mrows))
+            for m in mrows:
+                if m is not None:
+                    colright = max(colright, text_x1(m[1]))
+        for cont, mrows in fresh:
+            lines = cont.get("lines") or []
+            if not lines:
+                continue
+            exp_breaks, exp_keep, exp_center = derive_container_flow(
+                lines, mrows, fig_rects, colright)
+            if sorted(cont.get("paraBreaks") or []) != exp_breaks:
+                issues.append(f"Q{rec['number']} paraBreaks drift")
+            if sorted(cont.get("keepLines") or []) != exp_keep:
+                issues.append(f"Q{rec['number']} keepLines drift")
+            if sorted(cont.get("centeredLines") or []) != exp_center:
+                issues.append(f"Q{rec['number']} centeredLines drift")
+            # tables: structural validity (row derivation needs the
+            # absorbed rows, which are no longer in `lines`)
+            for t in (cont.get("tables") or []):
+                al = t.get("afterLine")
+                if not (0 <= al <= len(lines)) or not t.get("rows") \
+                        or not t.get("rowPitch"):
+                    issues.append(f"Q{rec['number']} table structure")
+                for row in t.get("rows", []):
+                    for c in row:
+                        if not c.get("text") or c.get("x") is None:
+                            issues.append(f"Q{rec['number']} table cell")
+            # figure anchors stay inside the container's line space
+            n = len(lines)
+            for f in (cont.get("figures") or []):
+                al = f.get("afterLine")
+                if al is not None and not (0 <= al <= n):
+                    issues.append(f"Q{rec['number']} anchor out of range")
     return issues
 
 
@@ -679,6 +742,17 @@ def _text_coverage(key: str, records: List[dict], qp_path: str) -> dict:
                         + [x for s in p["subparts"] for x in s["lines"]]]
                      + [o["text"] for o in rec["options"]]):
             used.add(_norm(line))
+        # borderless property tables print as positioned cells — their
+        # source rows (pipe-joined by the row builder) count as covered
+        for cont in [rec["stem"]] + rec["parts"] + \
+                [s for p in rec["parts"] for s in p.get("subparts", [])]:
+            for t in (cont.get("tables") or []):
+                for row in t["rows"]:
+                    texts = [c["text"] for c in row]
+                    used.add(_norm(" | ".join(texts)))
+                    used.add(_norm(" ".join(texts)))
+                    for c in row:
+                        used.add(_norm(c["text"]))
         # photo credits are printed from figure DATA (under the image), so
         # they count as covered text
         for f in _figs(rec):

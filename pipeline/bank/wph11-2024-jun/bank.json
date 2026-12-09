@@ -1218,6 +1218,9 @@
     "subparts": [],
     "msLabels": [
      "12(a)"
+    ],
+    "keepLines": [
+     2
     ]
    },
    {
@@ -1560,6 +1563,9 @@
     "subparts": [],
     "msLabels": [
      "14(b)"
+    ],
+    "keepLines": [
+     7
     ]
    },
    {
@@ -1703,9 +1709,7 @@
     "moves off in the same direction as ball A.",
     "The mass of each ball is 0.165 kg.",
     "The initial velocity of ball A is 0.739 m s^{–1}. After the collision, the velocity of ball B is",
-    "0.691 m s^{–1}, as shown.",
-    "Before collision",
-    "After collision"
+    "0.691 m s^{–1}, as shown."
    ],
    "paraBreaks": [
     2,
@@ -1716,14 +1720,14 @@
      "path": "/home/z/my-project/pipeline/bank/wph11-2024-jun/figures/Q15_f11.png",
      "page": 14,
      "rect": [
-      131.8,
-      195.6,
-      463.5,
-      248.0
+      125.8,
+      158.0,
+      469.5,
+      310.6
      ],
      "position": "before",
-     "afterLine": 6,
-     "sha256": "962ed52167ccb769dbc2a406de04e4775c6d356505e519de4b0a59afcbff251f"
+     "afterLine": 5,
+     "sha256": "260a7bc2f5cc2a24b307ecd4ce486f5076979619e6e5587731765ad8502e602f"
     }
    ]
   },
@@ -1989,6 +1993,10 @@
     "subparts": [],
     "msLabels": [
      "16(b)"
+    ],
+    "keepLines": [
+     3,
+     4
     ]
    }
   ],
@@ -2393,7 +2401,8 @@
     ],
     "paraBreaks": [
      1,
-     2
+     2,
+     5
     ],
     "figures": [
      {
@@ -2413,6 +2422,10 @@
     "subparts": [],
     "msLabels": [
      "18(a)"
+    ],
+    "keepLines": [
+     3,
+     4
     ]
    },
    {

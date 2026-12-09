@@ -1279,13 +1279,11 @@
     "An ‘escape lane’ can stop cars or trucks safely if the brakes stop working when moving",
     "downhill.",
     "The photograph shows an escape lane.",
-    "(Source: adapted from © Presse03)",
     "The escape lane is made of sand and is horizontal, as shown below. The resistive force",
     "of the sand on a vehicle reduces the kinetic energy of the vehicle."
    ],
    "paraBreaks": [
-    2,
-    4
+    2
    ],
    "figures": [
     {
@@ -1334,7 +1332,8 @@
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "0e81c4311468e1b4d19cad406e81537513f489deddf30ce7efc1df50ddf275cd"
+      "sha256": "0e81c4311468e1b4d19cad406e81537513f489deddf30ce7efc1df50ddf275cd",
+      "credit": "(Source: adapted from © Presse03)"
      }
     ],
     "subparts": [],
@@ -1917,6 +1916,9 @@
     "subparts": [],
     "msLabels": [
      "16(b)"
+    ],
+    "keepLines": [
+     6
     ]
    }
   ],
@@ -2066,8 +2068,7 @@
     "qwc": false,
     "lines": [
      "The original length of the sample was 36.8 m.",
-     "Calculate the strain in the sample when the length of the sample increased to 38.1 m.",
-     "Strain ="
+     "Calculate the strain in the sample when the length of the sample increased to 38.1 m."
     ],
     "paraBreaks": [
      1
@@ -2105,14 +2106,14 @@
         "path": "/home/z/my-project/pipeline/bank/wph11-2025-jan/figures/Q17_f17.png",
         "page": 20,
         "rect": [
-         59.8,
-         335.8,
-         453.2,
-         613.2
+         56.8,
+         281.8,
+         555.0,
+         616.2
         ],
         "position": "before",
         "afterLine": 0,
-        "sha256": "c15ff21cc6e7eea77da03b678163fba6a172ddbc4fe678369fa28d8a5e8c9602"
+        "sha256": "40e039248207429f79c351e49191a49404c4bfb92c17bf6a3267e341f1b6c8ec"
        }
       ]
      },
@@ -2296,7 +2297,9 @@
      "Magnitude of resultant force =",
      "Angle of resultant force to horizontal ="
     ],
-    "paraBreaks": [],
+    "paraBreaks": [
+     5
+    ],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph11-2025-jan/figures/Q18_f18.png",
@@ -2778,7 +2781,12 @@
        1,
        2
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       3,
+       4,
+       5
+      ]
      },
      {
       "label": "ii",

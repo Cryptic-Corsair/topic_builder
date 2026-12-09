@@ -1667,29 +1667,27 @@
      "A student wanted to estimate the maximum diameter of the firework after exploding.",
      "The student estimated:",
      "• the time taken between seeing the firework explode and hearing the firework",
-     "explode",
      "• the angle ׋ from the top to the bottom of the firework",
      "Describe how the student could determine the maximum diameter of the exploded",
      "firework using the estimated data."
     ],
     "paraBreaks": [
      1,
-     2,
-     4
+     2
     ],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph11-2019-jun/figures/Q14_f18.png",
       "page": 13,
       "rect": [
-       87.3,
-       181.8,
-       503.7,
-       384.4
+       84.3,
+       119.0,
+       506.7,
+       387.4
       ],
       "position": "before",
-      "afterLine": 5,
-      "sha256": "941ff0a0aca5ccee34edb0fd4987afdbdb66fcb984dc7f733a482afd268e02da"
+      "afterLine": 4,
+      "sha256": "c0ea2b94fe61c6412bd05ee6d15f732ac2f27a932832fd7e1e6dc24465f4cad4"
      }
     ],
     "subparts": [],
@@ -1882,7 +1880,9 @@
     ],
     "paraBreaks": [
      2,
-     4
+     4,
+     6,
+     7
     ],
     "figures": [
      {
@@ -1902,6 +1902,12 @@
     "subparts": [],
     "msLabels": [
      "15(a)"
+    ],
+    "keepLines": [
+     5
+    ],
+    "centeredLines": [
+     6
     ]
    },
    {
@@ -2089,7 +2095,8 @@
      "Young modulus of copper ="
     ],
     "paraBreaks": [
-     3
+     3,
+     5
     ],
     "figures": [
      {
@@ -2109,6 +2116,12 @@
     "subparts": [],
     "msLabels": [
      "16(b)"
+    ],
+    "keepLines": [
+     4
+    ],
+    "centeredLines": [
+     5
     ]
    },
    {
@@ -2352,7 +2365,8 @@
      "The maximum strain in the rope is 9.0%."
     ],
     "paraBreaks": [
-     2
+     2,
+     5
     ],
     "figures": [
      {
@@ -2383,7 +2397,10 @@
       "paraBreaks": [
        2
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       3
+      ]
      },
      {
       "label": "ii",
@@ -2680,7 +2697,14 @@
        4,
        5
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       6,
+       7
+      ],
+      "centeredLines": [
+       2
+      ]
      }
     ],
     "msLabels": [

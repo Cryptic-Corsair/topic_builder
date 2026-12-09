@@ -1095,9 +1095,16 @@
        "Velocity of asteroids ="
       ],
       "paraBreaks": [
-       1
+       1,
+       3
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       2
+      ],
+      "centeredLines": [
+       3
+      ]
      }
     ],
     "msLabels": [
@@ -1298,6 +1305,9 @@
     "subparts": [],
     "msLabels": [
      "12(b)"
+    ],
+    "keepLines": [
+     3
     ]
    },
    {
@@ -1919,7 +1929,10 @@
       "paraBreaks": [
        2
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       3
+      ]
      }
     ],
     "msLabels": [
@@ -2417,6 +2430,9 @@
     "msLabels": [
      "17(b)(i)",
      "17(b)(ii)"
+    ],
+    "keepLines": [
+     2
     ]
    },
    {
@@ -2646,7 +2662,9 @@
      "Horizontal component =",
      "Vertical component ="
     ],
-    "paraBreaks": [],
+    "paraBreaks": [
+     3
+    ],
     "figures": [],
     "subparts": [],
     "msLabels": [

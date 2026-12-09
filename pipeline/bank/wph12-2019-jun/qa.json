@@ -1260,6 +1260,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1276,5 +1281,8 @@
   "Q16: topic drift machine=Diffraction & polarisation verified=Atomic spectra & energy levels",
   "Q17: topic drift machine=Kinematics verified=Superposition & standing waves"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 5 action(s) — see build log"
+ ]
 }

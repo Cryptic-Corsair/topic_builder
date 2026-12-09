@@ -1009,7 +1009,7 @@
   {
    "check": "Q14_figure_order",
    "ok": true,
-   "detail": "[(14, 177.2)]"
+   "detail": "[(14, 174.2)]"
   },
   {
    "check": "Q14_figure_file",
@@ -1019,17 +1019,17 @@
   {
    "check": "Q14_figure_sha",
    "ok": true,
-   "detail": "Q14_f17.png stored=1d9c5fb7074f actual=1d9c5fb7074f"
+   "detail": "Q14_f17.png stored=c8ac4cbf4feb actual=c8ac4cbf4feb"
   },
   {
    "check": "Q14_figure_ink",
    "ok": true,
-   "detail": "Q14_f17.png ink=0.0422"
+   "detail": "Q14_f17.png ink=0.0363"
   },
   {
    "check": "Q14_figure_containment",
    "ok": true,
-   "detail": "rect=[197.5, 177.2, 396.0, 223.6] []"
+   "detail": "rect=[194.5, 174.2, 399.0, 226.6] []"
   },
   {
    "check": "Q14_figure_anchors",
@@ -1074,7 +1074,7 @@
   {
    "check": "Q15_figure_order",
    "ok": true,
-   "detail": "[(16, 101.3), (17, 332.4)]"
+   "detail": "[(16, 101.3), (17, 262.2)]"
   },
   {
    "check": "Q15_figure_file",
@@ -1099,12 +1099,12 @@
   {
    "check": "Q15_figure_sha",
    "ok": true,
-   "detail": "Q15_f19.png stored=d43baa9838dc actual=d43baa9838dc"
+   "detail": "Q15_f19.png stored=818f53b04d4b actual=818f53b04d4b"
   },
   {
    "check": "Q15_figure_ink",
    "ok": true,
-   "detail": "Q15_f19.png ink=0.0391"
+   "detail": "Q15_f19.png ink=0.0260"
   },
   {
    "check": "Q15_figure_containment",
@@ -1114,7 +1114,7 @@
   {
    "check": "Q15_figure_containment",
    "ok": true,
-   "detail": "rect=[206.1, 332.4, 389.2, 462.5] []"
+   "detail": "rect=[203.1, 262.2, 555.0, 465.5] []"
   },
   {
    "check": "Q15_figure_anchors",
@@ -1370,6 +1370,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1381,5 +1386,8 @@
   "Q16: topic drift machine=Wave properties verified=Superposition & standing waves",
   "uncovered row: p23: hf = o/ + _{2} mv2/max"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 5 action(s) — see build log"
+ ]
 }

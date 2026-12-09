@@ -338,10 +338,28 @@ export function BlockContent({ b }: { b: Block }) {
             ...PP_SERIF, fontSize: `${b.size}pt`, lineHeight: `${b.lh}pt`,
             fontStyle: b.font === "serifItalic" ? "italic" : "normal",
             paddingTop: `${b.paraPad ?? 0}pt`, minHeight: `${b.lh}pt`, width: "100%",
+            textAlign: b.centered ? "center" : undefined,
             transform: `translateY(${-baselineOffset(b.lh, b.size)}pt)`,
           }}
         >
           <Runs words={b.words} />
+        </div>
+      );
+    case "cells":
+      // D12: borderless two-column property rows — each cell at the source
+      // paper's own x position, 12pt serif on the measured row pitch; cells
+      // carry ^{sup} markers so they render through the Runs pipeline
+      return (
+        <div style={{ ...PP_SERIF, fontSize: "12pt", width: "100%" }}>
+          {b.table.rows.map((row, ri) => (
+            <div key={ri} style={{ position: "relative", height: `${b.table.rowPitch || 18}pt`, lineHeight: `${b.table.rowPitch || 18}pt` }}>
+              {row.map((cell, ci) => (
+                <span key={ci} style={{ position: "absolute", left: `${cell.x - b.x}pt`, top: `${baselineZero(BODY)}pt`, lineHeight: 0, whiteSpace: "pre" }}>
+                  <Runs words={optsWords(cell.text)} />
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       );
     case "fig":

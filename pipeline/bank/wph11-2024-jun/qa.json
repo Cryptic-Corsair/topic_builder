@@ -934,7 +934,7 @@
   {
    "check": "Q15_figure_order",
    "ok": true,
-   "detail": "[(14, 195.6), (14, 324.1)]"
+   "detail": "[(14, 158.0), (14, 324.1)]"
   },
   {
    "check": "Q15_figure_file",
@@ -944,12 +944,12 @@
   {
    "check": "Q15_figure_sha",
    "ok": true,
-   "detail": "Q15_f11.png stored=962ed52167cc actual=962ed52167cc"
+   "detail": "Q15_f11.png stored=260a7bc2f5cc actual=260a7bc2f5cc"
   },
   {
    "check": "Q15_figure_ink",
    "ok": true,
-   "detail": "Q15_f11.png ink=0.0358"
+   "detail": "Q15_f11.png ink=0.0212"
   },
   {
    "check": "Q15_figure_file",
@@ -969,7 +969,7 @@
   {
    "check": "Q15_figure_containment",
    "ok": true,
-   "detail": "rect=[131.8, 195.6, 463.5, 248.0] []"
+   "detail": "rect=[125.8, 158.0, 469.5, 310.6] []"
   },
   {
    "check": "Q15_figure_containment",
@@ -1360,6 +1360,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1369,5 +1374,8 @@
   "Q10: topic drift machine=Kinematics verified=Forces & Newton's laws",
   "Q15: topic drift machine=Forces & Newton's laws verified=Momentum"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 4 action(s) — see build log"
+ ]
 }

@@ -844,7 +844,14 @@
     2,
     4
    ],
-   "figures": []
+   "figures": [],
+   "keepLines": [
+    3
+   ],
+   "centeredLines": [
+    2,
+    3
+   ]
   },
   "options": [
    {
@@ -1658,7 +1665,9 @@
      "Determine the refractive index of the water in the cup.",
      "Refractive index of water="
     ],
-    "paraBreaks": [],
+    "paraBreaks": [
+     3
+    ],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2021-jan/figures/Q15_f12.png",
@@ -1690,6 +1699,9 @@
     "subparts": [],
     "msLabels": [
      "15(b)"
+    ],
+    "centeredLines": [
+     3
     ]
    }
   ],
@@ -2183,6 +2195,9 @@
         "afterLine": 0,
         "sha256": "f130d0e0dc611e0ff1f9db661669079145cc7bc7f4188464a05607c52a9ad8d3"
        }
+      ],
+      "centeredLines": [
+       1
       ]
      },
      {
@@ -2200,9 +2215,16 @@
       "paraBreaks": [
        1,
        3,
-       4
+       4,
+       5
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       2
+      ],
+      "centeredLines": [
+       5
+      ]
      },
      {
       "label": "iii",
@@ -2436,7 +2458,8 @@
        "Resistivity of nichrome ="
       ],
       "paraBreaks": [
-       1
+       1,
+       2
       ],
       "figures": [
        {
@@ -2452,6 +2475,9 @@
         "afterLine": 0,
         "sha256": "45abe9d323454d01919db45cb35876bc3289127bef5c560a88685f2f6a854f2a"
        }
+      ],
+      "centeredLines": [
+       2
       ]
      },
      {
@@ -2935,6 +2961,10 @@
         "afterLine": 1,
         "sha256": "1ba9612361ad62a38e2140a74cb6e8d631ae62408273d3f170a742189cf041a2"
        }
+      ],
+      "keepLines": [
+       3,
+       4
       ]
      },
      {
@@ -2988,12 +3018,16 @@
     ],
     "paraBreaks": [
      2,
-     4
+     4,
+     5
     ],
     "figures": [],
     "subparts": [],
     "msLabels": [
      "21(b)"
+    ],
+    "centeredLines": [
+     5
     ]
    }
   ],

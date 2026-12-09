@@ -919,7 +919,7 @@
   {
    "check": "Q14_figure_order",
    "ok": true,
-   "detail": "[(13, 110.0), (13, 478.5), (14, 96.3), (14, 265.2), (15, 103.2), (15, 437.7)]"
+   "detail": "[(13, 110.0), (13, 478.5), (14, 96.3), (14, 262.2), (15, 100.2), (15, 431.7)]"
   },
   {
    "check": "Q14_figure_file",
@@ -974,12 +974,12 @@
   {
    "check": "Q14_figure_sha",
    "ok": true,
-   "detail": "Q14_f16.png stored=cd800603f935 actual=cd800603f935"
+   "detail": "Q14_f16.png stored=c4c2ebbc4c0f actual=c4c2ebbc4c0f"
   },
   {
    "check": "Q14_figure_ink",
    "ok": true,
-   "detail": "Q14_f16.png ink=0.0361"
+   "detail": "Q14_f16.png ink=0.0350"
   },
   {
    "check": "Q14_figure_file",
@@ -989,12 +989,12 @@
   {
    "check": "Q14_figure_sha",
    "ok": true,
-   "detail": "Q14_f17.png stored=0d596fb0a754 actual=0d596fb0a754"
+   "detail": "Q14_f17.png stored=06bd83ce8e16 actual=06bd83ce8e16"
   },
   {
    "check": "Q14_figure_ink",
    "ok": true,
-   "detail": "Q14_f17.png ink=0.0311"
+   "detail": "Q14_f17.png ink=0.0362"
   },
   {
    "check": "Q14_figure_file",
@@ -1004,12 +1004,12 @@
   {
    "check": "Q14_figure_sha",
    "ok": true,
-   "detail": "Q14_f18.png stored=74c5b78e0010 actual=74c5b78e0010"
+   "detail": "Q14_f18.png stored=d7df08aca906 actual=d7df08aca906"
   },
   {
    "check": "Q14_figure_ink",
    "ok": true,
-   "detail": "Q14_f18.png ink=0.0325"
+   "detail": "Q14_f18.png ink=0.0288"
   },
   {
    "check": "Q14_figure_containment",
@@ -1029,17 +1029,17 @@
   {
    "check": "Q14_figure_containment",
    "ok": true,
-   "detail": "rect=[191.4, 265.2, 403.6, 332.3] []"
+   "detail": "rect=[188.4, 262.2, 406.6, 360.8] []"
   },
   {
    "check": "Q14_figure_containment",
    "ok": true,
-   "detail": "rect=[191.4, 103.2, 403.6, 170.3] []"
+   "detail": "rect=[188.4, 100.2, 406.6, 195.9] []"
   },
   {
    "check": "Q14_figure_containment",
    "ok": true,
-   "detail": "rect=[75.9, 437.7, 519.1, 504.8] []"
+   "detail": "rect=[69.9, 431.7, 525.1, 536.2] []"
   },
   {
    "check": "Q14_figure_anchors",
@@ -1234,7 +1234,7 @@
   {
    "check": "Q17_figure_order",
    "ok": true,
-   "detail": "[(20, 86.9), (20, 355.2), (21, 346.6), (22, 103.2), (23, 116.4)]"
+   "detail": "[(20, 86.9), (20, 355.2), (21, 346.6), (22, 103.2), (23, 113.4)]"
   },
   {
    "check": "Q17_figure_file",
@@ -1304,12 +1304,12 @@
   {
    "check": "Q17_figure_sha",
    "ok": true,
-   "detail": "Q17_f26.png stored=e3374a829792 actual=e3374a829792"
+   "detail": "Q17_f26.png stored=699fc093ffb7 actual=699fc093ffb7"
   },
   {
    "check": "Q17_figure_ink",
    "ok": true,
-   "detail": "Q17_f26.png ink=0.0071"
+   "detail": "Q17_f26.png ink=0.0077"
   },
   {
    "check": "Q17_figure_containment",
@@ -1334,7 +1334,7 @@
   {
    "check": "Q17_figure_containment",
    "ok": true,
-   "detail": "rect=[93.8, 116.4, 496.4, 337.5] []"
+   "detail": "rect=[90.8, 113.4, 499.4, 362.8] []"
   },
   {
    "check": "Q17_figure_anchors",
@@ -1380,6 +1380,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1387,5 +1392,8 @@
   "Q11: topic drift machine=Mechanics (general) verified=Materials — solids",
   "Q12: topic drift machine=Kinematics verified=Work, energy & power"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 10 action(s) — see build log"
+ ]
 }

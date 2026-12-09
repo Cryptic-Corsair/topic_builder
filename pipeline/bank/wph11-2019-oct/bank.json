@@ -1255,6 +1255,10 @@
     "subparts": [],
     "msLabels": [
      "12(b)"
+    ],
+    "keepLines": [
+     4,
+     5
     ]
    }
   ],
@@ -1376,8 +1380,7 @@
     "Distances are marked out along the land in front of where the golfer stands, to measure",
     "the distance travelled by the ball.",
     "Two levels are available. If the lower level is used, the ball lands at the same height from",
-    "which it was hit. If the higher level is used, this enables the ball to be hit further.",
-    "Source: www.golfnews.co.uk"
+    "which it was hit. If the higher level is used, this enables the ball to be hit further."
    ],
    "paraBreaks": [
     3
@@ -2079,7 +2082,12 @@
        1,
        2
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       3,
+       4,
+       5
+      ]
      }
     ],
     "msLabels": [
@@ -2388,8 +2396,7 @@
      "embedded in the concrete.",
      "An external tensile force is applied to the steel rods. Concrete is poured into a mould",
      "around the rods. Once the concrete has set the external force is removed from the",
-     "steel rods, placing the concrete in compression.",
-     "Source: www.designingbuildings.co.uk"
+     "steel rods, placing the concrete in compression."
     ],
     "paraBreaks": [
      2
@@ -2605,27 +2612,22 @@
   ],
   "stem": {
    "lines": [
-    "The velocity-time graph for a car for the first part of a journey is shown.",
-    "24",
-    "^{–1} 14",
-    "velocity / m s 10"
+    "The velocity-time graph for a car for the first part of a journey is shown."
    ],
-   "paraBreaks": [
-    1
-   ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/wph11-2019-oct/figures/Q17_f24.png",
      "page": 24,
      "rect": [
-      74.6,
-      91.2,
-      506.5,
-      478.4
+      48.7,
+      75.9,
+      515.5,
+      487.4
      ],
      "position": "before",
-     "afterLine": 2,
-     "sha256": "55898d09571a5a763f6f112c5da3cd8dcaaf0f6540f0c008265f844ac2beee34"
+     "afterLine": 1,
+     "sha256": "44f4175a7203eac445dca16defb5fdd19c5b35980c1e2c6fb8d763da5f83ef68"
     }
    ]
   },
@@ -2676,8 +2678,14 @@
        "Comment on the magnitude of F when the car is in higher gears, assuming P",
        "remains constant."
       ],
-      "paraBreaks": [],
-      "figures": []
+      "paraBreaks": [
+       2,
+       3
+      ],
+      "figures": [],
+      "centeredLines": [
+       2
+      ]
      }
     ],
     "msLabels": [
@@ -2723,6 +2731,9 @@
         "afterLine": 0,
         "sha256": "b1c18ac985c7b8a8d10a59a152d2eb98e4b797248ef7a9427cb2aa93259926a4"
        }
+      ],
+      "keepLines": [
+       3
       ]
      },
      {

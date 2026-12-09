@@ -59,6 +59,7 @@ ARTIFACT_PREFIXES = [
     "Other names", "Time:", "WPH11/", "Morning", "Afternoon",
     "Reading", "Writing", "Sources:", "EVERY EFFORT", "acknowledged",
     "Copyright", "Question paper", "centres", "authorised",
+    "Section A begins on the next page", "Section B begins on the next page",
 ]
 
 
@@ -734,24 +735,14 @@ def _options_zone_rect(doc, zone: List[Row], full_width: bool = False,
 def _is_para_gap(a: Row, b: Row, figures: List[dict]) -> bool:
     """Edexcel sets question text 14pt line-to-line but 24pt baseline-to-
     baseline between sentence groups (measured bimodal across all five
-    source sessions: 303 hits at 14pt, 323 at 24pt). A 20-28pt gap on the
-    same page, with no figure occupying the band between the rows, marks a
-    paragraph break before b."""
-    if a.page != b.page:
-        return False
-    gap = b.y0 - a.y0
-    if not (20 <= gap <= 28):
-        return False
-    band = fitz.Rect(min(a.x0, b.x0), a.y1, max(a.x1, b.x1), b.y0)
-    if not band.is_empty and band.height > 0:
-        for f in figures:
-            if f.get("page", 0) - 1 != a.page:
-                continue
-            fr = fitz.Rect(f["rect"])
-            inter = fr & band
-            if not inter.is_empty and inter.get_area() > 2:
-                return False  # a figure already separates these rows
-    return True
+    source sessions: 303 hits at 14pt, 323 at 24pt). Real breaks drift to
+    19.5-31.5pt across sessions (28.2/28.4/30.1/30.3/30.9/31.2 all verified
+    real breaks — the historic 20-28 window silently fused sentences), so
+    the single shared window (engine.flow, D12) marks a paragraph break
+    before b. A figure occupying the band between the rows suppresses it."""
+    from engine.flow import is_para_gap
+    frs = [(f.get("page", 0) - 1, fitz.Rect(f["rect"])) for f in figures]
+    return is_para_gap((a.page, a), (b.page, b), frs)
 
 
 def _para_breaks_from_rows(rows: List[Row], figures: List[dict]) -> List[int]:

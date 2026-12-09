@@ -144,7 +144,7 @@ export async function POST(req: NextRequest) {
     const mode: "qp" | "ms" = body.mode === "ms" ? "ms" : "qp";
     const org = cleanParam(body.org, 80);
     const wm = cleanParam(body.wm, 60);
-    return await buildResponse(ids, mode, false, false, org, wm, body.settings, req.nextUrl.origin);
+    return await buildResponse(ids, mode, false, body.fresh === true, org, wm, body.settings, req.nextUrl.origin);
   } catch (e: any) {
     console.error("export error:", e);
     return NextResponse.json({ error: e?.message ?? "export failed" }, { status: 500 });

@@ -1604,7 +1604,9 @@
        "e.m.f. =",
        "Internal resistance ="
       ],
-      "paraBreaks": [],
+      "paraBreaks": [
+       2
+      ],
       "figures": [
        {
         "path": "/home/z/my-project/pipeline/bank/wph12-2024-jan/figures/Q14_f15.png",
@@ -2074,6 +2076,9 @@
     "subparts": [],
     "msLabels": [
      "16(a)"
+    ],
+    "keepLines": [
+     3
     ]
    },
    {

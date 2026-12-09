@@ -1224,7 +1224,7 @@
   {
    "check": "Q17_figure_order",
    "ok": true,
-   "detail": "[(18, 85.8), (18, 488.7), (20, 111.1)]"
+   "detail": "[(18, 82.8), (18, 485.7), (20, 111.1)]"
   },
   {
    "check": "Q17_figure_file",
@@ -1234,12 +1234,12 @@
   {
    "check": "Q17_figure_sha",
    "ok": true,
-   "detail": "Q17_f21.png stored=e8b8c0c94e58 actual=e8b8c0c94e58"
+   "detail": "Q17_f21.png stored=9e0d6bbde79a actual=9e0d6bbde79a"
   },
   {
    "check": "Q17_figure_ink",
    "ok": true,
-   "detail": "Q17_f21.png ink=0.6281"
+   "detail": "Q17_f21.png ink=0.5544"
   },
   {
    "check": "Q17_figure_file",
@@ -1249,12 +1249,12 @@
   {
    "check": "Q17_figure_sha",
    "ok": true,
-   "detail": "Q17_f22.png stored=b104103b3204 actual=b104103b3204"
+   "detail": "Q17_f22.png stored=342553f1b69f actual=342553f1b69f"
   },
   {
    "check": "Q17_figure_ink",
    "ok": true,
-   "detail": "Q17_f22.png ink=0.9858"
+   "detail": "Q17_f22.png ink=0.8150"
   },
   {
    "check": "Q17_figure_file",
@@ -1274,12 +1274,12 @@
   {
    "check": "Q17_figure_containment",
    "ok": true,
-   "detail": "rect=[80.4, 85.8, 510.2, 368.5] []"
+   "detail": "rect=[77.4, 82.8, 513.2, 399.0] []"
   },
   {
    "check": "Q17_figure_containment",
    "ok": true,
-   "detail": "rect=[178.7, 488.7, 416.6, 673.0] []"
+   "detail": "rect=[175.7, 485.7, 419.6, 704.3] []"
   },
   {
    "check": "Q17_figure_containment",
@@ -1395,6 +1395,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1406,5 +1411,8 @@
   "Q17: topic drift machine=Kinematics verified=Wave properties",
   "Q18: topic drift machine=Resistance & components verified=Circuits, emf & internal resistance"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 5 action(s) — see build log"
+ ]
 }

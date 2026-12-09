@@ -405,7 +405,9 @@
     "ground",
     "The greatest change in gravitational potential energy is seen in sphere(s)"
    ],
-   "paraBreaks": [],
+   "paraBreaks": [
+    3
+   ],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/wph01-2018-jun/figures/Q5_f2.png",
@@ -725,7 +727,8 @@
     "Which pair of forces are equal in magnitude according to Newton’s first law?"
    ],
    "paraBreaks": [
-    1
+    1,
+    4
    ],
    "figures": [
     {
@@ -1099,6 +1102,11 @@
     "subparts": [],
     "msLabels": [
      "11(a)"
+    ],
+    "keepLines": [
+     1,
+     2,
+     3
     ]
    },
    {
@@ -1261,6 +1269,10 @@
     "subparts": [],
     "msLabels": [
      "12"
+    ],
+    "keepLines": [
+     4,
+     5
     ]
    }
   ],
@@ -2373,8 +2385,7 @@
       "marks": 1,
       "qwc": false,
       "lines": [
-       "Sketch the graph that you would expect the student to obtain.",
-       "Extension"
+       "Sketch the graph that you would expect the student to obtain."
       ],
       "paraBreaks": [],
       "figures": [
@@ -2382,14 +2393,14 @@
         "path": "/home/z/my-project/pipeline/bank/wph01-2018-jun/figures/Q17_f19.png",
         "page": 16,
         "rect": [
-         207.4,
-         617.0,
-         380.4,
-         742.0
+         204.4,
+         614.0,
+         383.4,
+         769.2
         ],
         "position": "before",
         "afterLine": 1,
-        "sha256": "c4ab1c50bd1dcdfe3afd839aa806da54e9d10035214656dbe42328c71632c78e"
+        "sha256": "0e2d2b3774bf1e9b4cd215896ee3d31f10b05bfa67a4cf82d7b2b292d5a432e0"
        }
       ]
      },
@@ -2631,6 +2642,7 @@
      "where 4 is the volume of blood passing a point per second and ȡ is the density of the blood."
     ],
     "paraBreaks": [
+     3,
      5
     ],
     "figures": [
@@ -2794,6 +2806,13 @@
      "18(b)(i)",
      "18(b)(ii)",
      "18(b)(iii)"
+    ],
+    "keepLines": [
+     4
+    ],
+    "centeredLines": [
+     3,
+     4
     ]
    }
   ],
@@ -3010,7 +3029,12 @@
        "Initial acceleration ="
       ],
       "paraBreaks": [],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       1,
+       2,
+       3
+      ]
      },
      {
       "label": "ii",
@@ -3063,6 +3087,10 @@
     "subparts": [],
     "msLabels": [
      "19(b)"
+    ],
+    "keepLines": [
+     6,
+     7
     ]
    },
    {

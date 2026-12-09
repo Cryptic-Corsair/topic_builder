@@ -1034,7 +1034,7 @@
   {
    "check": "Q15_figure_order",
    "ok": true,
-   "detail": "[(12, 154.0)]"
+   "detail": "[(12, 151.0)]"
   },
   {
    "check": "Q15_figure_file",
@@ -1044,17 +1044,17 @@
   {
    "check": "Q15_figure_sha",
    "ok": true,
-   "detail": "Q15_f18.png stored=f2711fd37284 actual=f2711fd37284"
+   "detail": "Q15_f18.png stored=88c037ef6923 actual=88c037ef6923"
   },
   {
    "check": "Q15_figure_ink",
    "ok": true,
-   "detail": "Q15_f18.png ink=0.1260"
+   "detail": "Q15_f18.png ink=0.1028"
   },
   {
    "check": "Q15_figure_containment",
    "ok": true,
-   "detail": "rect=[157.2, 154.0, 428.0, 345.3] []"
+   "detail": "rect=[154.2, 151.0, 431.0, 377.2] []"
   },
   {
    "check": "Q15_figure_anchors",
@@ -1420,6 +1420,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1437,5 +1442,8 @@
   "Q18: topic drift machine=Wave properties verified=Superposition & standing waves",
   "Q19: topic drift machine=Work, energy & power verified=Photon model & photoelectricity"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 2 action(s) — see build log"
+ ]
 }

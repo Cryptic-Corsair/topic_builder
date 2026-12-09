@@ -16,6 +16,7 @@ import {
 import { sanitize, scrubStem, tokenizeBold, tokenizeWithBoxes, isLabelLine, type Run } from "@/lib/paper-text";
 import { joinParagraphs } from "@/lib/paragraphs";
 import type { AnsLabel, Block } from "./paper-blocks";
+import type { StemTable } from "@/lib/types";
 
 /* the vector-grid figure (scaled-drawing lattice) redrawn as hairlines */
 interface GridSpec { x0: number; w: number; h: number; pitch: number; border: number; major: number; majorEvery: number; minor: number }
@@ -59,10 +60,28 @@ const MARKS_LINE_RE = /^\*?\(\d+\)$/;
 const dropMarksLines = (lines: string[]): string[] =>
   lines.filter((l) => !MARKS_LINE_RE.test(l.trim()));
 
-function paraBlock(text: string, x: number, w: number, opts: Partial<{ paraPad: number }> = {}): Block {
+function paraBlock(text: string, x: number, w: number, opts: Partial<{ paraPad: number; centered?: boolean }> = {}): Block {
   return {
     kind: "para", words: tokenizeBold(text, false), x, w,
     size: BODY, lh: 14, font: "serif", paraPad: opts.paraPad ?? 0,
+    centered: opts.centered ?? false,
+  };
+}
+
+/** D12: a borderless property table absorbed out of the text flow — one
+ *  positioned cell row per source line, static height rows*pitch. */
+function tableBlock(t: StemTable): Block {
+  return { kind: "cells", table: t, x: 60.9, h: t.rows.length * (t.rowPitch || 18) };
+}
+
+/** D12: display equations print CENTRED on their own paragraph — spanning
+ *  the answer band (DOT_X0..DOT_X1) so the centre lands on the page axis
+ *  exactly like the real booklet's centred rows. */
+function eqBlock(text: string, opts: Partial<{ paraPad: number }> = {}): Block {
+  return {
+    kind: "para", words: tokenizeBold(text, false),
+    x: DOT_X0, w: DOT_X1 - DOT_X0,
+    size: BODY, lh: 14, font: "serif", paraPad: opts.paraPad ?? 0, centered: true,
   };
 }
 
@@ -100,13 +119,20 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
   });
 
   /* paragraph reflow: join the source's visual lines back into true
-   * paragraphs (paraBreaks rhythm + figure-anchor splits) so our own column
-   * re-wraps them — sentences break at word boundaries, never in short
-   * ragged fragments left over from the source column's width */
+   * paragraphs (paraBreaks rhythm + figure-anchor splits + D12 keepLines
+   * own-lines) so our own column re-wraps them — sentences break at word
+   * boundaries, never in short ragged fragments left over from the source
+   * column's width. centeredLines mark display equations (own centred
+   * paragraph); tables are borderless cell rows absorbed out of the flow. */
   const figBreaks = figs
     .filter((f) => f.afterLine != null && f.afterLine > 0 && f.afterLine < body.length && !leading.includes(f))
     .map((f) => f.afterLine as number);
-  const paras = joinParagraphs(body, (part as Part).paraBreaks, figBreaks);
+  const paras = joinParagraphs(body, (part as Part).paraBreaks, figBreaks,
+    (part as Part).keepLines ?? [], (part as Part).centeredLines ?? []);
+  const tables: StemTable[] = (part as Part).tables ?? [];
+  const leadingTables = tables.filter((t) => t.afterLine === 0);
+  const trailingTables = tables.filter((t) => t.afterLine >= body.length);
+  const anchoredTables = (i: number) => tables.filter((t) => t.afterLine === i);
 
   // answer-area figures ("Sketch on the axes below", "Complete the free-body
   // diagram") ARE the part's answer space: the real booklet prints them after
@@ -122,6 +148,7 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
       const b = figBlock(f, figW, maxFigH);
       if (b) blocks.push({ ...b, run: unitId });
     }
+    for (const t of leadingTables) blocks.push({ ...tableBlock(t), run: unitId });
     const firstW = Math.max(40, TEXT_RIGHT - textX);
     blocks.push({
       kind: "partFirst", label, labelX, qwcMark: qwcHere, words: tokenizeBold(paras[0]?.text ?? "", false), x: textX, w: firstW,
@@ -130,19 +157,30 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
     for (let p = 1; p < paras.length; p++) {
       const para = paras[p];
       for (const f of anchored(para.idx[0])) { const b = figBlock(f, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
-      blocks.push({ ...paraBlock(para.text, textX, TEXT_RIGHT - textX, { paraPad: para.gap ? PARA_GAP : 0 }), run: unitId });
+      for (const t of anchoredTables(para.idx[0])) blocks.push({ ...tableBlock(t), run: unitId });
+      if (para.centered) {
+        blocks.push({ ...eqBlock(para.text, { paraPad: para.gap ? PARA_GAP : 0 }), run: unitId });
+      } else {
+        blocks.push({ ...paraBlock(para.text, textX, TEXT_RIGHT - textX, { paraPad: para.gap ? PARA_GAP : 0 }), run: unitId });
+      }
     }
   } else {
     for (let p = 0; p < paras.length; p++) {
       const para = paras[p];
       for (const f of anchored(para.idx[0])) { const b = figBlock(f, figW, maxFigH); if (b) blocks.push({ ...b, run: unitId }); }
-      blocks.push({ ...paraBlock(para.text, labelX, TEXT_RIGHT - labelX, { paraPad: p > 0 && para.gap ? PARA_GAP : 0 }), run: unitId });
+      for (const t of anchoredTables(para.idx[0])) blocks.push({ ...tableBlock(t), run: unitId });
+      if (para.centered) {
+        blocks.push({ ...eqBlock(para.text, { paraPad: p > 0 && para.gap ? PARA_GAP : 0 }), run: unitId });
+      } else {
+        blocks.push({ ...paraBlock(para.text, labelX, TEXT_RIGHT - labelX, { paraPad: p > 0 && para.gap ? PARA_GAP : 0 }), run: unitId });
+      }
     }
   }
   for (const f of flowTrailing) {
     const b = figBlock(f, figW, maxFigH);
     if (b) blocks.push({ ...b, run: unitId });
   }
+  for (const t of trailingTables) blocks.push({ ...tableBlock(t), run: unitId });
 
   if (marks > 0 && !hasSubs) {
     if (label) blocks.push({ kind: "marks", n: marks, h: 14, run: unitId });
@@ -194,6 +232,9 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
   let stemLines = dropMarksLines((q.stem?.lines ?? []).map((l) => scrubStem(sanitize(l))));
   let stemFigs: Figure[] = q.stem?.figures ?? [];
   let paraBreaks: number[] = q.stem?.paraBreaks ?? [];
+  let keepLines: number[] = q.stem?.keepLines ?? [];
+  let centeredLines: number[] = q.stem?.centeredLines ?? [];
+  let stemTables: StemTable[] = q.stem?.tables ?? [];
 
   // C4: empty stem + single unlabeled part → the part text becomes the stem
   const first = q.parts[0];
@@ -213,6 +254,9 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
     mergedMarks = first.marks ?? 0;
     stemFigs = [...stemFigs, ...((first as Part).figures ?? [])];
     paraBreaks = (first as Part).paraBreaks ?? [];
+    keepLines = (first as Part).keepLines ?? [];
+    centeredLines = (first as Part).centeredLines ?? [];
+    stemTables = (first as Part).tables ?? [];
   }
 
   /* QWC asterisk: the cutter left the gutter marker ("*15") riding the first
@@ -233,14 +277,17 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
 
   /* stem paragraph reflow — same model as planPart: join the source's
    * visual lines into true paragraphs (paraBreaks rhythm, figure-anchor
-   * splits) so the stem re-wraps at OUR column instead of breaking where
-   * the source column happened to end (pdf.ts twin) */
+   * splits, D12 keepLines own-lines) so the stem re-wraps at OUR column
+   * instead of breaking where the source column happened to end (pdf.ts
+   * twin); centeredLines mark display equations */
   const stemParas = joinParagraphs(
     stemLines,
     paraBreaks,
     stemFigs
       .filter((f) => f.afterLine != null && f.afterLine > 0 && f.afterLine < stemLines.length)
       .map((f) => f.afterLine as number),
+    keepLines,
+    centeredLines,
   );
   const stemWords = tokenizeBold(stemParas[0]?.text ?? "", false);
   const atomic = q.type === "mcq" || merge;
@@ -271,13 +318,22 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
       stemFigs
         .filter((f) => f.afterLine != null && f.afterLine > ctxStart && f.afterLine < qLineIdx)
         .map((f) => (f.afterLine as number) - ctxStart),
+      keepLines.filter((k) => k > ctxStart && k < qLineIdx).map((k) => k - ctxStart),
+      centeredLines.filter((c) => c > ctxStart && c < qLineIdx).map((c) => c - ctxStart),
     );
     for (const para of ctxParas) {
       for (const f of stemFigs.filter((ff) => ff.afterLine === para.idx[0] + ctxStart)) {
         const b = figBlock(f, figW, 430);
         if (b) blocks.push({ ...b, glueNext: true });
       }
-      blocks.push(paraBlock(para.text, NUM_X, CONTEXT_RIGHT - NUM_X, { paraPad: para.gap ? PARA_GAP : 0 }));
+      for (const t of stemTables.filter((tt) => tt.afterLine === para.idx[0] + ctxStart)) {
+        blocks.push({ ...tableBlock(t), glueNext: true });
+      }
+      if (para.centered) {
+        blocks.push({ ...eqBlock(para.text, { paraPad: para.gap ? PARA_GAP : 0 }) });
+      } else {
+        blocks.push(paraBlock(para.text, NUM_X, CONTEXT_RIGHT - NUM_X, { paraPad: para.gap ? PARA_GAP : 0 }));
+      }
     }
     for (const f of stemFigs.filter((ff) => ff.afterLine === qLineIdx)) {
       const b = figBlock(f, figW, 430);
@@ -309,7 +365,14 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
         const b = figBlock(f, figW, 430);
         if (b) blocks.push({ ...b, glueNext: !atomic });
       }
-      blocks.push(paraBlock(para.text, stemWrap, TEXT_RIGHT - stemWrap, { paraPad: para.gap ? PARA_GAP : 0 }));
+      for (const t of stemTables.filter((tt) => tt.afterLine === para.idx[0])) {
+        blocks.push({ ...tableBlock(t), glueNext: !atomic });
+      }
+      if (para.centered) {
+        blocks.push({ ...eqBlock(para.text, { paraPad: para.gap ? PARA_GAP : 0 }), glueNext: !atomic });
+      } else {
+        blocks.push(paraBlock(para.text, stemWrap, TEXT_RIGHT - stemWrap, { paraPad: para.gap ? PARA_GAP : 0 }));
+      }
     }
     // figures anchored exactly one past the body are TRAILING: their anchor
     // line was either a stripped tail label (2024-oct Q11's scaled-drawing
@@ -324,6 +387,11 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
           const b = figBlock(f, figW, 430);
           if (b) blocks.push({ ...b, glueNext: !atomic });
         }
+      }
+      // D12: trailing property tables — the table sits after the stem's
+      // last line (e.g. 'The properties of the nylon rope are:')
+      for (const t of stemTables.filter((tt) => tt.afterLine >= stemLines.length)) {
+        blocks.push({ ...tableBlock(t), glueNext: !atomic });
       }
     }
     // merged unlabeled questions print the right-set '(N)' marks line after

@@ -1225,6 +1225,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1233,5 +1238,8 @@
   "Q15: topic drift machine=Moments & equilibrium verified=Forces & Newton's laws",
   "Q17: topic drift machine=Forces & Newton's laws verified=Materials — solids"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 10 action(s) — see build log"
+ ]
 }

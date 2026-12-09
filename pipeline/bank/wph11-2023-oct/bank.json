@@ -1035,6 +1035,9 @@
     "subparts": [],
     "msLabels": [
      "11(a)"
+    ],
+    "keepLines": [
+     3
     ]
    },
    {
@@ -2109,6 +2112,11 @@
         "afterLine": 0,
         "sha256": "fa72ee23e6d93a3b3e0c91666803cd6bd1942512fbe72ea2deb6b962fa2db0a9"
        }
+      ],
+      "keepLines": [
+       3,
+       4,
+       5
       ]
      },
      {
@@ -2369,7 +2377,10 @@
        1,
        2
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       3
+      ]
      },
      {
       "label": "ii",

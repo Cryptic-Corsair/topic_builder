@@ -1204,7 +1204,7 @@
   {
    "check": "Q17_figure_order",
    "ok": true,
-   "detail": "[(20, 154.6), (20, 328.0)]"
+   "detail": "[(20, 154.6), (20, 325.0)]"
   },
   {
    "check": "Q17_figure_file",
@@ -1229,12 +1229,12 @@
   {
    "check": "Q17_figure_sha",
    "ok": true,
-   "detail": "Q17_f21.png stored=12fa70d3f08d actual=12fa70d3f08d"
+   "detail": "Q17_f21.png stored=c216e3fd489b actual=c216e3fd489b"
   },
   {
    "check": "Q17_figure_ink",
    "ok": true,
-   "detail": "Q17_f21.png ink=0.1215"
+   "detail": "Q17_f21.png ink=0.0987"
   },
   {
    "check": "Q17_figure_containment",
@@ -1244,7 +1244,7 @@
   {
    "check": "Q17_figure_containment",
    "ok": true,
-   "detail": "rect=[79.4, 328.0, 508.6, 533.9] []"
+   "detail": "rect=[76.4, 325.0, 511.6, 550.0] []"
   },
   {
    "check": "Q17_figure_anchors",
@@ -1395,6 +1395,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1404,5 +1409,8 @@
   "Q13: topic drift machine=Forces & Newton's laws verified=Moments & equilibrium",
   "Q18: topic drift machine=Kinematics verified=Forces & Newton's laws"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 3 action(s) — see build log"
+ ]
 }

@@ -734,7 +734,10 @@
     "Which of the following combinations of original length and diameter would produce the",
     "greatest extension for a given load?"
    ],
-   "paraBreaks": [],
+   "paraBreaks": [
+    1,
+    4
+   ],
    "figures": []
   },
   "options": [],
@@ -1284,6 +1287,10 @@
     "subparts": [],
     "msLabels": [
      "12(a)"
+    ],
+    "keepLines": [
+     5,
+     6
     ]
    },
    {
@@ -1745,12 +1752,9 @@
       "lines": [
        "The path of the ball when viewed from above is shown in Figure 2. Any effects",
        "of the air have been ignored.",
-       "Figure 2",
        "Explain the shape of this path."
       ],
-      "paraBreaks": [
-       3
-      ],
+      "paraBreaks": [],
       "figures": [
        {
         "path": "/home/z/my-project/pipeline/bank/wph01-2018-jan/figures/Q14_f15.png",
@@ -1769,14 +1773,14 @@
         "path": "/home/z/my-project/pipeline/bank/wph01-2018-jan/figures/Q14_f16.png",
         "page": 14,
         "rect": [
-         191.4,
-         265.2,
-         403.6,
-         332.3
+         188.4,
+         262.2,
+         406.6,
+         360.8
         ],
         "position": "before",
         "afterLine": 2,
-        "sha256": "cd800603f935afbd39665c8ca9ce1aef02e48cc6d590bee691fdeb5fbfd68ba2"
+        "sha256": "c4c2ebbc4c0f3aac8fa20d95ef9920b71ff0ae91a0b0ba54934c13b93b21e33e"
        }
       ]
      },
@@ -1787,37 +1791,34 @@
       "lines": [
        "The path of the ball when viewed from the side is shown in Figure 3. The effect",
        "of air resistance has been ignored.",
-       "Figure 3",
        "Explain the shape of this path."
       ],
-      "paraBreaks": [
-       3
-      ],
+      "paraBreaks": [],
       "figures": [
        {
         "path": "/home/z/my-project/pipeline/bank/wph01-2018-jan/figures/Q14_f17.png",
         "page": 15,
         "rect": [
-         191.4,
-         103.2,
-         403.6,
-         170.3
+         188.4,
+         100.2,
+         406.6,
+         195.9
         ],
         "position": "before",
         "afterLine": 2,
-        "sha256": "0d596fb0a7549f2c730299b1cf52b7b29c69d8458f0edc36ba903c47b90e961c"
+        "sha256": "06bd83ce8e1644f9c462acb3cee16d8a26aac5cd7191b45867d9926308bd094b"
        },
        {
         "path": "/home/z/my-project/pipeline/bank/wph01-2018-jan/figures/Q14_f18.png",
         "page": 15,
         "rect": [
-         75.9,
-         437.7,
-         519.1,
-         504.8
+         69.9,
+         431.7,
+         525.1,
+         536.2
         ],
         "position": "after",
-        "sha256": "74c5b78e001097e4053944d9a7de6305328754a9c602c33e62d3de599c11a781"
+        "sha256": "d7df08aca906ebc421ecfa653e3ef21d60cfc2844b603b6433dcd010a462ca7b"
        }
       ]
      },
@@ -1827,8 +1828,7 @@
       "qwc": false,
       "lines": [
        "Figures 2 and 3 are shown again below. Add to these figures the path of the ball",
-       "if the effect of air resistance is not ignored.",
-       "Figure 2 | Figure 3"
+       "if the effect of air resistance is not ignored."
       ],
       "paraBreaks": [],
       "figures": []
@@ -2093,9 +2093,17 @@
        "Mass of gunpowder ="
       ],
       "paraBreaks": [
-       2
+       2,
+       6
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       4,
+       5
+      ],
+      "centeredLines": [
+       6
+      ]
      }
     ],
     "msLabels": [
@@ -2304,11 +2312,16 @@
      "weight of mass on spring = 0.88 N",
      "spring constant of spring = 18 N m^{–1}"
     ],
-    "paraBreaks": [],
+    "paraBreaks": [
+     1
+    ],
     "figures": [],
     "subparts": [],
     "msLabels": [
      "16(a)"
+    ],
+    "keepLines": [
+     2
     ]
    },
    {
@@ -2375,7 +2388,14 @@
        "y ="
       ],
       "paraBreaks": [],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
      }
     ],
     "msLabels": [
@@ -2642,8 +2662,14 @@
        "angle of F_{1} to the vertical = 10",
        "Magnitude of F1 ="
       ],
-      "paraBreaks": [],
-      "figures": []
+      "paraBreaks": [
+       1
+      ],
+      "figures": [],
+      "keepLines": [
+       2,
+       3
+      ]
      }
     ],
     "msLabels": [
@@ -2736,8 +2762,7 @@
       "qwc": false,
       "lines": [
        "Use data from the table to sketch the stress-strain graph for the aluminium alloy.",
-       "Scales are not required, but you should mark significant values on the axes.",
-       "Strain"
+       "Scales are not required, but you should mark significant values on the axes."
       ],
       "paraBreaks": [],
       "figures": [
@@ -2745,14 +2770,14 @@
         "path": "/home/z/my-project/pipeline/bank/wph01-2018-jan/figures/Q17_f26.png",
         "page": 23,
         "rect": [
-         93.8,
-         116.4,
-         496.4,
-         337.5
+         90.8,
+         113.4,
+         499.4,
+         362.8
         ],
         "position": "before",
         "afterLine": 2,
-        "sha256": "e3374a829792b70eda883e63f47dc280a8ffc018ab2275ddbca82bcbfca68ee2"
+        "sha256": "699fc093ffb72f5acdaad859cb01c8a97fff9b7b97ea07b0291c0a48d12b8be4"
        }
       ]
      }

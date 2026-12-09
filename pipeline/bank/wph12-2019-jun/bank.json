@@ -1025,6 +1025,15 @@
     "subparts": [],
     "msLabels": [
      "11"
+    ],
+    "keepLines": [
+     3,
+     4
+    ],
+    "centeredLines": [
+     2,
+     3,
+     4
     ]
    }
   ],
@@ -1257,7 +1266,10 @@
     3,
     4
    ],
-   "figures": []
+   "figures": [],
+   "keepLines": [
+    5
+   ]
   },
   "options": [],
   "optionsFigure": null,
@@ -1272,12 +1284,16 @@
      "Minimum distance ="
     ],
     "paraBreaks": [
-     1
+     1,
+     2
     ],
     "figures": [],
     "subparts": [],
     "msLabels": [
      "13(a)"
+    ],
+    "centeredLines": [
+     2
     ]
    },
    {
@@ -1647,6 +1663,9 @@
         "afterLine": 0,
         "sha256": "8a560b95349c722e880f06543bcd0d5daded63b10b0bb000e0e6bcb5e6f8e73b"
        }
+      ],
+      "keepLines": [
+       3
       ]
      },
      {
@@ -2200,8 +2219,13 @@
        "Determine the speed of sound in air.",
        "Speed of sound in air ="
       ],
-      "paraBreaks": [],
-      "figures": []
+      "paraBreaks": [
+       1
+      ],
+      "figures": [],
+      "centeredLines": [
+       1
+      ]
      },
      {
       "label": "ii",

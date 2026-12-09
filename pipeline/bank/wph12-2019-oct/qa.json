@@ -1074,7 +1074,7 @@
   {
    "check": "Q17_figure_order",
    "ok": true,
-   "detail": "[(18, 115.3), (19, 100.0)]"
+   "detail": "[(18, 115.3), (19, 97.0)]"
   },
   {
    "check": "Q17_figure_file",
@@ -1099,12 +1099,12 @@
   {
    "check": "Q17_figure_sha",
    "ok": true,
-   "detail": "Q17_f15.png stored=6baa432239fd actual=6baa432239fd"
+   "detail": "Q17_f15.png stored=15d4ed5294ff actual=15d4ed5294ff"
   },
   {
    "check": "Q17_figure_ink",
    "ok": true,
-   "detail": "Q17_f15.png ink=0.1256"
+   "detail": "Q17_f15.png ink=0.1126"
   },
   {
    "check": "Q17_figure_containment",
@@ -1114,7 +1114,7 @@
   {
    "check": "Q17_figure_containment",
    "ok": true,
-   "detail": "rect=[47.9, 100.0, 542.8, 420.6] []"
+   "detail": "rect=[44.9, 97.0, 545.8, 447.2] []"
   },
   {
    "check": "Q17_figure_anchors",
@@ -1159,7 +1159,7 @@
   {
    "check": "Q18_figure_order",
    "ok": true,
-   "detail": "[(21, 99.1), (22, 115.3), (23, 308.8)]"
+   "detail": "[(21, 99.1), (22, 112.3), (23, 308.8)]"
   },
   {
    "check": "Q18_figure_file",
@@ -1184,12 +1184,12 @@
   {
    "check": "Q18_figure_sha",
    "ok": true,
-   "detail": "Q18_f17.png stored=7903e0da356f actual=7903e0da356f"
+   "detail": "Q18_f17.png stored=208a5909054b actual=208a5909054b"
   },
   {
    "check": "Q18_figure_ink",
    "ok": true,
-   "detail": "Q18_f17.png ink=0.0267"
+   "detail": "Q18_f17.png ink=0.0191"
   },
   {
    "check": "Q18_figure_file",
@@ -1214,7 +1214,7 @@
   {
    "check": "Q18_figure_containment",
    "ok": true,
-   "detail": "rect=[187.8, 115.3, 407.4, 307.3] []"
+   "detail": "rect=[76.1, 112.3, 410.4, 363.3] []"
   },
   {
    "check": "Q18_figure_containment",
@@ -1374,7 +1374,7 @@
   {
    "check": "text_coverage",
    "ok": true,
-   "detail": "99.7% (1/314 rows missing)"
+   "detail": "100.0% (0/314 rows missing)"
   },
   {
    "check": "raster_coverage",
@@ -1390,6 +1390,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1398,8 +1403,10 @@
   "Q12: topic drift machine=Wave properties verified=Photon model & photoelectricity",
   "Q13: topic drift machine=Circuits, emf & internal resistance verified=Current & charge",
   "Q15: topic drift machine=Materials — solids verified=Resistance & components",
-  "Q16: topic drift machine=Wave properties verified=Superposition & standing waves",
-  "uncovered row: p22: (i) show that tan θ_{b} = n_{a}"
+  "Q16: topic drift machine=Wave properties verified=Superposition & standing waves"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 13 action(s) — see build log"
+ ]
 }

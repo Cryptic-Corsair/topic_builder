@@ -418,7 +418,9 @@
     "respectively.",
     "Which of the following shows the relationship between v_{L}, v_{M} and v_{N}?"
    ],
-   "paraBreaks": [],
+   "paraBreaks": [
+    1
+   ],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/wph12-2022-jan/figures/Q5_f3.png",
@@ -528,7 +530,9 @@
     "respectively.",
     "Which of the following could result in a ray of light undergoing total internal reflection?"
    ],
-   "paraBreaks": [],
+   "paraBreaks": [
+    1
+   ],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/wph12-2022-jan/figures/Q5_f3.png",
@@ -1091,6 +1095,9 @@
     "subparts": [],
     "msLabels": [
      "11(b)"
+    ],
+    "keepLines": [
+     3
     ]
    },
    {
@@ -1880,8 +1887,7 @@
     "marks": null,
     "qwc": false,
     "lines": [
-     "The student plotted a graph of d against 1/f as shown.",
-     "1/f / s"
+     "The student plotted a graph of d against 1/f as shown."
     ],
     "paraBreaks": [],
     "figures": [
@@ -1889,14 +1895,14 @@
       "path": "/home/z/my-project/pipeline/bank/wph12-2022-jan/figures/Q15_f13.png",
       "page": 16,
       "rect": [
-       59.4,
-       466.0,
-       556.0,
-       656.7
+       56.4,
+       463.0,
+       555.0,
+       681.1
       ],
       "position": "before",
       "afterLine": 1,
-      "sha256": "9f9e8800de39990e1eadb23838fa4c8c9eec9e4a3be767f06ee404be7f4166e2"
+      "sha256": "7fb36b55e6f720d4c92fea433ec5a6c1e8763e18fa6c712ce665b92ac765c3d2"
      }
     ],
     "subparts": [
@@ -1912,7 +1918,10 @@
       "paraBreaks": [
        1
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       2
+      ]
      },
      {
       "label": "ii",
@@ -2157,7 +2166,11 @@
       "paraBreaks": [
        2
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       3,
+       4
+      ]
      }
     ],
     "msLabels": [

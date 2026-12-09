@@ -1184,7 +1184,7 @@
   {
    "check": "Q17_figure_order",
    "ok": true,
-   "detail": "[(16, 97.8), (16, 617.0), (17, 276.6)]"
+   "detail": "[(16, 97.8), (16, 614.0), (17, 276.6)]"
   },
   {
    "check": "Q17_figure_file",
@@ -1209,12 +1209,12 @@
   {
    "check": "Q17_figure_sha",
    "ok": true,
-   "detail": "Q17_f19.png stored=c4ab1c50bd1d actual=c4ab1c50bd1d"
+   "detail": "Q17_f19.png stored=0e2d2b3774bf actual=0e2d2b3774bf"
   },
   {
    "check": "Q17_figure_ink",
    "ok": true,
-   "detail": "Q17_f19.png ink=0.0202"
+   "detail": "Q17_f19.png ink=0.0200"
   },
   {
    "check": "Q17_figure_file",
@@ -1239,7 +1239,7 @@
   {
    "check": "Q17_figure_containment",
    "ok": true,
-   "detail": "rect=[207.4, 617.0, 380.4, 742.0] []"
+   "detail": "rect=[204.4, 614.0, 383.4, 769.2] []"
   },
   {
    "check": "Q17_figure_containment",
@@ -1580,6 +1580,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1589,5 +1594,8 @@
   "Q14: topic drift machine=Moments & equilibrium verified=Materials — solids",
   "Q18: topic drift machine=Materials — fluids verified=Work, energy & power"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 4 action(s) — see build log"
+ ]
 }

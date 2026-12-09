@@ -779,7 +779,7 @@
   {
    "check": "Q12_figure_order",
    "ok": true,
-   "detail": "[(8, 87.3), (8, 305.4)]"
+   "detail": "[(8, 87.3), (8, 270.8)]"
   },
   {
    "check": "Q12_figure_file",
@@ -804,12 +804,12 @@
   {
    "check": "Q12_figure_sha",
    "ok": true,
-   "detail": "Q12_f11.png stored=f305db626d60 actual=f305db626d60"
+   "detail": "Q12_f11.png stored=ab053d4591ec actual=ab053d4591ec"
   },
   {
    "check": "Q12_figure_ink",
    "ok": true,
-   "detail": "Q12_f11.png ink=0.1206"
+   "detail": "Q12_f11.png ink=0.1049"
   },
   {
    "check": "Q12_figure_containment",
@@ -819,7 +819,7 @@
   {
    "check": "Q12_figure_containment",
    "ok": true,
-   "detail": "rect=[62.2, 305.4, 555.5, 580.4] []"
+   "detail": "rect=[35.8, 270.8, 555.0, 586.4] []"
   },
   {
    "check": "Q12_figure_anchors",
@@ -1315,6 +1315,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1329,5 +1334,8 @@
   "Q13: topic drift machine=Diffraction & polarisation verified=Refraction & total internal reflection",
   "Q17: topic drift machine=Photon model & photoelectricity verified=Atomic spectra & energy levels"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 4 action(s) — see build log"
+ ]
 }

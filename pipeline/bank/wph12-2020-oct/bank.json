@@ -1024,6 +1024,10 @@
      "afterLine": 2,
      "sha256": "c8a85c606023f50f2f4d4eb2b5db58ede9fabab3da76b8eeb8836b38ae3aa10b"
     }
+   ],
+   "keepLines": [
+    2,
+    3
    ]
   },
   "options": [],
@@ -1702,7 +1706,10 @@
        2,
        3
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       4
+      ]
      },
      {
       "label": "ii",
@@ -2062,41 +2069,37 @@
   "stem": {
    "lines": [
     "The speed of sound in sea water varies with depth as shown in diagram A.",
-    "Diagram A",
     "Sound produced at a depth of 900 m initially travels towards the water surface. As the",
     "sound approaches a depth of 700 m it changes direction and follows the path shown to the",
-    "point P in diagram B.",
-    "Diagram B"
+    "point P in diagram B."
    ],
-   "paraBreaks": [
-    2
-   ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q16_f13.png",
      "page": 16,
      "rect": [
-      50.0,
-      80.0,
-      540.0,
-      294.0
+      47.0,
+      77.0,
+      543.0,
+      316.7
      ],
      "position": "before",
      "afterLine": 1,
-     "sha256": "9f1ede06fb5c089967529a4983c063bb3cfac5184f625dbb7721caf7325af38d"
+     "sha256": "27b8dacca8e6aec6ece3294150cdc9d621d9de9a4b03a54df15e4d521a7140ab"
     },
     {
      "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q16_f14.png",
      "page": 16,
      "rect": [
-      114.7,
-      377.0,
-      480.8,
-      528.2
+      111.7,
+      374.0,
+      483.8,
+      556.9
      ],
      "position": "before",
-     "afterLine": 5,
-     "sha256": "e241ca0549335d5869e32abff9684e4628b2c028ef9929d1fe02851126c0ee89"
+     "afterLine": 4,
+     "sha256": "95a8c6adfc67b276589cacd3b4be0372848ab551878ed51eaeb0ba2dee4dc707"
     }
    ]
   },
@@ -2399,6 +2402,9 @@
     "subparts": [],
     "msLabels": [
      "17(d)"
+    ],
+    "keepLines": [
+     3
     ]
    }
   ],

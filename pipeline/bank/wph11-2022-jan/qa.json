@@ -1345,11 +1345,19 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
   "Q4: topic drift machine=Kinematics verified=Forces & Newton's laws",
   "Q10: topic drift machine=Mechanics (general) verified=Work, energy & power"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 1 action(s) — see build log"
+ ]
 }

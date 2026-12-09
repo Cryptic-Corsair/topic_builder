@@ -1362,8 +1362,7 @@
   ],
   "stem": {
    "lines": [
-    "The photograph shows a submarine below the surface of the sea.",
-    "(Source: noraismail/Shutterstock)"
+    "The photograph shows a submarine below the surface of the sea."
    ],
    "paraBreaks": [],
    "figures": [
@@ -1408,8 +1407,13 @@
        "Calculate the upthrust exerted on the submarine by the seawater.",
        "Upthrust ="
       ],
-      "paraBreaks": [],
-      "figures": []
+      "paraBreaks": [
+       1
+      ],
+      "figures": [],
+      "centeredLines": [
+       1
+      ]
      },
      {
       "label": "ii",
@@ -1677,12 +1681,16 @@
     ],
     "paraBreaks": [
      2,
-     3
+     3,
+     4
     ],
     "figures": [],
     "subparts": [],
     "msLabels": [
      "14(b)"
+    ],
+    "centeredLines": [
+     4
     ]
    }
   ],
@@ -2079,11 +2087,21 @@
      "R1 =",
      "R2 ="
     ],
-    "paraBreaks": [],
+    "paraBreaks": [
+     2,
+     3
+    ],
     "figures": [],
     "subparts": [],
     "msLabels": [
      "16(a)"
+    ],
+    "keepLines": [
+     3
+    ],
+    "centeredLines": [
+     2,
+     3
     ]
    },
    {
@@ -2097,12 +2115,16 @@
      "Initial driving force ="
     ],
     "paraBreaks": [
-     2
+     2,
+     3
     ],
     "figures": [],
     "subparts": [],
     "msLabels": [
      "16(b)"
+    ],
+    "centeredLines": [
+     3
     ]
    },
    {
@@ -2255,10 +2277,7 @@
     "fixed pulley and the other pulley can move. The pulleys are connected by a nylon rope, as shown.",
     "The nylon rope will stretch when it is used in this way. The weight of the pulleys and",
     "the rope can be ignored, and you may assume that there is no friction in the pulleys.",
-    "The properties of the nylon rope are:",
-    "Young modulus of nylon | 2.70 GPa",
-    "overall length of rope before adding the load 6.00 m",
-    "area of cross-section | 3.00 × 10^{−4} m^{2}"
+    "The properties of the nylon rope are:"
    ],
    "paraBreaks": [
     4
@@ -2276,6 +2295,44 @@
      "position": "before",
      "afterLine": 2,
      "sha256": "e36ad8b7952b89b269c30bf2bd1207f914fe2406a2ef0af2d1242d2e68086f20"
+    }
+   ],
+   "tables": [
+    {
+     "afterLine": 5,
+     "rows": [
+      [
+       {
+        "text": "Young modulus of nylon",
+        "x": 60.9
+       },
+       {
+        "text": "2.70 GPa",
+        "x": 294.5
+       }
+      ],
+      [
+       {
+        "text": "overall length of rope before adding the load",
+        "x": 60.9
+       },
+       {
+        "text": "6.00 m",
+        "x": 294.5
+       }
+      ],
+      [
+       {
+        "text": "area of cross-section",
+        "x": 60.9
+       },
+       {
+        "text": "3.00 × 10^{−4} m^{2}",
+        "x": 294.5
+       }
+      ]
+     ],
+     "rowPitch": 18.0
     }
    ]
   },
@@ -2608,6 +2665,9 @@
     "subparts": [],
     "msLabels": [
      "18(b)"
+    ],
+    "keepLines": [
+     3
     ]
    },
    {
@@ -2619,7 +2679,10 @@
      "v = kd^{2}",
      "where k is a constant."
     ],
-    "paraBreaks": [],
+    "paraBreaks": [
+     1,
+     2
+    ],
     "figures": [],
     "subparts": [
      {
@@ -2658,17 +2721,29 @@
       ],
       "paraBreaks": [
        1,
+       2,
        3,
        4,
        5
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       2,
+       6
+      ],
+      "centeredLines": [
+       1,
+       2
+      ]
      }
     ],
     "msLabels": [
      "18(c)(i)",
      "18(c)(ii)",
      "18(c)(iii)"
+    ],
+    "centeredLines": [
+     1
     ]
    }
   ],

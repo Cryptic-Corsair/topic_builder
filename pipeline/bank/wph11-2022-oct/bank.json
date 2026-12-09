@@ -1042,6 +1042,9 @@
     "subparts": [],
     "msLabels": [
      "11(b)"
+    ],
+    "keepLines": [
+     3
     ]
    },
    {
@@ -1261,9 +1264,18 @@
        "Young modulus ="
       ],
       "paraBreaks": [
+       2,
+       4,
        6
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       3
+      ],
+      "centeredLines": [
+       2,
+       3
+      ]
      }
     ],
     "msLabels": [
@@ -1637,6 +1649,11 @@
     "subparts": [],
     "msLabels": [
      "14(a)"
+    ],
+    "keepLines": [
+     3,
+     4,
+     5
     ]
    },
    {
@@ -2053,6 +2070,11 @@
     "subparts": [],
     "msLabels": [
      "16(b)"
+    ],
+    "keepLines": [
+     7,
+     8,
+     9
     ]
    },
    {
@@ -2263,7 +2285,11 @@
       "paraBreaks": [
        1
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       2,
+       3
+      ]
      }
     ],
     "msLabels": [
@@ -2692,7 +2718,10 @@
       "paraBreaks": [
        1
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       2
+      ]
      },
      {
       "label": "ii",

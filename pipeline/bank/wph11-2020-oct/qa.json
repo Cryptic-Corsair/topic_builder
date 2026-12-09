@@ -834,7 +834,7 @@
   {
    "check": "Q13_figure_order",
    "ok": true,
-   "detail": "[(10, 101.3), (10, 339.6)]"
+   "detail": "[(10, 101.3), (10, 336.6)]"
   },
   {
    "check": "Q13_figure_file",
@@ -859,12 +859,12 @@
   {
    "check": "Q13_figure_sha",
    "ok": true,
-   "detail": "Q13_f12.png stored=79efb0de10cb actual=79efb0de10cb"
+   "detail": "Q13_f12.png stored=b08e9c6236c7 actual=b08e9c6236c7"
   },
   {
    "check": "Q13_figure_ink",
    "ok": true,
-   "detail": "Q13_f12.png ink=0.0211"
+   "detail": "Q13_f12.png ink=0.0078"
   },
   {
    "check": "Q13_figure_containment",
@@ -874,7 +874,7 @@
   {
    "check": "Q13_figure_containment",
    "ok": true,
-   "detail": "rect=[180.3, 339.6, 415.2, 567.8] []"
+   "detail": "rect=[177.3, 336.6, 418.2, 570.8] []"
   },
   {
    "check": "Q13_figure_anchors",
@@ -1049,7 +1049,7 @@
   {
    "check": "Q16_figure_order",
    "ok": true,
-   "detail": "[(16, 87.3), (16, 301.0), (17, 423.0), (18, 101.6)]"
+   "detail": "[(16, 87.3), (16, 289.4), (17, 423.0), (18, 101.6)]"
   },
   {
    "check": "Q16_figure_file",
@@ -1074,12 +1074,12 @@
   {
    "check": "Q16_figure_sha",
    "ok": true,
-   "detail": "Q16_f16.png stored=6c3aafb780b4 actual=6c3aafb780b4"
+   "detail": "Q16_f16.png stored=e1055a4beeb2 actual=e1055a4beeb2"
   },
   {
    "check": "Q16_figure_ink",
    "ok": true,
-   "detail": "Q16_f16.png ink=0.0960"
+   "detail": "Q16_f16.png ink=0.0895"
   },
   {
    "check": "Q16_figure_file",
@@ -1119,7 +1119,7 @@
   {
    "check": "Q16_figure_containment",
    "ok": true,
-   "detail": "rect=[42.0, 301.0, 549.0, 542.7] []"
+   "detail": "rect=[39.0, 289.4, 552.0, 545.7] []"
   },
   {
    "check": "Q16_figure_containment",
@@ -1430,6 +1430,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1438,5 +1443,8 @@
   "Q14: topic drift machine=Kinematics verified=Materials — fluids",
   "Q18: topic drift machine=Kinematics verified=Momentum"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 7 action(s) — see build log"
+ ]
 }

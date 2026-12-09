@@ -1175,6 +1175,9 @@
     "subparts": [],
     "msLabels": [
      "12(a)"
+    ],
+    "centeredLines": [
+     1
     ]
    },
    {
@@ -1199,6 +1202,11 @@
     "subparts": [],
     "msLabels": [
      "12(b)"
+    ],
+    "keepLines": [
+     4,
+     5,
+     6
     ]
    }
   ],
@@ -1681,7 +1689,10 @@
        2,
        3
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       4
+      ]
      }
     ],
     "msLabels": [
@@ -1862,6 +1873,9 @@
     "subparts": [],
     "msLabels": [
      "15(a)"
+    ],
+    "keepLines": [
+     3
     ]
    },
    {
@@ -2123,7 +2137,8 @@
     "in opposite directions, as shown below."
    ],
    "paraBreaks": [
-    4
+    4,
+    5
    ],
    "figures": [
     {
@@ -2181,6 +2196,11 @@
     "subparts": [],
     "msLabels": [
      "16(a)"
+    ],
+    "keepLines": [
+     4,
+     5,
+     6
     ]
    },
    {
@@ -2444,6 +2464,9 @@
     "subparts": [],
     "msLabels": [
      "17(b)"
+    ],
+    "keepLines": [
+     6
     ]
    },
    {
@@ -2645,7 +2668,10 @@
       "paraBreaks": [
        2
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       3
+      ]
      },
      {
       "label": "ii",
@@ -2661,10 +2687,14 @@
       ],
       "paraBreaks": [
        1,
+       2,
        3,
        4
       ],
-      "figures": []
+      "figures": [],
+      "centeredLines": [
+       1
+      ]
      },
      {
       "label": "iii",

@@ -1216,6 +1216,11 @@
     "subparts": [],
     "msLabels": [
      "12(b)"
+    ],
+    "keepLines": [
+     4,
+     5,
+     6
     ]
    }
   ],
@@ -1599,14 +1604,14 @@
      "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q14_f16.png",
      "page": 12,
      "rect": [
-      101.7,
-      345.9,
-      485.1,
-      502.6
+      98.7,
+      342.9,
+      488.1,
+      533.5
      ],
      "position": "before",
      "afterLine": 7,
-     "sha256": "8350c86c72ffdee97a6bce71886c6cf689869a94b66d5405b41af0190e377831"
+     "sha256": "3607452f1599b96fc0a1c8a7fabafe1426724ad741fbb70ea26b8aea28c835ae"
     }
    ]
   },
@@ -1625,7 +1630,6 @@
      "Two samples of concrete, of identical size, were placed under stress. Sample A consisted",
      "of concrete only, Sample B consisted of concrete with capsules containing glue.",
      "The stress-strain graphs for the samples up to the maximum stress before fracture are shown.",
-     "Strain",
      "Explain how adding capsules containing glue changes the properties of the concrete."
     ],
     "paraBreaks": [
@@ -1806,12 +1810,21 @@
      "Vertical component ="
     ],
     "paraBreaks": [
-     2
+     2,
+     4,
+     5
     ],
     "figures": [],
     "subparts": [],
     "msLabels": [
      "15(b)"
+    ],
+    "keepLines": [
+     5
+    ],
+    "centeredLines": [
+     4,
+     5
     ]
    },
    {
@@ -2140,6 +2153,9 @@
     "subparts": [],
     "msLabels": [
      "16(b)"
+    ],
+    "keepLines": [
+     5
     ]
    }
   ],
@@ -2455,7 +2471,10 @@
       "paraBreaks": [
        1
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       2
+      ]
      }
     ],
     "msLabels": [
@@ -2692,7 +2711,9 @@
        "Determine the cross-sectional area of the sample of wire used.",
        "Cross-sectional area ="
       ],
-      "paraBreaks": [],
+      "paraBreaks": [
+       1
+      ],
       "figures": [
        {
         "path": "/home/z/my-project/pipeline/bank/wph11-2020-jan/figures/Q18_f22.png",
@@ -2707,6 +2728,9 @@
         "afterLine": 0,
         "sha256": "07669c90a142ad07bc76deb6e126efe677f672031604a1bf00e27a3706bdf31a"
        }
+      ],
+      "centeredLines": [
+       1
       ]
      },
      {
@@ -2724,7 +2748,10 @@
        2,
        3
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       4
+      ]
      },
      {
       "label": "iii",
@@ -2987,7 +3014,11 @@
       "paraBreaks": [
        1
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       2,
+       3
+      ]
      },
      {
       "label": "iii",

@@ -1500,6 +1500,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1515,5 +1520,8 @@
   "uncovered row: p15: work function of 3.68ev. electrons are released by the photo",
   "uncovered row: p21: 1 kwh is a unit of energy equivalent to 1 kw of power used f"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 7 action(s) — see build log"
+ ]
 }

@@ -1230,6 +1230,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1244,5 +1249,8 @@
   "Q18: topic drift machine=Kinematics verified=Circuits, emf & internal resistance",
   "uncovered row: p2: a a path difference of 2"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 2 action(s) — see build log"
+ ]
 }

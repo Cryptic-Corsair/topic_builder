@@ -1112,6 +1112,9 @@
     "subparts": [],
     "msLabels": [
      "12(a)"
+    ],
+    "keepLines": [
+     3
     ]
    },
    {
@@ -1227,15 +1230,12 @@
   "stem": {
    "lines": [
     "The photograph shows an electric skateboard.",
-    "(Source: www.digitaltrends.com)",
     "One particular type of electric skateboard uses an electric motor connected to a 22 V",
     "rechargeable lithium-ion battery. A fully-charged battery is able to pass 36,000 C of",
     "charge through the circuit and will allow continuous operation of the skateboard for",
     "40 minutes."
    ],
-   "paraBreaks": [
-    2
-   ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/wph12-2019-oct/figures/Q13_f9.png",
@@ -1264,11 +1264,16 @@
      "Calculate the total energy stored in a fully-charged lithium-ion battery.",
      "Total energy stored ="
     ],
-    "paraBreaks": [],
+    "paraBreaks": [
+     1
+    ],
     "figures": [],
     "subparts": [],
     "msLabels": [
      "13(a)"
+    ],
+    "centeredLines": [
+     1
     ]
    },
    {
@@ -1303,9 +1308,13 @@
        "Number of electrons ="
       ],
       "paraBreaks": [
-       1
+       1,
+       3
       ],
-      "figures": []
+      "figures": [],
+      "centeredLines": [
+       3
+      ]
      }
     ],
     "msLabels": [
@@ -1527,7 +1536,9 @@
      "the light is shone onto it.",
      "Change in resistance of the LDR ="
     ],
-    "paraBreaks": [],
+    "paraBreaks": [
+     7
+    ],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2019-oct/figures/Q14_f11.png",
@@ -1546,6 +1557,9 @@
     "subparts": [],
     "msLabels": [
      "14(b)"
+    ],
+    "centeredLines": [
+     7
     ]
    }
   ],
@@ -1857,13 +1871,10 @@
    "lines": [
     "An Aeolian harp is a stringed musical instrument that is ‘played’ by the wind. An",
     "Aeolian harp is shown in the photograph.",
-    "(Source: www.youtube.com)",
     "As air passes the strings, it forces them to vibrate, creating stationary waves on",
     "the strings."
    ],
-   "paraBreaks": [
-    3
-   ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/wph12-2019-oct/figures/Q16_f12.png",
@@ -1910,7 +1921,8 @@
      "where u is the speed of the moving air, d is the diameter of the string and K is a constant."
     ],
     "paraBreaks": [
-     2
+     2,
+     4
     ],
     "figures": [],
     "subparts": [
@@ -1930,7 +1942,6 @@
       "qwc": false,
       "lines": [
        "A stationary wave is produced on a string of length L as shown.",
-       "(Source: hep.physics.indiana.edu)",
        "Calculate the speed of the air required to produce this stationary wave.",
        "length of string = 0.33 m",
        "diameter of string = 0.15 mm",
@@ -1940,8 +1951,7 @@
        "Speed of the air ="
       ],
       "paraBreaks": [
-       2,
-       3
+       2
       ],
       "figures": [
        {
@@ -1958,12 +1968,25 @@
         "credit": "(Source: hep.physics.indiana.edu)",
         "sha256": "1772b50ef908c397936fcdee296d1662adf49a744b3078338825433e4e681926"
        }
+      ],
+      "keepLines": [
+       3,
+       4,
+       5,
+       6
       ]
      }
     ],
     "msLabels": [
      "16(b)(i)",
      "16(b)(ii)"
+    ],
+    "keepLines": [
+     3
+    ],
+    "centeredLines": [
+     2,
+     3
     ]
    }
   ],
@@ -2112,15 +2135,12 @@
     "The rails of a railway track are usually made from steel, which can withstand the high stress",
     "of heavy trains. However, steel can develop cracks over time, leading to accidents if not",
     "repaired. Large cracks in a rail, such as the one shown in the photograph, are easy to observe.",
-    "(Source: virginiabeach.legalexaminer.com)",
     "Ultrasound is commonly used to detect cracks that are too small to be seen.",
     "An ultrasound transducer transmits a pulse of ultrasound into the top of the rail and",
     "records the time taken for the pulse to return. If this time is less than the time expected",
     "for the pulse to return from the bottom of the rail, a crack is present."
    ],
-   "paraBreaks": [
-    4
-   ],
+   "paraBreaks": [],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/wph12-2019-oct/figures/Q17_f14.png",
@@ -2162,34 +2182,35 @@
     "lines": [
      "A data logger connected to the transducer produces a graph of ultrasound signal",
      "strength against time.",
-     "Time / μs",
      "Determine whether the reflected pulse is from a crack in the rail or from the bottom",
      "of the rail.",
      "depth of rail = 15 cm",
      "speed of ultrasound in steel = 5800 m s^{–1}"
     ],
     "paraBreaks": [
-     3,
-     5
+     4
     ],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2019-oct/figures/Q17_f15.png",
       "page": 19,
       "rect": [
-       47.9,
-       100.0,
-       542.8,
-       420.6
+       44.9,
+       97.0,
+       545.8,
+       447.2
       ],
       "position": "before",
       "afterLine": 2,
-      "sha256": "6baa432239fd2431943dfb71eefb4a6565b381c31f1adc19a7315f4c3b5deaf9"
+      "sha256": "15d4ed5294fff7ffa5c24b2d155b5ebc4e1ed7c861437a8474bcdbd19f40c691"
      }
     ],
     "subparts": [],
     "msLabels": [
      "17(b)"
+    ],
+    "keepLines": [
+     5
     ]
    },
    {
@@ -2465,14 +2486,14 @@
       "path": "/home/z/my-project/pipeline/bank/wph12-2019-oct/figures/Q18_f17.png",
       "page": 22,
       "rect": [
-       187.8,
-       115.3,
-       407.4,
-       307.3
+       76.1,
+       112.3,
+       410.4,
+       363.3
       ],
       "position": "before",
       "afterLine": 3,
-      "sha256": "7903e0da356f85e8c46d04cc254b9720aa4486e65db0df4c3562f6542f97a316"
+      "sha256": "208a5909054ba779c20f0fed7c7ca8f14ee3432e57d15df12a9c73d16c9b5af8"
      }
     ],
     "subparts": [
@@ -2486,7 +2507,11 @@
        "n_{g} = refractive index of glass"
       ],
       "paraBreaks": [],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       1,
+       2
+      ]
      },
      {
       "label": "ii",
@@ -2495,13 +2520,15 @@
       "lines": [
        "Calculate θ_{B} for light passing from air into glass.",
        "refractive index of air = 1.00",
-       "refractive index of glass = 1.50",
-       "θ_{B} ="
+       "refractive index of glass = 1.50"
       ],
       "paraBreaks": [
        1
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       2
+      ]
      },
      {
       "label": "iii",
@@ -2537,6 +2564,9 @@
      "18(c)(i)",
      "18(c)(ii)",
      "18(c)(iii)"
+    ],
+    "keepLines": [
+     2
     ]
    }
   ],
@@ -2748,7 +2778,10 @@
      "shown in Diagram 2.",
      "Diagram 2"
     ],
-    "paraBreaks": [],
+    "paraBreaks": [
+     1,
+     4
+    ],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2019-oct/figures/Q19_f19.png",

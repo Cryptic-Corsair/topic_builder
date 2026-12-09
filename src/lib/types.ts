@@ -45,6 +45,23 @@ export interface Ms {
   rows: MsRow[];
 }
 
+/** A borderless two-column property row ('Young modulus of nylon |
+ *  2.70 GPa') — the source prints these as aligned cells with no rules;
+ *  `x` is the cell's left edge in the source paper's coordinate space. */
+export interface TableCell {
+  text: string;
+  x: number;
+}
+
+/** Borderless property table inside a stem/part (D12): `afterLine` is the
+ *  line index the table renders BEFORE (figure-anchor semantics); the table
+ *  replaces its own source lines, which are removed from `lines`. */
+export interface StemTable {
+  afterLine: number;
+  rows: TableCell[][];
+  rowPitch: number;
+}
+
 export interface SubPart {
   label: string;
   marks: number | null;
@@ -52,6 +69,15 @@ export interface SubPart {
   /** Line indices that start a new paragraph (the source booklet sets
    *  sentence groups 24pt baseline-to-baseline instead of 14pt). */
   paraBreaks?: number[];
+  /** Line indices that start a hard OWN LINE and must never be joined
+   *  into flowing prose (data lines: 'mass of cylinder = 0.15 kg') —
+   *  D12: the source prints them one per line at normal leading. */
+  keepLines?: number[];
+  /** Line indices printed CENTRED on their own paragraph (display
+   *  equations: 'D = k v ^{2}') — D12. */
+  centeredLines?: number[];
+  /** Borderless property tables absorbed out of `lines` (D12). */
+  tables?: StemTable[];
   figures: Figure[];
 }
 
@@ -61,6 +87,9 @@ export interface Part {
   qwc: boolean;
   lines: string[];
   paraBreaks?: number[];
+  keepLines?: number[];
+  centeredLines?: number[];
+  tables?: StemTable[];
   figures: Figure[];
   subparts: SubPart[];
   msLabels?: string[];
@@ -100,7 +129,14 @@ export interface Question {
   difficulty: Difficulty;
   difficultyNote?: string;
   correctOption: string | null;
-  stem: { lines: string[]; paraBreaks?: number[]; figures: Figure[] };
+  stem: {
+    lines: string[];
+    paraBreaks?: number[];
+    keepLines?: number[];
+    centeredLines?: number[];
+    tables?: StemTable[];
+    figures: Figure[];
+  };
   options: Option[];
   optionsFigure: Figure | null;
   parts: Part[];

@@ -8,6 +8,7 @@
  * `run` and `glueNext` drive the paginator exactly as in pdf.ts.
  */
 import type { Run } from "@/lib/paper-text";
+import type { StemTable } from "@/lib/types";
 
 export interface AnsLabel { label: string; unit: string }
 
@@ -17,7 +18,8 @@ export type HBlock =
   | { kind: "intro"; words: Run[][]; h: number }
   | { kind: "qstem"; num: string; numBold: boolean; words: Run[][]; x: number; wrapX: number; w: number; h?: number }
   | { kind: "partFirst"; label: string; labelX: number; qwcMark?: boolean; words: Run[][]; x: number; w: number; h?: number; padTop?: number }
-  | { kind: "para"; words: Run[][]; x: number; w: number; size: number; lh: number; font: "serif" | "serifItalic"; paraPad?: number; h?: number }
+  | { kind: "para"; words: Run[][]; x: number; w: number; size: number; lh: number; font: "serif" | "serifItalic"; paraPad?: number; centered?: boolean; h?: number }
+  | { kind: "cells"; table: StemTable; x: number; h: number }
   | { kind: "fig"; path: string; dw: number; dh: number; x: number; credit?: string; vec?: boolean; answerArea?: boolean; h: number }
   | { kind: "opts"; options: Array<{ letter: string; text: string }>; x: number; h?: number }
   | { kind: "optsFig"; path: string; dw: number; dh: number; x: number; h: number; optFracs?: number[] }

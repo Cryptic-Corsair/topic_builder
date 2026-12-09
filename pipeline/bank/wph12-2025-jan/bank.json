@@ -1308,6 +1308,10 @@
     "subparts": [],
     "msLabels": [
      "13(b)"
+    ],
+    "keepLines": [
+     5,
+     6
     ]
    }
   ],
@@ -2075,25 +2079,22 @@
       "qwc": false,
       "lines": [
        "The student’s graph is shown below.",
-       "Determine the mass per unit length μ of the string.",
-       "l = 0.85 m"
+       "Determine the mass per unit length μ of the string."
       ],
-      "paraBreaks": [
-       2
-      ],
+      "paraBreaks": [],
       "figures": [
        {
         "path": "/home/z/my-project/pipeline/bank/wph12-2025-jan/figures/Q17_f21.png",
         "page": 19,
         "rect": [
-         133.0,
-         85.2,
-         387.8,
-         302.9
+         90.5,
+         82.2,
+         390.8,
+         359.5
         ],
         "position": "before",
         "afterLine": 1,
-        "sha256": "1cccd4979c0fe6d7361f75f8ae2afb3221be896a830c3b4912ea4dee3f53a8f0"
+        "sha256": "c74805dd27445e139310e851fe97dfd823ebbc7ad03f3d8a1a17ccb80939f8ec"
        }
       ]
      }

@@ -29,6 +29,8 @@ from engine.qp import parse_qp
 from engine.ms import parse_ms, ms_to_dict
 from engine.taxonomy import propose_topic, propose_difficulty, spec_areas_of
 from engine import verify
+from engine import flow
+from engine.figures import crop_figure
 
 ROOT = "/home/z/my-project"
 SRC = f"{ROOT}/pipeline/sources"
@@ -494,7 +496,22 @@ def build_session(key: str, reg: dict):
 
     _apply_text_corrections(key, records, doc, out_dir)
 
+    # D12 flow fidelity: derive keepLines / centeredLines / tables /
+    # widened paraBreaks from the source geometry; drop leaked figure
+    # labels + page furniture; extend + re-crop figures that absorbed a
+    # label. MUST run after the text corrections (line edits remap the
+    # anchors this pass consumes).  Every action is logged and lands in
+    # the QA notes.
+    flow_log = flow.apply_flow_fidelity(key, records, doc, out_dir,
+                                        crop_figure)
+
     qa = verify.run_session(key, records, doc, reg)
+    if flow_log:
+        qa.setdefault("notes", []).append(
+            f"flow-fidelity: {len(flow_log)} action(s) — see build log")
+        print(f"   flow-fidelity: {len(flow_log)} action(s)")
+        for entry in flow_log:
+            print(f"     {entry}")
     if _exc_applied:
         for note in _exc_applied:
             qa.setdefault("notes", []).append(f"ms-total exception: {note}")

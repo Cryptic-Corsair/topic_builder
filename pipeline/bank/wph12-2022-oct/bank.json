@@ -1353,6 +1353,9 @@
     "subparts": [],
     "msLabels": [
      "13(a)"
+    ],
+    "keepLines": [
+     2
     ]
    },
    {
@@ -1388,7 +1391,10 @@
       "paraBreaks": [
        1
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       2
+      ]
      },
      {
       "label": "iii",
@@ -1403,7 +1409,11 @@
       "paraBreaks": [
        1
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       2,
+       3
+      ]
      }
     ],
     "msLabels": [
@@ -1878,6 +1888,9 @@
     "subparts": [],
     "msLabels": [
      "15(b)"
+    ],
+    "keepLines": [
+     8
     ]
    }
   ],
@@ -2734,6 +2747,9 @@
     "subparts": [],
     "msLabels": [
      "18(c)"
+    ],
+    "keepLines": [
+     5
     ]
    }
   ],

@@ -57,6 +57,21 @@ export interface UnitBlock {
   splittable?: boolean;
 }
 
+
+/* ── D12 (2026-12-09): the real booklets' part flow ──────────────────────
+ * Auditing every session's question-internal page layout against the
+ * source papers (scripts/audit_question_pages.py) showed the printed
+ * booklets typeset parts CONTINUOUSLY across pages (answers split under
+ * the F2 rule, subparts flow): a part's RUN (label + text + figures +
+ * marks line) places atomically when it fits the remaining space and
+ * otherwise moves; the answer space splits. The whole-part keep-together
+ * (D10/D11) was a commissioned over-generalization of one sample and
+ * diverged from ~100 real placements. The paginators now default to the
+ * real behaviour ("continuous"); "keep" restores D10/D11 for a future
+ * preference. */
+export type PartFlow = "keep" | "continuous";
+export const DEFAULT_PART_FLOW: PartFlow = "continuous";
+
 /** run id of a labelled (sub)part unit — `qN`, `qN-pK`, `qN-pK-sJ`: only ids
  *  with a "-p" segment are parts; MCQ/merged questions and section headers
  *  (`qN`, `secA`, `secB`) are governed by their own flow rules */

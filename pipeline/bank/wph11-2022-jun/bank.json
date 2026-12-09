@@ -1265,6 +1265,9 @@
     "msLabels": [
      "12(b)(i)",
      "12(b)(ii)"
+    ],
+    "keepLines": [
+     3
     ]
    }
   ],
@@ -1605,6 +1608,9 @@
     "subparts": [],
     "msLabels": [
      "14(a)"
+    ],
+    "keepLines": [
+     4
     ]
    },
    {
@@ -2713,7 +2719,10 @@
       "paraBreaks": [
        1
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       2
+      ]
      },
      {
       "label": "ii",
@@ -2729,7 +2738,10 @@
        1,
        2
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       3
+      ]
      },
      {
       "label": "iii",

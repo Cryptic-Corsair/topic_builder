@@ -1375,6 +1375,10 @@
     "subparts": [],
     "msLabels": [
      "13(a)"
+    ],
+    "keepLines": [
+     3,
+     4
     ]
    },
    {
@@ -1797,6 +1801,9 @@
     "subparts": [],
     "msLabels": [
      "15(c)"
+    ],
+    "keepLines": [
+     2
     ]
    }
   ],
@@ -2015,6 +2022,10 @@
         "afterLine": 1,
         "sha256": "95eb56a501ccd93b9ad7c867e80da38fbb42d9db632aeb517e9f97f259bf210c"
        }
+      ],
+      "keepLines": [
+       4,
+       5
       ]
      }
     ],
@@ -2305,8 +2316,7 @@
     "A manufacturer of concrete carried out compression testing of cylindrical samples of",
     "concrete using the equipment shown.",
     "The diagram shows stress-strain graphs, up to the fracture point, for concrete samples",
-    "2 days and 28 days after being made.",
-    "strain"
+    "2 days and 28 days after being made."
    ],
    "paraBreaks": [
     2
@@ -2329,14 +2339,14 @@
      "path": "/home/z/my-project/pipeline/bank/wph11-2019-jan/figures/Q17_f21.png",
      "page": 20,
      "rect": [
-      79.4,
-      328.0,
-      508.6,
-      533.9
+      76.4,
+      325.0,
+      511.6,
+      550.0
      ],
      "position": "before",
      "afterLine": 6,
-     "sha256": "12fa70d3f08d34bbc78e0124bb2ffc1f0fc073f3f0a64d2df4e07db9b9a363e0"
+     "sha256": "c216e3fd489b3055dc2ae939c533f1cd047ecba0e302514c1dd34bea82b3af77"
     }
    ]
   },
@@ -2556,8 +2566,7 @@
   "stem": {
    "lines": [
     "The luge is an event at the Winter Olympics. An athlete lies on a small sledge and races",
-    "down an icy track, feet first.",
-    "Source: www.wtop.com"
+    "down an icy track, feet first."
    ],
    "paraBreaks": [],
    "figures": [
@@ -2713,7 +2722,10 @@
        3,
        5
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       6
+      ]
      }
     ],
     "msLabels": [

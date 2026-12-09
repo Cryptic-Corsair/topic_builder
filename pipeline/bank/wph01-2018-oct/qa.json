@@ -1185,6 +1185,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1196,5 +1201,8 @@
   "Q13: topic drift machine=Kinematics verified=Materials — fluids",
   "Q14: topic drift machine=Kinematics verified=Forces & Newton's laws"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 3 action(s) — see build log"
+ ]
 }

@@ -1058,6 +1058,7 @@
      "The first row has been completed for you."
     ],
     "paraBreaks": [
+     1,
      2
     ],
     "figures": [
@@ -1077,6 +1078,9 @@
     "subparts": [],
     "msLabels": [
      "11(b)"
+    ],
+    "centeredLines": [
+     1
     ]
    }
   ],
@@ -1420,7 +1424,10 @@
    "paraBreaks": [
     1
    ],
-   "figures": []
+   "figures": [],
+   "keepLines": [
+    2
+   ]
   },
   "options": [],
   "optionsFigure": null,
@@ -2354,44 +2361,42 @@
   "stem": {
    "lines": [
     "A student used the apparatus shown in Photograph 1 to determine the speed of sound in air.",
-    "Photograph 1",
     "The student switched on the signal generator. The oscilloscope showed one trace from",
     "the signal generator and another trace from the microphone.",
     "Initially the peaks of one trace were directly above the troughs of the other trace, as",
     "shown in Photograph 2.",
-    "Photograph 2",
     "The horizontal axis of the oscilloscope screen represents time. The number of milliseconds",
     "per division on the horizontal scale is known."
    ],
    "paraBreaks": [
-    4
+    3
    ],
    "figures": [
     {
      "path": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q17_f21.png",
      "page": 18,
      "rect": [
-      80.4,
-      85.8,
-      510.2,
-      368.5
+      77.4,
+      82.8,
+      513.2,
+      399.0
      ],
      "position": "before",
      "afterLine": 1,
-     "sha256": "e8b8c0c94e588d90940ab18a1f20a86bc07b05a28f3b3eb6c86bc94e97bfff45"
+     "sha256": "9e0d6bbde79a5eaf6e54d330794bfca96c4bce4a4155dc278716d507d0e65622"
     },
     {
      "path": "/home/z/my-project/pipeline/bank/wph12-2021-jun/figures/Q17_f22.png",
      "page": 18,
      "rect": [
-      178.7,
-      488.7,
-      416.6,
-      673.0
+      175.7,
+      485.7,
+      419.6,
+      704.3
      ],
      "position": "before",
-     "afterLine": 6,
-     "sha256": "b104103b3204a7326872dc2780d78fe0eb513a08820e647a518ea849202cf5bc"
+     "afterLine": 5,
+     "sha256": "342553f1b69f6bec8c6d8ca129225cb1329f8834d87e985ac141a8fba0c8fcca"
     }
    ]
   },

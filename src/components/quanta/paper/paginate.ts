@@ -10,7 +10,7 @@
  * plus two answer rows cannot fit.
  */
 import { ANS_PAD_TOP, ROW, ROW_TAIL, ROW_TAIL_LABEL } from "@/lib/paper-layout";
-import { partUnitNeed } from "@/lib/part-units";
+import { partUnitNeed, DEFAULT_PART_FLOW, type PartFlow } from "@/lib/part-units";
 import type { Block } from "./paper-blocks";
 
 export type ResolvedBlock = Block & { h: number };
@@ -21,7 +21,7 @@ function sum(blocks: ResolvedBlock[], from: number, to: number): number {
   return h;
 }
 
-export function paginateBlocks(blocks: ResolvedBlock[], usableH: number): ResolvedBlock[][] {
+export function paginateBlocks(blocks: ResolvedBlock[], usableH: number, partFlow: PartFlow = DEFAULT_PART_FLOW): ResolvedBlock[][] {
   const pages: ResolvedBlock[][] = [];
   let cur: ResolvedBlock[] = [];
   let y = usableH;
@@ -71,10 +71,30 @@ export function paginateBlocks(blocks: ResolvedBlock[], usableH: number): Resolv
        * also open fresh and then flow block-by-block under F1–F5. Identical
        * insertion in pdf.ts paginate — the two engines must not drift. */
       const unitNeed = partUnitNeed(blocks, i);
-      if (unitNeed != null && y < unitNeed) flush();
+
+      /* D12 (2026-12-09): the question's FIRST LEAF part rides the stem's
+       * page — when its whole unit does not fit the remaining space, it
+       * still STARTS there if its head + two answer rows fit, and its answer
+       * rows split under F2 (real-paper evidence: WPH12 June 2025 Q13(a) —
+       * the label, text and the v-T graph share the stem's page while the
+       * answer rows flow to the next page; WPH12 2023-jan Q17(b)/(c) same).
+       * Parents with subparts and later parts keep the whole-unit rule
+       * (WPH11 June 2019 Q18 (a)(ii) opens its own page whole). Without
+       * this, a big diagram inside part (a) made the engine move the whole
+       * part and strand half a page after the stem. */
+      const firstLeafRider = !!b.run && b.run.endsWith("-p0")
+        && !blocks.slice(i, j).some((bl: any) => bl.run && bl.run !== b.run
+          && bl.run.startsWith(b.run + "-"));
+      if (partFlow === "keep" && !firstLeafRider && unitNeed != null && y < unitNeed) flush();
+      /* the first leaf rider never flushes at the unit level: its run-level
+       * check below either places it whole (fits) or flows it block-by-block
+       * (the real booklet's continuous behaviour) */
       const need = h + needAfter(j, i);
       if (y < need) {
-        if (need <= usableH) {
+        /* D12: the first leaf rider flows block-by-block instead of
+         * flushing whole (the real booklet keeps its label, text and
+         * diagram on the stem's page and lets the rest flow) */
+        if (need <= usableH && !firstLeafRider) {
           flush();
         } else {
           // a run that can never fit on a fresh page together with its

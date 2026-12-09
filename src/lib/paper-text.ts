@@ -356,7 +356,16 @@ export function planQwcHtml(text: string): { intro: string; ics: Array<{ num: st
  *  ("L = 1.60 m"), keeping the detection tight. */
 export function isLabelLine(s: string): { label: string; unit: string } | null {
   const m = s.trim().match(/^([A-Za-z0-9 ()\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
-  if (!m) return null;
+  if (!m) {
+    // D12: bare capitalized word tails ('Advantage', 'Disadvantage' —
+    // wph01-2018-jan Q13(b)(ii)) are answer-area WORD labels in the real
+    // booklet: the word sits left with dotted answer rows beside it, exactly
+    // the "X =" label treatment. Single word, no punctuation, no '=', never a
+    // sentence (sentences end in a period).
+    const w = s.trim().match(/^[A-Z][a-z]{2,20}$/);
+    if (w) return { label: w[0], unit: "" };
+    return null;
+  }
   const label = m[1].trim();
   if (!label || !/[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$/.test(label)) return null;
   return { label: `${label} =`, unit: m[2] ?? "" };

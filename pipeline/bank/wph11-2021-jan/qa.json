@@ -1219,7 +1219,7 @@
   {
    "check": "text_coverage",
    "ok": true,
-   "detail": "100.0% (0/224 rows missing)"
+   "detail": "100.0% (0/223 rows missing)"
   },
   {
    "check": "raster_coverage",
@@ -1235,6 +1235,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1245,5 +1250,8 @@
   "Q14: topic drift machine=Materials — fluids verified=Momentum",
   "Q17: topic drift machine=Materials — solids verified=Forces & Newton's laws"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 2 action(s) — see build log"
+ ]
 }

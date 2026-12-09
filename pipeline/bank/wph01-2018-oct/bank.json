@@ -511,6 +511,7 @@
     "Which of the following is the frictional force acting on the larger sphere?"
    ],
    "paraBreaks": [
+    1,
     5,
     6
    ],
@@ -704,6 +705,7 @@
     "From what height was the ball dropped?"
    ],
    "paraBreaks": [
+    1,
     3
    ],
    "figures": []
@@ -1306,7 +1308,8 @@
    "paraBreaks": [
     1,
     2,
-    5
+    5,
+    7
    ],
    "figures": [
     {
@@ -1349,7 +1352,9 @@
      "Distance P =",
      "Distance Q ="
     ],
-    "paraBreaks": [],
+    "paraBreaks": [
+     2
+    ],
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph01-2018-oct/figures/Q13_f7.png",
@@ -1565,12 +1570,16 @@
     ],
     "paraBreaks": [
      1,
-     2
+     2,
+     3
     ],
     "figures": [],
     "subparts": [],
     "msLabels": [
      "14(b)"
+    ],
+    "centeredLines": [
+     3
     ]
    },
    {
@@ -1830,8 +1839,13 @@
        "Show that u_{A} may be expressed in terms of u_{B} as",
        "u_{A} = 0.707cosθu_{B}"
       ],
-      "paraBreaks": [],
-      "figures": []
+      "paraBreaks": [
+       1
+      ],
+      "figures": [],
+      "centeredLines": [
+       1
+      ]
      },
      {
       "label": "ii",
@@ -2343,7 +2357,10 @@
        2,
        3
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       4
+      ]
      },
      {
       "label": "ii",
@@ -2630,9 +2647,13 @@
        "Maximum change in height ="
       ],
       "paraBreaks": [
-       1
+       1,
+       2
       ],
-      "figures": []
+      "figures": [],
+      "centeredLines": [
+       2
+      ]
      },
      {
       "label": "ii",
@@ -2646,9 +2667,13 @@
        "Maximum proportion of initial kinetic energy ="
       ],
       "paraBreaks": [
-       2
+       2,
+       3
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       4
+      ]
      }
     ],
     "msLabels": [

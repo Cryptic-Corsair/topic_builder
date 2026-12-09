@@ -1802,7 +1802,12 @@
        3,
        4
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       5,
+       6,
+       7
+      ]
      }
     ],
     "msLabels": [
@@ -2071,6 +2076,9 @@
     "subparts": [],
     "msLabels": [
      "16(c)"
+    ],
+    "keepLines": [
+     7
     ]
    }
   ],
@@ -2346,6 +2354,9 @@
     "subparts": [],
     "msLabels": [
      "17(c)"
+    ],
+    "keepLines": [
+     5
     ]
    }
   ],

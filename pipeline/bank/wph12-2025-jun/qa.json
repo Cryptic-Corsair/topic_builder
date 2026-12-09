@@ -1034,7 +1034,7 @@
   {
    "check": "Q15_figure_order",
    "ok": true,
-   "detail": "[(16, 102.1), (17, 101.3)]"
+   "detail": "[(16, 102.1), (17, 98.3)]"
   },
   {
    "check": "Q15_figure_file",
@@ -1059,12 +1059,12 @@
   {
    "check": "Q15_figure_sha",
    "ok": true,
-   "detail": "Q15_f17.png stored=3259bc8b1590 actual=3259bc8b1590"
+   "detail": "Q15_f17.png stored=be467a4dae1b actual=be467a4dae1b"
   },
   {
    "check": "Q15_figure_ink",
    "ok": true,
-   "detail": "Q15_f17.png ink=0.0186"
+   "detail": "Q15_f17.png ink=0.0304"
   },
   {
    "check": "Q15_figure_containment",
@@ -1074,7 +1074,7 @@
   {
    "check": "Q15_figure_containment",
    "ok": true,
-   "detail": "rect=[133.8, 101.3, 482.9, 280.6] []"
+   "detail": "rect=[90.5, 98.3, 485.9, 353.5] []"
   },
   {
    "check": "Q15_figure_anchors",
@@ -1119,7 +1119,7 @@
   {
    "check": "Q16_figure_order",
    "ok": true,
-   "detail": "[(18, 87.3), (19, 473.4)]"
+   "detail": "[(18, 87.3), (19, 417.1)]"
   },
   {
    "check": "Q16_figure_file",
@@ -1144,12 +1144,12 @@
   {
    "check": "Q16_figure_sha",
    "ok": true,
-   "detail": "Q16_f19.png stored=b332a2632120 actual=b332a2632120"
+   "detail": "Q16_f19.png stored=07a54855329b actual=07a54855329b"
   },
   {
    "check": "Q16_figure_ink",
    "ok": true,
-   "detail": "Q16_f19.png ink=0.1058"
+   "detail": "Q16_f19.png ink=0.0520"
   },
   {
    "check": "Q16_figure_containment",
@@ -1159,7 +1159,7 @@
   {
    "check": "Q16_figure_containment",
    "ok": true,
-   "detail": "rect=[118.7, 473.4, 476.6, 525.1] []"
+   "detail": "rect=[115.7, 417.1, 555.0, 528.1] []"
   },
   {
    "check": "Q16_figure_anchors",
@@ -1335,6 +1335,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1349,6 +1354,7 @@
  ],
  "failCount": 0,
  "notes": [
+  "flow-fidelity: 4 action(s) — see build log",
   "ms-total exception: Q16: printed MS total line 9 is a misprint; true total 11 (row sum + QP agree)"
  ]
 }

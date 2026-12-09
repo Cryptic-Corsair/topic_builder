@@ -983,7 +983,6 @@
   ],
   "stem": {
    "lines": [
-    "Section B begins on the next page.",
     "A uniform plank of length 4.0 m is pivoted 0.90 m from one end. The weight of the plank",
     "is 250 N. A person of weight 950 N stands at one end of the plank. A person of weight",
     "650 N stands a distance x from the pivot so that the plank is in equilibrium, as shown."
@@ -1092,7 +1091,7 @@
   },
   "provenance": {
    "qpPages": [
-    7,
+    8,
     8
    ],
    "msPages": [
@@ -2496,9 +2495,19 @@
        "weight of polystyrene bead = 1.05 ×10^{−5} N"
       ],
       "paraBreaks": [
+       2,
+       4,
        5
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       3,
+       6
+      ],
+      "centeredLines": [
+       2,
+       3
+      ]
      }
     ],
     "msLabels": [

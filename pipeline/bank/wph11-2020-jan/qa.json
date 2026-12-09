@@ -969,7 +969,7 @@
   {
    "check": "Q14_figure_order",
    "ok": true,
-   "detail": "[(12, 125.1), (12, 345.9)]"
+   "detail": "[(12, 125.1), (12, 342.9)]"
   },
   {
    "check": "Q14_figure_file",
@@ -994,12 +994,12 @@
   {
    "check": "Q14_figure_sha",
    "ok": true,
-   "detail": "Q14_f16.png stored=8350c86c72ff actual=8350c86c72ff"
+   "detail": "Q14_f16.png stored=3607452f1599 actual=3607452f1599"
   },
   {
    "check": "Q14_figure_ink",
    "ok": true,
-   "detail": "Q14_f16.png ink=0.0302"
+   "detail": "Q14_f16.png ink=0.0279"
   },
   {
    "check": "Q14_figure_containment",
@@ -1009,7 +1009,7 @@
   {
    "check": "Q14_figure_containment",
    "ok": true,
-   "detail": "rect=[101.7, 345.9, 485.1, 502.6] []"
+   "detail": "rect=[98.7, 342.9, 488.1, 533.5] []"
   },
   {
    "check": "Q14_figure_anchors",
@@ -1440,6 +1440,11 @@
    "check": "para_breaks_match",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "flow_metadata_match",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "warnings": [
@@ -1450,5 +1455,8 @@
   "Q13: topic drift machine=Kinematics verified=Moments & equilibrium",
   "Q16: topic drift machine=Kinematics verified=Momentum"
  ],
- "failCount": 0
+ "failCount": 0,
+ "notes": [
+  "flow-fidelity: 5 action(s) — see build log"
+ ]
 }

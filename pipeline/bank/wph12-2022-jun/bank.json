@@ -1590,7 +1590,10 @@
       "paraBreaks": [
        1
       ],
-      "figures": []
+      "figures": [],
+      "keepLines": [
+       2
+      ]
      },
      {
       "label": "ii",
@@ -1793,14 +1796,14 @@
       "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q14_f17.png",
       "page": 14,
       "rect": [
-       197.5,
-       177.2,
-       396.0,
-       223.6
+       194.5,
+       174.2,
+       399.0,
+       226.6
       ],
       "position": "before",
       "afterLine": 4,
-      "sha256": "1d9c5fb7074f2991659d7a997e9c3174e2be5cdb8996c024c13d57bdaeeba5e6"
+      "sha256": "c8ac4cbf4feb72293c52197a6b152454b047d11275d93a7e6f0ac82c162c29d1"
      }
     ],
     "subparts": [
@@ -1813,14 +1816,17 @@
        "Calculate v_{p} and v_{s} in this material.",
        "K = 7.55 × 10^{10} Pa",
        "G = 2.61 × 10^{10} Pa",
-       "v_{p} =",
        "v_{s} ="
       ],
       "paraBreaks": [
        1,
-       2
+       2,
+       4
       ],
-      "figures": []
+      "figures": [],
+      "centeredLines": [
+       4
+      ]
      },
      {
       "label": "ii",
@@ -2107,8 +2113,7 @@
       "qwc": false,
       "lines": [
        "Calculate the total resistance of the circuit.",
-       "resistance of each resistor = 12.5 Ω",
-       "Total resistance ="
+       "resistance of each resistor = 12.5 Ω"
       ],
       "paraBreaks": [
        1
@@ -2132,14 +2137,14 @@
         "path": "/home/z/my-project/pipeline/bank/wph12-2022-jun/figures/Q15_f19.png",
         "page": 17,
         "rect": [
-         206.1,
-         332.4,
-         389.2,
-         462.5
+         203.1,
+         262.2,
+         555.0,
+         465.5
         ],
         "position": "before",
         "afterLine": 2,
-        "sha256": "d43baa9838dc1c62f6bcd891c3b407ba8c7b46e77eb75c19b0085a8223565381"
+        "sha256": "818f53b04d4bfdfde7d460f68e1698e0885b61137c44052237eb8e596073f873"
        }
       ]
      }
@@ -2434,6 +2439,9 @@
     "subparts": [],
     "msLabels": [
      "16(b)"
+    ],
+    "keepLines": [
+     4
     ]
    },
    {
