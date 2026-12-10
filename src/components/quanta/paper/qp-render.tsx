@@ -209,7 +209,7 @@ if (typeof document !== "undefined" && typeof (document as any).fonts?.ready?.th
  *  Both labels are right-anchored at RIGHT−60.9 (the real booklets end every
  *  result label at 449.3), which equals the engine's lx+lw for every label in
  *  the bank (the max(b.x+16,…) branch never wins). */
-function AnswerRows({ labels, extra, padTop }: { labels: Array<{ label: string; unit: string }>; extra: number; padTop: number }) {
+function AnswerRows({ labels, extra, padTop, blank }: { labels: Array<{ label: string; unit: string }>; extra: number; padTop: number; blank?: boolean }) {
   const face = useContext(BodyFaceCtx);
   const total = labels.length + extra;
   const rows: Array<{ label?: { label: string; unit: string } }> = [];
@@ -263,9 +263,11 @@ function AnswerRows({ labels, extra, padTop }: { labels: Array<{ label: string; 
         }
         return (
           <div key={i} style={{ position: "relative", height: `${ROW}pt` }}>
-            <span style={{ ...dotsStyle, left: 0, right: 0, top: `${2.1 - baselineZero(5.4)}pt` }}>
-              {".".repeat(bareDots)}
-            </span>
+            {!blank && (
+              <span style={{ ...dotsStyle, left: 0, right: 0, top: `${2.1 - baselineZero(5.4)}pt` }}>
+                {".".repeat(bareDots)}
+              </span>
+            )}
           </div>
         );
       })}
@@ -398,7 +400,7 @@ export function BlockContent({ b }: { b: Block }) {
         </div>
       );
     case "answer":
-      return <AnswerRows labels={b.labels} extra={b.extra} padTop={b.padTop ?? 12} />;
+      return <AnswerRows labels={b.labels} extra={b.extra} padTop={b.padTop ?? 12} blank={b.blank} />;
     case "qtotal":
       // engine: text baseline at block top; closure rule at blockTop+3.3
       return (

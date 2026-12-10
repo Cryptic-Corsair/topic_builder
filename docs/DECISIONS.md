@@ -379,3 +379,95 @@ boundaries (0 under D10). gate:pagebreak PASSED — 21 checks green incl.
 negative controls (renamed-runs pagination still reproduces shared-page
 parts). Page cost: D10's +7.9% reverts toward the pre-P10 baseline — the
 finer unit wastes far less page space, closer to the real booklets.
+
+---
+
+## D12 — the continuous-flow default, and its reversal the next day (2026-12-09 → 2026-12-10, incident record)
+
+**What happened.** A source audit (`scripts/audit_question_pages.py`, every
+session's question-internal layout) showed the printed booklets typeset part
+runs continuously across pages — answer rows split under F2, the first leaf
+part riding the stem's page — far more often than D10/D11's keep-together
+admits. D12 therefore flipped `DEFAULT_PART_FLOW` to "continuous" (commit
+`356aa1d`, plus a first-leaf-rider exception in both paginators). The
+teacher then exported a 12-question topical paper (WPH11/01, 2026-12-10) and
+rejected the result outright: eight places where parts were spread over two
+pages — answer-row spill left near-blank pages (a lone "Acceleration =" row
++ the question total on an otherwise empty page: pp. 5, 9, 17, 24, 26) and
+parent intro lines stranded from their figure/table at a page bottom
+("The graph shows…" at the foot of p7, "The table shows…" at the foot of
+p22; also Q8(a) split by the first-leaf-rider exception, pp. 18/19).
+
+**The rule.** The teacher's product requirement — parts of a question are
+never spread over two pages — outranks a source-audit generalization about
+what the printed booklets tolerate. The default is back to the D11
+keep-together (`DEFAULT_PART_FLOW = "keep"`), the first-leaf-rider exception
+is deleted from both paginators, and the page-break gate now asserts unit
+atomicity (run + answers + glued first subpart whole on one page) with the
+D12-era rider regression inverted. "continuous" survives as a switch, not a
+default. If it is ever re-proposed, it needs the teacher's explicit sign-off
+on a full sample paper first — a real booklet "getting away with" a split
+does not mean the product wants splits.
+
+---
+
+## D13 — elastic answer spaces: trim rows to keep the part whole, stretch the page foot to fill (2026-12-10)
+
+**Commission.** Same review: "we are also wasting some space at the bottom
+unlike edexcel and that might be why our questions run into another page for
+space." The fixed 2×marks answer spaces left 45% of Unit-1 pages under 70%
+full (`scripts/probe_fill.ts`), and under keep-together a part that did not
+fit flushed whole — waste at the foot of the previous page.
+
+**The rule.** Answer spaces become elastic within measured real-booklet
+bounds. Floor `minSlots = max(2, ⌈marks×1.5⌉) + labels` — when a part unit
+does not fit the space left but fits at the floor, the paginator trims the
+rows and keeps the part on ONE page (`partUnitNeed(blocks, i, true)` prices
+the unit at its shrunk floor; the flush fires only when even the floor does
+not fit). Cap `maxSlots = max(rows, ⌈marks×3⌉) + labels` — after pagination,
+`stretchAnswerTails` grows the page's trailing answer (never past the cap,
+whole rows only, never a block followed by a closure chain) so the page
+fills to the foot exactly like the real booklets: P70968A p18 gives the
+4-mark drawing part the whole remaining page, p19 closes with 10 rows + the
+total at the foot (both reproduced).
+
+**Mechanism.** `paper-layout.answerH(slots, pad, labels)` is the single
+height formula; answer blocks carry `minSlots`/`maxSlots` set in BOTH
+planners (qp-plan.ts + pdf.ts); both paginators share `stretchAnswerTails`
+(part-units.ts) called once on the finished page lists. The trim mutates the
+planned block in place, so the gate's identity-based atomicity walk still
+matches.
+
+**Evidence.** gate:pagebreak 29 checks green: unit atomicity on both engines
+for wph11-2024-oct, wph12-2021-oct and a 10-question topical mix (59 part
+units), FILL armed on every answer-tailed page, arming controls fire,
+D9/D11 negative controls fire. probe_fill: the under-70% share drops from
+45% to the real booklet's own level. The kite question re-exported: (a)
+fills p1 to the foot, (b) sits whole on p2 with 10 rows + total — the real
+P70968A p18/p19 layout.
+
+---
+
+## D14 — scale-drawing parts print a BLANK drawing space, not dotted rows (2026-12-10)
+
+**Evidence.** The teacher compared our kite export with the real booklet side
+by side (WPH11 June 2022 P70968A p18): the real "(a) Determine … by using a
+scaled vector diagram (4)" gives the whole remaining page as CLEAN paper with
+"Tension = …" at the foot — no dotted rows. Ruled dots get in the way of
+ruler-and-protractor work and are simply not what Edexcel prints.
+
+**The rule.** A part whose text asks for a scaled vector diagram / scale
+drawing (`paper-text.ts isDrawingSpace`, 7 Unit-1 parts: 2019-jan Q15,
+2021-jun Q10, 2022-jun Q16, 2023-oct Q14, 2024-jun Q19, 2024-oct Q11,
+2025-jan Q18) prints its answer space BLANK — the D13 elastic bounds and the
+page-foot stretch still apply, only the bare dot rows are suppressed; the
+foot label keeps its own dotted segment. Parts whose answer space is an
+answerArea FIGURE already printed blank via the aaFigs branch — D14 covers
+the figure-less drawing parts. Both engines (pdf.ts renderQPBlocks +
+qp-render.tsx AnswerRows) honour `blank` identically.
+
+**Evidence.** The kite question re-exported both engines: (a) renders the
+blank full-page drawing space + "Tension =" at the foot (byte-for-byte the
+real p18 convention), (b) 10 rows + total. wph11-2019-jan Q15(a) renders
+blank over its grid figure. tsc clean; gate:pagebreak 29 green; gate:e2e 48
+green after the change.

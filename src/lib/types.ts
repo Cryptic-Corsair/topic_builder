@@ -93,6 +93,15 @@ export interface Part {
   figures: Figure[];
   subparts: SubPart[];
   msLabels?: string[];
+  /** D15 answer-space fidelity: PLAIN dotted answer rows measured in the
+   *  source QP by the engine (payload key `answerRows`). The real booklets
+   *  size each answer space to the expected response — 2021-jun Q11 prints
+   *  three 2-mark parts with 4, 5+label and 4+label rows; scaled-drawing
+   *  parts get none — so the planners size answer blocks from this count
+   *  and only fall back to the marks rule when absent (WPH01/WPH12
+   *  extractions not yet re-measured). 0 is meaningful: the real part
+   *  prints no dotted rows. */
+  answerRows?: number;
 }
 
 export interface Option {

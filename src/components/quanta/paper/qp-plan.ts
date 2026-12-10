@@ -11,9 +11,9 @@ import type { Part, Question, SubPart, Figure, Option } from "@/lib/types";
 import {
   DOT_X0, DOT_X1, RIGHT, TEXT_RIGHT, STEM_TEXT_X, CONTEXT_RIGHT, NUM_X, marksWord,
   BODY, PARA_GAP, ROW, ANS_PAD_TOP, FIG_PAD_TOP, FIG_PAD_BOTTOM, CREDIT_RISE,
-  answerH,
+  answerH, answerSpaceSpec,
 } from "@/lib/paper-layout";
-import { sanitize, scrubStem, tokenizeBold, tokenizeWithBoxes, isLabelLine, type Run } from "@/lib/paper-text";
+import { sanitize, scrubStem, tokenizeBold, tokenizeWithBoxes, isLabelLine, isDrawingSpace, type Run } from "@/lib/paper-text";
 import { joinParagraphs } from "@/lib/paragraphs";
 import type { AnsLabel, Block } from "./paper-blocks";
 import type { StemTable } from "@/lib/types";
@@ -197,12 +197,23 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
         });
       }
     } else {
-      // real rows-per-marks mode (five sources): exactly 2×marks, min 2 —
-      // mirror of pdf.ts planPart
-      const rows = Math.min(16, Math.max(2, marks * 2)) + tailLabels.length;
+      // D15: the measured source answer space rules when the payload carries
+      // one (paper-layout.answerSpaceSpec — single sizing rule for BOTH
+      // planners); the marks rule is only the fallback for extractions that
+      // have not been re-measured yet (WPH01/WPH12)
+      const spec = answerSpaceSpec(marks, (part as Part).answerRows,
+        tailLabels.length, isDrawingSpace(body));
       blocks.push({
-        kind: "answer", labels: tailLabels, extra: rows - tailLabels.length, x: labelX,
-        h: answerH(rows, ANS_PAD_TOP, tailLabels.length), splittable: true,
+        kind: "answer", labels: tailLabels,
+        extra: spec.rows - tailLabels.length, x: labelX,
+        h: answerH(spec.rows, ANS_PAD_TOP, tailLabels.length), splittable: true,
+        // D13 elastic bounds re-derived from the measured space: the paginator
+        // may trim ≤2 rows to keep this part on one page, or extend it to
+        // fill the page foot exactly like the real booklets
+        minSlots: spec.minSlots,
+        maxSlots: spec.maxSlots,
+        // D14: drawing parts print a BLANK space (pdf.ts planPart twin)
+        blank: isDrawingSpace(body),
       });
     }
   } else if (tailLabels.length) {
@@ -435,10 +446,19 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
   if (merge) {
     const stemCount = blocks.length;
     if (mergedMarks > 0) {
-      const rows = Math.min(16, Math.max(2, mergedMarks * 2)) + mergedTail.length;
+      // D15: the merged part's own measured answer space (its body became
+      // the stem — answerSpaceSpec twin of pdf.ts planQuestion)
+      const spec = answerSpaceSpec(mergedMarks,
+        (first as Part | undefined)?.answerRows,
+        mergedTail.length, isDrawingSpace(stemLines));
       blocks.push({
-        kind: "answer", labels: mergedTail, extra: rows - mergedTail.length, x: 60.9,
-        h: answerH(rows, ANS_PAD_TOP, mergedTail.length), splittable: true,
+        kind: "answer", labels: mergedTail,
+        extra: spec.rows - mergedTail.length, x: 60.9,
+        minSlots: spec.minSlots,
+        maxSlots: spec.maxSlots,
+        h: answerH(spec.rows, ANS_PAD_TOP, mergedTail.length), splittable: true,
+        // D14: merged single-part questions carry the part text as the stem
+        blank: isDrawingSpace(stemLines),
       });
     } else if (mergedTail.length) {
       blocks.push({ kind: "answer", labels: mergedTail, extra: 0, x: 60.9, h: answerH(mergedTail.length, ANS_PAD_TOP, mergedTail.length), splittable: false });

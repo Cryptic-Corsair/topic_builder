@@ -3,18 +3,18 @@
  * commissioned (2026-12):
  *   D9 "fresh page per written question" — the page where written question
  *      N ends must never also open written question N+1.
- *   D12 "the real booklets' part flow" (2026-12-09) — parts typeset
- *      CONTINUOUSLY like the printed papers (audited against every source:
- *      scripts/audit_question_pages.py — 154 over-pushes dropped to ~18
- *      borderline deltas): a part's RUN (label + text + figures + marks
- *      line) places atomically when it fits the remaining space and moves
- *      to the next page otherwise; the ANSWER space splits under F2; and
- *      the question's FIRST part rides the stem's page — when its whole
- *      unit does not fit the remaining space it still STARTS there if its
- *      head + two answer rows fit, letting the rest flow (the
- *      big-diagram-in-part-(a) class the teacher reported, evidenced by
- *      WPH12 June 2025 Q13(a) and January 2025 Q15(a) in their real
- *      papers — asserted here as regression cases).
+ *   D11 "part keep-together" (2026-12-09, re-commissioned 2026-12-10) —
+ *      a (sub)part's unit — its run (label + text + figures + "(N)" line),
+ *      its answer space, and its FIRST subpart's whole unit (a parent's
+ *      intro never dangles at a page bottom) — is placed WHOLLY on one page
+ *      or opens the next page whole. Later subparts are their own units and
+ *      may lawfully open the next page. No part is ever spread over two
+ *      pages; units taller than a full page open fresh and flow internally.
+ *      (The D12 "continuous" default — answer rows splitting under F2, the
+ *      first leaf part riding the stem's page — was rejected by the teacher
+ *      on 2026-12-10 after an exported topical paper showed eight such
+ *      splits, including near-blank spill pages; the first-rider exception
+ *      is gone and this gate now asserts the opposite: atomicity.)
  *
  * Proofs, all on REAL DB questions:
  *   P1 STRUCTURAL (live canvas pipeline) — planQpSections (qp-plan.ts, the
@@ -25,19 +25,19 @@
  *   P1-NEGATIVE CONTROL — the same plan with the between-question brks
  *      stripped MUST violate the D9 invariant, proving the check can
  *      detect the defect it exists for.
- *   P1b RUN ATOMICITY — a part run that fits a page never SPLITS mid-run
- *      (label+text+figures+marks stay together); a synthetic mid-run split
- *      must fire the checker.
- *   P1c FIRST-RIDER REGRESSION — the D12 evidence questions: their first
- *      part must share the stem's page in the LIVE plan.
+ *   P1b UNIT ATOMICITY — every part unit that fits a page (the paginators'
+ *      own partUnitNeed <= usable) must have ALL its blocks — run, answers,
+ *      glued first subpart — on ONE page. A synthetic mid-unit split must
+ *      fire the checker (arming control).
  *   P2 ARTIFACT (export engine) — buildPaperWithAudit (pdf.ts, real formula
  *      heights, real fonts, cover + furniture) → PDF bytes → pdftotext
  *      -layout per page → no written question's stem may appear after a
  *      written question's "(Total for Question N" on the same page.
- *   P2b RUN ATOMICITY on the export engine's own exposed plan, plus the
- *      synthetic mid-run split arming control.
- *   P2c FIRST-RIDER REGRESSION in the export engine — the D12 evidence
- *      questions' PDFs: part (a) on the same page as the stem.
+ *   P2b UNIT ATOMICITY on the export engine's own exposed plan, plus the
+ *      synthetic mid-unit split arming control.
+ *   P2c the teacher's evidence questions (WPH12 June 2025 Q13, January
+ *      2025 Q15 — the cases D12 cited FOR splitting): their first part
+ *      must now be atomic in the exported plan (never split across pages).
  *
  * Exit 0 = policies hold everywhere and every negative control fired.
  */
@@ -46,11 +46,11 @@ import { execFileSync } from "child_process";
 import { PrismaClient } from "@prisma/client";
 import { buildPaperWithAudit } from "../src/lib/pdf";
 import type { Question } from "../src/lib/types";
-import { planQpSections } from "../src/components/quanta/paper/qp-plan";
+import { planQpSections, planQuestion } from "../src/components/quanta/paper/qp-plan";
 import { paginateBlocks, type ResolvedBlock } from "../src/components/quanta/paper/paginate";
 import { MEASURED_KINDS, type Block } from "../src/components/quanta/paper/paper-blocks";
-import { LIMIT, TOP_FIRST } from "../src/lib/paper-layout";
-import { partUnitEnd, type UnitBlock, isPartRun } from "../src/lib/part-units";
+import { LIMIT, TOP_FIRST, ROW } from "../src/lib/paper-layout";
+import { partUnitEnd, partUnitNeed, type UnitBlock, isPartRun } from "../src/lib/part-units";
 
 const DB = new PrismaClient();
 const TMP = "/tmp/quanta-pagebreak";
@@ -113,7 +113,7 @@ function checkInvariant(tag: string, pages: ResolvedBlock[][], mcqCount: number,
   return violations;
 }
 
-/* ------------------------------------------- part-run helpers (D12) ----- */
+/* ------------------------------------------- part-unit helpers (D11) --- */
 
 /** Is block index i the opener of its part run? Runs are contiguous. */
 const isRunOpener = (blocks: UnitBlock[], i: number) => {
@@ -121,37 +121,23 @@ const isRunOpener = (blocks: UnitBlock[], i: number) => {
   return !!R && isPartRun(R) && (i === 0 || blocks[i - 1].run !== R);
 };
 
-/** The question's FIRST part rider: run id ends '-p0' and it has no child
- * runs anywhere in the block list (a leaf). It may legitimately flow
- * block-by-block under D12, so run atomicity does not apply to it. */
-function isFirstLeafRider(blocks: UnitBlock[], i: number): boolean {
-  const R = blocks[i].run;
-  if (!R || !R.endsWith("-p0")) return false;
-  for (const b of blocks) {
-    if (b.run && b.run.startsWith(R + "-")) return false;
-  }
-  return true;
-}
-
-/** D12 run atomicity: a part run (label + text + figures + marks line) that
- * fits on one page must have ALL its blocks on ONE page. The first leaf
- * rider is exempt (it may flow block-by-block like the real booklet's
- * continuous typesetting); answer blocks after the run are NOT part of the
- * run and split freely under F2. */
-function checkRunAtomicity(tag: string, blocks: UnitBlock[], pages: UnitBlock[][], usable: number, negative = false): number {
+/** D11 / 2026-12-10 unit atomicity: every part unit — its run (label, text,
+ * figures, marks line), its answer space, and the glued first subpart —
+ * that fits a page (the paginators' own criterion: partUnitNeed <= usable)
+ * must have ALL its blocks on ONE page. No exemptions: the first leaf part
+ * is a unit like any other (the D12 first-rider exception was removed by
+ * the teacher's 2026-12-10 review — it split Q8 (a) across pages). */
+function checkUnitAtomicity(tag: string, blocks: UnitBlock[], pages: UnitBlock[][], usable: number, negative = false): number {
   let violations = 0;
   let checked = 0;
   for (let i = 0; i < blocks.length; i++) {
     if (!isRunOpener(blocks, i)) continue;
-    const R = blocks[i].run!;
-    if (isFirstLeafRider(blocks, i)) continue;
-    let runH = 0;
-    let j = i;
-    while (j < blocks.length && blocks[j].run === R) { runH += blocks[j].h; j++; }
-    if (runH > usable) continue;                       // oversize run: flows under F1–F5
+    const need = partUnitNeed(blocks, i, true);
+    if (need == null || need > usable) continue;         // cannot be whole even shrunk: flows
+    const end = partUnitEnd(blocks, i);
     checked++;
     const home = new Set<number>();
-    for (let t = i; t < j; t++) {
+    for (let t = i; t < end; t++) {
       let found = -1;
       for (let pi = 0; pi < pages.length && found < 0; pi++) {
         if (pages[pi].includes(blocks[t])) found = pi;
@@ -160,34 +146,39 @@ function checkRunAtomicity(tag: string, blocks: UnitBlock[], pages: UnitBlock[][
     }
     if (home.size > 1 || home.has(-1)) {
       violations++;
-      if (!negative) fail(`${tag}: part run ${R} (${runH.toFixed(1)}pt, fits a page) split across pages ${[...home].map((p) => (p < 0 ? "?" : p + 1)).join("/")}`);
+      if (!negative) fail(`${tag}: part unit ${blocks[i].run} (${need.toFixed(1)}pt, fits a page) split across pages ${[...home].map((p) => (p < 0 ? "?" : p + 1)).join("/")}`);
     }
-    i = j - 1;
+    i = end - 1;   // the glued first subpart is inside this extent
   }
-  if (!negative && !violations) ok(`${tag}: ${checked} part runs atomic (label+text+figures+marks stay whole)`);
+  if (!negative && !violations) ok(`${tag}: ${checked} part units atomic (run + answers + first subpart stay whole)`);
   return violations;
 }
 
-/** D12 first-rider regression: in the LIVE plan, the question's first leaf
- * part's partFirst must sit on the SAME page as the question's qstem. */
-function checkFirstRider(tag: string, blocks: UnitBlock[], pages: UnitBlock[][]): void {
-  for (let i = 0; i < blocks.length; i++) {
-    if (blocks[i].kind !== "qstem") continue;
-    const qn = num((blocks[i] as { num: string }).num);
-    // the SAME question's first part run (never a later question's)
-    let j = i + 1;
-    while (j < blocks.length && !(isRunOpener(blocks, j) && blocks[j].run!.startsWith(`q${qn}-p0`))) j++;
-    if (j >= blocks.length) continue;                    // MCQs have no parts
-    const R = blocks[j].run!;
-    if (!isFirstLeafRider(blocks, j)) continue;         // parents: D11 parent rule still governs
-    const stemPage = pages.findIndex((p) => p.includes(blocks[i]));
-    const firstPage = pages.findIndex((p) => p.some((b) => b.run === R && b.kind === "partFirst"));
-    if (stemPage >= 0 && firstPage >= 0 && stemPage !== firstPage) {
-      fail(`${tag}: question stem on page ${stemPage + 1} but its first part ${R} opens page ${firstPage + 1} (the first leaf part must ride the stem's page)`);
-    } else if (stemPage >= 0 && firstPage >= 0) {
-      ok(`${tag}: first part ${R} rides the stem's page ${stemPage + 1} (D12)`);
+/* ------------------------------------------------------------- D13 fill --- */
+
+/** D13 fill-to-bottom: every page whose trailing content block is an answer
+ * must have consumed the page's leftover rows — unless the answer already
+ * sits at its maxSlots cap. Proves the stretch ran on this plan. */
+function checkFill(tag: string, pages: any[][], usable: number): void {
+  let bad = 0;
+  let checked = 0;
+  for (const page of pages) {
+    let used = 0;
+    for (const b of page) used += b.h;
+    const leftover = usable - used;
+    let k = page.length - 1;
+    while (k >= 0 && (page[k].kind === "qtotal" || page[k].kind === "secTotal")) k--;
+    const tail = k >= 0 ? page[k] : null;
+    if (!tail || tail.kind !== "answer") continue;
+    checked++;
+    const slots = (tail.labels?.length ?? 0) + (tail.extra ?? 0);
+    const max = tail.maxSlots ?? slots;
+    if (leftover >= ROW && slots < max) {
+      bad++;
+      fail(`${tag}: page ends with a ${slots}/${max}-row answer but ${leftover.toFixed(0)}pt remains — the fill-to-bottom stretch did not run`);
     }
   }
+  if (!bad) ok(`${tag}: ${checked} answer-tailed pages filled to the bottom (D13 stretch armed)`);
 }
 
 /* --------------------------------------------------------------- P1 run */
@@ -219,28 +210,28 @@ function p1(tag: string, qs: Question[]) {
   const v = checkInvariant(tag, pages, mcqCount, writtenCount);
   if (!v) ok(`${tag}: live-plan pagination clean — ${pages.length} pages, ${writtenCount} written Qs each on a fresh opener`);
 
-  // P1b — D12 run atomicity must hold on the same plan
-  checkRunAtomicity(`${tag}-RUNS`, resolved as unknown as UnitBlock[], pages as unknown as UnitBlock[][], usable);
+  // P1b — D11 unit atomicity must hold on the same plan
+  checkUnitAtomicity(`${tag}-UNITS`, resolved as unknown as UnitBlock[], pages as unknown as UnitBlock[][], usable);
+  checkFill(`${tag}-FILL`, pages as unknown as any[][], usable);
 
-  // P1b arming control — a synthetic mid-run split of a real fitting run
+  // P1b arming control — a synthetic mid-unit split of a real fitting unit
   // must fire the checker (proving it detects splits in live-plan data)
   const flat = (pages as unknown as UnitBlock[][]).flat();
   let cut = -1;
   for (let idx = 0; idx < flat.length; idx++) {
-    if (!isRunOpener(flat, idx) || isFirstLeafRider(flat, idx)) continue;
-    let runH = 0, k = idx;
-    while (k < flat.length && flat[k].run === flat[idx].run) { runH += flat[k].h; k++; }
-    if (runH <= usable && k - idx >= 2) { cut = idx; break; }
+    if (!isRunOpener(flat, idx)) continue;
+    const need = partUnitNeed(flat, idx);
+    const end = need == null ? idx : partUnitEnd(flat, idx);
+    if (need != null && need <= usable && end - idx >= 2) { cut = idx; break; }
   }
   if (cut >= 0) {
     const synthetic = [flat.slice(0, cut + 1), flat.slice(cut + 1)] as unknown as UnitBlock[][];
-    const sv = checkRunAtomicity(`${tag}-RUNARM`, flat, synthetic, usable, true);
-    if (sv > 0) { armFired += sv; ok(`${tag}: synthetic mid-run split FIRED the run checker (${sv}) — armed`); }
-    else fail(`${tag}: synthetic mid-run split did NOT fire — the run checker cannot detect splits`);
+    const sv = checkUnitAtomicity(`${tag}-UNITARM`, flat, synthetic, usable, true);
+    if (sv > 0) { armFired += sv; ok(`${tag}: synthetic mid-unit split FIRED the unit checker (${sv}) — armed`); }
+    else fail(`${tag}: synthetic mid-unit split did NOT fire — the unit checker cannot detect splits`);
+  } else {
+    fail(`${tag}: no fitting multi-block part unit found for the synthetic arming split`);
   }
-
-  // P1c — the first rider must ride the stem's page
-  checkFirstRider(`${tag}-RIDER`, resolved as unknown as UnitBlock[], pages as unknown as UnitBlock[][]);
 
   // negative control — strip the between-written brks (the old behaviour);
   // violations here are the SUCCESS signal (the check detects the defect)
@@ -281,7 +272,6 @@ function pageSummary(pages: ResolvedBlock[][]): string {
 const STEM_TEXT_RE = /^ {0,60}(?:\*\s*)?(\d{1,2})\s+\S/;
 const STEM_LONE_RE = /^ {0,60}(?:\*\s*)?(\d{1,2})\s*$/;
 const TOTAL_RE = /\(Total for Question (\d+) =/;
-const PART_A_RE = /^ {0,30}\(a\)/m;
 
 async function p2(tag: string, qs: Question[]) {
   const mcqCount = qs.filter((q) => q.type === "mcq").length;
@@ -291,30 +281,30 @@ async function p2(tag: string, qs: Question[]) {
   const pdf = `${TMP}/${tag}.pdf`;
   writeFileSync(pdf, bytes);
 
-  /* P2b — D12 run atomicity on the export engine's OWN paginated pages
+  /* P2b — D11 unit atomicity on the export engine's OWN paginated pages
    * (captured before drawing, so this is the real plan), plus the synthetic
-   * mid-run split arming control on the real engine blocks. */
+   * mid-unit split arming control on the real engine blocks. */
   if (plan) {
     const eBlocks = plan.blocks as unknown as UnitBlock[];
     const ePages = plan.pages as unknown as UnitBlock[][];
     const usable = LIMIT - TOP_FIRST;
-    checkRunAtomicity(`${tag}-P2RUNS`, eBlocks, ePages, usable);
-    checkFirstRider(`${tag}-P2RIDER`, eBlocks, ePages);
+    checkUnitAtomicity(`${tag}-P2UNITS`, eBlocks, ePages, usable);
+    checkFill(`${tag}-P2FILL`, ePages as unknown as any[][], usable);
     const flat = ePages.flat();
     let cut = -1;
     for (let idx = 0; idx < flat.length; idx++) {
-      if (!isRunOpener(flat, idx) || isFirstLeafRider(flat, idx)) continue;
-      let runH = 0, k = idx;
-      while (k < flat.length && flat[k].run === flat[idx].run) { runH += flat[k].h; k++; }
-      if (runH <= usable && k - idx >= 2) { cut = idx; break; }
+      if (!isRunOpener(flat, idx)) continue;
+      const need = partUnitNeed(flat, idx);
+      const end = need == null ? idx : partUnitEnd(flat, idx);
+      if (need != null && need <= usable && end - idx >= 2) { cut = idx; break; }
     }
     if (cut >= 0) {
       const synthetic = [flat.slice(0, cut + 1), flat.slice(cut + 1)] as unknown as UnitBlock[][];
-      const sv = checkRunAtomicity(`${tag}-P2ARM`, flat, synthetic, usable, true);
-      if (sv > 0) ok(`${tag}: export engine — synthetic mid-run split FIRED the checker (${sv}) — armed on engine blocks`);
-      else fail(`${tag}: synthetic mid-run split did NOT fire on engine blocks`);
+      const sv = checkUnitAtomicity(`${tag}-P2ARM`, flat, synthetic, usable, true);
+      if (sv > 0) ok(`${tag}: export engine — synthetic mid-unit split FIRED the checker (${sv}) — armed on engine blocks`);
+      else fail(`${tag}: synthetic mid-unit split did NOT fire on engine blocks`);
     } else {
-      fail(`${tag}: no multi-block fitting run found for the synthetic arming split`);
+      fail(`${tag}: no fitting multi-block part unit found for the synthetic arming split`);
     }
   } else {
     fail(`${tag}: exposePlan returned no plan — gate cannot check the export engine's parts`);
@@ -372,27 +362,35 @@ async function p2(tag: string, qs: Question[]) {
   console.log(`      ${tag} artifact map: ${map.join("  ")}`);
 }
 
-/* P2c — the D12 EVIDENCE questions from the teacher's complaint: their
- * first part (a) must share the stem's page in the exported PDF. */
+/* P2c — the teacher's evidence questions (the cases D12 cited FOR splitting):
+ * their first part must now be ATOMIC in the exported plan — never spread
+ * over two pages (2026-12-10 commission; the old check asserted the opposite
+ * and was inverted with the policy). */
 async function p2c(id: string) {
   const row = await DB.question.findUnique({ where: { id } });
   if (!row) return fail(`P2c: ${id} not in DB`);
   const q = JSON.parse((row as { payload: string }).payload) as Question;
-  const { bytes } = await buildPaperWithAudit([q], "qp", undefined, {});
-  const pdf = `${TMP}/p2c-${id}.pdf`;
-  writeFileSync(pdf, bytes);
-  const layout = execFileSync("pdftotext", ["-layout", pdf, "-"], { stdio: ["ignore", "pipe", "pipe"] }).toString();
-  const pages = layout.split(/\f/);
-  if (pages.length && !pages[pages.length - 1].trim()) pages.pop();
-  const stemPage = pages.findIndex((t) => new RegExp(`^ {0,60}(?:\\*\\s*)?1\\s+\\S`, "m").test(t));
-  const partAPage = pages.findIndex((t) => PART_A_RE.test(t));
-  if (stemPage < 0 || partAPage < 0) {
-    return fail(`P2c ${id}: stem or part (a) not found in the pdftotext map (harness)`);
-  }
-  if (stemPage !== partAPage) {
-    fail(`P2c ${id}: part (a) opens pdf page ${partAPage + 1} while the stem sits on page ${stemPage + 1} — the first part must ride the stem's page`);
+  const { plan } = await buildPaperWithAudit([q], "qp", undefined, { exposePlan: true });
+  if (!plan) return fail(`P2c ${id}: no exposed plan (harness)`);
+  const blocks = plan.blocks as unknown as UnitBlock[];
+  const pages = plan.pages as unknown as UnitBlock[][];
+  const usable = LIMIT - TOP_FIRST;
+  const i = blocks.findIndex((b, idx) => isRunOpener(blocks, idx) && b.run!.endsWith("-p0"));
+  if (i < 0) return fail(`P2c ${id}: no first part unit found in the plan (harness)`);
+  const need = partUnitNeed(blocks, i);
+  const end = partUnitEnd(blocks, i);
+  if (need != null && need <= usable) {
+    const home = new Set<number>();
+    for (let t = i; t < end; t++) {
+      home.add(pages.findIndex((p) => p.includes(blocks[t])));
+    }
+    if (home.size > 1 || home.has(-1)) {
+      fail(`P2c ${id}: first part spread over pages ${[...home].map((p) => (p < 0 ? "?" : p + 1)).join("/")} — must be atomic`);
+    } else {
+      ok(`P2c ${id}: first part atomic on page ${[...home][0] + 1} (${need.toFixed(1)}pt unit)`);
+    }
   } else {
-    ok(`P2c ${id}: part (a) rides the stem's page ${stemPage + 1} (D12 evidence)`);
+    ok(`P2c ${id}: first part unit (${need == null ? "?" : need.toFixed(1)}pt) exceeds a page — flows under F1–F5 (exempt)`);
   }
 }
 
@@ -431,9 +429,57 @@ async function main() {
     fail(`topical-mixed lookup incomplete: ${rows.length}/${mixedIds.length}`);
   }
 
-  // the D12 regression evidence (the teacher's reported class, real papers)
+  // the teacher's 2026-12-10 evidence questions — the first part must be atomic
   await p2c("wph12-2025-jun-Q13");
   await p2c("wph12-2025-jan-Q15");
+
+  /* P15 — D15 measured answer spaces: the planners must size answer blocks
+   * from the payload's measured `answerRows`, not the legacy marks×2 rule.
+   * 2021-jun Q11 is the canonical evidence: its three 2-mark parts print 4,
+   * 5+label and 4+label rows in the real booklet (P66393A p9) — mechanical
+   * 2×marks would give all three the same 4+labels. Checked twice:
+   *   1. the LIVE planner (qp-plan.planQuestion, pre-pagination, exact) —
+   *      extras must equal the measured counts;
+   *   2. the EXPORT plan — part (b) must keep ≥5 plain rows: the marks rule
+   *      (2×marks, floor 1.5×marks) can never produce 5 for a 2-mark part,
+   *      so this tripwire fires if the export planner reverts. (a)/(c) are
+   *      pagination-elastic and only asserted in the live plan. */
+  {
+    const row = await DB.question.findUnique({ where: { id: "wph11-2021-jun-Q11" } });
+    if (!row) fail("P15: wph11-2021-jun-Q11 not in DB");
+    else {
+      const q = JSON.parse((row as { payload: string }).payload) as Question;
+      const want: Array<{ run: string; extra: number; labels: number }> = [
+        { run: "q1-p0", extra: 4, labels: 0 },
+        { run: "q1-p1", extra: 5, labels: 1 },
+        { run: "q1-p2", extra: 4, labels: 1 },
+      ];
+      const liveBlocks = planQuestion(q, 1) as any[];
+      for (const w of want) {
+        const i = liveBlocks.findIndex((b, idx) => b.run === w.run
+          && (idx === 0 || liveBlocks[idx - 1].run !== b.run));
+        const ans = i >= 0 ? liveBlocks.slice(i).find((b) => !b.run && b.kind === "answer") : undefined;
+        if (!ans) fail(`P15 live ${w.run}: no answer block after the part run`);
+        else if (ans.extra !== w.extra || (ans.labels?.length ?? 0) !== w.labels) {
+          fail(`P15 live ${w.run}: planned ${ans.extra}+${ans.labels?.length ?? 0} rows, ` +
+            `source booklet measures ${w.extra}+${w.labels} (D15 measured answerRows ignored?)`);
+        } else ok(`P15 live ${w.run}: ${ans.extra}+${ans.labels?.length ?? 0} rows — matches the source booklet`);
+      }
+      const { plan } = await buildPaperWithAudit([q], "qp", undefined, { exposePlan: true });
+      if (!plan) fail("P15 export: no exposed plan (harness)");
+      else {
+        const blocks = plan.blocks as any[];
+        const i = blocks.findIndex((b, idx) => b.run === "q1-p1"
+          && (idx === 0 || blocks[idx - 1].run !== b.run));
+        const ans = i >= 0 ? blocks.slice(i).find((b) => !b.run && b.kind === "answer") : undefined;
+        if (!ans) fail("P15 export q1-p1: no answer block after the part run");
+        else if ((ans.extra ?? 0) < 5) {
+          fail(`P15 export q1-p1: ${ans.extra}+${ans.labels?.length ?? 0} rows — the 2-mark part must ` +
+            `keep its measured 5 plain rows (marks×2 fallback would cap at 4)`);
+        } else ok(`P15 export q1-p1: ${ans.extra}+${ans.labels?.length ?? 0} rows — measured size survives pagination`);
+      }
+    }
+  }
 
   console.log("");
   if (armFired === 0) {

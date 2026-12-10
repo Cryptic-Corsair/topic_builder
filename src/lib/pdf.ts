@@ -27,10 +27,11 @@ import {
   pushGraphicsState, popGraphicsState,
 } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
-import { marksWord } from "@/lib/paper-layout";
-import { partUnitNeed, DEFAULT_PART_FLOW, type PartFlow } from "@/lib/part-units";
+import { marksWord, answerSpaceSpec } from "@/lib/paper-layout";
+import { partUnitNeed, DEFAULT_PART_FLOW, stretchAnswerTails, type PartFlow } from "@/lib/part-units";
 import { normalizePaperSettings, type PaperSettings } from "@/lib/paper-settings";
 import { joinParagraphs } from "@/lib/paragraphs";
+import { isDrawingSpace } from "@/lib/paper-text";
 import { isAbsolute, join, resolve } from "path";
 import type { Question, Part, SubPart, Option, StemTable } from "@/lib/types";
 import registryJson from "@/lib/paper-registry.json";
@@ -553,7 +554,7 @@ type BlockBody =
   | { kind: "opts"; options: Option[]; x: number; h: number }
   | { kind: "optsFig"; path: string; img: PDFImage; dw: number; dh: number; x: number; h: number; optFracs?: number[] }
   | { kind: "marks"; n: number; h: number }
-  | { kind: "answer"; labels: AnsLabel[]; extra: number; x: number; h: number; splittable: boolean; padTop?: number }
+  | { kind: "answer"; labels: AnsLabel[]; extra: number; x: number; h: number; splittable: boolean; padTop?: number; minSlots?: number; maxSlots?: number; blank?: boolean }
   | { kind: "qtotal"; text: string; rule: boolean; h: number }
   | { kind: "secTotal"; text: string; h: number }
   | { kind: "brk"; h: number };
@@ -839,13 +840,26 @@ function planPart(
         });
       }
     } else {
-      // real rows-per-marks mode across 40+ measured questions (five sources):
-      // 1→2, 2→4, 3→6, 4→8, 5→10, 6→12 — i.e. exactly 2×marks; the old min-3
-      // clamp gave 1-mark parts a phantom third row no real booklet prints
-      const rows = Math.min(16, Math.max(2, marks * 2)) + tailLabels.length;
+      // D15: the measured source answer space rules when the payload carries
+      // one (paper-layout.answerSpaceSpec — single sizing rule for BOTH
+      // planners; the old "exactly 2×marks across 40+ measured questions"
+      // note was the modal case mistaken for the rule — 2021-jun Q11 prints
+      // three 2-mark parts with 4, 5+label and 4+label rows). The marks rule
+      // is only the fallback for extractions not yet re-measured.
+      const spec = answerSpaceSpec(marks, (part as Part).answerRows,
+        tailLabels.length, isDrawingSpace(body));
       blocks.push({
-        kind: "answer", labels: tailLabels, extra: rows - tailLabels.length, x: labelX,
-        h: answerH(rows, ANS_PAD_TOP, tailLabels.length), splittable: true,
+        kind: "answer", labels: tailLabels,
+        extra: spec.rows - tailLabels.length, x: labelX,
+        h: answerH(spec.rows, ANS_PAD_TOP, tailLabels.length), splittable: true,
+        // D13 elastic bounds re-derived from the measured space (≤2-row trim,
+        // page-foot stretch; blank drawing spaces may fill the whole foot)
+        minSlots: spec.minSlots,
+        maxSlots: spec.maxSlots,
+        // D14: a part that asks for a scaled vector diagram / scale drawing
+        // prints a BLANK drawing space (no dotted rows) — the real booklet
+        // keeps drawing paper clean; the result label still sits at the foot
+        blank: isDrawingSpace(body),
       });
     }
   } else if (tailLabels.length) {
@@ -1130,10 +1144,19 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
     // answer rows still flow after them so pages keep filling (F5)
     const stemCount = blocks.length;
     if (mergedMarks > 0) {
-      const rows = Math.min(16, Math.max(2, mergedMarks * 2)) + mergedTail.length;
+      // D15: the merged part's own measured answer space (its body became
+      // the stem — answerSpaceSpec twin of qp-plan.ts planQuestion)
+      const spec = answerSpaceSpec(mergedMarks,
+        (first as Part | undefined)?.answerRows,
+        mergedTail.length, isDrawingSpace(stemLines));
       blocks.push({
-        kind: "answer", labels: mergedTail, extra: rows - mergedTail.length, x: 60.9,
-        h: answerH(rows, ANS_PAD_TOP, mergedTail.length), splittable: true,
+        kind: "answer", labels: mergedTail,
+        extra: spec.rows - mergedTail.length, x: 60.9,
+        h: answerH(spec.rows, ANS_PAD_TOP, mergedTail.length), splittable: true,
+        minSlots: spec.minSlots,
+        maxSlots: spec.maxSlots,
+        // D14: merged single-part questions carry the part text as the stem
+        blank: isDrawingSpace(stemLines),
       });
     } else if (mergedTail.length) {
       blocks.push({ kind: "answer", labels: mergedTail, extra: 0, x: 60.9, h: answerH(mergedTail.length, ANS_PAD_TOP, mergedTail.length), splittable: false });
@@ -1228,30 +1251,20 @@ function paginate(blocks: Block[], usableH: number, partFlow: PartFlow = DEFAULT
        * insertion in paginate.ts (live canvas) — the two engines must not
        * drift. */
       const unitNeed = partUnitNeed(blocks, i);
+      /* D13: the same unit priced at its shrunk answer floor — the unit may
+       * stay on this page with trimmed rows whenever even the floor fits */
+      const unitNeedMin = partUnitNeed(blocks, i, true) ?? unitNeed ?? 0;
 
-      /* D12 (2026-12-09): the question's FIRST LEAF part rides the stem's
-       * page — when its whole unit does not fit the remaining space, it
-       * still STARTS there if its head + two answer rows fit, and its answer
-       * rows split under F2 (real-paper evidence: WPH12 June 2025 Q13(a) —
-       * the label, text and the v-T graph share the stem's page while the
-       * answer rows flow to the next page; WPH12 2023-jan Q17(b)/(c) same).
-       * Parents with subparts and later parts keep the whole-unit rule
-       * (WPH11 June 2019 Q18 (a)(ii) opens its own page whole). Without
-       * this, a big diagram inside part (a) made the engine move the whole
-       * part and strand half a page after the stem. */
-      const firstLeafRider = !!b.run && b.run.endsWith("-p0")
-        && !blocks.slice(i, j).some((bl: any) => bl.run && bl.run !== b.run
-          && bl.run.startsWith(b.run + "-"));
-      if (partFlow === "keep" && !firstLeafRider && unitNeed != null && y < unitNeed) flush();
-      /* the first leaf rider never flushes at the unit level: its run-level
-       * check below either places it whole (fits) or flows it block-by-block
-       * (the real booklet's continuous behaviour) */
+      /* 2026-12-10: the D12 "first leaf rider" exception is gone — it let
+       * the question's first leaf part start on the stem's page and split
+       * its answer rows across the page break, which is exactly the defect
+       * the teacher rejected in the exported topical paper (Q8 (a) split
+       * p18/p19). Under "keep" every part unit — first leaf included — is
+       * placed whole or opens the next page whole. */
+      if (partFlow === "keep" && unitNeed != null && y < unitNeedMin) flush();
       const need = h + needAfter(j);
       if (y < need) {
-        /* D12: the first leaf rider flows block-by-block instead of
-         * flushing whole (the real booklet keeps its label, text and
-         * diagram on the stem's page and lets the rest flow) */
-        if (need <= usableH && !firstLeafRider) {
+        if (need <= usableH) {
           flush();
         } else {
           // a run that can never fit on a fresh page together with its
@@ -1293,6 +1306,19 @@ function paginate(blocks: Block[], usableH: number, partFlow: PartFlow = DEFAULT
         cur.push(b); y -= b.h; i++; continue;
       }
       if (y >= b.h + reserve) { cur.push(b); y -= b.h; i++; continue; }   // fits with its closure
+      /* D13 shrink-to-fit: keep this part on ONE page — trim answer rows down
+       * to minSlots (1.5 rows/mark) so the space fits what is left, instead of
+       * splitting it across the page break (teacher review 2026-12-10: "parts
+       * of questions are being spread over two pages"). The trimmed space is
+       * still generous; below the floor the F2 flow below takes over. */
+      const minSlots = b.minSlots ?? 2;
+      let s = slots;
+      while (s > minSlots && answerH(s, pad, b.labels.length) + reserve > y) s--;
+      if (s >= minSlots && s < slots && answerH(s, pad, b.labels.length) + reserve <= y) {
+        b.extra = s - b.labels.length;
+        b.h = answerH(s, pad, b.labels.length);
+        cur.push(b); y -= b.h; i++; continue;
+      }
       // fewer than two rows would stay on this page — move the whole space
       if (Math.floor((y - pad) / ROW) < 2 && b.h + reserve <= usableH) {
         flush();
@@ -1351,6 +1377,10 @@ function paginate(blocks: Block[], usableH: number, partFlow: PartFlow = DEFAULT
     i++;
   }
   if (cur.length) pages.push(cur);
+  /* D13 fill-to-bottom: the answer space ending each page absorbs the page's
+   * leftover height (whole rows, capped by maxSlots) — the real booklet's
+   * full-page look; identical call in paginate.ts (live canvas). */
+  stretchAnswerTails(pages as unknown as any[][], usableH);
   return pages;
 }
 
@@ -1858,7 +1888,10 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[], optRows: number[] = []) {
             // all Δ=0.0) — not 2.1pt low like bare answer rows
             drawDots(ctx, lx + lw + 2.6, lab.unit ? DOT_X1 - uw - 5 : DOT_X1, yy, 0);   // measured: dots to 552.8
             if (lab.unit) T(ctx, lab.unit, DOT_X1 - uw, yy, BODY, ctx.fonts.serif, INK);
-          } else {
+          } else if (!b.blank) {
+            // D14: a drawing part's space is BLANK — the real booklet keeps
+            // the paper clean for ruler-and-protractor work (P70968A p18);
+            // only the foot label's own dotted segment prints
             drawDots(ctx, DOT_X0, DOT_X1, yy);
           }
           yy += ROW;

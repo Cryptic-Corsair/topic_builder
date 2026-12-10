@@ -13,7 +13,7 @@ Anchors on "(Total for Question N = M marks)". Produces question records with
 import os
 import re
 from dataclasses import dataclass, field
-from typing import List, Optional
+from typing import Dict, List, Optional, Tuple
 
 import fitz
 
@@ -226,6 +226,18 @@ class Part:
     para_breaks: List[int] = field(default_factory=list)
     y0: float = 0.0
     page: int = 0
+    # y of the part's last text row (label row when the part has no prose),
+    # used to bound the part's answer-space zone for answer-row counting
+    y1: float = 0.0
+    # D15 answer-space fidelity: PLAIN dotted answer rows measured in the
+    # source QP for this leaf part (label rows excluded — they ride the
+    # part's own lines). The real booklets size each answer space to the
+    # expected response, NOT mechanically 2×marks (2021-jun Q11: three
+    # 2-mark parts get 4, 5+label, 4+label rows; scaled-drawing parts get
+    # none). The count ships as payload answerRows; the paper planners
+    # size answer blocks from it and only fall back to the marks rule for
+    # questions without a measurement (legacy WPH01/WPH12 rows).
+    answer_rows: int = 0
 
 
 @dataclass
@@ -578,6 +590,11 @@ def parse_qp(path: str, out_dir: str, session_key: str):
         # ---------- written parts
         if q.qtype == "written":
             _parse_parts(q, seg)
+            # D15: measure each leaf part's plain dotted answer rows in the
+            # source QP (the answer-space size the real booklet printed).
+            total_row = content_rows[ai]
+            _attach_answer_rows(q, dotted_rows_by_page,
+                                (total_row.page, total_row.y0))
 
         # ---------- anchor figures to owners (reading order)
         _anchor_figures(q, seg)
@@ -771,6 +788,7 @@ def _parse_parts(q: Question, seg: List[Row]):
 
     def append_line(target: Part, text: str, r: Row):
         target.lines.append(text)
+        target.y1 = r.y0   # D15: last text row of this leaf (answer-zone bound)
         key = id(target)
         prev = last_row.get(key)
         if prev is not None and _is_para_gap(prev, r, q.stem_figures):
@@ -809,7 +827,7 @@ def _parse_parts(q: Question, seg: List[Row]):
                     first_part_row = r
                 cur_part = Part(label=pm.group(2), marks=None,
                                 qwc=starred or pm.group(1) == "*",
-                                y0=r.y0, page=r.page)
+                                y0=r.y0, page=r.page, y1=r.y0)
                 parts.append(cur_part)
                 cur_sub = None
                 last_row[id(cur_part)] = r
@@ -817,7 +835,7 @@ def _parse_parts(q: Question, seg: List[Row]):
                 sm = SUB_RE.match(rest)
                 if sm:
                     cur_sub = Part(label=sm.group(2), marks=None, qwc=False,
-                                   y0=r.y0, page=r.page)
+                                   y0=r.y0, page=r.page, y1=r.y0)
                     cur_part.subparts.append(cur_sub)
                     last_row[id(cur_sub)] = r
                     rest = rest[sm.end():]
@@ -831,7 +849,7 @@ def _parse_parts(q: Question, seg: List[Row]):
             if sm and cur_part is not None:
                 cur_sub = Part(label=sm.group(2), marks=None,
                                qwc=starred or sm.group(1) == "*",
-                               y0=r.y0, page=r.page)
+                               y0=r.y0, page=r.page, y1=r.y0)
                 cur_part.subparts.append(cur_sub)
                 last_row[id(cur_sub)] = r
                 rest = t2[sm.end():]
@@ -853,7 +871,7 @@ def _parse_parts(q: Question, seg: List[Row]):
             if sm2 and cur_part is not None:
                 cur_sub = Part(label=sm2.group(1), marks=None,
                                qwc=starred,
-                               y0=r.y0, page=r.page)
+                               y0=r.y0, page=r.page, y1=r.y0)
                 cur_part.subparts.append(cur_sub)
                 last_row[id(cur_sub)] = r
                 rest = sm2.group(2)
@@ -884,6 +902,10 @@ def _parse_parts(q: Question, seg: List[Row]):
     if not parts:
         # no labeled parts at all -> single unlabeled part holds the body
         body = Part(label=None, marks=q.total_marks, qwc=False)
+        if seg:
+            body.y0 = seg[0].y0
+            body.page = seg[0].page
+            body.y1 = seg[0].y0
         for r in seg:
             t = r.text.strip()
             mt = MARK_TOK_RE.match(t)
@@ -907,6 +929,53 @@ def _parse_parts(q: Question, seg: List[Row]):
                        and r.text.strip()]
     q.stem_para_breaks = _para_breaks_from_rows(q.stem_rows, q.stem_figures)
     q.parts = parts
+
+
+def _attach_answer_rows(q: Question, dotted_rows_by_page: Dict[int, List[Row]],
+                        total_pos: Tuple[int, float]):
+    """D15 answer-space fidelity: count each leaf part's PLAIN dotted answer
+    rows in the source QP.
+
+    The real booklets size every answer space to the expected response, not
+    mechanically 2×marks — 2021-jun Q11 prints three 2-mark parts with 4,
+    5+label and 4+label rows on one page, 2023-jan Q13 gives a 3-mark part
+    5 rows + label, and scaled-drawing parts get a BLANK space with no rows
+    at all. A marks×2 renderer cannot reproduce that, so the measurement
+    rides the payload (answerRows) and the paper planners use it directly,
+    falling back to the marks rule only for questions without a
+    measurement (legacy WPH01/WPH12 extractions).
+
+    Zone semantics: leaf L's answer space = the pure dotted rows strictly
+    between L's own label row (page, y0) and the label row of the NEXT leaf
+    in reading order — or, for the question's last leaf, the "(Total for
+    Question …)" row. Everything between those bounds (L's prose, its tail
+    label row 'Velocity of second carriage = …', figures) is L's own block,
+    so the label rows folded into the part's lines by parse_qp need no
+    special-casing here. The x-guard drops stray short dot-runs (inline
+    equation blanks, table-cell residue: x0≥70 or width ≤380 — measured
+    full-width answer rows sit at x0 42–65, width 465–511)."""
+    leaves: List[Part] = []
+
+    def walk(p: Part):
+        leaves.append(p)
+        for s in p.subparts:
+            walk(s)
+
+    for p in q.parts:
+        walk(p)
+    if not leaves:
+        return
+    ends = [(lp.page, lp.y0) for lp in leaves[1:]] + [total_pos]
+    for leaf, end in zip(leaves, ends):
+        start = (leaf.page, leaf.y0)
+        n = 0
+        for pno in range(start[0], end[0] + 1):
+            for r in dotted_rows_by_page.get(pno, []):
+                if r.x0 >= 70 or (r.x1 - r.x0) <= 380:
+                    continue  # not a full-width answer row
+                if start < (r.page, r.y0) < end:
+                    n += 1
+        leaf.answer_rows = n
 
 
 # ---------------------------------------------------------------- figure anchoring

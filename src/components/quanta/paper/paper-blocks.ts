@@ -24,7 +24,7 @@ export type HBlock =
   | { kind: "opts"; options: Array<{ letter: string; text: string }>; x: number; h?: number }
   | { kind: "optsFig"; path: string; dw: number; dh: number; x: number; h: number; optFracs?: number[] }
   | { kind: "marks"; n: number; h: number }
-  | { kind: "answer"; labels: AnsLabel[]; extra: number; x: number; h: number; splittable: boolean; padTop?: number }
+  | { kind: "answer"; labels: AnsLabel[]; extra: number; x: number; h: number; splittable: boolean; padTop?: number; minSlots?: number; maxSlots?: number; blank?: boolean }
   | { kind: "qtotal"; text: string; rule: boolean; h: number }
   | { kind: "secTotal"; text: string; h: number }
   | { kind: "brk"; h: number };

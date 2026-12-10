@@ -46,7 +46,7 @@
  * qtotal, secTotal, secHead, brk, the next question's stem, MCQ/merged runs)
  * lies OUTSIDE the unit.
  */
-import { ANS_PAD_TOP, ROW } from "./paper-layout";
+import { ANS_PAD_TOP, ROW, answerH } from "./paper-layout";
 
 /** the fields both paginators' flow rules read — pdf.ts Block and the live
  *  paper-blocks Block both satisfy this structurally */
@@ -58,19 +58,24 @@ export interface UnitBlock {
 }
 
 
-/* ── D12 (2026-12-09): the real booklets' part flow ──────────────────────
- * Auditing every session's question-internal page layout against the
- * source papers (scripts/audit_question_pages.py) showed the printed
- * booklets typeset parts CONTINUOUSLY across pages (answers split under
- * the F2 rule, subparts flow): a part's RUN (label + text + figures +
- * marks line) places atomically when it fits the remaining space and
- * otherwise moves; the answer space splits. The whole-part keep-together
- * (D10/D11) was a commissioned over-generalization of one sample and
- * diverged from ~100 real placements. The paginators now default to the
- * real behaviour ("continuous"); "keep" restores D10/D11 for a future
- * preference. */
+/* ── Part-flow policy history ────────────────────────────────────────────
+ * D10/D11 (2026-12-08/09): whole-part keep-together, refined to subpart
+ * granularity — the unit is a (sub)part's own run + answer space + closure,
+ * with a parent's intro glued to its first subpart.
+ * D12 (2026-12-09): an audit of the source booklets (audit_question_pages.py)
+ * switched the default to "continuous" (runs place atomically, answer rows
+ * split under F2, the first leaf part rides the stem's page).
+ * 2026-12-10: the teacher reviewed an exported topical paper (28 pages,
+ * WPH11/01) and rejected the continuous result — eight places where parts
+ * were spread over two pages: answer-row spill left near-blank pages (a
+ * lone "Acceleration =" row + total on an otherwise empty page) and parent
+ * intro lines were stranded from their figure/table at a page bottom.
+ * Commission: "parts of questions are being spread over two pages … fix
+ * this for good." The default is therefore back to the D11 keep-together
+ * ("keep"); "continuous" remains available as a switch but is no longer
+ * the default. */
 export type PartFlow = "keep" | "continuous";
-export const DEFAULT_PART_FLOW: PartFlow = "continuous";
+export const DEFAULT_PART_FLOW: PartFlow = "keep";
 
 /** run id of a labelled (sub)part unit — `qN`, `qN-pK`, `qN-pK-sJ`: only ids
  *  with a "-p" segment are parts; MCQ/merged questions and section headers
@@ -148,8 +153,14 @@ export function partUnitEnd(blocks: UnitBlock[], i: number): number {
  *     the child's need already carries its own first grandchild).
  * With y >= need every checkpoint is satisfied, so the unit places whole;
  * with y < need the opener flushes the unit to a fresh page.
+ *
+ * `minAnswer` (D13) computes the same need with every answer block shrunk to
+ * its minSlots floor — the least page space the unit needs to stay WHOLE by
+ * trimming answer rows. The paginators flush a unit only when even this
+ * minimum does not fit; between the two needs the run places and the answer
+ * branch shrinks the rows to fit, keeping the part on one page.
  */
-export function partUnitNeed(blocks: UnitBlock[], i: number): number | null {
+export function partUnitNeed(blocks: UnitBlock[], i: number, minAnswer = false): number | null {
   const R = blocks[i].run;
   if (!isPartRun(R)) return null;
   if (i > 0 && blocks[i - 1].run === R) return null;
@@ -175,9 +186,19 @@ export function partUnitNeed(blocks: UnitBlock[], i: number): number | null {
   while (k < blocks.length) {
     const a = blocks[k];
     if (a.run || a.kind !== "answer") break;
-    const cpAns = consumed + a.h + closureAhead(blocks, k);
+    let ansH = a.h;
+    if (minAnswer) {
+      // D13: the shrunk floor — the rows the answer branch may trim down to
+      const ab = a as UnitBlock & { labels?: unknown[]; extra?: number; minSlots?: number; padTop?: number };
+      const slots = (ab.labels?.length ?? 0) + (ab.extra ?? 0);
+      const floor = ab.minSlots ?? slots;
+      if (floor < slots) {
+        ansH = answerH(floor, ab.padTop ?? ANS_PAD_TOP, ab.labels?.length ?? 0);
+      }
+    }
+    const cpAns = consumed + ansH + closureAhead(blocks, k);
     if (cpAns > need) need = cpAns;
-    consumed += a.h;
+    consumed += ansH;
     k++;
   }
 
@@ -189,7 +210,7 @@ export function partUnitNeed(blocks: UnitBlock[], i: number): number | null {
   if (k < blocks.length) {
     const child = blocks[k];
     if (child.run && child.run.startsWith(R + "-")) {
-      const childNeed = partUnitNeed(blocks, k);
+      const childNeed = partUnitNeed(blocks, k, minAnswer);
       if (childNeed != null) {
         const cpChild = consumed + childNeed;
         if (cpChild > need) need = cpChild;
@@ -197,6 +218,47 @@ export function partUnitNeed(blocks: UnitBlock[], i: number): number | null {
     }
   }
   return need;
+}
+
+/**
+ * D13 — fill-to-bottom (2026-12-10): the answer space that ends a page
+ * absorbs the page's leftover height, in whole rows and never beyond the
+ * block's maxSlots cap. This is the real booklet's own look — P70968A p18
+ * gives the 4-mark drawing part the whole remaining page (~300pt) with its
+ * "Tension =" line at the foot; p19 closes with 10 rows + the question
+ * total at the foot. Our fixed 2×marks spaces left 45% of Unit-1 pages
+ * under 70% full (scripts/probe_fill.ts) and near-blank spill pages; the
+ * stretch turns that waste into writing space without moving a single block
+ * (pagination is already final — only the trailing answer grows).
+ *
+ * Mutates blocks IN PLACE: the gate's atomicity walk matches blocks by
+ * identity, so replacing objects would break it. Both paginators call this
+ * once on their finished page lists; the live canvas rebuilds its resolved
+ * blocks from the plan on every pass, so mutations never leak across builds.
+ */
+export function stretchAnswerTails(pages: any[][], usableH: number): void {
+  for (const page of pages) {
+    let used = 0;
+    for (const b of page) used += b.h;
+    const leftover = usableH - used;
+    if (leftover < ROW) continue;
+    // the trailing CONTENT block, skipping the closure chain (qtotal/secTotal)
+    let ai = -1;
+    for (let k = page.length - 1; k >= 0; k--) {
+      const kind = page[k].kind;
+      if (kind === "qtotal" || kind === "secTotal") continue;
+      if (kind === "answer") ai = k;
+      break;                      // any other block ends the page: not stretchable
+    }
+    if (ai < 0) continue;
+    const b = page[ai];
+    const slots = (b.labels?.length ?? 0) + (b.extra ?? 0);
+    const maxSlots = b.maxSlots ?? slots;         // unbounded blocks never stretch
+    const addRows = Math.min(Math.floor(leftover / ROW), maxSlots - slots);
+    if (addRows <= 0) continue;
+    b.extra = (b.extra ?? 0) + addRows;
+    b.h += addRows * ROW;                          // exact: rows are ROW pitch
+  }
 }
 
 /**

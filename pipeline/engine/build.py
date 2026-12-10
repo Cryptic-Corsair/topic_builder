@@ -388,6 +388,9 @@ def build_session(key: str, reg: dict):
                 "qwc": p.qwc,
                 "lines": plines,
                 "paraBreaks": [i for i in p.para_breaks if i < len(plines)],
+                # D15: plain dotted answer rows measured in the source QP —
+                # the real booklet's own answer-space size for this part
+                "answerRows": p.answer_rows,
                 "figures": [],
                 "subparts": [],
             })
@@ -404,6 +407,7 @@ def build_session(key: str, reg: dict):
                     "qwc": sp.qwc,
                     "lines": splines,
                     "paraBreaks": [i for i in sp.para_breaks if i < len(splines)],
+                    "answerRows": sp.answer_rows,
                     "figures": sub_figs.get((pi, si), []),
                 })
 

@@ -370,3 +370,17 @@ export function isLabelLine(s: string): { label: string; unit: string } | null {
   if (!label || !/[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$/.test(label)) return null;
   return { label: `${label} =`, unit: m[2] ?? "" };
 }
+
+/** D14 (2026-12-10): the part asks the student to DRAW (a scaled vector
+ *  diagram, a scale drawing) — the real booklet gives such parts a BLANK
+ *  drawing space (no dotted rows; a ruler and protractor need clean paper)
+ *  with the result label ("Tension = …") still at the foot. Measured against
+ *  the source booklets: WPH11 June 2022 P70968A p18 (kite Q16(a) — the whole
+ *  remaining page is blank), and the six other Unit-1 parts matching this
+ *  pattern (2021-jun Q10, 2023-oct Q14, 2024-jun Q19, 2024-oct Q11,
+ *  2025-jan Q18, 2019-jan Q15). Parts whose answer space carries an
+ *  answerArea FIGURE already print blank via the aaFigs branch — this rule
+ *  covers the figure-less drawing parts. */
+export function isDrawingSpace(lines: string[]): boolean {
+  return /scaled vector diagram|scale drawing|scaled diagram/i.test(lines.join(" "));
+}

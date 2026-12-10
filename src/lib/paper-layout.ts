@@ -171,6 +171,52 @@ export const MUTED_C = "#6b7380";
 export const answerH = (slots: number, pad = ANS_PAD_TOP, labels = 0) =>
   pad + slots * ROW + (labels > 0 ? ROW_TAIL_LABEL : ROW_TAIL);
 
+/* ── D15 answer-space sizing (measured source fidelity) ────────────────────
+ * The real booklets size every answer space to the expected response, NOT
+ * mechanically per mark: 2021-jun Q11 prints three 2-mark parts with 4,
+ * 5+label and 4+label rows on one page; Jan 2019 Q12(c) gives a 3-marker 14
+ * rows because the part landed at a page boundary; scaled-drawing parts
+ * print a BLANK space with no rows at all (measured distribution over 448
+ * WPH11 leaf parts: modal 2/mark, real spread ±1-6). The engine counts each
+ * leaf part's plain dotted rows in the source QP (payload `answerRows`);
+ * this helper is the SINGLE sizing rule both planners (qp-plan.ts + pdf.ts)
+ * share, so the live canvas and the export can never drift apart.
+ *
+ *   measured (answerRows present):
+ *     rows      = plain + labels — the source's own size
+ *     minSlots  = trim at most 2 rows to keep the part whole on a page
+ *                 (blank drawing spaces may shrink to their label)
+ *     maxSlots  = dotted spaces may gain ≤3 rows when stretched to a page
+ *                 foot; blank/drawing spaces may fill the whole foot like
+ *                 the real booklet's full-page drawing areas (P70968A p18)
+ *   unmeasured (WPH01/WPH12 extractions not yet re-run): the legacy
+ *     marks rule (2×marks, min 2, D13's 1.5×/3× elastic bounds). */
+export function answerSpaceSpec(
+  marks: number,
+  measured: number | undefined,
+  labels: number,
+  blank: boolean,
+): { rows: number; minSlots: number; maxSlots: number } {
+  if (measured == null) {
+    const rows = Math.min(16, Math.max(2, marks * 2)) + labels;
+    return {
+      rows,
+      minSlots: Math.max(2, Math.ceil(marks * 1.5)) + labels,
+      maxSlots: Math.max(rows, Math.ceil(marks * 3)) + labels,
+    };
+  }
+  const plain = Math.max(0, Math.min(24, measured));
+  const rows = plain + labels;
+  const freeFoot = blank;   // blank drawing paper fills the page foot (D14)
+  const minPlain = freeFoot ? 0 : Math.max(1, plain - 2);
+  const maxPlain = freeFoot ? 30 : plain + 3;
+  return {
+    rows,
+    minSlots: minPlain + labels,
+    maxSlots: Math.max(rows, maxPlain + labels),
+  };
+}
+
 /* ── baseline calibration (phase 3) ────────────────────────────────────────
  * The engine draws text with its BASELINE at ctx.y; a CSS line box puts the
  * baseline (half-leading + ascent) BELOW the box top. Both offsets come from

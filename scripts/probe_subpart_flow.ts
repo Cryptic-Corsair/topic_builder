@@ -82,9 +82,12 @@ function main() {
         while (k < resolved.length && resolved[k].run === R) k++;
         while (k < resolved.length && !resolved[k].run && resolved[k].kind === "answer") k++;
         const kids: number[] = [];
-        if (k < resolved.length && resolved[k].run && resolved[k].run.startsWith(R + "-")) {
+        const firstKid = k < resolved.length ? resolved[k] : undefined;
+        if (firstKid?.run && firstKid.run.startsWith(R + "-")) {
           let c = k;
-          while (c < resolved.length && resolved[c].run && resolved[c].run.startsWith(R + "-")) {
+          while (c < resolved.length) {
+            const blk = resolved[c];
+            if (!blk.run || !blk.run.startsWith(R + "-")) break;
             kids.push(c);
             // advance past this child's whole extent
             c = partUnitEnd(resolved as unknown as UnitBlock[], c);

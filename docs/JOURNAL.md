@@ -5,6 +5,62 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-10 — Page breaks fixed for good: D11 keep-together restored, D13 elastic answer spaces, D14 blank drawing spaces
+
+**Commission.** The teacher rejected the D12 continuous-flow export
+(12-question WPH11/01 topical paper, 28 pp): eight places spread parts over
+two pages — near-blank spill pages (pp. 5, 9, 17, 24, 26), parent intros
+stranded from their figure/table (pp. 7→8, 22→23), Q8(a) split by the
+first-leaf rider. Then: "we are also wasting some space at the bottom unlike
+edexcel … fix this for good … tackle this efficiently, you can't fix it
+question by question. For now, let's only focus on unit 1 written
+questions." Follow-up screenshots (kite Q16 vs the real P70968A pp. 18/19)
+pinned the remaining defect: our scale-drawing parts printed dotted rows
+where the real booklet leaves clean drawing paper.
+
+**Done (three decisions, all bank-independent — no data change):**
+1. D12 reversed (see DECISIONS D12): `DEFAULT_PART_FLOW = "keep"`, the
+   first-leaf-rider exception deleted from BOTH paginators, the gate
+   rewritten to assert unit atomicity (run + answers + glued first subpart
+   whole on one page, paginators' own `partUnitNeed` criterion, no
+   exemptions) with the rider regression inverted.
+2. D13 elastic answer spaces (see DECISIONS D13): `minSlots`/`maxSlots`
+   bounds on every answer block in both planners, shrink-to-fit trims rows
+   (floor 1.5 rows/mark) to keep a part on one page, `stretchAnswerTails`
+   fills the page foot (cap 3 rows/mark) — the real booklet's full-page look.
+3. D14 blank drawing spaces (see DECISIONS D14): `isDrawingSpace` (7 U1
+   parts) suppresses bare dot rows in both engines; the foot label keeps its
+   dotted segment.
+
+**Evidence.** verify chain GREEN end to end: doctor PASS; build ALL SESSIONS
+PASS (41 sessions, sources re-staged 76/76 + wph01 6/6 after the INC-002
+recycle); GOLDEN OK (757 byte-identical — D13/D14 touch no bank data); seed
+757/QA-0-fails; gate_e2e 48 checks; gate:pagebreak 29 checks (unit
+atomicity both engines + FILL armed + negative/arming controls). tsc clean.
+Own eyes: the kite question (wph11-2022-jun-Q16, the teacher's screenshot
+subject) exported — (a) full-page BLANK drawing space + "Tension =" at the
+foot, (b) whole on the next page, 10 rows + total: the real P70968A p18/19
+layout; wph11-2019-jan Q15(a) blank over its grid; live canvas walked in
+agent-browser on a fresh 12-question build (24 pp) — MCQ flow, table cells,
+fractions, fresh-page written questions, rows filling to the foot, closures
+whole. The dev server (port 3000) serves the new code; the teacher's next
+build picks it up.
+
+**Noted, not fixed (no repro on current code).** The rejected PDF's cover
+printed TOTAL MARKS 204 while its 12 questions sum to 113 (and its TIME,
+3 h 50 min, matches 113 × 2 min/mark) — the current export derives both
+from the same `questions.reduce`, so the artifact cannot be produced by
+this tree; if a wrong cover total ever reappears, re-derive from a fresh
+export with known ids.
+
+**Left open.** Unit 2 (WPH12) inherits every rule here (code-level), but the
+teacher asked for a U2-specific audit pass LATER ("We'll fix unit 2 after
+this but not now"). The D12 "continuous" switch stays available but
+undocumented in the UI. Push needs a fresh PAT (commits are local).
+
+
+---
+
 ## 2026-12-09 — D11 page-break refinement: subpart-granularity keep-together; sources re-staged (INC-002 repeat); 2018-2019 U1 work committed+pushed
 
 **Commission.** "We need to tweak our page breaks a little bit. Parts of the
