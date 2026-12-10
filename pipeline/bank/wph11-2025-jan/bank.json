@@ -2078,7 +2078,8 @@
     "qwc": false,
     "lines": [
      "The original length of the sample was 36.8 m.",
-     "Calculate the strain in the sample when the length of the sample increased to 38.1 m."
+     "Calculate the strain in the sample when the length of the sample increased to 38.1 m.",
+     "Strain ="
     ],
     "paraBreaks": [
      1
@@ -2119,14 +2120,14 @@
         "path": "/home/z/my-project/pipeline/bank/wph11-2025-jan/figures/Q17_f17.png",
         "page": 20,
         "rect": [
-         56.8,
-         281.8,
-         555.0,
-         616.2
+         59.8,
+         335.8,
+         453.2,
+         613.2
         ],
         "position": "before",
         "afterLine": 0,
-        "sha256": "40e039248207429f79c351e49191a49404c4bfb92c17bf6a3267e341f1b6c8ec"
+        "sha256": "c15ff21cc6e7eea77da03b678163fba6a172ddbc4fe678369fa28d8a5e8c9602"
        }
       ]
      },

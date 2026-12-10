@@ -44,7 +44,7 @@ from typing import List, Optional, Tuple
 import fitz
 
 from engine.spans import build_rows, tidy_markers
-from engine.qp import merge_qp_fractions
+from engine.qp import merge_qp_fractions, _DUAL_SEG_RE
 
 # ---------------------------------------------------------------- constants
 
@@ -356,6 +356,13 @@ def classify_leak(line, pno, row, fig_rects, text_col_x):
         return None
     if " | " in t:
         return None   # pipe rows ('Figure 1 | Figure 2') split per cell
+    # an answer-label row ('F =', 'Strain =', 'θ = …unit') is the question's
+    # own answer-space content — the renderers print it as a dotted answer
+    # line carrying that label (isLabelLine twin). It is never figure
+    # furniture, however short it is or how close it sits to a figure
+    # (2025-jan Q17(a) 'Strain =' was being absorbed by the graph above).
+    if _DUAL_SEG_RE.match(t):
+        return None
     if FURNITURE_RE.match(t):
         return ("furniture", None)
     spans = _spans_text_spans(row)

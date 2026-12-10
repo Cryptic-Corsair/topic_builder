@@ -5,6 +5,50 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-11 — D16: dotted lines are measured, not marks-proportional; 2024/25 U1 audited leaf-by-leaf, two extraction bugs fixed
+
+**Commission.** The teacher rejected marks-proportional answer spaces ("2
+marks does not always mean 4 dotted lines", "we aren't supposed to be like AP
+engine … one mark=2 dotted lines and that's NOT what we ought to be doing")
+and ordered a precise per-question audit: "Go through 2024 and 2025 new spec
+unit 1 papers and assign number dotted lines for each question precisely …
+count the dotted lines and input in our site."
+
+**Found.** The design was already measured (D15: payload `answerRows` =
+plain dotted rows counted in the source QP; `X =` label lines ride the
+leaf's lines; the 2×marks rule is only the unmeasured-extraction fallback)
+and every WPH11 session 2019-2025 in the bank carries measurements — the
+complaint's premise was about the FALLBACK path, not the shipped sizing.
+But the audit found two real extraction defects that silently deleted
+answer-label lines:
+1. `qp.py strip_dots` treated a Greek-only residue (`θ = `) as punctuation
+   junk → 2024-jan Q18(ii) lost its `θ = ......` row (rendered 7 rows +
+   `F =`, missing the second label).
+2. `flow.py classify_leak` nearlabel rule absorbed short no-value lines
+   near figures → 2025-jan Q17(a) lost `Strain = ......` under the
+   stress-strain graph, and the graph crop was widened to swallow the
+   printed row (double-render risk fixed with the line restored).
+
+**Done.** Independent counter `scripts/count_dotted_lines_2425.py` (own
+detection, no engine code): 127 leaves across the five 2024/25 sessions
+reconcile with bank+DB at count AND label-text level — 0 mismatches. Engine
+fixes above; scoped rebuild of the five sessions (`build.py <sessions>`;
+`load_registry` validates only selected sessions now); golden +2 records;
+DB re-seeded (757). End-to-end probe `scripts/probe_answer_rows_2425.ts`:
+the LIVE planner renders 110/110 dotted answer spaces exactly as the source
+prints them (17 leaves are answerArea drawing parts — figure spaces, no
+dots). Sources re-staged for the five sessions after the INC-003 recycle
+(`fetch_wph11_2425.py`).
+
+**Evidence.** doctor/build(5 sessions PASS)/golden/seed/gate:e2e 48/
+gate:pagebreak 33 green; tsc clean in app scope. Own eyes: p28/p10 renders
+of 2024-jan confirm 7 rows + `F =` + `θ =`, and Q12(a) 3 marks → 6 rows vs
+Q12(b) 2 marks → 3 rows + `D =` — visibly not marks-proportional, matching
+the real booklet. Open: WPH01/2018 extractions remain unmeasured (fallback
+rule); other-unit sessions not re-audited by this counter.
+
+---
+
 ## 2026-12-10 — Page breaks fixed for good: D11 keep-together restored, D13 elastic answer spaces, D14 blank drawing spaces
 
 **Commission.** The teacher rejected the D12 continuous-flow export

@@ -1,0 +1,318 @@
+#!/usr/bin/env python3
+"""Independent dotted-answer-line counter for WPH11 2024-2025 sessions.
+
+Purpose: the site's per-part answer-space sizes ride payload `answerRows`
+(measured by the D15 extraction in pipeline/engine/qp.py). This script does
+NOT trust that measurement: it re-counts dotted answer lines directly from
+the source QP PDFs with its own detection, and reconciles the two.
+
+Method (independent of the engine):
+  * rows are built from get_text("dict") spans grouped by (page, baseline);
+  * question start  = left-gutter row whose text is the question number
+    (bold font) — in bank order;
+  * question end    = "Total for Question N is M marks" row;
+  * leaf start      = left-gutter row "((a))" / "((i))" matching the next
+    expected leaf label (bank walk order: parts then their subparts);
+  * a leaf's answer zone = rows strictly after its own start row, up to the
+    next leaf start (or the question end row);
+  * dotted rows inside a zone are counted, split into:
+      plain   – pure dotted rows (dots [+ optional right-side marks cell])
+      label   – one dot-run preceded by a short "X =" style label and
+                followed by nothing or a short unit (still ONE dotted line)
+      inline  – dot-runs embedded in prose (e.g. "...... and ......") —
+                NOT answer lines; logged for manual review
+  * x-guard for `plain`: the dot-run must start at the left answer gutter
+    (x0 < 70) and be at least 380pt wide — the full-width dotted rules.
+Reconciliation per leaf: bank answerRows == plain, bank label-line count
+(leaf lines ending in '=' style) == label. Emits JSON + console report.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+import fitz
+
+REPO = Path("/home/z/my-project")
+SESSIONS = ["wph11-2024-jan", "wph11-2024-jun", "wph11-2024-oct",
+            "wph11-2025-jan", "wph11-2025-jun"]
+
+DOT_RUN = re.compile(r"\.{6,}")          # a dotted leader = 6+ consecutive dots
+TOTAL_RE = re.compile(r"\(?\s*Total for Question (\d+)\s*(?:is|=)\s*(\d+) marks?\s*\)?", re.I)
+QNUM_RE = re.compile(r"^\*?\s*(\d{1,2})\s+\S")
+LABEL_RES = {"a": r"\(a\)", "b": r"\(b\)", "c": r"\(c\)", "d": r"\(d\)",
+             "i": r"\(i\)", "ii": r"\(ii\)", "iii": r"\(iii\)", "iv": r"\(iv\)",
+             "v": r"\(v\)", "vi": r"\(vi\)"}
+
+
+def rows_of(page):
+    """[(y0, x0_first, x1_last, [span dicts])] in reading order."""
+    out = []
+    d = page.get_text("dict")
+    for block in d.get("blocks", []):
+        for line in block.get("lines", []):
+            spans = [s for s in line.get("spans", []) if s.get("text", "").strip()]
+            if not spans:
+                continue
+            text = "".join(s["text"] for s in spans)
+            out.append({
+                "y0": round(line["bbox"][1], 1),
+                "x0": min(s["bbox"][0] for s in spans),
+                "x1": max(s["bbox"][2] for s in spans),
+                "text": text,
+                "spans": spans,
+            })
+    out.sort(key=lambda r: (r["y0"], r["x0"]))
+    return out
+
+
+def bold(row):
+    return any("Bold" in s.get("font", "") for s in row["spans"])
+
+
+def residue_spans(row):
+    """spans that are not dots/pipes/whitespace"""
+    res = []
+    for s in row["spans"]:
+        t = s["text"]
+        t2 = re.sub(r"[.\s|]+", "", t)
+        if t2:
+            res.append(s)
+    return res
+
+
+def classify(row):
+    """-> (kind, detail)  kind in plain|label|inline|none"""
+    text = row["text"]
+    runs = list(DOT_RUN.finditer(text))
+    if not runs:
+        return ("none", "")
+    res = residue_spans(row)
+    if not res:
+        return ("plain", "pure")
+    leftmost_res = min(s["bbox"][0] for s in res)
+    # only a right-aligned marks cell ('| (2)') beside the dots → still plain
+    if leftmost_res > 380 and all(re.fullmatch(r"[.\s|()0-9]+", s["text"]) for s in res):
+        return ("plain", "marks-residue")
+    # exactly one run: 'label = ...unit' shape → one dotted line with label
+    if len(runs) == 1:
+        pre = text[: runs[0].start()].strip().rstrip("=:").strip()
+        post = text[runs[0].end():].strip()
+        post = re.sub(r"^[.\s|]+", "", post)
+        post = re.sub(r"\(?\d+ marks?\)?$", "", post).strip()
+        post = re.sub(r"^[.\s|]+", "", post).strip(" |")
+        if len(pre) <= 60 and pre and len(post) <= 12:
+            return ("label", f"{pre} [{post}]")
+        if not pre and len(post) <= 12:
+            return ("label", f"[{post}]")
+    return ("inline", text[:90])
+
+
+def leaf_seq(q):
+    """bank walk order: parts then subparts, each (leaf, depth)"""
+    out = []
+
+    def walk(p, depth):
+        out.append((p, depth))
+        for s in p.get("subparts") or []:
+            walk(s, depth + 1)
+
+    for p in q.get("parts") or []:
+        walk(p, 1)
+    return out
+
+
+def bank_label_texts(leaf):
+    """normalized label texts the payload carries ('X = [unit]' → 'X [unit]')"""
+    out = []
+    for ln in leaf.get("lines") or []:
+        t = (ln.get("text") if isinstance(ln, dict) else str(ln)).strip()
+        m = re.match(r"^([A-Za-z0-9 ()α-ωΑ-Ω]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$", t)
+        w = re.match(r"^[A-Z][a-z]{2,20}$", t)
+        if m:
+            out.append((m[1].strip() + (f" {m[2]}" if m[2] else "")).strip())
+        elif w:
+            out.append(w[0])
+    return out
+
+
+def bank_labels(leaf):
+    """label-line rows the payload carries (dots stripped by engine) —
+    mirrors pdf.ts isLabelLine exactly: label may be 1-42 chars of
+    letters/digits/spaces/parens/Greek; the unit admits NO digits, so
+    given-value lines like 'L = 1.60 m' never count."""
+    n = 0
+    for ln in leaf.get("lines") or []:
+        t = (ln.get("text") if isinstance(ln, dict) else str(ln)).strip()
+        if re.match(r"^([A-Za-z0-9 ()α-ωΑ-Ω]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$", t) \
+                or re.match(r"^[A-Z][a-z]{2,20}$", t):
+            n += 1
+    return n
+
+
+def label_pat(lab, depth):
+    """label row: leading whitespace/asterisks, optional chain of earlier leaf
+    labels ((a) (i) can share one row), then the target label; separator is
+    tab OR space OR end-of-row. x-band by depth: depth-1 labels sit at x≈60
+    (page-top continuations at x≈42.5), depth-2 at x≈76-79 (page-top ≈60.9)."""
+    chain = r"(?:\((?:a|b|c|d|i|ii|iii|iv)\)[\t ]+)*"
+    pat = re.compile(r"^[\s*]*" + chain + LABEL_RES[lab] + r"(?:\t|[\s]|$)")
+    band = (40, 66) if depth == 1 else (40, 90)
+    return pat, band
+
+
+def count_session(sess):
+    qp = REPO / f"pipeline/sources/IAL/physics/U1/{sess.split('wph11-')[1]}/qp.pdf"
+    bank = json.load(open(REPO / f"pipeline/bank/{sess}/bank.json"))
+    written = [q for q in bank if q.get("type") == "written"]
+    doc = fitz.open(qp)
+    all_rows = [rows_of(doc[i]) for i in range(len(doc))]
+
+    # flatten to a global reading order with page numbers
+    flat = []
+    for pno, rows in enumerate(all_rows):
+        for r in rows:
+            flat.append((pno, r))
+
+    report = {"session": sess, "questions": [], "inlineRows": [], "notes": []}
+    pos = 0  # index into flat
+    for q in written:
+        qnum = q["number"]
+        leaves = leaf_seq(q)        # find question start row: bold left-gutter number == qnum
+        start = None
+        for i in range(pos, len(flat)):
+            pno, r = flat[i]
+            if r["x0"] > 50 or not bold(r) or r["y0"] > 770:
+                continue
+            m = QNUM_RE.match(r["text"])
+            if m and int(m.group(1) or m.group(2)) == qnum:
+                start = i
+                break
+        if start is None:
+            report["notes"].append(f"Q{qnum}: start row not found")
+            continue
+        pos = start + 1
+        # question end: 'Total for Question qnum'
+        end = None
+        for i in range(start + 1, len(flat)):
+            pno, r = flat[i]
+            m = TOTAL_RE.search(r["text"])
+            if m and int(m.group(1)) == qnum:
+                end = i
+                break
+        if end is None:
+            report["notes"].append(f"Q{qnum}: total row not found — zone runs to next Q")
+            end = len(flat) - 1
+        qpos = start + 1
+        leaf_pos = 0
+        search_from = qpos  # next leaf's label may share the current label row
+        qrep = {"q": qnum, "marks": q["totalMarks"], "leaves": []}
+        while leaf_pos < len(leaves):
+            leaf, depth = leaves[leaf_pos]
+            lab = leaf.get("label") or ""
+            # find this leaf's start row (its gutter label) from search_from
+            lstart = None
+            if lab and lab in LABEL_RES:
+                pat, xband = label_pat(lab, depth)
+                for i in range(search_from, end):
+                    pno, r = flat[i]
+                    if xband[0] <= r["x0"] <= xband[1] and pat.match(r["text"]):
+                        lstart = i
+                        break
+                if lstart is None:
+                    report["notes"].append(f"Q{qnum}({lab}): label row not found — zone starts after previous leaf")
+                    lstart = max(qpos, search_from)
+            else:
+                lstart = max(qpos, search_from)  # merged/unlabeled leaf
+            if lstart is None:
+                lstart = search_from
+            # a dotted leader riding the label row itself is still this leaf's
+            if DOT_RUN.search(flat[lstart][1]["text"] or ""):
+                report["notes"].append(f"Q{qnum}({lab}): dots on label row — review")
+            # zone rows start after the label row
+            zpos = lstart + 1
+            # find next leaf's label to bound the zone (may share lstart row)
+            zend = end
+            if leaf_pos + 1 < len(leaves):
+                nlab = leaves[leaf_pos + 1][0].get("label") or ""
+                if nlab in LABEL_RES:
+                    pat, xband = label_pat(nlab, leaves[leaf_pos + 1][1])
+                    for i in range(lstart, end):
+                        pno, r = flat[i]
+                        if i > lstart and xband[0] <= r["x0"] <= xband[1] and pat.match(r["text"]):
+                            zend = i
+                            break
+                        if i == lstart and xband[0] <= r["x0"] <= xband[1] and pat.match(r["text"]):
+                            zend = i
+                            break
+            plain = 0
+            labels = []
+            for i in range(zpos, zend):
+                pno, r = flat[i]
+                kind, detail = classify(r)
+                if kind == "plain":
+                    # x-guard: dot-run must start at gutter + be wide
+                    m = DOT_RUN.search(r["text"])
+                    if m and m.start() == 0 and r["x0"] < 70 and (r["x1"] - r["x0"]) > 380:
+                        plain += 1
+                    elif m and r["x0"] < 70 and (r["x1"] - r["x0"]) > 380:
+                        plain += 1  # marks residue shifts x0 via '| (2)' cell? keep
+                    else:
+                        report["inlineRows"].append(
+                            f"{sess} Q{qnum}({lab}) p{pno+1} x0={r['x0']:.0f} w={r['x1']-r['x0']:.0f}: {r['text'][:60]!r}")
+                elif kind == "label":
+                    labels.append(detail)
+                elif kind == "inline":
+                    report["inlineRows"].append(
+                        f"{sess} Q{qnum}({lab}) p{pno+1}: {r['text'][:80]!r}")
+            qrep["leaves"].append({
+                "label": lab, "marks": leaf.get("marks"),
+                "bank_rows": leaf.get("answerRows"),
+                "plain": plain, "label_lines": labels, "bank_labels": bank_labels(leaf),
+                "src_label_texts": [re.sub(r"\[|\]", "", d).strip() for d in labels],
+                "bank_label_texts": bank_label_texts(leaf),
+            })
+            leaf_pos += 1
+            # next leaf's label may share this row ((a) (i) printed together)
+            search_from = max(lstart, zend)
+        report["questions"].append(qrep)
+    return report
+
+
+def reconcile(rep):
+    bad = []
+    for q in rep["questions"]:
+        for lf in q["leaves"]:
+            br, pl = lf["bank_rows"], lf["plain"]
+            bl, ll = lf["bank_labels"], len(lf["label_lines"])
+            if br != pl or bl != ll:
+                bad.append(f"Q{q['q']}({lf['label']}) marks={lf['marks']}: bank={br}+{bl}L source={pl}+{ll}L"
+                           + (f" labels={lf['label_lines']}" if ll != bl else ""))
+            # value-level: same number of label rows AND same texts, in order
+            src = [re.sub(r"\s+", " ", t) for t in lf["src_label_texts"]]
+            bank = [re.sub(r"\s+", " ", t) for t in lf["bank_label_texts"]]
+            if src != bank:
+                bad.append(f"Q{q['q']}({lf['label']}) label TEXT drift: src={src} bank={bank}")
+    return bad
+
+
+def main():
+    all_bad = []
+    for sess in SESSIONS:
+        rep = count_session(sess)
+        out = REPO / f"scripts/dotlines_{sess}.json"
+        out.write_text(json.dumps(rep, indent=1))
+        bad = reconcile(rep)
+        n_leaves = sum(len(q["leaves"]) for q in rep["questions"])
+        print(f"== {sess}: {len(rep['questions'])} written questions, {n_leaves} leaves, "
+              f"{len(rep['inlineRows'])} inline/odd rows, {len(rep['notes'])} notes")
+        for note in rep["notes"]:
+            print("   note:", note)
+        for b in bad:
+            print("   MISMATCH", b)
+        all_bad += [(sess, b) for b in bad]
+    print(f"\nTOTAL mismatches: {len(all_bad)}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

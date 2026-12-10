@@ -47,14 +47,20 @@ ENGINE_VERSION = "3.0.0"
 SCHEMA_VERSION = 3
 
 
-def load_registry():
+def load_registry(only=None):
     reg = json.load(open(REGISTRY_PATH, encoding="utf-8"))
     if reg.get("version") != 3:
         raise ValueError(f"registry version must be 3, got {reg.get('version')}")
+    # scoped rebuilds (argv selectors) validate only the sessions they will
+    # actually rebuild — sources for other sessions may legitimately be
+    # absent from a recycled workspace; their manifest entries carry forward
+    check = set(only) if only else reg["sessions"]
     for key, s in reg["sessions"].items():
         paper = reg["papers"].get(s["paper"])
         if paper is None:
             raise ValueError(f"session {key} references unknown paper {s['paper']}")
+        if key not in check:
+            continue
         for src in ("srcQp", "srcMs"):
             if not os.path.exists(os.path.join(SRC, s[src])):
                 raise FileNotFoundError(
@@ -549,7 +555,7 @@ def build_session(key: str, reg: dict):
 
 
 def main():
-    reg = load_registry()
+    reg = load_registry(only=sys.argv[1:] or None)
     sel = sys.argv[1:] or list(reg["sessions"].keys())
     unknown = [s for s in sel if s not in reg["sessions"]]
     if unknown:

@@ -1134,7 +1134,7 @@
   {
    "check": "Q17_figure_order",
    "ok": true,
-   "detail": "[(20, 281.8)]"
+   "detail": "[(20, 335.8)]"
   },
   {
    "check": "Q17_figure_file",
@@ -1144,17 +1144,17 @@
   {
    "check": "Q17_figure_sha",
    "ok": true,
-   "detail": "Q17_f17.png stored=40e039248207 actual=40e039248207"
+   "detail": "Q17_f17.png stored=c15ff21cc6e7 actual=c15ff21cc6e7"
   },
   {
    "check": "Q17_figure_ink",
    "ok": true,
-   "detail": "Q17_f17.png ink=0.0687"
+   "detail": "Q17_f17.png ink=0.0959"
   },
   {
    "check": "Q17_figure_containment",
    "ok": true,
-   "detail": "rect=[56.8, 281.8, 555.0, 616.2] []"
+   "detail": "rect=[59.8, 335.8, 453.2, 613.2] []"
   },
   {
    "check": "Q17_figure_anchors",
@@ -1410,6 +1410,6 @@
  ],
  "failCount": 0,
  "notes": [
-  "flow-fidelity: 3 action(s) — see build log"
+  "flow-fidelity: 1 action(s) — see build log"
  ]
 }

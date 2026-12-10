@@ -471,3 +471,63 @@ blank full-page drawing space + "Tension =" at the foot (byte-for-byte the
 real p18 convention), (b) 10 rows + total. wph11-2019-jan Q15(a) renders
 blank over its grid figure. tsc clean; gate:pagebreak 29 green; gate:e2e 48
 green after the change.
+
+---
+
+## D16 — answer-space sizing is MEASURED from the source QP, never marks-proportional; 2024/25 U1 audited leaf-by-leaf (2026-12-11)
+
+**Commission.** The teacher: "Since when are we assigning number of dotted
+lines based on marks? It's not always directly proportional. 2 marks does not
+always mean you'll have 4 dotted lines … we aren't supposed to be like AP
+engine, they distribute dotted lines based on marks … one mark=2 dotted lines
+and that's NOT what we ought to be doing." Then: "Go through 2024 and 2025
+new spec unit 1 papers and assign number dotted lines for each question
+precisely … see the questions and count the dotted lines and input in our
+site."
+
+**The rule (already D15's design, now audited and enforced).** The site's
+per-part answer space rides payload `answerRows` (plain dotted rows counted
+in the source QP) plus the leaf's trailing `X =` label lines; the marks rule
+(2×marks) exists ONLY as a fallback for unmeasured extractions. Audit scope:
+all five new-spec Unit-1 sessions 2024-jan/jun/oct, 2025-jan/jun.
+
+**Independent audit.** `scripts/count_dotted_lines_2425.py` re-counts every
+dotted answer line straight from the five QP PDFs (own detection: bold
+question-number rows, gutter label rows with x-bands by depth + label-chain
+prefix, "Total for Question N" anchors, dot-run classification
+plain/label/inline with a full-width x-guard) and reconciles leaf-by-leaf
+against the bank/DB payload at BOTH count and label-text level. Result: 127
+leaves, **0 mismatches** after two real defects were found and fixed; then
+`scripts/probe_answer_rows_2425.ts` runs the LIVE planner over the same
+leaves and asserts the rendered answer spaces equal the source counts:
+**110/110 dotted answer spaces exact** (17 excluded leaves are answerArea
+drawing parts — their space is a figure, no dots in the source either).
+
+**Defect 1 — engine dropped Greek-only label rows.** `qp.py strip_dots`'s
+"punctuation-only residue" test used `[A-Za-z0-9]`; a dotted row like
+`θ = ......` (2024-jan Q18(ii), 4 marks, 7 plain rows) has no ASCII alnum,
+so the whole label line vanished — the render printed 7 rows + `F =` and no
+`θ =`. Fixed to admit Greek (U+0370–1FFF). Visual check: rendered p28 shows
+exactly 7 rows + `F =` + `θ =`.
+
+**Defect 2 — flow pass absorbed bare label rows into figures.**
+`flow.py classify_leak` nearlabel rule absorbed short no-value lines near a
+figure; `Strain =` (2025-jan Q17(a), 2 marks, 3 plain rows under the
+stress-strain graph) matched and was dropped AND the graph crop was widened
+to swallow the printed row. Fixed: an answer-label row (`_DUAL_SEG_RE` —
+label + optional unit, no digits, so data lines like `W = 580 N` are
+untouched) is question content, never furniture. The crop is back to the
+true rect and the label prints as a dotted line with its label.
+
+**Data.** Bank rebuilt for the five sessions with the fixed engine
+(`build.py <sessions>`; `load_registry` now validates only the selected
+sessions so a scoped rebuild works from a partially re-staged sources tree);
+golden updated (2 records), DB re-seeded (757). Both engines size these
+spaces from `answerRows` + labels — the marks rule never fires for WPH11
+(only WPH01/2018 legacy extractions remain unmeasured).
+
+**Evidence.** counter 0 mismatches across 127 leaves (count + text);
+planner probe 110/110; doctor/build/golden/seed/gate:e2e (48)/gate:pagebreak
+(33) all green; tsc clean (app scope). Own eyes: 2024-jan p28 (Q18(ii)) and
+p10 (Q12: 3 marks → 6 rows; 2 marks → 3 rows + `D =` label — visibly NOT
+marks-proportional).

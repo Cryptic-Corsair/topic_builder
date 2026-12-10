@@ -87,8 +87,11 @@ def is_artifact_row(r: Row) -> bool:
 def strip_dots(t: str) -> str:
     t = DOTS_RE.sub("", t)
     t = t.strip(" |").strip()
-    # punctuation-only residue (period after a dotted answer line)
-    if t and not re.search(r"[A-Za-z0-9]", t):
+    # punctuation-only residue (period after a dotted answer line). The
+    # alnum test MUST include Greek: physics label rows like 'θ = ......'
+    # (2024-jan Q18(ii)) carry no ASCII letter — dropping them silently
+    # deleted the answer-label line from the part.
+    if t and not re.search(r"[A-Za-z0-9\u0370-\u03ff\u1f00-\u1fff]", t):
         return ""
     return t
 
