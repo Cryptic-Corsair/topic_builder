@@ -1069,6 +1069,7 @@
      2,
      3
     ],
+    "answerRows": 6,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1180,6 +1181,7 @@
     "qwc": false,
     "lines": [],
     "paraBreaks": [],
+    "answerRows": 0,
     "figures": [],
     "subparts": [
      {
@@ -1191,6 +1193,7 @@
        "Angle of incidence ="
       ],
       "paraBreaks": [],
+      "answerRows": 0,
       "figures": [
        {
         "path": "/home/z/my-project/pipeline/bank/wph12-2025-jun/figures/Q12_f11.png",
@@ -1219,6 +1222,7 @@
       "paraBreaks": [
        1
       ],
+      "answerRows": 3,
       "figures": [],
       "keepLines": [
        2
@@ -1239,6 +1243,7 @@
      "light will become polarised."
     ],
     "paraBreaks": [],
+    "answerRows": 0,
     "figures": [],
     "subparts": [
      {
@@ -1249,6 +1254,7 @@
        "Explain the difference between unpolarised light and polarised light."
       ],
       "paraBreaks": [],
+      "answerRows": 6,
       "figures": []
      },
      {
@@ -1262,6 +1268,7 @@
       "paraBreaks": [
        1
       ],
+      "answerRows": 6,
       "figures": []
      }
     ],
@@ -1496,6 +1503,7 @@
      5,
      6
     ],
+    "answerRows": 8,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2025-jun/figures/Q13_f13.png",
@@ -1528,6 +1536,7 @@
     "paraBreaks": [
      2
     ],
+    "answerRows": 4,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1692,6 +1701,7 @@
     "paraBreaks": [
      3
     ],
+    "answerRows": 5,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2025-jun/figures/Q14_f15.png",
@@ -1724,6 +1734,7 @@
     "paraBreaks": [
      2
     ],
+    "answerRows": 8,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1884,6 +1895,7 @@
      "State what is meant by diffraction."
     ],
     "paraBreaks": [],
+    "answerRows": 4,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1898,6 +1910,7 @@
      "An electron is accelerated through a potential difference of 4.9 kV."
     ],
     "paraBreaks": [],
+    "answerRows": 0,
     "figures": [],
     "subparts": [
      {
@@ -1908,6 +1921,7 @@
        "Show that the de Broglie wavelength for the electron is about 1.8 × 10^{–11} m."
       ],
       "paraBreaks": [],
+      "answerRows": 8,
       "figures": []
      },
      {
@@ -1918,22 +1932,26 @@
        "A student suggests that the beam of electrons would produce a diffraction pattern",
        "if a diffraction grating with 5000 lines per cm was used.",
        "Deduce whether a second order maximum would be clearly visible on a screen.",
-       "The screen is placed about a metre away from the grating."
+       "The screen is placed about a metre away from the grating.",
+       "λ = 1.8 × 10^{–11} m"
       ],
-      "paraBreaks": [],
+      "paraBreaks": [
+       4
+      ],
+      "answerRows": 5,
       "figures": [
        {
         "path": "/home/z/my-project/pipeline/bank/wph12-2025-jun/figures/Q15_f17.png",
         "page": 17,
         "rect": [
-         90.5,
-         98.3,
-         485.9,
-         353.5
+         133.8,
+         101.3,
+         482.9,
+         280.6
         ],
         "position": "before",
         "afterLine": 2,
-        "sha256": "be467a4dae1b220e6a5d10d46bd2cd75c7561090052b573ad1fb382cb7e8acaf"
+        "sha256": "3259bc8b1590a65ecd647823405812b16b5fac1acd4c52edb1ee4ec196936816"
        }
       ]
      }
@@ -2120,6 +2138,7 @@
      "State what is meant by an e.m.f. of 6.00 V."
     ],
     "paraBreaks": [],
+    "answerRows": 2,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2134,6 +2153,7 @@
      "The reading on the voltmeter is 1.64 V."
     ],
     "paraBreaks": [],
+    "answerRows": 0,
     "figures": [],
     "subparts": [
      {
@@ -2144,6 +2164,7 @@
        "Show that the reading on the ammeter is about 20 mA."
       ],
       "paraBreaks": [],
+      "answerRows": 6,
       "figures": []
      },
      {
@@ -2155,6 +2176,7 @@
        "Resistance of resistor X ="
       ],
       "paraBreaks": [],
+      "answerRows": 5,
       "figures": []
      },
      {
@@ -2162,9 +2184,11 @@
       "marks": 2,
       "qwc": false,
       "lines": [
-       "Determine the power dissipated in the 100 Ω resistor."
+       "Determine the power dissipated in the 100 Ω resistor.",
+       "Power ="
       ],
       "paraBreaks": [],
+      "answerRows": 4,
       "figures": []
      }
     ],
@@ -2186,19 +2210,20 @@
     "paraBreaks": [
      2
     ],
+    "answerRows": 5,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2025-jun/figures/Q16_f19.png",
       "page": 19,
       "rect": [
-       115.7,
-       417.1,
-       555.0,
-       528.1
+       118.7,
+       473.4,
+       476.6,
+       525.1
       ],
       "position": "before",
       "afterLine": 1,
-      "sha256": "07a54855329bc2c4684e80646e4d4af69b5e20bf543d9075e5c45cc7fa273d1e"
+      "sha256": "b332a263212092aa40fe5e1d5e80b2b2889b583e0d914fa671471fc27ab70ae3"
      }
     ],
     "subparts": [],
@@ -2420,6 +2445,7 @@
      "Describe how a stationary wave is formed inside the tube."
     ],
     "paraBreaks": [],
+    "answerRows": 13,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2025-jun/figures/Q17_f20.png",
@@ -2449,6 +2475,7 @@
      "formed inside the tube."
     ],
     "paraBreaks": [],
+    "answerRows": 0,
     "figures": [],
     "subparts": [
      {
@@ -2463,6 +2490,7 @@
       "paraBreaks": [
        1
       ],
+      "answerRows": 4,
       "figures": [],
       "keepLines": [
        2
@@ -2480,6 +2508,7 @@
       "paraBreaks": [
        2
       ],
+      "answerRows": 4,
       "figures": []
      }
     ],
@@ -2646,6 +2675,7 @@
     "paraBreaks": [
      5
     ],
+    "answerRows": 4,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2668,6 +2698,7 @@
      3,
      5
     ],
+    "answerRows": 0,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2025-jun/figures/Q18_f21.png",
@@ -2693,6 +2724,7 @@
        "about 130 J."
       ],
       "paraBreaks": [],
+      "answerRows": 8,
       "figures": []
      },
      {
@@ -2707,6 +2739,7 @@
       "paraBreaks": [
        1
       ],
+      "answerRows": 7,
       "figures": [],
       "keepLines": [
        2
@@ -2730,6 +2763,7 @@
     "paraBreaks": [
      1
     ],
+    "answerRows": 4,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2745,6 +2779,7 @@
      "closer to the mobile phone screen."
     ],
     "paraBreaks": [],
+    "answerRows": 4,
     "figures": [],
     "subparts": [],
     "msLabels": [

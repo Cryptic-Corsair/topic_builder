@@ -5,8 +5,9 @@ Purpose: the site's per-part answer-space sizes ride payload `answerRows`
 (measured by the D15 extraction in pipeline/engine/qp.py). This script does
 NOT trust that measurement: it re-counts dotted answer lines directly from
 the source QP PDFs with its own detection, and reconciles the two.
-Covers 2024/25 (D16) and 2021-2023 (D16 extension) via wrapper scripts that
-import this module and swap SESSIONS.
+Covers 2024/25 (D16), 2021-2023 (D16 extension) and Unit 2 2024/25 (D18)
+via wrapper scripts that import this module and swap SESSIONS; the source
+path derives from the session name (wph11- -> U1, wph12- -> U2).
 
 Method (independent of the engine):
   * rows are built from get_text("dict") spans grouped by (page, baseline);
@@ -52,7 +53,7 @@ TOTAL_RE = re.compile(r"\(?\s*Total for Question (\d+)\s*(?:is|=)\s*(\d+) marks?
 # 2021-era QPs print a SPACE before the '*15' QWC asterisk in the gutter;
 # 2021-oct/2022-jun print some numbers STANDALONE (text starts next row)
 QNUM_RE = re.compile(r"^\s*\*?\s*(\d{1,2})(?:\s+\S|\s*$)")
-LABEL_RES = {"a": r"\(a\)", "b": r"\(b\)", "c": r"\(c\)", "d": r"\(d\)",
+LABEL_RES = {"a": r"\(a\)", "b": r"\(b\)", "c": r"\(c\)", "d": r"\(d\)", "e": r"\(e\)",
              "i": r"\(i\)", "ii": r"\(ii\)", "iii": r"\(iii\)", "iv": r"\(iv\)",
              "v": r"\(v\)", "vi": r"\(vi\)"}
 
@@ -155,10 +156,11 @@ def bank_label_texts(leaf):
 
 def is_label_line(t):
     """mirror of pdf.ts/paper-text.ts isLabelLine (with the '/' admission for
-    the 2023-jun Q11 stacked-fraction fold 'vM/vE ='); returns the normalized
-    'label [unit]' text or None."""
+    the 2023-jun Q11 stacked-fraction fold 'vM/vE =' and the D18 '.'
+    admission for dotted abbreviations like 'e.m.f. ='); returns the
+    normalized 'label [unit]' text or None."""
     t = t.strip()
-    m = re.match(r"^([A-Za-z0-9 ()/\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*"
+    m = re.match(r"^([A-Za-z0-9 .()/\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*"
                  r"([A-Za-z\u00b0/%]{1,6}(?: [A-Za-z\u00b0/%]{1,4})?)?\s*$", t)
     if not m:
         w = re.match(r"^[A-Z][a-z]{2,20}$", t)
@@ -166,7 +168,8 @@ def is_label_line(t):
             return w[0]
         return None
     label = m[1].strip()
-    if not label or not re.search(r"[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$", label):
+    if not label or not (re.search(r"[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$", label)
+                         or re.fullmatch(r"[A-Za-z](?:\.[A-Za-z]){1,5}\.?", label)):
         return None
     return (label + (f" {m[2]}" if m[2] else "")).strip()
 
@@ -183,7 +186,8 @@ def label_pat(lab, depth):
 
 
 def count_session(sess):
-    qp = REPO / f"pipeline/sources/IAL/physics/U1/{sess.split('wph11-')[1]}/qp.pdf"
+    unit = "U1" if sess.startswith("wph11-") else "U2"
+    qp = REPO / f"pipeline/sources/IAL/physics/{unit}/{sess.split('-', 1)[1]}/qp.pdf"
     bank = json.load(open(REPO / f"pipeline/bank/{sess}/bank.json"))
     written = [q for q in bank if q.get("type") == "written"]
     doc = fitz.open(qp)

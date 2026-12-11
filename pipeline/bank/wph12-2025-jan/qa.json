@@ -1154,7 +1154,7 @@
   {
    "check": "Q17_figure_order",
    "ok": true,
-   "detail": "[(17, 85.2), (17, 281.0), (19, 82.2)]"
+   "detail": "[(17, 85.2), (17, 281.0), (19, 85.2)]"
   },
   {
    "check": "Q17_figure_file",
@@ -1194,12 +1194,12 @@
   {
    "check": "Q17_figure_sha",
    "ok": true,
-   "detail": "Q17_f21.png stored=c74805dd2744 actual=c74805dd2744"
+   "detail": "Q17_f21.png stored=1cccd4979c0f actual=1cccd4979c0f"
   },
   {
    "check": "Q17_figure_ink",
    "ok": true,
-   "detail": "Q17_f21.png ink=0.0749"
+   "detail": "Q17_f21.png ink=0.1005"
   },
   {
    "check": "Q17_figure_containment",
@@ -1214,7 +1214,7 @@
   {
    "check": "Q17_figure_containment",
    "ok": true,
-   "detail": "rect=[90.5, 82.2, 390.8, 359.5] []"
+   "detail": "rect=[133.0, 85.2, 387.8, 302.9] []"
   },
   {
    "check": "Q17_figure_anchors",
@@ -1494,7 +1494,7 @@
   {
    "check": "text_coverage",
    "ok": true,
-   "detail": "100.0% (0/287 rows missing)"
+   "detail": "100.0% (0/288 rows missing)"
   },
   {
    "check": "raster_coverage",
@@ -1532,8 +1532,5 @@
   "Q17: topic drift machine=Wave properties verified=Superposition & standing waves",
   "Q19: topic drift machine=Circuits, emf & internal resistance verified=Photon model & photoelectricity"
  ],
- "failCount": 0,
- "notes": [
-  "flow-fidelity: 2 action(s) — see build log"
- ]
+ "failCount": 0
 }

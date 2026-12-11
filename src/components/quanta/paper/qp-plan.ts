@@ -212,8 +212,9 @@ function planPart(part: Part | SubPart, level: number, unitId: string): Block[] 
         // fill the page foot exactly like the real booklets
         minSlots: spec.minSlots,
         maxSlots: spec.maxSlots,
-        // D14: drawing parts print a BLANK space (pdf.ts planPart twin)
-        blank: isDrawingSpace(body),
+        // D14/D18: drawing parts AND measured-zero spaces print BLANK
+        // (spec-resolved; pdf.ts planPart twin)
+        blank: spec.blank,
       });
     }
   } else if (tailLabels.length) {
@@ -457,8 +458,9 @@ export function planQuestion(q: Question, num: number, optFracs?: Map<string, nu
         minSlots: spec.minSlots,
         maxSlots: spec.maxSlots,
         h: answerH(spec.rows, ANS_PAD_TOP, mergedTail.length), splittable: true,
-        // D14: merged single-part questions carry the part text as the stem
-        blank: isDrawingSpace(stemLines),
+        // D14/D18: merged single-part questions carry the part text as the
+        // stem; measured-zero spaces are blank too (spec-resolved)
+        blank: spec.blank,
       });
     } else if (mergedTail.length) {
       blocks.push({ kind: "answer", labels: mergedTail, extra: 0, x: 60.9, h: answerH(mergedTail.length, ANS_PAD_TOP, mergedTail.length), splittable: false });

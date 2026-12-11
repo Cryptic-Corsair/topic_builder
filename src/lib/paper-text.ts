@@ -351,12 +351,18 @@ export function planQwcHtml(text: string): { intro: string; ics: Array<{ num: st
 }
 
 /** answer-row label detection ("F =", "R1 =", "θ = N", "Viscosity = Pa s",
- *  "vM/vE =" — the 2023-jun Q11 stacked-fraction fold) — pdf.ts isLabelLine.
- *  The label part admits '/' so a folded fraction label matches; the unit
- *  group admits ONE internal space so compound units ("Pa s", "kg m") match;
- *  digits still exclude value lines ("L = 1.60 m"), keeping detection tight. */
+ *  "vM/vE =" — the 2023-jun Q11 stacked-fraction fold, "e.m.f. =" — the D18
+ *  dotted-abbreviation admission) — pdf.ts isLabelLine.
+ *  The label part admits '/' so a folded fraction label matches and '.' so
+ *  dotted abbreviations ("e.m.f.", "p.d.") match; the unit group admits ONE
+ *  internal space so compound units ("Pa s", "kg m") match; digits still
+ *  exclude value lines ("L = 1.60 m"), keeping detection tight. A label may
+ *  end in a letter/digit/')'/Greek OR be a pure letter-dot abbreviation
+ *  (wph12-2024-jan Q14(c)(i) prints 'e.m.f. =' + 'Internal resistance =' as
+ *  two dotted rows; corpus scan scripts/scan_islabel_dots.py: exactly one
+ *  leaf changes). */
 export function isLabelLine(s: string): { label: string; unit: string } | null {
-  const m = s.trim().match(/^([A-Za-z0-9 ()/\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
+  const m = s.trim().match(/^([A-Za-z0-9 .()/\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
   if (!m) {
     // D12: bare capitalized word tails ('Advantage', 'Disadvantage' —
     // wph01-2018-jan Q13(b)(ii)) are answer-area WORD labels in the real
@@ -368,7 +374,8 @@ export function isLabelLine(s: string): { label: string; unit: string } | null {
     return null;
   }
   const label = m[1].trim();
-  if (!label || !/[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$/.test(label)) return null;
+  if (!label || (!/[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$/.test(label)
+      && !/^[A-Za-z](?:\.[A-Za-z]){1,5}\.?$/.test(label))) return null;
   return { label: `${label} =`, unit: m[2] ?? "" };
 }
 

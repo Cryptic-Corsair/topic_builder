@@ -61,7 +61,14 @@ MAX_ABSORB_CHARS = 46  # leaked labels/captions/ticks are short
 
 CAPTION_RE = re.compile(
     r"^(diagram|photograph|figure|graph|table|chart)\s+\d+$", re.I)
-DATA_RE = re.compile(r"^[a-zA-Z0-9][^=]{1,60} = .{1,40}$")
+# D18: Greek admitted in the leading symbol class, and {0,60} so a BARE
+# symbol ('λ = 1.8 × 10⁻¹¹ m', 'F = 12 N') matches too — with {1,60} the
+# class could never bridge symbol directly to ' = ', so printed given-data
+# rows fell through to nearlabel absorption. 'λ = …' is question content,
+# never figure furniture (wph12-2025-jun Q15(b)(ii): absorbing it made the
+# crop swallow the prose above it and the prose double-rendered). Same
+# defect family as the D16 strip_dots fix.
+DATA_RE = re.compile(r"^[a-zA-Z0-9\u03b1-\u03c9\u0391-\u03a9][^=]{0,60} = .{1,40}$")
 FURNITURE_RE = re.compile(
     r"^section [ab] begins on the next page\.?$", re.I)
 MATHISH_RE = re.compile(r"[=\u00d7\u00f7/\u2212^_]| sqrt |sin|cos|tan|[\u03b1-\u03c9\u0391-\u03a9]", re.I)

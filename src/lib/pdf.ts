@@ -686,13 +686,15 @@ function eqBlock(text: string, fonts: Fonts, opts: Partial<{ paraPad: number }> 
 
 /** trailing "X =" / "X = unit" lines become inline answer rows with a dotted line */
 function isLabelLine(s: string): AnsLabel | null {
-  // label: 1-42 chars of letters, digits, spaces, parens, slashes or Greek,
-  // ending in a letter/digit/')'/Greek so "F =", "R1 =", "θ =" and the
-  // stacked-fraction fold "vM/vE =" (2023-jun Q11, engine merges the two
-  // printed fraction rows) all match; the unit group admits no digits, so
-  // given-value lines like "L = 1.60 m" never do. One internal space is
-  // allowed so compound units ("Pa s", "kg m") match.
-  const m = s.trim().match(/^([A-Za-z0-9 ()/\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
+  // label: 1-42 chars of letters, digits, spaces, parens, slashes, dots or
+  // Greek, ending in a letter/digit/')'/Greek OR a pure letter-dot
+  // abbreviation so "F =", "R1 =", "θ =", "e.m.f. =" (D18:
+  // wph12-2024-jan Q14(c)(i) prints 'e.m.f. =' + 'Internal resistance =' as
+  // two dotted rows) and the stacked-fraction fold "vM/vE =" (2023-jun Q11,
+  // engine merges the two printed fraction rows) all match; the unit group
+  // admits no digits, so given-value lines like "L = 1.60 m" never do. One
+  // internal space is allowed so compound units ("Pa s", "kg m") match.
+  const m = s.trim().match(/^([A-Za-z0-9 .()/\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
   if (!m) {
     // D12: bare capitalized word tails ('Advantage', 'Disadvantage' —
     // wph01-2018-jan Q13(b)(ii)) are answer-area WORD labels in the real
@@ -702,7 +704,8 @@ function isLabelLine(s: string): AnsLabel | null {
     return null;
   }
   const label = m[1].trim();
-  if (!label || !/[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$/.test(label)) return null;
+  if (!label || (!/[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$/.test(label)
+      && !/^[A-Za-z](?:\.[A-Za-z]){1,5}\.?$/.test(label))) return null;
   return { label: `${label} =`, unit: m[2] ?? "" };
 }
 
@@ -858,10 +861,11 @@ function planPart(
         // page-foot stretch; blank drawing spaces may fill the whole foot)
         minSlots: spec.minSlots,
         maxSlots: spec.maxSlots,
-        // D14: a part that asks for a scaled vector diagram / scale drawing
-        // prints a BLANK drawing space (no dotted rows) — the real booklet
+        // D14/D18: a part that asks for a scaled vector diagram / scale
+        // drawing — or whose measured source space is ZERO rows (figure,
+        // sketch, diagram paper) — prints a BLANK space: the real booklet
         // keeps drawing paper clean; the result label still sits at the foot
-        blank: isDrawingSpace(body),
+        blank: spec.blank,
       });
     }
   } else if (tailLabels.length) {
@@ -1157,8 +1161,9 @@ function planQuestion(q: Question, num: number, assets: Map<string, Asset>, rect
         h: answerH(spec.rows, ANS_PAD_TOP, mergedTail.length), splittable: true,
         minSlots: spec.minSlots,
         maxSlots: spec.maxSlots,
-        // D14: merged single-part questions carry the part text as the stem
-        blank: isDrawingSpace(stemLines),
+        // D14/D18: merged single-part questions carry the part text as the
+        // stem; measured-zero spaces are blank too (spec-resolved)
+        blank: spec.blank,
       });
     } else if (mergedTail.length) {
       blocks.push({ kind: "answer", labels: mergedTail, extra: 0, x: 60.9, h: answerH(mergedTail.length, ANS_PAD_TOP, mergedTail.length), splittable: false });

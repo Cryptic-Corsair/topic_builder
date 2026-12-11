@@ -603,3 +603,82 @@ source is staged and hash-verified). Own eyes:
 2021-jun Q18(iii) 4 rows + `η =`; 2022-oct Q12(ii) k=EA/x display equation
 + 4 rows + `Young modulus =`; 2023-jun Q11 5 rows + `vM/vE =` — all matching
 the real booklets page-for-page.
+
+## D18 — the measurement extends to Unit 2: 2024/25 WPH12 audited leaf-by-leaf; measured-zero spaces are BLANK paper (2026-12-12)
+
+**Commission.** "Alright. Let's do the same for 2024 and 2025 unit 2
+papers. Take your time. Be cautious." — the D16/D17 measurement audit
+extends to the six wph12-2024-{jan,jun,oct} … wph12-2025-{jan,jun,oct}
+sessions.
+
+**Found.** All six Unit-2 2024/25 banks were PRE-D15 legacy extractions:
+not one leaf carried `answerRows` (0 of 167), so every U2 answer space was
+still sized by the marks-proportional fallback D15/D16 abolished for U1.
+The audit (counter wrapper `count_dotted_lines_u2_2425.py` — the SAME
+canonical counter, session list swapped; `count_session` now derives the
+U1/U2 source path from the session name) measured all 167 written leaves
+straight from the source QPs; the six sessions were then rebuilt with the
+current engine and reconciled leaf-by-leaf.
+
+**Found and fixed (real defects, 4 — each with a corpus-wide scope scan).**
+
+1. `isLabelLine` could not match DOTTED ABBREVIATIONS. wph12-2024-jan
+   Q14(c)(i) prints `e.m.f. = ......` + `Internal resistance = ......` as
+   two dotted label rows; the payload carried both lines but the label
+   charset admitted no `.`, so `e.m.f. =` rendered as prose and its dotted
+   row never printed. Fix (pdf.ts + paper-text.ts + probe + counter
+   mirrors): charset admits `.`, and the final-char guard additionally
+   accepts a pure letter-dot abbreviation (`[A-Za-z](\.[A-Za-z]){1,5}\.?`).
+   Corpus scan (`scripts/scan_islabel_dots.py`): exactly ONE leaf changes.
+2. The counter's `LABEL_RES` had no `(e)` — U1 never printed a part (e),
+   but wph12-2024-oct Q19 does. Its zone over-captured into (e), framing a
+   counter gap as a mismatch; the BANK was already correct ((d) 7+1L
+   `Kinetic energy J`, (e) 7+1L `Internal resistance`). `e` added
+   (corpus-wide: exactly one `e` leaf).
+3. A MEASURED-ZERO answer space is BLANK paper, never a dotted space.
+   wph12-2024-jan Q14(b) "Draw a circuit diagram": the booklet gives clean
+   paper, the measurement is 0 — but the D13 page-foot stretch printed 3
+   INVENTED dotted rows on it (maxSlots was plain+3 even at plain=0).
+   `answerSpaceSpec` now resolves `blank = D14 phrasing OR measured === 0`,
+   returns the resolution in the spec (single sizing rule for BOTH
+   planners), and `stretchAnswerTails` (part-units.ts, shared by pdf.ts and
+   paginate.ts) grows blank blocks by height only — dotted rows can never
+   be printed on booklet-blank paper again. This also repairs 25 U1 leaves
+   with measured 0 that never matched the D14 phrasing rule ("Draw a
+   free-body force diagram", "Sketch onto the axes", "Add to the diagram").
+4. `flow.py DATA_RE` could not match bare-symbol or Greek-initial data
+   lines. `λ = 1.8 × 10⁻¹¹ m` (wph12-2025-jun Q15(b)(ii)) and
+   `l = 0.85 m` (wph12-2025-jan Q17(c)(ii)) are printed given-data rows:
+   with the ASCII-only leading class AND a `{1,60}` middle that cannot
+   bridge a bare symbol to ` = `, they fell through to the nearlabel rule —
+   the λ line was absorbed, the crop swallowed the prose above it and the
+   prose DOUBLE-RENDERED on the live site; the `l = 0.85 m` line vanished
+   entirely. Fix: Greek admitted in the leading class, `{1,60}` → `{0,60}`.
+   Rebuilds restore both lines as content with crops ending at the figure.
+
+**Sources.** The recycle wiped pipeline/sources/ again (INC-002 pattern):
+first a scoped sweep (`fetch_sources_u2_2425.py`, wrapper over
+fetch_sources_all.py narrowed to the six sessions), then the full corpus
+sweep for every remaining session; acceptance stays sha256-equality with
+the manifest. The two UNOBTAINABLE files remain unstaged: the wph11-2019-oct
+and wph12-2019-oct QPs (Pearson secure-only, PMT copies hash-differ) — the
+doctor stays RED on exactly those two srcQp entries, as documented in D17.
+Never stage a non-matching substitute.
+
+**Evidence.** counter 0 mismatches across the six U2 sessions (167 leaves,
+count AND label-text level, 0 inline/odd rows); U1 counters unchanged after
+the mirror updates (D16 5 sessions + D17 9 sessions still 0). Planner probe
+(argv "u2"): 143/143 rendered answer spaces exact; regressions 110/110
+(2024/25 U1) + 216/216 (2021-23 U1). Golden re-frozen: 51 written records
+after the first pass (answerRows on every leaf — 9+8+9+9+8+8), 3 records
+after the DATA_RE fix (exactly wph12-2025-jan-Q14 keepLines, -Q17, -Q15),
+757 byte-identical after update; seed 757; gate:e2e 48 green;
+gate:pagebreak 33 green; tsc clean in app scope (the gitignored skills/
+folder noise is pre-existing environment tooling). Own eyes: wph12-2024-jan
+Q14 renders 4 rows + `e.m.f. =` + `Internal resistance =`, Q14(b) clean
+blank drawing paper; wph12-2024-oct Q19(d) 7 rows + `Kinetic energy = J`,
+Q19(e) 7 rows + `Internal resistance =`; wph12-2025-jan Q17(c)(ii) graph +
+`l = 0.85 m` + 6 rows + `μ =`; wph12-2025-jun Q15(b)(ii) figure → prose
+ONCE → `λ = 1.8 × 10⁻¹¹ m` → 5 rows; Q16 `Resistance of resistor X =` /
+`Power =` label rows with the re-cropped figures — all matching the real
+booklets page-for-page.

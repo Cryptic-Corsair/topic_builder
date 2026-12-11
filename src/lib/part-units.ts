@@ -256,8 +256,16 @@ export function stretchAnswerTails(pages: any[][], usableH: number): void {
     const maxSlots = b.maxSlots ?? slots;         // unbounded blocks never stretch
     const addRows = Math.min(Math.floor(leftover / ROW), maxSlots - slots);
     if (addRows <= 0) continue;
-    b.extra = (b.extra ?? 0) + addRows;
-    b.h += addRows * ROW;                          // exact: rows are ROW pitch
+    if (b.blank) {
+      // D18: blank booklet paper (D14 drawing space or a measured-ZERO
+      // source space — figure/sketch/diagram work) grows CLEAN: the real
+      // booklet fills the page foot with drawing room, never with dotted
+      // rows, so only the height grows and extra stays the true dot count.
+      b.h += addRows * ROW;                        // exact: rows are ROW pitch
+    } else {
+      b.extra = (b.extra ?? 0) + addRows;
+      b.h += addRows * ROW;                        // exact: rows are ROW pitch
+    }
   }
 }
 

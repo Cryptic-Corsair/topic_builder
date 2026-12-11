@@ -190,30 +190,42 @@ export const answerH = (slots: number, pad = ANS_PAD_TOP, labels = 0) =>
  *                 foot; blank/drawing spaces may fill the whole foot like
  *                 the real booklet's full-page drawing areas (P70968A p18)
  *   unmeasured (WPH01/WPH12 extractions not yet re-run): the legacy
- *     marks rule (2×marks, min 2, D13's 1.5×/3× elastic bounds). */
+ *     marks rule (2×marks, min 2, D13's 1.5×/3× elastic bounds).
+ *
+ *   D18: a measured count of ZERO is the booklet printing NO dotted rows at
+ *   all — figure/sketch/diagram paper ('Draw a free-body force diagram',
+ *   'Sketch onto the axes', wph12-2024-jan Q14(b) 'Draw a circuit diagram').
+ *   It resolves to the same BLANK space the D14 phrasing rule gives (free
+ *   foot, clean paper): the resolved `blank` rides the spec so both planners
+ *   flag the block identically and stretchAnswerTails grows it without ever
+ *   printing dotted rows on it. */
 export function answerSpaceSpec(
   marks: number,
   measured: number | undefined,
   labels: number,
   blank: boolean,
-): { rows: number; minSlots: number; maxSlots: number } {
+): { rows: number; minSlots: number; maxSlots: number; blank: boolean } {
   if (measured == null) {
     const rows = Math.min(16, Math.max(2, marks * 2)) + labels;
     return {
       rows,
       minSlots: Math.max(2, Math.ceil(marks * 1.5)) + labels,
       maxSlots: Math.max(rows, Math.ceil(marks * 3)) + labels,
+      blank,
     };
   }
   const plain = Math.max(0, Math.min(24, measured));
   const rows = plain + labels;
-  const freeFoot = blank;   // blank drawing paper fills the page foot (D14)
+  // blank paper: phrasing-matched (D14) or the source itself prints no rows
+  const resolvedBlank = blank || plain === 0;
+  const freeFoot = resolvedBlank;
   const minPlain = freeFoot ? 0 : Math.max(1, plain - 2);
   const maxPlain = freeFoot ? 30 : plain + 3;
   return {
     rows,
     minSlots: minPlain + labels,
     maxSlots: Math.max(rows, maxPlain + labels),
+    blank: resolvedBlank,
   };
 }
 

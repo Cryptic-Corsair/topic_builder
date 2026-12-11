@@ -28,6 +28,9 @@ const SESSIONS = process.argv[2] === "2123"
   ? ["wph11-2021-jan", "wph11-2021-jun", "wph11-2021-oct",
      "wph11-2022-jan", "wph11-2022-jun", "wph11-2022-oct",
      "wph11-2023-jan", "wph11-2023-jun", "wph11-2023-oct"]
+  : process.argv[2] === "u2"
+  ? ["wph12-2024-jan", "wph12-2024-jun", "wph12-2024-oct",
+     "wph12-2025-jan", "wph12-2025-jun", "wph12-2025-oct"]
   : ["wph11-2024-jan", "wph11-2024-jun", "wph11-2024-oct",
      "wph11-2025-jan", "wph11-2025-jun"];
 
@@ -37,16 +40,18 @@ type CounterLeaf = {
 };
 
 /** pdf.ts isLabelLine twin — decides which payload lines print as label rows.
- *  '/' admitted for the 2023-jun Q11 stacked-fraction fold ('vM/vE ='). */
+ *  '/' admitted for the 2023-jun Q11 stacked-fraction fold ('vM/vE =');
+ *  '.' admitted (letter-dot abbreviation) for 'e.m.f. =' (D18). */
 function isLabelLine(s: string): { label: string; unit: string } | null {
-  const m = s.trim().match(/^([A-Za-z0-9 ()\/\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
+  const m = s.trim().match(/^([A-Za-z0-9 .()\/\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
   if (!m) {
     const w = s.trim().match(/^[A-Z][a-z]{2,20}$/);
     if (w) return { label: w[0], unit: "" };
     return null;
   }
   const label = m[1].trim();
-  if (!label || !/[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$/.test(label)) return null;
+  if (!label || (!/[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$/.test(label)
+      && !/^[A-Za-z](?:\.[A-Za-z]){1,5}\.?$/.test(label))) return null;
   return { label: `${label} =`, unit: m[2] ?? "" };
 }
 

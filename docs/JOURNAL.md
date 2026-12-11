@@ -5,6 +5,53 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-12 — D18: Unit 2 2024/25 audited leaf-by-leaf (167 leaves, 0 mismatches); measured-zero spaces are blank paper
+
+**Commission.** "Alright. Let's do the same for 2024 and 2025 unit 2
+papers. Take your time. Be cautious." — the D16/D17 measurement audit
+extended to the six wph12-2024/2025 sessions.
+
+**Found.** The six U2 2024/25 banks were pre-D15 legacy extractions: ZERO
+`answerRows` anywhere (167 leaves), so every U2 answer space was still
+marks-proportional — exactly what D15/D16 abolished for U1. Four real
+defects fixed, each corpus-scanned before touching shared code: (1)
+`isLabelLine` admitted no `.` so the booklet's `e.m.f. = ......` dotted
+label row (wph12-2024-jan Q14(c)(i)) rendered as prose — dot-abbreviation
+admission, scan says exactly one leaf changes; (2) the counter's
+`LABEL_RES` lacked `(e)` (wph12-2024-oct Q19 — bank was already correct);
+(3) the D13 page-foot stretch printed 3 INVENTED dotted rows on
+measured-zero drawing paper (Q14(b) "Draw a circuit diagram") —
+`answerSpaceSpec` now resolves blank = D14 phrasing OR measured 0 and
+`stretchAnswerTails` grows blank blocks clean (also repairs 25 U1
+measured-0 leaves the D14 phrasing rule never matched); (4) `flow.py
+DATA_RE` missed bare-symbol/Greek data lines so `λ = 1.8 × 10⁻¹¹ m` was
+absorbed (its crop swallowed the prose above → prose double-rendered on
+the LIVE site) and `l = 0.85 m` vanished — Greek + `{0,60}` fix, both
+lines restored by rebuild with crops ending at the figure.
+
+**Done.** Sources re-staged hash-verified after the recycle (scoped
+`fetch_sources_u2_2425.py` wrapper first, then the full corpus sweep; the
+two Oct-2019 QPs stay unobtainable — doctor red on exactly those two, per
+D17). Six scoped rebuilds with the current engine; counter wrapper
+`count_dotted_lines_u2_2425.py`; probe extended with argv "u2". Golden
+re-frozen (51 written records, then 3 after the DATA_RE fix), DB re-seeded
+(757).
+
+**Evidence.** counter 0 mismatches over the six U2 sessions (167 leaves,
+count AND label-text level); U1 counters unchanged (14 sessions still 0);
+probe 143/143 u2 + 110/110 + 216/216 U1; seed 757; gate:e2e 48;
+gate:pagebreak 33; tsc clean in app scope. Verify export inspected
+page-by-page: e.m.f./Internal-resistance double label rows, blank circuit-
+diagram paper, Q19(d)/(e) 7+1L boundary, `l = 0.85 m` + `μ =`, λ line once,
+`Resistance of resistor X =` / `Power =` — all booklet-faithful.
+
+**Left open.** Unit 2 older sessions (2019-2023 U2) still carry legacy
+marks-proportional answer spaces — the D18 measurement method applies to
+them verbatim when commissioned. Unit 2 MCQ visuals deferred earlier
+remain deferred.
+
+---
+
 ## 2026-12-11 (later) — D17: 2021-2023 U1 audited leaf-by-leaf (268 leaves, 0 mismatches); stacked-fraction label rule
 
 **Commission.** "Now do this for 2021 to 2023 unit 1 papers. Don't make
