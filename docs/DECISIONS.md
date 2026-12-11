@@ -682,3 +682,79 @@ Q19(e) 7 rows + `Internal resistance =`; wph12-2025-jan Q17(c)(ii) graph +
 ONCE → `λ = 1.8 × 10⁻¹¹ m` → 5 rows; Q16 `Resistance of resistor X =` /
 `Power =` label rows with the re-cropped figures — all matching the real
 booklets page-for-page.
+
+## D19 — the measurement extends to 2022/23 Unit 2: 159 leaves audited; subscript label rows and the 'Reading' artifact prefix (2026-12-12)
+
+**Commission.** "Now let's do this for 2022 to 2023 unit 2." — the D16/D17/
+D18 measurement audit extends to the six wph12-2022-{jan,jun,oct} …
+wph12-2023-{jan,jun,oct} sessions.
+
+**Found.** All six Unit-2 2022/23 banks were PRE-D15 legacy extractions: not
+one leaf carried `answerRows` (0 of 159), so every answer space was still
+sized by the marks-proportional fallback D15/D16 abolished. The audit
+(counter wrapper `count_dotted_lines_u2_2223.py` — the SAME canonical
+counter, session list swapped) measured all 159 written leaves straight from
+the source QPs; the six sessions were rebuilt with the current engine and
+reconciled leaf-by-leaf.
+
+**Found and fixed (real defects, 3 + 1 propagation — each with a corpus
+scan).**
+
+1. `isLabelLine` could not match SUBSCRIPT-MARKED labels. The engine folds
+   subscripts as `v_{p}`, `θ_{2}`; the label charset admitted no `_`/`{`/`}`
+   and the final-char guard rejected a `}` tail, so `v_{p} =` / `θ_{2} =`
+   rendered as body prose instead of dotted label rows (wph12-2022-jun
+   Q14(i), wph12-2022-oct Q18(a)). Fix: markup admitted in the label charset
+   (pdf.ts + paper-text.ts twins + the probe's copy + the counter's mirror);
+   corpus scan (`scripts/scan_u2_2223_fixes.py`): exactly TWO stored lines
+   newly match (`v_{s} =`, `θ_{2} =`) plus the restored `v_{p} =`. The label
+   rows are now DRAWN AS RUNS in both renderers (drawRunsAt / `<Runs>`), so
+   the subscript actually prints — the first render showed literal `v_{p} =`
+   because the old `T(ctx, lab.label, …)` drew the markup raw.
+2. `qp.py _DUAL_SEG_RE` had the same markup gap, so `v_{p} =` failed
+   flow.py's answer-label guard and was dropped as `DROP[inside]` into the
+   equation figure above it (wph12-2022-jun Q14(i) lost one of its TWO
+   printed label rows; the bank carried only `v_{s} =`). Charset widened —
+   the guard now holds and both rows ride the leaf.
+3. `is_artifact_row` treated the prefix `Reading` as page furniture and
+   silently deleted the dotted label row `Reading on voltmeter = ......`
+   (wph12-2023-oct Q13(ii) — the leaf printed no label row at all). Answer-
+   label rows now short-circuit the artifact filter before the prefix list.
+4. Propagation, not a new defect: rebuilding wph11-2024-oct with the current
+   engine applied D18's DATA_RE fix and restored the given-data line
+   `W = 580 N` (Q13), re-cropping the figure to end at the drawing. The U1
+   counters stayed 0 after the change.
+
+**Scope guard (unverified sessions do not ship).** The full-corpus rebuild
+needed to apply the shared-code fixes also re-measured nine pre-D15 sessions
+outside every counter's coverage: wph01-2018-{jan,jun,oct} and
+wph12-2019-jun/2020-{jan,oct}/2021-{jan,jun,oct}. Those nine banks were
+REVERTED to their committed, golden-verified state and their manifest
+entries restored from HEAD — a measured-but-unverified answer space is not
+an improvement, it is a regression risk. Known gap recorded for the next
+Unit-2 expansion: wph12-2021-jan Q12 prints `Position A =` / `Position B =`
+label rows the bank lacks (source 6+2L vs bank 6+0L).
+
+**Sources.** The six sessions' QP+MS staged by the scoped sweep
+(`fetch_sources_u2_2223.py`, wrapper over the canonical
+`fetch_sources_all.py`), acceptance sha256-equality with the manifest; the
+rest of the corpus re-staged by the full sweep. The two UNOBTAINABLE files
+remain unstaged (wph11-2019-oct / wph12-2019-oct QPs — D17), so the doctor
+stays RED on exactly those two srcQp entries.
+
+**Evidence.** counter 0 mismatches across the six U2 sessions (159 leaves,
+count AND label-text level, 0 inline/odd rows; one benign framing note on
+wph12-2023-jan Q18(a), an intro container whose `(a)` shares the question-
+number row); planner probe extended (argv "u2223"): 132/132 rendered answer
+spaces exact; regressions 110/110 (2024/25 U1), 216/216 (2021-23 U1),
+143/143 (2024/25 U2). Golden re-frozen: 757 questions, 51 records drifted —
+line-level review found ZERO removed lines, only added label rows
+(`v_{p} =`, `Total resistance =`, `ε =` ×2, `Reading on voltmeter =`,
+`W = 580 N`) and answerRows on every leaf; seed 757; gate:e2e 48 green;
+gate:pagebreak 33 green; tsc clean in app scope. Own eyes on the export:
+wph12-2022-jun Q14(i) 6 rows + `v_p =` + `v_s =` (subscripts printed);
+wph12-2022-oct Q18(a) 3 rows + `θ_2 =`; wph12-2023-oct Q13(a) 5 rows +
+`Thickness of layer of carbon =`, (b)(i) 5 + `Internal resistance =`,
+(b)(ii) 2 + `Reading on voltmeter =`; wph12-2022-jan Q15(b)(i) graph with
+the `1/f / s` axis label inside the crop + 9 rows + `Total mass of hanging
+masses =` — all matching the real booklets page-for-page.

@@ -1062,6 +1062,7 @@
     "paraBreaks": [
      2
     ],
+    "answerRows": 6,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1169,6 +1170,7 @@
     "qwc": false,
     "lines": [],
     "paraBreaks": [],
+    "answerRows": 0,
     "figures": [],
     "subparts": [
      {
@@ -1180,6 +1182,7 @@
        "Refractive index of glass ="
       ],
       "paraBreaks": [],
+      "answerRows": 4,
       "figures": [
        {
         "path": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q12_f8.png",
@@ -1207,6 +1210,7 @@
       "paraBreaks": [
        1
       ],
+      "answerRows": 0,
       "figures": []
      }
     ],
@@ -1227,6 +1231,7 @@
     "paraBreaks": [
      1
     ],
+    "answerRows": 4,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1391,6 +1396,7 @@
      "W and Z."
     ],
     "paraBreaks": [],
+    "answerRows": 8,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1406,6 +1412,7 @@
      "Complete the table by placing a cross in the correct box for each quantity."
     ],
     "paraBreaks": [],
+    "answerRows": 0,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q13_f10.png",
@@ -1596,6 +1603,7 @@
     "qwc": false,
     "lines": [],
     "paraBreaks": [],
+    "answerRows": 0,
     "figures": [],
     "subparts": [
      {
@@ -1609,6 +1617,7 @@
       "paraBreaks": [
        1
       ],
+      "answerRows": 6,
       "figures": []
      },
      {
@@ -1620,6 +1629,7 @@
        "Power ="
       ],
       "paraBreaks": [],
+      "answerRows": 5,
       "figures": []
      }
     ],
@@ -1640,6 +1650,7 @@
     "paraBreaks": [
      1
     ],
+    "answerRows": 8,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1838,6 +1849,7 @@
     "paraBreaks": [
      1
     ],
+    "answerRows": 11,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1858,6 +1870,7 @@
     "paraBreaks": [
      1
     ],
+    "answerRows": 4,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q15_f14.png",
@@ -1990,6 +2003,7 @@
      "lower level to the higher level the pump needs a minimum power of 140 W."
     ],
     "paraBreaks": [],
+    "answerRows": 0,
     "figures": [],
     "subparts": [
      {
@@ -2005,6 +2019,7 @@
       "paraBreaks": [
        2
       ],
+      "answerRows": 7,
       "figures": [],
       "keepLines": [
        3
@@ -2019,6 +2034,7 @@
        "that will operate the pump."
       ],
       "paraBreaks": [],
+      "answerRows": 4,
       "figures": []
      }
     ],
@@ -2035,6 +2051,7 @@
      "Light from the Sun arriving at the solar cells is unpolarised."
     ],
     "paraBreaks": [],
+    "answerRows": 0,
     "figures": [],
     "subparts": [
      {
@@ -2045,6 +2062,7 @@
        "Explain the difference between unpolarised light and plane polarised light."
       ],
       "paraBreaks": [],
+      "answerRows": 6,
       "figures": []
      },
      {
@@ -2055,6 +2073,7 @@
        "Describe how a student can demonstrate that light from the Sun is unpolarised."
       ],
       "paraBreaks": [],
+      "answerRows": 4,
       "figures": []
      }
     ],
@@ -2293,6 +2312,7 @@
      "Show that, for this circuit, R = ε/I – r"
     ],
     "paraBreaks": [],
+    "answerRows": 4,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q17_f15.png",
@@ -2321,9 +2341,13 @@
      "The student varied R and measured corresponding values of I.",
      "The student then plotted a graph of R against 1/I, as shown.",
      "Determine values of ε and r for the cell.",
+     "ε =",
      "r ="
     ],
-    "paraBreaks": [],
+    "paraBreaks": [
+     4
+    ],
+    "answerRows": 4,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q17_f16.png",
@@ -2358,6 +2382,7 @@
      2,
      3
     ],
+    "answerRows": 6,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2376,6 +2401,7 @@
     "paraBreaks": [
      2
     ],
+    "answerRows": 0,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2668,6 +2694,7 @@
      "on a metal plate."
     ],
     "paraBreaks": [],
+    "answerRows": 0,
     "figures": [],
     "subparts": [
      {
@@ -2683,6 +2710,7 @@
       "paraBreaks": [
        2
       ],
+      "answerRows": 3,
       "figures": []
      },
      {
@@ -2698,6 +2726,7 @@
       "paraBreaks": [
        2
       ],
+      "answerRows": 8,
       "figures": [
        {
         "path": "/home/z/my-project/pipeline/bank/wph12-2023-jan/figures/Q18_f17.png",
@@ -2732,6 +2761,7 @@
     "paraBreaks": [
      2
     ],
+    "answerRows": 8,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2753,6 +2783,7 @@
      1,
      4
     ],
+    "answerRows": 5,
     "figures": [],
     "subparts": [],
     "msLabels": [

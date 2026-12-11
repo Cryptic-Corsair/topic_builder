@@ -31,6 +31,9 @@ const SESSIONS = process.argv[2] === "2123"
   : process.argv[2] === "u2"
   ? ["wph12-2024-jan", "wph12-2024-jun", "wph12-2024-oct",
      "wph12-2025-jan", "wph12-2025-jun", "wph12-2025-oct"]
+  : process.argv[2] === "u2223"
+  ? ["wph12-2022-jan", "wph12-2022-jun", "wph12-2022-oct",
+     "wph12-2023-jan", "wph12-2023-jun", "wph12-2023-oct"]
   : ["wph11-2024-jan", "wph11-2024-jun", "wph11-2024-oct",
      "wph11-2025-jan", "wph11-2025-jun"];
 
@@ -41,9 +44,11 @@ type CounterLeaf = {
 
 /** pdf.ts isLabelLine twin — decides which payload lines print as label rows.
  *  '/' admitted for the 2023-jun Q11 stacked-fraction fold ('vM/vE =');
- *  '.' admitted (letter-dot abbreviation) for 'e.m.f. =' (D18). */
+ *  '.' admitted (letter-dot abbreviation) for 'e.m.f. =' (D18);
+ *  '_{}'/'^{}' markup admitted (and a label may end in '}') for the engine's
+ *  folded labels 'v_{p} =', 'θ_{2} =' (D19). */
 function isLabelLine(s: string): { label: string; unit: string } | null {
-  const m = s.trim().match(/^([A-Za-z0-9 .()\/\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
+  const m = s.trim().match(/^([A-Za-z0-9 .()\/\u03b1-\u03c9\u0391-\u03a9_^{}]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
   if (!m) {
     const w = s.trim().match(/^[A-Z][a-z]{2,20}$/);
     if (w) return { label: w[0], unit: "" };
@@ -51,6 +56,7 @@ function isLabelLine(s: string): { label: string; unit: string } | null {
   }
   const label = m[1].trim();
   if (!label || (!/[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$/.test(label)
+      && !/\}$/.test(label)
       && !/^[A-Za-z](?:\.[A-Za-z]){1,5}\.?$/.test(label))) return null;
   return { label: `${label} =`, unit: m[2] ?? "" };
 }
@@ -74,7 +80,10 @@ function tailLabels(part: Part): { label: string; unit: string }[] {
 }
 
 function normLabel(l: { label: string; unit?: string }): string {
-  const base = l.label.replace(/\s*=\s*$/, "").trim();
+  // D19: the plan folds subscripts as 'v_{p} =' while the source row text is
+  // plain 'vp' — compare label identity with the script markup stripped.
+  const base = l.label.replace(/\s*=\s*$/, "").trim()
+    .replace(/[_^]\{([^{}]*)\}/g, "$1");
   return (base + (l.unit ? ` ${l.unit}` : "")).replace(/\s+/g, " ").trim();
 }
 

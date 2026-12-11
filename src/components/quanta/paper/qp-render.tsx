@@ -243,7 +243,7 @@ function AnswerRows({ labels, extra, padTop, blank }: { labels: Array<{ label: s
                   top: `${-baselineZero(BODY)}pt`, fontSize: `${BODY}pt`, lineHeight: 0, whiteSpace: "nowrap",
                 }}
               >
-                {r.label.label}
+                <Runs words={tokenizeBold(r.label.label, false)} />
               </div>
               <span
                 style={{

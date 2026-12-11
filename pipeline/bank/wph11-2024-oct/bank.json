@@ -1272,24 +1272,27 @@
     "qwc": false,
     "lines": [
      "Determine the moment of W about the pivot when θ is 24°.",
+     "W = 580 N",
      "length of lever = 0.21 m",
      "Moment ="
     ],
-    "paraBreaks": [],
+    "paraBreaks": [
+     1
+    ],
     "answerRows": 5,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph11-2024-oct/figures/Q13_f12.png",
       "page": 10,
       "rect": [
-       73.5,
-       123.0,
-       463.3,
-       364.1
+       135.0,
+       126.0,
+       460.3,
+       304.3
       ],
       "position": "before",
       "afterLine": 0,
-      "sha256": "2e4ae9108cdc660d7b1f0a286e59f7c41cc644330ec17dd9042e788360814340"
+      "sha256": "07e20ad11b41fddc32a59194f281f5f0f7082b819d24ec9644e61e4dd09334dc"
      }
     ],
     "subparts": [],
@@ -1297,8 +1300,8 @@
      "13(a)"
     ],
     "keepLines": [
-     1,
-     2
+     2,
+     3
     ]
    },
    {
@@ -2074,7 +2077,8 @@
       "keepLines": [
        3,
        4,
-       5
+       5,
+       6
       ]
      }
     ],

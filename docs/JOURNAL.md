@@ -5,6 +5,62 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-12 — D19: Unit 2 2022/23 audited leaf-by-leaf (159 leaves, 0 mismatches); subscript label rows + the 'Reading' artifact prefix
+
+**Commission.** "Now let's do this for 2022 to 2023 unit 2." — the D16/D17/
+D18 measurement audit extended to the six wph12-2022/2023 sessions.
+
+**Done.**
+1. Staged the six sessions' QP+MS with the scoped sweep
+   (`fetch_sources_u2_2223.py`, wrapper over the canonical
+   `fetch_sources_all.py`), sha256-equality acceptance against the manifest.
+2. Baseline counter (`count_dotted_lines_u2_2223.py`, same canonical counter,
+   session list swapped): all six banks were pre-D15 — 0/159 `answerRows`,
+   so every answer space was still marks-proportional.
+3. Rebuilt the six sessions with the current engine, reconciled leaf-by-leaf.
+   Three real defects surfaced and were fixed with corpus scans:
+   - `isLabelLine` could not match subscript-marked labels `v_{p} =`,
+     `θ_{2} =` (charset lacked `_{}`/`^{}`, final-char guard rejected `}`).
+     Fixed in pdf.ts + paper-text.ts + probe + counter mirror; label rows are
+     now DRAWN AS RUNS in both renderers so the subscript prints (first render
+     showed literal `v_{p} =` — caught by looking at the page, not the logs).
+   - `_DUAL_SEG_RE` had the same gap, so `v_{p} =` failed flow.py's
+     answer-label guard and was dropped as DROP[inside] into the equation
+     figure (2022-jun Q14(i) lost one of its two label rows). Charset widened.
+   - `is_artifact_row` ate `Reading on voltmeter = ......` because the row
+     starts with the artifact prefix "Reading" (2023-oct Q13(ii)). Answer-
+     label rows now short-circuit the artifact filter.
+   - Propagation: rebuilding wph11-2024-oct applied D18's DATA_RE fix and
+     restored `W = 580 N` (Q13) with the figure re-cropped.
+4. Scope guard: the full rebuild also re-measured nine pre-D15 sessions with
+   no counter coverage (wph01-2018 ×3, wph12-2019/2021 ×6). Reverted those
+   banks + manifest entries to HEAD — unverified answer-space changes do not
+   ship. Known gap for the next U2 expansion: wph12-2021-jan Q12 prints
+   `Position A =` / `Position B =` label rows the bank lacks (6+2L vs 6+0L).
+5. Docs: D19 appended to DECISIONS.md; this entry.
+
+**Evidence.** counter 0 mismatches / 159 leaves (count AND label text);
+planner probe "u2223" 132/132; regressions 110/110 (2024/25 U1), 216/216
+(2021-23 U1), 143/143 (2024/25 U2). Golden re-frozen 757 questions — 51
+records drifted, line-level review found ZERO removed lines (only added
+label rows `v_{p} =`, `Total resistance =`, `ε =` ×2,
+`Reading on voltmeter =`, `W = 580 N`, plus answerRows on every leaf and 3
+U1 keepLines metadata records). Seed 757. gate:e2e 48 green;
+gate:pagebreak 33 green; tsc clean in app scope (skills/ noise pre-existing).
+Own eyes on the export: 2022-jun Q14(i) 6 rows + `v_p =` + `v_s =`;
+2022-oct Q18(a) 3 rows + `θ_2 =`; 2023-oct Q13(a) 5 + `Thickness of layer
+of carbon =`, (b)(i) 5 + `Internal resistance =`, (b)(ii) 2 + `Reading on
+voltmeter =`; 2022-jan Q15(b)(i) graph + 9 rows + `Total mass of hanging
+masses =` — all page-for-page with the real booklets.
+
+**Left open.** Push needs a fresh PAT (commits local). The 2019-2021 U2
+banks remain pre-D15 by choice (no counter coverage yet); wph12-2021-jan
+Q12's missing `Position A/B` label rows are the first known defect there.
+The two 2019-oct QPs stay unobtainable (doctor RED on those two srcQp
+entries only).
+
+---
+
 ## 2026-12-12 — D18: Unit 2 2024/25 audited leaf-by-leaf (167 leaves, 0 mismatches); measured-zero spaces are blank paper
 
 **Commission.** "Alright. Let's do the same for 2024 and 2025 unit 2

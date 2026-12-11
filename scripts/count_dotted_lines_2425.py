@@ -156,11 +156,12 @@ def bank_label_texts(leaf):
 
 def is_label_line(t):
     """mirror of pdf.ts/paper-text.ts isLabelLine (with the '/' admission for
-    the 2023-jun Q11 stacked-fraction fold 'vM/vE =' and the D18 '.'
-    admission for dotted abbreviations like 'e.m.f. ='); returns the
-    normalized 'label [unit]' text or None."""
+    the 2023-jun Q11 stacked-fraction fold 'vM/vE =', the D18 '.'
+    admission for dotted abbreviations like 'e.m.f. =', and the D19
+    '_{}'/'^{}' markup admission for folded labels like 'v_{p} ='); returns
+    the normalized 'label [unit]' text or None."""
     t = t.strip()
-    m = re.match(r"^([A-Za-z0-9 .()/\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*"
+    m = re.match(r"^([A-Za-z0-9 .()/\u03b1-\u03c9\u0391-\u03a9_^{}]{1,42}?)\s*=\s*"
                  r"([A-Za-z\u00b0/%]{1,6}(?: [A-Za-z\u00b0/%]{1,4})?)?\s*$", t)
     if not m:
         w = re.match(r"^[A-Z][a-z]{2,20}$", t)
@@ -169,6 +170,7 @@ def is_label_line(t):
         return None
     label = m[1].strip()
     if not label or not (re.search(r"[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$", label)
+                         or label.endswith("}")
                          or re.fullmatch(r"[A-Za-z](?:\.[A-Za-z]){1,5}\.?", label)):
         return None
     return (label + (f" {m[2]}" if m[2] else "")).strip()
@@ -330,7 +332,13 @@ def reconcile(rep):
                 pairs = [(b, s) for b, s in zip(bank, src) if s != ""]
                 bank = [b for b, _ in pairs]
                 src = [s for _, s in pairs]
-            if src != bank:
+            # D19: the bank folds subscripts as '_{p}' / 'θ_{2}' while the
+            # source row text is plain 'vp' / 'θ2' — compare with the script
+            # markup and all whitespace stripped (label identity, not markup).
+            def _norm_label(x):
+                x = re.sub(r"[_^]\{([^{}]*)\}", r"\1", x)
+                return re.sub(r"[\s=]+", "", x)
+            if [_norm_label(x) for x in src] != [_norm_label(x) for x in bank]:
                 bad.append(f"Q{q['q']}({lf['label']}) label TEXT drift: src={src} bank={bank}")
     return bad
 

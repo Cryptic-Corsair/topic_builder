@@ -360,9 +360,11 @@ export function planQwcHtml(text: string): { intro: string; ics: Array<{ num: st
  *  end in a letter/digit/')'/Greek OR be a pure letter-dot abbreviation
  *  (wph12-2024-jan Q14(c)(i) prints 'e.m.f. =' + 'Internal resistance =' as
  *  two dotted rows; corpus scan scripts/scan_islabel_dots.py: exactly one
- *  leaf changes). */
+ *  leaf changes). D19: '_{}'/'^{}' subscript markup is admitted (and a label
+ *  may end in '}') so 'v_{p} =', 'θ_{2} =' match (wph12-2022-jun Q14(i),
+ *  wph12-2022-oct Q18(a)). */
 export function isLabelLine(s: string): { label: string; unit: string } | null {
-  const m = s.trim().match(/^([A-Za-z0-9 .()/\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
+  const m = s.trim().match(/^([A-Za-z0-9 .()/\u03b1-\u03c9\u0391-\u03a9_^{}]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
   if (!m) {
     // D12: bare capitalized word tails ('Advantage', 'Disadvantage' —
     // wph01-2018-jan Q13(b)(ii)) are answer-area WORD labels in the real
@@ -375,6 +377,7 @@ export function isLabelLine(s: string): { label: string; unit: string } | null {
   }
   const label = m[1].trim();
   if (!label || (!/[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$/.test(label)
+      && !/\}$/.test(label)
       && !/^[A-Za-z](?:\.[A-Za-z]){1,5}\.?$/.test(label))) return null;
   return { label: `${label} =`, unit: m[2] ?? "" };
 }

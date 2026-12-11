@@ -694,7 +694,10 @@ function isLabelLine(s: string): AnsLabel | null {
   // engine merges the two printed fraction rows) all match; the unit group
   // admits no digits, so given-value lines like "L = 1.60 m" never do. One
   // internal space is allowed so compound units ("Pa s", "kg m") match.
-  const m = s.trim().match(/^([A-Za-z0-9 .()/\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
+  // D19: '_{}'/'^{}' subscript markup is admitted (and a label may end in
+  // '}') so the engine's folded answer labels 'v_{p} =', 'θ_{2} =' match —
+  // wph12-2022-jun Q14(i), wph12-2022-oct Q18(a).
+  const m = s.trim().match(/^([A-Za-z0-9 .()/\u03b1-\u03c9\u0391-\u03a9_^{}]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
   if (!m) {
     // D12: bare capitalized word tails ('Advantage', 'Disadvantage' —
     // wph01-2018-jan Q13(b)(ii)) are answer-area WORD labels in the real
@@ -705,6 +708,7 @@ function isLabelLine(s: string): AnsLabel | null {
   }
   const label = m[1].trim();
   if (!label || (!/[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$/.test(label)
+      && !/\}$/.test(label)
       && !/^[A-Za-z](?:\.[A-Za-z]){1,5}\.?$/.test(label))) return null;
   return { label: `${label} =`, unit: m[2] ?? "" };
 }
@@ -1884,12 +1888,17 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[], optRows: number[] = []) {
         for (let i = 0; i < totalRows; i++) {
           const lab = i >= b.extra ? b.labels[i - b.extra] : null;   // label row sits LAST, as in real papers
           if (lab) {
-            const lw = ctx.fonts.serif.widthOfTextAtSize(lab.label, BODY);
+            // D19: labels may carry '_{…}'/'^{…}' script markup ('v_{p} =',
+            // 'θ_{2} =') — draw them as runs (drawRunsAt parses the markup)
+            // instead of raw text, and measure the run width for the
+            // right-anchor exactly as the real booklet's result labels do.
+            const labLine = tokenizeBold(lab.label, false).flat();
+            const lw = labLine.reduce((a, r) => a + runWidth(r, ctx.fonts, BODY), 0);
             // real result labels END at RIGHT − 60.9 = 449.3 ('Horizontal
             // distance =' 330.6→449.3, 'Viscosity of liquid =', 'Stiffness =' —
             // all five sources; the old −70 sat them 9pt too far left)
             const lx = Math.max(b.x + 16, RIGHT - lw - 60.9);
-            T(ctx, lab.label, lx, yy, BODY, ctx.fonts.serif, INK);
+            drawRunsAt(ctx, labLine, lx, yy, BODY, INK);
             const uw = lab.unit ? ctx.fonts.serif.widthOfTextAtSize(lab.unit, BODY) : 0;
             // label-row dots sit ON the label baseline (36 measured real rows,
             // all Δ=0.0) — not 2.1pt low like bare answer rows

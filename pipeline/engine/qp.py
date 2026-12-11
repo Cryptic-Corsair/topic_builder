@@ -71,6 +71,13 @@ def is_artifact_row(r: Row) -> bool:
         return True
     if re.match(r"^\*?[Pp]\d{3,}", t):
         return True
+    # an answer-label row ('Reading on voltmeter =', 'Thickness of layer of
+    # carbon =') is the question's own answer-space content, never page
+    # furniture: the 'Reading' prefix would otherwise eat it (wph12-2023-oct
+    # Q13(ii) lost its label row exactly this way). Same guard as flow.py's
+    # classify_leak (_DUAL_SEG_RE twin).
+    if _DUAL_SEG_RE.match(t):
+        return False
     # bare page numbers only count in the footer/header bands
     if re.match(r"^\d{1,2}$", t) and (r.y0 > 700 or r.y0 < 52):
         return True
@@ -102,7 +109,7 @@ def strip_dots(t: str) -> str:
 # Detection: the dot-stripped text separates into 2-3 segments (2+ space
 # gaps — where the dotted fields were) and EVERY segment is a pure label.
 _DUAL_SEG_RE = re.compile(
-    r"^[A-Za-z0-9 ()\u03b1-\u03c9\u0391-\u03a9]{1,42}?\s*=\s*([A-Za-z\u00b0/%]{1,6}(?: [A-Za-z\u00b0/%]{1,4})?)?\s*$")
+    r"^[A-Za-z0-9 ()\u03b1-\u03c9\u0391-\u03a9_^{}]{1,42}?\s*=\s*([A-Za-z\u00b0/%]{1,6}(?: [A-Za-z\u00b0/%]{1,4})?)?\s*$")
 
 
 def split_dual_labels(text: str):
