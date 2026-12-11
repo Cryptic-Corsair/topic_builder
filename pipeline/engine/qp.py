@@ -593,6 +593,10 @@ def parse_qp(path: str, out_dir: str, session_key: str):
         # ---------- written parts
         if q.qtype == "written":
             _parse_parts(q, seg)
+            # 2023-jun Q11: fold the stacked-fraction answer label tail
+            # ('vM =' + 'v_{E}' -> 'vM/vE =') before answer-row measurement
+            # and flow derivation run.
+            _merge_fraction_label_tails(q)
             # D15: measure each leaf part's plain dotted answer rows in the
             # source QP (the answer-space size the real booklet printed).
             total_row = content_rows[ai]
@@ -1128,6 +1132,34 @@ def _anchor_figures(q: Question, seg: List[Row]):
 
 
 # ---------------------------------------------------------------- shared context
+
+def _merge_fraction_label_tails(q: Question) -> None:
+    """2023-jun Q11: the printed answer label is a STACKED FRACTION — the
+    engine's row assembly folds its pieces into a bare label row ('vM =',
+    the '=' riding the fraction's mid-baseline) followed by a lone subscript
+    fragment row ('v_{E}', the denominator). Fold the pair into ONE
+    answer-label line 'vM/vE =' so the leaf's tail carries the booklet's
+    labeled dotted row; isLabelLine admits '/' in the label part for exactly
+    this shape, and both planners then print the sixth dotted row. Tail-only
+    rule (whole-corpus scan: this one leaf), and para_breaks never point
+    into the final pair, so line indices stay consistent."""
+    for p in q.parts:
+
+        def walk(part: Part):
+            lines = part.lines
+            if len(lines) >= 2:
+                ma = re.match(r"^([A-Za-z0-9 ()\u03b1-\u03c9\u0391-\u03a9]{1,40}?)\s*=\s*$",
+                              lines[-2].strip())
+                mb = re.fullmatch(r"([A-Za-z])_\{([A-Za-z0-9])\}", lines[-1].strip())
+                if ma and mb:
+                    num = ma.group(1).strip()
+                    den = mb.group(1) + mb.group(2)
+                    part.lines = lines[:-2] + [f"{num}/{den} ="]
+            for s in part.subparts:
+                walk(s)
+
+        walk(p)
+
 
 def _share_context(questions: List[Question]):
     """'Questions 5 and 6 refer to the information below.' — clone the shared

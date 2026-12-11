@@ -686,11 +686,13 @@ function eqBlock(text: string, fonts: Fonts, opts: Partial<{ paraPad: number }> 
 
 /** trailing "X =" / "X = unit" lines become inline answer rows with a dotted line */
 function isLabelLine(s: string): AnsLabel | null {
-  // label: 1-42 chars of letters, digits, spaces, parens or Greek, ending in a
-  // letter/digit/')'/Greek so "F =", "R1 =" and "θ =" all match; the unit group
-  // admits no digits, so given-value lines like "L = 1.60 m" never do. One
-  // internal space is allowed so compound units ("Pa s", "kg m") match.
-  const m = s.trim().match(/^([A-Za-z0-9 ()\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
+  // label: 1-42 chars of letters, digits, spaces, parens, slashes or Greek,
+  // ending in a letter/digit/')'/Greek so "F =", "R1 =", "θ =" and the
+  // stacked-fraction fold "vM/vE =" (2023-jun Q11, engine merges the two
+  // printed fraction rows) all match; the unit group admits no digits, so
+  // given-value lines like "L = 1.60 m" never do. One internal space is
+  // allowed so compound units ("Pa s", "kg m") match.
+  const m = s.trim().match(/^([A-Za-z0-9 ()/\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
   if (!m) {
     // D12: bare capitalized word tails ('Advantage', 'Disadvantage' —
     // wph01-2018-jan Q13(b)(ii)) are answer-area WORD labels in the real

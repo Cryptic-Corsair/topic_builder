@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Independent dotted-answer-line counter for WPH11 2024-2025 sessions.
+"""Independent dotted-answer-line counter for WPH11 sessions.
 
 Purpose: the site's per-part answer-space sizes ride payload `answerRows`
 (measured by the D15 extraction in pipeline/engine/qp.py). This script does
 NOT trust that measurement: it re-counts dotted answer lines directly from
 the source QP PDFs with its own detection, and reconciles the two.
+Covers 2024/25 (D16) and 2021-2023 (D16 extension) via wrapper scripts that
+import this module and swap SESSIONS.
 
 Method (independent of the engine):
   * rows are built from get_text("dict") spans grouped by (page, baseline);
   * question start  = left-gutter row whose text is the question number
-    (bold font) — in bank order;
+    (bold font) — in bank order; 2021-era QPs print a SPACE before the
+    '*15' QWC asterisk, so leading whitespace is tolerated;
   * question end    = "Total for Question N is M marks" row;
   * leaf start      = left-gutter row "((a))" / "((i))" matching the next
     expected leaf label (bank walk order: parts then their subparts);
@@ -23,8 +26,15 @@ Method (independent of the engine):
                 NOT answer lines; logged for manual review
   * x-guard for `plain`: the dot-run must start at the left answer gutter
     (x0 < 70) and be at least 380pt wide — the full-width dotted rules.
-Reconciliation per leaf: bank answerRows == plain, bank label-line count
-(leaf lines ending in '=' style) == label. Emits JSON + console report.
+Reconciliation per leaf: bank answerRows == plain, and the bank's TAIL label
+run (planPart walks the line tail backwards while isLabelLine matches, max
+4 — mid-leaf prose matching the regex, like the 'k = EA' fraction equation
+line, is body text, never a dotted row) == label. A source label row with
+EMPTY text is the printed STACKED-FRACTION label (2023-jun Q11: 'v_M over
+v_E' with the '=' + dots on the mid-baseline; the fraction pieces ride
+separate rows so the baseline row is just '= ......'): it pairs positionally
+with the bank's folded 'vM/vE =' label, text-level equality is skipped.
+Emits JSON + console report.
 """
 import json
 import re
@@ -39,7 +49,9 @@ SESSIONS = ["wph11-2024-jan", "wph11-2024-jun", "wph11-2024-oct",
 
 DOT_RUN = re.compile(r"\.{6,}")          # a dotted leader = 6+ consecutive dots
 TOTAL_RE = re.compile(r"\(?\s*Total for Question (\d+)\s*(?:is|=)\s*(\d+) marks?\s*\)?", re.I)
-QNUM_RE = re.compile(r"^\*?\s*(\d{1,2})\s+\S")
+# 2021-era QPs print a SPACE before the '*15' QWC asterisk in the gutter;
+# 2021-oct/2022-jun print some numbers STANDALONE (text starts next row)
+QNUM_RE = re.compile(r"^\s*\*?\s*(\d{1,2})(?:\s+\S|\s*$)")
 LABEL_RES = {"a": r"\(a\)", "b": r"\(b\)", "c": r"\(c\)", "d": r"\(d\)",
              "i": r"\(i\)", "ii": r"\(ii\)", "iii": r"\(iii\)", "iv": r"\(iv\)",
              "v": r"\(v\)", "vi": r"\(vi\)"}
@@ -123,31 +135,40 @@ def leaf_seq(q):
 
 
 def bank_label_texts(leaf):
-    """normalized label texts the payload carries ('X = [unit]' → 'X [unit]')"""
+    """normalized label texts the payload/renderer actually prints as dotted
+    rows: planPart walks the line TAIL backwards while isLabelLine matches
+    (max 4; the first line always stays body). Mid-leaf prose that happens
+    to match ('k = EA' fraction equations, 'Displacement' axis words, stem
+    'vM =' lines with a denominator row below) is body text, never dotted."""
     out = []
-    for ln in leaf.get("lines") or []:
-        t = (ln.get("text") if isinstance(ln, dict) else str(ln)).strip()
-        m = re.match(r"^([A-Za-z0-9 ()α-ωΑ-Ω]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$", t)
-        w = re.match(r"^[A-Z][a-z]{2,20}$", t)
-        if m:
-            out.append((m[1].strip() + (f" {m[2]}" if m[2] else "")).strip())
-        elif w:
-            out.append(w[0])
+    lines = [(ln.get("text") if isinstance(ln, dict) else str(ln)).strip()
+             for ln in leaf.get("lines") or []]
+    end = len(lines)
+    while end > 1 and len(out) < 4:
+        t = is_label_line(lines[end - 1])
+        if t is None:
+            break
+        out.insert(0, t)
+        end -= 1
     return out
 
 
-def bank_labels(leaf):
-    """label-line rows the payload carries (dots stripped by engine) —
-    mirrors pdf.ts isLabelLine exactly: label may be 1-42 chars of
-    letters/digits/spaces/parens/Greek; the unit admits NO digits, so
-    given-value lines like 'L = 1.60 m' never count."""
-    n = 0
-    for ln in leaf.get("lines") or []:
-        t = (ln.get("text") if isinstance(ln, dict) else str(ln)).strip()
-        if re.match(r"^([A-Za-z0-9 ()α-ωΑ-Ω]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$", t) \
-                or re.match(r"^[A-Z][a-z]{2,20}$", t):
-            n += 1
-    return n
+def is_label_line(t):
+    """mirror of pdf.ts/paper-text.ts isLabelLine (with the '/' admission for
+    the 2023-jun Q11 stacked-fraction fold 'vM/vE ='); returns the normalized
+    'label [unit]' text or None."""
+    t = t.strip()
+    m = re.match(r"^([A-Za-z0-9 ()/\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*"
+                 r"([A-Za-z\u00b0/%]{1,6}(?: [A-Za-z\u00b0/%]{1,4})?)?\s*$", t)
+    if not m:
+        w = re.match(r"^[A-Z][a-z]{2,20}$", t)
+        if w:
+            return w[0]
+        return None
+    label = m[1].strip()
+    if not label or not re.search(r"[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$", label):
+        return None
+    return (label + (f" {m[2]}" if m[2] else "")).strip()
 
 
 def label_pat(lab, depth):
@@ -268,7 +289,8 @@ def count_session(sess):
             qrep["leaves"].append({
                 "label": lab, "marks": leaf.get("marks"),
                 "bank_rows": leaf.get("answerRows"),
-                "plain": plain, "label_lines": labels, "bank_labels": bank_labels(leaf),
+                "plain": plain, "label_lines": labels,
+                "bank_labels": len(bank_label_texts(leaf)),
                 "src_label_texts": [re.sub(r"\[|\]", "", d).strip() for d in labels],
                 "bank_label_texts": bank_label_texts(leaf),
             })
@@ -288,9 +310,22 @@ def reconcile(rep):
             if br != pl or bl != ll:
                 bad.append(f"Q{q['q']}({lf['label']}) marks={lf['marks']}: bank={br}+{bl}L source={pl}+{ll}L"
                            + (f" labels={lf['label_lines']}" if ll != bl else ""))
-            # value-level: same number of label rows AND same texts, in order
+            # value-level: same number of label rows AND same texts, in order.
+            # A source label with EMPTY text is the printed STACKED-FRACTION
+            # label (2023-jun Q11 'v_M over v_E = ......': the fraction pieces
+            # ride separate rows, the baseline row is just '= ......') — it
+            # pairs positionally with the bank's folded 'vM/vE =' label and
+            # text equality is not checkable from the baseline row.
             src = [re.sub(r"\s+", " ", t) for t in lf["src_label_texts"]]
             bank = [re.sub(r"\s+", " ", t) for t in lf["bank_label_texts"]]
+            if len(src) == len(bank) and any(s == "" for s in src) \
+                    and all("/" in b for b, s in zip(bank, src) if s == ""):
+                note = (f"Q{q['q']}({lf['label']}): stacked-fraction label "
+                        f"folded to {bank} (source prints the fraction stacked)")
+                print("   note:", note, flush=True)
+                pairs = [(b, s) for b, s in zip(bank, src) if s != ""]
+                bank = [b for b, _ in pairs]
+                src = [s for _, s in pairs]
             if src != bank:
                 bad.append(f"Q{q['q']}({lf['label']}) label TEXT drift: src={src} bank={bank}")
     return bad

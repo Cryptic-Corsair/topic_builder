@@ -531,3 +531,75 @@ planner probe 110/110; doctor/build/golden/seed/gate:e2e (48)/gate:pagebreak
 (33) all green; tsc clean (app scope). Own eyes: 2024-jan p28 (Q18(ii)) and
 p10 (Q12: 3 marks → 6 rows; 2 marks → 3 rows + `D =` label — visibly NOT
 marks-proportional).
+
+## D17 — the measurement extends to 2021-2023 U1: 268 leaves audited leaf-by-leaf; one folded fraction label rule (2026-12-11)
+
+**Commission.** Continuation of D16, same rule: "Now do this for 2021 to
+2023 unit 1 papers. Don't make mistakes. Be cautious and consistent."
+
+**Audit.** The nine sessions wph11-2021-{jan,jun,oct} … 2023-{jan,jun,oct}
+(268 written leaves) re-counted straight from the source QPs by the SAME
+independent counter (`count_dotted_lines_2425.py`, driven through the thin
+wrapper `count_dotted_lines_2123.py` — one implementation, swapped session
+list). Counter hardened for 2021-era print quirks found on the way:
+- the gutter Q-number row can carry a SPACE before the `*15` QWC asterisk
+  (2021 jan/jun) — `QNUM_RE` now tolerates leading whitespace;
+- 2021-oct/2022-jun print some numbers STANDALONE in the gutter (text starts
+  on the next row) — number-only rows now match;
+- bank-side label reconciliation now mirrors the renderer's TAIL walk
+  (planPart walks the line tail backwards while isLabelLine matches, max 4):
+  mid-leaf prose matching the label regex (`k = EA` fraction equations,
+  `Displacement` graph-axis words) is body text, never a dotted row. This
+  makes the audit measure what the SITE prints, not what the leaf contains.
+
+**Found and fixed (real defects, 2).** Both pre-D16 banks carrying the D16
+strip_dots Greek bug, restored by scoped rebuilds with the current engine:
+- 2021-jan Q17(b): the booklet prints `θ = ......` + `Extension of the
+  spring = ......` after 12 plain rows; the bank carried only the latter
+  (Greek-only residue dropped at build time). Rebuild restored `θ =`.
+- 2021-jun Q18(iii): same — `η = ......` after 4 plain rows was dropped.
+  Rebuild restored `η =`.
+Six of the nine sessions rebuilt byte-identical (2021-oct, 2022-{jan,jun,
+oct}, 2023-{jan,oct}) — the engine changes are surgical.
+
+**New rule — stacked-fraction answer labels fold into one dotted row.**
+2023-jun Q11's answer space ends with the printed stacked fraction
+`v_M / v_E = ......`: the engine's row assembly had flattened it into two
+prose lines (`vM =`, `v_{E}`) printed BEFORE the marks line, losing the
+booklet's sixth dotted row. New tail-only engine rule
+(`qp.py _merge_fraction_label_tails`, whole-corpus scan: exactly one leaf
+matches): bare `X =` line followed by a lone `y_{Z}` subscript fragment →
+one label line `X/yZ =`. `isLabelLine` (pdf.ts + paper-text.ts twins + the
+probe's copy) admits `/` in the label part for exactly this shape; a
+corpus-wide scan shows zero lines newly match the admission, so no other
+leaf changes rendering. The site now prints 5 plain rows + `vM/vE = ......`
+for that leaf — row-for-row with the booklet.
+
+**Sources.** pipeline/sources/ was wiped by the INC-003-style recycle
+(gitignored); every registry session's QP+MS re-staged hash-verified
+against the manifest by `fetch_qp_2123.py` (2021-2025 U1) and
+`fetch_sources_all.py` (all remaining registry sessions incl. WPH12 +
+legacy WPH01 2018). Acceptance is sha256 equality — nothing else counts.
+Two files are UNOBTAINABLE and remain unstaged: the wph11-2019-oct and
+wph12-2019-oct QPs. Pearson has withdrawn the October 2019 series behind
+a secure login (their past-papers page: "No exam series are available"),
+PMT's re-hosted copies hash DIFFERENTLY from the manifest (not the bytes
+the bank was built from), and the Wayback CDX index timed out from the
+sandbox. The doctor therefore stays RED on exactly those two srcQp
+entries; their committed banks are intact and golden-verified, but a
+future rebuild of those two sessions needs the original files re-obtained
+first. Never stage a non-matching substitute: the manifest hash is the
+definition of "the same source".
+
+**Evidence.** counter 0 mismatches across 14 sessions / 395 leaves (2021-25,
+count AND label-text level); planner probe extended (argv "2123"): 216/216
+rendered answer spaces exact for 2021-23, 110/110 for 2024/25; golden
+updated (3 records — exactly the three intended leaves), 757 byte-identical
+after update; seed 757; gate:e2e 48 green; gate:pagebreak 33 green; tsc
+clean in app scope; doctor green EXCEPT the two withdrawn-October-2019
+srcQp entries documented above (existence-only — every other registry
+source is staged and hash-verified). Own eyes:
+2021-jan Q17(b) renders 12 rows + `θ =` + `Extension of the spring =`;
+2021-jun Q18(iii) 4 rows + `η =`; 2022-oct Q12(ii) k=EA/x display equation
++ 4 rows + `Young modulus =`; 2023-jun Q11 5 rows + `vM/vE =` — all matching
+the real booklets page-for-page.

@@ -2745,7 +2745,8 @@
        "where η is the viscosity of the liquid.",
        "Determine a value for η.",
        "density of glass ρ_{g} = 2.52 × 10^{3} kg m^{−3}",
-       "density of liquid ρ_{s} = 1.43 × 10^{3} kg m^{−3}"
+       "density of liquid ρ_{s} = 1.43 × 10^{3} kg m^{−3}",
+       "η ="
       ],
       "paraBreaks": [
        1,
@@ -2758,7 +2759,8 @@
       "figures": [],
       "keepLines": [
        2,
-       6
+       6,
+       7
       ],
       "centeredLines": [
        1,

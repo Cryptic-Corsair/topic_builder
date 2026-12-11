@@ -5,6 +5,47 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-11 (later) — D17: 2021-2023 U1 audited leaf-by-leaf (268 leaves, 0 mismatches); stacked-fraction label rule
+
+**Commission.** "Now do this for 2021 to 2023 unit 1 papers. Don't make
+mistakes. Be cautious and consistent." — the D16 measurement audit extended
+to the nine wph11-2021..2023 sessions.
+
+**Found.** Two real bank defects (both the D16 strip_dots Greek bug living
+in pre-D16 banks the scoped D16 rebuild never touched): 2021-jan Q17(b)
+missing `θ =` (booklet: 12 rows + 2 label rows), 2021-jun Q18(iii) missing
+`η =` (booklet: 4 rows + label). One modeling gap: 2023-jun Q11's printed
+stacked-fraction answer label (`v_M` over `v_E` with `= ......` on the
+mid-baseline) was flattened to two prose lines printed before the marks
+line — the booklet's sixth dotted row did not exist on the site.
+
+**Done.** Sources re-staged first (recycle had wiped pipeline/sources/
+again): 2021-23 QPs+MSs hash-verified vs manifest (`fetch_qp_2123.py`,
+June-2021 MS needed a two-year publication window; 2024/25 sources also
+restaged) then ALL remaining registry sessions (`fetch_sources_all.py`).
+Counter hardened (leading space before `*15`, standalone gutter numbers of
+2021-oct/2022-jun, TAIL-walk bank label mirror). Scoped rebuilds: 6/9
+byte-identical, 2021-jan/jun restored their Greek labels, 2023-jun gained
+the new `_merge_fraction_label_tails` rule (`vM/vE =`) with isLabelLine
+admitting `/` (zero corpus-wide false positives). Golden updated for
+exactly the three intended leaves; DB re-seeded (757). The two October-
+2019 QPs (wph11, wph12) are unobtainable (Pearson secure-only, PMT copies
+hash-differ, Wayback CDX down) — doctor red on exactly those two entries;
+never stage a non-matching substitute.
+
+**Evidence.** counter 0 mismatches, 14 sessions / 395 leaves (2021-25);
+planner probe 110/110 + 216/216; golden/seed/gate:e2e 48/gate:pagebreak 33
+green; tsc clean (app scope; the sandbox's own skills/ folder noise is
+pre-existing); doctor red ONLY on the two withdrawn-Oct-2019 srcQp
+entries. Own eyes on the verify export
+(download/d16-2123-verify-paper.pdf): all four touched leaves render
+row-for-row with the real booklets.
+
+**Left open.** Push needs a fresh PAT (commits are local). Unit 2 papers
+are NOT covered by the counter yet (the teacher scopes U1 first).
+
+---
+
 ## 2026-12-11 — D16: dotted lines are measured, not marks-proportional; 2024/25 U1 audited leaf-by-leaf, two extraction bugs fixed
 
 **Commission.** The teacher rejected marks-proportional answer spaces ("2

@@ -1,7 +1,9 @@
 /**
  * probe_answer_rows_2425.ts — end-to-end answer-space fidelity probe.
  *
- * For EVERY written leaf part of the five WPH11 2024/2025 sessions, run the
+ * For EVERY written leaf part of the WPH11 sessions it lists (default: the
+ * five 2024/2025 sessions audited by D16; pass "2123" to probe the nine
+ * 2021-2023 sessions added by the D16 extension), run the
  * LIVE planner (planQuestion — the exact function the paper canvas and the
  * export engine share via qp-plan/paper-layout) and assert that the rendered
  * answer space (plain dotted rows + label rows, with label text) equals the
@@ -14,7 +16,7 @@
  * Both the payload walk and the counter report leaves in bank walk order, so
  * expected entries and counter entries zip positionally.
  *
- * Run: npx tsx scripts/probe_answer_rows_2425.ts
+ * Run: npx tsx scripts/probe_answer_rows_2425.ts [2123]
  */
 import { PrismaClient } from "@prisma/client";
 import { readFileSync } from "node:fs";
@@ -22,19 +24,22 @@ import type { Question, Part } from "../src/lib/types";
 import { planQuestion } from "../src/components/quanta/paper/qp-plan";
 
 const DB = new PrismaClient();
-const SESSIONS = [
-  "wph11-2024-jan", "wph11-2024-jun", "wph11-2024-oct",
-  "wph11-2025-jan", "wph11-2025-jun",
-];
+const SESSIONS = process.argv[2] === "2123"
+  ? ["wph11-2021-jan", "wph11-2021-jun", "wph11-2021-oct",
+     "wph11-2022-jan", "wph11-2022-jun", "wph11-2022-oct",
+     "wph11-2023-jan", "wph11-2023-jun", "wph11-2023-oct"]
+  : ["wph11-2024-jan", "wph11-2024-jun", "wph11-2024-oct",
+     "wph11-2025-jan", "wph11-2025-jun"];
 
 type CounterLeaf = {
   label: string; marks: number | null;
   plain: number; label_lines: string[]; src_label_texts: string[];
 };
 
-/** pdf.ts isLabelLine twin — decides which payload lines print as label rows */
+/** pdf.ts isLabelLine twin — decides which payload lines print as label rows.
+ *  '/' admitted for the 2023-jun Q11 stacked-fraction fold ('vM/vE ='). */
 function isLabelLine(s: string): { label: string; unit: string } | null {
-  const m = s.trim().match(/^([A-Za-z0-9 ()\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
+  const m = s.trim().match(/^([A-Za-z0-9 ()\/\u03b1-\u03c9\u0391-\u03a9]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
   if (!m) {
     const w = s.trim().match(/^[A-Z][a-z]{2,20}$/);
     if (w) return { label: w[0], unit: "" };
@@ -128,8 +133,12 @@ async function main() {
         const labels = (b.labels ?? []).map(normLabel);
         const expTexts = exp.src_label_texts.map(normDetail);
         const okPlain = plain === exp.plain;
+        // text equality per label row — except an EMPTY source text, which is
+        // the printed STACKED-FRACTION label (2023-jun Q11 'v_M over v_E =
+        // ......'): it pairs with the plan's folded '/' label positionally.
         const okLabels = labels.length === exp.label_lines.length
-          && labels.every((t: string, k: number) => t === expTexts[k]);
+          && labels.every((t: string, k: number) =>
+            expTexts[k] === "" ? t.includes("/") : t === expTexts[k]);
         checked++;
         if (!okPlain || !okLabels) {
           fails++;
