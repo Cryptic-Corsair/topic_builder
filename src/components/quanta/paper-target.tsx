@@ -77,7 +77,6 @@ function PillSlider({
   disabled,
   glowAhead,
   notchAt,
-  dot,
   onChange,
   snapTo,
   stepFrom,
@@ -94,8 +93,6 @@ function PillSlider({
   glowAhead?: { a: number; b: number }[];
   /** a hairline marker inside the trough (the real-paper 80-mark line) */
   notchAt?: number;
-  /** status dot beside the value */
-  dot?: { bg: string; title: string; beat?: boolean };
   onChange: (n: number) => void;
   snapTo?: (aim: number) => number | null;
   stepFrom?: (from: number, dir: 1 | -1) => number | null;
@@ -138,14 +135,6 @@ function PillSlider({
           <span className="pt-label">{label}</span>
         </div>
         <div className="pt-value-wrap">
-          {dot && label === "Marks" && (
-            <span
-              className="pt-dot"
-              data-beat={dot.beat ? "1" : "0"}
-              style={{ background: dot.bg }}
-              title={dot.title}
-            />
-          )}
           <span className="pt-value">{disabled ? "—" : value}</span>
           <span className="pt-unit">{label === "Questions" ? "Q" : "MKS"}</span>
           {stepper && (
@@ -273,16 +262,6 @@ export function PaperTargetSection() {
    *  total at that count — the pair the pill shows is always buildable. */
   const setCount = (n: number) => setTarget(snapTarget(feas, n, target.marks));
   const setMarks = (m: number) => setTarget({ count: target.count, marks: m });
-
-  const dot = empty
-    ? { bg: "var(--q-faint)", title: "no pool — adjust the filters below" }
-    : exact
-      ? { bg: "var(--q-green)", title: `exact: ${target.count} questions · ${target.marks} marks are achievable` }
-      : {
-          bg: "var(--q-amber)",
-          beat: true,
-          title: `will snap to ${snapTarget(feas, target.count, target.marks).count} Q · ${snapTarget(feas, target.count, target.marks).marks} M`,
-        };
 
   const stepQuestion = (dir: 1 | -1) => setCount(clamp(target.count + dir, 1, Math.max(1, feas.maxN)));
   const stepMark = (dir: 1 | -1) => {
