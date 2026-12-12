@@ -1376,3 +1376,86 @@ button:focus-visible,
 @media (max-width: 390px) {
   .pt-value { font-size: 20px; }
 }
+
+
+/* Final paper-target placement: inline with the sidebar, never a card. */
+.pt-glass,
+.theme-dark .pt-glass,
+.theme-grad .pt-glass {
+  position: static !important;
+  isolation: auto !important;
+  overflow: visible !important;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 15px 0 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.pt-glass::before,
+.pt-glass::after { content: none !important; display: none !important; }
+.pt-card-head { padding: 0 0 8px !important; margin: 0; }
+.pt-title { font-size: 11px !important; font-weight: 650; }
+.pt-controls { padding: 0 !important; }
+.pt-control + .pt-control {
+  margin-top: 12px !important;
+  padding-top: 11px !important;
+}
+.pt-slider-stage { padding: 2px 0 0 !important; }
+.pt-track {
+  height: 20px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.pt-trough {
+  inset: 8px 0 !important;
+  border: 0 !important;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--q-ink) 12%, transparent) !important;
+  box-shadow: none !important;
+}
+.pt-fill {
+  top: 8px !important;
+  bottom: 8px !important;
+  border-radius: 999px;
+  box-shadow: none !important;
+}
+.pt-ahead { border-radius: 999px; }
+.pt-thumb,
+.theme-dark .pt-thumb,
+.theme-grad .pt-thumb {
+  top: 50% !important;
+  display: block !important;
+  min-width: 0 !important;
+  width: 2px !important;
+  height: 14px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  color: transparent !important;
+  background: var(--q-ink) !important;
+  box-shadow: none !important;
+  transform: translate(-50%, -50%) !important;
+}
+.pt-track[data-dragging="1"] .pt-thumb,
+.pt-track:focus-visible .pt-thumb {
+  box-shadow: none !important;
+  background: var(--q-accent) !important;
+}
+.pt-scale { padding: 0 !important; font-size: 8px; }
+.pt-stepper {
+  border: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.pt-stepper button {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
