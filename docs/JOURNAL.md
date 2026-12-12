@@ -1,3 +1,15 @@
+## 2026-12-13 — Paper target slider matched to the S1 Control-Center Pill reference
+
+**Correction.** The previous final cascade did not match the supplied reference: it rendered a 44px track with a separate oversized thumb, and the header value was absent from the component markup.
+
+**Changed.**
+- The slider trough is now 26px high, with a full-height capsule fill from the left edge to the current value.
+- The current value is shown both in the control header and as text integrated at the fill edge; the separate floating thumb surface is removed.
+- The header label uses title case and a compact, non-uppercase treatment. The reference's visual stepper buttons are hidden; slider pointer and keyboard controls remain.
+- Reachability segments, the 80-mark notch, pointer snapping, keyboard stepping, and count-commit re-snapping remain in the component.
+
+**Verification status.** GitHub source updates are the only verification performed here. TypeScript, project gates, and live browser rendering were not run in this environment.
+
 # Worklog (JOURNAL)
 
 Newest entries first. One entry per work session, appended before finishing.
