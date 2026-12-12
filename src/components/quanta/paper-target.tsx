@@ -131,7 +131,6 @@ function PillSlider({
     <div className="pt-control" data-disabled={disabled ? "1" : "0"}>
       <div className="pt-control-head">
         <div className="pt-control-name">
-          <span className="pt-control-kicker">{label === "Questions" ? "01" : "02"}</span>
           <span className="pt-label">{label}</span>
         </div>
         <div className="pt-value-wrap">
@@ -200,9 +199,7 @@ function PillSlider({
           {notchAt !== undefined && notchAt >= min && notchAt <= max && (
             <span aria-hidden className="pt-notch" style={{ left: `${pct(notchAt)}%` }} />
           )}
-          <span aria-hidden className="pt-thumb" style={{ left: `${pct(shown)}%` }}>
-            {shown}
-          </span>
+          <span aria-hidden className="pt-thumb" style={{ left: `${pct(shown)}%` }} />
         </div>
       </div>
 
@@ -210,7 +207,7 @@ function PillSlider({
         <span>{disabled ? "—" : min}</span>
         <span>{disabled ? "—" : max}</span>
       </div>
-      {detail && <p className="pt-control-detail">{disabled ? "Unavailable for this question pool" : detail}</p>}
+
     </div>
   );
 }
@@ -273,15 +270,7 @@ export function PaperTargetSection() {
   return (
     <section className="pt-glass" aria-label="Paper target">
       <div className="pt-card-head">
-        <div className="pt-card-heading">
-          <span className="pt-eyebrow">PAPER TARGET <span className="pt-eyebrow-dot" /></span>
-          <h3 className="pt-title">Build your paper</h3>
-          <p className="pt-subtitle">Set a question count. We’ll find the marks that can actually be built.</p>
-        </div>
-        <div className={`pt-fit-badge ${empty ? "is-empty" : exact ? "is-exact" : "is-adjusting"}`}>
-          <span className="pt-fit-dot" />
-          {empty ? "NO MATCHES" : exact ? "VALID TARGET" : "ADJUSTED"}
-        </div>
+        <h3 className="pt-title">Paper target</h3>
       </div>
 
       <div className="pt-controls">
@@ -294,7 +283,6 @@ export function PaperTargetSection() {
           disabled={empty}
           onChange={setCount}
           stepper={stepQuestion}
-          detail="Choose how many questions to include"
         />
         <PillSlider
           label="Total marks"
@@ -308,25 +296,7 @@ export function PaperTargetSection() {
           snapTo={marksSnap}
           stepFrom={marksStep}
           stepper={stepMark}
-          detail={rowHas ? `${reachableTotalCount} achievable totals for ${target.count} questions` : "No achievable totals in this range"}
         />
-      </div>
-
-      <div className="pt-card-foot">
-        <div className="pt-summary-main">
-          <span className={`pt-status-indicator ${empty ? "is-empty" : exact ? "is-exact" : "is-adjusting"}`} />
-          <span className="pt-status-copy">
-            {empty
-              ? "No questions match the current filters"
-              : exact
-                ? "This exact combination can be built"
-                : "Closest achievable combination selected"}
-          </span>
-        </div>
-        <div className="pt-summary-metric">
-          <strong>{average}</strong>
-          <span>marks / question</span>
-        </div>
       </div>
     </section>
   );
