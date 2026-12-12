@@ -35,6 +35,7 @@ case the journal entry must say so explicitly.
 
 1. Land the work on `main` with `npm run gate` green.
 2. Cut an annotated tag `benchmark/vN` and push it (hook verifies immutability
-   rules; server-side ruleset protects `benchmark/*`).
+   rules; apply the server-side tag ruleset per GUARDRAILS.md §7 once an
+   Administration-scoped token is available).
 3. Publish a GitHub Release for the tag describing what improved.
 4. Update this file's table with the new measured numbers (human-reviewed).

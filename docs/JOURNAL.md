@@ -38,15 +38,18 @@ and write the protection contract in three layers.
    48 e2e, 33 pagebreak) and the next-benchmark procedure (new tag + release).
 6. AGENTS.md §9 points every agent at GUARDRAILS.md as binding.
 7. Push: `main` fast-forward `40b82de` → benchmark state; annotated tag
-   `benchmark/v1` on the guardrail commit; GitHub branch protection on `main`
-   (no force-push, no deletion, linear history) + tag ruleset for
-   `benchmark/*` + Release, applied via the API.
+   `benchmark/v1` on the guardrail commit; GitHub Release "Benchmark v1"
+   published (id 479439896). Branch protection + tag ruleset NOT applied:
+   the PAT lacks `Administration: write` (API 403) — exact UI/API steps are
+   recorded in GUARDRAILS.md §7 as the pending owner action.
 
-**Left open.** Rotate the PAT used for this push (pasted in chat = assumed
-exposed). CI (GitHub Actions) deliberately not added: without a lockfile the
-runner's npm install could drift from the local accepted tree — the pre-push
-hook + server-side protection are the enforcement for now; reconsider CI when
-package-lock.json lands.
+**Left open.** (1) Rotate the PAT used for this push (pasted in chat =
+assumed exposed). (2) Apply server-side enforcement — branch protection on
+`main` + `benchmark/*` tag ruleset (GUARDRAILS.md §7; needs an
+Administration-scoped token or 3 minutes in the UI). (3) CI (GitHub Actions)
+deliberately not added: without a lockfile the runner's npm install could
+drift from the local accepted tree — the pre-push hook is the enforcement for
+now; reconsider CI when package-lock.json lands.
 
 ---
 

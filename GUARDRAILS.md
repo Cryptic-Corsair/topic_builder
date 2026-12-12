@@ -9,7 +9,10 @@ enforced in three independent layers:
    `core.hooksPath=scripts/githooks`), which re-runs the gate and rejects
    deletions, tag moves and non-fast-forward pushes;
 3. **server-side protection** on GitHub (branch protection on `main`, tag
-   rulesets), so the rules survive even a compromised or careless local clone.
+   rulesets), so the rules survive even a compromised or careless local
+   clone — **PENDING**: the PAT used for the benchmark push lacks
+   `Administration: write`, so layer 3 must be applied by the owner via the
+   UI or a scoped token; exact steps in §7.
 
 ## 1. What the benchmark is
 
@@ -107,7 +110,37 @@ is an incident → `docs/DECISIONS.md`.
 8. **Secrets hygiene.** Use credentials only for their stated purpose; never
    persist them; recommend rotation after exposure in chat.
 
-## 7. Recovery
+## 7. Server-side enforcement — PENDING (owner action, ~3 minutes)
+
+The benchmark/v1 push PAT has Contents (push/release) but **not**
+Administration, so the API returned 403 for branch protection and rulesets.
+Until these are applied, layers 1–2 still enforce everything on any clone
+that has this repo's hook armed — apply layer 3 so a hook-less clone can do
+no harm either:
+
+**Option A — GitHub UI (Settings → Rules → Rulesets → New ruleset):**
+
+1. "New branch ruleset", name `guardrails-main`:
+   - Bypass list: empty; Enforcement: Active
+   - Targets: All branches matching `main`
+   - Rules: Restrict deletions; Restrict non-fast-forward updates
+     (aka force-push); Require linear history. Do NOT require PR reviews
+     (solo repo, direct pushes stay allowed).
+2. "New branch ruleset", name `guardrails-benchmark-tags`:
+   - Targets: branches/tags matching `benchmark/*` (ref pattern
+     `refs/tags/benchmark/*`)
+   - Rules: Restrict deletions; Restrict non-fast-forward updates.
+     Do NOT restrict creations — future tags `benchmark/v2…` must remain
+     possible.
+
+**Option B — API**: same payloads as above via a PAT with
+`Administration: read/write` on this repo:
+`PUT /repos/Cryptic-Corsair/topic_builder/branches/main/protection`
+`POST /repos/Cryptic-Corsair/topic_builder/rulesets`.
+
+When done, tick these two lines off in a JOURNAL entry.
+
+## 8. Recovery
 
 - Inspect the benchmark state locally: `git switch --detach benchmark/v1`.
 - Restore a broken local `main` from origin (allowed; touches only local
