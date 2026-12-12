@@ -81,7 +81,6 @@ function PillSlider({
   snapTo,
   stepFrom,
   stepper,
-  detail,
 }: {
   label: string;
   value: number;
@@ -97,7 +96,6 @@ function PillSlider({
   snapTo?: (aim: number) => number | null;
   stepFrom?: (from: number, dir: 1 | -1) => number | null;
   stepper?: (dir: 1 | -1) => void;
-  detail?: string;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
@@ -234,18 +232,12 @@ export function PaperTargetSection() {
   const countRow = clamp(target.count, 0, feas.maxN);
   const row = countRow > 0 ? feas.rows[countRow] : null;
   const rowHas = !!row && row.some((w) => w !== 0);
-  const exact = pool.length > 0 && reachableAt(feas, target.count, target.marks);
 
   /** Reachable domain at the chosen question count — the marks trough's
    *  world. The end numerals ARE this band. */
   const rowRuns = useMemo(() => (row && rowHas ? runsOf(row, feas.maxM) : []), [row, rowHas, feas.maxM]);
   const dMin = rowRuns.length ? rowRuns[0].a : 0;
   const dMax = rowRuns.length ? rowRuns[rowRuns.length - 1].b : 1;
-  const reachableTotalCount = useMemo(
-    () => rowRuns.reduce((sum, run) => sum + run.b - run.a + 1, 0),
-    [rowRuns],
-  );
-
   const marksSnap = useCallback(
     (aim: number) => (rowHas ? nearestMarks(feas, Math.min(target.count, feas.maxN), aim) : null),
     [feas, rowHas, target.count],
@@ -265,7 +257,6 @@ export function PaperTargetSection() {
     const next = marksStep(target.marks, dir);
     if (next !== null) setMarks(next);
   };
-  const average = target.count > 0 ? (target.marks / target.count).toFixed(1) : "—";
 
   return (
     <section className="pt-glass" aria-label="Paper target">
