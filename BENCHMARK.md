@@ -1,10 +1,11 @@
 # BENCHMARK.md — the baseline that defines "our best version"
 
-Declared 2026-12-12. Tag **`benchmark/v1`** = commit `dc938a2` (D20).
+Declared 2026-12-12. Tag **`benchmark/v1`** = commit `6a0a894` (the D20
+state `dc938a2` plus the guardrail artifacts; site behavior identical).
 Policy: `GUARDRAILS.md`. The next benchmark is a NEW tag (`benchmark/v2`);
 tags are never moved or deleted.
 
-## Baseline facts (measured on dc938a2)
+## Baseline facts (measured on the tagged state; the pre-push hook re-runs the full gate on every push)
 
 | Layer | Value |
 | --- | --- |

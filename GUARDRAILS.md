@@ -16,8 +16,10 @@ enforced in three independent layers:
 
 ## 1. What the benchmark is
 
-- **`benchmark/v1`** = commit `dc938a2` (D20) — Unit 2 measurement audit
-  complete, all gates green. See `BENCHMARK.md` for the measured baseline.
+- **`benchmark/v1`** = tag on commit `6a0a894` — the D20 state (`dc938a2`)
+  plus the guardrail artifacts themselves (no product-code change; gates
+  re-verified green on the tagged commit). See `BENCHMARK.md` for the
+  measured baseline.
 - The benchmark tag **never moves and is never deleted**. Improvements land on
   `main`; the *next* benchmark is a **new** tag `benchmark/v2` plus a GitHub
   Release describing what improved.
