@@ -425,12 +425,6 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
         </div>
 
         <div className="flex-1 px-4">
-          {/* ── Paper target — FIRST (D22): the paper's size is the opening
-              decision; the filters below choose the material. A linked pair
-              (exactly N questions · M marks), live feasibility from the pool,
-              a marks ribbon, the achievable-papers map and measured presets. */}
-          <PaperTargetSection />
-
           <section className="py-3.5 border-b border-q-line">
             <SectionHead icon={Layers3}>Paper source</SectionHead>
             {papers.length > 1 && (
@@ -475,6 +469,12 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               <div className="q-tag text-q-faint mt-2 inline-flex items-center rounded-md border border-q-line bg-q-panel px-1.5 py-0.5">{activePaper.fileLabel}</div>
             </div>
           </section>
+
+          {/* ── Paper target — FIRST (D22): the paper's size is the opening
+              decision; the filters below choose the material. A linked pair
+              (exactly N questions · M marks), live feasibility from the pool,
+              a marks ribbon, the achievable-papers map and measured presets. */}
+          <PaperTargetSection />
 
           <section className="py-3.5 border-b border-q-line">
             <SectionHead
