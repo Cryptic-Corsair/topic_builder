@@ -196,9 +196,7 @@ function PillSlider({
           {notchAt !== undefined && notchAt >= min && notchAt <= max && (
             <span aria-hidden className="pt-notch" style={{ left: `${pct(notchAt)}%` }} />
           )}
-          <span aria-hidden className="pt-thumb" style={{ left: `${pct(shown)}%` }}>
-            {shown}
-          </span>
+          <span aria-hidden className="pt-thumb" style={{ left: `${pct(shown)}%` }} />
         </div>
       </div>
 
