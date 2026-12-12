@@ -44,11 +44,10 @@ python3 pipeline/engine/doctor.py >"$LOGD/doctor.log" 2>&1
 grep -E '^[[:space:]]+(ERROR|WARN)[[:space:]]' "$LOGD/doctor.log" | awk '{$1=$1; print}' | sort >"$LOGD/doctor.red"
 cat >"$LOGD/doctor.allowed" <<'ALLOWED'
 ERROR session wph11-2019-oct: srcQp file missing: pipeline/sources/IAL/physics/U1/2019-oct/qp.pdf
-ERROR session wph12-2019-oct: srcQp file missing: pipeline/sources/IAL/physics/U2/2019-oct/qp.pdf
 ALLOWED
 diff -u "$LOGD/doctor.allowed" "$LOGD/doctor.red" >"$LOGD/doctor.diff" \
   || fail "doctor: RED set differs from the documented exception (GUARDRAILS.md §documented-red)" "$LOGD/doctor.diff"
-echo "      ok   RED = exactly the 2 documented unobtainable QPs (wph11/wph12-2019-oct, D17)"
+echo "      ok   RED = exactly the documented unobtainable QP (wph11-2019-oct; wph12 recovered byte-identically D24b)"
 
 # 3. golden — byte-identity with the accepted build
 echo "[3/7] golden regression (full corpus)"

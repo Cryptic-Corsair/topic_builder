@@ -783,6 +783,7 @@ button:focus-visible,
   --pt-divider: rgba(9, 9, 11, 0.08);
   --pt-thumb: rgba(255, 255, 255, 0.98);
   --pt-thumb-line: rgba(9, 9, 11, 0.16);
+  --pt-ahead-o: 0.06;
 }
 .theme-dark {
   --pt-surface: rgba(22, 28, 44, 0.52);
@@ -794,6 +795,7 @@ button:focus-visible,
   --pt-divider: rgba(255, 255, 255, 0.08);
   --pt-thumb: rgba(30, 38, 58, 0.96);
   --pt-thumb-line: rgba(255, 255, 255, 0.24);
+  --pt-ahead-o: 0.13;
 }
 .theme-grad {
   --pt-surface: rgba(82, 74, 61, 0.55);
@@ -805,6 +807,7 @@ button:focus-visible,
   --pt-divider: rgba(0, 0, 0, 0.20);
   --pt-thumb: rgba(67, 59, 45, 0.98);
   --pt-thumb-line: rgba(237, 232, 222, 0.32);
+  --pt-ahead-o: 0.13;
 }
 
 /* a row: header (label / value) → trough → min-max numerals */
@@ -889,7 +892,6 @@ button:focus-visible,
   max-width: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--q-accent), var(--q-accent-strong));
-  box-shadow: 0 0 14px var(--q-accent-ring);
 }
 
 /* reachable room ahead of the thumb — quiet truth inside the trough */
@@ -899,7 +901,7 @@ button:focus-visible,
   bottom: 0;
   border-radius: 999px;
   background: var(--q-accent);
-  opacity: 0.15;
+  opacity: var(--pt-ahead-o);
 }
 
 /* the measured real-paper line — a hairline, never a label */
@@ -926,7 +928,7 @@ button:focus-visible,
   border-radius: 999px;
   background: var(--pt-thumb);
   border: 1px solid var(--pt-thumb-line);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.26), 0 0 0 4px var(--q-accent-ring);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.26);
   font-family: var(--font-qmono), monospace;
   font-size: 10.5px;
   font-weight: 600;
@@ -938,7 +940,7 @@ button:focus-visible,
 }
 .pt-track[data-dragging="1"] .pt-thumb {
   transform: translate(-50%, -50%) scale(1.08);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.30), 0 0 0 5px var(--q-accent-ring);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.30);
 }
 
 /* the only markings: min / max under the ends */

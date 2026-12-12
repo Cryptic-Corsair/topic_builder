@@ -5,6 +5,60 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-13 — D24b: pill de-smoked (glow/donut removed, ahead per-theme); sources fully re-staged; WPH12 Oct-2019 QP recovered — allowed-RED tightened
+
+**Commission.** "Restart dev server. Then see the site and think about it.
+Is it perfect?" — answered honestly: no. Three rendering defects found by
+looking at the light theme at 3x zoom, plus the environmental gate debt
+(recycled sandbox had wiped `pipeline/sources/`).
+
+**Done.**
+1. **Stale-environment triage.** A leftover `next-server` from the wedged
+   session still held port 3000 (EADDRINUSE in dev.log); killed, restarted
+   clean. `pipeline/sources/` was gone (recycle) — re-staged all 69 missing
+   files with the proven per-era fetch scripts run in sequence
+   (`fetch_pearson_sources`, `fetch_qp_2123`, `fetch_wph12_sources`,
+   `fetch_sources_u2_1921/2223/2425`, `fetch_wph11_2425`,
+   `fetch_wph12_1925/2324`, `fetch_sources_wph01`), sha256-equality
+   acceptance throughout.
+2. **The one real find: `wph12-2019-oct` QP recovered byte-identically.**
+   `fetch_wph12_1925.py` staged `ial-wph12-01-oct19.pdf` — sha256
+   `858155d993ac0b13…` matches the manifest's recorded source hash exactly.
+   The D17 "unobtainable" verdict is now false for WPH12 (Pearson exposed
+   the file publicly). Doctor RED is down to ONE error
+   (`wph11-2019-oct/srcQp`), so `gate_benchmark.sh`'s allowed list was
+   tightened to exactly that line and GUARDRAILS §3 updated (gate change +
+   GUARDRAILS edit = the §2 sign-off paper trail; a removed tolerance is a
+   tightening, not a weakening).
+3. **Pill de-smoked** (`globals.css`, 3 defects seen with own eyes):
+   - `.pt-fill` carried `0 0 14px var(--q-accent-ring)` — a 14px black blur
+     bleeding past the fill edge; in light theme the black fill read as a
+     shadow/smear instead of ending at the thumb. Glow removed.
+   - `.pt-thumb` carried `0 0 0 4px var(--q-accent-ring)` (5px while
+     dragging) — a fat grey donut halo around every thumb. Ring removed;
+     thumb is now the clean white pill from the reference (hairline border +
+     soft drop shadow).
+   - `.pt-ahead` opacity was a global 0.15 — over the light rail it doubled
+     into a muddy slab that clashed with the Questions trough. Now a
+     per-theme `--pt-ahead-o` (0.06 light / 0.13 dark / 0.13 grad).
+4. **Verified with own eyes** after a Turbopack `.next` purge (the wedge had
+   left a stale compiled module serving the old rules alongside the new —
+   the served chunk contained BOTH `opacity: .15` and `--pt-ahead-o: .06`):
+   all three themes screenshotted and read clean (crisp fill edge, plain
+   thumb, quiet ahead tint, amber notch above the fill); keyboard stepping
+   checked live (Questions 12→14, Marks 48→49 exact-reachable, head value +
+   thumb + dot all follow).
+
+**Evidence.** `npm run gate` — 7/7 green with the tightened allowed list
+(doctor RED = exactly wph11-2019-oct srcQp, golden 757/757 byte-identical,
+seed 757, e2e 48, pagebreak 33, assemble 45/45). Screenshots of all three
+themes in-session.
+
+**Left open.** Push (this commit) still needs the PAT provided in-env.
+`wph11-2019-oct` QP remains the single documented unobtainable.
+
+---
+
 ## 2026-12-13 — D24: the pill rebalanced to the S1 reference — tall capsule trough, value on the thumb, min/max markings only
 
 **Commission.** "no you went too extreme. Redesign again. See the image. Don't

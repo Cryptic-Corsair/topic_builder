@@ -37,8 +37,9 @@ e2e → pagebreak → assemble**. What each protects is documented in ONBOARDING
 the gate prints one line per step. Notes:
 
 - The full `bank:build` is **not** in the benchmark gate by design: a full
-  rebuild needs every source PDF on disk, and the two Oct-2019 QPs are
-  unobtainable (D17). On a recycled workspace the corpus invariant is
+  rebuild needs every source PDF on disk, and the Oct-2019 WPH11 QP is
+  unobtainable (D17; the WPH12 counterpart was recovered byte-identically
+  in D24b). On a recycled workspace the corpus invariant is
   `bank:golden` (byte-identity with the accepted build). Scoped
   `build.py <sessions>` runs happen inside work sessions after sources are
   staged by the `fetch_sources_*.py` sweeps (sha256-equality acceptance).
@@ -59,7 +60,12 @@ The gate enforces the doctor RED set as **exact equality** with this list:
   Pearson withdrew the October 2019 series behind a secure login; PMT's
   re-hosted copies hash-differ from the manifest bytes the bank was built
   from; the Wayback CDX hunt failed. **Never stage a non-matching substitute.**
-- `session wph12-2019-oct: srcQp file missing` — same story, same rule.
+- ~~`session wph12-2019-oct: srcQp file missing`~~ — recovered in D24b:
+  `fetch_wph12_1925.py` staged `ial-wph12-01-oct19.pdf` (the URL Pearson
+  later exposed publicly) whose sha256 matches the manifest's recorded
+  source hash exactly (`858155d993ac0b13…`); the allowed-RED list was
+  tightened accordingly (gate change + this entry = the sign-off paper
+  trail per §2).
 
 `tsc` noise under `skills/` and `examples/` is sandbox tooling, not product;
 the app itself must typecheck clean. Any NEW doctor RED/WARN, or any app type
