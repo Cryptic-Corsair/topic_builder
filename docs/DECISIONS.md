@@ -758,3 +758,74 @@ wph12-2022-oct Q18(a) 3 rows + `θ_2 =`; wph12-2023-oct Q13(a) 5 rows +
 (b)(ii) 2 + `Reading on voltmeter =`; wph12-2022-jan Q15(b)(i) graph with
 the `1/f / s` axis label inside the crop + 9 rows + `Total mass of hanging
 masses =` — all matching the real booklets page-for-page.
+
+## D20 — the measurement completes Unit 2: 2019-2021 audited leaf-by-leaf; LEFT-anchored word labels + the 2019 shifted-font decode in the counter (2026-12-12)
+
+**Commission.** "Now do for 2019 , 2020 , 2021 unit 2 papers." — the D16-D19
+measurement audit completes the WPH12 corpus: wph12-2019-jun,
+2020-{jan,oct}, 2021-{jan,jun,oct} (157 written leaves; wph12-2019-oct
+stays out of scope — its QP is UNOBTAINABLE, D17).
+
+**Found.** All six banks were PRE-D15 legacy (0/157 `answerRows`;
+D19 had reverted exactly these after the full rebuild precisely because no
+counter covered them). Scoped rebuild + the same canonical counter
+(`count_dotted_lines_u2_1921.py`).
+
+**Found and fixed.**
+
+1. WORD LABELS are LEFT-anchored, and they come in a TWO-TOKEN shape.
+   wph12-2021-jan Q12 prints its answer sections as `Position A.......` /
+   `Position B.......` — label at the LEFT gutter (x0=42.5 = DOT_X0), dots
+   continuing to the right edge, no `=`. The payload already carried the two
+   lines; `isLabelLine` could not admit them (the D12 word rule is
+   single-token), so the site printed them as body prose above a plain row
+   block. Fix (pdf.ts + paper-text.ts + probe + counter mirror): a
+   `^[A-Z][a-z]{2,20} [A-Z]$` word-label admission — second token a SINGLE
+   capital letter so figure captions can never match (corpus scan
+   `scripts/scan_word_labels.py`: the only other tail-line matches are
+   'Diagram 2' (wph12-2019-oct, digit — still rejected) and D12's
+   'Disadvantage'). And the geometry is now explicit: word labels carry
+   `left` and BOTH renderers draw them at the gutter with dots after —
+   measured against the booklets ('Position A' x0=42.5, wph12-2021-jan p8;
+   'Advantage' x0=42.4, wph01-2018-jan p11 — the D12 single-word lines had
+   been drawn right-anchored like 'X =' labels, which the booklet does not
+   do; corrected for both).
+2. The counter needed the 2019 SHIFTED-FONT decode. The June-2019 QP prints
+   whole rows in a shifted subset (char = real char − 29, space=\x03, the
+   wide '=' glyph =\x20) and maps italic math glyphs to stray codepoints
+   (θ=U+0219, ε=U+0130). The engine has decoded this since the 2019
+   ingestion (spans.py SHIFT_HIGH / decode_shifted_span / ITALIC_MATH_MAP);
+   the counter's independent rows_of did not, so it could not find the
+   shifted '(i)' leaf label (wph12-2019-jun Q15(c)(i) — the audit framed
+   (c)/(i)/(ii) as one 18-row zone), the shifted Q16 gutter number (Q16 was
+   never audited at all), and the italic θ/ε label texts compared as
+   'ș'/'İ'. Counter mirrors both decodes font-scoped exactly like the
+   engine; Q16 entered the audit (25 leaves vs 22) and reconciled clean.
+3. Propagation: the scoped rebuild applied the D19 artifact guard and
+   restored `Reading on voltmeter =` in wph12-2021-jun Q12, and the D18
+   DATA_RE/flow fixes restored `θ =` / `ε =` label rows in wph12-2019-jun
+   Q18/Q19 — each verified against the source rows before the golden update.
+
+**Evidence.** counter 0 mismatches across the six sessions (157 leaves,
+count AND label text; one benign framing note, wph12-2021-oct Q15(a) — an
+intro container whose '(a)' shares the question-number row, same class as
+the D19 note); planner probe extended (argv "u1921"): 137/137 rendered
+answer spaces exact; regressions 110/110 + 216/216 (U1), 143/143 +
+132/132 (U2 2024/25 + 2022/23). Golden re-frozen: 757 questions, 52 records
+drifted (exactly the six sessions' written questions); line-level review
+found ZERO removed lines — only answerRows on every leaf and the three
+restored label rows; seed 757; gate:e2e 48 green; gate:pagebreak 33 green;
+tsc clean in app scope. Own eyes on the export: wph12-2021-jan Q12 renders
+'Position A' / 'Position B' at the LEFT gutter with dots after (label rows
+travel with the final rows under F2); wph12-2019-jun Q15(c)(i) prints the
+decoded '(i) In normal daylight…' + 'resistance of fixed resistor = 8.00
+kΩ' + 5 rows + `Power =`; Q18(c) 4 rows + `θ =`; Q19(b) graph + 8 rows +
+`ε =` + `r =`; wph12-2021-jun Q12(b) 5 rows + `Reading on voltmeter =`;
+wph12-2019-jun Q16 (the previously-unauditable question) 'In 1857, Heinrich
+Geissler…' + photo + 6 rows / 8 rows + `Photon energy = eV` — all matching
+the real booklets page-for-page.
+
+**Scope.** wph12-2019-oct remains legacy (pre-D15, golden-verified,
+unrebuildable without its withdrawn QP source). The WPH12 measurement now
+covers every session with an obtainable source; the D17 doctor-red state on
+the two 2019-oct QPs is unchanged.

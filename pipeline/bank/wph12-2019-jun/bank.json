@@ -1021,6 +1021,7 @@
      2,
      5
     ],
+    "answerRows": 7,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1137,6 +1138,7 @@
      "State what is meant by drift velocity."
     ],
     "paraBreaks": [],
+    "answerRows": 2,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1156,10 +1158,14 @@
     "paraBreaks": [
      2
     ],
+    "answerRows": 4,
     "figures": [],
     "subparts": [],
     "msLabels": [
      "12(b)"
+    ],
+    "keepLines": [
+     3
     ]
    }
   ],
@@ -1287,6 +1293,7 @@
      1,
      2
     ],
+    "answerRows": 6,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1309,6 +1316,7 @@
     "paraBreaks": [
      2
     ],
+    "answerRows": 6,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1451,6 +1459,7 @@
      2,
      4
     ],
+    "answerRows": 18,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1584,6 +1593,7 @@
      "Derive an equation for the combined resistance R_{T} for two resistors, R_{1} and R_{2} , in series."
     ],
     "paraBreaks": [],
+    "answerRows": 6,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1604,6 +1614,7 @@
     "paraBreaks": [
      3
     ],
+    "answerRows": 6,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2019-jun/figures/Q15_f6.png",
@@ -1633,6 +1644,7 @@
      "no internal resistance."
     ],
     "paraBreaks": [],
+    "answerRows": 0,
     "figures": [],
     "subparts": [
      {
@@ -1649,6 +1661,7 @@
        1,
        2
       ],
+      "answerRows": 5,
       "figures": [
        {
         "path": "/home/z/my-project/pipeline/bank/wph12-2019-jun/figures/Q15_f7.png",
@@ -1681,6 +1694,7 @@
       "paraBreaks": [
        2
       ],
+      "answerRows": 13,
       "figures": []
      }
     ],
@@ -1938,6 +1952,7 @@
      "Describe the process by which visible light is emitted from the sodium atoms."
     ],
     "paraBreaks": [],
+    "answerRows": 6,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1953,6 +1968,7 @@
      "Photon energy = eV"
     ],
     "paraBreaks": [],
+    "answerRows": 6,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1979,10 +1995,15 @@
      5,
      7
     ],
+    "answerRows": 8,
     "figures": [],
     "subparts": [],
     "msLabels": [
      "16(c)"
+    ],
+    "keepLines": [
+     8,
+     9
     ]
    }
   ],
@@ -2192,6 +2213,7 @@
      "Explain why the students heard a loud sound at O."
     ],
     "paraBreaks": [],
+    "answerRows": 8,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2209,6 +2231,7 @@
      "He recorded this as 84 cm."
     ],
     "paraBreaks": [],
+    "answerRows": 0,
     "figures": [],
     "subparts": [
      {
@@ -2222,6 +2245,7 @@
       "paraBreaks": [
        1
       ],
+      "answerRows": 10,
       "figures": [],
       "centeredLines": [
        1
@@ -2241,6 +2265,7 @@
       "paraBreaks": [
        4
       ],
+      "answerRows": 5,
       "figures": []
      }
     ],
@@ -2261,6 +2286,7 @@
     "paraBreaks": [
      2
     ],
+    "answerRows": 5,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2476,6 +2502,7 @@
      "State the conditions required for total internal reflection to occur."
     ],
     "paraBreaks": [],
+    "answerRows": 4,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2019-jun/figures/Q18_f10.png",
@@ -2507,6 +2534,7 @@
     "paraBreaks": [
      1
     ],
+    "answerRows": 4,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2522,9 +2550,11 @@
      "glass fibre and then refracting as it leaves the end of the fibre. The angle of incidence",
      "at the boundary between the glass fibre and air is equal to the critical angle C for the",
      "glass-air interface. The ray enters water as it leaves the glass fibre.",
-     "Determine the angle θ between the emerging ray and the normal."
+     "Determine the angle θ between the emerging ray and the normal.",
+     "θ ="
     ],
     "paraBreaks": [],
+    "answerRows": 7,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2019-jun/figures/Q18_f11.png",
@@ -2716,6 +2746,7 @@
      "potato cell"
     ],
     "paraBreaks": [],
+    "answerRows": 0,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2019-jun/figures/Q19_f12.png",
@@ -2744,9 +2775,13 @@
      "The student completed the experiment and plotted a graph showing the relationship",
      "between potential difference V and current I as shown.",
      "Use the graph to determine values for ε and r.",
+     "ε =",
      "r ="
     ],
-    "paraBreaks": [],
+    "paraBreaks": [
+     4
+    ],
+    "answerRows": 8,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2019-jun/figures/Q19_f13.png",
@@ -2779,6 +2814,7 @@
      "terminal potential difference."
     ],
     "paraBreaks": [],
+    "answerRows": 8,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2019-jun/figures/Q19_f14.png",

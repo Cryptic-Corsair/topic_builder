@@ -1042,6 +1042,7 @@
      "Angle of refraction ="
     ],
     "paraBreaks": [],
+    "answerRows": 4,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1057,6 +1058,7 @@
      "Critical angle ="
     ],
     "paraBreaks": [],
+    "answerRows": 4,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1195,6 +1197,7 @@
      "Voltmeter reading ="
     ],
     "paraBreaks": [],
+    "answerRows": 4,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q12_f7.png",
@@ -1227,6 +1230,7 @@
     "paraBreaks": [
      2
     ],
+    "answerRows": 8,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1362,6 +1366,7 @@
     "paraBreaks": [
      3
     ],
+    "answerRows": 6,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q13_f8.png",
@@ -1394,6 +1399,7 @@
      "other ear."
     ],
     "paraBreaks": [],
+    "answerRows": 11,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q13_f9.png",
@@ -1642,6 +1648,7 @@
      "State what is meant by work function."
     ],
     "paraBreaks": [],
+    "answerRows": 2,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q14_f12.png",
@@ -1674,6 +1681,7 @@
     "paraBreaks": [
      2
     ],
+    "answerRows": 6,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1689,6 +1697,7 @@
      "wave, there would be a time delay before electrons were emitted from the plate."
     ],
     "paraBreaks": [],
+    "answerRows": 0,
     "figures": [],
     "subparts": [
      {
@@ -1706,6 +1715,7 @@
        2,
        3
       ],
+      "answerRows": 6,
       "figures": [],
       "keepLines": [
        4
@@ -1724,6 +1734,7 @@
       "paraBreaks": [
        2
       ],
+      "answerRows": 4,
       "figures": []
      }
     ],
@@ -1899,7 +1910,12 @@
     2,
     7
    ],
-   "figures": []
+   "figures": [],
+   "keepLines": [
+    8,
+    9,
+    10
+   ]
   },
   "options": [],
   "optionsFigure": null,
@@ -1913,6 +1929,7 @@
      "E = eV"
     ],
     "paraBreaks": [],
+    "answerRows": 6,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -1940,6 +1957,7 @@
      7,
      8
     ],
+    "answerRows": 10,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2117,6 +2135,7 @@
     "paraBreaks": [
      1
     ],
+    "answerRows": 10,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2135,6 +2154,7 @@
     "paraBreaks": [
      2
     ],
+    "answerRows": 4,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2150,6 +2170,7 @@
      "the sea."
     ],
     "paraBreaks": [],
+    "answerRows": 4,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2343,6 +2364,7 @@
      "Explain how nodes and antinodes are created on a string."
     ],
     "paraBreaks": [],
+    "answerRows": 6,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2363,6 +2385,7 @@
      2,
      3
     ],
+    "answerRows": 10,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2378,6 +2401,7 @@
      "signal generator is correct."
     ],
     "paraBreaks": [],
+    "answerRows": 4,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2398,6 +2422,7 @@
      1,
      2
     ],
+    "answerRows": 6,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2601,6 +2626,7 @@
     "paraBreaks": [
      1
     ],
+    "answerRows": 12,
     "figures": [
      {
       "path": "/home/z/my-project/pipeline/bank/wph12-2020-oct/figures/Q18_f16.png",
@@ -2630,6 +2656,7 @@
      "resistor A if resistor D were disconnected from the circuit."
     ],
     "paraBreaks": [],
+    "answerRows": 4,
     "figures": [],
     "subparts": [],
     "msLabels": [
@@ -2650,6 +2677,7 @@
     "paraBreaks": [
      3
     ],
+    "answerRows": 8,
     "figures": [],
     "subparts": [],
     "msLabels": [

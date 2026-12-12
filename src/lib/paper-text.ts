@@ -363,16 +363,23 @@ export function planQwcHtml(text: string): { intro: string; ics: Array<{ num: st
  *  leaf changes). D19: '_{}'/'^{}' subscript markup is admitted (and a label
  *  may end in '}') so 'v_{p} =', 'θ_{2} =' match (wph12-2022-jun Q14(i),
  *  wph12-2022-oct Q18(a)). */
-export function isLabelLine(s: string): { label: string; unit: string } | null {
+export function isLabelLine(s: string): { label: string; unit: string; left?: boolean } | null {
   const m = s.trim().match(/^([A-Za-z0-9 .()/\u03b1-\u03c9\u0391-\u03a9_^{}]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
   if (!m) {
     // D12: bare capitalized word tails ('Advantage', 'Disadvantage' —
     // wph01-2018-jan Q13(b)(ii)) are answer-area WORD labels in the real
-    // booklet: the word sits left with dotted answer rows beside it, exactly
-    // the "X =" label treatment. Single word, no punctuation, no '=', never a
-    // sentence (sentences end in a period).
+    // booklet: the word sits LEFT at the answer gutter with the dotted row
+    // beside it (measured 2026-12-12: 'Advantage' x0=42.4 — D20 makes that
+    // geometry explicit with `left`). Single word, no punctuation, no '=',
+    // never a sentence (sentences end in a period).
     const w = s.trim().match(/^[A-Z][a-z]{2,20}$/);
-    if (w) return { label: w[0], unit: "" };
+    if (w) return { label: w[0], unit: "", left: true };
+    // D20: 'Position A' / 'Position B' (wph12-2021-jan Q12) — two-token word
+    // labels, same left-anchored geometry ('Position A' x0=42.5, dots after).
+    // Second token is a single capital letter so figure captions ('Diagram 2')
+    // can never match.
+    const w2 = s.trim().match(/^[A-Z][a-z]{2,20} [A-Z]$/);
+    if (w2) return { label: w2[0], unit: "", left: true };
     return null;
   }
   const label = m[1].trim();

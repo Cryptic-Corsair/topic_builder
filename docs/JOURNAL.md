@@ -5,6 +5,65 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-12 — D20: Unit 2 2019-2021 audited leaf-by-leaf (157 leaves, 0 mismatches); LEFT-anchored word labels + the 2019 shifted-font decode in the counter
+
+**Commission.** "Now do for 2019 , 2020 , 2021 unit 2 papers." — completes
+the WPH12 measurement: wph12-2019-jun, 2020-{jan,oct}, 2021-{jan,jun,oct}
+(wph12-2019-oct stays out of scope — QP unobtainable, D17). These are the
+exact sessions D19 reverted because no counter covered them.
+
+**Done.**
+1. Re-staged the six sessions' QP+MS (scoped sweep
+   `fetch_sources_u2_1921.py`, sha256-with-manifest acceptance), rebuilt
+   them with the current engine, reconciled leaf-by-leaf with the canonical
+   counter (`count_dotted_lines_u2_1921.py`).
+2. Three real defects surfaced and were fixed with corpus scans:
+   - WORD LABELS: wph12-2021-jan Q12 prints `Position A.......` /
+     `Position B.......` — label at the LEFT gutter (x0=42.5), dots to the
+     right edge, no '='. `isLabelLine` could not admit the two-token shape,
+     so the site printed them as body prose. New admission
+     `^[A-Z][a-z]{2,20} [A-Z]$` (second token a single capital letter, so
+     'Diagram 2' can never match — corpus scan `scan_word_labels.py`) plus
+     the explicit `left` geometry in BOTH renderers: word labels draw at the
+     gutter with dots after. Measured against the booklets: 'Position A'
+     x0=42.5 (2021-jan p8), 'Advantage' x0=42.4 (wph01-2018-jan p11) — the
+     D12 single-word lines had been drawn right-anchored like 'X =' labels;
+     corrected for both.
+   - The counter needed the 2019 SHIFTED-FONT decode (mirroring spans.py's
+     SHIFT_HIGH / decode_shifted_span / ITALIC_MATH_MAP, font-scoped): the
+     June-2019 QP prints whole rows in a shifted subset (char = real − 29,
+     space=\x03, '='=\x20) and maps italic θ/ε to stray codepoints. Without
+     it the counter could not find the shifted '(i)' leaf label (Q15(c)(i)
+     framed as one 18-row zone), the shifted Q16 gutter number (Q16 was
+     never audited — now 25 leaves vs 22), and the θ/ε label texts compared
+     as 'ș'/'İ'.
+   - Propagation: the rebuild applied the D19 artifact guard and restored
+     `Reading on voltmeter =` (2021-jun Q12); D18's DATA_RE/flow fixes
+     restored `θ =` / `ε =` (2019-jun Q18/Q19) — verified against source
+     rows before the golden update.
+3. Docs: D20 appended to DECISIONS.md; this entry.
+
+**Evidence.** counter 0 mismatches / 157 leaves (count AND label text; one
+benign framing note, 2021-oct Q15(a) — '(a)' shares the question-number
+row, same class as the D19 note). Planner probe "u1921": 137/137; all other
+probes still 0 (110 + 216 + 143 + 132). Golden re-frozen 757 — 52 records
+drifted (exactly the six sessions), line-level review ZERO removed lines;
+seed 757; gate:e2e 48 green; gate:pagebreak 33 green; tsc clean in app
+scope. Own eyes on the export: 2021-jan Q12 'Position A'/'Position B' at
+the left gutter (labels travel with the final rows under F2); 2019-jun
+Q15(c)(i) decoded '(i) In normal daylight…' + 'resistance of fixed resistor
+= 8.00 kΩ' + 5 rows + `Power =`; Q18(c) 4 rows + `θ =`; Q19(b) 8 rows +
+`ε =` + `r =`; 2021-jun Q12(b) 5 rows + `Reading on voltmeter =`; 2019-jun
+Q16 'In 1857, Heinrich Geissler…' + `Photon energy = eV` — page-for-page
+with the real booklets.
+
+**Left open.** Push needs a fresh PAT. wph12-2019-oct remains legacy
+(pre-D15, golden-verified) pending its withdrawn QP source. Mid-session the
+sandbox recycled the staged sources again (INC-002); the full re-staging
+sweep was re-run before the final counter suite.
+
+---
+
 ## 2026-12-12 — D19: Unit 2 2022/23 audited leaf-by-leaf (159 leaves, 0 mismatches); subscript label rows + the 'Reading' artifact prefix
 
 **Commission.** "Now let's do this for 2022 to 2023 unit 2." — the D16/D17/

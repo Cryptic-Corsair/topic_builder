@@ -34,6 +34,9 @@ const SESSIONS = process.argv[2] === "2123"
   : process.argv[2] === "u2223"
   ? ["wph12-2022-jan", "wph12-2022-jun", "wph12-2022-oct",
      "wph12-2023-jan", "wph12-2023-jun", "wph12-2023-oct"]
+  : process.argv[2] === "u1921"
+  ? ["wph12-2019-jun", "wph12-2020-jan", "wph12-2020-oct",
+     "wph12-2021-jan", "wph12-2021-jun", "wph12-2021-oct"]
   : ["wph11-2024-jan", "wph11-2024-jun", "wph11-2024-oct",
      "wph11-2025-jan", "wph11-2025-jun"];
 
@@ -47,11 +50,14 @@ type CounterLeaf = {
  *  '.' admitted (letter-dot abbreviation) for 'e.m.f. =' (D18);
  *  '_{}'/'^{}' markup admitted (and a label may end in '}') for the engine's
  *  folded labels 'v_{p} =', 'θ_{2} =' (D19). */
-function isLabelLine(s: string): { label: string; unit: string } | null {
+function isLabelLine(s: string): { label: string; unit: string; left?: boolean } | null {
   const m = s.trim().match(/^([A-Za-z0-9 .()\/\u03b1-\u03c9\u0391-\u03a9_^{}]{1,42}?)\s*=\s*([A-Za-z°/%]{1,6}(?: [A-Za-z°/%]{1,4})?)?\s*$/);
   if (!m) {
     const w = s.trim().match(/^[A-Z][a-z]{2,20}$/);
-    if (w) return { label: w[0], unit: "" };
+    if (w) return { label: w[0], unit: "", left: true };
+    // D20: two-token word labels ('Position A', wph12-2021-jan Q12)
+    const w2 = s.trim().match(/^[A-Z][a-z]{2,20} [A-Z]$/);
+    if (w2) return { label: w2[0], unit: "", left: true };
     return null;
   }
   const label = m[1].trim();

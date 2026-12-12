@@ -67,7 +67,7 @@ def rows_of(page):
             spans = [s for s in line.get("spans", []) if s.get("text", "").strip()]
             if not spans:
                 continue
-            text = "".join(s["text"] for s in spans)
+            text = "".join(_decode_span(s) for s in spans)
             out.append({
                 "y0": round(line["bbox"][1], 1),
                 "x0": min(s["bbox"][0] for s in spans),
@@ -77,6 +77,44 @@ def rows_of(page):
             })
     out.sort(key=lambda r: (r["y0"], r["x0"]))
     return out
+
+
+# mirrors of spans.py's 2019-series decodes (D20): the June-2019 QP prints
+# whole rows in a shifted subset (char = real char - 29, space=\x03, the wide
+# '=' glyph =\x20) and maps italic math glyphs to stray codepoints
+# (θ=U+0219, ε=U+0130/U+03BF). Without these the counter cannot find the
+# shifted '(i)' leaf labels or the Q16 gutter number, and the italic θ/ε
+# answer-label texts compare as 'ș'/'İ'.
+_ITALIC_MATH_MAP = {0x219: "\u03b8", 0x130: "\u03b5", 0x3BF: "\u03b5"}
+_SHIFT_HIGH = {0xED: "\u2013", 0x20D: "\u03a9", 0x9F: "\u03a9", 0x21D: "\u03bc",
+               0x21C: "\u03bb", 0x28C: "\u03c0", 0xB6: "'"}
+
+
+def _decode_span(s):
+    t = s.get("text", "") or ""
+    font = s.get("font", "")
+    core = [c for c in t if c.strip()]
+    if core and all(ord(c) in _ITALIC_MATH_MAP for c in core) \
+            and font == "TimesNewRomanPS-ItalicMT":
+        return "".join(_ITALIC_MATH_MAP.get(ord(c), c) for c in t)
+    if font.startswith("TimesNewRomanPS") and any(
+            ord(c) == 0x03 or 0x13 <= ord(c) <= 0x1C or ord(c) in _SHIFT_HIGH
+            for c in t):
+        out = []
+        for c in t:
+            o = ord(c)
+            if o in _SHIFT_HIGH:
+                out.append(_SHIFT_HIGH[o])
+            elif o == 0x20:
+                out.append("=")   # the shifted subset's wide '=' glyph
+            elif o == 0x03:
+                out.append(" ")
+            elif 0x01 <= o <= 0x5D and 0x20 <= o + 29 <= 0x7E:
+                out.append(chr(o + 29))
+            else:
+                out.append(c)
+        return "".join(out)
+    return t
 
 
 def bold(row):
@@ -167,6 +205,12 @@ def is_label_line(t):
         w = re.match(r"^[A-Z][a-z]{2,20}$", t)
         if w:
             return w[0]
+        # D20: two-token WORD labels ('Position A' / 'Position B', wph12-2021-jan
+        # Q12) — same left-anchored shape as the single-word D12 rule; second
+        # token a single capital letter so captions ('Diagram 2') never match.
+        w2 = re.match(r"^[A-Z][a-z]{2,20} [A-Z]$", t)
+        if w2:
+            return w2[0]
         return None
     label = m[1].strip()
     if not label or not (re.search(r"[A-Za-z0-9)\u03b1-\u03c9\u0391-\u03a9]$", label)

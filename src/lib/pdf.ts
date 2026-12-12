@@ -346,8 +346,11 @@ function sanitize(s: string): string {
 
 type Seg = { text: string; sup: boolean; sub: boolean };
 
-/** answer row label + optional trailing unit ("Magnitude of resultant force =" + "N") */
-interface AnsLabel { label: string; unit: string }
+/** answer-row label + optional trailing unit ("Magnitude of resultant force =" + "N")
+ *  left: the LEFT-anchored WORD-LABEL shape ('Position A', 'Advantage' — D20):
+ *  the real booklet prints these at the left answer gutter with the dotted row
+ *  continuing to the right edge, unlike the right-anchored 'X =' result labels. */
+interface AnsLabel { label: string; unit: string; left?: boolean }
 
 /* One canonical script convention for every text pipeline in this file
  * (stems, MCQ options, part labels, mark scheme, formula sheet, cover).
@@ -701,9 +704,18 @@ function isLabelLine(s: string): AnsLabel | null {
   if (!m) {
     // D12: bare capitalized word tails ('Advantage', 'Disadvantage' —
     // wph01-2018-jan Q13(b)(ii)) are answer-area WORD labels in the real
-    // booklet (paper-text.ts isLabelLine twin).
+    // booklet: the word sits LEFT at the answer gutter with the dotted row
+    // beside it (measured 2026-12-12: 'Advantage' x0=42.4, dots to the right
+    // edge — D20 makes that geometry explicit with `left`). Single word, no
+    // punctuation, no '=', never a sentence (sentences end in a period).
     const w = s.trim().match(/^[A-Z][a-z]{2,20}$/);
-    if (w) return { label: w[0], unit: "" };
+    if (w) return { label: w[0], unit: "", left: true };
+    // D20: 'Position A' / 'Position B' (wph12-2021-jan Q12) — the booklet
+    // prints the answer sections as TWO-TOKEN word labels, same left-anchored
+    // geometry ('Position A' x0=42.5, dots after). Second token is a single
+    // capital letter so figure captions ('Diagram 2') can never match.
+    const w2 = s.trim().match(/^[A-Z][a-z]{2,20} [A-Z]$/);
+    if (w2) return { label: w2[0], unit: "", left: true };
     return null;
   }
   const label = m[1].trim();
@@ -1894,16 +1906,26 @@ function renderQPBlocks(ctx: Ctx, blocks: Block[], optRows: number[] = []) {
             // right-anchor exactly as the real booklet's result labels do.
             const labLine = tokenizeBold(lab.label, false).flat();
             const lw = labLine.reduce((a, r) => a + runWidth(r, ctx.fonts, BODY), 0);
-            // real result labels END at RIGHT − 60.9 = 449.3 ('Horizontal
-            // distance =' 330.6→449.3, 'Viscosity of liquid =', 'Stiffness =' —
-            // all five sources; the old −70 sat them 9pt too far left)
-            const lx = Math.max(b.x + 16, RIGHT - lw - 60.9);
-            drawRunsAt(ctx, labLine, lx, yy, BODY, INK);
-            const uw = lab.unit ? ctx.fonts.serif.widthOfTextAtSize(lab.unit, BODY) : 0;
-            // label-row dots sit ON the label baseline (36 measured real rows,
-            // all Δ=0.0) — not 2.1pt low like bare answer rows
-            drawDots(ctx, lx + lw + 2.6, lab.unit ? DOT_X1 - uw - 5 : DOT_X1, yy, 0);   // measured: dots to 552.8
-            if (lab.unit) T(ctx, lab.unit, DOT_X1 - uw, yy, BODY, ctx.fonts.serif, INK);
+            if (lab.left) {
+              // D20 WORD labels ('Position A', 'Advantage'): the real booklet
+              // prints them LEFT at the answer gutter — 'Position A' x0=42.5
+              // (= DOT_X0, wph12-2021-jan p8), 'Advantage' x0=42.4
+              // (wph01-2018-jan p11) — with the dotted row continuing to the
+              // right edge, not the right-anchored 'X =' result-label shape.
+              drawRunsAt(ctx, labLine, DOT_X0, yy, BODY, INK);
+              drawDots(ctx, DOT_X0 + lw + 2.6, DOT_X1, yy, 0);
+            } else {
+              // real result labels END at RIGHT − 60.9 = 449.3 ('Horizontal
+              // distance =' 330.6→449.3, 'Viscosity of liquid =', 'Stiffness =' —
+              // all five sources; the old −70 sat them 9pt too far left)
+              const lx = Math.max(b.x + 16, RIGHT - lw - 60.9);
+              drawRunsAt(ctx, labLine, lx, yy, BODY, INK);
+              const uw = lab.unit ? ctx.fonts.serif.widthOfTextAtSize(lab.unit, BODY) : 0;
+              // label-row dots sit ON the label baseline (36 measured real rows,
+              // all Δ=0.0) — not 2.1pt low like bare answer rows
+              drawDots(ctx, lx + lw + 2.6, lab.unit ? DOT_X1 - uw - 5 : DOT_X1, yy, 0);   // measured: dots to 552.8
+              if (lab.unit) T(ctx, lab.unit, DOT_X1 - uw, yy, BODY, ctx.fonts.serif, INK);
+            }
           } else if (!b.blank) {
             // D14: a drawing part's space is BLANK — the real booklet keeps
             // the paper clean for ruler-and-protractor work (P70968A p18);

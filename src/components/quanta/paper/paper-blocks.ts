@@ -10,7 +10,7 @@
 import type { Run } from "@/lib/paper-text";
 import type { StemTable } from "@/lib/types";
 
-export interface AnsLabel { label: string; unit: string }
+export interface AnsLabel { label: string; unit: string; left?: boolean }
 
 export type HBlock =
   | { kind: "secHead"; title: string; sub: string; h: number }

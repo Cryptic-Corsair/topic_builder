@@ -209,10 +209,10 @@ if (typeof document !== "undefined" && typeof (document as any).fonts?.ready?.th
  *  Both labels are right-anchored at RIGHT−60.9 (the real booklets end every
  *  result label at 449.3), which equals the engine's lx+lw for every label in
  *  the bank (the max(b.x+16,…) branch never wins). */
-function AnswerRows({ labels, extra, padTop, blank }: { labels: Array<{ label: string; unit: string }>; extra: number; padTop: number; blank?: boolean }) {
+function AnswerRows({ labels, extra, padTop, blank }: { labels: Array<{ label: string; unit: string; left?: boolean }>; extra: number; padTop: number; blank?: boolean }) {
   const face = useContext(BodyFaceCtx);
   const total = labels.length + extra;
-  const rows: Array<{ label?: { label: string; unit: string } }> = [];
+  const rows: Array<{ label?: { label: string; unit: string; left?: boolean } }> = [];
   for (let i = 0; i < total; i++) rows.push(i >= extra ? { label: labels[i - extra] } : {});
   const bareDots = Math.floor((DOT_X1 - DOT_X0) / DOT_ADV);
   /* the engine spaces dots with a REAL Tc on the measured glyph advance;
@@ -233,6 +233,37 @@ function AnswerRows({ labels, extra, padTop, blank }: { labels: Array<{ label: s
     <div style={{ paddingTop: `${padTop}pt` }}>
       {rows.map((r, i) => {
         if (r.label) {
+          if (r.label.left) {
+            // D20 WORD labels ('Position A', 'Advantage'): LEFT-anchored at the
+            // answer gutter (DOT_X0), dots from the label end to the right edge
+            // (measured: 'Position A' x0=42.5 wph12-2021-jan p8, 'Advantage'
+            // x0=42.4 wph01-2018-jan p11)
+            const lw = textWidth(
+              r.label.label.replace(/[_^]\{([^{}]*)\}/g, "$1"),
+              serifFontCss(face, BODY),
+            );
+            const dots = Math.floor((DOT_X1 - (DOT_X0 + lw + 2.6)) / DOT_ADV);
+            return (
+              <div key={i} style={{ position: "relative", height: `${ROW}pt` }}>
+                <div
+                  style={{
+                    ...PP_SERIF, position: "absolute", left: 0,
+                    top: `${-baselineZero(BODY)}pt`, fontSize: `${BODY}pt`, lineHeight: 0, whiteSpace: "nowrap",
+                  }}
+                >
+                  <Runs words={tokenizeBold(r.label.label, false)} />
+                </div>
+                <span
+                  style={{
+                    ...dotsStyle, left: `${lw + 2.6}pt`, right: 0,
+                    top: `${-baselineZero(5.4)}pt`,
+                  }}
+                >
+                  {".".repeat(Math.max(0, dots))}
+                </span>
+              </div>
+            );
+          }
           const uw = r.label.unit ? unitWidth(r.label.unit, face) : 0;
           const dots = Math.floor((DOT_X1 - (r.label.unit ? uw + 5 : 0) - (RIGHT - 60.9 + 2.6)) / DOT_ADV);
           return (
