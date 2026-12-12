@@ -131,6 +131,7 @@ function PillSlider({
           <span className="pt-label">{label}</span>
         </div>
         <div className="pt-value-wrap">
+          <span className="pt-value">{disabled ? "—" : value}</span>
           {stepper && (
             <span className="pt-stepper" aria-label={`Adjust ${label.toLowerCase()}`}>
               <button type="button" aria-label={`Decrease ${label.toLowerCase()}`} disabled={disabled || value <= min} onClick={() => stepper(-1)}>−</button>
