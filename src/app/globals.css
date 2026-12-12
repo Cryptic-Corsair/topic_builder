@@ -1531,7 +1531,30 @@ button:focus-visible,
 }
 
 
-
+/* No floating white thumb: use a slim boundary marker on the capsule rail. */
+.pt-thumb,
+.theme-dark .pt-thumb,
+.theme-grad .pt-thumb {
+  display: block !important;
+  width: 3px !important;
+  min-width: 3px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  color: transparent !important;
+  background: color-mix(in srgb, var(--q-ink) 82%, #777) !important;
+  box-shadow: none !important;
+  transform: translate(-50%, -50%) !important;
+}
+.pt-track[data-dragging="1"] .pt-thumb,
+.pt-track:focus-visible .pt-thumb {
+  width: 4px !important;
+  min-width: 4px !important;
+  height: 32px !important;
+  background: var(--q-ink) !important;
+  box-shadow: none !important;
+}
 
  
 /* D25 — compact integrated capsule: the value rides in a slim thumb. */
@@ -1563,11 +1586,4 @@ button:focus-visible,
 .pt-scale {
   padding: 3px 2px 0;
   font-size: 8px;
-}
-@media (max-width: 390px) {
-  .pt-thumb {
-    min-width: 28px !important;
-    height: 16px !important;
-    padding: 0 4px !important;
-  }
 }

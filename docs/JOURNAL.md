@@ -19,8 +19,11 @@ session lacking a local build/browser environment.
 2. **Slider styling** (`src/app/globals.css`): reduced the track to a 22px
    interaction lane with a slim 16px value pill, brought the trough and fill
    together into one capsule, and tightened the spacing between controls.
-   Min/max markings remain below each track. Existing theme variables,
-   reachable-ahead tint, 80-mark notch and reduced-motion behavior remain.
+   Min/max markings remain below each track. Removed the later
+   `!important` boundary-marker override that had collapsed the thumb to a
+   3px bar and made its value transparent; the compact value pill now wins
+   the cascade, including on narrow screens. Theme variables, reachable-ahead
+   tint, 80-mark notch and reduced-motion behavior remain.
 3. **Rail copy** (`src/components/quanta/rail.tsx`): corrected the stale
    comment to reflect the existing Paper source → Paper target order.
 
