@@ -1461,113 +1461,101 @@ button:focus-visible,
 }
 
 
-/* Paper target — substantial, tactile capsule sliders */
+/* S1 — Control-Center Pill: 26px full-height capsule with integrated value. */
 .pt-control-head { margin-bottom: 9px !important; }
-.pt-value { font-size: 23px !important; }
+.pt-control-name { gap: 0 !important; }
+.pt-label {
+  color: var(--q-ink) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: -.015em !important;
+  text-transform: none !important;
+}
+.pt-value-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+}
+.pt-value {
+  color: var(--q-ink) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1 !important;
+}
+.pt-stepper { display: none !important; }
 .pt-slider-stage { padding: 3px 0 2px !important; }
 .pt-track {
-  height: 44px !important;
+  height: 26px !important;
   border-radius: 999px !important;
   background: transparent !important;
   overflow: visible !important;
 }
 .pt-trough {
-  inset: 5px 0 !important;
-  border: 1px solid color-mix(in srgb, var(--q-ink) 10%, transparent) !important;
+  inset: 0 !important;
+  border: 1px solid color-mix(in srgb, var(--q-ink) 11%, transparent) !important;
   border-radius: 999px !important;
   background: color-mix(in srgb, var(--q-ink) 12%, var(--q-panel, #fff)) !important;
   box-shadow: inset 0 1px 3px rgba(0,0,0,.10) !important;
 }
-.pt-ahead { border-radius: inherit !important; opacity: .22 !important; }
+.pt-ahead {
+  border-radius: inherit !important;
+  opacity: .2 !important;
+}
 .pt-fill {
-  top: 5px !important;
-  bottom: 5px !important;
+  top: 0 !important;
+  bottom: 0 !important;
   border-radius: 999px !important;
-  box-shadow: none !important;
-  background: linear-gradient(100deg, color-mix(in srgb, var(--q-ink) 94%, #555), var(--q-ink)) !important;
+  background: linear-gradient(180deg, #fff 0%, #f0f0f0 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 1px 2px rgba(0,0,0,.08) !important;
+  transition: width 100ms ease !important;
 }
 .pt-thumb,
 .theme-dark .pt-thumb,
 .theme-grad .pt-thumb {
   top: 50% !important;
+  left: max(42px, var(--pt-value-position, 0%)) !important;
   display: flex !important;
   align-items: center !important;
-  justify-content: center !important;
+  justify-content: flex-end !important;
   width: auto !important;
-  min-width: 66px !important;
-  height: 36px !important;
-  padding: 0 13px !important;
-  border: 1px solid color-mix(in srgb, var(--q-ink) 10%, transparent) !important;
-  border-radius: 999px !important;
+  min-width: 42px !important;
+  height: 26px !important;
+  padding: 0 9px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   color: #171717 !important;
-  background: linear-gradient(160deg, #fff 0%, #f2f2f2 100%) !important;
-  box-shadow: 0 3px 8px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.98) !important;
+  background: transparent !important;
+  box-shadow: none !important;
   font-family: var(--font-qmono), monospace !important;
-  font-size: 13px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
   font-variant-numeric: tabular-nums !important;
   line-height: 1 !important;
-  transform: translate(-50%, -50%) !important;
-  transition: left 100ms ease, box-shadow 140ms ease !important;
+  white-space: nowrap !important;
+  transform: translate(-100%, -50%) !important;
+  transition: left 100ms ease !important;
 }
-.pt-track[data-dragging="1"] .pt-thumb {
-  box-shadow: 0 4px 11px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.98) !important;
+.pt-track[data-dragging="1"] .pt-thumb,
+.pt-track:focus-visible .pt-thumb {
+  color: #171717 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: translate(-100%, -50%) !important;
 }
 .pt-notch {
-  top: 7px !important;
-  bottom: 7px !important;
-  width: 3px !important;
-  border-radius: 3px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 2px !important;
+  border-radius: 2px !important;
   box-shadow: none !important;
 }
-.pt-scale { padding-top: 2px !important; font-size: 9px !important; }
+.pt-scale { padding: 2px 1px 0 !important; font-size: 9px !important; }
 .pt-control + .pt-control {
-  margin-top: 16px !important;
-  padding-top: 14px !important;
+  margin-top: 14px !important;
+  padding-top: 12px !important;
 }
 @media (max-width: 390px) {
-  .pt-track { height: 42px !important; }
-  .pt-thumb { min-width: 58px !important; height: 34px !important; }
-}
-
-
-
-
- 
-/* D25 — compact integrated capsule: the value rides in a slim thumb. */
-.pt-controls { padding-top: 10px; }
-.pt-control + .pt-control {
-  margin-top: 11px;
-  padding-top: 10px;
-}
-.pt-control-head { margin-bottom: 6px; }
-.pt-slider-stage { padding: 1px 1px 2px; }
-.pt-track { height: 22px; }
-.pt-trough { inset: 3px 0; }
-.pt-fill {
-  top: 3px;
-  bottom: 3px;
-}
-.pt-thumb {
-  min-width: 28px;
-  height: 16px;
-  padding: 0 4px;
-  font-size: 8px;
-  line-height: 1;
-  box-shadow: 0 1px 4px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.95);
-}
-.pt-track[data-dragging="1"] .pt-thumb {
-  transform: translate(-50%, -50%) scale(1.04);
-  box-shadow: 0 2px 6px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.95);
-}
-.pt-scale {
-  padding: 3px 2px 0;
-  font-size: 8px;
-}
-@media (max-width: 390px) {
-  .pt-thumb {
-    min-width: 28px !important;
-    height: 16px !important;
-    padding: 0 4px !important;
-  }
+  .pt-track { height: 26px !important; }
+  .pt-thumb { min-width: 42px !important; height: 26px !important; }
 }
