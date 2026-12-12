@@ -1555,3 +1555,35 @@ button:focus-visible,
   background: var(--q-ink) !important;
   box-shadow: none !important;
 }
+
+ 
+/* D25 — compact integrated capsule: the value rides in a slim thumb. */
+.pt-controls { padding-top: 10px; }
+.pt-control + .pt-control {
+  margin-top: 11px;
+  padding-top: 10px;
+}
+.pt-control-head { margin-bottom: 6px; }
+.pt-slider-stage { padding: 1px 1px 2px; }
+.pt-track { height: 22px; }
+.pt-trough { inset: 3px 0; }
+.pt-fill {
+  top: 3px;
+  bottom: 3px;
+}
+.pt-thumb {
+  min-width: 28px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 8px;
+  line-height: 1;
+  box-shadow: 0 1px 4px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.pt-track[data-dragging="1"] .pt-thumb {
+  transform: translate(-50%, -50%) scale(1.04);
+  box-shadow: 0 2px 6px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.pt-scale {
+  padding: 3px 2px 0;
+  font-size: 8px;
+}

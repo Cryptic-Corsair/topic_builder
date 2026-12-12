@@ -470,10 +470,8 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
             </div>
           </section>
 
-          {/* ── Paper target — FIRST (D22): the paper's size is the opening
-              decision; the filters below choose the material. A linked pair
-              (exactly N questions · M marks), live feasibility from the pool,
-              a marks ribbon, the achievable-papers map and measured presets. */}
+          {/* ── Paper target — SECOND: after choosing the source paper,
+              set the exact question / marks pair before refining the pool. */}
           <PaperTargetSection />
 
           <section className="py-3.5 border-b border-q-line">

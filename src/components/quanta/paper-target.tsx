@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * paper-target.tsx — the Control-Center pill (D24 redesign, balanced).
+ * paper-target.tsx — compact Control-Center capsule sliders.
  *
- * The reference: a tall capsule trough with full-height edge-to-edge
- * internal fill, the value riding ON the thumb, a small caps label
- * top-left, the value top-right — and nothing between the ends but the
- * track itself. Min / max markings only; the prose stays in tooltips.
+ * Each control keeps its label and stepper in a compact header, with the
+ * current value carried by a small pill at the end of the integrated fill.
+ * Only the min / max markings sit below the track. Reachability, pointer
+ * snapping, keyboard stepping and count-commit re-snapping remain unchanged.
  *
  * The feasibility engine is still folded into the track, quietly:
  *   - the marks trough's domain IS the reachable band at the chosen
@@ -131,8 +131,6 @@ function PillSlider({
           <span className="pt-label">{label}</span>
         </div>
         <div className="pt-value-wrap">
-          <span className="pt-value">{disabled ? "—" : value}</span>
-          <span className="pt-unit">{label === "Questions" ? "Q" : "MKS"}</span>
           {stepper && (
             <span className="pt-stepper" aria-label={`Adjust ${label.toLowerCase()}`}>
               <button type="button" aria-label={`Decrease ${label.toLowerCase()}`} disabled={disabled || value <= min} onClick={() => stepper(-1)}>−</button>
@@ -196,7 +194,9 @@ function PillSlider({
           {notchAt !== undefined && notchAt >= min && notchAt <= max && (
             <span aria-hidden className="pt-notch" style={{ left: `${pct(notchAt)}%` }} />
           )}
-          <span aria-hidden className="pt-thumb" style={{ left: `${pct(shown)}%` }} />
+          <span aria-hidden className="pt-thumb" style={{ left: `${pct(shown)}%` }}>
+            {disabled ? "—" : value}
+          </span>
         </div>
       </div>
 

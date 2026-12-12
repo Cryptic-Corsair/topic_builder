@@ -5,6 +5,36 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-13 — D25: compact paper-target capsule sliders
+
+**Commission.** Redesign the Paper target sliders and proceed despite this
+session lacking a local build/browser environment.
+
+**Done.**
+1. **Slider component** (`src/components/quanta/paper-target.tsx`):
+   moved the current number from the separate header into the thumb itself.
+   The header now stays focused on the control label and the +/- stepper.
+   Pointer capture, keyboard arrows/Home/End, reachable-mark snapping and
+   count-commit re-snapping are unchanged.
+2. **Slider styling** (`src/app/globals.css`): reduced the track to a 22px
+   interaction lane with a slim 16px value pill, brought the trough and fill
+   together into one capsule, and tightened the spacing between controls.
+   Min/max markings remain below each track. Existing theme variables,
+   reachable-ahead tint, 80-mark notch and reduced-motion behavior remain.
+3. **Rail copy** (`src/components/quanta/rail.tsx`): corrected the stale
+   comment to reflect the existing Paper source → Paper target order.
+
+**Evidence.** GitHub file contents and branch diff inspected. The slider
+markup, CSS overrides and rail order were checked in source. Local typecheck,
+benchmark gate and rendered-browser inspection were not run in this session
+because no repository shell or browser is available here; no pass is claimed.
+
+**Left open.** Visual verification in light, dark and gradient themes, keyboard
+and pointer interaction checks, `npx tsc --noEmit`, `npm run verify:all`
+and `npm run gate` remain to be run in a local checkout.
+
+---
+
 ## 2026-12-13 — D24b: pill de-smoked (glow/donut removed, ahead per-theme); sources fully re-staged; WPH12 Oct-2019 QP recovered — allowed-RED tightened
 
 **Commission.** "Restart dev server. Then see the site and think about it.
