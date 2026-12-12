@@ -8,16 +8,14 @@ import {
   STRATEGIES,
   SPREADS,
   RAMP_SHAPES,
-  estimateDraft,
   type Strategy,
-  type TargetMode,
 } from "@/lib/assemble";
-import * as SliderPrimitive from "@radix-ui/react-slider";
-import { Shuffle, PanelLeftClose, PanelLeftOpen, UnfoldHorizontal, FoldHorizontal, Layers3, Filter, Target, Wand2, Paintbrush, Hash, Sigma, Minus, Plus } from "lucide-react";
+import { Shuffle, PanelLeftClose, PanelLeftOpen, UnfoldHorizontal, FoldHorizontal, Layers3, Filter, Wand2, Paintbrush } from "lucide-react";
 import { shortSession } from "@/components/quanta/bank";
 import { useBranding, DEFAULT_PAPER_SETTINGS, PAPER_ACCENTS, type PaperSettings, type PaperFontFace, type CoverStyle, type PaperAccent } from "@/lib/branding-store";
 import { useShallow } from "zustand/react/shallow";
 import { lockGuards } from "@/lib/lock";
+import { PaperTargetSection } from "@/components/quanta/paper-target";
 
 const DIFFS: { key: Difficulty; label: string; dot: string }[] = [
   { key: "easy", label: "Easy", dot: "bg-q-green" },
@@ -29,87 +27,6 @@ const TYPES: { key: QType; label: string }[] = [
   { key: "mcq", label: "MCQ" },
   { key: "written", label: "Written" },
 ];
-
-const TARGET_MODES: { key: TargetMode; label: string }[] = [
-  { key: "count", label: "Questions" },
-  { key: "marks", label: "Marks" },
-];
-
-function targetRange(mode: TargetMode): { min: number; max: number; step: number; quick: number[]; unit: string } {
-  switch (mode) {
-    case "count":
-      return { min: 3, max: 30, step: 1, quick: [6, 10, 15, 20], unit: "questions" };
-    case "marks":
-      return { min: 10, max: 120, step: 1, quick: [30, 60, 80, 100], unit: "marks" };
-  }
-}
-
-/** The target's editable value well — a large tactile number with − / +
- *  steppers. Type an exact value (live-committed while inside the mode's
- *  limits, clamped on blur / Enter), tap the steppers, or use ↑ / ↓. */
-function TargetWell({
-  value,
-  min,
-  max,
-  onCommit,
-}: {
-  value: number;
-  min: number;
-  max: number;
-  onCommit: (n: number) => void;
-}) {
-  const [text, setText] = useState(String(value));
-  // an outside change (slider, preset, mode switch) always re-syncs the field
-  // — adjusted during render (React's sanctioned prop-change pattern), not in
-  // an effect, so a new value lands in the field without a cascading render
-  const [syncedValue, setSyncedValue] = useState(value);
-  if (syncedValue !== value) {
-    setSyncedValue(value);
-    setText(String(value));
-  }
-  const clampCommit = () => {
-    const n = parseInt(text, 10);
-    if (Number.isNaN(n)) {
-      setText(String(value));
-      return;
-    }
-    onCommit(Math.max(min, Math.min(max, n)));
-  };
-  const step = (d: number) => onCommit(Math.max(min, Math.min(max, value + d)));
-  const stepper =
-    "grid place-items-center w-8 h-8 rounded-lg border border-q-line bg-q-panel text-q-muted " +
-    "hover:text-q-ink hover:border-q-linestrong active:scale-90 transition-all q-shadow-sm disabled:opacity-30 disabled:pointer-events-none";
-  return (
-    <div className="flex items-center gap-1.5">
-      <button onClick={() => step(-1)} disabled={value <= min} aria-label="Decrease target" className={stepper}>
-        <Minus size={14} />
-      </button>
-      <input
-        value={text}
-        inputMode="numeric"
-        aria-label="Exact target value"
-        onChange={(e) => {
-          const t = e.target.value.replace(/[^0-9]/g, "").slice(0, 4);
-          setText(t);
-          const n = parseInt(t, 10);
-          if (t && Number.isFinite(n) && n >= min && n <= max) onCommit(n);
-        }}
-        onBlur={clampCommit}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-          if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-            e.preventDefault();
-            step(e.key === "ArrowUp" ? 1 : -1);
-          }
-        }}
-        className="h-10 w-[64px] text-center rounded-lg border border-q-line bg-q-panel2/60 text-[17px] font-semibold tabular-nums text-q-ink focus:outline-none focus:border-q-accent/60 focus:bg-q-panel transition-colors q-shadow-sm"
-      />
-      <button onClick={() => step(1)} disabled={value >= max} aria-label="Increase target" className={stepper}>
-        <Plus size={14} />
-      </button>
-    </div>
-  );
-}
 
 /** Exam year of a session label like "January 2020". */
 function sessionYear(label: string): number {
@@ -147,117 +64,6 @@ function SectionHead({
       </div>
       {right}
     </div>
-  );
-}
-
-/** Two-way sliding-pill segmented control — the indicator glides behind the
- *  labels (transform-only, GPU friendly). Used by the paper target modes. */
-function PillSeg2({
-  value,
-  onChange,
-  options,
-}: {
-  value: string;
-  onChange: (v: string) => void;
-  options: { key: string; label: string; icon?: React.ComponentType<{ size?: number | string }> }[];
-}) {
-  const idx = Math.max(0, options.findIndex((o) => o.key === value));
-  return (
-    <div role="group" className="relative grid grid-cols-2 h-[34px] rounded-full border border-q-line bg-q-panel2/70 p-[3px] overflow-hidden">
-      <span
-        aria-hidden
-        className="absolute top-[3px] bottom-[3px] left-[3px] w-[calc(50%-3px)] rounded-full bg-q-panel border border-q-line q-shadow-sm transition-transform duration-200 ease-out"
-        style={{ transform: `translateX(${idx * 100}%)` }}
-      />
-      {options.map((o) => {
-        const on = o.key === value;
-        const Icon = o.icon;
-        return (
-          <button
-            key={o.key}
-            onClick={() => onChange(o.key)}
-            aria-pressed={on}
-            className={
-              "relative z-10 flex items-center justify-center gap-1.5 rounded-full text-[11.5px] font-medium transition-colors duration-200 " +
-              (on ? "text-q-ink" : "text-q-muted hover:text-q-ink")
-            }
-          >
-            {Icon && <Icon size={12} />}
-            {o.label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-/** One estimate stat card — the value pops (keyed remount, transform-only)
- *  whenever the estimate moves: lively feedback that costs a single node. */
-function EstStat({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="rounded-lg border border-q-line bg-q-panel2/50 px-3 py-2.5">
-      <div className="q-tag text-q-faint">{label}</div>
-      <div key={value} className="q-pop mt-1 text-[16px] leading-none font-semibold tabular-nums text-q-ink">
-        {value}
-      </div>
-    </div>
-  );
-}
-
-/** The paper target's premium slider — a deep track with an inset well, a
- *  gradient fill that glows, preset ticks that light up as the fill passes
- *  them, and a thumb that leans into the pointer (hover) and presses down
- *  while dragging. All feedback is transform / box-shadow / color — no JS
- *  per-frame work, nothing to make the drag laggy. */
-function TargetSlider({
-  value,
-  min,
-  max,
-  step,
-  quick,
-  onValueChange,
-}: {
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  quick: number[];
-  onValueChange: (v: number) => void;
-}) {
-  return (
-    <SliderPrimitive.Root
-      value={[value]}
-      min={min}
-      max={max}
-      step={step}
-      onValueChange={(v) => onValueChange(v[0])}
-      aria-label="Paper target"
-      className="relative flex w-full touch-none items-center select-none"
-    >
-      {/* preset ticks — above the track, below the thumb (z 1 < 2) */}
-      {quick.map((n) => {
-        const pct = ((n - min) / (max - min)) * 100;
-        const passed = value >= n;
-        return (
-          <span
-            key={n}
-            aria-hidden
-            className={
-              "absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none transition-[background-color,width,height,box-shadow] duration-200 z-[1] " +
-              (passed ? "w-[5px] h-[5px] bg-q-panel ring-[1.5px] ring-q-accent" : "w-[3px] h-[3px] bg-q-linestrong")
-            }
-            style={{ left: `${pct}%` }}
-          />
-        );
-      })}
-      <SliderPrimitive.Track className="relative grow overflow-hidden rounded-full h-[7px] bg-q-line shadow-[inset_0_1px_2px_rgba(0,0,0,0.07)]">
-        <SliderPrimitive.Range className="absolute h-full rounded-full bg-gradient-to-r from-q-accent to-q-accentstrong shadow-[0_0_12px_var(--q-accent-ring)]" />
-      </SliderPrimitive.Track>
-      <SliderPrimitive.Thumb
-        aria-label="Target value"
-        className="block size-[18px] shrink-0 rounded-full border-[3px] border-q-accent bg-q-panel z-[2] cursor-grab active:cursor-grabbing transition-[transform,box-shadow] duration-150 ease-out shadow-[0_1px_4px_rgba(0,0,0,0.22)] hover:scale-110 hover:shadow-[0_1px_4px_rgba(0,0,0,0.22),0_0_0_4px_var(--q-accent-ring)] active:scale-[1.18] active:shadow-[0_1px_4px_rgba(0,0,0,0.22),0_0_0_6px_var(--q-accent-ring)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-q-accentring"
-      />
-    </SliderPrimitive.Root>
   );
 }
 
@@ -401,10 +207,6 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
     resetFilters,
     strategy,
     setStrategy,
-    targetMode,
-    setTargetMode,
-    targetValue,
-    setTargetValue,
     ramp,
     setRamp,
     spread,
@@ -452,11 +254,6 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
   );
 
   const pool = useMemo(() => questions.filter((q) => matches(q, filters)), [questions, filters]);
-  const est = useMemo(
-    () => estimateDraft(pool, { strategy, targetMode, targetValue, ramp, spread }),
-    [pool, strategy, targetMode, targetValue, ramp, spread],
-  );
-  const range = targetRange(targetMode);
 
   const sessions = useMemo(() => {
     const m = new Map<string, { label: string; n: number }>();
@@ -628,6 +425,12 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
         </div>
 
         <div className="flex-1 px-4">
+          {/* ── Paper target — FIRST (D22): the paper's size is the opening
+              decision; the filters below choose the material. A linked pair
+              (exactly N questions · M marks), live feasibility from the pool,
+              a marks ribbon, the achievable-papers map and measured presets. */}
+          <PaperTargetSection />
+
           <section className="py-3.5 border-b border-q-line">
             <SectionHead icon={Layers3}>Paper source</SectionHead>
             {papers.length > 1 && (
@@ -951,72 +754,6 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                 </button>
               </div>
             </div>
-          </section>
-
-          {/* ── Paper target — a standalone section, deliberately OUTSIDE the
-              compose settings: the paper's size is a first-class decision,
-              not a buried one. Mode pill, tactile value well, the premium
-              slider with preset ticks, quick chips, live estimate. ── */}
-          <section className="py-3.5 border-b border-q-line">
-            <SectionHead icon={Target}>Paper target</SectionHead>
-
-            <PillSeg2
-              value={targetMode}
-              onChange={(v) => setTargetMode(v as TargetMode)}
-              options={TARGET_MODES.map((m) => ({
-                key: m.key,
-                label: m.label,
-                icon: m.key === "count" ? Hash : Sigma,
-              }))}
-            />
-
-            <div className="mt-3 flex items-center justify-between gap-3">
-              <TargetWell value={targetValue} min={range.min} max={range.max} onCommit={setTargetValue} />
-              <span className="q-tag text-q-faint text-right leading-relaxed">
-                {range.unit}
-                <br />
-                exact value
-              </span>
-            </div>
-
-            <div className="mt-4 px-0.5">
-              <TargetSlider
-                value={targetValue}
-                min={range.min}
-                max={range.max}
-                step={range.step}
-                quick={range.quick}
-                onValueChange={setTargetValue}
-              />
-              {/* the limits, visible — the slider's rails are labelled */}
-              <div className="flex justify-between mt-2">
-                <span className="q-tag text-q-faint tabular-nums">{range.min}</span>
-                <span className="q-tag text-q-faint tabular-nums">{range.max}</span>
-              </div>
-              <div className="flex gap-1.5 mt-2">
-                {range.quick.map((n) => {
-                  const on = targetValue === n;
-                  return (
-                    <button
-                      key={n}
-                      onClick={() => setTargetValue(n)}
-                      className={
-                        "flex-1 h-[26px] rounded-full border text-[11px] font-semibold tabular-nums transition-all duration-150 active:scale-90 " +
-                        (on ? "q-on border-transparent q-shadow-sm" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong hover:-translate-y-px")
-                      }
-                    >
-                      {n}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="mt-3 pt-3 border-t border-q-line/70 grid grid-cols-2 gap-2">
-              <EstStat label="Questions" value={est.count} />
-              <EstStat label="Marks" value={est.marks} />
-            </div>
-            <div className="q-tag text-q-faint mt-2 text-center">live estimate from the current pool</div>
           </section>
 
           {/* Compose — the shuffle engine's controls. Collapsed by default:

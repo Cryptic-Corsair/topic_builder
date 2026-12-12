@@ -17,6 +17,7 @@ tags are never moved or deleted.
 | seed | 757 questions seeded, 0 QA fails |
 | `gate:e2e` | **48 checks green**, incl. missing-asset and planned-never-drawn negative controls |
 | `gate:pagebreak` | **33 checks green**, incl. negative controls (D9 openers, D10 part atomicity) |
+| `gate:assemble` | **45 checks green** (added D22: exact-target engine — pair lands exactly, snap honest, locked slots counted, strategy shape preserved) |
 
 Measurement audit state: WPH11 and WPH12 answer spaces are measured,
 leaf-by-leaf audited on 2022/23 (D19), 2024/25 (D18) and 2019–2021 (D20);

@@ -224,6 +224,23 @@ body {
 }
 .q-tag { letter-spacing: 0.025em; }
 
+/* snap chip — a one-tap "build this nearest achievable total" affordance
+   (paper target, D22): mono, tabular, quiet until pressed */
+.snap-chip {
+  font-family: var(--font-qmono), monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  border: 1px solid var(--q-amber-line);
+  background: var(--q-amber-soft);
+  color: var(--q-amber);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.snap-chip:hover { transform: translateY(-1px); }
+.snap-chip:active { transform: scale(0.92); }
+
 /* elevation helpers */
 .q-shadow-sm {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 8px -2px rgba(0, 0, 0, 0.07);

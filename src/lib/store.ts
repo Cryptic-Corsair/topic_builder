@@ -5,11 +5,11 @@ import type { Filters, Question, Slot, Difficulty, QType } from "@/lib/types";
 import { subtopicsOfTopic } from "@/lib/paper-meta";
 import {
   assembleDraft,
-  estimateDraft,
   sectionOrder,
+  snapForPool,
   type BuildSpec,
   type Strategy,
-  type TargetMode,
+  type PaperTarget,
   type RampShape,
   type Spread,
 } from "@/lib/assemble";
@@ -19,7 +19,7 @@ import {
  *  topics appear automatically. */
 export { TOPIC_ORDER } from "@/lib/paper-meta";
 
-const DEFAULT_COUNT = 12;
+const DEFAULT_TARGET: PaperTarget = { count: 12, marks: 48 };
 
 export function matches(q: Question, f: Filters): boolean {
   if (f.topics.length && !f.topics.includes(q.topic)) return false;
@@ -68,15 +68,17 @@ interface QuantaState {
   drafting: boolean;
   /** S3 builder state */
   strategy: Strategy;
-  targetMode: TargetMode;
-  targetValue: number; // count | marks, per targetMode
+  /** The paper's size: exactly `count` questions · `marks` marks (D22 —
+   *  the pair replaces the old either/or target). The engine snaps to the
+   *  nearest achievable pair at build time; the rail shows the snap live. */
+  target: PaperTarget;
   ramp: RampShape;
   spread: Spread;
   load: () => Promise<void>;
   setPaper: (code: string) => Promise<void>;
   setStrategy: (s: Strategy) => void;
-  setTargetMode: (m: TargetMode) => void;
-  setTargetValue: (v: number) => void;
+  /** Raw commit — the UI (paper-target section) validates/snaps for display. */
+  setTarget: (t: PaperTarget) => void;
   setRamp: (r: RampShape) => void;
   setSpread: (s: Spread) => void;
   toggleTopic: (t: string) => void;
@@ -123,17 +125,10 @@ interface QuantaState {
 function specOf(s: QuantaState): BuildSpec {
   return {
     strategy: s.strategy,
-    targetMode: s.targetMode,
-    targetValue: s.targetValue,
+    target: s.target,
     ramp: s.ramp,
     spread: s.spread,
   };
-}
-
-/** Live estimate for the current pool + spec (marks/time target display). */
-function estimateOf(state: QuantaState): { count: number; marks: number; minutes: number } {
-  const pool = state.questions.filter((q) => matches(q, state.filters));
-  return estimateDraft(pool, specOf(state));
 }
 
 /** Place the assembled picks around locked slots; slot count follows the target. */
@@ -254,7 +249,6 @@ export const useQuanta = create<QuantaState>((set, get) => {
     papers: [],
     yearFrom: null,
     yearTo: null,
-    count: DEFAULT_COUNT,
   },
   slots: [],
   drafting: false,
@@ -262,8 +256,7 @@ export const useQuanta = create<QuantaState>((set, get) => {
   future: [],
 
   strategy: "coverage",
-  targetMode: "count",
-  targetValue: DEFAULT_COUNT,
+  target: { ...DEFAULT_TARGET },
   ramp: "steady",
   spread: "balanced",
 
@@ -349,23 +342,8 @@ export const useQuanta = create<QuantaState>((set, get) => {
     // until the user presses "Shuffle & build".
     get().redraftUnlocked();
   },
-  setTargetMode: (m) => {
-    const { targetMode, targetValue, filters } = get();
-    if (m === targetMode) return;
-    // carry the current estimate across so the target stays in the same ballpark
-    const est = estimateOf(get());
-    let value = targetValue;
-    if (m === "count") value = Math.max(3, Math.min(30, est.count || targetValue));
-    if (m === "marks") value = Math.max(10, Math.min(120, est.marks || targetValue));
-    set({ targetMode: m, targetValue: value, filters: { ...filters, count: m === "count" ? value : filters.count } });
-    get().redraftUnlocked();
-  },
-  setTargetValue: (v) => {
-    const { targetMode, filters } = get();
-    set({
-      targetValue: v,
-      filters: targetMode === "count" ? { ...filters, count: v } : filters,
-    });
+  setTarget: (t) => {
+    set({ target: { count: Math.max(0, t.count), marks: Math.max(0, t.marks) } });
     get().redraftUnlocked();
   },
   setRamp: (r) => {
@@ -450,27 +428,26 @@ export const useQuanta = create<QuantaState>((set, get) => {
         papers: f.papers,
         yearFrom: null,
         yearTo: null,
-        count: f.count,
       },
     });
   },
 
   shuffle: () => {
-    const { filters, questions, strategy, targetMode, targetValue, ramp, spread } = get();
+    const { filters, questions, strategy, target, ramp, spread } = get();
     const pool = questions.filter((q) => matches(q, filters));
-    const picks = assembleDraft(pool, { strategy, targetMode, targetValue, ramp, spread }, []);
+    const picks = assembleDraft(pool, { strategy, target, ramp, spread }, []);
     commitSlots(picks.map((qid) => ({ qid, locked: false })));
     set({ drafting: false });
   },
 
   redraftUnlocked: () => {
-    const { filters, questions, slots, strategy, targetMode, targetValue, ramp, spread } = get();
+    const { filters, questions, slots, strategy, target, ramp, spread } = get();
     // An empty draft stays empty — filters narrow the bank but never build a
     // paper on their own; the user builds explicitly via Shuffle & build.
     if (!slots.some((s) => s.qid)) return;
     const pool = questions.filter((q) => matches(q, filters));
     const lockedQids = slots.filter((s) => s.locked && s.qid).map((s) => s.qid as string);
-    const picks = assembleDraft(pool, { strategy, targetMode, targetValue, ramp, spread }, lockedQids);
+    const picks = assembleDraft(pool, { strategy, target, ramp, spread }, lockedQids);
     commitSlots(placeAroundLocked(picks, slots, lockedQids));
   },
 
@@ -556,4 +533,4 @@ export function poolStats(questions: Question[], f: Filters) {
   return { pool, topics };
 }
 
-export { assembleDraft, estimateDraft, sectionOrder };
+export { assembleDraft, snapForPool, sectionOrder };

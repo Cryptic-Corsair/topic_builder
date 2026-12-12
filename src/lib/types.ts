@@ -174,7 +174,6 @@ export interface Filters {
    *  pool on its own, independent of the session checkboxes. */
   yearFrom: number | null;
   yearTo: number | null;
-  count: number;
 }
 
 export interface Slot {

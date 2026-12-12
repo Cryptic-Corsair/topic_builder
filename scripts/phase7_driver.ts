@@ -25,10 +25,11 @@ import {
   assembleDraft,
   paperNumbering,
   seededRng,
+  snapForPool,
   totalMarks,
   type BuildSpec,
+  type PaperTarget,
   type Strategy,
-  type TargetMode,
   type Spread,
   type RampShape,
 } from "../src/lib/assemble";
@@ -287,31 +288,34 @@ function main() {
   const runs: RunMeta[] = [];
 
   // ---- runs 1-8: stratified randomization over the builder space ------------
-  // every strategy twice, every target mode ≥2, every spread ≥2, ramps spread
-  // across the progressive runs; pools full-bank except three topic-subset
-  // runs; one run carries the real-booklet shape (80 marks / 90 min).
+  // every strategy twice, paired targets spanning count-led and marks-led
+  // shapes, every spread ≥2, ramps spread across the progressive runs;
+  // pools full-bank except three topic-subset runs; one run carries the
+  // real-booklet shape (19 Q · 80 marks / 90 min).
   const strategies = shuffled<Strategy>(["quick", "chapter", "coverage", "progressive", "quick", "chapter", "coverage", "progressive"]);
-  const targetModes = shuffled<TargetMode>(["count", "marks", "count", "marks", "count", "marks", "count", "marks"]);
+  const markLed = shuffled([true, false, true, false, true, false, true, false]);
   const spreads = shuffled<Spread>(["balanced", "hardest-first", "recent-first", "balanced", "hardest-first", "recent-first", "balanced", "hardest-first"]);
   const ramps = shuffled<RampShape>(["steady", "late-surge", "quick-climb"]);
   const subsetRuns = new Set(shuffled([1, 2, 3, 4, 5, 6, 7, 8]).slice(0, 3));
-  const BOOKLET_SHAPE_RUN = 5; // the stratified real-booklet run (marks = 80)
+  const BOOKLET_SHAPE_RUN = 5; // the stratified real-booklet run (19 Q · 80 marks)
 
   let rampIdx = 0;
   for (let i = 0; i < 8; i++) {
     const run = i + 1;
     const strategy = strategies[i];
-    const targetMode = targetModes[i];
     const spread = spreads[i];
     const ramp = strategy === "progressive" ? ramps[rampIdx++ % ramps.length] : "steady";
-    let targetValue: number;
+    let target: PaperTarget;
     if (run === BOOKLET_SHAPE_RUN) {
-      targetValue = 80; // the real WPH11 booklet: 80 marks ≈ 90 minutes
-    } else if (targetMode === "count") {
-      targetValue = randInt(10, 22);
+      target = { count: 19, marks: 80 }; // the real WPH11 booklet: 80 marks ≈ 90 minutes
+    } else if (markLed[i]) {
+      const marks = randInt(30, 76);
+      target = { count: Math.max(3, Math.round(marks / 4.2)), marks };
     } else {
-      targetValue = randInt(30, 76);
+      const count = randInt(10, 22);
+      target = { count, marks: Math.round(count * (3.4 + master() * 1.4)) };
     }
+    target = snapForPool(bank, target.count, target.marks);
 
     let pool = bank;
     let poolKind = "full bank";
@@ -322,16 +326,16 @@ function main() {
       pool = bank.filter((q) => poolTopics.includes(q.topic));
       poolKind = `topic subset (${size} topics)`;
     }
-    const spec: BuildSpec = { strategy, targetMode, targetValue, ramp, spread };
+    const spec: BuildSpec = { strategy, target, ramp, spread };
     const seed = randInt(1, 1_000_000);
-    runs.push(makeRun(run, `R${run} ${strategy}/${targetMode}=${targetValue}/${spread}${strategy === "progressive" ? "/" + ramp : ""}`,
+    runs.push(makeRun(run, `R${run} ${strategy}/${target.count}Q·${target.marks}M/${spread}${strategy === "progressive" ? "/" + ramp : ""}`,
       pool.map((q) => normalize(q.sessionKey, q as any)), poolKind, poolTopics, spec, seed));
   }
 
   // ---- run 9: written-only pool (Section A absent) --------------------------
   {
     const pool = bank.filter((q) => q.type !== "mcq");
-    const spec: BuildSpec = { strategy: "quick", targetMode: "marks", targetValue: 60, ramp: "steady", spread: "hardest-first" };
+    const spec: BuildSpec = { strategy: "quick", target: { count: 15, marks: 60 }, ramp: "steady", spread: "hardest-first" };
     runs.push(makeRun(9, "R9 edge: written-only pool, no Section A",
       pool.map((q) => normalize(q.sessionKey, q as any)), "type filter: written only", [...topics], spec, randInt(1, 1_000_000)));
   }
@@ -339,7 +343,7 @@ function main() {
   // ---- run 10: MCQ-only pool (Section B absent) ------------------------------
   {
     const pool = bank.filter((q) => q.type === "mcq");
-    const spec: BuildSpec = { strategy: "progressive", targetMode: "count", targetValue: 30, ramp: "quick-climb", spread: "balanced" };
+    const spec: BuildSpec = { strategy: "progressive", target: { count: 30, marks: 30 }, ramp: "quick-climb", spread: "balanced" };
     runs.push(makeRun(10, "R10 edge: MCQ-only pool, no Section B",
       pool.map((q) => normalize(q.sessionKey, q as any)), "type filter: MCQ only", [...topics], spec, randInt(1, 1_000_000)));
   }

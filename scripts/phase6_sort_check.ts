@@ -13,8 +13,7 @@ async function main() {
   const rank: Record<string, number> = { easy: 0, medium: 1, hard: 2 };
   const spec = {
     strategy: "quick" as Strategy,
-    targetMode: "marks" as const,
-    targetValue: 50,
+    target: { count: 12, marks: 50 },
     ramp: "steady" as const,
     spread: "hardest-first" as Spread,
   };

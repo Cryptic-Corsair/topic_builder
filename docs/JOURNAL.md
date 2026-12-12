@@ -5,6 +5,78 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-12 — D22: the paper target rebuilt — an exact (questions, marks) pair with live feasibility; target first in the rail; assemble gate joins the benchmark
+
+**Commission.** "We need to bring the paper target at the start of left sidebar
+and rebuild it completely… what if I want 14 questions and 57 marks? We can't
+do it right now… can't just expect 100 marks from 4 questions… extremely smart
+solution and smart ui ux that looks cool as well." — the old either/or target
+(Questions OR Marks, one slider) became a linked pair, feasibility-driven from
+the live pool, first section in the rail.
+
+**Done.**
+1. **Engine** (`src/lib/assemble.ts`): `BuildSpec.target` is now a
+   `PaperTarget { count, marks }` pair. Feasibility = bounded knapsack over
+   the pool's marks (`reachability` bitsets, one row per question count);
+   selection = suffix-DP greedy that takes a candidate iff the strictly-later
+   candidates can complete the pair — the lexicographically best exact subset
+   the strategy's preference admits. Infeasible wishes snap to the nearest
+   achievable pair (`snapTarget`); locked slots subtract their count+marks
+   from the target before solving. Strategies now pace marks toward the pair's
+   per-question average (within-topic ordering) so their shape survives
+   exactness; progressive's presentation re-sorts each section by difficulty
+   (the ramp is the order again); `reachability` caps at the pool total (a
+   wild marks wish can no longer allocate a 42M-word DP).
+2. **UI** (`src/components/quanta/paper-target.tsx`, rendered FIRST in the
+   rail): linked steppers (the marks stepper steps only onto achievable
+   totals — `nextReachable`), derived stats (cover-convention Time / Marks-per-Q
+   / Pool), an honest fit line with snap chips, the marks ribbon (reachable
+   bands per question count, dashed-hollow thumb when the aim can't land),
+   the **achievable-papers constellation** (canvas dot-cloud of every (Q, M)
+   the pool can make, click to aim, real-paper star at the measured session
+   shape), and presets measured live from the pool's sessions (Full 19·80,
+   Half 10·40, Quiz 6·26, Drill 4·17 — snapped). The old mode pill, slider and
+   quick chips are gone; rail dead helpers removed; store `filters.count`
+   (vestigial) deleted.
+3. **Probe** (`scripts/phase6_assemble_probe.ts`, 11 layers, 45 checks):
+   feasibility primitives, the commission's 14·57 pair exact × 20 seeds × 4
+   strategies, the 4·100 snap, locked-slot subtraction (5 locked + 7 picked =
+   12 Q · 48 M), spread/ramp/coverage/chapter semantics under exactness,
+   estimates, edges (count beyond pool, wild marks honour the count, empty,
+   fully reserved, zero-target), numbering, determinism. phase6_sort_check +
+   phase7_driver migrated to the pair spec (phase7 runs: "15q 60m", "30q 30m"
+   exact).
+4. **Gate**: `gate:assemble` joined the benchmark chain (7 steps now);
+   ONBOARDING §4, GUARDRAILS §2 and BENCHMARK.md updated with what it
+   protects. This gate-chain change is recorded here and in DECISIONS D22 per
+   GUARDRAILS §2 (commissioned with the feature — flagged to the owner in the
+   delivery message).
+5. Verified visually with agent-browser + VLM (screenshots
+   /tmp/render/target-0{1..9}*.png): default 12·48 exact; typed 14·57 → green
+   "Exactly 14 questions · 57 marks"; typed 4·100 → amber "builds 4·65" +
+   nearest chip + hollow ribbon thumb + aim crosshair on the map; preset click
+   → 19·80; map click → snapped (24, 323); ribbon drag → snapped 205; built
+   draft shows exactly "24 questions · 205 marks"; narrow and wide rail both
+   clean; zero console/page errors. The Time stat now uses the cover's
+   TIME-card convention (nearest 5 min) so the rail and the printed paper
+   agree.
+
+**Evidence.** `npm run gate` — 7/7 green (tsc 0 app errors, doctor RED =
+exactly the 2 documented unobtainable QPs, golden 757/757 byte-identical,
+seed 757, e2e 48, pagebreak 33, assemble 45/45). Sandbox recycled mid-session
+a THIRD time (INC-002 pattern): the gate correctly refused (33 REDs beyond
+the documented set), sources re-staged by the canonical sweep (31/33 found
++ the 2 documented unobtainables), gate re-ran green — the exact-set doctor
+guardrail earned its keep in the same session it was declared.
+
+**Left open.** The map's hover tooltip (dot → exact pair readout) is not
+built — click-to-aim covers the need. Marks-ribbon keyboard stepping exists
+(arrows) but the ribbon is not focus-visible styled. The WPH01 pool's real
+median session is 18·80 — its presets derive correctly, but nobody has
+looked at the WPH01 target UI in a browser yet.
+
+---
+
 ## 2026-12-12 — D21: benchmark/v1 declared + strict guardrails (gate script, pre-push hook, server-side protection, operator rules)
 
 **Commission.** "Push code… This is our best version of site. Put this as our

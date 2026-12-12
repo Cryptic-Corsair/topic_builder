@@ -829,3 +829,38 @@ the real booklets page-for-page.
 unrebuildable without its withdrawn QP source). The WPH12 measurement now
 covers every session with an obtainable source; the D17 doctor-red state on
 the two 2019-oct QPs is unchanged.
+
+---
+
+## D22 — the paper target is an exact (questions, marks) pair; the UI may never offer what the engine can't build; gate:assemble joins the benchmark (2026-12-12)
+
+**The rule.** A paper target is a PAIR — exactly N questions summing to
+exactly M marks. Feasibility is subset-sum-with-cardinality over the live
+pool (bitsets, one row per count). The UI computes the same math the engine
+uses, so an impossible combination is never silently accepted: either the
+control refuses to land on it (steppers step onto achievable totals only)
+or the fit line says what will happen ("100 M isn't reachable at 4 Q —
+nearest: 65") and the build snaps to the nearest achievable pair. Locked
+slots count toward the pair. Wild wishes honour the question count and snap
+the marks, never the reverse.
+
+**Why.** The old either/or target (count OR marks) lied in both directions:
+a marks target could silently change the question count, and a count
+target let marks land anywhere. Real IAL papers are exactly 80 marks
+(every one of the 41 sessions — MCQs 1 mark each, written 2–18), so a
+builder that can't hit a pair exactly can't reproduce a real paper's
+shape, let alone a bespoke "14 Q · 57 M" one.
+
+**The gate.** `gate:assemble` (scripts/phase6_assemble_probe.ts, 45 checks)
+is part of `npm run gate` since D22: exactness when achievable, honest
+snapping when not, locked-slot subtraction, strategy shape under exactness
+(spread/ramp/coverage/chapter), estimate honesty, edges, determinism.
+Adding a gate step is a guardrail-contract change — recorded here per
+GUARDRAILS §2, commissioned together with the engine it gates.
+
+**The incident that proved the contract.** Mid-delivery the sandbox recycled
+(INC-002, third occurrence): the doctor showed 33 missing-source REDs and
+`npm run gate` REFUSED at step 2 — the exact-set guardrail did exactly what
+it was declared to do earlier the same day. Sources were re-staged by the
+canonical sweep (sha256-equality, 31/33 + the two documented unobtainables)
+and the gate re-ran green. No tolerance was widened at any point.

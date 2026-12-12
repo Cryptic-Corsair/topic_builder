@@ -33,8 +33,8 @@ npm run gate          # == bash scripts/gate_benchmark.sh
 ```
 
 Chain (per `pipeline/ONBOARDING.md` §4): **tsc → doctor → golden → seed →
-e2e → pagebreak**. What each protects is documented in ONBOARDING §4; the gate
-prints one line per step. Notes:
+e2e → pagebreak → assemble**. What each protects is documented in ONBOARDING §4;
+the gate prints one line per step. Notes:
 
 - The full `bank:build` is **not** in the benchmark gate by design: a full
   rebuild needs every source PDF on disk, and the two Oct-2019 QPs are
@@ -44,6 +44,9 @@ prints one line per step. Notes:
   staged by the `fetch_sources_*.py` sweeps (sha256-equality acceptance).
 - The gate re-arms the pre-push hook on every run
   (`git config core.hooksPath scripts/githooks`).
+- `gate:assemble` was added in D22 with the exact-target engine and is part
+  of the push contract since — this addition (and any future gate change)
+  is recorded in a JOURNAL/DECISIONS entry, per §2's rule.
 - The gate script is enforcement, not preferences. **Changing it requires
   human sign-off and a JOURNAL/DECISIONS entry.** Never weaken, comment out,
   or add tolerance to a gate (AGENTS.md §2).
