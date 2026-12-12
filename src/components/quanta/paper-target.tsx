@@ -3,8 +3,8 @@
 /**
  * paper-target.tsx — compact Control-Center capsule sliders.
  *
- * Each control keeps its label and stepper in a compact header, with the
- * current value carried by a small pill at the end of the integrated fill.
+ * Each control keeps its label and current value in a compact header, with
+ * the value repeated as text at the end of the integrated full-height fill.
  * Only the min / max markings sit below the track. Reachability, pointer
  * snapping, keyboard stepping and count-commit re-snapping remain unchanged.
  *
@@ -195,7 +195,7 @@ function PillSlider({
           {notchAt !== undefined && notchAt >= min && notchAt <= max && (
             <span aria-hidden className="pt-notch" style={{ left: `${pct(notchAt)}%` }} />
           )}
-          <span aria-hidden className="pt-thumb" style={{ left: `${pct(shown)}%` }}>
+          <span aria-hidden className="pt-thumb" style={{ left: `max(42px, ${pct(shown)}%)` }}>
             {disabled ? "—" : value}
           </span>
         </div>
