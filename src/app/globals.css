@@ -899,11 +899,12 @@ button:focus-visible,
   bottom: 0;
   border-radius: 999px;
   background: var(--q-accent);
-  opacity: 0.22;
+  opacity: 0.15;
 }
 
 /* the measured real-paper line — a hairline, never a label */
 .pt-notch {
+  z-index: 1;
   position: absolute;
   top: 0;
   bottom: 0;

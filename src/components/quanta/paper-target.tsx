@@ -197,13 +197,14 @@ function PillSlider({
               style={{ left: `${pct(r.a)}%`, width: `${pct(r.b) - pct(r.a)}%` }}
             />
           ))}
-          {/* the measured real-paper line */}
-          {notchAt !== undefined && notchAt >= min && notchAt <= max && (
-            <span className="pt-notch" style={{ left: `${pct(notchAt)}%` }} />
-          )}
         </span>
         {/* full-height internal fill, edge to the thumb */}
         <span aria-hidden className="pt-fill" style={{ width: `${pct(shown)}%` }} />
+        {/* the measured real-paper line — painted ABOVE the fill so the
+            80-mark reference survives the fill passing over it */}
+        {notchAt !== undefined && notchAt >= min && notchAt <= max && (
+          <span aria-hidden className="pt-notch" style={{ left: `${pct(notchAt)}%` }} />
+        )}
         {/* the thumb carries the value */}
         <span aria-hidden className="pt-thumb" style={{ left: `${pct(shown)}%` }}>
           {shown}

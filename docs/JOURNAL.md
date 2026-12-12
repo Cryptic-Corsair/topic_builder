@@ -5,6 +5,58 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-13 — D24: the pill rebalanced to the S1 reference — tall capsule trough, value on the thumb, min/max markings only
+
+**Commission.** "no you went too extreme. Redesign again. See the image. Don't
+get rid of ALL text. Balance it. Show only max and min markings. Please see
+the current paper target controls with your own eyes and then fix them." The
+attached spec card ("S1 · Control-Center Pill") defines the shape: a tall
+26px capsule trough with a full-height edge-to-edge internal fill and the
+value riding on the thumb.
+
+**Done.**
+1. **Component** (`paper-target.tsx`, D24 rewrite): each row is now label
+   ("QUESTIONS" / "MARKS", small caps mono) top-left + value top-right
+   (with the single status dot on the marks row), then the capsule slider,
+   then min / max numerals under the ends — the ONLY markings (the D23 tick
+   ruler and all its labels are gone; the drag bubble is gone too, the thumb
+   itself carries the value). The trough is 26px; the fill runs full-height
+   from the left cap to the thumb (`pt-fill`, accent gradient); reachable
+   totals ahead of the thumb glow faintly inside the trough (`pt-ahead`,
+   0.15) — feasibility stays visible without any text; the amber real-paper
+   hairline (80 marks) is painted ABOVE the fill (z-index 1) so the
+   reference survives the fill passing over it. Keyboard (arrows/Home/End),
+   pointer capture, snapping (`nearestMarks` on drag, `nextReachable` on
+   arrows) and the count-commit re-snap (`snapTarget`) are unchanged from
+   D23 — the engine surface did not move.
+2. **CSS**: the `.pt-*` block replaced wholesale (tall trough, fill,
+   ahead glow, notch, value-thumb 30px glass pill, `.pt-ends` numerals);
+   themes keep their `--pt-*` variable sets (white / navy / leather glass).
+3. **Incident (the user's broken screenshot)**: the phone showed old D23
+   CSS against D24 markup — a stale `next-server` survived the session
+   wedge on port 3000 and kept serving pre-rewrite chunks, so ends
+   collapsed into "140"/"12177" and thumbs rendered as bare dots spilling
+   their text. Fixed by killing the stale server (pids 4592/4593/4606),
+   `rm -rf .next`, cold rebuild; the checkpoint commit `9785bc4` had
+   preserved all D24 work through the wedge.
+4. **Verified with own eyes** (agent-browser): 1280px viewport (the user's
+   phone renders the desktop rail), 1440px, and a full drag test — drag to
+   the right end → thumb 177, fill full, head value + dot follow live;
+   notch visible above the fill at 80; three themes screenshotted (light /
+   dark / grad all correct); `pt-ahead` softened 0.22 → 0.15 after seeing
+   it read muddy in daylight.
+
+**Evidence.** `npm run gate` — 7/7 green (tsc 0 app errors, doctor RED =
+exactly the 2 documented unobtainable QPs, golden 757/757 byte-identical,
+seed 757, e2e 48, pagebreak 33, assemble 45/45).
+
+**Left open.** Push still needs a fresh PAT in-env (D21/D23 commits and
+this one are local). The mobile layout (below the 1024px breakpoint) hides
+the rail entirely — the pill is only reachable in the desktop rail, which
+is where the user runs it.
+
+---
+
 ## 2026-12-13 — D23: the paper target distilled to a Control-Center pill — two liquid-glass sliders, feasibility folded into the tracks, all prose removed
 
 **Commission.** "I can't preview. Restart dev server. After that, refine the
