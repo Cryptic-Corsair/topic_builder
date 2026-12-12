@@ -325,8 +325,6 @@ export function PaperTargetSection() {
           ariaLabel={`Total marks at ${target.count} questions — only reachable totals can be picked`}
           disabled={empty || !rowHas}
           glowAhead={rowRuns}
-          notchAt={80}
-          dot={dot}
           onChange={setMarks}
           snapTo={marksSnap}
           stepFrom={marksStep}
