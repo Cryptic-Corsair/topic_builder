@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# ============================================================================
+# PRE-PUSH GUARDRAIL — armed via core.hooksPath = scripts/githooks.
+# Policy: GUARDRAILS.md. Enforces, in order:
+#   1. no deletion of any branch or tag on origin
+#   2. tags are immutable (an existing tag may only be pushed as a no-op)
+#   3. branch updates must be fast-forward (no force-push, no history rewrite)
+#   4. the full benchmark gate must be green on the exact state being pushed
+# Bypassing this hook (--no-verify) is forbidden by GUARDRAILS.md §operator.
+# ============================================================================
+set -u
+cd "$(dirname "$0")/.." || exit 1
+ZERO=0000000000000000000000000000000000000000
+REJECT() { echo "PUSH REJECTED — $*" >&2; exit 1; }
+
+SEEN=0
+while read -r lref lsha rref rsha; do
+  [ -n "${rref:-}" ] || continue
+  SEEN=1
+  # 1. deletions
+  if [ "$lsha" = "$ZERO" ]; then
+    REJECT "deletion of ${rref} is forbidden (GUARDRAILS.md: nothing on origin is ever deleted)"
+  fi
+  case "$rref" in
+    refs/tags/*)
+      # 2. tag immutability
+      if [ "$rsha" != "$ZERO" ] && [ "$lsha" != "$rsha" ]; then
+        REJECT "tag ${rref} exists on origin and is immutable — never move or recreate a tag; cut a new one"
+      fi
+      ;;
+    refs/heads/*)
+      # 3. fast-forward only
+      if [ "$rsha" != "$ZERO" ] && ! git merge-base --is-ancestor "$rsha" "$lsha" >/dev/null 2>&1; then
+        REJECT "update of ${rref} is not fast-forward — force-push / history rewrite is forbidden (GUARDRAILS.md)"
+      fi
+      ;;
+  esac
+done
+
+[ "$SEEN" -eq 1 ] || exit 0
+
+echo "PUSH GUARDRAIL — benchmark gate before push (npm run gate)..."
+npm run --silent gate || REJECT "benchmark gate is not green — fix the failure, do not bypass"
+echo "PUSH GUARDRAIL — gate green, push allowed."
+exit 0

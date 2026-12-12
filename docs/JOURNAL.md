@@ -5,6 +5,51 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-12 — D21: benchmark/v1 declared + strict guardrails (gate script, pre-push hook, server-side protection, operator rules)
+
+**Commission.** "Push code… This is our best version of site. Put this as our
+benchmark. Set up strict guardrails. You need guardrails for you yourself as
+well (especially" — push the D20 state to origin, declare it the benchmark,
+and write the protection contract in three layers.
+
+**Done.**
+1. Full gate suite measured on `dc938a2` before any artifact was written:
+   tsc 0 app errors (7 skills/ noise), doctor RED on exactly the 2 documented
+   unobtainable QPs (D17), golden 757/757 byte-identical, seed 757 (0 QA
+   fails), gate:e2e 48 green, gate:pagebreak 33 green. Sources re-staged by
+   the canonical sweep after the recycle (INC-002 pattern); the two 2019-oct
+   QPs remain unobtainable — never substituted (D17).
+2. `scripts/gate_benchmark.sh` (`npm run gate`): one strict command —
+   tsc (app errors only) → doctor with EXACT-set RED equality (any new
+   RED/WARN fails) → golden → seed → e2e → pagebreak. The full `bank:build`
+   is deliberately not in the gate (needs all sources; the corpus invariant
+   on a recycled workspace is golden byte-identity).
+3. `scripts/githooks/pre-push` (armed via `core.hooksPath=scripts/githooks`,
+   re-armed by every gate run): rejects deletion of anything on origin, tag
+   moves (immutable tags), non-fast-forward branch updates, and pushes whose
+   gate is not green.
+4. `GUARDRAILS.md` — the three-layer protection contract (gate / hook /
+   server-side), documented-RED policy, branch+tag policy (backup/* branches
+   are frozen incident evidence), secrets discipline, and §operator rules
+   binding AI agents (no force-push/rewrite/--no-verify/tag deletion, no gate
+   weakening, sha256-equality sources, scope discipline, journal mandate,
+   stop-and-surface escalation).
+5. `BENCHMARK.md` — the measured baseline table (757 questions, 41 sessions,
+   48 e2e, 33 pagebreak) and the next-benchmark procedure (new tag + release).
+6. AGENTS.md §9 points every agent at GUARDRAILS.md as binding.
+7. Push: `main` fast-forward `40b82de` → benchmark state; annotated tag
+   `benchmark/v1` on the guardrail commit; GitHub branch protection on `main`
+   (no force-push, no deletion, linear history) + tag ruleset for
+   `benchmark/*` + Release, applied via the API.
+
+**Left open.** Rotate the PAT used for this push (pasted in chat = assumed
+exposed). CI (GitHub Actions) deliberately not added: without a lockfile the
+runner's npm install could drift from the local accepted tree — the pre-push
+hook + server-side protection are the enforcement for now; reconsider CI when
+package-lock.json lands.
+
+---
+
 ## 2026-12-12 — D20: Unit 2 2019-2021 audited leaf-by-leaf (157 leaves, 0 mismatches); LEFT-anchored word labels + the 2019 shifted-font decode in the counter
 
 **Commission.** "Now do for 2019 , 2020 , 2021 unit 2 papers." — completes

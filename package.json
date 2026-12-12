@@ -18,6 +18,7 @@
     "db:seed": "tsx scripts/seed.ts",
     "gate:e2e": "tsx scripts/gate_e2e.ts",
     "gate:pagebreak": "tsx scripts/verify_page_breaks.ts",
+    "gate": "bash scripts/gate_benchmark.sh",
     "verify:all": "python3 pipeline/engine/doctor.py && python3 pipeline/engine/build.py && python3 -m pipeline.engine.test_golden && tsx scripts/seed.ts && tsx scripts/gate_e2e.ts && tsx scripts/verify_page_breaks.ts"
   },
   "dependencies": {

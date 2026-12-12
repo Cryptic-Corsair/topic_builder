@@ -100,4 +100,18 @@
 | Live preview renderer | `src/components/quanta/paper/` |
 | E2E gate | `scripts/gate_e2e.ts` (`--only=` for scoped runs) |
 | Measurement toolkit | `scripts/measure_real.py`, `scripts/inspect_real_layout.py`, `scripts/prop_diff*.py` |
+| Benchmark gate (pre-push) | `scripts/gate_benchmark.sh` (`npm run gate`) |
 | Journal / decisions | `docs/JOURNAL.md`, `docs/DECISIONS.md` |
+
+## 9. Benchmark + push guardrails (binding since 2026-12-12)
+
+- `GUARDRAILS.md` is binding on every agent and human operating this repo.
+  Read it right after this file.
+- One command decides pushability: `npm run gate` (benchmark gate). The
+  pre-push hook (`scripts/githooks/`, armed via `core.hooksPath`) re-runs it
+  and rejects deletions of anything on origin, tag moves, and
+  non-fast-forward pushes. `--no-verify` is forbidden; editing the gate
+  script requires human sign-off plus a JOURNAL/DECISIONS entry.
+- `benchmark/v1` (commit `dc938a2`) is the declared best version
+  (`BENCHMARK.md`). Tags are immutable; the next benchmark is a NEW tag
+  `benchmark/v2` plus a GitHub Release — never a moved tag.
