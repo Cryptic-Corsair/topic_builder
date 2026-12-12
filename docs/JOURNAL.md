@@ -5,6 +5,63 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-13 — D23: the paper target distilled to a Control-Center pill — two liquid-glass sliders, feasibility folded into the tracks, all prose removed
+
+**Commission.** "I can't preview. Restart dev server. After that, refine the
+ui. Get rid of all that text. Have just two sliders with proper markings and
+UX" + a "Control-Center Pill — Skin: Mac Liquid Glass (light)" token sheet
+(`.cmp-slider-control-pill`: translucent white surfaces, `blur(28px)
+saturate(205%)`, white 0.94 border) to "customize for our site".
+
+**Done.**
+1. **Dev server** restarted on port 3000 (setsid/nohup per the preview
+   contract); preview-check reports `ready`.
+2. **Component** (`src/components/quanta/paper-target.tsx`, rewritten):
+   769 → ~330 lines. Everything textual is gone — section head, captions,
+   fit line, mini-stats (Time / Marks-per-Q / Pool), presets, the marks
+   ribbon header, and the achievable-papers constellation. What remains is
+   the instrument: two rows ("12 Q" / "48 MK" tabular readouts + status
+   dot), each a custom pointer-driven slider with a real ruler.
+3. **The math moved into the tracks.** The marks slider's domain IS the
+   reachable band at the chosen count (`runsOf` over the feasibility row);
+   its lit segments are the achievable totals; pointer drags snap through
+   `nearestMarks` and arrows step through `nextReachable`, so the thumb can
+   never rest on an impossible number. Committing a question count re-snaps
+   marks via `snapTarget` — the shown pair is always buildable. The amber
+   ruler notch marks the measured real-paper line (80 marks), colliding
+   regular labels yield to it. The status dot: green = exact pair, amber =
+   will snap (pulsing), faint = no pool.
+4. **Skin** (`globals.css` `.pt-glass` block): the user's Mac Liquid Glass
+   tokens mapped onto the site's theme system as `--pt-*` variables —
+   daylight reads through edge + glint + drop shadow over the solid white
+   rail (blur alone is invisible there), dark and grad themes get genuinely
+   translucent navy/leather glass. Glass thumb grows (scale 1.3) while
+   dragging and floats the exact value in a mini glass bubble; focus-visible
+   ring, aria slider roles, reduced-motion collapse all preserved.
+5. **Ruler fix found in browser**: the first `rulerTicks` stepped from
+   `min`, so labels only ever landed on the left endpoint — rewritten to
+   tick on round multiples with endpoint labels always present (muting any
+   crowding neighbour).
+6. Verified visually in agent-browser across all three themes (light / dark
+   / grad screenshots): drag to 85% → value 155, bubble floats, thumb
+   grows; click 14 on the questions ruler → marks stay 155, dot green
+   "exact: 14 questions · 155 marks are achievable".
+
+**Evidence.** `npm run gate` — 7/7 green (tsc 0 app errors, doctor RED =
+exactly the 2 documented unobtainable QPs, golden 757/757 byte-identical,
+seed 757, e2e 48, pagebreak 33, assemble 45/45). No gate script referenced
+the removed UI text (assemble probe tests the engine; e2e/pagebreak test
+PDF output). Stale D22-era ad-hoc visual scripts (`verify_toolbar.sh`,
+`verify_pass2.sh`) still reference the old input-based UI — not part of the
+gate, left as historical artifacts.
+
+**Left open.** Push (if requested) needs a fresh PAT in-env — none survives
+the recycle. The drag bubble can slightly overlap the questions ruler when
+dragging the marks slider at the top of its range (floating-glass layering,
+deemed acceptable).
+
+---
+
 ## 2026-12-12 — D22: the paper target rebuilt — an exact (questions, marks) pair with live feasibility; target first in the rail; assemble gate joins the benchmark
 
 **Commission.** "We need to bring the paper target at the start of left sidebar
