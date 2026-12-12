@@ -1459,3 +1459,73 @@ button:focus-visible,
   height: 20px;
   border-radius: 4px;
 }
+
+
+/* Paper target — substantial, tactile capsule sliders */
+.pt-control-head { margin-bottom: 9px !important; }
+.pt-value { font-size: 23px !important; }
+.pt-slider-stage { padding: 3px 0 2px !important; }
+.pt-track {
+  height: 44px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+.pt-trough {
+  inset: 5px 0 !important;
+  border: 1px solid color-mix(in srgb, var(--q-ink) 10%, transparent) !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--q-ink) 12%, var(--q-panel, #fff)) !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.10) !important;
+}
+.pt-ahead { border-radius: inherit !important; opacity: .22 !important; }
+.pt-fill {
+  top: 5px !important;
+  bottom: 5px !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--q-ink) 94%, #555), var(--q-ink)) !important;
+}
+.pt-thumb,
+.theme-dark .pt-thumb,
+.theme-grad .pt-thumb {
+  top: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 66px !important;
+  height: 36px !important;
+  padding: 0 13px !important;
+  border: 1px solid color-mix(in srgb, var(--q-ink) 10%, transparent) !important;
+  border-radius: 999px !important;
+  color: #171717 !important;
+  background: linear-gradient(160deg, #fff 0%, #f2f2f2 100%) !important;
+  box-shadow: 0 3px 8px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.98) !important;
+  font-family: var(--font-qmono), monospace !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  line-height: 1 !important;
+  transform: translate(-50%, -50%) !important;
+  transition: left 100ms ease, box-shadow 140ms ease !important;
+}
+.pt-track[data-dragging="1"] .pt-thumb {
+  box-shadow: 0 4px 11px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.98) !important;
+}
+.pt-notch {
+  top: 7px !important;
+  bottom: 7px !important;
+  width: 3px !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+.pt-scale { padding-top: 2px !important; font-size: 9px !important; }
+.pt-control + .pt-control {
+  margin-top: 16px !important;
+  padding-top: 14px !important;
+}
+@media (max-width: 390px) {
+  .pt-track { height: 42px !important; }
+  .pt-thumb { min-width: 58px !important; height: 34px !important; }
+}
