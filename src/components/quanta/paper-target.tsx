@@ -81,6 +81,8 @@ function PillSlider({
   onChange,
   snapTo,
   stepFrom,
+  stepper,
+  detail,
 }: {
   label: string;
   value: number;
@@ -97,6 +99,8 @@ function PillSlider({
   onChange: (n: number) => void;
   snapTo?: (aim: number) => number | null;
   stepFrom?: (from: number, dir: 1 | -1) => number | null;
+  stepper?: (dir: 1 | -1) => void;
+  detail?: string;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
@@ -126,11 +130,6 @@ function PillSlider({
     onChange(clamp(to, min, max));
   };
 
-  /** reachable segments ahead of the thumb, clipped to the domain */
-  const ahead = (glowAhead ?? [])
-    .filter((r) => r.b > shown)
-    .map((r) => ({ a: Math.max(r.a, shown), b: r.b }));
-
   return (
     <div className="pt-control" data-disabled={disabled ? "1" : "0"}>
       <div className="pt-control-head">
@@ -149,6 +148,12 @@ function PillSlider({
           )}
           <span className="pt-value">{disabled ? "—" : value}</span>
           <span className="pt-unit">{label === "Questions" ? "Q" : "MKS"}</span>
+          {stepper && (
+            <span className="pt-stepper" aria-label={`Adjust ${label.toLowerCase()}`}>
+              <button type="button" aria-label={`Decrease ${label.toLowerCase()}`} disabled={disabled || value <= min} onClick={() => stepper(-1)}>−</button>
+              <button type="button" aria-label={`Increase ${label.toLowerCase()}`} disabled={disabled || value >= max} onClick={() => stepper(1)}>+</button>
+            </span>
+          )}
         </div>
       </div>
 
@@ -194,7 +199,7 @@ function PillSlider({
           className="pt-track"
         >
           <span aria-hidden className="pt-trough">
-            {ahead.map((r) => (
+            {(glowAhead ?? []).map((r) => (
               <span
                 key={r.a}
                 className="pt-ahead"
@@ -216,6 +221,7 @@ function PillSlider({
         <span>{disabled ? "—" : min}</span>
         <span>{disabled ? "—" : max}</span>
       </div>
+      {detail && <p className="pt-control-detail">{disabled ? "Unavailable for this question pool" : detail}</p>}
     </div>
   );
 }
@@ -249,6 +255,10 @@ export function PaperTargetSection() {
   const rowRuns = useMemo(() => (row && rowHas ? runsOf(row, feas.maxM) : []), [row, rowHas, feas.maxM]);
   const dMin = rowRuns.length ? rowRuns[0].a : 0;
   const dMax = rowRuns.length ? rowRuns[rowRuns.length - 1].b : 1;
+  const reachableTotalCount = useMemo(
+    () => rowRuns.reduce((sum, run) => sum + run.b - run.a + 1, 0),
+    [rowRuns],
+  );
 
   const marksSnap = useCallback(
     (aim: number) => (rowHas ? nearestMarks(feas, Math.min(target.count, feas.maxN), aim) : null),
@@ -274,18 +284,24 @@ export function PaperTargetSection() {
           title: `will snap to ${snapTarget(feas, target.count, target.marks).count} Q · ${snapTarget(feas, target.count, target.marks).marks} M`,
         };
 
+  const stepQuestion = (dir: 1 | -1) => setCount(clamp(target.count + dir, 1, Math.max(1, feas.maxN)));
+  const stepMark = (dir: 1 | -1) => {
+    const next = marksStep(target.marks, dir);
+    if (next !== null) setMarks(next);
+  };
+  const average = target.count > 0 ? (target.marks / target.count).toFixed(1) : "—";
+
   return (
     <section className="pt-glass" aria-label="Paper target">
       <div className="pt-card-head">
         <div className="pt-card-heading">
-          <span className="pt-eyebrow">PAPER CONFIGURATION</span>
+          <span className="pt-eyebrow">PAPER TARGET <span className="pt-eyebrow-dot" /></span>
           <h3 className="pt-title">Build your paper</h3>
-          <p className="pt-subtitle">Set the size. We’ll keep every combination achievable.</p>
+          <p className="pt-subtitle">Set a question count. We’ll find the marks that can actually be built.</p>
         </div>
-        <div className="pt-card-mark" aria-hidden="true">
-          <span />
-          <span />
-          <span />
+        <div className={`pt-fit-badge ${empty ? "is-empty" : exact ? "is-exact" : "is-adjusting"}`}>
+          <span className="pt-fit-dot" />
+          {empty ? "NO MATCHES" : exact ? "VALID TARGET" : "ADJUSTED"}
         </div>
       </div>
 
@@ -298,9 +314,11 @@ export function PaperTargetSection() {
           ariaLabel="Questions in the paper"
           disabled={empty}
           onChange={setCount}
+          stepper={stepQuestion}
+          detail="Choose how many questions to include"
         />
         <PillSlider
-          label="Marks"
+          label="Total marks"
           value={target.marks}
           min={dMin}
           max={Math.max(dMin, dMax)}
@@ -312,19 +330,26 @@ export function PaperTargetSection() {
           onChange={setMarks}
           snapTo={marksSnap}
           stepFrom={marksStep}
+          stepper={stepMark}
+          detail={rowHas ? `${reachableTotalCount} achievable totals for ${target.count} questions` : "No achievable totals in this range"}
         />
       </div>
 
       <div className="pt-card-foot">
-        <span className={`pt-status-indicator ${empty ? "is-empty" : exact ? "is-exact" : "is-adjusting"}`} />
-        <span className="pt-status-copy">
-          {empty
-            ? "No questions match the current filters"
-            : exact
-              ? "Exact combination available"
-              : "Nearest achievable combination"}
-        </span>
-        <span className="pt-status-count">{empty ? "0" : target.count} Q · {empty ? "0" : target.marks} M</span>
+        <div className="pt-summary-main">
+          <span className={`pt-status-indicator ${empty ? "is-empty" : exact ? "is-exact" : "is-adjusting"}`} />
+          <span className="pt-status-copy">
+            {empty
+              ? "No questions match the current filters"
+              : exact
+                ? "This exact combination can be built"
+                : "Closest achievable combination selected"}
+          </span>
+        </div>
+        <div className="pt-summary-metric">
+          <strong>{average}</strong>
+          <span>marks / question</span>
+        </div>
       </div>
     </section>
   );
