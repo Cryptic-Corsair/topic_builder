@@ -1514,7 +1514,6 @@ button:focus-visible,
 .theme-dark .pt-thumb,
 .theme-grad .pt-thumb {
   top: 50% !important;
-  left: max(42px, var(--pt-value-position, 0%)) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: flex-end !important;
