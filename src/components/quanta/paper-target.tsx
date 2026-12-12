@@ -132,11 +132,14 @@ function PillSlider({
     .map((r) => ({ a: Math.max(r.a, shown), b: r.b }));
 
   return (
-    <div className="pt-row">
-      <div className="pt-head">
-        <span className="pt-label">{label}</span>
-        <span className="pt-value">
-          {dot && (
+    <div className="pt-control" data-disabled={disabled ? "1" : "0"}>
+      <div className="pt-control-head">
+        <div className="pt-control-name">
+          <span className="pt-control-kicker">{label === "Questions" ? "01" : "02"}</span>
+          <span className="pt-label">{label}</span>
+        </div>
+        <div className="pt-value-wrap">
+          {dot && label === "Marks" && (
             <span
               className="pt-dot"
               data-beat={dot.beat ? "1" : "0"}
@@ -144,76 +147,74 @@ function PillSlider({
               title={dot.title}
             />
           )}
-          <b>{disabled ? "–" : value}</b>
-        </span>
+          <span className="pt-value">{disabled ? "—" : value}</span>
+          <span className="pt-unit">{label === "Questions" ? "Q" : "MKS"}</span>
+        </div>
       </div>
 
-      <div
-        ref={trackRef}
-        role="slider"
-        tabIndex={disabled ? -1 : 0}
-        aria-label={ariaLabel}
-        aria-valuemin={min}
-        aria-valuemax={max}
-        aria-valuenow={shown}
-        data-dragging={dragging ? "1" : "0"}
-        data-disabled={disabled ? "1" : "0"}
-        onPointerDown={(e) => {
-          if (disabled) return;
-          (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-          setDragging(true);
-          commitFromPointer(e);
-        }}
-        onPointerMove={(e) => {
-          if (disabled || e.buttons !== 1) return;
-          commitFromPointer(e);
-        }}
-        onPointerUp={() => setDragging(false)}
-        onPointerCancel={() => setDragging(false)}
-        onBlur={() => setDragging(false)}
-        onKeyDown={(e) => {
-          if (disabled) return;
-          if (e.key === "ArrowRight" || e.key === "ArrowUp") {
-            e.preventDefault();
-            step(1);
-          } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
-            e.preventDefault();
-            step(-1);
-          } else if (e.key === "Home" || e.key === "End") {
-            e.preventDefault();
-            const aim = e.key === "Home" ? min : max;
-            const n = snapTo ? snapTo(aim) : aim;
-            if (n !== null) onChange(n);
-          }
-        }}
-        className="pt-track"
-      >
-        <span aria-hidden className="pt-trough">
-          {/* reachable room ahead of the thumb, faint inside the trough */}
-          {ahead.map((r) => (
-            <span
-              key={r.a}
-              className="pt-ahead"
-              style={{ left: `${pct(r.a)}%`, width: `${pct(r.b) - pct(r.a)}%` }}
-            />
-          ))}
-        </span>
-        {/* full-height internal fill, edge to the thumb */}
-        <span aria-hidden className="pt-fill" style={{ width: `${pct(shown)}%` }} />
-        {/* the measured real-paper line — painted ABOVE the fill so the
-            80-mark reference survives the fill passing over it */}
-        {notchAt !== undefined && notchAt >= min && notchAt <= max && (
-          <span aria-hidden className="pt-notch" style={{ left: `${pct(notchAt)}%` }} />
-        )}
-        {/* the thumb carries the value */}
-        <span aria-hidden className="pt-thumb" style={{ left: `${pct(shown)}%` }}>
-          {shown}
-        </span>
+      <div className="pt-slider-stage">
+        <div
+          ref={trackRef}
+          role="slider"
+          tabIndex={disabled ? -1 : 0}
+          aria-label={ariaLabel}
+          aria-valuemin={min}
+          aria-valuemax={max}
+          aria-valuenow={shown}
+          data-dragging={dragging ? "1" : "0"}
+          data-disabled={disabled ? "1" : "0"}
+          onPointerDown={(e) => {
+            if (disabled) return;
+            (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+            setDragging(true);
+            commitFromPointer(e);
+          }}
+          onPointerMove={(e) => {
+            if (disabled || e.buttons !== 1) return;
+            commitFromPointer(e);
+          }}
+          onPointerUp={() => setDragging(false)}
+          onPointerCancel={() => setDragging(false)}
+          onBlur={() => setDragging(false)}
+          onKeyDown={(e) => {
+            if (disabled) return;
+            if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+              e.preventDefault();
+              step(1);
+            } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+              e.preventDefault();
+              step(-1);
+            } else if (e.key === "Home" || e.key === "End") {
+              e.preventDefault();
+              const aim = e.key === "Home" ? min : max;
+              const n = snapTo ? snapTo(aim) : aim;
+              if (n !== null) onChange(n);
+            }
+          }}
+          className="pt-track"
+        >
+          <span aria-hidden className="pt-trough">
+            {ahead.map((r) => (
+              <span
+                key={r.a}
+                className="pt-ahead"
+                style={{ left: `${pct(r.a)}%`, width: `${pct(r.b) - pct(r.a)}%` }}
+              />
+            ))}
+          </span>
+          <span aria-hidden className="pt-fill" style={{ width: `${pct(shown)}%` }} />
+          {notchAt !== undefined && notchAt >= min && notchAt <= max && (
+            <span aria-hidden className="pt-notch" style={{ left: `${pct(notchAt)}%` }} />
+          )}
+          <span aria-hidden className="pt-thumb" style={{ left: `${pct(shown)}%` }}>
+            {shown}
+          </span>
+        </div>
       </div>
 
-      <div className="pt-ends" aria-hidden>
-        <span>{disabled ? "–" : min}</span>
-        <span>{disabled ? "–" : max}</span>
+      <div className="pt-scale" aria-hidden>
+        <span>{disabled ? "—" : min}</span>
+        <span>{disabled ? "—" : max}</span>
       </div>
     </div>
   );
@@ -274,30 +275,57 @@ export function PaperTargetSection() {
         };
 
   return (
-    <section className="pt-glass p-4 mb-1" aria-label="Paper target">
-      <PillSlider
-        label="Questions"
-        value={target.count}
-        min={1}
-        max={Math.max(1, feas.maxN)}
-        ariaLabel="Questions in the paper"
-        disabled={empty}
-        onChange={setCount}
-      />
-      <PillSlider
-        label="Marks"
-        value={target.marks}
-        min={dMin}
-        max={Math.max(dMin, dMax)}
-        ariaLabel={`Total marks at ${target.count} questions — only reachable totals can be picked`}
-        disabled={empty || !rowHas}
-        glowAhead={rowRuns}
-        notchAt={80}
-        dot={dot}
-        onChange={setMarks}
-        snapTo={marksSnap}
-        stepFrom={marksStep}
-      />
+    <section className="pt-glass" aria-label="Paper target">
+      <div className="pt-card-head">
+        <div className="pt-card-heading">
+          <span className="pt-eyebrow">PAPER CONFIGURATION</span>
+          <h3 className="pt-title">Build your paper</h3>
+          <p className="pt-subtitle">Set the size. We’ll keep every combination achievable.</p>
+        </div>
+        <div className="pt-card-mark" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+
+      <div className="pt-controls">
+        <PillSlider
+          label="Questions"
+          value={target.count}
+          min={1}
+          max={Math.max(1, feas.maxN)}
+          ariaLabel="Questions in the paper"
+          disabled={empty}
+          onChange={setCount}
+        />
+        <PillSlider
+          label="Marks"
+          value={target.marks}
+          min={dMin}
+          max={Math.max(dMin, dMax)}
+          ariaLabel={`Total marks at ${target.count} questions — only reachable totals can be picked`}
+          disabled={empty || !rowHas}
+          glowAhead={rowRuns}
+          notchAt={80}
+          dot={dot}
+          onChange={setMarks}
+          snapTo={marksSnap}
+          stepFrom={marksStep}
+        />
+      </div>
+
+      <div className="pt-card-foot">
+        <span className={`pt-status-indicator ${empty ? "is-empty" : exact ? "is-exact" : "is-adjusting"}`} />
+        <span className="pt-status-copy">
+          {empty
+            ? "No questions match the current filters"
+            : exact
+              ? "Exact combination available"
+              : "Nearest achievable combination"}
+        </span>
+        <span className="pt-status-count">{empty ? "0" : target.count} Q · {empty ? "0" : target.marks} M</span>
+      </div>
     </section>
   );
 }
