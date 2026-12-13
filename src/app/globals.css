@@ -1738,3 +1738,118 @@ button:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .pt-slider-footer > .pt-stepper button { transition: none; }
 }
+
+
+/* Liquid-glass refinement — visual treatment only; S1 geometry and behavior stay intact. */
+.pt-track {
+  isolation: isolate;
+  outline: none;
+}
+.pt-track:focus-visible {
+  outline: 2px solid var(--q-accent-ring);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+.pt-trough {
+  box-shadow:
+    inset 0 1px 3px rgba(0,0,0,.12),
+    inset 0 0 0 1px rgba(255,255,255,.16) !important;
+}
+.pt-fill {
+  position: absolute;
+  isolation: isolate;
+  overflow: hidden !important;
+  border: 1px solid rgba(255,255,255,.28);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.08) 34%, transparent 100%),
+    linear-gradient(100deg, #2563eb 0%, #4f46e5 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.48),
+    inset 0 -1px 0 rgba(15,23,42,.12),
+    0 1px 5px rgba(37,99,235,.2) !important;
+  transition: width 130ms cubic-bezier(.2,.75,.25,1) !important;
+}
+.pt-fill::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  left: 10px;
+  right: 30px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.52), rgba(255,255,255,0));
+  pointer-events: none;
+}
+.pt-fill::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  right: 3px;
+  bottom: 3px;
+  width: 22px;
+  border-radius: 999px;
+  background: radial-gradient(120% 100% at 35% 25%, rgba(255,255,255,.48), rgba(255,255,255,.1) 56%, transparent 76%);
+  box-shadow: inset -2px 0 4px -2px rgba(255,255,255,.48);
+  pointer-events: none;
+}
+.pt-fill-value {
+  z-index: 2;
+  text-shadow: 0 1px 2px rgba(0,0,0,.2);
+}
+.theme-dark .pt-fill {
+  border-color: rgba(220,230,255,.4);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.08) 48%, transparent),
+    linear-gradient(100deg, #9bb7ff 0%, #718cf0 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -1px 0 rgba(30,41,80,.12),
+    0 1px 7px rgba(113,140,240,.22) !important;
+}
+.theme-dark .pt-fill::before,
+.theme-grad .pt-fill::before { opacity: .8; }
+.theme-grad .pt-fill {
+  border-color: rgba(255,248,225,.48);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.08) 48%, transparent),
+    linear-gradient(100deg, #e7cf9e 0%, #c5a46b 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.58),
+    inset 0 -1px 0 rgba(75,55,25,.12),
+    0 1px 7px rgba(0,0,0,.16) !important;
+}
+.pt-mode-switch {
+  border-color: color-mix(in srgb, var(--q-ink) 12%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--q-panel, #fff) 78%, white), color-mix(in srgb, var(--q-ink) 6%, var(--q-panel, #fff)));
+  box-shadow:
+    inset 0 1px 2px rgba(0,0,0,.09),
+    0 1px 2px rgba(0,0,0,.035);
+}
+.pt-mode-switch button.is-active {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.96), color-mix(in srgb, var(--q-panel, #fff) 88%, var(--q-accent) 12%));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 1px 3px rgba(0,0,0,.14);
+}
+.pt-slider-footer > .pt-stepper button {
+  border-radius: 9px !important;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--q-panel, #fff) 96%, white), color-mix(in srgb, var(--q-ink) 5%, var(--q-panel, #fff))) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 1px 2px rgba(0,0,0,.045);
+}
+.pt-slider-footer > .pt-stepper button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.1);
+}
+.theme-dark .pt-slider-footer > .pt-stepper button,
+.theme-grad .pt-slider-footer > .pt-stepper button {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 1px 2px rgba(0,0,0,.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-fill { transition: none !important; }
+  .pt-slider-footer > .pt-stepper button:active:not(:disabled) { transform: none; }
+}
