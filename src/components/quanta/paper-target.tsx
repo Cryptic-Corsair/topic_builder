@@ -326,7 +326,7 @@ function AnimatedSlider({
       <div className="ptx-row-head">
         <div className="ptx-row-label">
           {metric === "q" ? <QuestionIcon /> : <TargetIcon />}
-          <span>{metric === "q" ? "Pick number of questions" : "Pick number of marks"}</span>
+          <span>{metric === "q" ? "Questions" : "Marks"}</span>
         </div>
         <div className="ptx-readout">
           <span className="ptx-readout-value">{disabled ? "—" : value}</span>
@@ -565,15 +565,23 @@ export function PaperTargetSection() {
     else setMarks(preset);
   };
 
-  const summary =
-    mode === "questions"
-      ? `${target.count} / ${maxN} questions`
-      : mode === "marks"
-        ? `${target.marks} / ${maxMarks} marks`
-        : `${target.count}/${maxN} questions · ${target.marks}/${maxMarks} marks`;
-
   return (
-    <section className="ptx-root" aria-label="Paper target configuration">
+    <section
+      className="ptx-root"
+      aria-label="Paper target configuration"
+      onPointerDownCapture={(event) => {
+        const target = event.target;
+        if (target instanceof Element) {
+          target.closest(".ptx-focusable")?.setAttribute("data-pointer-focus", "true");
+        }
+      }}
+      onBlurCapture={(event) => {
+        const target = event.target;
+        if (target instanceof Element && target.matches(".ptx-focusable")) {
+          target.removeAttribute("data-pointer-focus");
+        }
+      }}
+    >
       <div className="ptx-root-body">
         <div className="ptx-mode-track" role="group" aria-label="Target mode">
           <div
@@ -595,71 +603,66 @@ export function PaperTargetSection() {
         </div>
 
         <div className="ptx-slider-stack">
-          <div className={mode === "marks" ? "ptx-hidden" : ""}>
-            <AnimatedSlider
-              metric="q"
-              label="questions"
-              value={target.count}
-              min={1}
-              max={Math.max(1, maxN)}
-              disabled={empty}
-              ariaLabel="Pick number of questions"
-              onChange={setCount}
-            />
-          </div>
-
-          <div className={mode === "questions" ? "ptx-hidden" : ""}>
-            <AnimatedSlider
-              metric="m"
-              label="marks"
-              value={target.marks}
-              min={minMarks}
-              max={Math.max(minMarks, maxMarks)}
-              disabled={empty || !rowHas}
-              ariaLabel={`Pick number of marks at ${countValue} questions. Only achievable totals can be selected.`}
-              onChange={setMarks}
-              snapTo={marksSnap}
-              stepFrom={marksStep}
-            />
-          </div>
-        </div>
-
-        <div className="ptx-presets-group" aria-label="Quick presets">
           {mode !== "marks" && (
-            <div className={mode === "both" ? "ptx-preset-subrow" : "ptx-presets-row"} role="group" aria-label="Questions presets">
-              {mode === "both" && <span className="ptx-preset-sublabel">Q</span>}
-              {questionPresets.map((preset) => (
-                <PresetButton
-                  key={preset}
-                  metric="q"
-                  value={preset}
-                  active={target.count === preset}
-                  disabled={empty}
-                  onClick={() => applyPreset("q", preset)}
-                />
-              ))}
+            <div className="ptx-metric-group">
+              <AnimatedSlider
+                metric="q"
+                label="questions"
+                value={target.count}
+                min={1}
+                max={Math.max(1, maxN)}
+                disabled={empty}
+                ariaLabel="Pick number of questions"
+                onChange={setCount}
+              />
+              <div className="ptx-presets-row" role="group" aria-label="Questions presets">
+                {questionPresets.map((preset) => (
+                  <PresetButton
+                    key={preset}
+                    metric="q"
+                    value={preset}
+                    active={target.count === preset}
+                    disabled={empty}
+                    onClick={() => applyPreset("q", preset)}
+                  />
+                ))}
+              </div>
             </div>
           )}
           {mode !== "questions" && (
-            <div className={mode === "both" ? "ptx-preset-subrow" : "ptx-presets-row"} role="group" aria-label="Marks presets">
-              {mode === "both" && <span className="ptx-preset-sublabel">M</span>}
-              {markPresets.map((preset) => (
-                <PresetButton
-                  key={preset}
-                  metric="m"
-                  value={preset}
-                  active={target.marks === preset}
-                  disabled={empty || !rowHas}
-                  onClick={() => applyPreset("m", preset)}
-                />
-              ))}
+            <div className="ptx-metric-group">
+              <AnimatedSlider
+                metric="m"
+                label="marks"
+                value={target.marks}
+                min={minMarks}
+                max={Math.max(minMarks, maxMarks)}
+                disabled={empty || !rowHas}
+                ariaLabel={`Pick number of marks at ${countValue} questions. Only achievable totals can be selected.`}
+                onChange={setMarks}
+                snapTo={marksSnap}
+                stepFrom={marksStep}
+              />
+              <div className="ptx-presets-row" role="group" aria-label="Marks presets">
+                {markPresets.map((preset) => (
+                  <PresetButton
+                    key={preset}
+                    metric="m"
+                    value={preset}
+                    active={target.marks === preset}
+                    disabled={empty || !rowHas}
+                    onClick={() => applyPreset("m", preset)}
+                  />
+                ))}
+              </div>
             </div>
           )}
         </div>
-
-        <div className="ptx-summary-bar" aria-live="polite">
-          <span className="ptx-summary-value">{empty ? "No questions match the current filters" : summary}</span>
-        </div>
+        {empty && (
+          <div className="ptx-empty-state" role="status">
+            No matching questions
+          </div>
+        )}
       </div>
     </section>
   );
