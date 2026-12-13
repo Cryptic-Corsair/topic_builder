@@ -129,12 +129,6 @@ function PillSlider({
         </div>
         <div className="pt-value-wrap">
           <span className="pt-value">{disabled ? "—" : value}</span>
-          {stepper && (
-            <span className="pt-stepper" aria-label={`Adjust ${label.toLowerCase()}`}>
-              <button type="button" aria-label={`Decrease ${label.toLowerCase()}`} disabled={disabled || value <= min} onClick={() => stepper(-1)}>−</button>
-              <button type="button" aria-label={`Increase ${label.toLowerCase()}`} disabled={disabled || value >= max} onClick={() => stepper(1)}>+</button>
-            </span>
-          )}
         </div>
       </div>
 
@@ -193,9 +187,21 @@ function PillSlider({
         </div>
       </div>
 
-      <div className="pt-scale" aria-hidden>
-        <span>{disabled ? "—" : min}</span>
-        <span>{disabled ? "—" : max}</span>
+      <div className="pt-slider-footer">
+        {stepper && (
+          <span className="pt-stepper" role="group" aria-label={`Adjust ${label.toLowerCase()}`}>
+            <button type="button" aria-label={`Decrease ${label.toLowerCase()}`} disabled={disabled || value <= min} onClick={() => stepper(-1)}>−</button>
+          </span>
+        )}
+        <div className="pt-scale" aria-hidden>
+          <span>{disabled ? "—" : min}</span>
+          <span>{disabled ? "—" : max}</span>
+        </div>
+        {stepper && (
+          <span className="pt-stepper" aria-hidden="true">
+            <button type="button" aria-label={`Increase ${label.toLowerCase()}`} disabled={disabled || value >= max} onClick={() => stepper(1)}>+</button>
+          </span>
+        )}
       </div>
 
     </div>
