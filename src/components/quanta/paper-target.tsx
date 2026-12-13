@@ -120,6 +120,8 @@ function AnimatedSlider({
   const lightLayerRef = useRef<HTMLDivElement>(null);
   const activePointerId = useRef<number | null>(null);
   const draggingRef = useRef(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const mountedRef = useRef(false);
   const lastFractionRef = useRef<number | null>(null);
   const modelRef = useRef({ value, min, max });
   const animationRef = useRef({
@@ -154,18 +156,18 @@ function AnimatedSlider({
     const bounded = Math.max(0, Math.min(1, fraction));
     const flex = Math.max(-1, Math.min(1, flexImpulse));
     const controlX = Math.max(2, Math.min(16, 14 + flex * 5.5)).toFixed(2);
-    if (meniscus) meniscus.setAttribute("d", \`M 0 0 Q \${controlX} 24 0 48 Z\`);
+    if (meniscus) meniscus.setAttribute("d", `M 0 0 Q ${controlX} 24 0 48 Z`);
 
-    const edge = \`calc(\${BEAD}px + (100% - \${BEAD}px) * \${bounded.toFixed(5)})\`;
+    const edge = `calc(${BEAD}px + (100% - ${BEAD}px) * ${bounded.toFixed(5)})`;
     const flexOffset = (flex * 6.5).toFixed(1);
-    fill.style.width = \`calc(\${edge} + 10px)\`;
+    fill.style.width = `calc(${edge} + 10px)`;
     fill.style.transition = "none";
 
     darkLayer.style.clipPath =
-      \`polygon(0% 0%, \${edge} 0%, calc(\${edge} + \${flexOffset}px) 50%, \${edge} 100%, 0% 100%)\`;
+      `polygon(0% 0%, ${edge} 0%, calc(${edge} + ${flexOffset}px) 50%, ${edge} 100%, 0% 100%)`;
     darkLayer.style.transition = "none";
     lightLayer.style.clipPath =
-      \`polygon(\${edge} 0%, 100% 0%, 100% 100%, \${edge} 100%, calc(\${edge} + \${flexOffset}px) 50%)\`;
+      `polygon(${edge} 0%, 100% 0%, 100% 100%, ${edge} 100%, calc(${edge} + ${flexOffset}px) 50%)`;
     lightLayer.style.transition = "none";
   }, []);
 
@@ -234,12 +236,17 @@ function AnimatedSlider({
 
   useEffect(() => {
     const animation = animationRef.current;
-    animation.fraction = valueToFraction(value);
-    animation.velocity = 0;
-    animation.flex = 0;
-    animation.flexVelocity = 0;
-    renderFrame(animation.fraction, 0);
-  }, [value, min, max, renderFrame, valueToFraction]);
+    if (!mountedRef.current) {
+      mountedRef.current = true;
+      animation.fraction = valueToFraction(value);
+      animation.velocity = 0;
+      animation.flex = 0;
+      animation.flexVelocity = 0;
+      renderFrame(animation.fraction, 0);
+      return;
+    }
+    startSpringLoop();
+  }, [value, min, max, renderFrame, valueToFraction, startSpringLoop]);
 
   useEffect(() => {
     const onWindowBlur = () => {
@@ -247,6 +254,7 @@ function AnimatedSlider({
       const pointerId = activePointerId.current;
       activePointerId.current = null;
       draggingRef.current = false;
+      setIsDragging(false);
       lastFractionRef.current = null;
       try {
         if (sliderRef.current?.hasPointerCapture(pointerId)) {
@@ -284,7 +292,15 @@ function AnimatedSlider({
     if (activePointerId.current !== pointerId) return;
     activePointerId.current = null;
     draggingRef.current = false;
+    setIsDragging(false);
     lastFractionRef.current = null;
+    try {
+      if (sliderRef.current?.hasPointerCapture(pointerId)) {
+        sliderRef.current.releasePointerCapture(pointerId);
+      }
+    } catch {
+      // The browser may already have released capture.
+    }
     startSpringLoop();
   };
 
@@ -309,7 +325,7 @@ function AnimatedSlider({
     Math.max(0, Math.min(100, ((raw - min) / Math.max(1, max - min)) * 100));
 
   return (
-    <section className="ptx-slider-block" aria-label={\`Pick number of \${label.toLowerCase()}\`}>
+    <section className="ptx-slider-block" aria-label={`Pick number of ${label.toLowerCase()}`}>
       <div className="ptx-row-head">
         <div className="ptx-row-label">
           {metric === "q" ? <QuestionIcon /> : <TargetIcon />}
@@ -317,7 +333,7 @@ function AnimatedSlider({
         </div>
         <div className="ptx-readout">
           <span className="ptx-readout-value">{disabled ? "—" : value}</span>
-          <span className="ptx-readout-max">{disabled ? "" : \`/ \${max}\`}</span>
+          <span className="ptx-readout-max">{disabled ? "" : `/ ${max}`}</span>
         </div>
       </div>
 
@@ -325,7 +341,7 @@ function AnimatedSlider({
         <button
           type="button"
           className="ptx-glass-step-btn ptx-focusable"
-          aria-label={\`Decrease number of \${label.toLowerCase()} by 1\`}
+          aria-label={`Decrease number of ${label.toLowerCase()} by 1`}
           disabled={disabled || value <= min}
           onClick={() => stepBy(-1)}
         >
@@ -334,14 +350,14 @@ function AnimatedSlider({
 
         <div
           ref={sliderRef}
-          className={\`ptx-slider ptx-focusable\${disabled ? " is-disabled" : ""}\`}
+          className={`ptx-slider ptx-focusable${disabled ? " is-disabled" : ""}${isDragging ? " is-dragging" : ""}`}
           role="slider"
           tabIndex={disabled ? -1 : 0}
           aria-label={ariaLabel}
           aria-valuemin={min}
           aria-valuemax={max}
           aria-valuenow={clamp(value, min, max)}
-          aria-valuetext={\`\${value} \${label.toLowerCase()}\`}
+          aria-valuetext={`${value} ${label.toLowerCase()}`}
           aria-orientation="horizontal"
           aria-disabled={disabled}
           onPointerDown={(event) => {
@@ -355,6 +371,7 @@ function AnimatedSlider({
             }
             event.currentTarget.focus({ preventScroll: true });
             draggingRef.current = true;
+            setIsDragging(true);
             const fraction = clientXToFraction(event.clientX);
             lastFractionRef.current = fraction;
             animationRef.current.flex = 0.2;
@@ -419,7 +436,7 @@ function AnimatedSlider({
         <button
           type="button"
           className="ptx-glass-step-btn ptx-focusable"
-          aria-label={\`Increase number of \${label.toLowerCase()} by 1\`}
+          aria-label={`Increase number of ${label.toLowerCase()} by 1`}
           disabled={disabled || value >= max}
           onClick={() => stepBy(1)}
         >
@@ -447,7 +464,7 @@ function PresetButton({
       className="ptx-preset-pill ptx-focusable"
       data-metric={metric}
       aria-pressed={active}
-      aria-label={\`Set number of \${metric === "q" ? "questions" : "marks"} to \${value}\`}
+      aria-label={`Set number of ${metric === "q" ? "questions" : "marks"} to ${value}`}
       onClick={onClick}
     >
       {value}
@@ -550,10 +567,10 @@ export function PaperTargetSection() {
 
   const summary =
     mode === "questions"
-      ? \`\${target.count} / \${maxN} questions\`
+      ? `${target.count} / ${maxN} questions`
       : mode === "marks"
-        ? \`\${target.marks} / \${maxMarks} marks\`
-        : \`\${target.count}/\${maxN} questions · \${target.marks}/\${maxMarks} marks\`;
+        ? `${target.marks} / ${maxMarks} marks`
+        : `${target.count}/${maxN} questions · ${target.marks}/${maxMarks} marks`;
 
   return (
     <section className="ptx-card" aria-label="Paper target configuration">
@@ -570,7 +587,7 @@ export function PaperTargetSection() {
         <div className="ptx-mode-track" role="group" aria-label="Target mode">
           <div
             className="ptx-mode-thumb"
-            style={{ transform: \`translateX(\${mode === "questions" ? 0 : mode === "marks" ? 100 : 200}%)\` }}
+            style={{ transform: `translateX(${mode === "questions" ? 0 : mode === "marks" ? 100 : 200}%)` }}
             aria-hidden="true"
           />
           {(["questions", "marks", "both"] as const).map((item) => (
@@ -608,7 +625,7 @@ export function PaperTargetSection() {
               min={minMarks}
               max={Math.max(minMarks, maxMarks)}
               disabled={empty || !rowHas}
-              ariaLabel={\`Pick number of marks at \${countValue} questions. Only achievable totals can be selected.\`}
+              ariaLabel={`Pick number of marks at ${countValue} questions. Only achievable totals can be selected.`}
               onChange={setMarks}
               snapTo={marksSnap}
               stepFrom={marksStep}
