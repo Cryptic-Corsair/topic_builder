@@ -472,7 +472,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
 
           {/* ── Paper target — SECOND: after choosing the source paper,
               set the exact question / marks pair before refining the pool. */}
-          <div className="mt-1">
+          <div className="my-4">
             <PaperTargetSection />
           </div>
 
