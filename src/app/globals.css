@@ -817,8 +817,12 @@ button:focus-visible,
 .ptx-root *,
 .ptx-root *::before,
 .ptx-root *::after { box-sizing: border-box; }
+.ptx-focusable:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
 .ptx-focusable:focus-visible {
-  outline: 2px solid #0d0d0d;
+  outline: 2px solid var(--q-accent, #777);
   outline-offset: 2px;
 }
 .ptx-root-header {
@@ -938,13 +942,13 @@ button:focus-visible,
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 10.5px;
 }
-.ptx-slider-row { display: flex; width: 100%; min-width: 0; align-items: center; gap: 7px; }
+.ptx-slider-row { display: flex; width: 100%; min-width: 0; align-items: center; gap: 5px; }
 .ptx-glass-step-btn {
   display: inline-grid;
-  flex: 0 0 36px;
+  flex: 0 0 30px;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   padding: 0;
   border: 1px solid rgba(13,13,13,.11);
   border-radius: 9999px;
@@ -969,7 +973,7 @@ button:focus-visible,
   overflow: hidden;
   flex: 1 1 auto;
   min-width: 0;
-  height: 40px;
+  height: 30px;
   border: 1px solid #d5d4cf;
   border-radius: 9999px;
   background: linear-gradient(180deg, #dcdbd6 0%, #e6e5e0 100%);
@@ -988,7 +992,7 @@ button:focus-visible,
   left: 0;
   display: flex;
   align-items: stretch;
-  width: 40px;
+  width: 30px;
   pointer-events: none;
   z-index: 1;
 }
@@ -999,7 +1003,7 @@ button:focus-visible,
   background: linear-gradient(180deg, #fff 0%, #f7f7f4 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 2px 0 8px -3px rgba(13,13,13,.12);
 }
-.ptx-meniscus-cap { display: block; flex: 0 0 18px; width: 18px; height: 40px; }
+.ptx-meniscus-cap { display: block; flex: 0 0 14px; width: 14px; height: 30px; }
 .ptx-num-layer {
   position: absolute;
   z-index: 2;
@@ -1007,7 +1011,7 @@ button:focus-visible,
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 0 14px;
+  padding: 0 11px;
   pointer-events: none;
 }
 .ptx-num-value {
