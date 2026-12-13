@@ -77,7 +77,7 @@ interface QuantaState {
   load: () => Promise<void>;
   setPaper: (code: string) => Promise<void>;
   setStrategy: (s: Strategy) => void;
-  /** Raw commit — the UI (paper-target section) validates/snaps for display. */
+  /** Update the intended size; draft changes only after an explicit build. */
   setTarget: (t: PaperTarget) => void;
   setRamp: (r: RampShape) => void;
   setSpread: (s: Spread) => void;
@@ -344,7 +344,6 @@ export const useQuanta = create<QuantaState>((set, get) => {
   },
   setTarget: (t) => {
     set({ target: { count: Math.max(0, t.count), marks: Math.max(0, t.marks) } });
-    get().redraftUnlocked();
   },
   setRamp: (r) => {
     set({ ramp: r });
