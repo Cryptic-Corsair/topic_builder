@@ -75,7 +75,6 @@ function PillSlider({
   ariaLabel,
   disabled,
   glowAhead,
-  notchAt,
   onChange,
   snapTo,
   stepFrom,
@@ -89,8 +88,6 @@ function PillSlider({
   disabled?: boolean;
   /** faint reachable segments ahead of the thumb (marks only) */
   glowAhead?: { a: number; b: number }[];
-  /** a hairline marker inside the trough (the real-paper 80-mark line) */
-  notchAt?: number;
   onChange: (n: number) => void;
   snapTo?: (aim: number) => number | null;
   stepFrom?: (from: number, dir: 1 | -1) => number | null;
@@ -192,12 +189,7 @@ function PillSlider({
             ))}
           </span>
           <span aria-hidden className="pt-fill" style={{ width: `${pct(shown)}%` }} />
-          {notchAt !== undefined && notchAt >= min && notchAt <= max && (
-            <span aria-hidden className="pt-notch" style={{ left: `${pct(notchAt)}%` }} />
-          )}
-          <span aria-hidden className="pt-thumb" style={{ left: `max(42px, ${pct(shown)}%)` }}>
-            {disabled ? "—" : value}
-          </span>
+          <span aria-hidden className="pt-fill-value">{disabled ? "—" : value}</span>
         </div>
       </div>
 
@@ -292,7 +284,6 @@ export function PaperTargetSection() {
             ariaLabel={`Total marks at ${target.count} questions — only reachable totals can be picked`}
             disabled={empty || !rowHas}
             glowAhead={rowRuns}
-            notchAt={80}
             onChange={setMarks}
             snapTo={marksSnap}
             stepFrom={marksStep}
