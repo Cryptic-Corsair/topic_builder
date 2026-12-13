@@ -597,7 +597,7 @@ export function PaperTargetSection() {
               aria-pressed={mode === item}
               onClick={() => setMode(item)}
             >
-              {item === "questions" ? <><QuestionIcon /><span>Questions</span></> : item === "marks" ? <><TargetIcon /><span>Marks</span></> : <span>Both</span>}
+              <span>{item === "questions" ? "Questions" : item === "marks" ? "Marks" : "Both"}</span>
             </button>
           ))}
         </div>
