@@ -800,41 +800,42 @@ button:focus-visible,
 }
 
 /* Paper target: faithful port of fix_marks_slider_meniscus_null_guard.html */
-.ptx-card {
+.ptx-root {
   width: 100%;
-  max-width: 560px;
-  overflow: hidden;
+  max-width: none;
+  min-width: 0;
+  overflow: visible;
   color: #0d0d0d;
-  background: #fff;
-  border: 1px solid #e6e5e0;
-  border-radius: 22px;
-  box-shadow: 0 10px 28px -18px rgba(13,13,13,.14);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-.ptx-card *,
-.ptx-card *::before,
-.ptx-card *::after { box-sizing: border-box; }
+.ptx-root *,
+.ptx-root *::before,
+.ptx-root *::after { box-sizing: border-box; }
 .ptx-focusable:focus-visible {
   outline: 2px solid #0d0d0d;
   outline-offset: 2px;
 }
-.ptx-card-header {
+.ptx-root-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   padding: 14px 16px 12px;
 }
-.ptx-card-title {
+.ptx-root-title {
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
 }
-.ptx-card-title svg { width: 14px; height: 14px; flex: 0 0 auto; }
-.ptx-card-title h3 {
+.ptx-root-title svg { width: 14px; height: 14px; flex: 0 0 auto; }
+.ptx-root-title h3 {
   overflow: hidden;
   margin: 0;
   color: #0d0d0d;
@@ -845,11 +846,13 @@ button:focus-visible,
   white-space: nowrap;
 }
 .ptx-divider { height: 1px; margin: 0 16px; background: #e6e5e0; }
-.ptx-card-body {
+.ptx-root-body {
   display: flex;
+  width: 100%;
+  min-width: 0;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
+  gap: 12px;
+  padding: 0;
 }
 .ptx-mode-track {
   position: relative;
@@ -896,8 +899,8 @@ button:focus-visible,
 .ptx-mode-btn:hover { color: #0d0d0d; }
 .ptx-mode-btn:active { transform: scale(.97); }
 .ptx-mode-btn[aria-pressed="true"] { color: #0d0d0d; font-weight: 600; }
-.ptx-slider-stack { display: flex; flex-direction: column; gap: 16px; }
-.ptx-slider-block { display: flex; flex-direction: column; gap: 8px; }
+.ptx-slider-stack { display: flex; width: 100%; min-width: 0; flex-direction: column; gap: 12px; }
+.ptx-slider-block { display: flex; width: 100%; min-width: 0; flex-direction: column; gap: 7px; }
 .ptx-row-head {
   display: flex;
   align-items: center;
@@ -935,13 +938,13 @@ button:focus-visible,
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 10.5px;
 }
-.ptx-slider-row { display: flex; align-items: center; gap: 8px; }
+.ptx-slider-row { display: flex; width: 100%; min-width: 0; align-items: center; gap: 7px; }
 .ptx-glass-step-btn {
   display: inline-grid;
-  flex: 0 0 48px;
+  flex: 0 0 36px;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 1px solid rgba(13,13,13,.11);
   border-radius: 9999px;
@@ -966,7 +969,7 @@ button:focus-visible,
   overflow: hidden;
   flex: 1 1 auto;
   min-width: 0;
-  height: 48px;
+  height: 40px;
   border: 1px solid #d5d4cf;
   border-radius: 9999px;
   background: linear-gradient(180deg, #dcdbd6 0%, #e6e5e0 100%);
@@ -985,7 +988,7 @@ button:focus-visible,
   left: 0;
   display: flex;
   align-items: stretch;
-  width: 48px;
+  width: 40px;
   pointer-events: none;
   z-index: 1;
 }
@@ -996,7 +999,7 @@ button:focus-visible,
   background: linear-gradient(180deg, #fff 0%, #f7f7f4 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 2px 0 8px -3px rgba(13,13,13,.12);
 }
-.ptx-meniscus-cap { display: block; flex: 0 0 18px; width: 18px; height: 48px; }
+.ptx-meniscus-cap { display: block; flex: 0 0 18px; width: 18px; height: 40px; }
 .ptx-num-layer {
   position: absolute;
   z-index: 2;
@@ -1004,7 +1007,7 @@ button:focus-visible,
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 0 18px;
+  padding: 0 14px;
   pointer-events: none;
 }
 .ptx-num-value {
@@ -1084,8 +1087,8 @@ button:focus-visible,
 }
 .ptx-hidden { display: none !important; }
 @media (max-width: 420px) {
-  .ptx-card-header { padding-right: 13px; padding-left: 13px; }
-  .ptx-card-body { padding-right: 13px; padding-left: 13px; }
+  .ptx-root-header { padding-right: 13px; padding-left: 13px; }
+  .ptx-root-body { padding-right: 13px; padding-left: 13px; }
   .ptx-glass-step-btn { flex-basis: 42px; width: 42px; height: 42px; }
   .ptx-slider { height: 42px; }
   .ptx-meniscus-cap { height: 42px; }
