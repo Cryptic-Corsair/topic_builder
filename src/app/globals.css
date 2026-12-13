@@ -1853,3 +1853,25 @@ button:focus-visible,
   .pt-fill { transition: none !important; }
   .pt-slider-footer > .pt-stepper button:active:not(:disabled) { transform: none; }
 }
+
+
+/* Paper target shape: rectangular brightness-style selector, not a capsule. */
+.pt-track,
+.pt-track:focus-visible {
+  border-radius: 6px !important;
+}
+.pt-trough {
+  border-radius: 6px !important;
+}
+.pt-fill {
+  border-radius: 5px !important;
+}
+.pt-ahead {
+  border-radius: 4px !important;
+}
+.pt-fill::before {
+  border-radius: 2px !important;
+}
+.pt-fill::after {
+  border-radius: 3px !important;
+}
