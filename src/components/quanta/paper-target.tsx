@@ -19,7 +19,7 @@ import {
   type Feasibility,
 } from "@/lib/assemble";
 
-const BEAD = 48;
+const BEAD = 40;
 const SPRING_STIFFNESS = 220;
 const SPRING_DAMPING = 22;
 const QUESTION_PRESETS = [5, 10, 20, 40];
@@ -156,7 +156,7 @@ function AnimatedSlider({
     const bounded = Math.max(0, Math.min(1, fraction));
     const flex = Math.max(-1, Math.min(1, flexImpulse));
     const controlX = Math.max(2, Math.min(16, 14 + flex * 5.5)).toFixed(2);
-    if (meniscus) meniscus.setAttribute("d", `M 0 0 Q ${controlX} 24 0 48 Z`);
+    if (meniscus) meniscus.setAttribute("d", `M 0 0 Q ${controlX} 20 0 40 Z`);
 
     const edge = `calc(${BEAD}px + (100% - ${BEAD}px) * ${bounded.toFixed(5)})`;
     const flexOffset = (flex * 6.5).toFixed(1);
@@ -416,8 +416,8 @@ function AnimatedSlider({
         >
           <div ref={fillRef} className="ptx-slider-fill-wrap" aria-hidden="true">
             <div className="ptx-slider-fill-body" />
-            <svg className="ptx-meniscus-cap" viewBox="0 0 18 48" preserveAspectRatio="none">
-              <path ref={meniscusRef} d="M 0 0 Q 14 24 0 48 Z" fill="#f9f9f6" />
+            <svg className="ptx-meniscus-cap" viewBox="0 0 18 40" preserveAspectRatio="none">
+              <path ref={meniscusRef} d="M 0 0 Q 14 20 0 40 Z" fill="#f9f9f6" />
             </svg>
           </div>
 
@@ -573,17 +573,8 @@ export function PaperTargetSection() {
         : `${target.count}/${maxN} questions · ${target.marks}/${maxMarks} marks`;
 
   return (
-    <section className="ptx-card" aria-label="Paper target configuration">
-      <header className="ptx-card-header">
-        <div className="ptx-card-title">
-          <TargetIcon />
-          <h3>Paper target</h3>
-        </div>
-      </header>
-
-      <div className="ptx-divider" />
-
-      <div className="ptx-card-body">
+    <section className="ptx-root" aria-label="Paper target configuration">
+      <div className="ptx-root-body">
         <div className="ptx-mode-track" role="group" aria-label="Target mode">
           <div
             className="ptx-mode-thumb"
