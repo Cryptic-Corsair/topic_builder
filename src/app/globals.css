@@ -1099,3 +1099,5 @@ button:focus-visible,
   .ptx-preset-pill { transition: none !important; }
 }
 
+
+.ptx-preset-pill:disabled { opacity: .34; cursor: not-allowed; }
