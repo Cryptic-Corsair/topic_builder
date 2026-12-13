@@ -1678,3 +1678,63 @@ button:focus-visible,
 }
 .theme-grad .pt-fill-value { color: #302516; text-shadow: none; }
 .pt-ahead { opacity: .28 !important; }
+
+/* Paper target steppers: anchored below the track, with no thumb UI. */
+.pt-slider-footer {
+  display: grid !important;
+  grid-template-columns: 28px minmax(0, 1fr) 28px !important;
+  align-items: center !important;
+  column-gap: 8px !important;
+  min-height: 26px;
+  margin-top: 4px !important;
+}
+.pt-slider-footer > .pt-stepper {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 28px;
+  height: 26px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.pt-slider-footer > .pt-stepper button {
+  display: grid !important;
+  place-items: center !important;
+  width: 26px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  border: 1px solid color-mix(in srgb, var(--q-ink) 13%, transparent) !important;
+  border-radius: 8px !important;
+  color: var(--q-ink) !important;
+  background: color-mix(in srgb, var(--q-ink) 5%, var(--q-panel, #fff)) !important;
+  font-size: 17px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+.pt-slider-footer > .pt-stepper button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--q-accent) 13%, var(--q-panel, #fff)) !important;
+  border-color: color-mix(in srgb, var(--q-accent) 40%, transparent) !important;
+}
+.pt-slider-footer > .pt-stepper button:focus-visible {
+  outline: 2px solid var(--q-accent);
+  outline-offset: 2px;
+}
+.pt-slider-footer > .pt-stepper button:disabled {
+  opacity: .3 !important;
+  cursor: not-allowed;
+}
+.pt-slider-footer .pt-scale {
+  display: flex !important;
+  justify-content: space-between !important;
+  min-width: 0;
+  padding: 0 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-slider-footer > .pt-stepper button { transition: none; }
+}
