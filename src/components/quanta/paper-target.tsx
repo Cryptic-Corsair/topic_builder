@@ -19,7 +19,7 @@ import {
   type Feasibility,
 } from "@/lib/assemble";
 
-const BEAD = 40;
+const BEAD = 30;
 const SPRING_STIFFNESS = 220;
 const SPRING_DAMPING = 22;
 const QUESTION_PRESETS = [5, 10, 20, 40];
