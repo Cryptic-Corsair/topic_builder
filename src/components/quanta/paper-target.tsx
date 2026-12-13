@@ -23,7 +23,7 @@
  * faint = no pool.
  */
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuanta, matches } from "@/lib/store";
 import {
   nearestMarks,
@@ -94,6 +94,7 @@ function RectSlider({
   stepper?: (dir: 1 | -1) => void;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const activePointerId = useRef<number | null>(null);
   const [dragging, setDragging] = useState(false);
   const span = Math.max(1, max - min);
   const pct = (n: number) => clamp(((n - min) / span) * 100, 0, 100);
@@ -110,15 +111,28 @@ function RectSlider({
   const commitFromPointer = (e: React.PointerEvent) => {
     const aim = valueFromPointer(e);
     if (aim === null) return;
-    const n = snapTo ? (snapTo(aim) ?? aim) : aim;
-    onChange(clamp(n, min, max));
+    // A null result means there is no reachable value to commit. Never fall
+    // back to the raw pointer aim, which could create an impossible target.
+    const next = snapTo ? snapTo(aim) : aim;
+    if (next === null) return;
+    onChange(clamp(next, min, max));
   };
 
-  const step = (dir: 1 | -1) => {
+  const step = (dir: 1 | -1, amount = 1) => {
     if (disabled) return;
-    const to = stepFrom ? stepFrom(value, dir) : value + dir;
-    if (to === null) return;
-    onChange(clamp(to, min, max));
+    let next = value;
+    for (let i = 0; i < amount; i++) {
+      const candidate = stepFrom ? stepFrom(next, dir) : next + dir;
+      if (candidate === null || candidate === next) break;
+      next = clamp(candidate, min, max);
+    }
+    if (next !== value) onChange(next);
+  };
+
+  const endPointer = (pointerId: number) => {
+    if (activePointerId.current !== pointerId) return;
+    activePointerId.current = null;
+    setDragging(false);
   };
 
   return (
@@ -141,21 +155,39 @@ function RectSlider({
           aria-valuemin={min}
           aria-valuemax={max}
           aria-valuenow={shown}
+          aria-valuetext={`${shown} ${label.toLowerCase()}`}
+          aria-orientation="horizontal"
+          aria-disabled={disabled}
           data-dragging={dragging ? "1" : "0"}
           data-disabled={disabled ? "1" : "0"}
           onPointerDown={(e) => {
-            if (disabled) return;
-            (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+            if (disabled || (e.pointerType === "mouse" && e.button !== 0)) return;
+            e.preventDefault();
+            activePointerId.current = e.pointerId;
+            try {
+              e.currentTarget.setPointerCapture(e.pointerId);
+            } catch {
+              // Keep the interaction usable even if capture is unavailable.
+            }
+            e.currentTarget.focus({ preventScroll: true });
             setDragging(true);
             commitFromPointer(e);
           }}
           onPointerMove={(e) => {
-            if (disabled || e.buttons !== 1) return;
+            if (disabled || activePointerId.current !== e.pointerId) return;
             commitFromPointer(e);
           }}
-          onPointerUp={() => setDragging(false)}
-          onPointerCancel={() => setDragging(false)}
-          onBlur={() => setDragging(false)}
+          onPointerUp={(e) => {
+            if (activePointerId.current !== e.pointerId) return;
+            commitFromPointer(e);
+            endPointer(e.pointerId);
+          }}
+          onPointerCancel={(e) => endPointer(e.pointerId)}
+          onLostPointerCapture={(e) => endPointer(e.pointerId)}
+          onBlur={() => {
+            activePointerId.current = null;
+            setDragging(false);
+          }}
           onKeyDown={(e) => {
             if (disabled) return;
             if (e.key === "ArrowRight" || e.key === "ArrowUp") {
@@ -164,11 +196,17 @@ function RectSlider({
             } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
               e.preventDefault();
               step(-1);
+            } else if (e.key === "PageUp") {
+              e.preventDefault();
+              step(1, 5);
+            } else if (e.key === "PageDown") {
+              e.preventDefault();
+              step(-1, 5);
             } else if (e.key === "Home" || e.key === "End") {
               e.preventDefault();
               const aim = e.key === "Home" ? min : max;
-              const n = snapTo ? snapTo(aim) : aim;
-              if (n !== null) onChange(n);
+              const next = snapTo ? snapTo(aim) : aim;
+              if (next !== null) onChange(clamp(next, min, max));
             }
           }}
           className="pt-track"
@@ -229,6 +267,18 @@ export function PaperTargetSection() {
 
   const empty = pool.length === 0;
   const countRow = clamp(target.count, 0, feas.maxN);
+
+  // Keep the stored target aligned with the currently filtered pool. Without
+  // this, a previously valid count can exceed the new slider range and the
+  // displayed count and marks domain can silently disagree.
+  useEffect(() => {
+    if (empty || feas.maxN < 1) return;
+    const next = snapTarget(feas, clamp(target.count, 1, feas.maxN), target.marks);
+    if (next.count !== target.count || next.marks !== target.marks) {
+      setTarget(next);
+    }
+  }, [empty, feas, setTarget, target.count, target.marks]);
+
   const row = countRow > 0 ? feas.rows[countRow] : null;
   const rowHas = !!row && row.some((w) => w !== 0);
 
@@ -238,8 +288,8 @@ export function PaperTargetSection() {
   const dMin = rowRuns.length ? rowRuns[0].a : 0;
   const dMax = rowRuns.length ? rowRuns[rowRuns.length - 1].b : 1;
   const marksSnap = useCallback(
-    (aim: number) => (rowHas ? nearestMarks(feas, Math.min(target.count, feas.maxN), aim) : null),
-    [feas, rowHas, target.count],
+    (aim: number) => (rowHas ? nearestMarks(feas, countRow, aim) : null),
+    [feas, rowHas, countRow],
   );
   const marksStep = useCallback(
     (from: number, dir: 1 | -1) => (rowHas ? nextReachable(feas, countRow, from, dir) : null),
@@ -249,7 +299,7 @@ export function PaperTargetSection() {
   /** Committing a question count re-snaps marks to the nearest reachable
    *  total at that count — the pair shown by the sliders is always buildable. */
   const setCount = (n: number) => setTarget(snapTarget(feas, n, target.marks));
-  const setMarks = (m: number) => setTarget({ count: target.count, marks: m });
+  const setMarks = (m: number) => setTarget({ count: countRow, marks: m });
 
   const stepQuestion = (dir: 1 | -1) => setCount(clamp(target.count + dir, 1, Math.max(1, feas.maxN)));
   const stepMark = (dir: 1 | -1) => {
