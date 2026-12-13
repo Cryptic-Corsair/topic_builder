@@ -1624,3 +1624,57 @@ button:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .pt-mode-switch button { transition: none; }
 }
+
+
+/* Paper target refinement: stronger separation, integrated values, no thumb or marker. */
+.pt-trough {
+  background: color-mix(in srgb, var(--q-ink) 15%, var(--q-panel, #fff)) !important;
+  border: 1px solid color-mix(in srgb, var(--q-ink) 13%, transparent) !important;
+}
+.pt-fill {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  box-sizing: border-box !important;
+  min-width: 44px !important;
+  padding: 0 9px 0 5px !important;
+  overflow: visible !important;
+  background: linear-gradient(100deg, #2563eb 0%, #4f46e5 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 1px 5px rgba(37,99,235,.22) !important;
+}
+.pt-fill-value {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  font-family: var(--font-qmono), monospace;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(0,0,0,.12);
+  pointer-events: none;
+}
+.pt-notch,
+.pt-thumb,
+.theme-dark .pt-thumb,
+.theme-grad .pt-thumb { display: none !important; }
+.theme-dark .pt-trough {
+  background: color-mix(in srgb, #9bb4ff 17%, var(--q-panel)) !important;
+  border-color: rgba(166,188,255,.2) !important;
+}
+.theme-dark .pt-fill {
+  background: linear-gradient(100deg, #9bb7ff 0%, #718cf0 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 1px 7px rgba(113,140,240,.24) !important;
+}
+.theme-dark .pt-fill-value { color: #101a35; text-shadow: none; }
+.theme-grad .pt-trough {
+  background: color-mix(in srgb, #d9bf8c 18%, var(--q-panel)) !important;
+  border-color: rgba(217,191,140,.22) !important;
+}
+.theme-grad .pt-fill {
+  background: linear-gradient(100deg, #e7cf9e 0%, #c5a46b 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 1px 7px rgba(0,0,0,.18) !important;
+}
+.theme-grad .pt-fill-value { color: #302516; text-shadow: none; }
+.pt-ahead { opacity: .28 !important; }
