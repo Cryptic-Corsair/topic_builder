@@ -509,7 +509,7 @@ export function PaperTargetSection() {
     }
   }, [empty, maxN, feasibility, countValue, target.count, target.marks, setTarget]);
 
-  const row = !empty && countValue > 0 ? feasibility.rows[countValue] : null;
+  const row = !empty && countValue > 0 ? feasibility.rows[countValue] ?? null : null;
   const rowHas = !!row && row.some((word) => word !== 0);
   const markRuns = useMemo(
     () => (rowHas ? reachableRuns(row, feasibility.maxM) : []),
