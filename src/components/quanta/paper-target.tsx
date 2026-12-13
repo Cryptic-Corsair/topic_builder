@@ -217,6 +217,7 @@ export function PaperTargetSection() {
   const filters = useQuanta((s) => s.filters);
   const target = useQuanta((s) => s.target);
   const setTarget = useQuanta((s) => s.setTarget);
+  const [mode, setMode] = useState<"questions" | "marks" | "both">("both");
 
   const pool = useMemo(() => questions.filter((q) => matches(q, filters)), [questions, filters]);
   const poolTotal = useMemo(() => totalMarks(pool), [pool]);
@@ -262,32 +263,42 @@ export function PaperTargetSection() {
     <section className="pt-glass" aria-label="Paper target">
       <div className="pt-card-head">
         <h3 className="pt-title">Paper target</h3>
+        <div className="pt-mode-switch" role="group" aria-label="Paper target controls">
+          <button type="button" className={mode === "questions" ? "is-active" : ""} aria-pressed={mode === "questions"} onClick={() => setMode("questions")}>Questions</button>
+          <button type="button" className={mode === "marks" ? "is-active" : ""} aria-pressed={mode === "marks"} onClick={() => setMode("marks")}>Marks</button>
+          <button type="button" className={mode === "both" ? "is-active" : ""} aria-pressed={mode === "both"} onClick={() => setMode("both")}>Both</button>
+        </div>
       </div>
 
       <div className="pt-controls">
-        <PillSlider
-          label="Questions"
-          value={target.count}
-          min={1}
-          max={Math.max(1, feas.maxN)}
-          ariaLabel="Questions in the paper"
-          disabled={empty}
-          onChange={setCount}
-          stepper={stepQuestion}
-        />
-        <PillSlider
-          label="Total marks"
-          value={target.marks}
-          min={dMin}
-          max={Math.max(dMin, dMax)}
-          ariaLabel={`Total marks at ${target.count} questions — only reachable totals can be picked`}
-          disabled={empty || !rowHas}
-          glowAhead={rowRuns}
-          onChange={setMarks}
-          snapTo={marksSnap}
-          stepFrom={marksStep}
-          stepper={stepMark}
-        />
+        {(mode === "questions" || mode === "both") && (
+          <PillSlider
+            label="Questions"
+            value={target.count}
+            min={1}
+            max={Math.max(1, feas.maxN)}
+            ariaLabel="Questions in the paper"
+            disabled={empty}
+            onChange={setCount}
+            stepper={stepQuestion}
+          />
+        )}
+        {(mode === "marks" || mode === "both") && (
+          <PillSlider
+            label="Total marks"
+            value={target.marks}
+            min={dMin}
+            max={Math.max(dMin, dMax)}
+            ariaLabel={`Total marks at ${target.count} questions — only reachable totals can be picked`}
+            disabled={empty || !rowHas}
+            glowAhead={rowRuns}
+            notchAt={80}
+            onChange={setMarks}
+            snapTo={marksSnap}
+            stepFrom={marksStep}
+            stepper={stepMark}
+          />
+        )}
       </div>
     </section>
   );
