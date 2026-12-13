@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * paper-target.tsx — compact Control-Center capsule sliders.
+ * paper-target.tsx — compact Control-Center rectangular brightness-style sliders.
  *
  * Each control keeps its label and current value in a compact header, with
  * the value repeated as text at the end of the integrated full-height fill.
@@ -58,16 +58,16 @@ function runsOf(row: Uint32Array, maxM: number): { a: number; b: number }[] {
   return runs;
 }
 
-/* ---------------------------------------------------------- pill slider */
+/* ------------------------------------------------ rectangular slider */
 
 /**
- * One control-center row: label + value on top, a 26px capsule trough with
+ * One control-center row: label + value on top, a 26px rounded-rectangle trough with
  * a full-height fill running to the thumb, the value on the thumb, and the
  * min / max numerals under the ends. Pointer drags snap through `snapTo`
  * (marks: nearest reachable total); keyboard steps through `stepFrom`
  * (marks: next reachable, so arrows visibly skip impossible numbers).
  */
-function PillSlider({
+function RectSlider({
   label,
   value,
   min,
@@ -208,7 +208,7 @@ function PillSlider({
   );
 }
 
-/* ------------------------------------------------------ the control pill */
+/* --------------------------------------------------- Paper Target section */
 
 export function PaperTargetSection() {
   const questions = useQuanta((s) => s.questions);
@@ -247,7 +247,7 @@ export function PaperTargetSection() {
   );
 
   /** Committing a question count re-snaps marks to the nearest reachable
-   *  total at that count — the pair the pill shows is always buildable. */
+   *  total at that count — the pair shown by the sliders is always buildable. */
   const setCount = (n: number) => setTarget(snapTarget(feas, n, target.marks));
   const setMarks = (m: number) => setTarget({ count: target.count, marks: m });
 
@@ -270,7 +270,7 @@ export function PaperTargetSection() {
 
       <div className="pt-controls">
         {(mode === "questions" || mode === "both") && (
-          <PillSlider
+          <RectSlider
             label="Questions"
             value={target.count}
             min={1}
@@ -282,7 +282,7 @@ export function PaperTargetSection() {
           />
         )}
         {(mode === "marks" || mode === "both") && (
-          <PillSlider
+          <RectSlider
             label="Total marks"
             value={target.marks}
             min={dMin}
