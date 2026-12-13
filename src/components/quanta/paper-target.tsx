@@ -321,9 +321,6 @@ function AnimatedSlider({
     if (next !== null) onChange(clamp(next, min, max));
   };
 
-  const pct = (raw: number) =>
-    Math.max(0, Math.min(100, ((raw - min) / Math.max(1, max - min)) * 100));
-
   return (
     <section className="ptx-slider-block" aria-label={`Pick number of ${label.toLowerCase()}`}>
       <div className="ptx-row-head">
@@ -451,11 +448,13 @@ function PresetButton({
   metric,
   value,
   active,
+  disabled,
   onClick,
 }: {
   metric: Metric;
   value: number;
   active: boolean;
+  disabled?: boolean;
   onClick: () => void;
 }) {
   return (
@@ -465,6 +464,7 @@ function PresetButton({
       data-metric={metric}
       aria-pressed={active}
       aria-label={`Set number of ${metric === "q" ? "questions" : "marks"} to ${value}`}
+      disabled={disabled}
       onClick={onClick}
     >
       {value}
@@ -643,6 +643,7 @@ export function PaperTargetSection() {
                   metric="q"
                   value={preset}
                   active={target.count === preset}
+                  disabled={empty}
                   onClick={() => applyPreset("q", preset)}
                 />
               ))}
@@ -657,6 +658,7 @@ export function PaperTargetSection() {
                   metric="m"
                   value={preset}
                   active={target.marks === preset}
+                  disabled={empty || !rowHas}
                   onClick={() => applyPreset("m", preset)}
                 />
               ))}
