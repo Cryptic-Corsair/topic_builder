@@ -862,9 +862,9 @@ button:focus-visible,
 .ptx-mode-track {
   position: relative;
   display: grid;
-  width: min(100%, 276px);
+  width: min(100%, 320px);
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 2px;
+  padding: 3px;
   border: 1px solid #b9b8b0;
   border-radius: 9999px;
   background: linear-gradient(180deg, #d9d8d2 0%, #eeede8 100%);
@@ -877,10 +877,10 @@ button:focus-visible,
 .ptx-mode-thumb {
   position: absolute;
   z-index: 1;
-  top: 3px;
-  bottom: 3px;
-  left: 3px;
-  width: calc((100% - 6px) / 3);
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 3);
   pointer-events: none;
   border: 1px solid #c4c3bb;
   border-radius: 9999px;
@@ -897,20 +897,20 @@ button:focus-visible,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  height: 24px;
-  padding: 0 8px;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
   border: 0;
   border-radius: 9999px;
   color: #666661;
   background: transparent;
-  font: 500 12px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font: 500 13px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   letter-spacing: -.005em;
   white-space: nowrap;
   cursor: pointer;
   transition: color .18s ease, transform .18s cubic-bezier(.32,1.32,.45,1);
 }
-.ptx-mode-btn svg { width: 12.5px; height: 12.5px; flex: 0 0 auto; }
+.ptx-mode-btn svg { width: 14px; height: 14px; flex: 0 0 auto; }
 .ptx-mode-btn:hover { color: #0d0d0d; }
 .ptx-mode-btn:active { transform: scale(.97); }
 .ptx-mode-btn[aria-pressed="true"] { color: #0d0d0d; font-weight: 600; }
