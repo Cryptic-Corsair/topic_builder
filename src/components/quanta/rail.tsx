@@ -424,53 +424,36 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
         </div>
 
         <div className="flex-1 px-4">
-          <section className="py-3.5 border-b border-q-line">
-            <SectionHead icon={Layers3}>Paper source</SectionHead>
-            <div className="m3-source-card">
-              <div className="m3-source-label mb-2">SOURCE PAPER</div>
-              {papers.length > 1 ? (
-                <div className="grid grid-cols-2 rounded-md border border-q-line overflow-hidden" aria-label="Select source paper" aria-busy={switching}>
-                  {papers.map((code, i) => {
-                    const meta = paperMetaOf(code);
-                    const on = activePaper.paperCode === code;
-                    return (
-                      <button
-                        key={code}
-                        onClick={() => setPaper(code)}
-                        disabled={switching}
-                        aria-pressed={on}
-                        title={meta.fileLabel + " · " + meta.unitLabel}
-                        className={"min-h-[42px] flex flex-col items-start justify-center gap-0.5 px-2.5 py-1.5 text-left transition-colors disabled:opacity-50 " +
-                          cellBorders(i, 2, papers.length) + " border-q-line " + cellState(on)}
-                      >
-                        <span className="w-full text-[11px] font-medium leading-tight truncate">{meta.fileLabel}</span>
-                        <span className={"w-full q-tag leading-tight truncate " + (on ? "text-q-accent/70" : "text-q-faint")}>{meta.unitLabel}</span>
-                      </button>
-                    );
-                  })}
+          <section className="py-3.5 border-b border-q-line" aria-label="Paper source">
+            {(() => {
+              const sourceMeta = papers.map((code) => paperMetaOf(code));
+              const unique = (values: string[]) => [...new Set(values)];
+              const quals = unique(sourceMeta.map((p) => p.qual));
+              const subjects = unique(sourceMeta.filter((p) => p.qual === activePaper.qual).map((p) => p.subject));
+              const units = unique(sourceMeta.filter((p) => p.qual === activePaper.qual && p.subject === activePaper.subject).map((p) => p.unitLabel));
+              const sources = sourceMeta.filter((p) => p.qual === activePaper.qual && p.subject === activePaper.subject && p.unitLabel === activePaper.unitLabel);
+              const selectClass = "w-full min-w-0 h-9 rounded-md border border-q-line bg-q-panel px-2.5 text-[11.5px] text-q-ink focus:outline-none focus:border-q-accent/50 disabled:opacity-50";
+              const choose = (predicate: (p: PaperMeta) => boolean) => {
+                const next = sourceMeta.find(predicate);
+                if (next && next.paperCode !== activePaper.paperCode) setPaper(next.paperCode);
+              };
+              return (
+                <div className="grid grid-cols-2 gap-2" aria-busy={switching}>
+                  <select aria-label="Qualification" className={selectClass} value={activePaper.qual} disabled={switching || quals.length < 2} onChange={(e) => choose((p) => p.qual === e.target.value)}>
+                    {quals.map((v) => <option key={v} value={v}>{v}</option>)}
+                  </select>
+                  <select aria-label="Subject" className={selectClass} value={activePaper.subject} disabled={switching || subjects.length < 2} onChange={(e) => choose((p) => p.qual === activePaper.qual && p.subject === e.target.value)}>
+                    {subjects.map((v) => <option key={v} value={v}>{sourceMeta.find((p) => p.subject === v)?.subjectDisplay ?? v}</option>)}
+                  </select>
+                  <select aria-label="Unit" className={selectClass} value={activePaper.unitLabel} disabled={switching || units.length < 2} onChange={(e) => choose((p) => p.qual === activePaper.qual && p.subject === activePaper.subject && p.unitLabel === e.target.value)}>
+                    {units.map((v) => <option key={v} value={v}>{v}</option>)}
+                  </select>
+                  <select aria-label="Source paper" className={selectClass} value={activePaper.paperCode} disabled={switching || sources.length < 2} onChange={(e) => setPaper(e.target.value)}>
+                    {sources.map((p) => <option key={p.paperCode} value={p.paperCode}>{p.fileLabel}</option>)}
+                  </select>
                 </div>
-              ) : (
-                <div className="m3-source-select m3-source-static" aria-label="Selected source paper">
-                  {activePaper.fileLabel} · {activePaper.unitLabel}
-                </div>
-              )}
-              <div className="m3-source-meta">
-                <div className="min-w-0">
-                  <div className="text-[13px] font-semibold text-q-ink truncate">
-                    Edexcel {activePaper.qual} · {activePaper.subjectDisplay}
-                  </div>
-                  <div className="q-tag text-q-muted mt-1">{activePaper.unitLabel}</div>
-                </div>
-                <div className="m3-source-count">
-                  <span className="text-[16px] font-semibold leading-none tabular-nums text-q-ink">{paperQuestions.length}</span>
-                  <span className="q-tag text-q-muted mt-1">questions</span>
-                </div>
-              </div>
-              <div className="m3-source-foot q-tag text-q-faint">
-                {sessions.length} exam sessions
-                {years.length > 1 ? ` · ${years[0]}–${years[years.length - 1]}` : ""}
-              </div>
-            </div>
+              );
+            })()}
           </section>
 
           {/* ── Paper target — SECOND: after choosing the source paper,
