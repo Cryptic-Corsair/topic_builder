@@ -1264,3 +1264,92 @@ button:focus-visible,
   color: var(--q-accent);
   opacity: .72;
 }
+
+/* ── Refined segmented controls: quiet depth, precise seams, clear selection ── */
+.q-segmented {
+  gap: 2px;
+  padding: 2px;
+  overflow: hidden;
+  border: 1px solid var(--q-line);
+  border-radius: 10px;
+  background: var(--q-panel-2);
+  box-shadow:
+    inset 0 1px 2px rgba(9, 9, 11, .055),
+    0 1px 1px rgba(9, 9, 11, .025);
+}
+.q-segmented > button {
+  min-width: 0;
+  border: 0 !important;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--q-muted);
+  transition:
+    background-color .16s ease,
+    color .16s ease,
+    box-shadow .16s ease,
+    transform .16s ease;
+}
+.q-segmented > button:not(.q-on):hover {
+  background: color-mix(in srgb, var(--q-panel) 72%, transparent);
+  color: var(--q-ink);
+}
+.q-segmented > button.q-on {
+  background: var(--q-panel);
+  color: var(--q-accent);
+  box-shadow:
+    0 1px 2px rgba(9, 9, 11, .10),
+    0 0 0 1px var(--q-accent-ring),
+    inset 0 1px 0 rgba(255, 255, 255, .58);
+}
+.theme-dark .q-segmented > button.q-on {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, .28),
+    0 0 0 1px var(--q-accent-ring),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+.q-segmented > button:active {
+  transform: scale(.985);
+}
+.q-segmented-option {
+  min-height: 32px;
+  line-height: 1.15;
+}
+.q-segmented-option .q-tag {
+  color: var(--q-faint);
+}
+.q-segmented-option.q-on .q-tag {
+  color: var(--q-accent);
+  opacity: .72;
+}
+
+/* Difficulty uses the same material language, with roomier 2×2 tiles. */
+.m3-difficulty-grid {
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--q-line);
+  border-radius: 10px;
+  background: var(--q-panel-2);
+  box-shadow: inset 0 1px 2px rgba(9, 9, 11, .055);
+}
+.m3-difficulty-tile {
+  min-height: 48px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+}
+.m3-difficulty-tile[aria-pressed="true"] {
+  border: 0;
+  background: var(--q-panel);
+  color: var(--q-accent);
+  box-shadow:
+    0 1px 2px rgba(9, 9, 11, .10),
+    0 0 0 1px var(--q-accent-ring),
+    inset 0 1px 0 rgba(255, 255, 255, .58);
+}
+.theme-dark .m3-difficulty-tile[aria-pressed="true"] {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, .28),
+    0 0 0 1px var(--q-accent-ring),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+
