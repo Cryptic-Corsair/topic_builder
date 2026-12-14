@@ -10,7 +10,7 @@ import {
   RAMP_SHAPES,
   type Strategy,
 } from "@/lib/assemble";
-import { Shuffle, PanelLeftClose, PanelLeftOpen, UnfoldHorizontal, FoldHorizontal, Layers3, Filter, Wand2, Paintbrush, ChevronDown } from "lucide-react";
+import { Shuffle, PanelLeftClose, PanelLeftOpen, UnfoldHorizontal, FoldHorizontal, Layers3, Filter, Wand2, Paintbrush } from "lucide-react";
 import { shortSession } from "@/components/quanta/bank";
 import { useBranding, DEFAULT_PAPER_SETTINGS, PAPER_ACCENTS, type PaperSettings, type PaperFontFace, type CoverStyle, type PaperAccent } from "@/lib/branding-store";
 import { useShallow } from "zustand/react/shallow";
@@ -427,34 +427,33 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
           <section className="py-3.5 border-b border-q-line">
             <SectionHead icon={Layers3}>Paper source</SectionHead>
             <div className="m3-source-card">
-              <label htmlFor="paper-source-select" className="m3-source-label">SOURCE PAPER</label>
-              <div className="relative">
-                {papers.length > 1 ? (
-                  <select
-                    id="paper-source-select"
-                    value={activePaper.paperCode}
-                    onChange={(e) => setPaper(e.target.value)}
-                    disabled={switching}
-                    aria-label="Select source paper"
-                    aria-busy={switching}
-                    className="m3-source-select"
-                  >
-                    {papers.map((code) => {
-                      const meta = paperMetaOf(code);
-                      return (
-                        <option key={code} value={code}>
-                          {meta.fileLabel} · {meta.unitLabel}
-                        </option>
-                      );
-                    })}
-                  </select>
-                ) : (
-                  <div className="m3-source-select m3-source-static" aria-label="Selected source paper">
-                    {activePaper.fileLabel} · {activePaper.unitLabel}
-                  </div>
-                )}
-                <ChevronDown size={16} className="m3-source-chevron" aria-hidden="true" />
-              </div>
+              <div className="m3-source-label mb-2">SOURCE PAPER</div>
+              {papers.length > 1 ? (
+                <div className="grid grid-cols-2 rounded-md border border-q-line overflow-hidden" aria-label="Select source paper" aria-busy={switching}>
+                  {papers.map((code, i) => {
+                    const meta = paperMetaOf(code);
+                    const on = activePaper.paperCode === code;
+                    return (
+                      <button
+                        key={code}
+                        onClick={() => setPaper(code)}
+                        disabled={switching}
+                        aria-pressed={on}
+                        title={meta.fileLabel + " · " + meta.unitLabel}
+                        className={"min-h-[42px] flex flex-col items-start justify-center gap-0.5 px-2.5 py-1.5 text-left transition-colors disabled:opacity-50 " +
+                          cellBorders(i, 2, papers.length) + " border-q-line " + cellState(on)}
+                      >
+                        <span className="w-full text-[11px] font-medium leading-tight truncate">{meta.fileLabel}</span>
+                        <span className={"w-full q-tag leading-tight truncate " + (on ? "text-q-accent/70" : "text-q-faint")}>{meta.unitLabel}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="m3-source-select m3-source-static" aria-label="Selected source paper">
+                  {activePaper.fileLabel} · {activePaper.unitLabel}
+                </div>
+              )}
               <div className="m3-source-meta">
                 <div className="min-w-0">
                   <div className="text-[13px] font-semibold text-q-ink truncate">
@@ -665,27 +664,29 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               <SectionLabel right={diffActive ? <span className="q-tag text-q-accent">filtered</span> : undefined}>
                 Difficulty
               </SectionLabel>
-              <div className="m3-difficulty-grid">
+              <div className="grid grid-cols-2 rounded-md border border-q-line overflow-hidden">
                 <button
                   onClick={() => filters.difficulty.forEach(toggleDifficulty)}
                   aria-pressed={!diffActive}
-                  className="m3-difficulty-tile"
+                  className={"min-h-[42px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors " +
+                    cellBorders(0, 2, 4) + " border-q-line " + cellState(!diffActive)}
                 >
                   <span>ALL</span>
-                  <span className="m3-difficulty-count">{(diffCounts.get("easy") ?? 0) + (diffCounts.get("medium") ?? 0) + (diffCounts.get("hard") ?? 0)}</span>
+                  <span className={"q-tag font-normal " + (!diffActive ? "text-q-accent/70" : "text-q-faint")}>{(diffCounts.get("easy") ?? 0) + (diffCounts.get("medium") ?? 0) + (diffCounts.get("hard") ?? 0)}</span>
                 </button>
-                {DIFFS.map((d) => {
+                {DIFFS.map((d, i) => {
                   const on = filters.difficulty.includes(d.key);
                   return (
                     <button
                       key={d.key}
                       onClick={() => toggleDifficulty(d.key)}
                       aria-pressed={on}
-                      className="m3-difficulty-tile"
+                      className={"min-h-[42px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors " +
+                        cellBorders(i + 1, 2, 4) + " border-q-line " + cellState(on)}
                       title={`${d.label} — ${diffCounts.get(d.key) ?? 0} questions`}
                     >
                       <span>{d.label.toUpperCase()}</span>
-                      <span className="m3-difficulty-count">{diffCounts.get(d.key) ?? 0}</span>
+                      <span className={"q-tag font-normal " + (on ? "text-q-accent/70" : "text-q-faint")}>{diffCounts.get(d.key) ?? 0}</span>
                     </button>
                   );
                 })}
@@ -696,29 +697,23 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               <SectionLabel right={typeActive ? <span className="q-tag text-q-accent">filtered</span> : undefined}>
                 Question type
               </SectionLabel>
-              <div className="grid grid-cols-2 rounded-md border border-q-line overflow-hidden">
-                <button
-                  onClick={clearTypes}
-                  aria-pressed={!typeActive}
-                  className={"col-span-2 flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] font-medium transition-colors border-b border-q-line " + cellState(!typeActive)}
-                >
-                  <span>Both</span>
-                  <span className={"q-tag font-normal " + (!typeActive ? "text-q-accent/70" : "text-q-faint")}>
-                    {(typeCounts.get("mcq") ?? 0) + (typeCounts.get("written") ?? 0)}
-                  </span>
-                </button>
-                {TYPES.map((t, i) => {
-                  const on = filters.types.length === 1 && filters.types[0] === t.key;
+              <div className="grid grid-cols-3 rounded-md border border-q-line overflow-hidden">
+                {[
+                  { key: "both", label: "Both", count: (typeCounts.get("mcq") ?? 0) + (typeCounts.get("written") ?? 0) },
+                  { key: "mcq", label: "MCQ", count: typeCounts.get("mcq") ?? 0 },
+                  { key: "written", label: "Written", count: typeCounts.get("written") ?? 0 },
+                ].map((option, i) => {
+                  const on = option.key === "both" ? !typeActive : filters.types.length === 1 && filters.types[0] === option.key;
                   return (
                     <button
-                      key={t.key}
-                      onClick={() => (on ? clearTypes() : setTypes([t.key]))}
+                      key={option.key}
+                      onClick={() => option.key === "both" ? clearTypes() : setTypes([option.key as QType])}
                       aria-pressed={on}
-                      className={"flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] transition-colors " +
-                        cellBorders(i, 2, TYPES.length) + " border-q-line " + cellState(on)}
+                      className={"h-[38px] flex flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium transition-colors " +
+                        cellBorders(i, 3, 3) + " border-q-line " + cellState(on)}
                     >
-                      <span>{t.label}</span>
-                      <span className={"q-tag font-normal " + (on ? "text-q-accent/70" : "text-q-faint")}>{typeCounts.get(t.key) ?? 0}</span>
+                      <span>{option.label}</span>
+                      <span className={"q-tag font-normal " + (on ? "text-q-accent/70" : "text-q-faint")}>{option.count}</span>
                     </button>
                   );
                 })}
