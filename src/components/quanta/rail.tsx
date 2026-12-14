@@ -67,17 +67,6 @@ function SectionHead({
   );
 }
 
-/** Border set for cells of a joined (gap-free) grid block: hairlines between
- *  neighbours, none on the outer edge — the block reads as one solid panel. */
-function cellBorders(i: number, cols: number, total: number): string {
-  const parts: string[] = [];
-  const lastRowStart = total - (total % cols === 0 ? cols : total % cols);
-  const isLastRow = i >= lastRowStart;
-  if (i % cols !== cols - 1 && i !== total - 1) parts.push("border-r");
-  if (!isLastRow) parts.push("border-b");
-  return parts.join(" ");
-}
-
 /** Shared classes for every cell inside a joined block — flat by default,
  *  quiet accent wash when selected (never a solid black block). */
 function cellState(on: boolean): string {
