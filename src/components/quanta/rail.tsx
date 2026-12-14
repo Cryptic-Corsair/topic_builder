@@ -91,7 +91,7 @@ function Seg3({
 }) {
   return (
     <div className="grid grid-cols-3 q-segmented">
-      {options.map((o, i) => (
+      {options.map((o) => (
         <button
           key={o.key}
           onClick={() => onChange(o.key)}
@@ -505,7 +505,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                       <span>All</span>
                       <span className={"q-tag tabular-nums " + (!sessionActive ? "text-q-accent/70" : "text-q-faint")}>{shownTotal}</span>
                     </button>
-                    {shownSessions.map(([key, s], i) => {
+                    {shownSessions.map(([key, s]) => {
                       const on = filters.sessions.includes(key);
                       return (
                         <button
@@ -768,7 +768,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
             <div className="pt-3">
 
             <div className="grid grid-cols-2 q-segmented">
-              {STRATEGIES.map((s: { key: Strategy; label: string; hint: string }, i) => {
+              {STRATEGIES.map((s: { key: Strategy; label: string; hint: string }) => {
                 const on = strategy === s.key;
                 return (
                   <button
@@ -791,7 +791,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                 <>
                   <SectionLabel>Difficulty progression</SectionLabel>
                   <div className="grid grid-cols-3 q-segmented">
-                    {RAMP_SHAPES.map((r, i) => {
+                    {RAMP_SHAPES.map((r) => {
                       const on = ramp === r.key;
                       return (
                         <button
@@ -810,7 +810,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                 <>
                   <SectionLabel>Question distribution</SectionLabel>
                   <div className="grid grid-cols-3 q-segmented">
-                    {SPREADS.map((s, i) => {
+                    {SPREADS.map((s) => {
                       const on = spread === s.key;
                       return (
                         <button
