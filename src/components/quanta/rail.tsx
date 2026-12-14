@@ -428,10 +428,8 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
             {(() => {
               const sourceMeta = papers.map((code) => paperMetaOf(code));
               const unique = (values: string[]) => [...new Set(values)];
-              const quals = unique(sourceMeta.map((p) => p.qual));
-              const subjects = unique(sourceMeta.filter((p) => p.qual === activePaper.qual).map((p) => p.subject));
-              const units = unique(sourceMeta.filter((p) => p.qual === activePaper.qual && p.subject === activePaper.subject).map((p) => p.unitLabel));
-              const sources = sourceMeta.filter((p) => p.qual === activePaper.qual && p.subject === activePaper.subject && p.unitLabel === activePaper.unitLabel);
+              const subjects = unique(sourceMeta.map((p) => p.subject));
+              const units = unique(sourceMeta.filter((p) => p.subject === activePaper.subject).map((p) => p.unitLabel));
               const selectClass = "w-full min-w-0 h-9 rounded-md border border-q-line bg-q-panel px-2.5 text-[11.5px] text-q-ink focus:outline-none focus:border-q-accent/50 disabled:opacity-50";
               const choose = (predicate: (p: PaperMeta) => boolean) => {
                 const next = sourceMeta.find(predicate);
@@ -439,17 +437,11 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               };
               return (
                 <div className="grid grid-cols-2 gap-2" aria-busy={switching}>
-                  <select aria-label="Qualification" className={selectClass} value={activePaper.qual} disabled={switching} onChange={(e) => choose((p) => p.qual === e.target.value)}>
-                    {quals.map((v) => <option key={v} value={v}>{v}</option>)}
-                  </select>
-                  <select aria-label="Subject" className={selectClass} value={activePaper.subject} disabled={switching} onChange={(e) => choose((p) => p.qual === activePaper.qual && p.subject === e.target.value)}>
+                  <select aria-label="Subject" className={selectClass} value={activePaper.subject} disabled={switching} onChange={(e) => choose((p) => p.subject === e.target.value)}>
                     {subjects.map((v) => <option key={v} value={v}>{sourceMeta.find((p) => p.subject === v)?.subjectDisplay ?? v}</option>)}
                   </select>
-                  <select aria-label="Unit" className={selectClass} value={activePaper.unitLabel} disabled={switching} onChange={(e) => choose((p) => p.qual === activePaper.qual && p.subject === activePaper.subject && p.unitLabel === e.target.value)}>
+                  <select aria-label="Unit" className={selectClass} value={activePaper.unitLabel} disabled={switching} onChange={(e) => choose((p) => p.subject === activePaper.subject && p.unitLabel === e.target.value)}>
                     {units.map((v) => <option key={v} value={v}>{v}</option>)}
-                  </select>
-                  <select aria-label="Source paper" className={selectClass} value={activePaper.paperCode} disabled={switching} onChange={(e) => setPaper(e.target.value)}>
-                    {sources.map((p) => <option key={p.paperCode} value={p.paperCode}>{p.fileLabel}</option>)}
                   </select>
                 </div>
               );
