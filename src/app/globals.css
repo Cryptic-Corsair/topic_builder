@@ -1124,108 +1124,140 @@ button:focus-visible,
 .ptx-preset-pill:disabled { opacity: .34; cursor: not-allowed; }
 
 
-/* ── Sidebar capsule system ──────────────────────────────────────
- * A common quiet surface for source, filter, compose and studio
- * controls. Selected states use the active theme's accent rather
- * than stacking several unrelated borders and fills.
- */
-.ptx-side-pill {
-  border-radius: 9999px;
-  border-color: var(--q-line);
-  color: var(--q-muted);
-  background: linear-gradient(180deg, var(--q-panel), var(--q-panel-2));
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.68),
-    0 1px 2px rgba(9,9,11,.045);
-  transition:
-    color .16s ease,
-    background-color .16s ease,
-    border-color .16s ease,
-    box-shadow .16s ease,
-    transform .16s ease;
-}
-.ptx-side-pill:hover:not(:disabled):not([aria-pressed="true"]) {
-  border-color: var(--q-line-strong);
-  color: var(--q-ink);
-  background: var(--q-panel);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.74),
-    0 2px 4px rgba(9,9,11,.065);
-  transform: translateY(-1px);
-}
-.ptx-side-pill[aria-pressed="true"] {
-  border-color: transparent;
-  color: var(--q-accent);
-  background: var(--q-accent-soft);
-  box-shadow:
-    inset 0 0 0 1px var(--q-accent-ring),
-    0 1px 2px rgba(9,9,11,.045);
-}
-.ptx-side-pill:active:not(:disabled) {
-  transform: scale(.975);
-}
-.ptx-side-pill:disabled {
-  opacity: .42;
-  cursor: not-allowed;
-}
-.theme-dark .ptx-side-pill {
-  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012)), var(--q-panel);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 1px 2px rgba(0,0,0,.2);
-}
-.theme-dark .ptx-side-pill[aria-pressed="true"] {
-  background: var(--q-accent-soft);
-  color: var(--q-accent);
-}
-.theme-grad .ptx-side-pill[aria-pressed="true"] {
-  background: var(--q-accent);
-  color: var(--q-accent-fg);
-  box-shadow: 0 1px 2px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.16);
-}
 
 
-/* Paper source: a distinct selector and information surface, not another filter chip. */
-.ptx-source-panel {
-  background:
-    linear-gradient(145deg, var(--q-panel-2), var(--q-panel) 58%);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.58),
-    0 1px 3px rgba(9,9,11,.045);
-}
-.ptx-source-select {
-  appearance: auto;
-  border: 1px solid var(--q-line-strong);
-  background: var(--q-panel);
-  border-radius: 9px;
-  box-shadow: inset 0 1px 2px rgba(9,9,11,.04);
-}
-.ptx-source-select:focus {
-  border-color: var(--q-accent);
-  outline: 0;
-  box-shadow: 0 0 0 3px var(--q-accent-ring);
-}
-.ptx-side-option {
-  border-radius: 12px;
-  border-color: var(--q-line);
-  color: var(--q-muted);
-  background: var(--q-panel);
-  box-shadow: 0 1px 2px rgba(9,9,11,.035);
-}
-.ptx-side-option:hover:not([aria-pressed="true"]) {
-  border-color: var(--q-line-strong);
+/* Material 3 source selector: one clear filled field, quiet metadata. */
+.m3-source-card {
+  padding: 12px;
+  border: 1px solid var(--q-line);
+  border-radius: 16px;
   background: var(--q-panel-2);
+}
+.m3-source-label {
+  display: block;
+  margin: 0 0 7px 4px;
+  color: var(--q-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .075em;
+  line-height: 1.2;
+}
+.m3-source-select {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 48px;
+  padding: 0 42px 0 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--q-panel);
+  color: var(--q-ink);
+  font: 500 13px/1.2 inherit;
+  box-shadow: inset 0 1px 2px rgba(9,9,11,.035);
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.m3-source-select:hover:not(:disabled) {
+  background: var(--q-panel);
+  border-color: var(--q-line-strong);
+}
+.m3-source-select:focus-visible {
+  outline: none;
+  border-color: var(--q-accent);
+  box-shadow: 0 0 0 2px var(--q-accent-ring);
+}
+.m3-source-select:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+.m3-source-static {
+  cursor: default;
+}
+.m3-source-chevron {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  color: var(--q-muted);
+  pointer-events: none;
+}
+.m3-source-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 2px 0;
+}
+.m3-source-count {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 62px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--q-panel);
+  font-variant-numeric: tabular-nums;
+}
+.m3-source-foot {
+  margin-top: 10px;
+  padding: 9px 2px 0;
+  border-top: 1px solid var(--q-line);
+}
+
+/* Centered 2×2 Material-style difficulty selection. */
+.m3-difficulty-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.m3-difficulty-tile {
+  display: flex;
+  min-width: 0;
+  min-height: 52px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid var(--q-line);
+  border-radius: 12px;
+  background: var(--q-panel-2);
+  color: var(--q-muted);
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: .035em;
+  line-height: 1.15;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.m3-difficulty-tile:hover:not([aria-pressed="true"]) {
+  border-color: var(--q-line-strong);
+  background: var(--q-panel);
   color: var(--q-ink);
 }
-.ptx-side-option[aria-pressed="true"] {
+.m3-difficulty-tile[aria-pressed="true"] {
   border-color: var(--q-accent-ring);
-  color: var(--q-ink);
   background: var(--q-accent-soft);
+  color: var(--q-accent);
   box-shadow: inset 0 0 0 1px var(--q-accent-ring);
 }
-.theme-dark .ptx-source-panel {
-  background: linear-gradient(145deg, rgba(255,255,255,.035), transparent 70%), var(--q-panel);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.055);
+.m3-difficulty-tile:active {
+  transform: scale(.98);
 }
-.theme-grad .ptx-source-panel {
-  background: linear-gradient(145deg, rgba(217,191,140,.10), transparent 72%), var(--q-panel);
-  box-shadow: inset 0 1px 0 rgba(237,232,222,.08);
+.m3-difficulty-tile:focus-visible {
+  outline: 2px solid var(--q-accent);
+  outline-offset: 2px;
+}
+.m3-difficulty-count {
+  color: var(--q-muted);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.m3-difficulty-tile[aria-pressed="true"] .m3-difficulty-count {
+  color: var(--q-accent);
+  opacity: .72;
 }
