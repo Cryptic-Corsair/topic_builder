@@ -781,7 +781,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
             </summary>
             <div className="pt-3">
 
-            <div className="grid grid-cols-2 rounded-md border border-q-line overflow-hidden">
+            <div className="grid grid-cols-2 q-segmented">
               {STRATEGIES.map((s: { key: Strategy; label: string; hint: string }, i) => {
                 const on = strategy === s.key;
                 return (
@@ -825,7 +825,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               ) : (
                 <>
                   <SectionLabel>Question distribution</SectionLabel>
-                  <div className="grid grid-cols-3 rounded-md border border-q-line overflow-hidden">
+                  <div className="grid grid-cols-3 q-segmented">
                     {SPREADS.map((s, i) => {
                       const on = spread === s.key;
                       return (
