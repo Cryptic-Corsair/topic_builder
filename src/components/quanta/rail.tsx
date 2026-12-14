@@ -696,34 +696,32 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               <SectionLabel right={typeActive ? <span className="q-tag text-q-accent">filtered</span> : undefined}>
                 Question type
               </SectionLabel>
-              <div className="flex flex-wrap gap-1.5">
-                {TYPES.map((t) => {
+              <div className="grid grid-cols-2 rounded-md border border-q-line overflow-hidden">
+                <button
+                  onClick={clearTypes}
+                  aria-pressed={!typeActive}
+                  className={"col-span-2 flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] font-medium transition-colors border-b border-q-line " + cellState(!typeActive)}
+                >
+                  <span>Both</span>
+                  <span className={"q-tag font-normal " + (!typeActive ? "text-q-accent/70" : "text-q-faint")}>
+                    {(typeCounts.get("mcq") ?? 0) + (typeCounts.get("written") ?? 0)}
+                  </span>
+                </button>
+                {TYPES.map((t, i) => {
                   const on = filters.types.length === 1 && filters.types[0] === t.key;
                   return (
                     <button
                       key={t.key}
                       onClick={() => (on ? clearTypes() : setTypes([t.key]))}
                       aria-pressed={on}
-                      className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
-                        (on ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
+                      className={"flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] transition-colors " +
+                        cellBorders(i, 2, TYPES.length) + " border-q-line " + cellState(on)}
                     >
-                      {t.label}
+                      <span>{t.label}</span>
                       <span className={"q-tag font-normal " + (on ? "text-q-accent/70" : "text-q-faint")}>{typeCounts.get(t.key) ?? 0}</span>
                     </button>
                   );
                 })}
-                {/* "Both" — the default (every type); mirrors the sessions "All". */}
-                <button
-                  onClick={clearTypes}
-                  aria-pressed={!typeActive}
-                  className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
-                    (!typeActive ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
-                >
-                  Both
-                  <span className={"q-tag font-normal " + (!typeActive ? "text-q-accent/70" : "text-q-faint")}>
-                    {(typeCounts.get("mcq") ?? 0) + (typeCounts.get("written") ?? 0)}
-                  </span>
-                </button>
               </div>
             </div>
 
@@ -736,8 +734,18 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               <SectionLabel right={kindsActive ? <span className="q-tag text-q-accent">{filters.kinds.length} on</span> : undefined}>
                 Question kind
               </SectionLabel>
-              <div className="flex flex-wrap gap-1.5">
-                {QKINDS.map((k) => {
+              <div className="grid grid-cols-2 rounded-md border border-q-line overflow-hidden">
+                <button
+                  onClick={clearKinds}
+                  aria-pressed={!kindsActive}
+                  className={"col-span-2 flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] font-medium transition-colors border-b border-q-line " + cellState(!kindsActive)}
+                >
+                  <span>Any</span>
+                  <span className={"q-tag font-normal " + (!kindsActive ? "text-q-accent/70" : "text-q-faint")}>
+                    {QKINDS.reduce((total, k) => total + (kindCounts.get(k.key) ?? 0), 0)}
+                  </span>
+                </button>
+                {QKINDS.map((k, i) => {
                   const on = filters.kinds.includes(k.key);
                   return (
                     <button
@@ -745,23 +753,14 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                       onClick={() => toggleKind(k.key)}
                       aria-pressed={on}
                       title={k.hint}
-                      className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
-                        (on ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
+                      className={"flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] transition-colors " +
+                        cellBorders(i, 2, QKINDS.length) + " border-q-line " + cellState(on)}
                     >
-                      {k.label}
-                      <span className={"q-tag font-normal " + (on ? "text-q-accent/70" : "text-q-faint")}>{kindCounts.get(k.key) ?? 0}</span>
+                      <span className="truncate">{k.label}</span>
+                      <span className={"q-tag font-normal shrink-0 " + (on ? "text-q-accent/70" : "text-q-faint")}>{kindCounts.get(k.key) ?? 0}</span>
                     </button>
                   );
                 })}
-                {/* "Any" — the default (every kind); mirrors the sessions "All". */}
-                <button
-                  onClick={clearKinds}
-                  aria-pressed={!kindsActive}
-                  className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
-                    (!kindsActive ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
-                >
-                  Any
-                </button>
               </div>
             </div>
           </section>
