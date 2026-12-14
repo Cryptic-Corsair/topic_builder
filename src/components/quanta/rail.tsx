@@ -10,7 +10,7 @@ import {
   RAMP_SHAPES,
   type Strategy,
 } from "@/lib/assemble";
-import { Shuffle, PanelLeftClose, PanelLeftOpen, UnfoldHorizontal, FoldHorizontal, Layers3, Filter, Wand2, Paintbrush, SlidersHorizontal } from "lucide-react";
+import { Shuffle, PanelLeftClose, PanelLeftOpen, UnfoldHorizontal, FoldHorizontal, Layers3, Filter, Wand2, Paintbrush, ChevronDown } from "lucide-react";
 import { shortSession } from "@/components/quanta/bank";
 import { useBranding, DEFAULT_PAPER_SETTINGS, PAPER_ACCENTS, type PaperSettings, type PaperFontFace, type CoverStyle, type PaperAccent } from "@/lib/branding-store";
 import { useShallow } from "zustand/react/shallow";
@@ -57,7 +57,7 @@ function SectionHead({
   return (
     <div className="flex items-center justify-between gap-2 mb-2.5">
       <div className="flex items-center gap-2 min-w-0">
-        <span className="grid place-items-center w-[22px] h-[22px] rounded-full bg-q-accentsoft text-q-accent shrink-0">
+        <span className="grid place-items-center w-[22px] h-[22px] rounded-md bg-q-accentsoft text-q-accent shrink-0">
           <Icon size={12} />
         </span>
         <span className="q-label">{children}</span>
@@ -101,15 +101,17 @@ function Seg3({
   options: { key: string; label: string; hint?: string }[];
 }) {
   return (
-    <div className="grid grid-cols-3 gap-1.5">
-      {options.map((o) => (
+    <div className="grid grid-cols-3 rounded-md border border-q-line overflow-hidden">
+      {options.map((o, i) => (
         <button
           key={o.key}
           onClick={() => onChange(o.key)}
           aria-pressed={value === o.key}
           title={o.hint}
           className={
-            "ptx-side-pill h-9 px-2 text-[11px] font-medium border border-q-line transition-all " +
+            "h-[32px] text-[11px] font-medium transition-colors " +
+            cellBorders(i, 3, options.length) +
+            " border-q-line " +
             cellState(value === o.key)
           }
         >
@@ -424,20 +426,18 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
         <div className="flex-1 px-4">
           <section className="py-3.5 border-b border-q-line">
             <SectionHead icon={Layers3}>Paper source</SectionHead>
-            <div className="ptx-source-panel overflow-hidden rounded-xl border border-q-line bg-q-panel">
-              <div className="px-3 pt-3 pb-3">
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="q-tag text-q-faint">SOURCE PAPER</span>
-                  <span className="q-tag text-q-muted tabular-nums">{paperQuestions.length} questions</span>
-                </div>
+            <div className="m3-source-card">
+              <label htmlFor="paper-source-select" className="m3-source-label">SOURCE PAPER</label>
+              <div className="relative">
                 {papers.length > 1 ? (
                   <select
+                    id="paper-source-select"
                     value={activePaper.paperCode}
                     onChange={(e) => setPaper(e.target.value)}
                     disabled={switching}
                     aria-label="Select source paper"
                     aria-busy={switching}
-                    className="ptx-source-select w-full h-9 rounded-lg px-3 text-[12.5px] font-medium text-q-ink focus:outline-none transition-colors disabled:opacity-50"
+                    className="m3-source-select"
                   >
                     {papers.map((code) => {
                       const meta = paperMetaOf(code);
@@ -449,35 +449,43 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                     })}
                   </select>
                 ) : (
-                  <div className="ptx-source-select w-full h-9 flex items-center justify-between gap-2 px-3 text-[12.5px] font-medium text-q-ink">
-                    <span className="text-[12.5px] font-semibold text-q-ink">{activePaper.fileLabel}</span>
-                    <span className="q-tag text-q-faint">Selected</span>
+                  <div className="m3-source-select m3-source-static" aria-label="Selected source paper">
+                    {activePaper.fileLabel} · {activePaper.unitLabel}
                   </div>
                 )}
+                <ChevronDown size={16} className="m3-source-chevron" aria-hidden="true" />
               </div>
-              <div className="border-t border-q-line/70 px-3 py-3">
-                <div className="text-[14px] font-semibold tracking-[-0.02em] text-q-ink">
-                  Edexcel {activePaper.qual} · {activePaper.subjectDisplay}
+              <div className="m3-source-meta">
+                <div className="min-w-0">
+                  <div className="text-[13px] font-semibold text-q-ink truncate">
+                    Edexcel {activePaper.qual} · {activePaper.subjectDisplay}
+                  </div>
+                  <div className="q-tag text-q-muted mt-1">{activePaper.unitLabel}</div>
                 </div>
-                <div className="text-[11.5px] text-q-muted mt-1">{activePaper.unitLabel}</div>
-                <div className="flex flex-wrap items-center gap-1.5 mt-3">
-                  <span className="q-tag rounded-full bg-q-panel2 px-2.5 py-1 text-q-muted">
-                    {sessions.length} sessions
-                  </span>
-                  <span className="q-tag rounded-full bg-q-panel2 px-2.5 py-1 text-q-muted">
-                    {years.length > 1 ? `${years[0]}–${years[years.length - 1]}` : years[0] ?? "No sessions"}
-                  </span>
+                <div className="m3-source-count">
+                  <span className="text-[16px] font-semibold leading-none tabular-nums text-q-ink">{paperQuestions.length}</span>
+                  <span className="q-tag text-q-muted mt-1">questions</span>
                 </div>
+              </div>
+              <div className="m3-source-foot q-tag text-q-faint">
+                {sessions.length} exam sessions
+                {years.length > 1 ? ` · ${years[0]}–${years[years.length - 1]}` : ""}
               </div>
             </div>
           </section>
+
+          {/* ── Paper target — SECOND: after choosing the source paper,
+              set the exact question / marks pair before refining the pool. */}
+          <div className="my-4">
+            <PaperTargetSection />
+          </div>
 
           <section className="py-3.5 border-b border-q-line">
             <SectionHead
               icon={Filter}
               right={
                 <div className="flex items-center gap-2.5">
-                  <span className="q-tag text-q-faint">{pool.length} available</span>
+                  <span className="q-tag text-q-faint">{pool.length} match</span>
                   <button
                     onClick={resetFilters}
                     disabled={!anyActive}
@@ -657,7 +665,15 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               <SectionLabel right={diffActive ? <span className="q-tag text-q-accent">filtered</span> : undefined}>
                 Difficulty
               </SectionLabel>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="m3-difficulty-grid">
+                <button
+                  onClick={() => filters.difficulty.forEach(toggleDifficulty)}
+                  aria-pressed={!diffActive}
+                  className="m3-difficulty-tile"
+                >
+                  <span>ALL</span>
+                  <span className="m3-difficulty-count">{(diffCounts.get("easy") ?? 0) + (diffCounts.get("medium") ?? 0) + (diffCounts.get("hard") ?? 0)}</span>
+                </button>
                 {DIFFS.map((d) => {
                   const on = filters.difficulty.includes(d.key);
                   return (
@@ -665,13 +681,11 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                       key={d.key}
                       onClick={() => toggleDifficulty(d.key)}
                       aria-pressed={on}
-                      className={"ptx-side-pill flex items-center gap-1.5 h-8 px-3 rounded-full border text-[11.5px] font-medium transition-all duration-150 active:scale-[0.97] " +
-                        (on ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
+                      className="m3-difficulty-tile"
                       title={`${d.label} — ${diffCounts.get(d.key) ?? 0} questions`}
                     >
-                      <span className={"q-dot " + d.dot + (on ? "" : " opacity-60")} />
-                      {d.label}
-                      <span className={"q-tag font-normal " + (on ? "text-q-accent/70" : "text-q-faint")}>{diffCounts.get(d.key) ?? 0}</span>
+                      <span>{d.label.toUpperCase()}</span>
+                      <span className="m3-difficulty-count">{diffCounts.get(d.key) ?? 0}</span>
                     </button>
                   );
                 })}
@@ -690,7 +704,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                       key={t.key}
                       onClick={() => (on ? clearTypes() : setTypes([t.key]))}
                       aria-pressed={on}
-                      className={"ptx-side-pill flex items-center gap-1.5 h-8 px-3 rounded-full border text-[11.5px] font-medium transition-all duration-150 active:scale-[0.97] " +
+                      className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
                         (on ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
                     >
                       {t.label}
@@ -702,7 +716,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                 <button
                   onClick={clearTypes}
                   aria-pressed={!typeActive}
-                  className={"ptx-side-pill flex items-center gap-1.5 h-8 px-3 rounded-full border text-[11.5px] font-medium transition-all duration-150 active:scale-[0.97] " +
+                  className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
                     (!typeActive ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
                 >
                   Both
@@ -731,7 +745,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                       onClick={() => toggleKind(k.key)}
                       aria-pressed={on}
                       title={k.hint}
-                      className={"ptx-side-pill flex items-center gap-1.5 h-8 px-3 rounded-full border text-[11.5px] font-medium transition-all duration-150 active:scale-[0.97] " +
+                      className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
                         (on ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
                     >
                       {k.label}
@@ -743,18 +757,13 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                 <button
                   onClick={clearKinds}
                   aria-pressed={!kindsActive}
-                  className={"ptx-side-pill flex items-center gap-1.5 h-8 px-3 rounded-full border text-[11.5px] font-medium transition-all duration-150 active:scale-[0.97] " +
+                  className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
                     (!kindsActive ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
                 >
                   Any
                 </button>
               </div>
             </div>
-          </section>
-
-          <section className="py-3.5 border-b border-q-line">
-            <SectionHead icon={SlidersHorizontal}>Paper target</SectionHead>
-            <PaperTargetSection />
           </section>
 
           {/* Compose — the shuffle engine's controls. Collapsed by default:
@@ -765,7 +774,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
             <summary className="cursor-pointer list-none -mx-2 px-2 py-1.5 rounded-xl flex items-center justify-between gap-3 hover:bg-q-panel2/70 transition-colors">
               <span className="min-w-0">
                 <span className="flex items-center gap-2 text-[12.5px] font-semibold text-q-ink">
-                  <span className="grid place-items-center w-[22px] h-[22px] rounded-full bg-q-accentsoft text-q-accent shrink-0">
+                  <span className="grid place-items-center w-[22px] h-[22px] rounded-md bg-q-accentsoft text-q-accent shrink-0">
                     <Wand2 size={12} />
                   </span>
                   Compose the paper
@@ -776,15 +785,16 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
             </summary>
             <div className="pt-3">
 
-            <div className="grid grid-cols-2 gap-1.5">
-              {STRATEGIES.map((s: { key: Strategy; label: string; hint: string }) => {
+            <div className="grid grid-cols-2 rounded-md border border-q-line overflow-hidden">
+              {STRATEGIES.map((s: { key: Strategy; label: string; hint: string }, i) => {
                 const on = strategy === s.key;
                 return (
                   <button
                     key={s.key}
                     onClick={() => setStrategy(s.key)}
                     aria-pressed={on}
-                    className={"ptx-side-option min-h-[40px] flex items-center text-left px-3 py-2 border transition-all " + cellState(on)}
+                    className={"min-h-[40px] flex items-center text-left px-2.5 py-2 transition-colors " +
+                      cellBorders(i, 2, STRATEGIES.length) + " border-q-line " + cellState(on)}
                   >
                     <span className="text-[11px] leading-[1.3] font-medium">{s.label}</span>
                   </button>
@@ -799,15 +809,16 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               {strategy === "progressive" ? (
                 <>
                   <SectionLabel>Difficulty progression</SectionLabel>
-                  <div className="grid grid-cols-3 gap-1.5">
-                    {RAMP_SHAPES.map((r) => {
+                  <div className="grid grid-cols-3 rounded-md border border-q-line overflow-hidden">
+                    {RAMP_SHAPES.map((r, i) => {
                       const on = ramp === r.key;
                       return (
                         <button
                           key={r.key}
                           onClick={() => setRamp(r.key)}
                           aria-pressed={on}
-                          className={"ptx-side-pill h-8 px-1 text-[11px] font-medium border transition-all " + cellState(on)}
+                          className={"h-[32px] text-[11px] font-medium transition-colors " +
+                            cellBorders(i, 3, RAMP_SHAPES.length) + " border-q-line " + cellState(on)}
                         >
                           {r.label}
                         </button>
@@ -818,15 +829,16 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               ) : (
                 <>
                   <SectionLabel>Question distribution</SectionLabel>
-                  <div className="grid grid-cols-3 gap-1.5">
-                    {SPREADS.map((s) => {
+                  <div className="grid grid-cols-3 rounded-md border border-q-line overflow-hidden">
+                    {SPREADS.map((s, i) => {
                       const on = spread === s.key;
                       return (
                         <button
                           key={s.key}
                           onClick={() => setSpread(s.key)}
                           aria-pressed={on}
-                          className={"ptx-side-pill min-h-[36px] flex items-center justify-center px-1 text-[10.5px] font-medium leading-tight border transition-all " + cellState(on)}
+                          className={"min-h-[36px] flex items-center justify-center px-1 text-[10.5px] font-medium leading-tight transition-colors " +
+                            cellBorders(i, 3, SPREADS.length) + " border-q-line " + cellState(on)}
                           title={s.hint}
                         >
                           {s.label}
@@ -848,7 +860,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
             <summary className="cursor-pointer list-none -mx-2 px-2 py-1.5 rounded-xl flex items-center justify-between gap-3 hover:bg-q-panel2/70 transition-colors">
               <span className="min-w-0">
                 <span className="flex items-center gap-2 text-[12.5px] font-semibold text-q-ink">
-                  <span className="grid place-items-center w-[22px] h-[22px] rounded-full bg-q-accentsoft text-q-accent shrink-0">
+                  <span className="grid place-items-center w-[22px] h-[22px] rounded-md bg-q-accentsoft text-q-accent shrink-0">
                     <Paintbrush size={12} />
                   </span>
                   Paper studio
@@ -1012,7 +1024,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
           <button
             onClick={shuffle}
             disabled={!pool.length}
-            className="q-cta group relative w-full flex items-center justify-center gap-2 h-10 rounded-xl bg-q-accent text-q-accentfg font-semibold text-[13px] transition-all duration-200 disabled:opacity-40 disabled:cursor-default q-shadow-sm overflow-hidden active:scale-[0.98]"
+            className="q-cta group relative w-full flex items-center justify-center gap-2 h-10 rounded-lg bg-q-accent text-q-accentfg font-semibold text-[13px] transition-all duration-200 disabled:opacity-40 disabled:cursor-default q-shadow-sm overflow-hidden active:scale-[0.98]"
           >
             <span aria-hidden className="q-shine" />
             <Shuffle size={15} className="transition-transform duration-300 group-hover:rotate-[18deg] group-hover:scale-110" />
