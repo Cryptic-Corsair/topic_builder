@@ -513,7 +513,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                     <button
                       onClick={clearSessions}
                       aria-pressed={!sessionActive}
-                      className={"col-span-2 flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] font-medium transition-colors border-b border-q-line " + cellState(!sessionActive)}
+                      className={"q-segmented-option col-span-2 flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] font-medium transition-colors " + (!sessionActive ? "q-on" : "")}
                     >
                       <span>All</span>
                       <span className={"q-tag tabular-nums " + (!sessionActive ? "text-q-accent/70" : "text-q-faint")}>{shownTotal}</span>
@@ -525,8 +525,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                           key={key}
                           onClick={() => toggleSession(key)}
                           aria-pressed={on}
-                          className={"flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] transition-colors " +
-                            cellBorders(i, 2, shownSessions.length) + " border-q-line " + cellState(on)}
+                          className={"q-segmented-option flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] transition-colors " + (on ? "q-on" : "")}
                         >
                           <span className="truncate">{shortSession(s.label)}</span>
                           <span className={"q-tag tabular-nums " + (on ? "text-q-accent/70" : "text-q-faint")}>{s.n}</span>
@@ -665,11 +664,11 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               <SectionLabel right={diffActive ? <span className="q-tag text-q-accent">filtered</span> : undefined}>
                 Difficulty
               </SectionLabel>
-              <div className="m3-difficulty-grid">
+              <div className="m3-difficulty-grid q-segmented">
                 <button
                   onClick={() => filters.difficulty.forEach(toggleDifficulty)}
                   aria-pressed={!diffActive}
-                  className="m3-difficulty-tile"
+                  className={"m3-difficulty-tile q-segmented-option " + (!diffActive ? "q-on" : "")}
                 >
                   <span>ALL</span>
                   <span className="m3-difficulty-count">{(diffCounts.get("easy") ?? 0) + (diffCounts.get("medium") ?? 0) + (diffCounts.get("hard") ?? 0)}</span>
@@ -789,8 +788,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                     key={s.key}
                     onClick={() => setStrategy(s.key)}
                     aria-pressed={on}
-                    className={"min-h-[40px] flex items-center text-left px-2.5 py-2 transition-colors " +
-                      cellBorders(i, 2, STRATEGIES.length) + " border-q-line " + cellState(on)}
+                    className={"q-segmented-option q-segmented-option--tall flex items-center text-left px-2.5 py-2 transition-colors " + (on ? "q-on" : "")}
                   >
                     <span className="text-[11px] leading-[1.3] font-medium">{s.label}</span>
                   </button>
@@ -813,8 +811,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                           key={r.key}
                           onClick={() => setRamp(r.key)}
                           aria-pressed={on}
-                          className={"h-[32px] text-[11px] font-medium transition-colors " +
-                            cellBorders(i, 3, RAMP_SHAPES.length) + " border-q-line " + cellState(on)}
+                          className={"q-segmented-option text-[11px] font-medium transition-colors " + (on ? "q-on" : "")}
                         >
                           {r.label}
                         </button>
@@ -833,8 +830,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                           key={s.key}
                           onClick={() => setSpread(s.key)}
                           aria-pressed={on}
-                          className={"min-h-[36px] flex items-center justify-center px-1 text-[10.5px] font-medium leading-tight transition-colors " +
-                            cellBorders(i, 3, SPREADS.length) + " border-q-line " + cellState(on)}
+                          className={"q-segmented-option min-h-[36px] flex items-center justify-center px-1 text-[10.5px] font-medium leading-tight transition-colors " + (on ? "q-on" : "")}
                           title={s.hint}
                         >
                           {s.label}
