@@ -1122,3 +1122,88 @@ button:focus-visible,
 
 
 .ptx-preset-pill:disabled { opacity: .34; cursor: not-allowed; }
+
+
+/* ── Sidebar capsule system ──────────────────────────────────────
+ * A common quiet surface for source, filter, compose and studio
+ * controls. Selected states use the active theme's accent rather
+ * than stacking several unrelated borders and fills.
+ */
+.ptx-side-pill {
+  border-radius: 9999px;
+  border-color: var(--q-line);
+  color: var(--q-muted);
+  background: linear-gradient(180deg, var(--q-panel), var(--q-panel-2));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.68),
+    0 1px 2px rgba(9,9,11,.045);
+  transition:
+    color .16s ease,
+    background-color .16s ease,
+    border-color .16s ease,
+    box-shadow .16s ease,
+    transform .16s ease;
+}
+.ptx-side-pill:hover:not(:disabled):not([aria-pressed="true"]) {
+  border-color: var(--q-line-strong);
+  color: var(--q-ink);
+  background: var(--q-panel);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.74),
+    0 2px 4px rgba(9,9,11,.065);
+  transform: translateY(-1px);
+}
+.ptx-side-pill[aria-pressed="true"] {
+  border-color: transparent;
+  color: var(--q-accent);
+  background: var(--q-accent-soft);
+  box-shadow:
+    inset 0 0 0 1px var(--q-accent-ring),
+    0 1px 2px rgba(9,9,11,.045);
+}
+.ptx-side-pill:active:not(:disabled) {
+  transform: scale(.975);
+}
+.ptx-side-pill:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+.ptx-side-tree-pill,
+.ptx-side-sub-pill {
+  border-radius: 9999px;
+  transition:
+    color .16s ease,
+    background-color .16s ease,
+    border-color .16s ease;
+}
+.ptx-side-tree-pill:hover,
+.ptx-side-sub-pill:hover {
+  background: var(--q-panel-2);
+}
+.ptx-side-tree-pill[aria-pressed="true"],
+.ptx-side-sub-pill[aria-pressed="true"] {
+  border-color: var(--q-accent-ring);
+  color: var(--q-ink);
+  background: var(--q-accent-soft);
+}
+.ptx-side-input {
+  border-radius: 9999px;
+  box-shadow: inset 0 1px 2px rgba(9,9,11,.045);
+}
+.ptx-side-input:focus {
+  border-color: var(--q-accent);
+  box-shadow: 0 0 0 3px var(--q-accent-ring);
+}
+.theme-dark .ptx-side-pill {
+  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012)), var(--q-panel);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 1px 2px rgba(0,0,0,.2);
+}
+.theme-dark .ptx-side-pill[aria-pressed="true"] {
+  background: var(--q-accent-soft);
+  color: var(--q-accent);
+}
+.theme-grad .ptx-side-pill[aria-pressed="true"] {
+  background: var(--q-accent);
+  color: var(--q-accent-fg);
+  box-shadow: 0 1px 2px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.16);
+}
