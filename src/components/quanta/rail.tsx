@@ -10,7 +10,7 @@ import {
   RAMP_SHAPES,
   type Strategy,
 } from "@/lib/assemble";
-import { Shuffle, PanelLeftClose, PanelLeftOpen, UnfoldHorizontal, FoldHorizontal, Layers3, Filter, Wand2, Paintbrush } from "lucide-react";
+import { Shuffle, PanelLeftClose, PanelLeftOpen, UnfoldHorizontal, FoldHorizontal, Layers3, Filter, Wand2, Paintbrush, SlidersHorizontal } from "lucide-react";
 import { shortSession } from "@/components/quanta/bank";
 import { useBranding, DEFAULT_PAPER_SETTINGS, PAPER_ACCENTS, type PaperSettings, type PaperFontFace, type CoverStyle, type PaperAccent } from "@/lib/branding-store";
 import { useShallow } from "zustand/react/shallow";
@@ -65,6 +65,17 @@ function SectionHead({
       {right}
     </div>
   );
+}
+
+/** Border set for cells of a joined (gap-free) grid block: hairlines between
+ *  neighbours, none on the outer edge — the block reads as one solid panel. */
+function cellBorders(i: number, cols: number, total: number): string {
+  const parts: string[] = [];
+  const lastRowStart = total - (total % cols === 0 ? cols : total % cols);
+  const isLastRow = i >= lastRowStart;
+  if (i % cols !== cols - 1 && i !== total - 1) parts.push("border-r");
+  if (!isLastRow) parts.push("border-b");
+  return parts.join(" ");
 }
 
 /** Shared classes for every cell inside a joined block — flat by default,
@@ -127,7 +138,7 @@ function StudioInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="ptx-side-input w-full h-9 px-3 rounded-full border border-q-line bg-q-panel text-[12px] text-q-ink placeholder:text-q-faint/80 focus:outline-none focus:border-q-accent/50 transition-colors"
+        className="w-full h-9 px-3 rounded-md border border-q-line bg-q-panel text-[12px] text-q-ink placeholder:text-q-faint/80 focus:outline-none focus:border-q-accent/50 transition-colors"
       />
     </div>
   );
@@ -199,7 +210,6 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
     spread,
     setSpread,
     shuffle,
-    paperCounts,
   } = useQuanta();
 
   /** Customize your paper — the Paper studio's full surface: typography,
@@ -414,54 +424,53 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
         <div className="flex-1 px-4">
           <section className="py-3.5 border-b border-q-line">
             <SectionHead icon={Layers3}>Paper source</SectionHead>
-            {papers.length > 1 && (
-              <div className="flex flex-wrap gap-1.5 mb-3" aria-busy={switching}>
-                {papers.map((code) => {
-                  const on = code === activePaper.paperCode;
-                  const meta = paperMetaOf(code);
-                  const count = paperCounts[code];
-                  return (
-                    <button
-                      key={code}
-                      onClick={() => setPaper(code)}
-                      disabled={switching}
-                      aria-pressed={on}
-                      className={"ptx-side-pill px-3 h-8 rounded-full border text-[11px] font-medium transition-all " + (
-                        on
-                          ? "bg-q-accent text-q-accentfg border-q-accent"
-                          : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong"
-                      ) + (switching && !on ? " opacity-40" : "")}
-                      title={meta.qual + " · " + meta.subjectDisplay + " · " + meta.unitLabel}
-                    >
-                      {meta.fileLabel}
-                      {typeof count === "number" && (
-                        <span
-                          className={"ml-1 tabular-nums " + (on ? "opacity-70" : "text-q-faint")}
-                          aria-label={`${count} questions`}
-                        >
-                          {count}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
+            <div className="overflow-hidden rounded-xl border border-q-line bg-q-panel">
+              <div className="px-3 pt-3 pb-3">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="q-tag text-q-faint">SOURCE PAPER</span>
+                  <span className="q-tag text-q-muted tabular-nums">{paperQuestions.length} questions</span>
+                </div>
+                {papers.length > 1 ? (
+                  <select
+                    value={activePaper.paperCode}
+                    onChange={(e) => setPaper(e.target.value)}
+                    disabled={switching}
+                    aria-label="Select source paper"
+                    aria-busy={switching}
+                    className="w-full h-9 rounded-lg border border-q-line bg-q-panel2 px-3 text-[12.5px] font-medium text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors disabled:opacity-50"
+                  >
+                    {papers.map((code) => {
+                      const meta = paperMetaOf(code);
+                      return (
+                        <option key={code} value={code}>
+                          {meta.fileLabel} · {meta.unitLabel}
+                        </option>
+                      );
+                    })}
+                  </select>
+                ) : (
+                  <div className="flex items-center justify-between gap-2 rounded-lg border border-q-line bg-q-panel2 px-3 h-9">
+                    <span className="text-[12.5px] font-semibold text-q-ink">{activePaper.fileLabel}</span>
+                    <span className="q-tag text-q-faint">Selected</span>
+                  </div>
+                )}
               </div>
-            )}
-            <div className="relative overflow-hidden rounded-xl border border-q-line bg-gradient-to-br from-q-panel2/70 via-q-panel to-q-panel p-3 pl-4">
-              <span aria-hidden className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-q-accent to-q-accent/10" />
-              <div className="text-[12.5px] font-semibold tracking-[-0.015em] text-q-ink">
-                Edexcel {activePaper.qual} · {activePaper.subjectDisplay}
+              <div className="border-t border-q-line/70 px-3 py-3">
+                <div className="text-[14px] font-semibold tracking-[-0.02em] text-q-ink">
+                  Edexcel {activePaper.qual} · {activePaper.subjectDisplay}
+                </div>
+                <div className="text-[11.5px] text-q-muted mt-1">{activePaper.unitLabel}</div>
+                <div className="flex flex-wrap items-center gap-1.5 mt-3">
+                  <span className="q-tag rounded-full bg-q-panel2 px-2.5 py-1 text-q-muted">
+                    {sessions.length} sessions
+                  </span>
+                  <span className="q-tag rounded-full bg-q-panel2 px-2.5 py-1 text-q-muted">
+                    {activePaper.fileLabel}
+                  </span>
+                </div>
               </div>
-              <div className="text-[11.5px] text-q-muted mt-1">{activePaper.unitLabel}</div>
-              <div className="q-tag text-q-faint mt-2 inline-flex items-center rounded-md border border-q-line bg-q-panel px-1.5 py-0.5">{activePaper.fileLabel}</div>
             </div>
           </section>
-
-          {/* ── Paper target — SECOND: after choosing the source paper,
-              set the exact question / marks pair before refining the pool. */}
-          <div className="my-4">
-            <PaperTargetSection />
-          </div>
 
           <section className="py-3.5 border-b border-q-line">
             <SectionHead
@@ -490,13 +499,13 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               </SectionLabel>
               {sessions.length > 0 && (
                 <>
-                  <div className="grid grid-cols-2 gap-1.5">
+                  <div className="grid grid-cols-2 rounded-md border border-q-line overflow-hidden">
                     {/* "All" — active while no specific session is picked; makes the
                         default (every session in the year window) evident. */}
                     <button
                       onClick={clearSessions}
                       aria-pressed={!sessionActive}
-                      className={"ptx-side-pill col-span-2 flex items-center justify-between gap-2 px-3 h-8 text-[11.5px] font-medium transition-all " + cellState(!sessionActive)}
+                      className={"col-span-2 flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] font-medium transition-colors border-b border-q-line " + cellState(!sessionActive)}
                     >
                       <span>All</span>
                       <span className={"q-tag tabular-nums " + (!sessionActive ? "text-q-accent/70" : "text-q-faint")}>{shownTotal}</span>
@@ -508,7 +517,8 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                           key={key}
                           onClick={() => toggleSession(key)}
                           aria-pressed={on}
-                          className={"ptx-side-pill flex items-center justify-between gap-2 px-3 h-8 text-[11.5px] transition-all " + cellState(on)}
+                          className={"flex items-center justify-between gap-1.5 px-2.5 h-[30px] text-[11.5px] transition-colors " +
+                            cellBorders(i, 2, shownSessions.length) + " border-q-line " + cellState(on)}
                         >
                           <span className="truncate">{shortSession(s.label)}</span>
                           <span className={"q-tag tabular-nums " + (on ? "text-q-accent/70" : "text-q-faint")}>{s.n}</span>
@@ -526,7 +536,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                           const from = Number(e.target.value);
                           setYearRange(from, Math.max(from, toYear));
                         }}
-                        className="ptx-side-input h-8 min-w-0 flex-1 rounded-full border border-q-line bg-q-panel px-3 text-[11px] text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
+                        className="h-7 min-w-0 flex-1 rounded-md border border-q-line bg-q-panel px-1.5 text-[11px] text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
                       >
                         {years.map((y) => (
                           <option key={y} value={y}>{y}</option>
@@ -540,7 +550,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                           const to = Number(e.target.value);
                           setYearRange(Math.min(fromYear, to), to);
                         }}
-                        className="ptx-side-input h-8 min-w-0 flex-1 rounded-full border border-q-line bg-q-panel px-3 text-[11px] text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
+                        className="h-7 min-w-0 flex-1 rounded-md border border-q-line bg-q-panel px-1.5 text-[11px] text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors"
                       >
                         {years.map((y) => (
                           <option key={y} value={y}>{y}</option>
@@ -578,12 +588,12 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                         onClick={() => toggleTopic(t)}
                         aria-pressed={on}
                         aria-expanded={on && subs.length > 0}
-                        className={"ptx-side-tree-pill group flex items-center justify-between gap-3 px-3 py-1.5 rounded-full border border-transparent text-left transition-all w-full " + (
+                        className={"group flex items-center justify-between gap-3 px-2 py-[5px] rounded-md text-left transition-colors w-full " + (
                           on ? "bg-q-accentsoft text-q-ink" : "text-q-muted hover:text-q-ink hover:bg-q-panel2"
                         )}
                       >
                         <span className="flex items-center gap-2.5 min-w-0">
-                          <span className={"w-[15px] h-[15px] shrink-0 rounded-full border flex items-center justify-center transition-colors " + (
+                          <span className={"w-[15px] h-[15px] shrink-0 rounded-[4px] border flex items-center justify-center transition-colors " + (
                             on ? "bg-q-accent border-q-accent text-q-accentfg" : "border-q-line-strong bg-q-panel group-hover:border-q-muted"
                           )}>
                             {on && (
@@ -615,12 +625,12 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                                 onClick={() => toggleSubtopic(s)}
                                 aria-pressed={sOn}
                                 title={s}
-                                className={"ptx-side-sub-pill flex items-center justify-between gap-3 px-3 py-1 rounded-full border border-transparent text-left transition-all " + (
+                                className={"flex items-center justify-between gap-3 px-2 py-[4px] rounded-md text-left transition-colors " + (
                                   sOn ? "bg-q-accentsoft text-q-ink" : "text-q-faint hover:text-q-ink hover:bg-q-panel2"
                                 )}
                               >
                                 <span className="flex items-center gap-2 min-w-0">
-                                  <span className={"w-[12px] h-[12px] shrink-0 rounded-full border flex items-center justify-center transition-colors " + (
+                                  <span className={"w-[12px] h-[12px] shrink-0 rounded-[3px] border flex items-center justify-center transition-colors " + (
                                     sOn ? "bg-q-accent border-q-accent text-q-accentfg" : "border-q-line-strong bg-q-panel"
                                   )}>
                                     {sOn && (
@@ -742,6 +752,11 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
             </div>
           </section>
 
+          <section className="py-3.5 border-b border-q-line">
+            <SectionHead icon={SlidersHorizontal}>Paper target</SectionHead>
+            <PaperTargetSection />
+          </section>
+
           {/* Compose — the shuffle engine's controls. Collapsed by default:
               the paper target above carries the size, the summary carries the
               strategy so the rail stays calm, and the settings open only when
@@ -769,7 +784,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                     key={s.key}
                     onClick={() => setStrategy(s.key)}
                     aria-pressed={on}
-                    className={"ptx-side-pill min-h-[40px] flex items-center text-left px-3 py-2 border transition-all " + cellState(on)}
+                    className={"ptx-side-option min-h-[40px] flex items-center text-left px-3 py-2 border transition-all " + cellState(on)}
                   >
                     <span className="text-[11px] leading-[1.3] font-medium">{s.label}</span>
                   </button>
@@ -997,7 +1012,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
           <button
             onClick={shuffle}
             disabled={!pool.length}
-            className="q-cta group relative w-full flex items-center justify-center gap-2 h-10 rounded-full bg-q-accent text-q-accentfg font-semibold text-[13px] transition-all duration-200 disabled:opacity-40 disabled:cursor-default q-shadow-sm overflow-hidden active:scale-[0.98]"
+            className="q-cta group relative w-full flex items-center justify-center gap-2 h-10 rounded-xl bg-q-accent text-q-accentfg font-semibold text-[13px] transition-all duration-200 disabled:opacity-40 disabled:cursor-default q-shadow-sm overflow-hidden active:scale-[0.98]"
           >
             <span aria-hidden className="q-shine" />
             <Shuffle size={15} className="transition-transform duration-300 group-hover:rotate-[18deg] group-hover:scale-110" />
