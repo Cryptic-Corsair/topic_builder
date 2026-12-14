@@ -424,7 +424,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
         <div className="flex-1 px-4">
           <section className="py-3.5 border-b border-q-line">
             <SectionHead icon={Layers3}>Paper source</SectionHead>
-            <div className="overflow-hidden rounded-xl border border-q-line bg-q-panel">
+            <div className="ptx-source-panel overflow-hidden rounded-xl border border-q-line bg-q-panel">
               <div className="px-3 pt-3 pb-3">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span className="q-tag text-q-faint">SOURCE PAPER</span>
@@ -437,7 +437,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                     disabled={switching}
                     aria-label="Select source paper"
                     aria-busy={switching}
-                    className="w-full h-9 rounded-lg border border-q-line bg-q-panel2 px-3 text-[12.5px] font-medium text-q-ink focus:outline-none focus:border-q-accent/50 transition-colors disabled:opacity-50"
+                    className="ptx-source-select w-full h-9 rounded-lg px-3 text-[12.5px] font-medium text-q-ink focus:outline-none transition-colors disabled:opacity-50"
                   >
                     {papers.map((code) => {
                       const meta = paperMetaOf(code);
@@ -449,7 +449,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                     })}
                   </select>
                 ) : (
-                  <div className="flex items-center justify-between gap-2 rounded-lg border border-q-line bg-q-panel2 px-3 h-9">
+                  <div className="ptx-source-select w-full h-9 flex items-center justify-between gap-2 px-3 text-[12.5px] font-medium text-q-ink">
                     <span className="text-[12.5px] font-semibold text-q-ink">{activePaper.fileLabel}</span>
                     <span className="q-tag text-q-faint">Selected</span>
                   </div>
