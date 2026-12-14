@@ -101,7 +101,7 @@ function Seg3({
   options: { key: string; label: string; hint?: string }[];
 }) {
   return (
-    <div className="grid grid-cols-3 rounded-md border border-q-line overflow-hidden">
+    <div className="grid grid-cols-3 q-segmented">
       {options.map((o, i) => (
         <button
           key={o.key}
@@ -507,7 +507,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               </SectionLabel>
               {sessions.length > 0 && (
                 <>
-                  <div className="grid grid-cols-2 rounded-md border border-q-line overflow-hidden">
+                  <div className="grid grid-cols-2 q-segmented">
                     {/* "All" — active while no specific session is picked; makes the
                         default (every session in the year window) evident. */}
                     <button
@@ -696,7 +696,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               <SectionLabel right={typeActive ? <span className="q-tag text-q-accent">filtered</span> : undefined}>
                 Question type
               </SectionLabel>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="grid grid-cols-3 q-segmented">
                 {TYPES.map((t) => {
                   const on = filters.types.length === 1 && filters.types[0] === t.key;
                   return (
@@ -704,8 +704,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                       key={t.key}
                       onClick={() => (on ? clearTypes() : setTypes([t.key]))}
                       aria-pressed={on}
-                      className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
-                        (on ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
+                      className={"q-segmented-option flex items-center justify-center gap-1.5 px-2 text-[11.5px] font-medium transition-colors " + (on ? "q-on" : "")}
                     >
                       {t.label}
                       <span className={"q-tag font-normal " + (on ? "text-q-accent/70" : "text-q-faint")}>{typeCounts.get(t.key) ?? 0}</span>
@@ -716,8 +715,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                 <button
                   onClick={clearTypes}
                   aria-pressed={!typeActive}
-                  className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
-                    (!typeActive ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
+                  className={"q-segmented-option flex items-center justify-center gap-1.5 px-2 text-[11.5px] font-medium transition-colors " + (!typeActive ? "q-on" : "")}
                 >
                   Both
                   <span className={"q-tag font-normal " + (!typeActive ? "text-q-accent/70" : "text-q-faint")}>
@@ -736,7 +734,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               <SectionLabel right={kindsActive ? <span className="q-tag text-q-accent">{filters.kinds.length} on</span> : undefined}>
                 Question kind
               </SectionLabel>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="grid grid-cols-2 q-segmented">
                 {QKINDS.map((k) => {
                   const on = filters.kinds.includes(k.key);
                   return (
@@ -745,8 +743,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                       onClick={() => toggleKind(k.key)}
                       aria-pressed={on}
                       title={k.hint}
-                      className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
-                        (on ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
+                      className={"q-segmented-option flex items-center justify-center gap-1.5 px-2 text-[11.5px] font-medium transition-colors " + (on ? "q-on" : "")}
                     >
                       {k.label}
                       <span className={"q-tag font-normal " + (on ? "text-q-accent/70" : "text-q-faint")}>{kindCounts.get(k.key) ?? 0}</span>
@@ -757,8 +754,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                 <button
                   onClick={clearKinds}
                   aria-pressed={!kindsActive}
-                  className={"flex items-center gap-1.5 h-[28px] px-2.5 rounded-md border text-[11.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.96] " +
-                    (!kindsActive ? "q-on border-transparent" : "border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong")}
+                  className={"q-segmented-option flex items-center justify-center gap-1.5 px-2 text-[11.5px] font-medium transition-colors " + (!kindsActive ? "q-on" : "")}
                 >
                   Any
                 </button>
@@ -809,7 +805,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               {strategy === "progressive" ? (
                 <>
                   <SectionLabel>Difficulty progression</SectionLabel>
-                  <div className="grid grid-cols-3 rounded-md border border-q-line overflow-hidden">
+                  <div className="grid grid-cols-3 q-segmented">
                     {RAMP_SHAPES.map((r, i) => {
                       const on = ramp === r.key;
                       return (
