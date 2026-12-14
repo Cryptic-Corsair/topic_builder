@@ -10,7 +10,7 @@ import {
   RAMP_SHAPES,
   type Strategy,
 } from "@/lib/assemble";
-import { Shuffle, PanelLeftClose, PanelLeftOpen, UnfoldHorizontal, FoldHorizontal, Layers3, Filter, Wand2, Paintbrush } from "lucide-react";
+import { Shuffle, PanelLeftClose, PanelLeftOpen, UnfoldHorizontal, FoldHorizontal, Filter, Wand2, Paintbrush } from "lucide-react";
 import { shortSession } from "@/components/quanta/bank";
 import { useBranding, DEFAULT_PAPER_SETTINGS, PAPER_ACCENTS, type PaperSettings, type PaperFontFace, type CoverStyle, type PaperAccent } from "@/lib/branding-store";
 import { useShallow } from "zustand/react/shallow";
@@ -439,16 +439,16 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               };
               return (
                 <div className="grid grid-cols-2 gap-2" aria-busy={switching}>
-                  <select aria-label="Qualification" className={selectClass} value={activePaper.qual} disabled={switching || quals.length < 2} onChange={(e) => choose((p) => p.qual === e.target.value)}>
+                  <select aria-label="Qualification" className={selectClass} value={activePaper.qual} disabled={switching} onChange={(e) => choose((p) => p.qual === e.target.value)}>
                     {quals.map((v) => <option key={v} value={v}>{v}</option>)}
                   </select>
-                  <select aria-label="Subject" className={selectClass} value={activePaper.subject} disabled={switching || subjects.length < 2} onChange={(e) => choose((p) => p.qual === activePaper.qual && p.subject === e.target.value)}>
+                  <select aria-label="Subject" className={selectClass} value={activePaper.subject} disabled={switching} onChange={(e) => choose((p) => p.qual === activePaper.qual && p.subject === e.target.value)}>
                     {subjects.map((v) => <option key={v} value={v}>{sourceMeta.find((p) => p.subject === v)?.subjectDisplay ?? v}</option>)}
                   </select>
-                  <select aria-label="Unit" className={selectClass} value={activePaper.unitLabel} disabled={switching || units.length < 2} onChange={(e) => choose((p) => p.qual === activePaper.qual && p.subject === activePaper.subject && p.unitLabel === e.target.value)}>
+                  <select aria-label="Unit" className={selectClass} value={activePaper.unitLabel} disabled={switching} onChange={(e) => choose((p) => p.qual === activePaper.qual && p.subject === activePaper.subject && p.unitLabel === e.target.value)}>
                     {units.map((v) => <option key={v} value={v}>{v}</option>)}
                   </select>
-                  <select aria-label="Source paper" className={selectClass} value={activePaper.paperCode} disabled={switching || sources.length < 2} onChange={(e) => setPaper(e.target.value)}>
+                  <select aria-label="Source paper" className={selectClass} value={activePaper.paperCode} disabled={switching} onChange={(e) => setPaper(e.target.value)}>
                     {sources.map((p) => <option key={p.paperCode} value={p.paperCode}>{p.fileLabel}</option>)}
                   </select>
                 </div>
