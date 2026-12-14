@@ -52,29 +52,6 @@ function reachableRuns(row: Uint32Array | null, maxMarks: number) {
   return runs;
 }
 
-function QuestionIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <line x1="10" y1="6" x2="21" y2="6" />
-      <line x1="10" y1="12" x2="21" y2="12" />
-      <line x1="10" y1="18" x2="21" y2="18" />
-      <path d="M4 6h1v4" />
-      <path d="M4 10h2" />
-      <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" />
-    </svg>
-  );
-}
-
-function TargetIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" />
-      <circle cx="12" cy="12" r="6" />
-      <circle cx="12" cy="12" r="2" />
-    </svg>
-  );
-}
-
 function StepIcon({ plus }: { plus: boolean }) {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
@@ -325,7 +302,6 @@ function AnimatedSlider({
     <section className="ptx-slider-block" aria-label={`Pick number of ${label.toLowerCase()}`}>
       <div className="ptx-row-head">
         <div className="ptx-row-label">
-          {metric === "q" ? <QuestionIcon /> : <TargetIcon />}
           <span>{metric === "q" ? "Questions" : "Marks"}</span>
         </div>
         <div className="ptx-readout">
@@ -334,17 +310,8 @@ function AnimatedSlider({
         </div>
       </div>
 
-      <div className="ptx-slider-row">
-        <button
-          type="button"
-          className="ptx-glass-step-btn ptx-focusable"
-          aria-label={`Decrease number of ${label.toLowerCase()} by 1`}
-          disabled={disabled || value <= min}
-          onClick={() => stepBy(-1)}
-        >
-          <StepIcon plus={false} />
-        </button>
-
+      <div className="ptx-slider-controls">
+        <div className="ptx-slider-row">
         <div
           ref={sliderRef}
           className={`ptx-slider ptx-focusable${disabled ? " is-disabled" : ""}${isDragging ? " is-dragging" : ""}`}
@@ -430,15 +397,27 @@ function AnimatedSlider({
           <div className="ptx-slider-rim" aria-hidden="true" />
         </div>
 
-        <button
-          type="button"
-          className="ptx-glass-step-btn ptx-focusable"
-          aria-label={`Increase number of ${label.toLowerCase()} by 1`}
-          disabled={disabled || value >= max}
-          onClick={() => stepBy(1)}
-        >
-          <StepIcon plus />
-        </button>
+        </div>
+        <div className="ptx-slider-step-row">
+          <button
+            type="button"
+            className="ptx-glass-step-btn ptx-focusable"
+            aria-label={`Decrease number of ${label.toLowerCase()} by 1`}
+            disabled={disabled || value <= min}
+            onClick={() => stepBy(-1)}
+          >
+            <StepIcon plus={false} />
+          </button>
+          <button
+            type="button"
+            className="ptx-glass-step-btn ptx-focusable"
+            aria-label={`Increase number of ${label.toLowerCase()} by 1`}
+            disabled={disabled || value >= max}
+            onClick={() => stepBy(1)}
+          >
+            <StepIcon plus />
+          </button>
+        </div>
       </div>
     </section>
   );
