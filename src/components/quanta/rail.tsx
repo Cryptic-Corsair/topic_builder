@@ -109,10 +109,8 @@ function Seg3({
           aria-pressed={value === o.key}
           title={o.hint}
           className={
-            "h-[32px] text-[11px] font-medium transition-colors " +
-            cellBorders(i, 3, options.length) +
-            " border-q-line " +
-            cellState(value === o.key)
+            "q-segmented-option h-[32px] text-[11px] font-medium transition-colors " +
+            (value === o.key ? "q-on" : "")
           }
         >
           {o.label}
@@ -680,7 +678,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                       key={d.key}
                       onClick={() => toggleDifficulty(d.key)}
                       aria-pressed={on}
-                      className="m3-difficulty-tile"
+                      className={"m3-difficulty-tile q-segmented-option " + (on ? "q-on" : "")}
                       title={`${d.label} — ${diffCounts.get(d.key) ?? 0} questions`}
                     >
                       <span>{d.label.toUpperCase()}</span>
