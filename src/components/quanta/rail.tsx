@@ -465,7 +465,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
                     {sessions.length} sessions
                   </span>
                   <span className="q-tag rounded-full bg-q-panel2 px-2.5 py-1 text-q-muted">
-                    {activePaper.fileLabel}
+                    {years.length > 1 ? `${years[0]}–${years[years.length - 1]}` : years[0] ?? "No sessions"}
                   </span>
                 </div>
               </div>
@@ -477,7 +477,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               icon={Filter}
               right={
                 <div className="flex items-center gap-2.5">
-                  <span className="q-tag text-q-faint">{pool.length} match</span>
+                  <span className="q-tag text-q-faint">{pool.length} available</span>
                   <button
                     onClick={resetFilters}
                     disabled={!anyActive}
