@@ -1353,3 +1353,21 @@ button:focus-visible,
     inset 0 1px 0 rgba(255, 255, 255, .07);
 }
 
+/* The Dune theme keeps its own gold active surface; the neutral raised white
+   segment belongs to Daylight and Midnight, not the warm leather palette. */
+.q-segmented-option--tall {
+  min-height: 40px;
+}
+.theme-grad .q-segmented > button.q-on,
+.theme-grad .m3-difficulty-tile[aria-pressed="true"] {
+  background: var(--q-accent);
+  color: var(--q-accent-fg);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, .24),
+    inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+.theme-grad .q-segmented-option.q-on .q-tag,
+.theme-grad .m3-difficulty-tile[aria-pressed="true"] .m3-difficulty-count {
+  color: var(--q-accent-fg);
+  opacity: .72;
+}
