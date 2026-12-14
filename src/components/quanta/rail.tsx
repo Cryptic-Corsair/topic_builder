@@ -571,7 +571,7 @@ export function FilterRail({ onCollapse, wide = false, onToggleWide, locked = fa
               <button
                 onClick={clearTopics}
                 aria-pressed={!topicsActive && !subtopicsActive}
-                className={"ptx-side-pill w-full flex items-center justify-between gap-2 px-3 h-8 border text-[11.5px] font-medium transition-all mb-2 " + cellState(!topicsActive && !subtopicsActive)}
+                className={"w-full flex items-center justify-between gap-1.5 px-2.5 h-[28px] rounded-md border text-[11.5px] font-medium transition-colors mb-1.5 border-q-line " + cellState(!topicsActive && !subtopicsActive)}
               >
                 <span>All topics</span>
                 <span className={"q-tag tabular-nums " + (!topicsActive && !subtopicsActive ? "text-q-accent/70" : "text-q-faint")}>{allTopicsTotal}</span>
