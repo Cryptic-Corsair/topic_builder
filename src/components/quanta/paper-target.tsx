@@ -384,7 +384,7 @@ function AnimatedSlider({
           <div ref={fillRef} className="ptx-slider-fill-wrap" aria-hidden="true">
             <div className="ptx-slider-fill-body" />
             <svg className="ptx-meniscus-cap" viewBox="0 0 18 40" preserveAspectRatio="none">
-              <path ref={meniscusRef} d="M 0 0 Q 14 20 0 40 Z" fill="#f9f9f6" />
+              <path ref={meniscusRef} d="M 0 0 Q 14 20 0 40 Z" fill="#0f766e" />
             </svg>
           </div>
 
