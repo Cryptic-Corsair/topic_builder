@@ -373,10 +373,14 @@ button:focus-visible,
   letter-spacing: 0.02em;
 }
 
-/* scrollbar: slimmer, quieter */
+/* scrollbar: slimmer, quieter — Mac-style overlay feel */
+.q-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(9, 9, 11, 0.22) transparent;
+}
 .q-scroll::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
 }
 .q-scroll::-webkit-scrollbar-thumb {
   background: rgba(9, 9, 11, 0.16);

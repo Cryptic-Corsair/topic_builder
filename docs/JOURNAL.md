@@ -5,6 +5,44 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-19 — Left sidebar redesign (Mac-style); paper source moved to bank dropdown
+
+**Commission.** Owner: keep the original three-section layout (sidebar |
+question bank | paper), redesign only the left sidebar, Mac-like UI at
+muse.ai component quality, nothing fancy, design changes only, do not
+break anything. Paper source to move out of the sidebar into the question
+pool as a dropdown; sidebar recomposed around the freed space (previous
+prototype read as suffocating).
+
+**Done.**
+1. `src/components/quanta/rail.tsx` — Topics lead (airy rows, soft circular
+   checks, readable counts, All-topics row), existing paper-target section
+   quiet below with logic unchanged, Sessions / Difficulty / Question type /
+   Question kind as collapsed single-line Refine disclosure rows with
+   selection summaries, translucent Mac-style sidebar material, wider
+   padding, Shuffle footer with matching-pool count. Paper-source section
+   removed from the rail. All handlers/state/props preserved.
+2. `src/components/quanta/bank.tsx` — new paper-source dropdown in the bank
+   header (current source + unit + count, checkmark menu with counts,
+   Escape/outside-click close, menuitemradio semantics) switching via the
+   existing papers/setPaper/paperCounts store flow. Bank column rebalanced
+   so ~1150px landscape gives the paper more room.
+3. `src/app/globals.css` — thinner Mac-style overlay scrollbars only.
+4. No logic, data, export or paper-generation changes. Sources re-staged
+   into gitignored `pipeline/sources/` for the gate (sha256 acceptance);
+   seeded `db/custom.db` change reverted, not committed.
+
+**Evidence.** `npm run gate` — 7/7 green: tsc 0 app errors, doctor RED =
+exactly the documented `wph11-2019-oct` srcQp, golden 757 byte-identical,
+seed 757, e2e 48, pagebreak 33, assemble 45/45. ESLint clean on both edited
+components. Dev API verified WPH11 354 / WPH12 349 / WPH01 54.
+
+**Left open.** Visual check of the deployed sidebar at landscape width by
+the owner; screenshot verification in-session was blocked by the sandbox
+renderer, so the live site is the visual proof.
+
+---
+
 ## 2026-12-13 — D24b: pill de-smoked (glow/donut removed, ahead per-theme); sources fully re-staged; WPH12 Oct-2019 QP recovered — allowed-RED tightened
 
 **Commission.** "Restart dev server. Then see the site and think about it.

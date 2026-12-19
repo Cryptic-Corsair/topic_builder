@@ -14,6 +14,7 @@ import { QuestionBody } from "@/components/quanta/slot-card";
 import { DraftClearButton } from "@/components/quanta/draft-pane";
 import { Check, Library, ListChecks, Maximize2, PanelLeftClose, PanelLeftOpen, PenLine, PencilRuler, Search, ChevronDown, ChevronRight } from "lucide-react";
 import { lockGuards } from "@/lib/lock";
+import { paperMetaOf } from "@/lib/paper-meta";
 
 const MONTH_ABBR: Record<string, string> = {
   January: "Jan",
@@ -185,6 +186,118 @@ function sessionGroups(questions: Question[]): SessionGroup[] {
   }
   return [...groups.values()].sort(
     (a, b) => b.year - a.year || b.monthOrder - a.monthOrder || b.label.localeCompare(a.label),
+  );
+}
+
+/** Paper source — lives with the pool it scopes. A Mac-style dropdown:
+ *  current source + count on the button, checkmark menu with counts,
+ *  Escape / outside-click to close. Switching flows through the same
+ *  store setPaper the rail pills used — logic unchanged. */
+function PaperSourceMenu({ compact = false }: { compact?: boolean }) {
+  const { papers, filters, setPaper, paperCounts, switching } = useQuanta();
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const activeCode = filters.papers[0] ?? papers[0];
+  const activeMeta = activeCode ? paperMetaOf(activeCode) : null;
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: PointerEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  if (!activeMeta || papers.length === 0) return null;
+  const activeCount = paperCounts[activeMeta.paperCode];
+
+  return (
+    <div ref={rootRef} className={`relative ${compact ? "w-[208px] xl:w-[232px] shrink-0" : "flex-1 min-w-0"}`}>
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-busy={switching}
+        title={`${activeMeta.qual} · ${activeMeta.subjectDisplay} · ${activeMeta.unitLabel}`}
+        className={`w-full ${compact ? "h-8" : "h-10"} px-3 rounded-lg border flex items-center gap-2 text-left transition-colors ${
+          open
+            ? "border-q-linestrong bg-q-panel2"
+            : "border-q-line/70 bg-q-panel hover:border-q-linestrong"
+        }`}
+      >
+        <span className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-q-ink">
+          {activeMeta.fileLabel}
+          <span className="text-q-faint font-normal"> · {activeMeta.unitLabel}</span>
+        </span>
+        {typeof activeCount === "number" && (
+          <span className="shrink-0 text-[11.5px] text-q-faint tabular-nums">{activeCount}</span>
+        )}
+        <ChevronDown
+          size={14}
+          className={`shrink-0 text-q-faint transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      {open && (
+        <div
+          role="menu"
+          aria-label="Paper source"
+          className="q-fade-in absolute left-0 right-0 top-[calc(100%+6px)] z-50 rounded-xl border border-q-line bg-q-panel q-shadow-md p-1.5"
+        >
+          {papers.map((code) => {
+            const meta = paperMetaOf(code);
+            const on = code === activeMeta.paperCode;
+            const count = paperCounts[code];
+            return (
+              <button
+                key={code}
+                type="button"
+                role="menuitemradio"
+                aria-checked={on}
+                disabled={switching}
+                onClick={() => {
+                  setOpen(false);
+                  void setPaper(code);
+                }}
+                title={`${meta.qual} · ${meta.subjectDisplay} · ${meta.unitLabel}`}
+                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left transition-colors disabled:opacity-50 ${
+                  on ? "bg-q-accentsoft" : "hover:bg-q-panel2"
+                }`}
+              >
+                <span className="w-4 shrink-0 flex items-center justify-center">
+                  {on && <Check size={13} className="text-q-accent" />}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className={`block truncate text-[12.5px] ${on ? "font-semibold text-q-ink" : "font-medium text-q-ink"}`}>
+                    {meta.fileLabel}
+                    <span className="text-q-faint font-normal"> · {meta.unitLabel}</span>
+                  </span>
+                  <span className="block truncate text-[11px] text-q-faint">
+                    Edexcel {meta.qual} · {meta.subjectDisplay}
+                  </span>
+                </span>
+                {typeof count === "number" && (
+                  <span className="shrink-0 text-[11.5px] text-q-faint tabular-nums">{count}</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -463,7 +576,8 @@ export function QuestionBank({
             <span className="text-[13px] font-semibold tracking-[-0.01em] text-q-ink">Question bank</span>
             <span className="q-tag text-q-faint tabular-nums">{pool.length}</span>
           </div>
-          <div className="relative w-[190px] xl:w-[240px] shrink-0">
+          <PaperSourceMenu compact />
+          <div className="relative w-[170px] xl:w-[220px] shrink-0">
             <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-q-faint" />
             <input
               value={query}
@@ -515,9 +629,31 @@ export function QuestionBank({
    *  column through the tab bar (there is no room for two-up here) ── */
   const body = (
     <>
-      <div className="shrink-0 px-4 pt-4 pb-3.5 border-b border-q-line/70">
+      <div className="shrink-0 px-4 pt-4 pb-3.5 border-b border-q-line/60">
+        {/* paper source — the pool's own dropdown, above the tabs */}
+        <div className="flex items-center gap-1.5 mb-2.5">
+          <PaperSourceMenu />
+          {onExpand && (
+            <button
+              onClick={onExpand}
+              title="Expand the workbench — the bank and your paper share the room 50/50"
+              aria-label="Expand the workbench"
+              className="h-10 w-10 inline-flex items-center justify-center rounded-lg border border-q-line/70 bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors shrink-0"
+            >
+              <Maximize2 size={15} />
+            </button>
+          )}
+          <button
+            onClick={onClose}
+            title="Minimize question bank — the paper takes the room"
+            aria-label="Minimize question bank"
+            className="h-10 w-10 inline-flex items-center justify-center rounded-lg border border-q-line/70 bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors shrink-0"
+          >
+            <PanelLeftClose size={15} />
+          </button>
+        </div>
           {/* workstation — boxed compact grid: the bank and the paper-under-
-              construction are two crisp boxes, minimize sits beside them */}
+              construction are two crisp boxes */}
         <div className="flex items-center gap-1.5">
           <div className="grid grid-cols-2 gap-1.5 flex-1 min-w-0">
             <button
@@ -551,24 +687,6 @@ export function QuestionBank({
               </span>
             </button>
           </div>
-          {onExpand && (
-            <button
-              onClick={onExpand}
-              title="Expand the workbench — the bank and your paper share the room 50/50"
-              aria-label="Expand the workbench"
-              className="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors shrink-0"
-            >
-              <Maximize2 size={15} />
-            </button>
-          )}
-          <button
-            onClick={onClose}
-            title="Minimize question bank — the paper takes the room"
-            aria-label="Minimize question bank"
-            className="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-q-line bg-q-panel text-q-muted hover:text-q-ink hover:border-q-linestrong transition-colors shrink-0"
-          >
-            <PanelLeftClose size={15} />
-          </button>
         </div>
         {tab === "bank" && (
           <div className="relative mt-3.5">
@@ -597,7 +715,7 @@ export function QuestionBank({
   return (
     <aside
       {...guards}
-      className="hidden lg:flex h-full min-h-0 flex-col w-[360px] xl:w-[440px] shrink-0 border-r border-q-line bg-q-panel"
+      className="hidden lg:flex h-full min-h-0 flex-col w-[340px] xl:w-[400px] 2xl:w-[440px] shrink-0 border-r border-q-line/70 bg-q-panel"
     >
       {body}
     </aside>
