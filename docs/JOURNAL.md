@@ -5,6 +5,27 @@ Every entry: what was done → evidence → what is left open. Facts only.
 
 ---
 
+## 2026-12-19 — Paper target refined to Mac Settings grouped control
+
+**Commission.** Owner, after seeing the deployed sidebar: the paper target
+was not redesigned with the rest of the rail — refine it.
+
+**Done.** Design only, feasibility logic untouched (`nearestMarks`,
+`nextReachable`, `snapTarget`, reachable-band domain, glow-ahead all as
+before). `paper-target.tsx`: tiny Q/MKS unit subscripts removed.
+`globals.css`: final override block — one quiet inset group (14px radius,
+hairline, translucent panel wash), sentence-case 12.5px labels, 17px
+tabular values, Mac segmented stepper with divider, slim 6px accent slider
+(#007aff light / #0a84ff dark / gold grad) with round 20px white thumb and
+soft shadow, readable 10.5px scale numerals, accent focus ring.
+
+**Evidence.** tsc clean (app), ESLint clean on the component, `npm run
+gate` 7/7 green (see commit). Visual proof is the live site after deploy.
+
+**Left open.** Owner's visual verdict at landscape width.
+
+---
+
 ## 2026-12-19 — Left sidebar redesign (Mac-style); paper source moved to bank dropdown
 
 **Commission.** Owner: keep the original three-section layout (sidebar |
